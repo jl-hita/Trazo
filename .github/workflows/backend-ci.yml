@@ -24,8 +24,9 @@ permissions:
 
 jobs:
   # La batería es casi toda de integración (un host ASP.NET por test) y va limitada por CPU:
-  # se reparte en tres jobs en paralelo. El tercero es el COMPLEMENTO de los dos primeros
-  # (filtro negado), así una clase nueva siempre se ejecuta en algún lado sin tocar este archivo.
+  # se reparte en jobs en paralelo. "rest" es el COMPLEMENTO de los demás (filtro negado), así una
+  # clase nueva siempre se ejecuta en algún lado sin tocar este archivo. La rúbrica de adaptación
+  # vive cientos de planes enteros y va sola en su job; la de generación es rápida y va en "rest".
   test:
     name: test (${{ matrix.shard }})
     runs-on: ubuntu-latest
@@ -37,8 +38,10 @@ jobs:
             filter: "Category!=Postgres&(FullyQualifiedName~ReferralApiTests|FullyQualifiedName~SubscriptionApiTests|FullyQualifiedName~AccountApiTests|FullyQualifiedName~WaitlistApiTests)"
           - shard: heavy-2
             filter: "Category!=Postgres&(FullyQualifiedName~PlansApiTests|FullyQualifiedName~FlexibleRegistrationTests|FullyQualifiedName~AdminOverviewApiTests|FullyQualifiedName~AsynchronousSplitApiTests|FullyQualifiedName~PushApiTests|FullyQualifiedName~PlansSubscriptionTests)"
+          - shard: scorecard
+            filter: "FullyQualifiedName~EngineSimulationTests.AdaptationScorecard"
           - shard: rest
-            filter: "Category!=Postgres&FullyQualifiedName!~ReferralApiTests&FullyQualifiedName!~SubscriptionApiTests&FullyQualifiedName!~AccountApiTests&FullyQualifiedName!~WaitlistApiTests&FullyQualifiedName!~PlansApiTests&FullyQualifiedName!~FlexibleRegistrationTests&FullyQualifiedName!~AdminOverviewApiTests&FullyQualifiedName!~AsynchronousSplitApiTests&FullyQualifiedName!~PushApiTests&FullyQualifiedName!~PlansSubscriptionTests"
+            filter: "Category!=Postgres&FullyQualifiedName!~EngineSimulationTests.AdaptationScorecard&FullyQualifiedName!~ReferralApiTests&FullyQualifiedName!~SubscriptionApiTests&FullyQualifiedName!~AccountApiTests&FullyQualifiedName!~WaitlistApiTests&FullyQualifiedName!~PlansApiTests&FullyQualifiedName!~FlexibleRegistrationTests&FullyQualifiedName!~AdminOverviewApiTests&FullyQualifiedName!~AsynchronousSplitApiTests&FullyQualifiedName!~PushApiTests&FullyQualifiedName!~PlansSubscriptionTests"
     env:
       # Sin instrumentación PGO el arranque de cada host de prueba cuesta ~25 % menos CPU.
       DOTNET_TieredPGO: "0"

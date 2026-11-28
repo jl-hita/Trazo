@@ -62,7 +62,8 @@ jobs:
         run: dotnet build Trazo.sln -c Release --no-restore
 
       - name: Test
-        run: dotnet test Trazo.sln -c Release --no-build
+        # La rúbrica de adaptación (muchos minutos) ya la exige el CI de cada pull request: no retrasa el despliegue.
+        run: dotnet test Trazo.sln -c Release --no-build --filter "FullyQualifiedName!~EngineSimulationTests.AdaptationScorecard"
         env:
           DOTNET_TieredPGO: "0"
 
