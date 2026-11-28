@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Trazo.Application.Catalog;
 using Trazo.Domain.Training;
+using Trazo.Training;
 using Trazo.Infrastructure.Persistence;
 using Trazo.Infrastructure.Seeding;
 
@@ -170,7 +171,7 @@ public static partial class AdminExercisesEndpoints
         var item = await db.ExerciseCatalog.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
         if (item is null) return Results.NotFound();
         if (seedIndex.Contains(id)) return OwnedBySeed();
-        var validation = ExerciseMetadataValidator.Validate(ToMetadata(id, input));
+        var validation = ExerciseMetadataValidator.Validate(KeepGrading(item, ToMetadata(id, input)));
         if (!validation.IsValid) return Results.ValidationProblem(validation.Errors);
         var clean = validation.Metadata;
 
@@ -274,7 +275,35 @@ public static partial class AdminExercisesEndpoints
         i.Mechanic ?? "", i.Difficulty ?? "", i.Equipment, i.BodyPart ?? "", i.Met ?? 0, i.IsUnilateral ?? false,
         i.IsBodyweight ?? false, i.MovementPattern ?? "", i.PrimaryMuscles ?? [], i.SecondaryMuscles ?? [],
         i.MinimumExperience ?? "", i.SuitableGoals ?? [], i.RequiredEquipment ?? [], i.SelectionPriority ?? 50,
-        i.EffectiveSecondaryMuscles, i.Emphasis, i.LimitationAreas, i.MetadataReviewed ?? false, i.AllowedTechniques);
+        i.EffectiveSecondaryMuscles, i.Emphasis, i.LimitationAreas, i.MetadataReviewed ?? false, i.AllowedTechniques,
+        i.MuscleContributions, i.HypertrophyPreferredRepRange, i.HypertrophyAllowedRepRange);
+
+    /// <summary>
+    /// An editor that does not send the coefficients or the ranges keeps the stored ones: a coefficient survives while its muscle
+    /// stays listed and still counts, or not, as the request says.
+    /// </summary>
+    private static ExerciseMetadata KeepGrading(ExerciseCatalogItem item, ExerciseMetadata requested)
+    {
+        var stored = ExerciseSeedReportService.Metadata(item);
+        var result = requested;
+        if (requested.HypertrophyPreferredRepRange is null && requested.HypertrophyAllowedRepRange is null)
+            result = result with
+            {
+                HypertrophyPreferredRepRange = stored.HypertrophyPreferredRepRange, HypertrophyAllowedRepRange = stored.HypertrophyAllowedRepRange
+            };
+        if (requested.MuscleContributions is not null || stored.MuscleContributions is null) return result;
+        var primary = (requested.PrimaryMuscles ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var effective = (requested.EffectiveSecondaryMuscles ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var cardio = string.Equals(requested.MovementPattern, "Cardio", StringComparison.OrdinalIgnoreCase);
+        var kept = primary.ToDictionary(m => m, m => cardio && stored.MuscleContributions.GetValueOrDefault(m, 1m) == 0m ? 0m : 1m, StringComparer.OrdinalIgnoreCase);
+        foreach (var muscle in requested.SecondaryMuscles ?? [])
+        {
+            if (primary.Contains(muscle)) continue;
+            var before = stored.MuscleContributions.GetValueOrDefault(muscle);
+            kept[muscle] = !effective.Contains(muscle) ? 0m : before is > 0m and < 1m ? before : TrainingStimulus.Indirect;
+        }
+        return result with { MuscleContributions = kept };
+    }
 
     private static void Apply(ExerciseCatalogItem item, ExerciseMetadata c)
     {
@@ -285,6 +314,9 @@ public static partial class AdminExercisesEndpoints
         item.EffectiveSecondaryMuscles = c.EffectiveSecondaryMuscles ?? []; item.Emphasis = c.Emphasis ?? [];
         item.LimitationAreas = c.LimitationAreas ?? []; item.MetadataReviewed = c.MetadataReviewed;
         item.AllowedTechniques = c.AllowedTechniques ?? [];
+        item.MuscleContributions = new Dictionary<string, decimal>(c.MuscleContributions ?? new Dictionary<string, decimal>());
+        item.PreferredMinRepetitions = c.HypertrophyPreferredRepRange?.Min; item.PreferredMaxRepetitions = c.HypertrophyPreferredRepRange?.Max;
+        item.AllowedMinRepetitions = c.HypertrophyAllowedRepRange?.Min; item.AllowedMaxRepetitions = c.HypertrophyAllowedRepRange?.Max;
     }
 
     private static string Slugify(string name)
@@ -318,7 +350,9 @@ public static partial class AdminExercisesEndpoints
             x.Difficulty, x.Equipment, x.BodyPart, x.Met, x.IsUnilateral, x.IsBodyweight, x.MovementPattern,
             x.PrimaryMuscles, x.SecondaryMuscles, x.MinimumExperience, x.SuitableGoals, x.RequiredEquipment,
             x.SelectionPriority, x.IsActive, !seedIndex.Contains(id) && (meta?.IsLocallyCurated ?? false), meta?.SourceSystem, slots, x.CreatedAt, x.UpdatedAt,
-            seedIndex.Contains(id), x.EffectiveSecondaryMuscles, x.Emphasis, x.LimitationAreas, x.MetadataReviewed, x.AllowedTechniques);
+            seedIndex.Contains(id), x.EffectiveSecondaryMuscles, x.Emphasis, x.LimitationAreas, x.MetadataReviewed, x.AllowedTechniques,
+            x.MuscleContributions, ExerciseSeedReportService.Metadata(x).HypertrophyPreferredRepRange,
+            ExerciseSeedReportService.Metadata(x).HypertrophyAllowedRepRange);
     }
 
     private static void Log(ILoggerFactory loggerFactory, ClaimsPrincipal principal, string action, string exerciseId) =>
@@ -342,7 +376,9 @@ public sealed record AdminExerciseDetail(
     bool IsBodyweight, string MovementPattern, string[] PrimaryMuscles, string[] SecondaryMuscles, string MinimumExperience,
     string[] SuitableGoals, string[] RequiredEquipment, int SelectionPriority, bool IsActive, bool LocallyCurated,
     string? ImportedFrom, IReadOnlyList<int> ImageSlots, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, bool FromSeed,
-    string[] EffectiveSecondaryMuscles, string[] Emphasis, string[] LimitationAreas, bool MetadataReviewed, string[] AllowedTechniques);
+    string[] EffectiveSecondaryMuscles, string[] Emphasis, string[] LimitationAreas, bool MetadataReviewed, string[] AllowedTechniques,
+    IReadOnlyDictionary<string, decimal> MuscleContributions,
+    TrainingRepetitionRange? HypertrophyPreferredRepRange, TrainingRepetitionRange? HypertrophyAllowedRepRange);
 
 public sealed record AdminExerciseInput(
     string? Id, string? NameEs, string? NameEn, string? DescriptionEs, string[]? InstructionsEs, string[]? TipsEs,
@@ -350,7 +386,8 @@ public sealed record AdminExerciseInput(
     bool? IsUnilateral, bool? IsBodyweight, string? MovementPattern, string[]? PrimaryMuscles, string[]? SecondaryMuscles,
     string? MinimumExperience, string[]? SuitableGoals, string[]? RequiredEquipment, int? SelectionPriority,
     string[]? EffectiveSecondaryMuscles = null, string[]? Emphasis = null, string[]? LimitationAreas = null, bool? MetadataReviewed = null,
-    string[]? AllowedTechniques = null);
+    string[]? AllowedTechniques = null, Dictionary<string, decimal>? MuscleContributions = null,
+    TrainingRepetitionRange? HypertrophyPreferredRepRange = null, TrainingRepetitionRange? HypertrophyAllowedRepRange = null);
 
 public sealed record AdminExerciseOptions(
     string[] MovementPatterns, string[] Difficulties, string[] Experiences, string[] Equipment, string[] ForceTypes,

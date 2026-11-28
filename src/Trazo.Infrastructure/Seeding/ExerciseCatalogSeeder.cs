@@ -88,7 +88,13 @@ public sealed class ExerciseCatalogSeeder(
         row.RequiredEquipment.SequenceEqual(m.RequiredEquipment) && row.SelectionPriority == m.SelectionPriority &&
         row.EffectiveSecondaryMuscles.SequenceEqual(m.EffectiveSecondaryMuscles ?? []) && row.Emphasis.SequenceEqual(m.Emphasis ?? []) &&
         row.LimitationAreas.SequenceEqual(m.LimitationAreas ?? []) && row.MetadataReviewed == m.MetadataReviewed &&
-        row.AllowedTechniques.SequenceEqual(m.AllowedTechniques ?? []);
+        row.AllowedTechniques.SequenceEqual(m.AllowedTechniques ?? []) && SameContributions(row.MuscleContributions, m.MuscleContributions) &&
+        row.PreferredMinRepetitions == m.HypertrophyPreferredRepRange?.Min && row.PreferredMaxRepetitions == m.HypertrophyPreferredRepRange?.Max &&
+        row.AllowedMinRepetitions == m.HypertrophyAllowedRepRange?.Min && row.AllowedMaxRepetitions == m.HypertrophyAllowedRepRange?.Max;
+
+    public static bool SameContributions(IReadOnlyDictionary<string, decimal> stored, IReadOnlyDictionary<string, decimal>? expected) =>
+        stored.Count == (expected?.Count ?? 0) &&
+        (expected ?? new Dictionary<string, decimal>()).All(pair => stored.TryGetValue(pair.Key, out var value) && value == pair.Value);
 
     private static void Apply(ExerciseCatalogItem row, ExerciseSeedEntry entry, ExerciseMetadata m)
     {
@@ -103,6 +109,9 @@ public sealed class ExerciseCatalogSeeder(
         row.EffectiveSecondaryMuscles = m.EffectiveSecondaryMuscles ?? []; row.Emphasis = m.Emphasis ?? [];
         row.LimitationAreas = m.LimitationAreas ?? []; row.MetadataReviewed = m.MetadataReviewed;
         row.AllowedTechniques = m.AllowedTechniques ?? [];
+        row.MuscleContributions = new Dictionary<string, decimal>(m.MuscleContributions ?? new Dictionary<string, decimal>());
+        row.PreferredMinRepetitions = m.HypertrophyPreferredRepRange?.Min; row.PreferredMaxRepetitions = m.HypertrophyPreferredRepRange?.Max;
+        row.AllowedMinRepetitions = m.HypertrophyAllowedRepRange?.Min; row.AllowedMaxRepetitions = m.HypertrophyAllowedRepRange?.Max;
     }
 
     private void Write(Dictionary<(string, string), ExerciseCatalogTranslation> stored, string id, string language, ExerciseText text, DateTimeOffset now)

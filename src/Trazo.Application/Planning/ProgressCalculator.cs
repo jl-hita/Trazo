@@ -23,7 +23,9 @@ public sealed record ExerciseProgressView(
 /// </summary>
 public sealed record MuscleVolumeView(
     string Muscle, IReadOnlyList<decimal> SetsByWeek, IReadOnlyList<int>? SessionsByWeek = null,
-    IReadOnlyList<decimal?>? PrescribedByWeek = null, decimal? PrescribedPerSevenDays = null, string? Priority = null);
+    IReadOnlyList<decimal?>? PrescribedByWeek = null, decimal? PrescribedPerSevenDays = null, string? Priority = null,
+    // The direct part of SetsByWeek (exercises that have the muscle as primary); the rest is indirect work.
+    IReadOnlyList<decimal>? DirectSetsByWeek = null);
 
 /// <summary>What the active plan asks of the muscles: its dated sessions, the current block per seven days and the priorities.</summary>
 public sealed record ProgressProgram(
@@ -37,7 +39,9 @@ public sealed record ProgressView(
 public sealed record ProgressSetRow(
     string ExerciseId, Guid LogId, DateTimeOffset LoggedAt, decimal? WeightKg, int? Repetitions, int SetNumber = 0, int Segment = 0);
 
-public sealed record ProgressExerciseInfo(string Name, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles);
+public sealed record ProgressExerciseInfo(
+    string Name, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles,
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
 
 /// <summary>Pure computation of the progress tab from the completed sets the user logged.</summary>
 public static class ProgressCalculator
@@ -88,6 +92,7 @@ public static class ProgressCalculator
     {
         var sets = new Dictionary<string, decimal[]>(StringComparer.Ordinal);
         var sessions = new Dictionary<string, int[]>(StringComparer.Ordinal);
+        var direct = new Dictionary<string, decimal[]>(StringComparer.Ordinal);
         foreach (var workout in rows.GroupBy(r => r.LogId))
         {
             var index = Index(weekStarts, WeekStart(local(workout.First().LoggedAt)));
@@ -95,7 +100,13 @@ public static class ProgressCalculator
             // A set counts once, and its segments add a fixed part between all of them (see LoggedSets).
             var exercises = workout.Where(r => info.ContainsKey(r.ExerciseId)).GroupBy(r => r.ExerciseId).Select(g => new DoseExercise(
                 g.Key, info[g.Key].PrimaryMuscles, info[g.Key].EffectiveSecondaryMuscles,
-                g.Count(r => r.Segment == 0) + LoggedSets.SegmentsWeight * g.Where(r => r.Segment > 0).Select(r => r.SetNumber).Distinct().Count()));
+                g.Count(r => r.Segment == 0) + LoggedSets.SegmentsWeight * g.Where(r => r.Segment > 0).Select(r => r.SetNumber).Distinct().Count(),
+                info[g.Key].MuscleContributions)).ToList();
+            foreach (var (muscle, amount) in LoadMetrics.Direct(exercises))
+            {
+                if (!direct.TryGetValue(muscle, out var values)) direct[muscle] = values = new decimal[Weeks];
+                values[index] += amount;
+            }
             foreach (var (muscle, amount) in LoadMetrics.Effective(exercises))
             {
                 if (!sets.TryGetValue(muscle, out var values))
@@ -126,7 +137,7 @@ public static class ProgressCalculator
             .Select(m => new MuscleVolumeView(
                 m, sets.GetValueOrDefault(m) ?? new decimal[Weeks], sessions.GetValueOrDefault(m) ?? new int[Weeks],
                 prescribed.GetValueOrDefault(m), perSevenDays.TryGetValue(m, out var asked) ? asked : null,
-                program?.Priorities.GetValueOrDefault(m)))
+                program?.Priorities.GetValueOrDefault(m), direct.GetValueOrDefault(m) ?? new decimal[Weeks]))
             .OrderByDescending(m => m.SetsByWeek.Sum()).ThenByDescending(m => m.PrescribedPerSevenDays ?? 0m).ThenBy(m => m.Muscle, StringComparer.Ordinal)
             .ToList();
     }

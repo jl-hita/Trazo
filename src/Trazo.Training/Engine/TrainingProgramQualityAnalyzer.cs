@@ -79,7 +79,7 @@ public static class TrainingProgramQualityAnalyzer
                     input.Sets, 8, 12, null, 90, TrainingProgressionRule.None,
                     "Prescripción manual; metadatos declarados del catálogo.",
                     candidate.PrimaryMuscleGroups, candidate.SecondaryMuscleGroups,
-                    EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? []));
+                    EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions));
             }
 
             var title = string.IsNullOrWhiteSpace(inputSession.Title) ? "Sesión manual" : inputSession.Title.Trim();
@@ -170,8 +170,7 @@ public static class TrainingProgramQualityAnalyzer
                 // Preserve raw primary/secondary counts for traceability; effective volume
                 // is calculated separately from the exercise-specific stimulus audit.
                 var estimatedEffectiveSets = sessions.SelectMany(session => session.Exercises)
-                    .Where(exercise => exercise.StimulatedMuscles().Contains(muscle))
-                    .Sum(exercise => exercise.Sets);
+                    .Sum(exercise => exercise.Sets * exercise.Contribution(muscle));
                 muscles.Add(new TrainingMuscleVolume(muscle, primarySets, secondarySets,
                     primaryFrequency, secondaryFrequency, estimatedEffectiveSets));
                 if (estimatedEffectiveSets / weeksPerGroup > HighEffectiveSetReviewThreshold)
@@ -184,9 +183,7 @@ public static class TrainingProgramQualityAnalyzer
                 {
                     var primary = session.Exercises.Where(exercise => exercise.PrimaryMuscleGroups.Contains(muscle)).Sum(exercise => exercise.Sets);
                     var secondary = session.Exercises.Where(exercise => exercise.SecondaryMuscleGroups.Contains(muscle)).Sum(exercise => exercise.Sets);
-                    var effective = session.Exercises
-                        .Where(exercise => exercise.StimulatedMuscles().Contains(muscle))
-                        .Sum(exercise => exercise.Sets);
+                    var effective = session.Exercises.Sum(exercise => exercise.Sets * exercise.Contribution(muscle));
                     return new TrainingMuscleVolume(muscle, primary, secondary,
                         primary > 0 ? 1 : 0, secondary > 0 ? 1 : 0, effective);
                 }).ToArray();
@@ -225,7 +222,7 @@ public static class TrainingProgramQualityAnalyzer
         }
 
         return new TrainingProgramQualityReport(
-            "Estimación basada en series prescritas y una auditoría explícita por ejercicio: cuentan las series de músculos primarios y las contribuciones secundarias con estímulo dinámico relevante. No se contabilizan estabilizadores ni participaciones incidentales. Las contribuciones secundarias no tienen un crédito fraccionario universal.",
+            "Estimación basada en series prescritas y en la participación muscular revisada de cada ejercicio: una serie cuenta 1 para sus músculos principales y una fracción (0,5 en el catálogo) para los secundarios con trabajo dinámico relevante; estabilizadores y participaciones incidentales no cuentan. Es una convención de recuento, no una medida de estímulo.",
             weeklyVolumes,
             warnings.Distinct(StringComparer.Ordinal).ToArray(),
             sessionVolumes,

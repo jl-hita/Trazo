@@ -8,8 +8,9 @@ using M = Trazo.Training.TrainingMuscleGroup;
 namespace Trazo.UnitTests.Planning;
 
 /// <summary>
-/// The generation half of docs/engine-scorecard.md measured on the real catalog. It only measures when <c>TRAZO_SCORECARD</c>
-/// names a file to write the report to; the thresholds are the ones in the document.
+/// The generation half of docs/engine-scorecard.md measured on the real catalog. It always runs: it fails when a mandatory
+/// criterion fails or any criterion drops under its recorded floor. With <c>TRAZO_SCORECARD</c> it also writes the report to
+/// that file.
 /// </summary>
 public sealed class GenerationScorecardTests(ITestOutputHelper output)
 {
@@ -22,8 +23,15 @@ public sealed class GenerationScorecardTests(ITestOutputHelper output)
         ("bands", ["resistance-band", "pull-up-bar"])
     ];
 
-    private sealed class Check(string id, string title, bool mandatory, double threshold)
+    /// <summary>What a criterion rests on. Only the first one has research behind its direction, and even there the figure is the product's.</summary>
+    private enum Basis { Evidence, Heuristic, Preference, Internal }
+
+    private sealed class Check(string id, string title, bool mandatory, double threshold, Basis basis, double floor)
     {
+        public Basis Rests => basis;
+        /// <summary>The rate under which the build fails: what the engine really reaches, with a small margin.</summary>
+        public double Floor => floor;
+        public bool Holds => Total > 0 && Rate >= floor - 1e-9;
         public string Id => id;
         public string Title => title;
         public bool Mandatory => mandatory;
@@ -48,7 +56,7 @@ public sealed class GenerationScorecardTests(ITestOutputHelper output)
         public double Reserve => Sessions.SelectMany(s => s.Exercises).Where(e => e.TargetRepetitionsInReserve is not null)
             .Select(e => (double)e.TargetRepetitionsInReserve!.Value).DefaultIfEmpty(0).Average();
         public IEnumerable<TrainingExercisePrescription> All => Sessions.SelectMany(s => s.Exercises);
-        public decimal Effective(M muscle) => All.Where(e => e.StimulatedMuscles().Contains(muscle)).Sum(e => e.Sets);
+        public decimal Effective(M muscle) => All.Sum(e => e.Sets * e.Contribution(muscle));
         public decimal Direct(M muscle) => All.Where(e => e.PrimaryMuscleGroups.Contains(muscle)).Sum(e => e.Sets);
     }
 
@@ -60,23 +68,24 @@ public sealed class GenerationScorecardTests(ITestOutputHelper output)
     [Fact]
     public void GenerationScorecard()
     {
-        if (Environment.GetEnvironmentVariable("TRAZO_SCORECARD") is not { Length: > 0 } path) return;
+        var path = Environment.GetEnvironmentVariable("TRAZO_SCORECARD");
         var catalog = RealCatalog.Candidates();
         var byId = catalog.ToDictionary(c => c.ExerciseId, StringComparer.OrdinalIgnoreCase);
         bool Compound(string id) => byId[id].MovementPattern is not (TrainingMovementPattern.Accessory or TrainingMovementPattern.Core);
 
-        var g1 = new Check("G1", "Integrity", true, 1);
-        var g2 = new Check("G2", "A plan comes out", true, 1);
-        var g3 = new Check("G3", "Blocks ramp and deload", true, 1);
-        var g4 = new Check("G4", "Weekly effective dose 8-22", false, .95);
-        var g5 = new Check("G5", "Direct work >= 4", false, .90);
-        var g6 = new Check("G6", "Twice a week", false, .95);
-        var g7 = new Check("G7", "<= 12 sets per muscle and session", false, .99);
-        var g8 = new Check("G8", "Repetition range spread", false, .90);
-        var g9 = new Check("G9", "Continuity between blocks", false, .90);
-        var g10 = new Check("G10", "Push/pull and quad/ham balance", false, .95);
-        var g11 = new Check("G11", "Time used", false, .85);
-        var g12 = new Check("G12", "Strength main lift", false, .90);
+        var g1 = new Check("G1", "Integrity", true, 1, Basis.Internal, 1);
+        var g2 = new Check("G2", "A plan comes out", true, 1, Basis.Internal, 1);
+        var g3 = new Check("G3", "Blocks ramp and deload", true, 1, Basis.Heuristic, 1);
+        var g4 = new Check("G4", "Weekly effective dose 8-20", false, .95, Basis.Evidence, .97);
+        var g5 = new Check("G5", "Direct work >= 4", false, .90, Basis.Heuristic, .97);
+        var g6 = new Check("G6", "Twice a week", false, .95, Basis.Preference, .96);
+        var g7 = new Check("G7", "<= 12 effective sets per muscle and session", false, .99, Basis.Heuristic, .99);
+        var g8 = new Check("G8", "Hypertrophy repetitions inside each exercise's ranges", true, 1, Basis.Internal, 1);
+        var g9 = new Check("G9", "Continuity between blocks", false, .90, Basis.Heuristic, .97);
+        var g10 = new Check("G10", "Push/pull and quad/ham proportions", false, .95, Basis.Preference, .76);
+        var g11 = new Check("G11", "Time used", false, .85, Basis.Preference, .71);
+        var g12 = new Check("G12", "Strength main lift", false, .90, Basis.Evidence, .90);
+        var g13 = new Check("G13", "No muscle above 20 effective sets a week", false, .99, Basis.Heuristic, .985);
         var generated = new Dictionary<string, (int Ok, int All)>();
 
         string[][] limitationSets = [[], ["Shoulder"], ["Knee", "LowerBack"]];
@@ -124,12 +133,22 @@ public sealed class GenerationScorecardTests(ITestOutputHelper output)
                 }
                 if (block != deload)
                 {
-                    var worst = Enum.GetValues<M>().Select(m => (m, Sets: session.Exercises.Where(e => e.StimulatedMuscles().Contains(m)).Sum(e => e.Sets))).MaxBy(x => x.Sets);
+                    var worst = Enum.GetValues<M>().Select(m => (m, Sets: session.Exercises.Sum(e => e.Sets * e.Contribution(m)))).MaxBy(x => x.Sets);
                     g7.Add(worst.Sets <= 12, worst.m.ToString(), () => $"{name}: {session.Title} {worst.m} {worst.Sets}");
                 }
             }
 
             var training = new[] { Weeks(first), Weeks(second) };
+            foreach (var weeks in training)
+                foreach (var week in weeks)
+                {
+                    var most = Enum.GetValues<M>().Select(m => (m, Sets: week.Effective(m))).MaxBy(x => x.Sets);
+                    g13.Add(most.Sets <= 20, most.m.ToString(), () => $"{name}: {most.m} {most.Sets}");
+                }
+            if (goal == TrainingGoal.Hypertrophy)
+                foreach (var exercise in training.SelectMany(w => w).SelectMany(w => w.All))
+                    g8.Add(byId[exercise.ExerciseId].HypertrophyAllowedRepRange!.Contains(new(exercise.MinRepetitions, exercise.MaxRepetitions)),
+                        "outside", () => $"{name}: {exercise.ExerciseId} {exercise.MinRepetitions}-{exercise.MaxRepetitions}");
             var peak = training[0][^1];
             if (goal != TrainingGoal.GeneralFitness)
                 foreach (var weeks in training)
@@ -154,7 +173,7 @@ public sealed class GenerationScorecardTests(ITestOutputHelper output)
                     if (muscle != "Calves")
                     {
                         var sets = parts.Max(peak.Effective);
-                        g4.Add(sets is >= 8 and <= 22, $"{muscle}{(sets < 8 ? " low" : " high")}", () => $"{name}: {muscle} {sets}");
+                        g4.Add(sets is >= 8 and <= 20, $"{muscle}{(sets < 8 ? " low" : " high")}", () => $"{name}: {muscle} {sets}");
                     }
                     if (muscle != "Glutes")
                     {
@@ -168,12 +187,6 @@ public sealed class GenerationScorecardTests(ITestOutputHelper output)
                     var times = parts.Max(p => peak.Sessions.Count(s => s.Exercises.Any(e => e.StimulatedMuscles().Contains(p))));
                     g6.Add(times >= 2, muscle, () => $"{name}: {muscle} in {times} session(s)");
                 }
-            if (hyp && experienced && minutes >= 60 && gym)
-            {
-                var ranges = peak.All.Select(e => (e.MinRepetitions, e.MaxRepetitions)).Distinct().ToList();
-                g8.Add(ranges.Count >= 3 && ranges.Any(r => r.MaxRepetitions <= 10) && ranges.Any(r => r.MaxRepetitions >= 15), "ranges",
-                    () => $"{name}: {string.Join(" ", ranges.Select(r => $"{r.MinRepetitions}-{r.MaxRepetitions}"))}");
-            }
             if (gym)
             {
                 var before = training[0][^1].All.Select(e => e.ExerciseId).Distinct().ToHashSet();
@@ -215,20 +228,23 @@ public sealed class GenerationScorecardTests(ITestOutputHelper output)
         g2.Total = 1;
         g2.Passed = availability ? 1 : 0;
 
-        var checks = new[] { g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12 };
+        var checks = new[] { g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13 };
         var report = new StringBuilder($"# Generation, engine {TrainingProgramGenerator.EngineVersion}\n\n");
         var passed = checks.Count(c => c.Ok);
         report.AppendLine($"Score: {10.0 * passed / checks.Length:0.0} ({passed}/{checks.Length}); mandatory: {(checks.Where(c => c.Mandatory).All(c => c.Ok) ? "all pass" : "FAIL")}");
         report.AppendLine($"Plans generated: equipped {equipped.Ok}/{equipped.All}, small sets {small.Ok}/{small.All}\n");
-        report.AppendLine("| | Criterion | Result | Needs | Pass |\n|---|---|---|---|---|");
+        report.AppendLine("| | Criterion | Rests on | Result | Needs | Floor | Pass |\n|---|---|---|---|---|---|---|");
         foreach (var c in checks)
-            report.AppendLine($"| {c.Id}{(c.Mandatory ? " M" : "")} | {c.Title} | {(c.Id == "G2" ? "see above" : $"{c.Rate:P1} ({c.Total - c.Passed} of {c.Total} fail)")} | {(c.Id == "G2" ? "99 % / 90 %" : $"{c.Threshold:P0}")} | {(c.Ok ? "yes" : "NO")} |");
+            report.AppendLine($"| {c.Id}{(c.Mandatory ? " M" : "")} | {c.Title} | {c.Rests} | {(c.Id == "G2" ? "see above" : $"{c.Rate:P1} ({c.Total - c.Passed} of {c.Total} fail)")} | {(c.Id == "G2" ? "99 % / 90 %" : $"{c.Threshold:P0}")} | {c.Floor:P0} | {(c.Ok ? "yes" : "NO")} |");
         foreach (var c in checks.Where(c => c.Failures.Count > 0))
         {
             report.AppendLine($"\n## {c.Id}: {string.Join(", ", c.Failures.OrderByDescending(f => f.Value).Take(15).Select(f => $"{f.Key} {f.Value}"))}");
             foreach (var example in c.Examples) report.AppendLine($"- {example}");
         }
         output.WriteLine(report.ToString());
-        File.WriteAllText(path + ".generation.md", report.ToString());
+        if (path is { Length: > 0 }) File.WriteAllText(path + ".generation.md", report.ToString());
+
+        var broken = checks.Where(c => c.Mandatory ? !c.Ok : !c.Holds).ToList();
+        Assert.True(broken.Count == 0, $"Scorecard regression in {string.Join(", ", broken.Select(c => $"{c.Id} {c.Rate:P1}"))}\n{report}");
     }
 }

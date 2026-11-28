@@ -16,24 +16,35 @@ public sealed class VolumeCarryShadowTests : PlansApiBase
 
     public VolumeCarryShadowTests() : base(enforced: false, clock: Clock) => Clock.Now = Now;
 
+    private static BlockSetChange Change(int sets, params string[] muscles) => new(muscles.ToDictionary(m => m, _ => 1m), sets);
+
+    [Fact]
+    public void AnIndirectSetIsCarriedAsTheFractionItCounts()
+    {
+        var carry = VolumeCarryShadow.Compute(1, [new(new Dictionary<string, decimal> { ["Chest"] = 1m, ["Triceps"] = 0.5m }, 1)], []);
+
+        Assert.Equal([("Chest", 1m, 1m), ("Triceps", 0.5m, 0.5m)], carry.Muscles.Select(m => (m.Muscle, m.NetSets, m.ProposedSets)));
+        Assert.Equal("carry-shadow-2", carry.PolicyVersion);
+    }
+
     [Fact]
     public void OnlyAGainThatHeldIsProposed_AndNeverMoreThanTwo()
     {
         var carry = VolumeCarryShadow.Compute(1,
             [
-                new(["Chest"], 1), new(["Chest"], 1), new(["Chest"], 1),
-                new(["Lats", "UpperBack"], 1), new(["Quadriceps"], -1), new(["Biceps"], 1), new(["Biceps"], -1),
-                new(["Triceps"], 1), new(["Calves"], 1)
+                Change(1, "Chest"), Change(1, "Chest"), Change(1, "Chest"),
+                Change(1, "Lats", "UpperBack"), Change(-1, "Quadriceps"), Change(1, "Biceps"), Change(-1, "Biceps"),
+                Change(1, "Triceps"), Change(1, "Calves")
             ],
             [new("Lats", 2, 0), new("UpperBack", 1, 0), new("Triceps", 0, 1)]);
 
         var byMuscle = carry.Muscles.ToDictionary(m => m.Muscle, m => (m.NetSets, m.ProposedSets));
-        Assert.Equal((3, 2), byMuscle["Chest"]);
-        Assert.Equal((1, 0), byMuscle["Lats"]);
-        Assert.Equal((1, 1), byMuscle["UpperBack"]);
-        Assert.Equal((-1, 0), byMuscle["Quadriceps"]);
-        Assert.Equal((1, 0), byMuscle["Triceps"]);
-        Assert.Equal((1, 1), byMuscle["Calves"]);
+        Assert.Equal((3m, 2m), byMuscle["Chest"]);
+        Assert.Equal((1m, 0m), byMuscle["Lats"]);
+        Assert.Equal((1m, 1m), byMuscle["UpperBack"]);
+        Assert.Equal((-1m, 0m), byMuscle["Quadriceps"]);
+        Assert.Equal((1m, 0m), byMuscle["Triceps"]);
+        Assert.Equal((1m, 1m), byMuscle["Calves"]);
         Assert.False(byMuscle.ContainsKey("Biceps"));
     }
 
@@ -45,8 +56,8 @@ public sealed class VolumeCarryShadowTests : PlansApiBase
         Assert.Equal(1, carry.GetProperty("fromSequence").GetInt32());
         var muscles = carry.GetProperty("muscles").EnumerateArray().ToList();
         Assert.NotEmpty(muscles);
-        Assert.All(muscles, m => Assert.InRange(m.GetProperty("proposedSets").GetInt32(), 0, VolumeCarryShadow.MaximumCarriedSets));
-        Assert.Contains(muscles, m => m.GetProperty("netSets").GetInt32() > 0);
+        Assert.All(muscles, m => Assert.InRange(m.GetProperty("proposedSets").GetDecimal(), 0, VolumeCarryShadow.MaximumCarriedSets));
+        Assert.Contains(muscles, m => m.GetProperty("netSets").GetDecimal() > 0);
     }
 
     /// <summary>Two sessions of a first block answered "recovered, little work", then the plan reaches its second training block.</summary>

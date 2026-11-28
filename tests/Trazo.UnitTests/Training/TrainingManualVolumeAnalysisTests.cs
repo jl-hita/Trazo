@@ -33,7 +33,10 @@ public sealed class TrainingManualVolumeAnalysisTests
         Assert.Contains(result.QualityReport.Warnings,
             warning => warning.Contains("Chest acumula 21 series", StringComparison.Ordinal));
         Assert.Contains(result.QualityReport.Warnings,
-            warning => warning.Contains("Triceps acumula 21 series", StringComparison.Ordinal));
+            warning => warning.Contains("Chest acumula 21 series", StringComparison.Ordinal));
+        // Half of the pressing counts for the triceps, so they stay under the review threshold.
+        Assert.DoesNotContain(result.QualityReport.Warnings,
+            warning => warning.Contains("Triceps acumula", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -127,7 +130,7 @@ public sealed class TrainingManualVolumeAnalysisTests
 
         var weekly = Assert.Single(result.QualityReport.WeeklyMuscleVolumes);
         Assert.Equal(5m, Assert.Single(weekly.Muscles, x => x.MuscleGroup == TrainingMuscleGroup.Chest).EstimatedEffectiveSets);
-        Assert.Equal(5, Assert.Single(weekly.Muscles, x => x.MuscleGroup == TrainingMuscleGroup.Triceps).EstimatedEffectiveSets);
+        Assert.Equal(2.5m, Assert.Single(weekly.Muscles, x => x.MuscleGroup == TrainingMuscleGroup.Triceps).EstimatedEffectiveSets);
         Assert.Equal(2, result.SessionReports.Count);
         Assert.Equal("Torso A", result.SessionReports[0].Title);
         Assert.Equal("Torso B", result.SessionReports[1].Title);

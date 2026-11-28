@@ -176,7 +176,7 @@ public sealed class FeedbackReachTests : PlansApiBase
                 Exposure(day, "pushdown", ["Triceps"], "low"),
                 Exposure(day, "bench", ["Chest"], null, secondaryDiscomfort)
             }).ToArray(),
-            new Dictionary<string, int> { ["Triceps"] = 6 }, new Dictionary<string, int> { ["Triceps"] = 20 });
+            new Dictionary<string, decimal> { ["Triceps"] = 6 }, new Dictionary<string, decimal> { ["Triceps"] = 20 });
 
     [Fact]
     public void OnlyTheExercisesThatTrainTheMuscleDirectlyHaveToBeAnswered() =>

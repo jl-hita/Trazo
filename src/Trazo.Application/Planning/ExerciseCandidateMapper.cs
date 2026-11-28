@@ -56,10 +56,17 @@ public static class ExerciseCandidateMapper
                 EffectiveSecondaryMuscleGroups: ParseAll<TrainingMuscleGroup>(item.EffectiveSecondaryMuscles).Where(secondary.Contains).ToList(),
                 Emphasis: ParseAll<TrainingExerciseEmphasis>(item.Emphasis),
                 LimitationAreas: item.LimitationAreas.ToList(),
-                AllowedTechniques: ParseAll<TrainingTechniqueType>(item.AllowedTechniques)));
+                AllowedTechniques: ParseAll<TrainingTechniqueType>(item.AllowedTechniques),
+                MuscleContributions: TrainingStimulus.Parse(item.MuscleContributions),
+                HypertrophyPreferredRepRange: Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions),
+                HypertrophyAllowedRepRange: Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions)));
         }
         return new CandidateMappingResult(candidates, skipped);
     }
+
+    /// <summary>A range only when both ends are stored and make sense; anything else counts as not stated.</summary>
+    private static TrainingRepetitionRange? Range(int? min, int? max) =>
+        min is >= 1 && max is { } high && high > min && high <= 30 ? new(min.Value, high) : null;
 
     private static bool TryParse<T>(string? value, out T result) where T : struct, Enum =>
         Enum.TryParse(value?.Trim(), ignoreCase: true, out result) && Enum.IsDefined(result)

@@ -18,6 +18,10 @@ namespace Trazo.Training;
 public static class TrainingLoadEstimator
 {
     public const decimal DefaultMaximumChangePercent = 10m;
+    /// <summary>Repetitions to failure (done plus reserve) up to which the one-repetition estimate is used at full weight.</summary>
+    public const decimal ReliableRepetitions = 15m;
+    /// <summary>How far a new block may lower a load when its range asks for more repetitions than were last done.</summary>
+    public const decimal NewRangeMaximumDropPercent = 20m;
     public const decimal DefaultLoadIncrementKg = 2.5m;
     public const decimal LightLoadThresholdKg = 20m;
     public const decimal LightLoadIncrementKg = 1m;
@@ -32,7 +36,8 @@ public static class TrainingLoadEstimator
         int maxRepetitions,
         decimal? targetRir,
         decimal? smallestIncrementKg = null,
-        decimal maximumChangePercent = DefaultMaximumChangePercent)
+        decimal maximumChangePercent = DefaultMaximumChangePercent,
+        decimal? maximumDropPercent = null)
     {
         ArgumentNullException.ThrowIfNull(lastWorkingSets);
         if (minRepetitions < 1 || maxRepetitions < minRepetitions) return null;
@@ -58,17 +63,25 @@ public static class TrainingLoadEstimator
         var e1rm = atLoad.Average(set => EstimateOneRepMax(set.WeightKg!.Value, set.Repetitions!.Value, set.Rir));
         var targetReps = minRepetitions;
         var estimated = LoadForRepetitions(e1rm, targetReps, targetRir ?? 2m);
-        var lower = load * (1 - maximumChangePercent / 100m);
-        var upper = load * (1 + maximumChangePercent / 100m);
+        // The further from failure or the longer the set, the less the estimate is worth: a load only goes up half as far from a
+        // set long enough to be unreliable. Going down is the safe direction and may be allowed further.
+        var longSet = atLoad.Any(set => set.Repetitions!.Value + (set.Rir ?? 0m) > ReliableRepetitions);
+        var rise = longSet ? maximumChangePercent / 2m : maximumChangePercent;
+        var lower = load * (1 - (maximumDropPercent ?? maximumChangePercent) / 100m);
+        var upper = load * (1 + rise / 100m);
         var bounded = Math.Clamp(estimated, lower, upper);
         // An increase is rounded down: rounding to the nearest step could pass the cap and ask for more than the estimate.
         var rounded = bounded > load
             ? Math.Max(load, decimal.Floor(bounded / increment) * increment)
             : Round(bounded, increment);
+        // Halving the rise must not leave a person stuck when the smallest step of the equipment is larger than it: one step is
+        // taken when the estimate asks for it and it stays inside the usual cap.
+        if (longSet && rounded <= load && estimated >= load + increment && load + increment <= load * (1 + maximumChangePercent / 100m))
+            rounded = load + increment;
         var direction = rounded < load ? "reducida" : rounded > load ? "aumentada" : "mantenida";
         return new(rounded,
             $"Carga {direction} respecto a la última ({load:0.##} kg): estimación a partir de {avgReps:0.#} repeticiones " +
-            $"(fórmula de Epley, aproximada; cambio limitado al {maximumChangePercent:0.#} %). Revísala con tu profesional.");
+            $"(fórmula de Epley, aproximada; cambio limitado al {(rounded < load ? maximumDropPercent ?? maximumChangePercent : rise):0.#} %). Revísala con tu profesional.");
     }
 
     public static decimal EstimateOneRepMax(decimal loadKg, int repetitions, decimal? rir) =>

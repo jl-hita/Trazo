@@ -122,9 +122,9 @@ internal static class TrainingExerciseSelection
         {
             if (ImplementClass(candidate) == TrainingImplementClass.Barbell)
                 score += 12;
-            // Between lifts of the same pattern, the one that moves more muscle groups as prime movers is the better
-            // main lift (a deadlift before a Romanian deadlift).
-            score += Math.Min(4, 2 * (candidate.PrimaryMuscleGroups.Count - 1));
+            // Between lifts of the same pattern, the one that trains more muscle groups is the better main lift (a deadlift
+            // before a Romanian deadlift).
+            score += Math.Min(4, 2 * (candidate.Contributions().Count - 1));
         }
 
         return score;

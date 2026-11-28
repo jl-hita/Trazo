@@ -42,7 +42,12 @@ public static class LoadEstimation
         var oneRepMax = sum / weight;
         var reps = (minRepetitions + maxRepetitions) / 2;
         var raw = TrainingLoadEstimator.LoadForRepetitions(oneRepMax, reps, targetRir ?? 2m);
-        var bounded = Math.Clamp(raw, lastLoadKg * (1 - MaximumDropPercent / 100m), lastLoadKg * (1 + MaximumRisePercent / 100m));
+        // Without the reserve the estimate assumes the sets ended at failure, which nobody knows: it is only a floor of what the person
+        // can do. If the last session stayed inside the range or above it, that floor never lowers the load.
+        var latest = sessions.Count == 0 ? [] : sessions[0].Where(s => s.Completed && s.WeightKg == lastLoadKg && s.Repetitions is not null).ToArray();
+        var unknownEffort = latest.Length > 0 && latest.Any(s => s.Rir is null) && latest.All(s => s.Repetitions >= minRepetitions);
+        var lowest = unknownEffort ? lastLoadKg : lastLoadKg * (1 - MaximumDropPercent / 100m);
+        var bounded = Math.Clamp(raw, lowest, lastLoadKg * (1 + MaximumRisePercent / 100m));
         return TrainingLoadEstimator.Round(bounded, lastLoadKg < 20m ? 1m : 2.5m);
     }
 }

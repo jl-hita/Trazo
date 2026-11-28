@@ -43,7 +43,7 @@ public sealed class TrainingMuscleFeedbackMapperTests
         Assert.Equal(new[] { "Biceps", "Lats", "UpperBack" }, exposure.EffectiveMuscles);
 
         var planned = TrainingMuscleFeedbackMapper.CountPlannedEffectiveSets([rowPrescription]);
-        Assert.Equal(3, planned["Biceps"]);
+        Assert.Equal(1.5m, planned["Biceps"]);
         Assert.Equal(3, planned["Lats"]);
         Assert.Equal(3, planned["UpperBack"]);
         Assert.False(planned.ContainsKey("Forearms"));

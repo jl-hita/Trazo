@@ -285,11 +285,20 @@ public sealed class EngineSimulationTests : PlansApiBase
         Assert.True(findings.Count == 0, $"{findings.Count} findings:\n" + string.Join("\n", findings.Take(40)));
     }
 
-    /// <summary>The adaptation half of docs/engine-scorecard.md. Measures only when <c>TRAZO_SCORECARD</c> names a report file.</summary>
+    /// <summary>Criteria recorded as not met in docs/engine-scorecard.md. Empty means every criterion has to pass.</summary>
+    private static readonly string[] KnownAdaptationFailures = ["A5"];
+
+    /// <summary>
+    /// The adaptation half of docs/engine-scorecard.md. It lives hundreds of twelve-week plans (many minutes), so it runs in
+    /// continuous integration (<c>CI=true</c>, in a job of its own) and, elsewhere, when <c>TRAZO_SCORECARD</c> names a report file.
+    /// It fails when a mandatory criterion fails or one recorded as passing stops passing.
+    /// </summary>
     [Fact]
     public async Task AdaptationScorecard()
     {
-        if (Environment.GetEnvironmentVariable("TRAZO_SCORECARD") is not { Length: > 0 } path) return;
+        var path = Environment.GetEnvironmentVariable("TRAZO_SCORECARD");
+        var continuous = string.Equals(Environment.GetEnvironmentVariable("CI"), "true", StringComparison.OrdinalIgnoreCase);
+        if (!continuous && string.IsNullOrEmpty(path)) return;
         Athlete[] extra =
         [
             new("exaggerator", RirBias: 3),
@@ -366,6 +375,9 @@ public sealed class EngineSimulationTests : PlansApiBase
             foreach (var f in group.Take(10)) report.AppendLine($"- {f.Athlete} {f.Plan}: {f.Detail}");
         }
         _output.WriteLine(report.ToString());
-        File.WriteAllText(path + ".adaptation.md", report.ToString());
+        if (path is { Length: > 0 }) File.WriteAllText(path + ".adaptation.md", report.ToString());
+
+        var broken = checks.Where(c => !c.Ok && (c.Mandatory || !KnownAdaptationFailures.Contains(c.Id))).Select(c => $"{c.Id}: {c.Result}").ToList();
+        Assert.True(broken.Count == 0, $"Scorecard regression in {string.Join("; ", broken)}\n{report}");
     }
 }

@@ -1,3 +1,5 @@
+using System.Text.Json;
+using Microsoft.Extensions.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Trazo.Domain.Training;
@@ -44,6 +46,42 @@ public sealed class ExerciseCatalogSeederTests : IDisposable
     {
         Assert.Empty(report.MissingInDatabase);
         Assert.Empty(report.Differences);
+    }
+
+    [Fact]
+    public async Task TheDeploymentArtifactCarriesTheContributionsAndRangesOfEveryExercise()
+    {
+        await SeedAsync();
+        var path = Path.Combine(Path.GetTempPath(), $"trazo-catalog-{Guid.NewGuid():N}", "exercise-catalog.json");
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["ExerciseCatalogArtifact:Path"] = path }).Build();
+        try
+        {
+            using (var db = _fixture.NewContext())
+                await new ExerciseCatalogArtifactExporter(db, configuration, NullLogger<ExerciseCatalogArtifactExporter>.Instance).GenerateAsync();
+
+            using var document = JsonDocument.Parse(await File.ReadAllTextAsync(path));
+            Assert.Equal(2, document.RootElement.GetProperty("schemaVersion").GetInt32());
+            var exercises = document.RootElement.GetProperty("exercises").EnumerateArray().ToList();
+            Assert.Equal(150, exercises.Count);
+            Assert.All(exercises, e =>
+            {
+                var contributions = e.GetProperty("muscleContributions");
+                foreach (var muscle in e.GetProperty("primaryMuscles").EnumerateArray().Concat(e.GetProperty("secondaryMuscles").EnumerateArray()))
+                    Assert.True(contributions.TryGetProperty(muscle.GetString()!, out _), e.GetProperty("id").GetString());
+                var preferred = e.GetProperty("hypertrophyPreferredRepRange");
+                var allowed = e.GetProperty("hypertrophyAllowedRepRange");
+                Assert.True(allowed.GetProperty("min").GetInt32() <= preferred.GetProperty("min").GetInt32() &&
+                    preferred.GetProperty("max").GetInt32() <= allowed.GetProperty("max").GetInt32(), e.GetProperty("id").GetString());
+            });
+            var bench = exercises.Single(e => e.GetProperty("id").GetString() == "bench-press").GetProperty("muscleContributions");
+            Assert.Equal((1m, 0.5m, 0m), (bench.GetProperty("Chest").GetDecimal(), bench.GetProperty("Triceps").GetDecimal(),
+                bench.GetProperty("Deltoids").GetDecimal()));
+        }
+        finally
+        {
+            if (Directory.Exists(Path.GetDirectoryName(path))) Directory.Delete(Path.GetDirectoryName(path)!, true);
+        }
     }
 
     [Fact]

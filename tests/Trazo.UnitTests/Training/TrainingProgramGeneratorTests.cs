@@ -1019,7 +1019,7 @@ public sealed class TrainingProgramGeneratorTests
             generatedMuscles.Select(muscle => (muscle.MuscleGroup, muscle.EstimatedEffectiveSets)),
             manualMuscles.Select(muscle => (muscle.MuscleGroup, muscle.EstimatedEffectiveSets)));
         Assert.Equal(3, manualMuscles.Single(muscle => muscle.MuscleGroup == TrainingMuscleGroup.Chest).EstimatedEffectiveSets);
-        Assert.Equal(3, manualMuscles.Single(muscle => muscle.MuscleGroup == TrainingMuscleGroup.Triceps).EstimatedEffectiveSets);
+        Assert.Equal(1.5m, manualMuscles.Single(muscle => muscle.MuscleGroup == TrainingMuscleGroup.Triceps).EstimatedEffectiveSets);
         Assert.Empty(manual.UnclassifiedExerciseNames);
     }
 

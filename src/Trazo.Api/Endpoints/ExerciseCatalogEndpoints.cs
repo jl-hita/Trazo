@@ -1,3 +1,4 @@
+using Trazo.Training;
 using Trazo.Api.Support;
 using Trazo.Application.Localization;
 using Microsoft.EntityFrameworkCore;
@@ -46,7 +47,11 @@ public static class ExerciseCatalogEndpoints
                 x.Id, x.Source, x.NameEs, x.NameEn, x.DescriptionEs, x.InstructionsEs, x.TipsEs,
                 x.ForceType, x.Mechanic, x.Difficulty, x.Equipment, x.RequiredEquipment, x.BodyPart,
                 x.Met, x.IsUnilateral, x.IsBodyweight, x.MovementPattern, x.PrimaryMuscles,
-                x.SecondaryMuscles, x.MinimumExperience, x.SuitableGoals, x.SelectionPriority, x.AllowedTechniques))
+                x.SecondaryMuscles, x.MinimumExperience, x.SuitableGoals, x.SelectionPriority, x.AllowedTechniques, x.MuscleContributions,
+                x.PreferredMinRepetitions == null || x.PreferredMaxRepetitions == null
+                    ? null : new TrainingRepetitionRange(x.PreferredMinRepetitions.Value, x.PreferredMaxRepetitions.Value),
+                x.AllowedMinRepetitions == null || x.AllowedMaxRepetitions == null
+                    ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value)))
             .ToListAsync(cancellationToken);
 
         return Results.Ok(exercises);
@@ -248,7 +253,12 @@ public static class ExerciseCatalogEndpoints
                 x.MinimumExperience,
                 x.SuitableGoals,
                 x.SelectionPriority,
-                x.AllowedTechniques))
+                x.AllowedTechniques,
+                x.MuscleContributions,
+                x.PreferredMinRepetitions == null || x.PreferredMaxRepetitions == null
+                    ? null : new TrainingRepetitionRange(x.PreferredMinRepetitions.Value, x.PreferredMaxRepetitions.Value),
+                x.AllowedMinRepetitions == null || x.AllowedMaxRepetitions == null
+                    ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value)))
             .SingleOrDefaultAsync(cancellationToken);
 
         return exercise is null ? Results.NotFound() : Results.Ok(exercise);
@@ -303,7 +313,12 @@ public sealed record ExerciseCatalogDetail(
     string[] SuitableGoals,
     int SelectionPriority,
     // The set techniques a manual plan may use on this exercise; empty means straight sets only.
-    string[] AllowedTechniques);
+    string[] AllowedTechniques,
+    // How much one set counts for each muscle; empty when nobody has graded the exercise.
+    IReadOnlyDictionary<string, decimal> MuscleContributions,
+    // Suggestions for hypertrophy, never limits on what a person writes in their own plan. Null when not stated.
+    TrainingRepetitionRange? HypertrophyPreferredRepRange,
+    TrainingRepetitionRange? HypertrophyAllowedRepRange);
 
 public sealed record FilterOption(string Key, string Label, int Count);
 

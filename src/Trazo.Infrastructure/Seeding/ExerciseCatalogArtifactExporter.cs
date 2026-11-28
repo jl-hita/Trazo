@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Trazo.Infrastructure.Persistence;
+using Trazo.Training;
 
 namespace Trazo.Infrastructure.Seeding;
 
@@ -15,7 +16,7 @@ public sealed class ExerciseCatalogArtifactExporter(
     IConfiguration configuration,
     ILogger<ExerciseCatalogArtifactExporter> logger)
 {
-    private const int SchemaVersion = 1;
+    private const int SchemaVersion = 2;
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         WriteIndented = true
@@ -52,7 +53,10 @@ public sealed class ExerciseCatalogArtifactExporter(
         string[] Emphasis,
         string[] LimitationAreas,
         bool MetadataReviewed,
-        string[] AllowedTechniques);
+        string[] AllowedTechniques,
+        IReadOnlyDictionary<string, decimal> MuscleContributions,
+        TrainingRepetitionRange? HypertrophyPreferredRepRange,
+        TrainingRepetitionRange? HypertrophyAllowedRepRange);
 
     private sealed record Artifact(
         int SchemaVersion,
@@ -97,7 +101,12 @@ public sealed class ExerciseCatalogArtifactExporter(
                 x.Emphasis,
                 x.LimitationAreas,
                 x.MetadataReviewed,
-                x.AllowedTechniques))
+                x.AllowedTechniques,
+                x.MuscleContributions,
+                x.PreferredMinRepetitions == null || x.PreferredMaxRepetitions == null
+                    ? null : new TrainingRepetitionRange(x.PreferredMinRepetitions.Value, x.PreferredMaxRepetitions.Value),
+                x.AllowedMinRepetitions == null || x.AllowedMaxRepetitions == null
+                    ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value)))
             .ToListAsync(cancellationToken);
 
         var artifact = new Artifact(

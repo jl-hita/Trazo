@@ -53,7 +53,11 @@ public sealed record TrainingExercisePrescription(
     IReadOnlyList<TrainingMuscleGroup>? EffectiveSecondaryMuscleGroups = null,
     // Absent means straight sets; it is not written then, so prescriptions without a technique are stored as before.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    TrainingTechniquePrescription? Technique = null);
+    TrainingTechniquePrescription? Technique = null,
+    // How much a set counts for each muscle, as the catalog said when the exercise was prescribed. Null in older prescriptions, which
+    // count 1 for the primary muscles and TrainingStimulus.Indirect for the effective secondary ones.
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyDictionary<TrainingMuscleGroup, decimal>? MuscleContributions = null);
 
 /// <summary>Controlled vocabulary for reviewed exercise muscle metadata.</summary>
 public enum TrainingMuscleGroup
@@ -204,34 +208,90 @@ public static class TrainingPrescriptionValidator
 
 
 /// <summary>
-/// Which muscles an exercise really stimulates: its primary muscles plus the secondary ones with a meaningful dynamic
-/// contribution. That decision is reviewed catalog data (<see cref="TrainingExerciseCandidate.EffectiveSecondaryMuscleGroups"/>,
-/// copied into every prescription), never something deduced from the exercise's identifier. A set counts fully or not at all:
-/// it is a planning convention, not a measurement of stimulus.
+/// How much one working set of an exercise counts toward the weekly volume of each muscle: 1 for the primary muscles, a fraction for
+/// the secondary ones with a meaningful dynamic contribution (0.5 in the reviewed catalog) and nothing for incidental or stabilising
+/// work. The values are reviewed catalog data (<see cref="TrainingExerciseCandidate.MuscleContributions"/>, copied into every
+/// prescription), never deduced from an exercise id. They are operative counting coefficients (the "fractional" counting that fitted
+/// dose-response best in Pelland et al. 2026) and not a share of activation, of EMG or of growth. This is the ONLY definition of
+/// effective volume: generation, balancing, adaptation, recovery, learning and statistics all read it.
 /// </summary>
 public static class TrainingStimulus
 {
-    public static IReadOnlySet<TrainingMuscleGroup> Of(
-        IEnumerable<TrainingMuscleGroup> primary, IEnumerable<TrainingMuscleGroup>? effectiveSecondary)
+    /// <summary>A set of an exercise for its primary muscle (a direct set).</summary>
+    public const decimal Direct = 1m;
+    /// <summary>A meaningful secondary muscle when the data does not state its own coefficient (an indirect set).</summary>
+    public const decimal Indirect = 0.5m;
+    /// <summary>The coefficients the catalog admits. A short scale on purpose: finer figures would pretend to a precision nobody has.</summary>
+    public static readonly IReadOnlyList<decimal> Scale = [0m, 0.25m, 0.5m, 0.75m, 1m];
+
+    /// <summary>The muscles that count and by how much; muscles that do not count are absent.</summary>
+    /// <param name="effectiveSecondary">The secondary muscles that count; all that a prescription stored before the coefficients says.</param>
+    /// <param name="stated">The coefficients the exercise states. They win over the two defaults, including a zero.</param>
+    public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Of(
+        IEnumerable<TrainingMuscleGroup> primary, IEnumerable<TrainingMuscleGroup>? effectiveSecondary,
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated = null)
     {
-        var result = primary.ToHashSet();
-        foreach (var muscle in effectiveSecondary ?? [])
-            result.Add(muscle);
+        var result = new Dictionary<TrainingMuscleGroup, decimal>();
+        void Add(TrainingMuscleGroup muscle, decimal fallback)
+        {
+            var value = stated is not null && stated.TryGetValue(muscle, out var own) ? own : fallback;
+            if (value > 0m) result.TryAdd(muscle, Math.Min(Direct, value));
+        }
+        foreach (var muscle in primary) Add(muscle, Direct);
+        foreach (var muscle in effectiveSecondary ?? []) Add(muscle, Indirect);
         return result;
     }
 
+    public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Contributions(this TrainingExercisePrescription exercise) =>
+        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions);
+
+    public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Contributions(this TrainingExerciseCandidate exercise) =>
+        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions);
+
+    /// <summary>What one set counts for a muscle; zero when it does not count.</summary>
+    public static decimal Contribution(this TrainingExercisePrescription exercise, TrainingMuscleGroup muscle) =>
+        exercise.Contributions().GetValueOrDefault(muscle);
+
     public static IReadOnlySet<TrainingMuscleGroup> StimulatedMuscles(this TrainingExercisePrescription exercise) =>
-        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups);
+        exercise.Contributions().Keys.ToHashSet();
 
     public static IReadOnlySet<TrainingMuscleGroup> StimulatedMuscles(this TrainingExerciseCandidate exercise) =>
-        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups);
+        exercise.Contributions().Keys.ToHashSet();
 
-    /// <summary>The same by name, for the parts of the application that measure dose and must agree with what the generator planned.</summary>
-    public static IReadOnlyCollection<string> EffectiveMuscles(IEnumerable<string> primary, IEnumerable<string> effectiveSecondary)
+    /// <summary>Effective sets per muscle of the given exercises.</summary>
+    public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Volume(IEnumerable<TrainingExercisePrescription> exercises)
     {
-        static IEnumerable<TrainingMuscleGroup> Parse(IEnumerable<string> names) =>
+        var volume = new Dictionary<TrainingMuscleGroup, decimal>();
+        foreach (var exercise in exercises)
+            foreach (var (muscle, contribution) in exercise.Contributions())
+                volume[muscle] = volume.GetValueOrDefault(muscle) + exercise.Sets * contribution;
+        return volume;
+    }
+
+    /// <summary>The coefficients by muscle name, for the parts of the application that read the catalog and must agree with the plan.</summary>
+    public static IReadOnlyDictionary<string, decimal> ByName(
+        IEnumerable<string> primary, IEnumerable<string> effectiveSecondary, IReadOnlyDictionary<string, decimal>? stated = null)
+    {
+        static IEnumerable<TrainingMuscleGroup> Names(IEnumerable<string> names) =>
             names.Select(name => Enum.TryParse<TrainingMuscleGroup>(name, out var muscle) ? (TrainingMuscleGroup?)muscle : null)
                 .Where(muscle => muscle is not null).Select(muscle => muscle!.Value);
-        return Of(Parse(primary), Parse(effectiveSecondary)).Select(muscle => muscle.ToString()).ToList();
+        return Of(Names(primary), Names(effectiveSecondary), Parse(stated))
+            .ToDictionary(pair => pair.Key.ToString(), pair => pair.Value, StringComparer.Ordinal);
     }
+
+    /// <summary>Coefficients stored by muscle name, in the engine's vocabulary; unknown names are dropped. Null when there are none.</summary>
+    public static IReadOnlyDictionary<TrainingMuscleGroup, decimal>? Parse(IReadOnlyDictionary<string, decimal>? stated)
+    {
+        if (stated is null) return null;
+        var result = new SortedDictionary<TrainingMuscleGroup, decimal>();
+        foreach (var (name, value) in stated)
+            if (Enum.TryParse<TrainingMuscleGroup>(name, out var muscle) && Enum.IsDefined(muscle)) result[muscle] = value;
+        return result.Count == 0 ? null : result;
+    }
+}
+
+/// <summary>An inclusive range of repetitions.</summary>
+public sealed record TrainingRepetitionRange(int Min, int Max)
+{
+    public bool Contains(TrainingRepetitionRange other) => other.Min >= Min && other.Max <= Max;
 }

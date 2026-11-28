@@ -82,7 +82,7 @@ public sealed class ProgressCalculatorTests
     }
 
     [Fact]
-    public void AMuscleThatReallyWorksCountsEverySet_AsInTheRestOfTheApp()
+    public void AMuscleThatReallyWorksCountsByItsCoefficient_AsInTheRestOfTheApp()
     {
         var log = Guid.NewGuid();
         var view = Build(Set("bench", log, Today, 60m, 8), Set("bench", log, Today, 60m, 8), Set("squat", Guid.NewGuid(), Today.AddDays(-7), 80m, 5));
@@ -91,7 +91,9 @@ public sealed class ProgressCalculatorTests
         var triceps = view.Muscles.Single(m => m.Muscle == "Triceps");
         var quads = view.Muscles.Single(m => m.Muscle == "Quadriceps");
         Assert.Equal(2m, chest.SetsByWeek[^1]);
-        Assert.Equal(2m, triceps.SetsByWeek[^1]);
+        Assert.Equal(1m, triceps.SetsByWeek[^1]);
+        Assert.Equal(0m, triceps.DirectSetsByWeek![^1]);
+        Assert.Equal(2m, chest.DirectSetsByWeek![^1]);
         Assert.Equal(1m, quads.SetsByWeek[^2]);
         Assert.Equal("Chest", view.Muscles[0].Muscle); // ordered by total volume
     }

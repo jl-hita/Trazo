@@ -49,8 +49,8 @@ public static class PriorityDelivery
     {
         var total = new Dictionary<TrainingMuscleGroup, decimal>();
         foreach (var exercise in sessions.SelectMany(s => s))
-            foreach (var muscle in exercise.StimulatedMuscles())
-                total[muscle] = total.GetValueOrDefault(muscle) + exercise.Sets;
+            foreach (var (muscle, contribution) in exercise.Contributions())
+                total[muscle] = total.GetValueOrDefault(muscle) + exercise.Sets * contribution;
         return total;
     }
 }

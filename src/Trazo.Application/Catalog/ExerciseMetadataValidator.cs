@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
+using Trazo.Training;
 
 namespace Trazo.Application.Catalog;
 
@@ -12,7 +14,12 @@ public sealed record ExerciseMetadata(
     // Null means nobody said; an empty list means the exercise is avoided for no area.
     string[]? LimitationAreas = null, bool MetadataReviewed = false,
     // The set techniques the exercise admits; empty or absent means only straight sets.
-    string[]? AllowedTechniques = null);
+    string[]? AllowedTechniques = null,
+    // How much a set counts for each listed muscle. Absent: 1 primary, 0.5 effective secondary, 0 the other secondary ones.
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null,
+    // Both ranges or neither.
+    TrainingRepetitionRange? HypertrophyPreferredRepRange = null,
+    TrainingRepetitionRange? HypertrophyAllowedRepRange = null);
 
 /// <summary>The texts of an exercise in one language.</summary>
 public sealed record ExerciseText(string Name, string Description, string[] Instructions, string[] Tips);
@@ -37,6 +44,7 @@ public static partial class ExerciseMetadataValidator
 {
     public const int MinimumInstructions = 3;
     public const int MaximumListItems = 30;
+    public const int MaximumRepetitions = 30;
 
     public static ExerciseValidation Validate(ExerciseMetadata input)
     {
@@ -100,6 +108,24 @@ public static partial class ExerciseMetadataValidator
         var effective = Many("effectiveSecondaryMuscles", input.EffectiveSecondaryMuscles, ExerciseCatalogVocabulary.Muscles, 0);
         if (effective.Except(secondary, StringComparer.OrdinalIgnoreCase).Any())
             Fail("effectiveSecondaryMuscles", "Only secondary muscles of the exercise can count as a set.");
+        var contributions = Contributions(input, pattern, primary, secondary, effective, Fail);
+        // Stated coefficients decide which secondary muscles count.
+        if (input.MuscleContributions is not null)
+        {
+            var counted = secondary.Where(m => contributions.GetValueOrDefault(m) > 0m).ToArray();
+            if (input.EffectiveSecondaryMuscles is not null && !counted.ToHashSet(StringComparer.Ordinal).SetEquals(effective))
+                Fail("effectiveSecondaryMuscles", "They are the secondary muscles with a contribution above zero.");
+            effective = counted;
+        }
+        var preferredRange = input.HypertrophyPreferredRepRange;
+        var allowedRange = input.HypertrophyAllowedRepRange;
+        if (preferredRange is null != allowedRange is null)
+            Fail(preferredRange is null ? "hypertrophyPreferredRepRange" : "hypertrophyAllowedRepRange", "State both ranges or neither.");
+        foreach (var (field, range) in new[] { ("hypertrophyPreferredRepRange", preferredRange), ("hypertrophyAllowedRepRange", allowedRange) })
+            if (range is not null && (range.Min < 1 || range.Max > MaximumRepetitions || range.Min >= range.Max))
+                Fail(field, $"Use a range from 1 to {MaximumRepetitions} with the minimum below the maximum.");
+        if (preferredRange is not null && allowedRange is not null && !allowedRange.Contains(preferredRange))
+            Fail("hypertrophyPreferredRepRange", "The preferred range lies inside the allowed one.");
         var emphasis = Many("emphasis", input.Emphasis, ExerciseCatalogVocabulary.Emphases, 0);
         if (emphasis.Contains("LateralDeltoid") && !primary.Contains("Deltoids"))
             Fail("emphasis", "A lateral deltoid exercise has the deltoids as a primary muscle.");
@@ -133,9 +159,43 @@ public static partial class ExerciseMetadataValidator
             input.Met, input.IsUnilateral, input.IsBodyweight, pattern, primary, secondary,
             One("minimumExperience", input.MinimumExperience, ExerciseCatalogVocabulary.Experiences),
             Many("suitableGoals", input.SuitableGoals, ExerciseCatalogVocabulary.Goals, 1),
-            equipment, input.SelectionPriority, effective, emphasis, input.LimitationAreas is null ? null : areas, input.MetadataReviewed, techniques);
+            equipment, input.SelectionPriority, effective, emphasis, input.LimitationAreas is null ? null : areas, input.MetadataReviewed, techniques,
+            contributions, preferredRange, allowedRange);
 
         return new ExerciseValidation(clean, errors.ToDictionary(e => e.Key, e => e.Value.ToArray(), StringComparer.Ordinal));
+    }
+
+    /// <summary>The coefficient of every listed muscle, completed with the defaults, and what is wrong with the stated ones.</summary>
+    private static SortedDictionary<string, decimal> Contributions(
+        ExerciseMetadata input, string pattern, string[] primary, string[] secondary, string[] effective, Action<string, string> fail)
+    {
+        const string field = "muscleContributions";
+        var stated = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (muscle, value) in input.MuscleContributions ?? new Dictionary<string, decimal>())
+        {
+            if (!primary.Contains(muscle, StringComparer.OrdinalIgnoreCase) && !secondary.Contains(muscle, StringComparer.OrdinalIgnoreCase))
+                fail(field, $"'{muscle}' is not a muscle of the exercise.");
+            else if (!TrainingStimulus.Scale.Contains(value))
+                fail(field, $"Use one of: {string.Join(", ", TrainingStimulus.Scale.Select(v => v.ToString(CultureInfo.InvariantCulture)))}.");
+            else stated[muscle] = value;
+        }
+        // Cardio work is not counted as hypertrophy sets, so it is the only pattern whose primary muscles may count nothing.
+        var cardio = pattern == "Cardio";
+        var result = new SortedDictionary<string, decimal>(StringComparer.Ordinal);
+        foreach (var muscle in primary)
+        {
+            var value = stated.TryGetValue(muscle, out var own) ? own : TrainingStimulus.Direct;
+            if (value != TrainingStimulus.Direct && !(cardio && value == 0m)) fail(field, $"A primary muscle counts a whole set ({muscle}).");
+            result[muscle] = value;
+        }
+        foreach (var muscle in secondary)
+        {
+            var value = stated.TryGetValue(muscle, out var own) ? own
+                : input.MuscleContributions is null && effective.Contains(muscle) ? TrainingStimulus.Indirect : 0m;
+            if (value >= TrainingStimulus.Direct) fail(field, $"A secondary muscle counts less than a whole set ({muscle}).");
+            result[muscle] = value;
+        }
+        return result;
     }
 
     /// <summary>What a translation lacks to be complete; empty when it can be published.</summary>

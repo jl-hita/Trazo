@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Trazo.Domain.Training;
 
@@ -29,6 +31,14 @@ public sealed class ExerciseCatalogItemConfiguration : IEntityTypeConfiguration<
         builder.Property(x => x.SuitableGoals).HasColumnType("text[]").IsRequired();
         builder.Property(x => x.RequiredEquipment).HasColumnType("text[]").IsRequired();
         builder.Property(x => x.EffectiveSecondaryMuscles).HasColumnType("text[]").IsRequired();
+        builder.Property(x => x.MuscleContributions).HasColumnType("jsonb").IsRequired()
+            .HasConversion(
+                value => JsonSerializer.Serialize(value, (JsonSerializerOptions?)null),
+                stored => JsonSerializer.Deserialize<Dictionary<string, decimal>>(stored, (JsonSerializerOptions?)null) ?? new Dictionary<string, decimal>(),
+                new ValueComparer<Dictionary<string, decimal>>(
+                    (left, right) => left!.Count == right!.Count && !left.Except(right).Any(),
+                    value => value.Aggregate(0, (hash, pair) => hash ^ HashCode.Combine(pair.Key, pair.Value)),
+                    value => new Dictionary<string, decimal>(value)));
         builder.Property(x => x.Emphasis).HasColumnType("text[]").IsRequired();
         builder.Property(x => x.LimitationAreas).HasColumnType("text[]").IsRequired();
         builder.Property(x => x.AllowedTechniques).HasColumnType("text[]").IsRequired();

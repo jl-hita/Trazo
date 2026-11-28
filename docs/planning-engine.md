@@ -960,3 +960,34 @@ to the one estimated (Epley) for the bottom of the range, never more than 10 % u
 If the next exposure falls under the range, one failure takes the load back. Without the reserve written nothing changes.
 Pain, recovery and progression pauses stop it like any other increase. The figures are internal product values.
 
+
+## Engine 0.20.0: fractional volume and repetition ranges per exercise
+
+Why and with what evidence: `docs/exercise-muscle-contributions.md`. This section replaces what earlier sections say about
+how sets are counted, about the repetition ranges of hypertrophy and about the balance and volume-answer rules.
+
+| | Before | Now |
+|---|---|---|
+| A set counts for | each primary and "effective" secondary muscle: 1 | primary 1, effective secondary 0.5, others 0 (`TrainingStimulus`, the only definition: generator, allocator, balancer, quality report, adaptation, recovery, longitudinal observations, statistics) |
+| Weekly ceiling | bound the primary muscles; secondary ones only at 20 | binds every muscle an exercise counts for |
+| Balance proportions | added sets and took sets back | add only under every ceiling; take back only from a surplus over the weekly target |
+| Hypertrophy repetitions | 8-12 / 10-15 / 12-20 by movement pattern | the exercise's preferred range; beginners from 8; strength unchanged |
+| Hinge slot | hamstrings primary | hamstrings counting 0.5 or more |
+| Block load from a long set (more than 15 to failure) | up to +10 % | up to +5 % (or one step within 10 %) |
+| Block with clearly more repetitions | down to -10 % | down to -20 % |
+| Load estimate without reserve | could lower a load that stayed in the range | never lowers it |
+| Without reserve, every set 2+ over the top | three sessions | two sessions |
+| "Increase" shown beside the last performance | after one session at the top | same bar as the progression (two sessions, three without reserve; step of at most 10 %) |
+| Set taken away from the muscle answers | two sessions "not recovered" or "too much" | also needs, in one of them, falling performance or both answers; answers older than 28 days are ignored |
+| Performance over time | compared across repetition ranges | only within the same range |
+| Swap in a generated hypertrophy plan | kept the range | takes the replacement's preferred range when it does not admit the old one |
+| Longitudinal refresh | loaded every workout of the account | the rebuilt periods, the 28 days before and the one workout before that |
+
+Decisions that are product heuristics, not findings: the 20-set weekly and 12-set session ceilings, the muscle targets, both
+proportions, the 50 % share of tired work that marks a session as not recovered (`SessionRecovery`), the corroboration rule
+and every load cap. The volume carried between blocks stays in shadow (`carry-shadow-2`, now in effective sets).
+
+API: `muscleContributions`, `hypertrophyPreferredRepRange` and `hypertrophyAllowedRepRange` in the exercise detail and in the
+admin editor (an editor that omits them keeps the stored ones); `directSetsByWeek` in the progress view; `directSets` and
+`indirectSets` in the rolling load. Stored prescriptions are not rewritten: without coefficients they count 1 and 0.5.
+Statistics of past weeks therefore show fewer sets for arms and other secondary muscles than they used to.

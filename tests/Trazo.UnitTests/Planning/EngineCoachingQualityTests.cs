@@ -328,7 +328,9 @@ public sealed class EngineCoachingQualityTests
         var week = Week(block).SelectMany(session => session).ToList();
         var hamstrings = DirectSets(week, TrainingMuscleGroup.Hamstrings);
         var calves = DirectSets(week, TrainingMuscleGroup.Calves);
-        Assert.True(hamstrings >= 4, $"hamstrings get {hamstrings} direct sets");
+        // A deadlift counts half for the hamstrings: there is direct work besides it, and four effective sets or more in all.
+        var effective = TrainingStimulus.Volume(week).GetValueOrDefault(TrainingMuscleGroup.Hamstrings);
+        Assert.True(hamstrings >= 2 && effective >= 4, $"hamstrings get {hamstrings} direct and {effective} effective sets");
         Assert.True(calves <= hamstrings, $"calves {calves} > hamstrings {hamstrings}");
         Assert.True(calves <= DirectSets(week, TrainingMuscleGroup.Chest), "calves above chest");
         Assert.True(calves <= DirectSets(week, TrainingMuscleGroup.Lats), "calves above lats");

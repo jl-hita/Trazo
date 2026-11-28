@@ -17,6 +17,9 @@ internal static class RealCatalog
         public string[] EffectiveSecondaryMuscles { get; init; } = []; public string[] Emphasis { get; init; } = []; public string[] LimitationAreas { get; init; } = [];
         public bool MetadataReviewed { get; init; }
         public string[]? AllowedTechniques { get; init; }
+        public Dictionary<string, decimal> MuscleContributions { get; init; } = [];
+        public TrainingRepetitionRange? HypertrophyPreferredRepRange { get; init; }
+        public TrainingRepetitionRange? HypertrophyAllowedRepRange { get; init; }
     }
 
     private static IReadOnlyCollection<TrainingExerciseCandidate>? cached;
@@ -34,7 +37,10 @@ internal static class RealCatalog
             BodyPart = "x", MovementPattern = s.MovementPattern, MinimumExperience = s.MinimumExperience, SuitableGoals = s.SuitableGoals,
             PrimaryMuscles = s.PrimaryMuscles, SecondaryMuscles = s.SecondaryMuscles, RequiredEquipment = s.RequiredEquipment,
             SelectionPriority = s.SelectionPriority, IsActive = s.IsActive, SeedVersion = 1, EffectiveSecondaryMuscles = s.EffectiveSecondaryMuscles,
-            Emphasis = s.Emphasis, LimitationAreas = s.LimitationAreas, MetadataReviewed = s.MetadataReviewed, AllowedTechniques = s.AllowedTechniques ?? []
+            Emphasis = s.Emphasis, LimitationAreas = s.LimitationAreas, MetadataReviewed = s.MetadataReviewed, AllowedTechniques = s.AllowedTechniques ?? [],
+            MuscleContributions = s.MuscleContributions,
+            PreferredMinRepetitions = s.HypertrophyPreferredRepRange?.Min, PreferredMaxRepetitions = s.HypertrophyPreferredRepRange?.Max,
+            AllowedMinRepetitions = s.HypertrophyAllowedRepRange?.Min, AllowedMaxRepetitions = s.HypertrophyAllowedRepRange?.Max
         }).Where(i => i.IsActive).ToList();
         return cached = ExerciseCandidateMapper.Map(items).Candidates;
     }

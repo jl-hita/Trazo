@@ -73,7 +73,6 @@ public static class LongitudinalLearning
         var dirtyBySession = heads.Where(h => h.LoggedAt > watermark).Select(h => h.PlannedSessionId).ToHashSet();
 
         var plansWithLogs = heads.Select(h => h.PlanId).Distinct().ToList();
-        List<WorkoutLog>? allLogs = null;
         foreach (var planId in plansWithLogs)
         {
             var sessions = await db.PlannedSessions.AsNoTracking().Where(s => s.PlanId == planId).ToListAsync(ct);
@@ -88,14 +87,15 @@ public static class LongitudinalLearning
             var periods = dirty.Concat(missing).Distinct().OrderBy(p => p).ToList();
             if (periods.Count == 0) continue;
 
-            allLogs ??= await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.UserId == userId).ToListAsync(ct);
+            var observed = sessions.Where(s => periods.Contains(s.WeekNumber)).Select(s => s.Id).ToList();
+            var history = await HistoryForAsync(db, userId, observed, ct);
             var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == planId)
                 .ToDictionaryAsync(m => m.Id, m => (m.Sequence, m.IsDeload), ct);
             var preparation = (await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == planId && m.PhaseType == PreparationPhase.PhaseType)
                 .Select(m => m.Sequence).ToListAsync(ct)).ToHashSet();
             var stimulus = (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.EffectiveSecondaryMuscles }).ToListAsync(ct))
                 .ToDictionary(e => e.Id, e => (IReadOnlyList<string>)e.EffectiveSecondaryMuscles, StringComparer.OrdinalIgnoreCase);
-            var built = MuscleWeekObserver.Build(new ObserverInput(userId, planId, sessions, allLogs, mesocycles, periods, now, preparation, stimulus));
+            var built = MuscleWeekObserver.Build(new ObserverInput(userId, planId, sessions, history, mesocycles, periods, now, preparation, stimulus));
             foreach (var row in built)
             {
                 var existing = stored.FirstOrDefault(o => o.PlanId == row.PlanId && o.Period == row.Period && o.Muscle == row.Muscle);
@@ -108,6 +108,28 @@ public static class LongitudinalLearning
             }
         }
         return stored;
+    }
+
+    /// <summary>
+    /// The workouts that can change what is observed in the given sessions: their own, those of the comparison window before the first of
+    /// them (an older exposure is never compared with), and the one just before that window, which tells a return after an absence from
+    /// a first workout. The cost depends on the periods rebuilt, not on how long the person has been training.
+    /// </summary>
+    private static async Task<List<WorkoutLog>> HistoryForAsync(
+        TrazoDbContext db, Guid userId, IReadOnlyCollection<Guid> sessionIds, CancellationToken ct)
+    {
+        // Instants are compared in memory: the test database cannot order or filter them.
+        var heads = await db.WorkoutLogs.AsNoTracking().Where(l => l.UserId == userId)
+            .Select(l => new { l.Id, l.PlannedSessionId, l.PerformedAt }).ToListAsync(ct);
+        var own = heads.Where(h => sessionIds.Contains(h.PlannedSessionId)).ToList();
+        if (own.Count == 0) return [];
+        var from = own.Min(h => h.PerformedAt).AddDays(-Math.Max(LongitudinalPolicy.ComparableGapDays, LongitudinalPolicy.AbsenceDays) - 1);
+        var to = own.Max(h => h.PerformedAt);
+        var ids = heads.Where(h => h.PerformedAt >= from && h.PerformedAt <= to).Select(h => h.Id).ToHashSet();
+        var before = heads.Where(h => h.PerformedAt < from).OrderByDescending(h => h.PerformedAt).FirstOrDefault();
+        if (before is not null) ids.Add(before.Id);
+        var wanted = ids.ToList();
+        return await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => wanted.Contains(l.Id)).ToListAsync(ct);
     }
 
     private static string Truncate(string text, int max) => text.Length <= max ? text : text[..max];

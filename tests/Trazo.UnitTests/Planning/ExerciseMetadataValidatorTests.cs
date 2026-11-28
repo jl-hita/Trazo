@@ -122,7 +122,9 @@ public sealed class ExerciseMetadataValidatorTests
         SecondaryMuscles = e.SecondaryMuscles, MinimumExperience = e.MinimumExperience, SuitableGoals = e.SuitableGoals,
         RequiredEquipment = e.RequiredEquipment, SelectionPriority = e.SelectionPriority, IsActive = e.IsActive,
         EffectiveSecondaryMuscles = e.EffectiveSecondaryMuscles!, Emphasis = e.Emphasis!, LimitationAreas = e.LimitationAreas!, AllowedTechniques = e.AllowedTechniques!,
-        MetadataReviewed = e.MetadataReviewed
+        MetadataReviewed = e.MetadataReviewed, MuscleContributions = new(e.MuscleContributions!),
+        PreferredMinRepetitions = e.HypertrophyPreferredRepRange!.Min, PreferredMaxRepetitions = e.HypertrophyPreferredRepRange.Max,
+        AllowedMinRepetitions = e.HypertrophyAllowedRepRange!.Min, AllowedMaxRepetitions = e.HypertrophyAllowedRepRange.Max
     };
 
     private static List<ExerciseCatalogTranslation> Translations(ExerciseSeed seed) =>
