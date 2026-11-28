@@ -10,8 +10,8 @@ public sealed class TrainingMuscleFeedbackTests
         string? stimulus = "adequate", string? discomfort = "none", string? pre = "recovered", bool completed = true) =>
         new(new DateOnly(2026, 11, day), id, [muscle], sets, stimulus, discomfort, pre, completed);
 
-    private static readonly Dictionary<string, int> Planned = new() { ["Chest"] = 10 };
-    private static readonly Dictionary<string, int> Ceiling = new() { ["Chest"] = 16 };
+    private static readonly Dictionary<string, decimal> Planned = new() { ["Chest"] = 10 };
+    private static readonly Dictionary<string, decimal> Ceiling = new() { ["Chest"] = 16 };
 
     private static IReadOnlyList<TrainingMuscleFeedbackDecision> Run(params TrainingMuscleFeedbackExposure[] history) =>
         TrainingMuscleFeedbackAdapter.Evaluate(history, Planned, Ceiling);
@@ -39,7 +39,7 @@ public sealed class TrainingMuscleFeedbackTests
         Assert.DoesNotContain(Run(E(2, stimulus: "low", discomfort: "mild"), E(4, stimulus: "low")),
             d => d.Action == TrainingMuscleFeedbackAction.AddSet);
         Assert.Empty(TrainingMuscleFeedbackAdapter.Evaluate(
-            [E(2, stimulus: "low"), E(4, stimulus: "low")], new Dictionary<string, int> { ["Chest"] = 16 }, Ceiling));
+            [E(2, stimulus: "low"), E(4, stimulus: "low")], new Dictionary<string, decimal> { ["Chest"] = 16 }, Ceiling));
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public sealed class TrainingMuscleFeedbackTests
             .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
         var ceilings = planned.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
 
-        Assert.Equal(5, planned["Biceps"]); // 3 reviewed row sets + 2 direct curl sets.
+        Assert.Equal(3.5m, planned["Biceps"]); // half of 3 reviewed row sets + 2 direct curl sets.
 
         var result = TrainingMuscleFeedbackAdapter.Evaluate(
             [
@@ -125,8 +125,8 @@ public sealed class TrainingMuscleFeedbackTests
     [Fact]
     public void ExplicitlyPlannedCoreMuscleCanReceiveBoundedFeedbackDrivenIncrease()
     {
-        var planned = new Dictionary<string, int> { ["Abdominals"] = 2 };
-        var ceilings = new Dictionary<string, int> { ["Abdominals"] = 4 };
+        var planned = new Dictionary<string, decimal> { ["Abdominals"] = 2 };
+        var ceilings = new Dictionary<string, decimal> { ["Abdominals"] = 4 };
         var result = TrainingMuscleFeedbackAdapter.Evaluate(
             [
                 E(2, "ab-wheel", "Abdominals", sets: 2, stimulus: "low"),

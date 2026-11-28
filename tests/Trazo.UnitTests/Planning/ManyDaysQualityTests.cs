@@ -42,8 +42,7 @@ public sealed class ManyDaysQualityTests(ITestOutputHelper output)
                 Assert.All(sessions, s => Assert.Equal(s.Count, s.Select(e => e.ExerciseId).Distinct().Count()));
                 var uses = sessions.SelectMany(s => s).GroupBy(e => e.ExerciseId).ToList();
                 Assert.All(uses, g => Assert.True(g.Count() <= 2, $"{g.Key} {g.Count()} times in a week"));
-                var perMuscle = sessions.SelectMany(s => s).SelectMany(e => e.StimulatedMuscles().Select(m => (m, e.Sets)))
-                    .GroupBy(x => x.m).ToDictionary(g => g.Key, g => g.Sum(x => x.Sets));
+                var perMuscle = TrainingStimulus.Volume(sessions.SelectMany(s => s));
                 Assert.All(perMuscle, p => Assert.True(p.Value <= 22, $"{p.Key} {p.Value}"));
             }
 

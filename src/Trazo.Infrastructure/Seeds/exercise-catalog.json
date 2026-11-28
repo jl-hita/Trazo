@@ -1,7 +1,7 @@
 [
   {
     "id": "ab-wheel-rollout",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Rueda Abdominal",
     "nameEn": "Ab Wheel Rollout",
@@ -55,11 +55,26 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Abdominals": 1,
+      "Deltoids": 0,
+      "Lats": 0,
+      "Obliques": 0,
+      "Serratus": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "arnold-press",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Press Arnold",
     "nameEn": "Arnold Press",
@@ -109,11 +124,24 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "assisted-pull-ups",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Dominadas Asistidas",
     "nameEn": "Assisted Pull-Up",
@@ -167,11 +195,26 @@
     "allowedTechniques": [
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "Biceps": 0.5,
+      "Forearms": 0,
+      "Deltoids": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "ball-leg-curl",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Curl de Piernas con Pelota de Estabilidad",
     "nameEn": "Stability Ball Leg Curl",
@@ -221,11 +264,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Hamstrings": 1,
+      "Calves": 0,
+      "Glutes": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "banded-standing-curl",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Curl de Pierna de Pie con Banda",
     "nameEn": "Banded Standing Leg Curl",
@@ -275,11 +331,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Hamstrings": 1,
+      "Calves": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "band-lat-pulldown",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Jalón con Banda Elástica",
     "nameEn": "Resistance Band Lat Pulldown",
@@ -330,11 +398,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "Biceps": 0.5,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "band-pull-apart",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Band Pull-Apart",
     "nameEn": "Band Pull-Apart",
@@ -383,11 +464,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "UpperBack": 1,
+      "Deltoids": 1,
+      "RotatorCuff": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "band-row",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Remo con Banda Elástica",
     "nameEn": "Resistance Band Row",
@@ -439,11 +533,25 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "UpperBack": 1,
+      "Lats": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "band-shoulder-press",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Press de Hombros con Banda Elástica",
     "nameEn": "Resistance Band Shoulder Press",
@@ -496,11 +604,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "Triceps": 0.5,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "barbell-bulgarian-split-squat",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Sentadilla Búlgara con Barra",
     "nameEn": "Barbell Bulgarian Split Squat",
@@ -549,11 +670,24 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "barbell-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl con Barra",
     "nameEn": "Barbell Curl",
@@ -604,11 +738,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Biceps": 1,
+      "Forearms": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "barbell-glute-bridge",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Puente de Glúteos con Barra",
     "nameEn": "Barbell Glute Bridge",
@@ -655,11 +801,23 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "barbell-row",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Remo con Barra Inclinado",
     "nameEn": "Bent-Over Barbell Row",
@@ -711,11 +869,26 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0,
+      "ErectorSpinae": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "barbell-standing-calf-raise",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Elevación de Gemelos de Pie con Barra",
     "nameEn": "Barbell Standing Calf Raise",
@@ -758,11 +931,22 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "bench-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press de Banca con Barra",
     "nameEn": "Barbell Bench Press",
@@ -814,11 +998,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "bent-knee-inverted-row",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Remo Invertido con Rodillas Flexionadas",
     "nameEn": "Bent-Knee Inverted Row",
@@ -871,11 +1068,25 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "bodyweight-calf-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevación de Gemelos con Peso Corporal",
     "nameEn": "Bodyweight Calf Raise",
@@ -921,11 +1132,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "bodyweight-reverse-lunge",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Zancada Inversa con Peso Corporal",
     "nameEn": "Bodyweight Reverse Lunge",
@@ -970,11 +1192,24 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "bodyweight-squat",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Sentadilla con Peso Corporal",
     "nameEn": "Bodyweight Squat",
@@ -1004,7 +1239,8 @@
     ],
     "secondaryMuscles": [
       "Hamstrings",
-      "ErectorSpinae"
+      "ErectorSpinae",
+      "Adductors"
     ],
     "minimumExperience": "Beginner",
     "suitableGoals": [
@@ -1014,15 +1250,32 @@
     "requiredEquipment": [],
     "selectionPriority": 66,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0,
+      "ErectorSpinae": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "bulgarian-split-squat",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Sentadilla Búlgara",
     "nameEn": "Bulgarian Split Squat",
@@ -1073,11 +1326,24 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-crunch",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Crunch en Polea",
     "nameEn": "Cable Crunch",
@@ -1128,11 +1394,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Abdominals": 1,
+      "Obliques": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl en Polea",
     "nameEn": "Cable Curl",
@@ -1181,11 +1459,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Biceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-external-rotation",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Rotación Externa en Polea",
     "nameEn": "Cable External Rotation",
@@ -1231,11 +1520,23 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "RotatorCuff": 1,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 12,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 10,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-fly",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Aperturas en Polea",
     "nameEn": "Cable Fly",
@@ -1286,11 +1587,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-front-raise",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Elevaciones Frontales en Polea",
     "nameEn": "Cable Front Raise",
@@ -1339,11 +1652,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-lateral-raise",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales en Polea",
     "nameEn": "Cable Lateral Raise",
@@ -1398,11 +1722,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-overhead-tricep-extension",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Extensión de Tríceps sobre la Cabeza en Polea",
     "nameEn": "Cable Overhead Triceps Extension",
@@ -1457,11 +1793,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Triceps": 1,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-pallof-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press Pallof en Polea",
     "nameEn": "Cable Pallof Press",
@@ -1511,11 +1859,26 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Obliques": 1,
+      "Abdominals": 1,
+      "Deltoids": 0,
+      "ErectorSpinae": 0,
+      "Glutes": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "cable-reverse-fly",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Pájaro en Polea",
     "nameEn": "Cable Reverse Fly",
@@ -1569,11 +1932,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "captains-chair-knee-raise",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Elevación de Rodillas en Silla Romana",
     "nameEn": "Captain's Chair Knee Raise",
@@ -1621,11 +1996,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "HipFlexors": 1,
+      "Abdominals": 1,
+      "Obliques": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "chest-press-machine",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press de Pecho en Máquina",
     "nameEn": "Machine Chest Press",
@@ -1679,11 +2067,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "chest-supported-db-row",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Remo con Mancuernas con Apoyo en el Pecho",
     "nameEn": "Chest-Supported Dumbbell Row",
@@ -1735,11 +2136,25 @@
       "DropSet",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "chest-supported-kettlebell-row",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Remo con Pesa Rusa Apoyado en el Pecho",
     "nameEn": "Chest-Supported Kettlebell Row",
@@ -1793,11 +2208,25 @@
       "DropSet",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "chest-supported-machine-row",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Remo en Máquina con Apoyo en el Pecho",
     "nameEn": "Chest-Supported Machine Row",
@@ -1854,11 +2283,25 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "chest-supported-t-bar-row",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Remo en T con Apoyo en el Pecho",
     "nameEn": "Chest-Supported T-Bar Row",
@@ -1910,11 +2353,25 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "chin-ups",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Dominadas en Supinación",
     "nameEn": "Chin-Ups",
@@ -1939,10 +2396,10 @@
     "isBodyweight": true,
     "movementPattern": "VerticalPull",
     "primaryMuscles": [
-      "Biceps",
       "Lats"
     ],
     "secondaryMuscles": [
+      "Biceps",
       "UpperBack"
     ],
     "minimumExperience": "Intermediate",
@@ -1956,7 +2413,9 @@
     ],
     "selectionPriority": 75,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Biceps"
+    ],
     "emphasis": [],
     "limitationAreas": [
       "Elbow"
@@ -1964,11 +2423,24 @@
     "allowedTechniques": [
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "Biceps": 0.5,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 5,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 4,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "close-grip-bench-press",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Press de Banca con Agarre Cerrado",
     "nameEn": "Close-Grip Bench Press",
@@ -2018,11 +2490,24 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Triceps": 1,
+      "Chest": 1,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "db-bench-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press de Banca con Mancuernas",
     "nameEn": "Dumbbell Bench Press",
@@ -2071,11 +2556,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "db-fly",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Aperturas con Mancuernas",
     "nameEn": "Dumbbell Fly",
@@ -2122,11 +2620,23 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "db-squat",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Sentadilla con Mancuernas",
     "nameEn": "Dumbbell Squat",
@@ -2157,7 +2667,8 @@
       "Quadriceps"
     ],
     "secondaryMuscles": [
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Beginner",
     "suitableGoals": [
@@ -2170,15 +2681,31 @@
     ],
     "selectionPriority": 85,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "dead-bug",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Dead Bug",
     "nameEn": "Dead Bug",
@@ -2220,11 +2747,23 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Abdominals": 1,
+      "HipFlexors": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "deadlift",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Peso Muerto con Barra",
     "nameEn": "Barbell Deadlift",
@@ -2250,11 +2789,11 @@
     "isBodyweight": false,
     "movementPattern": "Hinge",
     "primaryMuscles": [
-      "ErectorSpinae",
-      "Glutes",
-      "Hamstrings"
+      "Glutes"
     ],
     "secondaryMuscles": [
+      "ErectorSpinae",
+      "Hamstrings",
       "Quadriceps",
       "UpperBack"
     ],
@@ -2269,17 +2808,35 @@
     ],
     "selectionPriority": 96,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "ErectorSpinae",
+      "Hamstrings"
+    ],
     "emphasis": [],
     "limitationAreas": [
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "ErectorSpinae": 0.5,
+      "Hamstrings": 0.5,
+      "Quadriceps": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "deficit-deadlift",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Peso Muerto con Déficit",
     "nameEn": "Deficit Deadlift",
@@ -2304,11 +2861,11 @@
     "isBodyweight": false,
     "movementPattern": "Hinge",
     "primaryMuscles": [
-      "ErectorSpinae",
-      "Glutes",
-      "Hamstrings"
+      "Glutes"
     ],
     "secondaryMuscles": [
+      "ErectorSpinae",
+      "Hamstrings",
       "Quadriceps",
       "UpperBack"
     ],
@@ -2322,17 +2879,35 @@
     ],
     "selectionPriority": 60,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "ErectorSpinae",
+      "Hamstrings"
+    ],
     "emphasis": [],
     "limitationAreas": [
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "ErectorSpinae": 0.5,
+      "Hamstrings": 0.5,
+      "Quadriceps": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "dragon-flag",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Dragon Flag",
     "nameEn": "Dragon Flag",
@@ -2382,11 +2957,25 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Abdominals": 1,
+      "Obliques": 0,
+      "HipFlexors": 0,
+      "Lats": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 4,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 3,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-bent-over-row",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Remo Inclinado con Mancuernas",
     "nameEn": "Bent-Over Dumbbell Row",
@@ -2438,11 +3027,25 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-curl",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Curl con Mancuernas",
     "nameEn": "Dumbbell Curl",
@@ -2491,11 +3094,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Biceps": 1,
+      "Forearms": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-farmers-walk",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Paseo del Granjero con Mancuernas",
     "nameEn": "Dumbbell Farmer's Walk",
@@ -2522,10 +3137,10 @@
     "isBodyweight": false,
     "movementPattern": "Core",
     "primaryMuscles": [
-      "Forearms",
-      "UpperBack"
+      "Forearms"
     ],
     "secondaryMuscles": [
+      "UpperBack",
       "Glutes",
       "Obliques",
       "Quadriceps",
@@ -2541,15 +3156,33 @@
     ],
     "selectionPriority": 62,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "UpperBack"
+    ],
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Forearms": 1,
+      "UpperBack": 0.5,
+      "Glutes": 0,
+      "Obliques": 0,
+      "Quadriceps": 0,
+      "Abdominals": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-front-raise",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Elevaciones Frontales con Mancuernas",
     "nameEn": "Dumbbell Front Raise",
@@ -2598,11 +3231,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-reverse-fly",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Pájaro con Mancuernas",
     "nameEn": "Dumbbell Reverse Fly",
@@ -2656,11 +3300,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-romanian-deadlift",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Peso Muerto Rumano con Mancuernas",
     "nameEn": "Dumbbell Romanian Deadlift",
@@ -2712,11 +3368,25 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Hamstrings": 1,
+      "ErectorSpinae": 0,
+      "Forearms": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-shoulder-press",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Press de Hombros con Mancuernas",
     "nameEn": "Dumbbell Shoulder Press",
@@ -2769,11 +3439,24 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-shrug",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Encogimientos con Mancuernas",
     "nameEn": "Dumbbell Shrug",
@@ -2822,11 +3505,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "UpperBack": 1,
+      "Forearms": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "dumbbell-single-leg-calf-raise",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Elevación de Gemelo a una Pierna con Mancuerna",
     "nameEn": "Dumbbell Single-Leg Calf Raise",
@@ -2873,11 +3568,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "elevated-pike-push-up",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pica con Manos Elevadas",
     "nameEn": "Elevated Pike Push-Up",
@@ -2927,11 +3633,24 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "Triceps": 0.5,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "face-pull",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Face Pull en Polea",
     "nameEn": "Cable Face Pull",
@@ -2981,11 +3700,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "front-squat",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Sentadilla Frontal",
     "nameEn": "Front Squat",
@@ -3015,7 +3746,8 @@
     ],
     "secondaryMuscles": [
       "ErectorSpinae",
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Intermediate",
     "suitableGoals": [
@@ -3029,18 +3761,35 @@
     ],
     "selectionPriority": 85,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [
       "LowerBack",
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "ErectorSpinae": 0,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "glute-bridge",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Puente de Glúteos",
     "nameEn": "Glute Bridge",
@@ -3084,11 +3833,23 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "goblet-squat",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Sentadilla Goblet",
     "nameEn": "Goblet Squat",
@@ -3117,7 +3878,8 @@
       "Quadriceps"
     ],
     "secondaryMuscles": [
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Beginner",
     "suitableGoals": [
@@ -3130,15 +3892,31 @@
     ],
     "selectionPriority": 96,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "good-morning",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Buenos Días con Barra",
     "nameEn": "Good Morning",
@@ -3186,11 +3964,24 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Hamstrings": 1,
+      "ErectorSpinae": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "hack-squat",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Hack Squat",
     "nameEn": "Hack Squat",
@@ -3223,7 +4014,8 @@
     ],
     "secondaryMuscles": [
       "Calves",
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Beginner",
     "suitableGoals": [
@@ -3236,17 +4028,34 @@
     ],
     "selectionPriority": 96,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [
       "DropSet"
     ],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Calves": 0,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "hammer-curl",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Curl de Martillo con Mancuernas",
     "nameEn": "Dumbbell Hammer Curl",
@@ -3296,11 +4105,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Biceps": 1,
+      "Forearms": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "handstand-push-up",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pino",
     "nameEn": "Handstand Push-Up",
@@ -3348,11 +4169,24 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "Triceps": 0.5,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 5,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 4,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "hanging-knee-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevación de Rodillas Colgado",
     "nameEn": "Hanging Knee Raise",
@@ -3403,11 +4237,25 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "HipFlexors": 1,
+      "Abdominals": 1,
+      "Forearms": 0,
+      "Obliques": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "hanging-leg-raise",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Elevación de Piernas Colgado",
     "nameEn": "Hanging Leg Raise",
@@ -3456,11 +4304,25 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "HipFlexors": 1,
+      "Abdominals": 1,
+      "Forearms": 0,
+      "Obliques": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "hex-bar-deadlift",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Peso Muerto con Barra Hexagonal",
     "nameEn": "Hex Bar Deadlift",
@@ -3489,10 +4351,10 @@
     "movementPattern": "Hinge",
     "primaryMuscles": [
       "Glutes",
-      "Quadriceps",
-      "Hamstrings"
+      "Quadriceps"
     ],
     "secondaryMuscles": [
+      "Hamstrings",
       "ErectorSpinae",
       "Forearms",
       "UpperBack"
@@ -3508,17 +4370,35 @@
     ],
     "selectionPriority": 96,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Hamstrings"
+    ],
     "emphasis": [],
     "limitationAreas": [
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0.5,
+      "ErectorSpinae": 0,
+      "Forearms": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "hip-abduction",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Abducción de Cadera en Máquina",
     "nameEn": "Machine Hip Abduction",
@@ -3568,11 +4448,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Abductors": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "hip-adduction",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Aducción de Cadera en Máquina",
     "nameEn": "Machine Hip Adduction",
@@ -3622,11 +4514,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Adductors": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "hip-thrust",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Hip Thrust con Barra",
     "nameEn": "Barbell Hip Thrust",
@@ -3674,11 +4577,23 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "horizontal-leg-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Prensa de Piernas Horizontal",
     "nameEn": "Horizontal Leg Press",
@@ -3707,7 +4622,8 @@
       "Quadriceps"
     ],
     "secondaryMuscles": [
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Beginner",
     "suitableGoals": [
@@ -3720,18 +4636,34 @@
     ],
     "selectionPriority": 96,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [
       "DropSet",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "incline-bench-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press en Banco Inclinado con Barra",
     "nameEn": "Incline Barbell Bench Press",
@@ -3783,11 +4715,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "incline-bench-y-raise",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Elevaciones en Y en Banco Inclinado",
     "nameEn": "Incline Bench Y-Raise",
@@ -3834,11 +4779,23 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "UpperBack": 1,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "incline-db-curl",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Curl con Mancuernas en Banco Inclinado",
     "nameEn": "Incline Dumbbell Curl",
@@ -3890,11 +4847,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Biceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "incline-db-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press con Mancuernas en Banco Inclinado",
     "nameEn": "Incline Dumbbell Press",
@@ -3944,11 +4912,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "incline-push-ups",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Flexiones Inclinadas",
     "nameEn": "Incline Push-Up",
@@ -4003,11 +4984,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "inverted-row",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Remo Invertido",
     "nameEn": "Inverted Row",
@@ -4064,11 +5058,26 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0,
+      "Abdominals": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "kettlebell-tibialis-raise",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Elevación de Tibial con Pesa Rusa",
     "nameEn": "Kettlebell Tibialis Raise",
@@ -4114,11 +5123,22 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "TibialisAnterior": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "kneeling-cable-row",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Remo en Polea Arrodillado",
     "nameEn": "Kneeling Cable Row",
@@ -4173,11 +5193,25 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "knee-push-ups",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Flexiones con Rodillas Apoyadas",
     "nameEn": "Knee Push-Up",
@@ -4232,11 +5266,25 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Abdominals": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "lateral-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales con Mancuernas",
     "nameEn": "Dumbbell Lateral Raise",
@@ -4287,11 +5335,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "lat-pulldown",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Jalón al Pecho",
     "nameEn": "Lat Pulldown",
@@ -4347,11 +5406,25 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "leg-curl",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Curl de Piernas Tumbado",
     "nameEn": "Lying Leg Curl",
@@ -4402,11 +5475,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Hamstrings": 1,
+      "Calves": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "leg-extension",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Extensión de Piernas",
     "nameEn": "Leg Extension",
@@ -4455,11 +5540,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Quadriceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "leg-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Prensa de Piernas",
     "nameEn": "Leg Press",
@@ -4490,7 +5586,8 @@
       "Quadriceps"
     ],
     "secondaryMuscles": [
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Beginner",
     "suitableGoals": [
@@ -4503,18 +5600,34 @@
     ],
     "selectionPriority": 96,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [
       "DropSet",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "leg-press-calf-raise",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Elevación de Gemelos en Prensa",
     "nameEn": "Leg Press Calf Raise",
@@ -4561,11 +5674,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "lying-leg-raise",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Elevación de Piernas Tumbado",
     "nameEn": "Lying Leg Raise",
@@ -4608,11 +5732,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Abdominals": 1,
+      "HipFlexors": 1,
+      "Obliques": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "machine-back-extension",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Extensión de Espalda en Máquina",
     "nameEn": "Machine Back Extension",
@@ -4661,11 +5798,24 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "ErectorSpinae": 1,
+      "Glutes": 0,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "machine-bicep-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl de Bíceps en Máquina",
     "nameEn": "Machine Biceps Curl",
@@ -4714,11 +5864,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Biceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "machine-calf-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevación de Gemelos en Máquina",
     "nameEn": "Machine Calf Raise",
@@ -4768,11 +5929,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "machine-chest-fly",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Aperturas en Máquina",
     "nameEn": "Machine Chest Fly",
@@ -4825,11 +5997,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Serratus": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "machine-reverse-fly",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Pájaro en Máquina",
     "nameEn": "Machine Reverse Fly",
@@ -4883,11 +6068,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "machine-seated-crunch",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Crunch en Máquina Sentado",
     "nameEn": "Machine Seated Crunch",
@@ -4939,11 +6136,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Abdominals": 1,
+      "Obliques": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "machine-shoulder-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press de Hombros en Máquina",
     "nameEn": "Machine Shoulder Press",
@@ -4999,11 +6208,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "negative-pull-up",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Dominadas Negativas",
     "nameEn": "Negative Pull-Up",
@@ -5051,11 +6273,25 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 3,
+      "max": 8
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 3,
+      "max": 12
+    },
     "metadataReviewed": true
   },
   {
     "id": "nordic-hamstring-curl",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Curl Nórdico de Isquiotibiales",
     "nameEn": "Nordic Hamstring Curl",
@@ -5103,11 +6339,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Hamstrings": 1,
+      "Calves": 0,
+      "Glutes": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 5,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 4,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "ohp",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press Militar con Barra",
     "nameEn": "Barbell Overhead Press",
@@ -5160,11 +6409,24 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "one-arm-seated-cable-row",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Remo Unilateral Sentado en Polea",
     "nameEn": "One-Arm Seated Cable Row",
@@ -5220,11 +6482,25 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "overhead-tricep-extension",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Extensión de Tríceps sobre la Cabeza con Mancuerna",
     "nameEn": "Dumbbell Overhead Triceps Extension",
@@ -5276,11 +6552,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Triceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "parallel-bar-dips",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Fondos en Paralelas",
     "nameEn": "Parallel Bar Dips",
@@ -5331,11 +6618,24 @@
     "allowedTechniques": [
       "RestPause"
     ],
+    "muscleContributions": {
+      "Chest": 1,
+      "Triceps": 1,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 5,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 4,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "paused-bench-press",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Press de Banca con Pausa",
     "nameEn": "Paused Bench Press",
@@ -5384,11 +6684,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "pause-squat",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Sentadilla con Pausa",
     "nameEn": "Pause Squat",
@@ -5418,7 +6731,8 @@
     ],
     "secondaryMuscles": [
       "ErectorSpinae",
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Advanced",
     "suitableGoals": [
@@ -5431,17 +6745,34 @@
     ],
     "selectionPriority": 60,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "ErectorSpinae": 0,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "pec-deck",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Pec Deck",
     "nameEn": "Pec Deck",
@@ -5494,11 +6825,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Serratus": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "pendlay-row",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Remo Pendlay",
     "nameEn": "Pendlay Row",
@@ -5549,11 +6893,26 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "ErectorSpinae": 0,
+      "Forearms": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "pike-push-up",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pica",
     "nameEn": "Pike Push-Up",
@@ -5602,11 +6961,24 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "Triceps": 0.5,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "pistol-squat",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Sentadilla a una Pierna (Pistol)",
     "nameEn": "Pistol Squat",
@@ -5653,11 +7025,25 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0,
+      "Abdominals": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 5,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 4,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "plank",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Plancha Frontal",
     "nameEn": "Plank",
@@ -5702,11 +7088,26 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Abdominals": 1,
+      "Obliques": 0,
+      "ErectorSpinae": 0,
+      "Glutes": 0,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "plate-loaded-glute-drive",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Hip Thrust en Máquina de Discos",
     "nameEn": "Plate-Loaded Glute Drive",
@@ -5754,11 +7155,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Hamstrings": 0,
+      "Quadriceps": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "preacher-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl en Banco Scott",
     "nameEn": "Preacher Curl",
@@ -5809,11 +7223,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Biceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "pull-up",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Dominadas",
     "nameEn": "Pull-Up",
@@ -5864,11 +7289,25 @@
     "allowedTechniques": [
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 5,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 4,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "push-press",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Push Press",
     "nameEn": "Push Press",
@@ -5920,11 +7359,25 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "Triceps": 0.5,
+      "Quadriceps": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "push-up",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Flexiones",
     "nameEn": "Push-Up",
@@ -5977,11 +7430,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "rack-pull",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Peso Muerto desde Rack",
     "nameEn": "Rack Pull",
@@ -6006,11 +7472,11 @@
     "isBodyweight": false,
     "movementPattern": "Hinge",
     "primaryMuscles": [
-      "UpperBack",
-      "Glutes",
-      "ErectorSpinae"
+      "Glutes"
     ],
     "secondaryMuscles": [
+      "UpperBack",
+      "ErectorSpinae",
       "Hamstrings",
       "Forearms",
       "Lats"
@@ -6027,18 +7493,35 @@
     "selectionPriority": 80,
     "isActive": true,
     "effectiveSecondaryMuscles": [
-      "Hamstrings"
+      "UpperBack",
+      "ErectorSpinae"
     ],
     "emphasis": [],
     "limitationAreas": [
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "UpperBack": 0.5,
+      "ErectorSpinae": 0.5,
+      "Hamstrings": 0,
+      "Forearms": 0,
+      "Lats": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "reverse-lunge",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Zancada Inversa con Mancuernas",
     "nameEn": "Reverse Lunge",
@@ -6087,11 +7570,24 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "reverse-nordic-curl",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Curl Nórdico Inverso",
     "nameEn": "Reverse Nordic Curl",
@@ -6139,11 +7635,24 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Quadriceps": 1,
+      "HipFlexors": 0,
+      "Abdominals": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "romanian-deadlift",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Peso Muerto Rumano",
     "nameEn": "Romanian Deadlift",
@@ -6193,11 +7702,24 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Hamstrings": 1,
+      "ErectorSpinae": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "rowing-machine",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Máquina de Remo",
     "nameEn": "Rowing Machine",
@@ -6248,11 +7770,28 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 0,
+      "Quadriceps": 0,
+      "Biceps": 0,
+      "ErectorSpinae": 0,
+      "Glutes": 0,
+      "Hamstrings": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "seated-barbell-overhead-press",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Press Militar Sentado con Barra",
     "nameEn": "Seated Barbell Overhead Press",
@@ -6303,11 +7842,24 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "seated-cable-row",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Remo Sentado en Polea",
     "nameEn": "Seated Cable Row",
@@ -6365,11 +7917,26 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "ErectorSpinae": 0,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "seated-calf-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevación de Gemelos Sentado en Máquina",
     "nameEn": "Seated Calf Raise",
@@ -6417,11 +7984,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "seated-dumbbell-calf-raise",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Elevación de Gemelos Sentado con Mancuernas",
     "nameEn": "Seated Dumbbell Calf Raise",
@@ -6469,11 +8047,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "seated-dumbbell-lateral-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales Sentado con Mancuernas",
     "nameEn": "Seated Dumbbell Lateral Raise",
@@ -6530,11 +8119,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "seated-leg-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl de Piernas Sentado",
     "nameEn": "Seated Leg Curl",
@@ -6585,11 +8186,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Hamstrings": 1,
+      "Calves": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "shrug",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Encogimientos con Barra",
     "nameEn": "Barbell Shrug",
@@ -6638,11 +8251,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "UpperBack": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "side-lying-hip-abduction",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Abducción de Cadera Tumbado de Lado",
     "nameEn": "Side-Lying Hip Abduction",
@@ -6688,11 +8312,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Abductors": 1,
+      "Glutes": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "side-lying-hip-adduction",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Aducción de Cadera Tumbado de Lado",
     "nameEn": "Side-Lying Hip Adduction",
@@ -6739,11 +8375,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Adductors": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "side-plank",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Plancha Lateral",
     "nameEn": "Side Plank",
@@ -6788,11 +8435,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Obliques": 1,
+      "Abdominals": 1,
+      "Glutes": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "single-arm-db-row",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Remo con Mancuerna a un Brazo",
     "nameEn": "Single-Arm Dumbbell Row",
@@ -6844,11 +8504,25 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "single-arm-plate-loaded-lateral-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales a un Brazo en Máquina de Discos",
     "nameEn": "Single-Arm Plate-Loaded Lateral Raise",
@@ -6903,11 +8577,23 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "single-leg-glute-bridge",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Puente de Glúteos a una Pierna",
     "nameEn": "Single-Leg Glute Bridge",
@@ -6949,11 +8635,23 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "skull-crusher",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Skull Crusher",
     "nameEn": "Skull Crusher",
@@ -6998,11 +8696,22 @@
       "Elbow"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Triceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "smith-machine-bench-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press de Banca en Máquina Smith",
     "nameEn": "Smith Machine Bench Press",
@@ -7054,11 +8763,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "smith-machine-calf-raise",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Elevación de Gemelos en Máquina Smith",
     "nameEn": "Smith Machine Calf Raise",
@@ -7104,11 +8826,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "smith-machine-incline-bench-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press Inclinado en Máquina Smith",
     "nameEn": "Smith Machine Incline Bench Press",
@@ -7160,11 +8893,24 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Deltoids": 0,
+      "Triceps": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "smith-machine-squat",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Sentadilla en Máquina Smith",
     "nameEn": "Smith Machine Squat",
@@ -7194,7 +8940,8 @@
       "Quadriceps"
     ],
     "secondaryMuscles": [
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Beginner",
     "suitableGoals": [
@@ -7207,15 +8954,31 @@
     ],
     "selectionPriority": 85,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "squat",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Sentadilla Trasera con Barra",
     "nameEn": "Barbell Back Squat",
@@ -7246,7 +9009,8 @@
     ],
     "secondaryMuscles": [
       "ErectorSpinae",
-      "Hamstrings"
+      "Hamstrings",
+      "Adductors"
     ],
     "minimumExperience": "Intermediate",
     "suitableGoals": [
@@ -7260,17 +9024,34 @@
     ],
     "selectionPriority": 85,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "ErectorSpinae": 0,
+      "Hamstrings": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "standing-ab-wheel-rollout",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Rueda Abdominal de Pie",
     "nameEn": "Standing Ab Wheel Rollout",
@@ -7322,11 +9103,26 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Abdominals": 1,
+      "Deltoids": 0,
+      "Lats": 0,
+      "Obliques": 0,
+      "Serratus": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "standing-calf-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevación de Talones de Pie",
     "nameEn": "Standing Calf Raise",
@@ -7374,11 +9170,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Calves": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "standing-hip-abduction",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Abducción de Cadera de Pie",
     "nameEn": "Standing Hip Abduction",
@@ -7428,11 +9235,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Abductors": 1,
+      "Glutes": 1,
+      "ErectorSpinae": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "step-ups",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Subidas al Escalón",
     "nameEn": "Step-Up",
@@ -7484,11 +9304,25 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Calves": 0,
+      "Hamstrings": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "straight-arm-pulldown",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Jalón con Brazos Rectos",
     "nameEn": "Straight-Arm Pulldown",
@@ -7540,11 +9374,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "Deltoids": 0,
+      "Triceps": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "sumo-deadlift",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Peso Muerto Sumo",
     "nameEn": "Sumo Deadlift",
@@ -7595,11 +9442,28 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "Adductors": 1,
+      "Hamstrings": 0,
+      "ErectorSpinae": 0,
+      "UpperBack": 0,
+      "Forearms": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "t-bar-row",
-    "version": 3,
+    "version": 4,
     "source": "repdb-free",
     "nameEs": "Remo en T",
     "nameEn": "T-Bar Row",
@@ -7655,11 +9519,25 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 1,
+      "UpperBack": 1,
+      "Biceps": 0.5,
+      "ErectorSpinae": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "tricep-pushdown",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Extensión de Tríceps en Polea",
     "nameEn": "Cable Triceps Pushdown",
@@ -7707,11 +9585,22 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Triceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 30
+    },
     "metadataReviewed": true
   },
   {
     "id": "trx-hamstring-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl de Isquiotibiales con TRX",
     "nameEn": "TRX Hamstring Curl",
@@ -7762,11 +9651,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Hamstrings": 1,
+      "Calves": 0,
+      "Glutes": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 25
+    },
     "metadataReviewed": true
   },
   {
     "id": "v-bar-lat-pulldown",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Jalón al Pecho con Barra en V",
     "nameEn": "V-Bar Lat Pulldown",
@@ -7820,11 +9722,24 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "Lats": 1,
+      "Biceps": 0.5,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "walking-lunge",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Zancada Caminando con Mancuernas",
     "nameEn": "Dumbbell Walking Lunge",
@@ -7873,11 +9788,25 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Quadriceps": 1,
+      "Glutes": 1,
+      "Hamstrings": 0,
+      "Calves": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "weighted-dip",
-    "version": 3,
+    "version": 4,
     "source": "trazo-curated",
     "nameEs": "Fondos con Lastre",
     "nameEn": "Weighted Dip",
@@ -7927,11 +9856,24 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Chest": 1,
+      "Triceps": 1,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 5,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 4,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "weighted-pull-up",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Dominadas con Lastre",
     "nameEn": "Weighted Pull-Up",
@@ -7982,11 +9924,25 @@
       "Elbow"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Lats": 1,
+      "Biceps": 0.5,
+      "Deltoids": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 5,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 4,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "wide-grip-seated-cable-row",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Remo Sentado en Polea con Agarre Ancho",
     "nameEn": "Wide-Grip Seated Cable Row",
@@ -8041,11 +9997,25 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleContributions": {
+      "UpperBack": 1,
+      "Lats": 0.5,
+      "Biceps": 0.5,
+      "Deltoids": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 12
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 20
+    },
     "metadataReviewed": true
   },
   {
     "id": "zercher-squat",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Sentadilla Zercher",
     "nameEn": "Zercher Squat",
@@ -8075,7 +10045,8 @@
     ],
     "secondaryMuscles": [
       "ErectorSpinae",
-      "Abdominals"
+      "Abdominals",
+      "Adductors"
     ],
     "minimumExperience": "Advanced",
     "suitableGoals": [
@@ -8087,7 +10058,9 @@
     ],
     "selectionPriority": 60,
     "isActive": true,
-    "effectiveSecondaryMuscles": [],
+    "effectiveSecondaryMuscles": [
+      "Adductors"
+    ],
     "emphasis": [],
     "limitationAreas": [
       "Elbow",
@@ -8095,11 +10068,26 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Glutes": 1,
+      "Quadriceps": 1,
+      "ErectorSpinae": 0,
+      "Abdominals": 0,
+      "Adductors": 0.5
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   },
   {
     "id": "z-press",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Z Press",
     "nameEn": "Z Press",
@@ -8150,6 +10138,20 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleContributions": {
+      "Deltoids": 1,
+      "Triceps": 0.5,
+      "Abdominals": 0,
+      "UpperBack": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 6,
+      "max": 10
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 5,
+      "max": 15
+    },
     "metadataReviewed": true
   }
 ]

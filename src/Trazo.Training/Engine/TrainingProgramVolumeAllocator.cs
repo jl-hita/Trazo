@@ -1,9 +1,8 @@
 namespace Trazo.Training;
 
 /// <summary>
-/// Allocates weekly working sets using an exercise-specific audit of meaningful muscle stimulus.
-/// A set counts fully for each muscle that receives a relevant hypertrophic stimulus; incidental
-/// stabilizers and insufficient secondary contributions are excluded.
+/// Allocates weekly working sets toward effective-volume targets. A set counts for each muscle by the exercise's coefficient
+/// (see <see cref="TrainingStimulus"/>): fully for primary muscles, partly for meaningful secondary ones, not at all for incidental ones.
 /// </summary>
 public static class TrainingProgramVolumeAllocator
 {
@@ -130,10 +129,9 @@ public static class TrainingProgramVolumeAllocator
                         var score = DeficitScore(exercise, primaryVolume, applicableTargets, goal, experience, preferences, step);
                         if (score <= 0m)
                             continue;
+                        var sessionVolume = TrainingStimulus.Volume(session.Exercises);
                         var localPrimaryVolume = exercise.StimulatedMuscles()
-                            .Select(muscle => session.Exercises
-                                .Where(item => item.StimulatedMuscles().Contains(muscle))
-                                .Sum(item => (decimal)item.Sets))
+                            .Select(muscle => sessionVolume.GetValueOrDefault(muscle))
                             .DefaultIfEmpty(0m)
                             .Average();
                         // The main lift of a strength session takes the weekly volume first, then the other compound
@@ -192,14 +190,7 @@ public static class TrainingProgramVolumeAllocator
                                 .Where(applicableTargets.ContainsKey)
                                 .ToArray();
                             if (tracked.Length == 0 ||
-                                IsAtCeiling(exercise, primaryVolume, applicableTargets, goal, experience, preferences, addedSets: step, step: step))
-                                continue;
-                            // This extra volume is optional, so in hypertrophy (where arms carry a full target) it
-                            // also stops at the ceiling of the synergists: more pressing must not push the triceps
-                            // beyond their range just because there is time left.
-                            if (goal == TrainingGoal.Hypertrophy && tracked.Any(muscle =>
-                                    primaryVolume.GetValueOrDefault(muscle) + step >
-                                    applicableTargets[muscle] + GetUpperHeadroom(goal, experience, preferences, muscle, applicableTargets[muscle])))
+                                IsAtCeiling(exercise, primaryVolume, applicableTargets, goal, experience, preferences, step))
                                 continue;
                             // The main lifts of a strength plan first; then the least used session and, inside it,
                             // the exercise with fewer sets, then the session order.
@@ -259,10 +250,11 @@ public static class TrainingProgramVolumeAllocator
     public const int MaximumSessionSetsPerMuscle = 12;
 
     /// <summary>Whether one more set of the exercise would take a muscle past what one session should give it.</summary>
-    internal static bool ExceedsSessionDose(TrainingSessionPrescription session, TrainingExercisePrescription exercise) =>
-        exercise.StimulatedMuscles().Any(muscle =>
-            session.Exercises.Where(item => item.StimulatedMuscles().Contains(muscle)).Sum(item => item.Sets) + 1 >
-            MaximumSessionSetsPerMuscle);
+    internal static bool ExceedsSessionDose(TrainingSessionPrescription session, TrainingExercisePrescription exercise)
+    {
+        var volume = TrainingStimulus.Volume(session.Exercises);
+        return exercise.Contributions().Any(pair => volume.GetValueOrDefault(pair.Key) + pair.Value > MaximumSessionSetsPerMuscle);
+    }
 
     /// <summary>
     /// Shared per-exercise working-set ceiling for generation and feedback-based volume increases.
@@ -280,21 +272,14 @@ public static class TrainingProgramVolumeAllocator
             ? MaximumSetsForStrengthPrimaryLift
             : GetMaximumSetsPerExercise(goal);
 
+    /// <summary>Effective sets per muscle: direct plus indirect work, each by its coefficient.</summary>
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> CalculateEffectiveVolume(
-        IEnumerable<TrainingSessionPrescription> sessions)
-    {
-        var volume = new Dictionary<TrainingMuscleGroup, decimal>();
-        foreach (var exercise in sessions.SelectMany(x => x.Exercises))
-        {
-            foreach (var muscle in exercise.StimulatedMuscles())
-                volume[muscle] = volume.GetValueOrDefault(muscle) + exercise.Sets;
-        }
-        return volume;
-    }
+        IEnumerable<TrainingSessionPrescription> sessions) =>
+        TrainingStimulus.Volume(sessions.SelectMany(x => x.Exercises));
 
     /// <summary>
-    /// Returns only the raw primary-label series count for diagnostics and backward-compatible tests.
-    /// Allocation and quality decisions must use CalculateEffectiveVolume instead.
+    /// Direct work only: the sets of the exercises that have the muscle as primary. The indirect part of the effective volume is the
+    /// difference with <see cref="CalculateEffectiveVolume"/>. Allocation and quality decisions use the effective volume.
     /// </summary>
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> CalculatePrimaryVolume(
         IEnumerable<TrainingSessionPrescription> sessions)
@@ -318,30 +303,21 @@ public static class TrainingProgramVolumeAllocator
         // Targets refer to effective sets. A compound may continue contributing while all
         // its stimulated muscles remain inside their accepted ranges, even if one has passed
         // its central target. Stop before the next set would exceed any upper bound.
-        var primaryMuscles = exercise.StimulatedMuscles()
-            .Where(targets.ContainsKey)
-            .ToArray();
-        if (primaryMuscles.Length == 0)
+        var contributions = exercise.Contributions();
+        var muscles = contributions.Keys.Where(targets.ContainsKey).ToArray();
+        if (muscles.Length == 0 || IsAtCeiling(exercise, primaryVolume, targets, goal, experience, preferences, step))
             return 0m;
 
-        // A compound may contribute one additional set when another stimulated muscle is
-        // exactly at its target, but must not keep accumulating volume once any target
-        // muscle has exceeded its central target.
-        if (IsAtCeiling(exercise, primaryVolume, targets, goal, experience, preferences, addedSets: 0m, step: step))
-            return 0m;
-
-        // Every target muscle weighs the same: hamstrings no longer yield to quadriceps, glutes and calves.
-        var normalizedDeficit = primaryMuscles.Average(muscle =>
-            Math.Max(0m, targets[muscle] - primaryVolume.GetValueOrDefault(muscle)) / targets[muscle]);
-        return normalizedDeficit > 0m ? normalizedDeficit : 0m;
+        // A muscle weighs as much as the set counts for it; otherwise no muscle weighs more than another.
+        return muscles.Sum(muscle => contributions[muscle] *
+                   Math.Max(0m, targets[muscle] - primaryVolume.GetValueOrDefault(muscle)) / targets[muscle])
+               / muscles.Sum(muscle => contributions[muscle]);
     }
 
     /// <summary>
-    /// Whether one more set of the exercise would take a muscle past its weekly ceiling. Only the muscles the exercise
-    /// lists as primary can stop it: triceps in a press or biceps in a row count towards their weekly volume, but as
-    /// synergists they must not freeze the lift that trains the chest or the back (they used to, and the chest
-    /// stayed under its range while the triceps sat at their ceiling). A lift with no primary target muscle is
-    /// judged by every target muscle it trains.
+    /// Whether one more set of the exercise would take any muscle it counts for past its weekly ceiling, counting each muscle by the
+    /// exercise's coefficient. Secondary muscles are bound by the same ceiling as primary ones: indirect work is volume too. A raised
+    /// target (a professional one or an emphasis) moves the ceiling only as far as its own range.
     /// </summary>
     private static bool IsAtCeiling(
         TrainingExercisePrescription exercise,
@@ -350,30 +326,14 @@ public static class TrainingProgramVolumeAllocator
         TrainingGoal goal,
         TrainingExperience experience,
         IReadOnlyList<TrainingMuscleVolumeTarget>? preferences,
-        decimal addedSets,
-        decimal step = 1m)
-    {
-        var limiting = exercise.PrimaryMuscleGroups.Where(targets.ContainsKey).ToArray();
-        if (limiting.Length == 0)
-            limiting = exercise.StimulatedMuscles()
-                .Where(targets.ContainsKey).ToArray();
-        if (limiting.Any(muscle =>
-            {
-                var ceiling = targets[muscle] + GetUpperHeadroom(goal, experience, preferences, muscle, targets[muscle]);
-                return addedSets > 0m ? volume.GetValueOrDefault(muscle) + addedSets > ceiling : volume.GetValueOrDefault(muscle) >= ceiling;
-            }))
-            return true;
-
-        // Synergists do not stop a lift at their own ceiling, but nothing goes past the absolute weekly ceiling. A raised
-        // target (a professional one or an emphasis) moves that limit only as far as its own range: it used to remove it, and
-        // the lifts that train the muscle indirectly could then pile up sets without any bound.
-        return exercise.StimulatedMuscles()
-            .Where(targets.ContainsKey)
-            .Any(muscle => volume.GetValueOrDefault(muscle) + Math.Max(step, addedSets) >
-                (HasRaisedExplicitTarget(preferences, muscle)
-                    ? Math.Max(AbsoluteWeeklySetCeiling, targets[muscle] + GetUpperHeadroom(goal, experience, preferences, muscle, targets[muscle]))
-                    : AbsoluteWeeklySetCeiling));
-    }
+        decimal step) =>
+        exercise.Contributions().Any(pair =>
+        {
+            if (!targets.TryGetValue(pair.Key, out var target)) return false;
+            var ceiling = target + GetUpperHeadroom(goal, experience, preferences, pair.Key, target);
+            if (!HasRaisedExplicitTarget(preferences, pair.Key)) ceiling = Math.Min(ceiling, AbsoluteWeeklySetCeiling);
+            return volume.GetValueOrDefault(pair.Key) + pair.Value * step > ceiling;
+        });
 
     internal static IReadOnlyDictionary<TrainingMuscleGroup, decimal> GetWeeklyTargets(
         TrainingGoal goal,
@@ -436,7 +396,7 @@ public static class TrainingProgramVolumeAllocator
         // explicitly prioritizes them, rather than creating automatic deficits in every plan.
         // Main hypertrophy groups use the same evidence-informed planning range.
         // Biceps/triceps are not assigned a smaller quota merely because compounds also train them:
-        // qualifying compound work is counted in full by TrainingExerciseStimulus.
+        // compound work counts toward their target by its coefficient (see TrainingStimulus).
         var primaryTargetMuscles = new[]
         {
             TrainingMuscleGroup.Chest,

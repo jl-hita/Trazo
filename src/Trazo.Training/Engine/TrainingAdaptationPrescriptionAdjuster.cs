@@ -165,7 +165,8 @@ public static class TrainingAdaptationPrescriptionAdjuster
         string currentExerciseId,
         TrainingExerciseCandidate replacement,
         out string updatedJson,
-        out string legacyPrescription)
+        out string legacyPrescription,
+        bool fitRepetitions = false)
     {
         updatedJson = json;
         legacyPrescription = string.Empty;
@@ -188,8 +189,20 @@ public static class TrainingAdaptationPrescriptionAdjuster
             target["secondaryMuscleGroups"] = new JsonArray(replacement.SecondaryMuscleGroups.Select(m => (JsonNode?)JsonValue.Create(m.ToString())).ToArray());
             target["effectiveSecondaryMuscleGroups"] = new JsonArray((replacement.EffectiveSecondaryMuscleGroups ?? [])
                 .Select(m => (JsonNode?)JsonValue.Create(m.ToString())).ToArray());
+            target.Remove("muscleContributions");
+            if (replacement.MuscleContributions is { } contributions)
+                target["muscleContributions"] = new JsonObject(contributions.Select(pair =>
+                    KeyValuePair.Create<string, JsonNode?>(pair.Key.ToString(), JsonValue.Create(pair.Value))));
             foreach (var stale in new[] { "targetLoadKg", "loadBasis", "warmupSets", "warmupNote", "adaptationOriginalSets" })
                 target.Remove(stale);
+            // A range the replacement does not admit (twelve to twenty on a deadlift) gives way to the one it prefers.
+            if (fitRepetitions && replacement.HypertrophyAllowedRepRange is { } allowed &&
+                replacement.HypertrophyPreferredRepRange is { } preferred &&
+                (ReadInt(target, "minRepetitions", allowed.Min) < allowed.Min || ReadInt(target, "maxRepetitions", allowed.Max) > allowed.Max))
+            {
+                target["minRepetitions"] = preferred.Min;
+                target["maxRepetitions"] = preferred.Max;
+            }
             if (target["technique"] is JsonObject technique &&
                 !(replacement.AllowedTechniques ?? []).Any(t => string.Equals(t.ToString(), technique["type"]?.ToString(), StringComparison.OrdinalIgnoreCase)))
                 RemoveTechnique(target);

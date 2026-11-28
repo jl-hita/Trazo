@@ -1,13 +1,18 @@
 namespace Trazo.Application.Planning;
 
 /// <summary>The work done (or prescribed) on one exercise, reduced to what dose needs.</summary>
-public sealed record DoseExercise(string ExerciseId, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, decimal Sets);
+public sealed record DoseExercise(
+    string ExerciseId, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, decimal Sets,
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
 
 /// <summary>A workout that really happened: its instant and what was done.</summary>
 public sealed record DoseWorkout(DateTimeOffset PerformedAt, IReadOnlyList<DoseExercise> Exercises);
 
-/// <summary>Effective sets of one muscle and in how many workouts (or sessions) it was meaningfully worked.</summary>
-public sealed record MuscleDoseView(string Muscle, decimal Sets, decimal Exposures);
+/// <summary>
+/// Effective sets of one muscle and in how many workouts (or sessions) it was meaningfully worked. <paramref name="DirectSets"/> is the
+/// part from exercises that have it as a primary muscle; <paramref name="IndirectSets"/> the fraction that comes from the others.
+/// </summary>
+public sealed record MuscleDoseView(string Muscle, decimal Sets, decimal Exposures, decimal DirectSets = 0m, decimal IndirectSets = 0m);
 
 /// <summary>
 /// The dose of training a muscle receives, measured separately from the structure of the plan. A plan week (or, in a sequence plan, a
@@ -21,8 +26,8 @@ public sealed record MuscleDoseView(string Muscle, decimal Sets, decimal Exposur
 /// <item><b>Dose per seven days</b>: the effective sets and exposures received in a real window of seven days (<see cref="Dose"/>).</item>
 /// <item><b>Accumulated dose</b>: the same over any interval, by passing the workouts of that interval.</item>
 /// </list>
-/// Counting: a set counts 1 for every muscle the engine considers really stimulated by the exercise (<c>TrainingStimulus</c>: the primary muscles and
-/// the secondary ones with a meaningful dynamic contribution), exactly as the generator counts the plan, so planned and real dose are comparable
+/// Counting: a set counts for each muscle by the exercise's coefficient (<c>TrainingStimulus</c>: 1 for primary muscles, a fraction for the
+/// secondary ones with a meaningful dynamic contribution), exactly as the generator counts the plan, so planned and real dose are comparable
 /// and the engine's 20-set review ceiling applies to both. It is a planning convention, not a measurement of stimulus.
 /// </summary>
 public static class LoadMetrics
@@ -40,10 +45,24 @@ public static class LoadMetrics
     {
         var total = new Dictionary<string, decimal>(StringComparer.Ordinal);
         foreach (var exercise in exercises)
-            foreach (var muscle in Trazo.Training.TrainingStimulus.EffectiveMuscles(exercise.PrimaryMuscles, exercise.EffectiveSecondaryMuscles))
-                total[muscle] = total.GetValueOrDefault(muscle) + exercise.Sets;
+            foreach (var (muscle, contribution) in Coefficients(exercise))
+                total[muscle] = total.GetValueOrDefault(muscle) + exercise.Sets * contribution;
         return total;
     }
+
+    /// <summary>The direct part of <see cref="Effective"/>: sets of the exercises that have the muscle as primary.</summary>
+    public static IReadOnlyDictionary<string, decimal> Direct(IEnumerable<DoseExercise> exercises)
+    {
+        var total = new Dictionary<string, decimal>(StringComparer.Ordinal);
+        foreach (var exercise in exercises)
+            foreach (var (muscle, contribution) in Coefficients(exercise))
+                if (exercise.PrimaryMuscles.Contains(muscle))
+                    total[muscle] = total.GetValueOrDefault(muscle) + exercise.Sets * contribution;
+        return total;
+    }
+
+    private static IReadOnlyDictionary<string, decimal> Coefficients(DoseExercise exercise) =>
+        Trazo.Training.TrainingStimulus.ByName(exercise.PrimaryMuscles, exercise.EffectiveSecondaryMuscles, exercise.MuscleContributions);
 
     /// <summary>Dose received over the given workouts: effective sets and exposures per muscle, most worked first.</summary>
     public static IReadOnlyList<MuscleDoseView> Dose(IEnumerable<DoseWorkout> workouts) => Accumulate(workouts.Select(w => w.Exercises));
@@ -56,7 +75,8 @@ public static class LoadMetrics
     public static IReadOnlyList<MuscleDoseView> PrescribedPerSevenDays(IEnumerable<IReadOnlyList<DoseExercise>> sessions, decimal nominalWeeks)
     {
         if (nominalWeeks <= 0m) return [];
-        return Accumulate(sessions).Select(d => new MuscleDoseView(d.Muscle, Math.Round(d.Sets / nominalWeeks, 1), Math.Round(d.Exposures / nominalWeeks, 1))).ToList();
+        return Accumulate(sessions).Select(d => new MuscleDoseView(d.Muscle, Math.Round(d.Sets / nominalWeeks, 1), Math.Round(d.Exposures / nominalWeeks, 1),
+            Math.Round(d.DirectSets / nominalWeeks, 1), Math.Round(d.IndirectSets / nominalWeeks, 1))).ToList();
     }
 
     /// <summary>
@@ -78,13 +98,18 @@ public static class LoadMetrics
     {
         var sets = new Dictionary<string, decimal>(StringComparer.Ordinal);
         var exposures = new Dictionary<string, decimal>(StringComparer.Ordinal);
+        var direct = new Dictionary<string, decimal>(StringComparer.Ordinal);
         foreach (var session in sessions)
+        {
+            foreach (var (muscle, amount) in Direct(session)) direct[muscle] = direct.GetValueOrDefault(muscle) + amount;
             foreach (var (muscle, weighted) in Effective(session))
             {
                 sets[muscle] = sets.GetValueOrDefault(muscle) + weighted;
                 if (weighted >= MeaningfulSets) exposures[muscle] = exposures.GetValueOrDefault(muscle) + 1;
             }
+        }
         return sets.OrderByDescending(p => p.Value).ThenBy(p => p.Key, StringComparer.Ordinal)
-            .Select(p => new MuscleDoseView(p.Key, p.Value, exposures.GetValueOrDefault(p.Key))).ToList();
+            .Select(p => new MuscleDoseView(p.Key, p.Value, exposures.GetValueOrDefault(p.Key),
+                direct.GetValueOrDefault(p.Key), p.Value - direct.GetValueOrDefault(p.Key))).ToList();
     }
 }

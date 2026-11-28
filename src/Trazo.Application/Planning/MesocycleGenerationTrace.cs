@@ -186,6 +186,9 @@ public static class CatalogFingerprint
             primaryMuscles = Sorted(c.PrimaryMuscleGroups.Select(m => m.ToString())),
             secondaryMuscles = Sorted(c.SecondaryMuscleGroups.Select(m => m.ToString())),
             effectiveSecondaryMuscles = Sorted((c.EffectiveSecondaryMuscleGroups ?? []).Select(m => m.ToString())),
+            muscleContributions = c.Contributions().OrderBy(p => p.Key).ToDictionary(p => p.Key.ToString(), p => p.Value),
+            preferredRepetitions = c.HypertrophyPreferredRepRange,
+            allowedRepetitions = c.HypertrophyAllowedRepRange,
             emphasis = Sorted((c.Emphasis ?? []).Select(e => e.ToString())),
             limitationAreas = Sorted(c.LimitationAreas ?? []),
             allowedTechniques = Sorted((c.AllowedTechniques ?? []).Select(t => t.ToString()))

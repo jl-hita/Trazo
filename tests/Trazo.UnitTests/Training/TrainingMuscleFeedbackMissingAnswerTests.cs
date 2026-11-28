@@ -12,8 +12,8 @@ public sealed class TrainingMuscleFeedbackMissingAnswerTests
     private const string Bench = """{"exercises":[{"exerciseId":"bench","sets":3,"primaryMuscleGroups":["Chest"]}]}""";
     private const string DbBench = """{"exercises":[{"exerciseId":"db-bench","sets":3,"primaryMuscleGroups":["Chest"]}]}""";
     private const string BenchAndFly = """{"exercises":[{"exerciseId":"bench","sets":3,"primaryMuscleGroups":["Chest"]},{"exerciseId":"fly","sets":2,"primaryMuscleGroups":["Chest"]}]}""";
-    private static readonly IReadOnlyDictionary<string, int> Planned = new Dictionary<string, int> { ["Chest"] = 10 };
-    private static readonly IReadOnlyDictionary<string, int> Ceiling = new Dictionary<string, int> { ["Chest"] = 20 };
+    private static readonly IReadOnlyDictionary<string, decimal> Planned = new Dictionary<string, decimal> { ["Chest"] = 10 };
+    private static readonly IReadOnlyDictionary<string, decimal> Ceiling = new Dictionary<string, decimal> { ["Chest"] = 20 };
 
     private static string Answer(string exercise, string stimulus, string preFatigue = "recovered", string discomfort = "none") =>
         $$"""[{"exerciseId":"{{exercise}}","stimulus":"{{stimulus}}","discomfort":"{{discomfort}}","preFatigue":"{{preFatigue}}"}]""";

@@ -280,7 +280,7 @@ public static class UserAdjustments
             pin.TargetRir ?? (like?[RirField] is { } rir ? (decimal?)rir : 2m), Field(pin.RestSeconds, RestField, 90),
             TrainingProgressionRule.DoubleProgression, "Elegido por el usuario.",
             candidate.PrimaryMuscleGroups, candidate.SecondaryMuscleGroups,
-            EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? []);
+            EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions);
         return JsonSerializer.SerializeToNode(exercise, Options)!.AsObject();
     }
 

@@ -35,12 +35,11 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         {
             var generation = Generate(recipe, Gym);
             Assert.True(generation.Succeeded, $"{recipe.Id}: {string.Join(" | ", generation.Errors)}");
-            var week = generation.Sessions.Where(s => s.WeekNumber == 2).ToList();
+            // The third week: the first two are introductory and one set short.
+            var week = generation.Sessions.Where(s => s.WeekNumber == 3).ToList();
             Assert.Equal(recipe.SessionsPerWeek, week.Count);
             Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= recipe.SessionMinutes, $"{recipe.Id}: {s.EstimatedDurationMinutes}"));
-            var sets = week.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson))
-                .SelectMany(e => e.StimulatedMuscles().Select(m => (m, e.Sets))).GroupBy(x => x.m)
-                .ToDictionary(g => g.Key, g => g.Sum(x => x.Sets));
+            var sets = TrainingStimulus.Volume(week.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)));
             output.WriteLine($"{recipe.Id}: {string.Join(", ", sets.OrderByDescending(s => s.Value).Select(s => $"{s.Key} {s.Value}"))}");
             foreach (var muscle in new[] { TrainingMuscleGroup.Chest, TrainingMuscleGroup.Lats, TrainingMuscleGroup.Quadriceps, TrainingMuscleGroup.Hamstrings })
                 Assert.True(sets.GetValueOrDefault(muscle) >= 4, $"{recipe.Id}: {muscle} {sets.GetValueOrDefault(muscle)}");

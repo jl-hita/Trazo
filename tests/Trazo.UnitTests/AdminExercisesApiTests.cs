@@ -233,6 +233,33 @@ public sealed class AdminExercisesApiTests : IDisposable
     }
 
     [Fact]
+    public async Task AnEditorThatSendsNoCoefficientsOrRangesKeepsTheStoredOnes()
+    {
+        var client = await ClientAsync("superadmin");
+        object Body(object? contributions, object? preferred, object? allowed) => new
+        {
+            id = "graded-press", nameEs = "Press", nameEn = "Graded press", descriptionEs = "Empuje.",
+            instructionsEs = new[] { "Uno.", "Dos.", "Tres." }, forceType = "push", mechanic = "compound", difficulty = "beginner",
+            bodyPart = "chest", movementPattern = "HorizontalPush", primaryMuscles = new[] { "Chest" },
+            secondaryMuscles = new[] { "Triceps", "Deltoids" }, effectiveSecondaryMuscles = new[] { "Triceps" },
+            muscleContributions = contributions, hypertrophyPreferredRepRange = preferred, hypertrophyAllowedRepRange = allowed,
+            minimumExperience = "Beginner", suitableGoals = new[] { "Hypertrophy" }, requiredEquipment = new[] { "barbell" }
+        };
+
+        var created = await client.PostAsJsonAsync("/api/v1/admin/exercises", Body(
+            new Dictionary<string, decimal> { ["Triceps"] = 0.25m }, new { min = 6, max = 10 }, new { min = 5, max = 20 }));
+        Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        var edited = await client.PutAsJsonAsync("/api/v1/admin/exercises/graded-press", Body(null, null, null));
+        Assert.True(edited.StatusCode == HttpStatusCode.OK, await edited.Content.ReadAsStringAsync());
+
+        var detail = await JsonAsync(await (await ClientAsync(null)).GetAsync("/api/v1/exercises/graded-press"));
+        Assert.Equal(0.25m, detail.GetProperty("muscleContributions").GetProperty("Triceps").GetDecimal());
+        Assert.Equal(0m, detail.GetProperty("muscleContributions").GetProperty("Deltoids").GetDecimal());
+        Assert.Equal(10, detail.GetProperty("hypertrophyPreferredRepRange").GetProperty("max").GetInt32());
+        Assert.Equal(20, detail.GetProperty("hypertrophyAllowedRepRange").GetProperty("max").GetInt32());
+    }
+
+    [Fact]
     public async Task SeedExercises_AreMarkedAndReadOnly_ExceptForTheirImages()
     {
         var client = await ClientAsync("superadmin");

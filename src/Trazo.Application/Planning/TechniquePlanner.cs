@@ -159,8 +159,8 @@ public static class TechniquePlanner
             var needing = session.Exercises.OrderBy(e => e.Order)
                 .Where(e => e.Sets < maximumSets && e.PrimaryMuscleGroups.Any(m => IsShort(m, volume)) &&
                             !painful.Contains(e.ExerciseId) && NoRoomForAnotherSet(session, e) &&
-                            e.StimulatedMuscles().All(m => !targets.TryGetValue(m, out var target) ||
-                                !lowered.Contains(m) && volume.GetValueOrDefault(m) + 1m <= Math.Min(AbsoluteWeeklySets, target + tolerance)))
+                            e.Contributions().All(c => !targets.TryGetValue(c.Key, out var target) ||
+                                !lowered.Contains(c.Key) && volume.GetValueOrDefault(c.Key) + c.Value <= Math.Min(AbsoluteWeeklySets, target + tolerance)))
                 .ToArray();
             if (needing.Length == 0) return session;
 

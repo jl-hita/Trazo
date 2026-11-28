@@ -15,13 +15,16 @@ public enum RecoveryState
 
 /// <summary>What the user did to one exercise in a past workout, reduced to what recovery needs.</summary>
 public sealed record RecoveryExercise(
-    IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, decimal CompletedSets, decimal? AverageRir, bool LoadedBefore, string ExerciseId = "");
+    IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, decimal CompletedSets, decimal? AverageRir, bool LoadedBefore, string ExerciseId = "",
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
 
 /// <summary>A past workout: when it happened, what was done and how the user reported to feel.</summary>
 public sealed record RecoveryExposure(
     DateTimeOffset PerformedAt, IReadOnlyList<RecoveryExercise> Exercises, string Recovery, decimal? SessionRpe, bool Pain);
 
-public sealed record RecoveryPlannedExercise(IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, int Sets, string ExerciseId = "");
+public sealed record RecoveryPlannedExercise(
+    IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, int Sets, string ExerciseId = "",
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
 
 /// <summary>A pending session the advisor can assess, with its prescribed work.</summary>
 public sealed record RecoveryCandidate(Guid SessionId, int SequenceIndex, string Title, IReadOnlyList<RecoveryPlannedExercise> Exercises);
@@ -34,7 +37,7 @@ public sealed record RecoveryRecommendation(RecoveryAssessment Next, IReadOnlyLi
 /// <summary>
 /// Estimates when the muscles of a pending session are likely to be recovered. This is advice, never a gate: the user can always log the
 /// session. Each muscle has its own estimate, based on effective sets from the exercise-specific <c>TrainingStimulus</c> audit:
-/// primary muscles and meaningful secondary contributors count fully; incidental secondary labels do not count. Sets closer to
+/// a set counts by the exercise's coefficient for each muscle (fully for primary ones, partly for meaningful secondary ones). Sets closer to
 /// failure (RIR), prior fatigue, reported recovery, session RPE and pain modify the estimate, which is scaled by experience.
 /// A pending session is limited by its slowest meaningfully trained muscle; a session with no meaningful overlap is Ready.
 /// The time coefficients and feedback multipliers below are product heuristics, not a validated physiological model, and are kept
@@ -80,7 +83,7 @@ public static class RecoveryAdvisor
     private static RecoveryAssessment Assess(RecoveryCandidate candidate, Dictionary<string, Readiness> readyAt, DateTimeOffset now, AppLanguage language)
     {
         var limiting = new List<(string Muscle, Readiness Readiness)>();
-        foreach (var (muscle, sets) in EffectiveSets(candidate.Exercises.Select(e => (e.PrimaryMuscles, e.EffectiveSecondaryMuscles, (double)e.Sets))))
+        foreach (var (muscle, sets) in EffectiveSets(candidate.Exercises.Select(e => (e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions, (double)e.Sets))))
             if (sets >= MeaningfulSets && readyAt.TryGetValue(muscle, out var readiness) && readiness.At > now)
                 limiting.Add((muscle, readiness));
 
@@ -113,7 +116,7 @@ public static class RecoveryAdvisor
             foreach (var exercise in exposure.Exercises.Where(e => e.CompletedSets > 0))
             {
                 var factor = IntensityFactor(exercise.AverageRir) * (exercise.LoadedBefore ? 1.1 : 1.0);
-                foreach (var (muscle, sets) in EffectiveSets([(exercise.PrimaryMuscles, exercise.EffectiveSecondaryMuscles, (double)exercise.CompletedSets)]))
+                foreach (var (muscle, sets) in EffectiveSets([(exercise.PrimaryMuscles, exercise.EffectiveSecondaryMuscles, exercise.MuscleContributions, (double)exercise.CompletedSets)]))
                 {
                     effective[muscle] = effective.GetValueOrDefault(muscle) + sets;
                     weighted[muscle] = weighted.GetValueOrDefault(muscle) + sets * factor;
@@ -131,16 +134,17 @@ public static class RecoveryAdvisor
     }
 
     /// <summary>
-    /// Effective sets per muscle with the engine's own definition (<c>TrainingStimulus</c>): a set counts fully for the primary muscles and for the
+    /// Effective sets per muscle with the engine's own definition (<c>TrainingStimulus</c>): a set counts fully for the primary muscles, partly for the
     /// secondary ones with a meaningful contribution (the triceps in a press) and not at all for the incidental ones. The same definition the
     /// generator plans with and the load chart measures, so the volume, the dose and the recovery never disagree about one workout.
     /// </summary>
-    private static Dictionary<string, double> EffectiveSets(IEnumerable<(IReadOnlyList<string> Primary, IReadOnlyList<string> EffectiveSecondary, double Sets)> work)
+    private static Dictionary<string, double> EffectiveSets(
+        IEnumerable<(IReadOnlyList<string> Primary, IReadOnlyList<string> EffectiveSecondary, IReadOnlyDictionary<string, decimal>? Stated, double Sets)> work)
     {
         var total = new Dictionary<string, double>(StringComparer.Ordinal);
-        foreach (var (primary, effectiveSecondary, sets) in work)
-            foreach (var muscle in Trazo.Training.TrainingStimulus.EffectiveMuscles(primary, effectiveSecondary))
-                total[muscle] = total.GetValueOrDefault(muscle) + sets;
+        foreach (var (primary, effectiveSecondary, stated, sets) in work)
+            foreach (var (muscle, contribution) in Trazo.Training.TrainingStimulus.ByName(primary, effectiveSecondary, stated))
+                total[muscle] = total.GetValueOrDefault(muscle) + sets * (double)contribution;
         return total;
     }
 

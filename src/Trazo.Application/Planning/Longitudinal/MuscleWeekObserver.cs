@@ -52,8 +52,15 @@ public static class MuscleWeekObserver
                 Returning: i > 0 && (log.PerformedAt - logs[i - 1].PerformedAt).TotalDays > LongitudinalPolicy.AbsenceDays);
         }
 
-        // Earlier exposures per exercise, only from workouts that can serve as a reference.
-        var history = new Dictionary<string, List<(DateTimeOffset At, Indicator Value)>>(StringComparer.OrdinalIgnoreCase);
+        // The repetition range each planned session asked of each exercise, where the session is one of this plan.
+        var ranges = new Dictionary<(Guid Session, string Exercise), (int Min, int Max)>();
+        foreach (var session in input.Sessions)
+            foreach (var e in PrescriptionJson.Read(session.PrescriptionJson))
+                ranges[(session.Id, e.ExerciseId.ToLowerInvariant())] = (e.MinRepetitions, e.MaxRepetitions);
+
+        // Earlier exposures per exercise, only from workouts that can serve as a reference. An exposure is compared with the latest one
+        // done for the same repetition range: moving from heavy sets to long ones changes the estimate without anybody being weaker.
+        var history = new Dictionary<string, List<(DateTimeOffset At, Indicator Value, (int Min, int Max)? Range)>>(StringComparer.OrdinalIgnoreCase);
         var previousOf = new Dictionary<(Guid Log, string Exercise), (DateTimeOffset At, Indicator Value)>();
         foreach (var log in logs)
         {
@@ -62,10 +69,14 @@ public static class MuscleWeekObserver
             {
                 var indicator = IndicatorOf(group);
                 if (indicator is null || f.Pain || f.Late) continue;
-                if (history.TryGetValue(group.Key, out var earlier) && earlier.Count > 0)
-                    previousOf[(log.Id, group.Key.ToLowerInvariant())] = earlier[^1];
+                (int Min, int Max)? range = ranges.TryGetValue((log.PlannedSessionId, group.Key.ToLowerInvariant()), out var asked) ? asked : null;
+                if (history.TryGetValue(group.Key, out var earlier))
+                {
+                    var found = earlier.FindLastIndex(e => e.Range is null || range is null || e.Range == range);
+                    if (found >= 0) previousOf[(log.Id, group.Key.ToLowerInvariant())] = (earlier[found].At, earlier[found].Value);
+                }
                 if (!history.ContainsKey(group.Key)) history[group.Key] = [];
-                history[group.Key].Add((log.PerformedAt, indicator));
+                history[group.Key].Add((log.PerformedAt, indicator, range));
             }
         }
 
@@ -82,15 +93,15 @@ public static class MuscleWeekObserver
             foreach (var session in sessions)
             {
                 var prescription = PrescriptionJson.Read(PrescriptionJson.CompleteStimulus(session.PrescriptionJson, input.StoredStimulus));
-                var muscles = new Dictionary<string, IReadOnlyCollection<string>>(StringComparer.OrdinalIgnoreCase);
+                var muscles = new Dictionary<string, IReadOnlyDictionary<string, decimal>>(StringComparer.OrdinalIgnoreCase);
                 foreach (var e in prescription)
-                    muscles.TryAdd(e.ExerciseId, e.StimulatedMuscles().Select(m => m.ToString()).ToList());
-                var prescribedBySessionMuscle = new Dictionary<string, int>(StringComparer.Ordinal);
+                    muscles.TryAdd(e.ExerciseId, e.Contributions().ToDictionary(p => p.Key.ToString(), p => p.Value, StringComparer.Ordinal));
+                var prescribedBySessionMuscle = new Dictionary<string, decimal>(StringComparer.Ordinal);
                 foreach (var exercise in prescription)
-                    foreach (var muscle in muscles[exercise.ExerciseId])
+                    foreach (var (muscle, contribution) in muscles[exercise.ExerciseId])
                     {
-                        prescribedBySessionMuscle[muscle] = prescribedBySessionMuscle.GetValueOrDefault(muscle) + exercise.Sets;
-                        Get(acc, muscle).Prescribed += exercise.Sets;
+                        prescribedBySessionMuscle[muscle] = prescribedBySessionMuscle.GetValueOrDefault(muscle) + exercise.Sets * contribution;
+                        Get(acc, muscle).Prescribed += exercise.Sets * contribution;
                     }
                 var meaningful = prescribedBySessionMuscle.Where(p => p.Value >= LongitudinalPolicy.MeaningfulSets).Select(p => p.Key).ToList();
                 foreach (var muscle in meaningful) Get(acc, muscle).SessionsPlanned++;
@@ -115,12 +126,16 @@ public static class MuscleWeekObserver
                     var change = previousOf.TryGetValue((log.Id, exercise.ExerciseId.ToLowerInvariant()), out var previous)
                         ? Change(IndicatorOf(sets), previous, log.PerformedAt) : null;
                     var primary = exercise.PrimaryMuscleGroups.Select(m => m.ToString()).ToHashSet(StringComparer.Ordinal);
-                    foreach (var muscle in muscles[exercise.ExerciseId])
+                    foreach (var (muscle, contribution) in muscles[exercise.ExerciseId])
                     {
                         if (!perMuscle.TryGetValue(muscle, out var s)) perMuscle[muscle] = s = new SessionAcc();
-                        s.Sets += LoggedSets.EffectiveCount(done);
-                        s.Main += main.Count;
-                        s.Below += main.Count(x => x.Repetitions is { } r && r < exercise.MinRepetitions);
+                        s.Sets += LoggedSets.EffectiveCount(done) * contribution;
+                        // How the sets went belongs, like performance, to the muscles the exercise trains directly.
+                        if (primary.Contains(muscle))
+                        {
+                            s.Main += main.Count;
+                            s.Below += main.Count(x => x.Repetitions is { } r && r < exercise.MinRepetitions);
+                        }
                         if (skippedForFatigue) s.Fatigue++;
                         if (done.Count > 0)
                         {
@@ -267,8 +282,8 @@ public static class MuscleWeekObserver
 
     private sealed class Acc
     {
-        public int Prescribed, SessionsPlanned, SessionsDone, Exposures, Completed, Below, Fatigue, Answers, LowStimulus, Discomfort, Samples, Pain, Late;
-        public decimal Performed;
+        public int SessionsPlanned, SessionsDone, Exposures, Completed, Below, Fatigue, Answers, LowStimulus, Discomfort, Samples, Pain, Late;
+        public decimal Prescribed, Performed;
         public bool Returning;
         public decimal PerformanceSum, PerformanceWeight;
     }

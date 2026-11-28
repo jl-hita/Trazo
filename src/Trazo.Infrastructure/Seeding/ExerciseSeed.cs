@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Trazo.Application.Catalog;
 using Trazo.Domain.Training;
+using Trazo.Training;
 
 namespace Trazo.Infrastructure.Seeding;
 
@@ -36,12 +37,16 @@ public sealed class ExerciseSeedEntry
     public string[]? LimitationAreas { get; init; }
     public string[]? AllowedTechniques { get; init; }
     public bool MetadataReviewed { get; init; }
+    public Dictionary<string, decimal>? MuscleContributions { get; init; }
+    public TrainingRepetitionRange? HypertrophyPreferredRepRange { get; init; }
+    public TrainingRepetitionRange? HypertrophyAllowedRepRange { get; init; }
 
     /// <summary>The entry as the catalog stores it, ready to be validated.</summary>
     public ExerciseMetadata Metadata() => new(
         Id, NameEs, NameEn, DescriptionEs, InstructionsEs, TipsEs, ForceType, Mechanic, Difficulty, Equipment, BodyPart, Met,
         IsUnilateral, IsBodyweight, MovementPattern, PrimaryMuscles, SecondaryMuscles, MinimumExperience, SuitableGoals,
-        RequiredEquipment, SelectionPriority, EffectiveSecondaryMuscles, Emphasis, LimitationAreas, MetadataReviewed, AllowedTechniques);
+        RequiredEquipment, SelectionPriority, EffectiveSecondaryMuscles, Emphasis, LimitationAreas, MetadataReviewed, AllowedTechniques,
+        MuscleContributions, HypertrophyPreferredRepRange, HypertrophyAllowedRepRange);
 }
 
 /// <summary>The versioned exercise library shipped with the application: the exercises and their translations.</summary>
@@ -102,6 +107,10 @@ public sealed record ExerciseSeed(
             if (entry.Version < 1) problems.Add($"{entry.Id}: the version must be at least 1.");
             if (entry.EffectiveSecondaryMuscles is null || entry.Emphasis is null || entry.LimitationAreas is null || entry.AllowedTechniques is null)
                 problems.Add($"{entry.Id}: the seed states effectiveSecondaryMuscles, emphasis, limitationAreas and allowedTechniques, even when empty.");
+            if (entry.MuscleContributions is null || entry.HypertrophyPreferredRepRange is null || entry.HypertrophyAllowedRepRange is null)
+                problems.Add($"{entry.Id}: the seed states muscleContributions and both hypertrophy repetition ranges.");
+            else if (!entry.PrimaryMuscles.Concat(entry.SecondaryMuscles).All(entry.MuscleContributions.ContainsKey))
+                problems.Add($"{entry.Id}: every listed muscle has a contribution, even if zero.");
             var validation = ExerciseMetadataValidator.Validate(entry.Metadata());
             if (!validation.IsValid) problems.Add($"{entry.Id}: {validation.Describe()}");
         }

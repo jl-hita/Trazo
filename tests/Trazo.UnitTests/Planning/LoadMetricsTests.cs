@@ -17,11 +17,11 @@ public sealed class LoadMetricsTests
     private static DoseWorkout Workout(DateTimeOffset at) => new(at, [Bench, Row]);
 
     [Fact]
-    public void ASetCountsOneForEveryMuscleTheEngineSaysItStimulates_AndNeverTwiceInOneExercise()
+    public void ASetCountsWholeForThePrimaryMuscleAndHalfForTheSecondary_AndNeverTwiceInOneExercise()
     {
         var effective = LoadMetrics.Effective([Bench, new DoseExercise("bench-press", ["Chest"], ["Chest", "Triceps"], 2)]);
         Assert.Equal(6m, effective["Chest"]);    // 4 + 2, the secondary entry for the same muscle does not add
-        Assert.Equal(6m, effective["Triceps"]);  // a press counts in full for the triceps, as the generator counts it
+        Assert.Equal(3m, effective["Triceps"]);  // a press counts half for the triceps, as the generator counts it
         Assert.False(effective.ContainsKey("Deltoids")); // not among the secondaries that count for a bench press
     }
 

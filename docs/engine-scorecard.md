@@ -5,6 +5,18 @@ thresholds below were fixed first and the baseline measured on engine 0.17.0).
 
 Score = `10 × criteria passed / criteria`. A **7** needs a score of at least 7.0 **and** every mandatory criterion (M).
 
+Since engine 0.20.0 the generation half runs with every test run and the adaptation half in continuous integration, in a job of
+its own; both fail the build on a regression (see "Floors"). Each criterion says what it rests on:
+
+| Rests on | Meaning |
+|---|---|
+| Evidence | Research supports the direction (more weekly sets up to a point, heavy loads for strength). The figure is still a product choice |
+| Heuristic | A product rule that seems sensible and has no direct support |
+| Preference | A choice that could reasonably be set otherwise (balance proportions, filling the time, twice a week) |
+| Internal | Consistency of the engine with its own data and limits |
+
+A high score is **not** scientific validation.
+
 These are product criteria, checked on generated plans and on simulated people. They say that the engine behaves as intended;
 they do **not** show that people grow, get stronger, keep training or like the plans. That, and whether the questions are
 answered honestly in real life, can only be established with testers. No figure here is a validated physiological threshold;
@@ -18,20 +30,33 @@ dumbbells, bench and pull-up bar; dumbbells and bench; bands and pull-up bar) ×
 is generated as a first block of four weeks, its deload and the following block of four weeks. "Gym cells" are the full gym and
 the garage.
 
-| | Criterion | Passes when |
-|---|---|---|
-| G1 M | Integrity: material, exclusions, limitations, level, no exercise twice in a session, session within the time | 0 violations |
-| G2 M | A plan comes out | ≥ 99 % of profiles with at least dumbbells, bench and bar; ≥ 90 % with the two smallest sets |
-| G3 M | Blocks ramp: weekly sets never fall, mean reserve never rises, the deload has ≤ 70 % of the peak sets | every hypertrophy and strength block |
-| G4 | Weekly dose (hypertrophy, intermediate and advanced, 3+ days, 60+ min, gym): chest, back, quadriceps, hamstrings, glutes, shoulders, biceps and triceps get 8–22 effective sets in the peak week | ≥ 95 % of plan and muscle |
-| G5 | Direct work, same plans: chest, back, quadriceps, hamstrings, shoulders, biceps, triceps and calves get ≥ 4 sets as a primary muscle | ≥ 90 % of plan and muscle |
-| G6 | Frequency (hypertrophy, 60+ min, gym): those eight muscles are trained in ≥ 2 sessions of the week | ≥ 95 % of plan and muscle |
-| G7 | Session dose: no muscle gets more than 12 effective sets in one session | ≥ 99 % of sessions |
-| G8 | Repetition ranges (hypertrophy, intermediate and advanced, 60+ min, gym): a week has a range topping at ≤ 10, one topping at ≥ 15 and at least three different ranges | ≥ 90 % of plans |
-| G9 | Continuity between the two training blocks (gym): ≥ 60 % of the compound lifts stay, and something changes | ≥ 90 % of plans |
-| G10 | Balance (gym and dumbbells with bar): pulling sets ≥ 0.8 × pushing sets, hamstring sets ≥ 0.5 × quadriceps sets | ≥ 95 % of plans |
-| G11 | Time used (hypertrophy, ≤ 60 min, gym): a session fills ≥ 65 % of the time offered | ≥ 85 % of sessions |
-| G12 | Strength (gym): the first exercise of every session is a compound lift of ≤ 6 repetitions and ≥ 3 sets, and it is the same in the next block | ≥ 90 % of sessions |
+| | Criterion | Rests on | Passes when |
+|---|---|---|---|
+| G1 M | Integrity: material, exclusions, limitations, level, no exercise twice in a session, session within the time | Internal | 0 violations |
+| G2 M | A plan comes out | Internal | ≥ 99 % of profiles with at least dumbbells, bench and bar; ≥ 90 % with the two smallest sets |
+| G3 M | Blocks ramp: weekly sets never fall, mean reserve never rises, the deload has ≤ 70 % of the peak sets | Heuristic | every hypertrophy and strength block |
+| G4 | Weekly dose (hypertrophy, intermediate and advanced, 3+ days, 60+ min, gym): chest, back, quadriceps, hamstrings, glutes, shoulders, biceps and triceps get 8–20 **effective** sets in the peak week | Evidence | ≥ 95 % of plan and muscle |
+| G5 | Direct work, same plans: chest, back, quadriceps, hamstrings, shoulders, biceps, triceps and calves get ≥ 4 sets as a primary muscle | Heuristic | ≥ 90 % of plan and muscle |
+| G6 | Frequency (hypertrophy, 60+ min, gym): those eight muscles are trained in ≥ 2 sessions of the week | Preference | ≥ 95 % of plan and muscle |
+| G7 | Session dose: no muscle gets more than 12 effective sets in one session | Heuristic | ≥ 99 % of sessions |
+| G8 M | Hypertrophy repetitions lie inside the allowed range of each exercise | Internal | every prescription |
+| G9 | Continuity between the two training blocks (gym): ≥ 60 % of the compound lifts stay, and something changes | Heuristic | ≥ 90 % of plans |
+| G10 | Proportions (gym and dumbbells with bar): pulling sets ≥ 0.8 × pushing sets, effective hamstring sets ≥ 0.5 × quadriceps sets | Preference | ≥ 95 % of plans |
+| G11 | Time used (hypertrophy, ≤ 60 min, gym): a session fills ≥ 65 % of the time offered | Preference | ≥ 85 % of sessions |
+| G12 | Strength (gym): the first exercise of every session is a compound lift of ≤ 6 repetitions and ≥ 3 sets, and it is the same in the next block | Evidence | ≥ 90 % of sessions |
+| G13 | No muscle, primary or secondary, gets more than 20 effective sets in a week | Heuristic | ≥ 99 % of muscle-weeks |
+
+Changes in 0.20.0: G4 counts effective sets and its upper bound is the allocator's own ceiling (it was 22). G8 asked every week
+for a range topping at 10 or less, another at 15 or more and three different ones: variety for its own sake, with no reason
+behind it; it now checks that the prescription respects the exercise. G13 is new. G10 stays but no longer justifies taking
+sets away from a muscle under its target.
+
+### Floors
+
+A mandatory criterion must pass. Any other fails the build when it drops under its floor: what the engine reaches today with a
+small margin (G4 97 %, G5 97 %, G6 96 %, G7 99 %, G9 97 %, G10 76 %, G11 71 %, G12 90 %, G13 98.5 %). A floor is raised when
+the engine improves; lowering one needs the reason written here. In the adaptation half every criterion except the recorded
+failure (A5) must pass.
 
 ## Adaptation
 
@@ -77,8 +102,23 @@ How to read them:
   generator change it was none).
 - Worse than before: with calibration, someone having bad weeks falls under the range in more sets (about 13 % to 16 %).
 
+## Results of engine 0.20.0 (2026-11-28)
+
+The count changed (a secondary muscle used to count a whole set), so these figures are not comparable one to one with 0.19.0.
+
+| | Engine 0.19.0 (its own criteria) | Engine 0.20.0 |
+|---|---|---|
+| Generation | 8.3 (10/12), all mandatory pass | **8.5** (11/13), all mandatory pass |
+| Adaptation | 9.0 (9/10), all mandatory pass | **9.0** (9/10), all mandatory pass |
+
+- Still failing: **G10** (78.5 %: the proportions no longer remove sets from muscles under their target, and presses stay above
+  pulls in several beginner plans; it was 89 %), **G11** (74 %, it was 68 %) and **A5** (four of eight plans without the reserve
+  see no load increase, as in 0.19.0).
+- G4 100 %, G5 99.6 %, G12 90.6 %.
+
 ## Running it
 
 ```
+# generation: part of every run; adaptation: with CI=true or a report file. Reports are written to <file>.*.md
 TRAZO_SCORECARD=<file> dotnet test Trazo.sln -c Release --filter "FullyQualifiedName~Scorecard"
 ```

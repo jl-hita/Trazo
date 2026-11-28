@@ -64,17 +64,17 @@ public static class TrainingMuscleFeedbackMapper
     /// Counts planned weekly sets using the same reviewed primary/secondary stimulus audit
     /// as the generator, so feedback-driven increases respect the effective-volume ceiling.
     /// </summary>
-    public static IReadOnlyDictionary<string, int> CountPlannedEffectiveSets(IEnumerable<string> prescriptionJsons)
+    public static IReadOnlyDictionary<string, decimal> CountPlannedEffectiveSets(IEnumerable<string> prescriptionJsons)
     {
         ArgumentNullException.ThrowIfNull(prescriptionJsons);
-        var totals = new Dictionary<string, int>(StringComparer.Ordinal);
+        var totals = new Dictionary<string, decimal>(StringComparer.Ordinal);
         foreach (var json in prescriptionJsons)
         {
             var exercises = ReadPrescription(json);
             if (exercises is null) continue;
             foreach (var exercise in exercises)
-            foreach (var muscle in exercise.EffectiveMuscles)
-                totals[muscle] = totals.GetValueOrDefault(muscle) + exercise.Sets;
+            foreach (var (muscle, contribution) in exercise.Contributions)
+                totals[muscle] = totals.GetValueOrDefault(muscle) + exercise.Sets * contribution;
         }
         return totals;
     }
@@ -113,11 +113,10 @@ public static class TrainingMuscleFeedbackMapper
                                 secondaryElement.ValueKind == JsonValueKind.Array
                     ? ReadMuscleGroups(secondaryElement)
                     : Array.Empty<TrainingMuscleGroup>();
-                var effective = TrainingStimulus.Of(primary, secondary)
-                    .Select(muscle => muscle.ToString())
-                    .OrderBy(muscle => muscle, StringComparer.Ordinal)
-                    .ToArray();
-                result.Add(new PrescribedExercise(id, sets, effective, primary.Select(muscle => muscle.ToString()).ToArray()));
+                var contributions = TrainingStimulus.Of(primary, secondary, ReadContributions(exercise))
+                    .ToDictionary(pair => pair.Key.ToString(), pair => pair.Value, StringComparer.Ordinal);
+                var effective = contributions.Keys.OrderBy(muscle => muscle, StringComparer.Ordinal).ToArray();
+                result.Add(new PrescribedExercise(id, sets, effective, primary.Select(muscle => muscle.ToString()).ToArray(), contributions));
             }
 
             return result.Count == 0 ? null : result;
@@ -130,6 +129,16 @@ public static class TrainingMuscleFeedbackMapper
         {
             return null;
         }
+    }
+
+    private static IReadOnlyDictionary<TrainingMuscleGroup, decimal>? ReadContributions(JsonElement exercise)
+    {
+        if (!exercise.TryGetProperty("muscleContributions", out var stated) || stated.ValueKind != JsonValueKind.Object) return null;
+        var result = new Dictionary<string, decimal>(StringComparer.Ordinal);
+        foreach (var property in stated.EnumerateObject())
+            if (property.Value.ValueKind == JsonValueKind.Number && property.Value.TryGetDecimal(out var value) && value is >= 0m and <= 1m)
+                result[property.Name] = value;
+        return TrainingStimulus.Parse(result);
     }
 
     private static IReadOnlyList<TrainingMuscleGroup> ReadMuscleGroups(JsonElement values)
@@ -196,7 +205,8 @@ public static class TrainingMuscleFeedbackMapper
         string ExerciseId,
         int Sets,
         IReadOnlyList<string> EffectiveMuscles,
-        IReadOnlyList<string> PrimaryMuscles);
+        IReadOnlyList<string> PrimaryMuscles,
+        IReadOnlyDictionary<string, decimal> Contributions);
 }
 
 public sealed record TrainingMuscleFeedbackRecord(

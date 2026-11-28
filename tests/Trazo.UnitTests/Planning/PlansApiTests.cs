@@ -227,10 +227,10 @@ public abstract class PlansApiBase : IDisposable
         return (user, client, week);
     }
 
-    protected static object CompleteSets(JsonElement session, decimal kg = 60m, int reps = 8) => session.GetProperty("exercises").EnumerateArray()
+    protected static object CompleteSets(JsonElement session, decimal kg = 60m, int reps = 8, int rir = 2) => session.GetProperty("exercises").EnumerateArray()
         .SelectMany(e => Enumerable.Range(1, e.GetProperty("sets").GetInt32()).Select(n => new
         {
-            exerciseId = e.GetProperty("exerciseId").GetString(), setNumber = n, weightKg = kg, repetitions = reps, rir = 2, completed = true
+            exerciseId = e.GetProperty("exerciseId").GetString(), setNumber = n, weightKg = kg, repetitions = reps, rir, completed = true
         })).ToArray();
 
 }
@@ -452,14 +452,25 @@ public sealed class PlansApiTests() : PlansApiBase(enforced: false)
 
         Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync(
             $"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log",
-            new { outcome = "Completed", sets = CompleteSets(session, kg: 60m, reps: 30) })).StatusCode);
+            new { outcome = "Completed", sets = CompleteSets(session, kg: 60m, reps: 30, rir: 4) })).StatusCode);
 
         var again = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
         var exercise = again.GetProperty("sessions")[0].GetProperty("exercises")[0];
         var last = exercise.GetProperty("lastPerformance");
         Assert.Equal(60m, last.GetProperty("sets")[0].GetProperty("weightKg").GetDecimal());
         Assert.Equal(30, last.GetProperty("sets")[0].GetProperty("repetitions").GetInt32());
-        // Every set reached the top of the range: one increment above the heaviest load.
+        // One good session is not enough to propose more load: the same bar as the progression.
+        Assert.Equal("repeat", last.GetProperty("suggestionBasis").GetString());
+
+        var block = await JsonAsync(await client.GetAsync("/api/v1/plans/current/block"));
+        var next = block.GetProperty("weeks")[1].GetProperty("sessions")[0];
+        Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync(
+            $"/api/v1/plans/current/sessions/{next.GetProperty("id").GetString()}/log",
+            new { outcome = "Completed", sets = CompleteSets(next, kg: 60m, reps: 30, rir: 4) })).StatusCode);
+
+        // Every set of the two latest sessions reached the top of the range: one increment above the heaviest load.
+        last = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions")[0]
+            .GetProperty("exercises")[0].GetProperty("lastPerformance");
         Assert.Equal("increase", last.GetProperty("suggestionBasis").GetString());
         Assert.Equal(62.5m, last.GetProperty("suggestedLoadKg").GetDecimal());
     }

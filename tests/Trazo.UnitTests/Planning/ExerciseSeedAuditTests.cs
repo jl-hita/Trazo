@@ -49,13 +49,40 @@ public sealed class ExerciseSeedAuditTests
     [Theory]
     [InlineData("pendlay-row", "Biceps", "ErectorSpinae")]
     [InlineData("pike-push-up", "Triceps", "UpperBack")]
-    [InlineData("rack-pull", "Hamstrings", "Forearms")]
+    [InlineData("rack-pull", "UpperBack", "Hamstrings")]
+    [InlineData("squat", "Adductors", "Hamstrings")]
     public void ASecondaryMuscleCountsAsASetOnlyWhereTheCatalogSaysSo(string id, string counts, string incidental)
     {
         var entry = Entries().Single(x => x.GetProperty("id").GetString() == id);
 
         Assert.Contains(counts, Names(entry, "effectiveSecondaryMuscles"));
         Assert.DoesNotContain(incidental, Names(entry, "effectiveSecondaryMuscles"));
+    }
+
+    [Fact]
+    public void TheDocumentedContributionsAndRangesAreTheOnesOfTheSeed()
+    {
+        var document = File.ReadAllLines(Path.GetFullPath(Path.Combine(SeedsDirectory, "..", "..", "..", "docs", "exercise-muscle-contributions.md")));
+        var rows = document.Where(line => line.StartsWith("| ", StringComparison.Ordinal))
+            .Select(line => line.Split('|', StringSplitOptions.TrimEntries))
+            .Where(cells => cells.Length == 10).ToDictionary(cells => cells[1]);
+
+        Assert.All(Entries(), x =>
+        {
+            var id = x.GetProperty("id").GetString()!;
+            Assert.True(rows.TryGetValue(id, out var cells), $"{id} is not documented");
+            var contributions = x.GetProperty("muscleContributions").EnumerateObject().ToList();
+            string Counting(decimal value)
+            {
+                var muscles = contributions.Where(c => c.Value.GetDecimal() == value).Select(c => c.Name).Order(StringComparer.Ordinal).ToList();
+                return muscles.Count == 0 ? "—" : string.Join(", ", muscles);
+            }
+            static string Sorted(string cell) => string.Join(", ", cell.Split(", ").Order(StringComparer.Ordinal));
+            static string Range(JsonElement range) => $"{range.GetProperty("min").GetInt32()}-{range.GetProperty("max").GetInt32()}";
+            Assert.Equal((id, Counting(1m), Counting(0.5m), Counting(0m)), (id, Sorted(cells![2]), Sorted(cells[3]), Sorted(cells[4])));
+            Assert.Equal((id, Range(x.GetProperty("hypertrophyPreferredRepRange")), Range(x.GetProperty("hypertrophyAllowedRepRange"))),
+                (id, cells[6], cells[7]));
+        });
     }
 
     [Fact]

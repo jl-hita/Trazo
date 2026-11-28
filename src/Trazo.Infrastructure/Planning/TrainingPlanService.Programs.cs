@@ -44,7 +44,7 @@ public sealed partial class TrainingPlanService
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var equipment = candidates.Candidates.Where(c => used.Contains(c.ExerciseId)).SelectMany(c => c.RequiredEquipment)
             .Select(PlanProfileParser.NormalizeToken).Where(t => t.Length > 0 && t != "machine").Distinct().Order(StringComparer.Ordinal).ToList();
-        var sets = week.SelectMany(s => s.Exercises).SelectMany(e => e.StimulatedMuscles().Select(m => (Muscle: m, e.Sets)))
+        var sets = week.SelectMany(s => s.Exercises).SelectMany(e => e.Contributions().Select(c => (Muscle: c.Key, Sets: e.Sets * c.Value)))
             .GroupBy(x => x.Muscle).OrderByDescending(g => g.Sum(x => x.Sets)).ThenBy(g => g.Key)
             .Select(g => new ProgramMuscleSets(g.Key.ToString(), g.Sum(x => x.Sets))).ToList();
         var first = week[0];

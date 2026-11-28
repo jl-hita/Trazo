@@ -735,6 +735,11 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<string[]>("SuitableGoals").IsRequired().HasColumnType("text[]");
             b.Property<string[]>("RequiredEquipment").IsRequired().HasColumnType("text[]");
             b.Property<string[]>("EffectiveSecondaryMuscles").IsRequired().HasColumnType("text[]");
+            b.Property<string>("MuscleContributions").IsRequired().HasColumnType("jsonb");
+            b.Property<int?>("PreferredMinRepetitions");
+            b.Property<int?>("PreferredMaxRepetitions");
+            b.Property<int?>("AllowedMinRepetitions");
+            b.Property<int?>("AllowedMaxRepetitions");
             b.Property<string[]>("Emphasis").IsRequired().HasColumnType("text[]");
             b.Property<string[]>("LimitationAreas").IsRequired().HasColumnType("text[]");
             b.Property<string[]>("AllowedTechniques").IsRequired().HasColumnType("text[]");

@@ -10,8 +10,8 @@ public static class TrainingMuscleFeedbackAdapter
 
     public static IReadOnlyList<TrainingMuscleFeedbackDecision> Evaluate(
         IReadOnlyList<TrainingMuscleFeedbackExposure> chronological,
-        IReadOnlyDictionary<string, int> plannedWeeklySetsByMuscle,
-        IReadOnlyDictionary<string, int> weeklyCeilingByMuscle,
+        IReadOnlyDictionary<string, decimal> plannedWeeklySetsByMuscle,
+        IReadOnlyDictionary<string, decimal> weeklyCeilingByMuscle,
         int maximumSetsPerExercise = MaximumSetsPerExercise,
         bool discomfortNotCollected = false)
     {

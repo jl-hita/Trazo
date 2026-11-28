@@ -30,6 +30,17 @@ public sealed class ExerciseCatalogItem
     public int SelectionPriority { get; set; }
     /// <summary>The secondary muscles the exercise stimulates enough to count a set.</summary>
     public string[] EffectiveSecondaryMuscles { get; set; } = [];
+    /// <summary>
+    /// How much one set counts for each muscle the exercise lists (1 primary, a fraction or 0 secondary). Empty for exercises nobody
+    /// has graded: the engine then counts 1 for primary and half for the effective secondary muscles.
+    /// </summary>
+    public Dictionary<string, decimal> MuscleContributions { get; set; } = [];
+    /// <summary>Where hypertrophy prescriptions start (a programming preference, not a demonstrated optimum). Null when not stated.</summary>
+    public int? PreferredMinRepetitions { get; set; }
+    public int? PreferredMaxRepetitions { get; set; }
+    /// <summary>The wider range hypertrophy prescriptions of this exercise stay in. Null when not stated.</summary>
+    public int? AllowedMinRepetitions { get; set; }
+    public int? AllowedMaxRepetitions { get; set; }
     /// <summary>Parts of a muscle group the plan reserves direct work for (for example <c>LateralDeltoid</c>).</summary>
     public string[] Emphasis { get; set; } = [];
     /// <summary>Body areas for which the exercise is avoided when the user declares a limitation there.</summary>

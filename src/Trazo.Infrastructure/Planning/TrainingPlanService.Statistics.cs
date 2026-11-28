@@ -17,8 +17,8 @@ public sealed partial class TrainingPlanService
                           select new { set.ExerciseId, LogId = log.Id, LoggedAt = log.PerformedAt, set.WeightKg, set.Repetitions, set.SetNumber, set.SegmentIndex }).ToListAsync(ct);
         var ids = rows.Select(r => r.ExerciseId).Distinct().ToList();
         var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles }).ToListAsync(ct);
-        var info = catalog.ToDictionary(e => e.Id, e => new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles));
+            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct);
+        var info = catalog.ToDictionary(e => e.Id, e => new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions));
         var plan = await ActivePlanAsync(userId, ct);
         return ProgressCalculator.Build(
             rows.Select(r => new ProgressSetRow(r.ExerciseId, r.LogId, r.LoggedAt, r.WeightKg, r.Repetitions, r.SetNumber, r.SegmentIndex)).ToList(),
@@ -44,7 +44,7 @@ public sealed partial class TrainingPlanService
 
     private static IReadOnlyList<DoseExercise> PrescribedDose(string json, IReadOnlyDictionary<string, IReadOnlyList<string>> stored) =>
         PrescriptionJson.Read(PrescriptionJson.CompleteStimulus(json, stored))
-            .Select(e => new DoseExercise(e.ExerciseId, e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets)).ToList();
+            .Select(e => new DoseExercise(e.ExerciseId, e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, Coefficients(e))).ToList();
 
     public async Task<BlockSummariesView?> GetBlockSummariesAsync(Guid userId, CancellationToken ct)
     {
@@ -61,7 +61,7 @@ public sealed partial class TrainingPlanService
         var logOfSession = logs.ToDictionary(l => l.PlannedSessionId);
         var ids = logs.SelectMany(l => l.Sets).Select(s => s.ExerciseId).Distinct().ToList();
         var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-                .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles }).ToListAsync(ct))
+                .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
             .ToDictionary(e => e.Id);
         var stored = await StoredStimulusAsync(ct);
 
@@ -72,7 +72,8 @@ public sealed partial class TrainingPlanService
                 .Where(l => l.Sets.Any(s => s.Completed)).ToList();
             var performed = done.Select(log => (IReadOnlyList<DoseExercise>)log.Sets.Where(s => s.Completed && catalog.ContainsKey(s.ExerciseId))
                 .GroupBy(s => s.ExerciseId)
-                .Select(g => new DoseExercise(g.Key, catalog[g.Key].PrimaryMuscles, catalog[g.Key].EffectiveSecondaryMuscles, LoggedSets.EffectiveCount(g)))
+                .Select(g => new DoseExercise(g.Key, catalog[g.Key].PrimaryMuscles, catalog[g.Key].EffectiveSecondaryMuscles, LoggedSets.EffectiveCount(g),
+                    catalog[g.Key].MuscleContributions))
                 .ToList()).ToList();
             var sets = done.SelectMany(log => log.Sets.Where(s => s.Completed)
                 .Select(s => new ProgressSetRow(s.ExerciseId, log.Id, log.PerformedAt, s.WeightKg, s.Repetitions, s.SetNumber, s.SegmentIndex))).ToList();

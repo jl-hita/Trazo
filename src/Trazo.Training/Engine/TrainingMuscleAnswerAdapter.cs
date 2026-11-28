@@ -23,7 +23,7 @@ public static class TrainingMuscleAnswerAdapter
             .ToArray();
 
         var decisions = new List<TrainingMuscleFeedbackDecision>();
-        var overworked = recent.Where(g => g.Sessions.All(Overworked)).ToArray();
+        var overworked = recent.Where(g => g.Sessions.All(Overworked) && g.Sessions.Any(Corroborated)).ToArray();
         // An exercise that also trains a muscle that has had enough never takes a set, whatever its other muscles say.
         var enough = overworked.Select(g => g.Muscle).ToHashSet(StringComparer.Ordinal);
 
@@ -33,7 +33,7 @@ public static class TrainingMuscleAnswerAdapter
                 .OrderByDescending(e => e.Sets).ThenBy(e => e.ExerciseId, StringComparer.Ordinal).FirstOrDefault();
             if (pick is not null)
                 decisions.Add(new(TrainingMuscleFeedbackAction.ReduceSet, muscle, pick.ExerciseId,
-                    $"Dos sesiones seguidas con {TrainingMuscleNames.InText(muscle)} sin recuperar o con demasiado trabajo. Se quita una serie.",
+                    $"Dos sesiones seguidas con {TrainingMuscleNames.InText(muscle)} sin recuperar o con demasiado trabajo, y confirmado por el rendimiento o por las dos respuestas. Se quita una serie.",
                     // Losing performance as well does not wait for the usual pause between changes.
                     Urgent: sessions[^1].PerformanceFell));
         }
@@ -53,6 +53,11 @@ public static class TrainingMuscleAnswerAdapter
 
     private static bool Overworked(TrainingMuscleSession session) =>
         Is(session.Recovery, "notRecovered") || Is(session.Workload, "high");
+
+    // What a person says does not take work away by itself: in one of the two sessions something else has to agree, either the
+    // performance measured on the muscle's lifts or both answers saying the same (not recovered AND too much).
+    private static bool Corroborated(TrainingMuscleSession session) =>
+        session.PerformanceFell || (Is(session.Recovery, "notRecovered") && Is(session.Workload, "high"));
 
     private static bool Underworked(TrainingMuscleSession session) =>
         Is(session.Recovery, "recovered") && Is(session.Workload, "low") && !session.PerformanceFell && !session.Discomfort;

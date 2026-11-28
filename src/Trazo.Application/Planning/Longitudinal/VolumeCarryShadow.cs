@@ -1,14 +1,17 @@
 namespace Trazo.Application.Planning.Longitudinal;
 
-/// <summary>One set the user's answers added (+1) or took away (-1) in an exercise during a block, by the muscles it trains directly.</summary>
-public sealed record BlockSetChange(IReadOnlyList<string> Muscles, int Sets);
+/// <summary>
+/// One set the user's answers added (+1) or took away (-1) in an exercise during a block, with what a set of that exercise counts for
+/// each muscle.
+/// </summary>
+public sealed record BlockSetChange(IReadOnlyDictionary<string, decimal> Contributions, int Sets);
 
 /// <summary>What a block showed about one muscle.</summary>
 public sealed record BlockMuscleResult(string Muscle, int DecliningPeriods, int PainSessions);
 
 /// <param name="NetSets">Sets the answers added (positive) or took away during the block.</param>
 /// <param name="ProposedSets">Weekly sets that WOULD be carried into the next block. Never applied.</param>
-public sealed record ShadowCarryMuscle(string Muscle, int NetSets, int ProposedSets, int DecliningPeriods, int PainSessions);
+public sealed record ShadowCarryMuscle(string Muscle, decimal NetSets, decimal ProposedSets, int DecliningPeriods, int PainSessions);
 
 /// <summary>The carry that was worked out, and kept without applying it, when a block was generated.</summary>
 public sealed record ShadowCarry(string PolicyVersion, int FromSequence, IReadOnlyList<ShadowCarryMuscle> Muscles);
@@ -20,7 +23,8 @@ public sealed record ShadowCarry(string PolicyVersion, int FromSequence, IReadOn
 /// </summary>
 public static class VolumeCarryShadow
 {
-    public const string Version = "carry-shadow-1";
+    // 2: effective sets (a set counts by the exercise's coefficient), where 1 counted a whole set for the primary muscles only.
+    public const string Version = "carry-shadow-2";
     public const int MaximumCarriedSets = 2;
 
     public static ShadowCarry Compute(
@@ -28,7 +32,7 @@ public static class VolumeCarryShadow
     {
         ArgumentNullException.ThrowIfNull(changes);
         ArgumentNullException.ThrowIfNull(results);
-        var muscles = changes.SelectMany(c => c.Muscles.Distinct(StringComparer.Ordinal).Select(m => (Muscle: m, c.Sets)))
+        var muscles = changes.SelectMany(c => c.Contributions.Select(m => (Muscle: m.Key, Sets: c.Sets * m.Value)))
             .GroupBy(x => x.Muscle, StringComparer.Ordinal)
             .OrderBy(g => g.Key, StringComparer.Ordinal)
             .Select(g =>

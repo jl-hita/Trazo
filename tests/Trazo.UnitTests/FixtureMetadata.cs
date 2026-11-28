@@ -90,7 +90,7 @@ internal static class FixtureMetadata
             ["zercher-squat"] = [TrainingMuscleGroup.Glutes, TrainingMuscleGroup.Quadriceps],
             ["barbell-bulgarian-split-squat"] = [TrainingMuscleGroup.Glutes, TrainingMuscleGroup.Quadriceps],
             ["pistol-squat"] = [TrainingMuscleGroup.Glutes, TrainingMuscleGroup.Quadriceps],
-            ["rack-pull"] = [TrainingMuscleGroup.Glutes, TrainingMuscleGroup.Hamstrings],
+            ["rack-pull"] = [TrainingMuscleGroup.Glutes],
             ["deficit-deadlift"] = [TrainingMuscleGroup.Glutes, TrainingMuscleGroup.Hamstrings],
             ["good-morning"] = [TrainingMuscleGroup.Glutes, TrainingMuscleGroup.Hamstrings],
             ["hanging-leg-raise"] = [TrainingMuscleGroup.HipFlexors],

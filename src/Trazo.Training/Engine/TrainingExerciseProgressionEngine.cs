@@ -10,6 +10,7 @@ public static class TrainingExerciseProgressionEngine
     private const decimal DefaultMaximumLoadIncreasePercent = 5m;
     // Without the reserve written down, effort is unknown: one more session at the top is asked for instead.
     private const int RequiredTopRangeExposuresWithoutReserve = 3;
+    private const int ClearlyAboveRangeRepetitions = 2;
     // Calibration: a load far below what the person can do moves faster than one step per two sessions. The surplus asked of
     // every set, and the largest single jump, are internal product values.
     private const decimal CalibrationReserveSurplus = 2m;
@@ -129,7 +130,10 @@ public static class TrainingExerciseProgressionEngine
             streak.Add(previous);
         }
 
-        var reserveMissing = streak.Take(RequiredConsecutiveTopRangeExposures).Any(x => x.ReserveMissing);
+        // Without the reserve, sets well past the top of the range are evidence enough on their own: whatever was left in reserve,
+        // the load asks for less than the range wants.
+        var reserveMissing = streak.Take(RequiredConsecutiveTopRangeExposures).Any(x => x.ReserveMissing &&
+            !x.Sets.All(set => set.Repetitions!.Value >= prescription.MaxRepetitions + ClearlyAboveRangeRepetitions));
         var requiredExposures = reserveMissing ? RequiredTopRangeExposuresWithoutReserve : RequiredConsecutiveTopRangeExposures;
         if (streak.Count < requiredExposures)
             return Recommendation(TrainingExerciseProgressionAction.ConfirmTopOfRange, reserveMissing

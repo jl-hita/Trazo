@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Trazo.Application.Catalog;
 using Trazo.Application.Localization;
 using Trazo.Domain.Training;
+using Trazo.Training;
 using Trazo.Infrastructure.Persistence;
 
 namespace Trazo.Infrastructure.Seeding;
@@ -63,6 +64,12 @@ public sealed class ExerciseSeedReportService(TrazoDbContext db)
             Check(engine, "limitationAreas", SameSet(expected.LimitationAreas ?? [], row.LimitationAreas));
         Check(engine, "allowedTechniques", SameSet(expected.AllowedTechniques ?? [], row.AllowedTechniques));
             Check(engine, "metadataReviewed", expected.MetadataReviewed == row.MetadataReviewed);
+            // The seed text may leave defaults unsaid: the validated entry is what the catalog stores.
+            var canonical = ExerciseMetadataValidator.Validate(expected).Metadata;
+            Check(engine, "muscleContributions", ExerciseCatalogSeeder.SameContributions(row.MuscleContributions, canonical.MuscleContributions));
+            var stored_ = Metadata(row);
+            Check(engine, "hypertrophyPreferredRepRange", canonical.HypertrophyPreferredRepRange == stored_.HypertrophyPreferredRepRange);
+            Check(engine, "hypertrophyAllowedRepRange", canonical.HypertrophyAllowedRepRange == stored_.HypertrophyAllowedRepRange);
 
             var content = new List<string>();
             Check(content, "source", entry.Source == row.Source);
@@ -118,7 +125,11 @@ public sealed class ExerciseSeedReportService(TrazoDbContext db)
         item.Id, item.NameEs, item.NameEn, item.DescriptionEs, item.InstructionsEs, item.TipsEs, item.ForceType, item.Mechanic,
         item.Difficulty, item.Equipment, item.BodyPart, item.Met, item.IsUnilateral, item.IsBodyweight, item.MovementPattern,
         item.PrimaryMuscles, item.SecondaryMuscles, item.MinimumExperience, item.SuitableGoals, item.RequiredEquipment,
-        item.SelectionPriority, item.EffectiveSecondaryMuscles, item.Emphasis, item.LimitationAreas, item.MetadataReviewed, item.AllowedTechniques);
+        item.SelectionPriority, item.EffectiveSecondaryMuscles, item.Emphasis, item.LimitationAreas, item.MetadataReviewed, item.AllowedTechniques,
+        item.MuscleContributions.Count == 0 ? null : item.MuscleContributions,
+        Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions), Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions));
+
+    private static TrainingRepetitionRange? Range(int? min, int? max) => min is { } low && max is { } high ? new(low, high) : null;
 
     /// <summary>The texts the seed holds for one exercise: Spanish from the catalog file and the translation files.</summary>
     private static IEnumerable<(string Language, ExerciseText Text)> SeedTexts(ExerciseSeed seed, ExerciseSeedEntry entry)

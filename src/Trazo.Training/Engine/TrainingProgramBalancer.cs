@@ -1,10 +1,11 @@
 namespace Trazo.Training;
 
 /// <summary>
-/// Keeps two proportions of a unit of sessions: pulling next to pushing, and hamstrings next to quadriceps. The allocator
+/// Leans a unit of sessions toward two proportions: pulling next to pushing, and hamstrings next to quadriceps. The allocator
 /// works muscle by muscle and by time, so a plan could end with much more pressing than rowing, or legs almost only for the
-/// front of the thigh. Sets are first added to the side that lags, where they fit; where they do not, the leading side gives
-/// one back. Every ratio is an internal product heuristic.
+/// front of the thigh. Both proportions are product preferences, not evidence-based thresholds, so they never cost hypertrophy:
+/// a set is added to the side that lags only where every muscle it counts for stays under its weekly ceiling and the session
+/// stays in time; the leading side gives a set back only when every muscle of that exercise keeps at least its weekly target.
 /// </summary>
 public static class TrainingProgramBalancer
 {
@@ -17,7 +18,8 @@ public static class TrainingProgramBalancer
     public static IReadOnlyList<TrainingSessionPrescription> Balance(
         IReadOnlyList<TrainingSessionPrescription> sessions, IReadOnlyCollection<TrainingExerciseCandidate> catalog,
         TrainingGoal goal, int maximumSessionDurationMinutes,
-        IReadOnlyDictionary<TrainingMuscleGroup, decimal> ceilings, decimal weeksPerGroup = 1m)
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal> ceilings,
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal> targets, decimal weeksPerGroup = 1m)
     {
         ArgumentNullException.ThrowIfNull(sessions);
         ArgumentNullException.ThrowIfNull(catalog);
@@ -27,16 +29,23 @@ public static class TrainingProgramBalancer
         foreach (var week in sessions.GroupBy(s => s.WeekNumber))
         {
             var group = week.ToArray();
-            // A set added for balance never takes a muscle it trains past its own weekly ceiling, nor any muscle past twenty.
+            // A set added for balance never takes a muscle it counts for, primary or secondary, past its own weekly ceiling, nor
+            // any muscle past twenty.
             bool Fits(TrainingExercisePrescription exercise)
             {
                 var volume = TrainingProgramVolumeAllocator.CalculateEffectiveVolume(group);
-                return exercise.StimulatedMuscles().All(muscle =>
+                return exercise.Contributions().All(pair =>
                 {
-                    var after = (volume.GetValueOrDefault(muscle) + 1m) / weeksPerGroup;
-                    return after <= AbsoluteWeeklySetCeiling &&
-                           (!exercise.PrimaryMuscleGroups.Contains(muscle) || !ceilings.TryGetValue(muscle, out var ceiling) || after <= ceiling);
+                    var after = (volume.GetValueOrDefault(pair.Key) + pair.Value) / weeksPerGroup;
+                    return after <= AbsoluteWeeklySetCeiling && (!ceilings.TryGetValue(pair.Key, out var ceiling) || after <= ceiling);
                 });
+            }
+            // A set is only given back from a surplus: nothing drops under its weekly target for the sake of a proportion.
+            bool Spare(TrainingExercisePrescription exercise)
+            {
+                var volume = TrainingProgramVolumeAllocator.CalculateEffectiveVolume(group);
+                return exercise.Contributions().All(pair => !targets.TryGetValue(pair.Key, out var target) ||
+                    (volume.GetValueOrDefault(pair.Key) - pair.Value) / weeksPerGroup >= target);
             }
 
             for (var move = 0; move < MaximumMoves; move++)
@@ -44,13 +53,14 @@ public static class TrainingProgramBalancer
                 if (PullDeficit(group, patterns) > 0m)
                 {
                     if (Add(group, e => IsPull(patterns, e) && Fits(e), goal, maximumSessionDurationMinutes)) continue;
-                    if (Remove(group, e => IsPush(patterns, e) && !IsMainLift(e, goal))) continue;
+                    if (Remove(group, e => IsPush(patterns, e) && !IsMainLift(e, goal) && Spare(e))) continue;
                 }
                 if (HamstringDeficit(group) > 0m)
                 {
                     if (Add(group, e => Trains(e, TrainingMuscleGroup.Hamstrings) && !e.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Quadriceps) && Fits(e),
                             goal, maximumSessionDurationMinutes)) continue;
-                    if (Remove(group, e => Trains(e, TrainingMuscleGroup.Quadriceps) && !Trains(e, TrainingMuscleGroup.Hamstrings) && !IsMainLift(e, goal))) continue;
+                    if (Remove(group, e => Trains(e, TrainingMuscleGroup.Quadriceps) && !Trains(e, TrainingMuscleGroup.Hamstrings) &&
+                            !IsMainLift(e, goal) && Spare(e))) continue;
                 }
                 break;
             }
@@ -80,9 +90,9 @@ public static class TrainingProgramBalancer
 
     private static decimal HamstringDeficit(IEnumerable<TrainingSessionPrescription> week)
     {
-        var exercises = week.SelectMany(s => s.Exercises).ToArray();
-        return MinimumHamstringsPerQuadriceps * exercises.Where(e => Trains(e, TrainingMuscleGroup.Quadriceps)).Sum(e => e.Sets)
-               - exercises.Where(e => Trains(e, TrainingMuscleGroup.Hamstrings)).Sum(e => e.Sets);
+        var volume = TrainingProgramVolumeAllocator.CalculateEffectiveVolume(week);
+        return MinimumHamstringsPerQuadriceps * volume.GetValueOrDefault(TrainingMuscleGroup.Quadriceps)
+               - volume.GetValueOrDefault(TrainingMuscleGroup.Hamstrings);
     }
 
     private static bool Add(

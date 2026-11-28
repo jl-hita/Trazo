@@ -76,16 +76,54 @@ public sealed class MuscleAnswerTests : PlansApiBase
         Assert.All(await PendingAsync(client), s => Assert.Equal(5, Sets(s)));
     }
 
+    [Fact]
+    public async Task BothAnswersSayingTooMuchTwiceTakeASetAway()
+    {
+        var client = await StartAsync("muscle-cut@example.com");
+
+        Assert.Empty(await LogNextAsync(client, "notRecovered", "high"));
+        Assert.Equal(["muscle_reduce_set"], await LogNextAsync(client, "notRecovered", "high"));
+        Assert.All(await PendingAsync(client), s => Assert.Equal(3, Sets(s)));
+    }
+
+    [Fact]
+    public async Task ADeloadIsNotStackedWithACutFromTheMuscleAnswers()
+    {
+        var client = await StartAsync("muscle-deload@example.com");
+        var answers = new Dictionary<string, object> { ["Chest"] = new { recovery = "notRecovered", workload = "high" } };
+        var together = new List<string>();
+        for (var i = 0; i < 3; i++)
+        {
+            Clock.Now = Clock.Now.AddDays(2);
+            var session = (await PendingAsync(client))[0];
+            // Not recovered, and half of the sets left undone for fatigue: two kinds of stress, three sessions running.
+            var response = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log", new
+            {
+                outcome = "Partial", nonCompletionReason = "Fatigue", muscleFeedback = answers,
+                sets = Enumerable.Range(1, Sets(session)).Select(n => new
+                {
+                    exerciseId = "bench-press", setNumber = n, weightKg = n <= 2 ? (int?)60 : null, repetitions = n <= 2 ? (int?)8 : null,
+                    rir = n <= 2 ? (int?)0 : null, completed = n <= 2, skippedReason = n <= 2 ? null : "fatigue"
+                }).ToArray()
+            });
+            Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+            var applied = (await JsonAsync(response)).GetProperty("adaptation").GetProperty("applied").EnumerateArray()
+                .Select(a => a.GetProperty("kind").GetString()!).ToList();
+            if (applied.Contains("deload")) together = applied;
+        }
+
+        Assert.Contains("deload", together);
+        Assert.DoesNotContain(together, kind => kind.StartsWith("muscle_", StringComparison.Ordinal));
+    }
+
     [Theory]
     [InlineData("notRecovered", "adequate")]
     [InlineData("justRecovered", "high")]
-    public async Task TooMuchTwiceTakesASetAway(string recovery, string workload)
+    public async Task OneComplaintAloneWithSteadyPerformanceTakesNothingAway(string recovery, string workload)
     {
-        var client = await StartAsync($"muscle-cut-{recovery}@example.com");
+        var client = await StartAsync($"muscle-keep-{recovery}@example.com");
 
-        Assert.Empty(await LogNextAsync(client, recovery, workload));
-        Assert.Equal(["muscle_reduce_set"], await LogNextAsync(client, recovery, workload));
-        Assert.All(await PendingAsync(client), s => Assert.Equal(3, Sets(s)));
+        for (var i = 0; i < 3; i++) Assert.Empty(await LogNextAsync(client, recovery, workload));
     }
 
     [Theory]

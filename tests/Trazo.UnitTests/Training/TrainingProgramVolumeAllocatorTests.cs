@@ -6,7 +6,7 @@ namespace Trazo.UnitTests.Training;
 public sealed class TrainingProgramVolumeAllocatorTests
 {
     [Fact]
-    public void BenchPressCountsMeaningfulTricepsStimulusAsAFullSet()
+    public void BenchPressCountsHalfASetForTheTriceps()
     {
         var session = Session(new TrainingExercisePrescription(
             "bench-press", "v1", "Press banca", 1, 2, 8, 12, 2m, 120,
@@ -16,11 +16,11 @@ public sealed class TrainingProgramVolumeAllocatorTests
         var volume = TrainingProgramVolumeAllocator.CalculateEffectiveVolume([session]);
 
         Assert.Equal(2m, volume[TrainingMuscleGroup.Chest]);
-        Assert.Equal(2m, volume[TrainingMuscleGroup.Triceps]);
+        Assert.Equal(1m, volume[TrainingMuscleGroup.Triceps]);
     }
 
     [Fact]
-    public void RowCountsMeaningfulBicepsAndLatStimulusAsFullSets()
+    public void RowCountsHalfASetForItsSecondaryMuscles()
     {
         var session = Session(new TrainingExercisePrescription(
             "barbell-row", "v1", "Remo con barra", 1, 3, 8, 12, 2m, 120,
@@ -30,8 +30,8 @@ public sealed class TrainingProgramVolumeAllocatorTests
         var volume = TrainingProgramVolumeAllocator.CalculateEffectiveVolume([session]);
 
         Assert.Equal(3m, volume[TrainingMuscleGroup.UpperBack]);
-        Assert.Equal(3m, volume[TrainingMuscleGroup.Biceps]);
-        Assert.Equal(3m, volume[TrainingMuscleGroup.Lats]);
+        Assert.Equal(1.5m, volume[TrainingMuscleGroup.Biceps]);
+        Assert.Equal(1.5m, volume[TrainingMuscleGroup.Lats]);
     }
 
     [Fact]
@@ -50,8 +50,8 @@ public sealed class TrainingProgramVolumeAllocatorTests
 
         Assert.Equal(0, triceps.PrimarySets);
         Assert.Equal(2, triceps.SecondarySets);
-        Assert.Equal(2m, triceps.EstimatedEffectiveSets);
-        Assert.DoesNotContain("0,5", report.Methodology);
+        Assert.Equal(1m, triceps.EstimatedEffectiveSets);
+        Assert.Contains("0,5", report.Methodology);
     }
 
     [Fact]
