@@ -2,6 +2,9 @@
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Trazo.Infrastructure.Persistence;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -119,7 +122,7 @@ public sealed class EngineSimulationTests : PlansApiBase
         {
             var answer = await client.GetAsync("/api/v1/plans/current/next");
             if (answer.StatusCode == HttpStatusCode.NotFound) break;
-            if (answer.StatusCode != HttpStatusCode.OK) { Report("http", $"next: {(int)answer.StatusCode} {await answer.Content.ReadAsStringAsync()}"); break; }
+            if (answer.StatusCode != HttpStatusCode.OK) { Report("http", $"next: {(int)answer.StatusCode} {await answer.Content.ReadAsStringAsync()} {await ServerErrorsAsync()}"); break; }
             var next = await JsonAsync(answer);
             if (!next.TryGetProperty("session", out var session) || session.ValueKind != JsonValueKind.Object) break;
             var weeks = (Clock.Now - Start).TotalDays / 7;
@@ -214,7 +217,7 @@ public sealed class EngineSimulationTests : PlansApiBase
                 painReported = hurts, sets, exerciseFeedback = feedback.Count > 0 ? feedback : null,
                 muscleFeedback = muscles.Count > 0 ? muscles : null
             });
-            if (logged.StatusCode != HttpStatusCode.OK) { Report("http", $"log {n}: {(int)logged.StatusCode} {await logged.Content.ReadAsStringAsync()}"); break; }
+            if (logged.StatusCode != HttpStatusCode.OK) { Report("http", $"log {n}: {(int)logged.StatusCode} {await logged.Content.ReadAsStringAsync()} {await ServerErrorsAsync()}"); break; }
             tally.Sessions++;
             var adaptation = (await JsonAsync(logged)).GetProperty("adaptation");
             foreach (var advice in adaptation.GetProperty("exercises").EnumerateArray())
@@ -250,6 +253,22 @@ public sealed class EngineSimulationTests : PlansApiBase
             if (ratio > 1.2) tally.Overloaded++;
         }
         return tally;
+    }
+
+    /// <summary>
+    /// The exceptions behind a failed request: the answer only carries a trace id, and a rare server error in continuous
+    /// integration cannot be explained afterwards without them. Tickets are written in the background, so it waits a little.
+    /// </summary>
+    private async Task<string> ServerErrorsAsync()
+    {
+        for (var attempt = 0; attempt < 20; attempt++)
+        {
+            using var scope = _factory.Services.CreateScope();
+            var tickets = await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().ErrorTickets.AsNoTracking().ToListAsync();
+            if (tickets.Count > 0) return string.Join(" | ", tickets.Select(t => $"{t.ErrorType} {t.StackTrace}"));
+            await Task.Delay(500);
+        }
+        return "(no error ticket recorded)";
     }
 
     [Fact]
