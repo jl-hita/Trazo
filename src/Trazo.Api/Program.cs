@@ -214,6 +214,16 @@ builder.Services.AddRateLimiter(options =>
         RateLimitPartition.GetFixedWindowLimiter(
             "refpub|" + (httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown"),
             _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    // Renewal, profile and sign-out of a session (see AuthenticationEndpoints.SessionRateLimitPolicy). Counted per account
+    // when signed in. A renewal is anonymous: its limit per address is wide, since the token itself cannot be guessed.
+    options.AddPolicy(AuthenticationEndpoints.SessionRateLimitPolicy, httpContext =>
+    {
+        var account = httpContext.User.FindFirstValue("sub") ?? httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var limit = account is null ? 300 : 60;
+        return RateLimitPartition.GetFixedWindowLimiter(
+            account is null ? "ses|ip|" + (httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown") : "ses|user|" + account,
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = limit, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 });
+    });
     options.AddPolicy("auth", httpContext =>
         RateLimitPartition.GetFixedWindowLimiter(
             httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",

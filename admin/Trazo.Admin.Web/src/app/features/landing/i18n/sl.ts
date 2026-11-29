@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Treniraj', title: 'Ve, kaj si naredil zadnjič',
       text: 'Vsaka vaja pokaže prejšnji rezultat in predlagano težo. Beleženje serije sta dva dotika.',
-      points: ['Prejšnji rezultat in ciljna teža pri vsaki vaji', 'Vgrajen časovnik počitka', 'Deluje tudi brez signala'],
+      points: ['Prejšnji rezultat in ciljna teža pri vsaki vaji', 'Vgrajen časovnik počitka'],
       shots: [shot('16-session', 'Podrobnosti treninga'), shot('17-workout', 'Beleženje serij')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Načrtuj po svoje', text: 'Ustvarjaj makrocikle, mezocikle in rutine brezplačno in brez umetnih omejitev.' },
     { title: 'Vsak trening pregledno', text: 'Serije, ponovitve, RIR in počitek pri vsaki vaji, s sliko in tehniko pri roki.' },
     { title: 'Premišljene zamenjave vaj', text: 'Alternative, skladne z ravnjo, opremo in omejitvami, ne da bi se načrt podrl.' },
-    { title: 'Preprosto beleženje', text: 'Zabeleži vsako serijo in uporabi časovnik. Deluje tudi ob izpadu povezave.' },
+    { title: 'Preprosto beleženje', text: 'Zabeleži vsako serijo in uporabi časovnik.' },
     { title: 'Katalog vaj', text: 'Več kot 140 vaj z iskanjem, filtri in karticami s slikami.' },
     { title: 'Zaščiten račun', text: 'Prijava z Google ali e-pošto, dvostopenjsko preverjanje in šifriranje v napravi.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Novi bloki, zgrajeni na dejanskem napredku'
   ],
   premiumAnnual: 'ali 49,99 € na leto (4,17 € na mesec)',
-  pricingNote: 'Predvidene cene ob izidu. Ročno načrtovanje ostane brezplačno; samodejno ustvarjanje in prilagajanje sta Premium. Premium ima 14-dnevno brezplačno preizkusno obdobje.',
+  pricingNote: 'Predvidene cene ob izidu. Ročno načrtovanje ostane brezplačno; samodejno ustvarjanje in prilagajanje sta Premium.',
   faqTitle: 'Pogosta vprašanja',
   faq: [
     { q: 'Je to umetna inteligenca?', a: 'Ne. Motor je determinističen in temelji na načelih vadbe: dvojno napredovanje, tedenski obseg po mišicah, regeneracija in razbremenitev. Brez izmišljenih besedil in skritih naključij: na tvoje podatke uporabi znana pravila in vsako odločitev razloži.' },

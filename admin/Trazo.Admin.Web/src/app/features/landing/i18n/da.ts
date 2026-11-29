@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Træn', title: 'Den ved, hvad du lavede sidst',
       text: 'Hver øvelse viser din tidligere præstation og den foreslåede vægt. Et sæt registreres med to tryk.',
-      points: ['Sidste gang og målvægt ved hver øvelse', 'Indbygget hvilepause-ur', 'Virker, selv om forbindelsen ryger'],
+      points: ['Sidste gang og målvægt ved hver øvelse', 'Indbygget hvilepause-ur'],
       shots: [shot('16-session', 'Passet i detaljer'), shot('17-workout', 'Registrering af sæt')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planlæg på din måde', text: 'Opret makrocykler, mesocykler og rutiner, gratis og uden kunstige grænser.' },
     { title: 'Hvert pas, tydeligt', text: 'Sæt, gentagelser, RIR og hvile for hver øvelse, med billede og teknik ved hånden.' },
     { title: 'Skift øvelser med omtanke', text: 'Alternativer, der passer til niveau, udstyr og begrænsninger, uden at ødelægge planen.' },
-    { title: 'Nem registrering', text: 'Notér hvert sæt, og brug uret. Virker, selv om forbindelsen ryger.' },
+    { title: 'Nem registrering', text: 'Notér hvert sæt, og brug uret.' },
     { title: 'Øvelseskatalog', text: 'Over 140 øvelser med søgning, filtre og kort med billeder.' },
     { title: 'Din konto, beskyttet', text: 'Login med Google eller e-mail, totrinsbekræftelse og krypterede data på enheden.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Hver ny blok genereret ud fra din reelle fremgang'
   ],
   premiumAnnual: 'Eller 49,99 € om året · svarer til 4,17 €/md.',
-  pricingNote: 'Forventede priser ved lancering. Manuel planlægning forbliver gratis; automatisk generering og tilpasning bliver Premium. Premium inkluderer 14 dages gratis prøve.',
+  pricingNote: 'Forventede priser ved lancering. Manuel planlægning forbliver gratis; automatisk generering og tilpasning bliver Premium.',
   faqTitle: 'Ofte stillede spørgsmål',
   faq: [
     { q: 'Er det kunstig intelligens?', a: 'Nej. Motoren er deterministisk og bygger på træningsregler: dobbelt progression, ugevolumen pr. muskel, restitution og deloads. Ingen opdigtet tekst og ingen skjult tilfældighed: den anvender kendte regler på dine data, og hver beslutning forklares.' },

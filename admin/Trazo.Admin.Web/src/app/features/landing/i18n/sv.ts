@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Träna', title: 'Den vet vad du gjorde förra gången',
       text: 'Varje övning visar förra resultatet och föreslagen vikt. Att logga ett set tar två tryck.',
-      points: ['Förra resultatet och målvikt per övning', 'Inbyggd vilotimer', 'Fungerar även utan täckning'],
+      points: ['Förra resultatet och målvikt per övning', 'Inbyggd vilotimer'],
       shots: [shot('16-session', 'Passets detaljer'), shot('17-workout', 'Loggning av set')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planera på ditt sätt', text: 'Skapa makrocykler, mesocykler och rutiner, gratis och utan konstlade gränser.' },
     { title: 'Varje pass, tydligt', text: 'Set, reps, RIR och vila för varje övning, med bild och teknik nära till hands.' },
     { title: 'Byt övningar med omtanke', text: 'Alternativ som passar din nivå, utrustning och begränsningar, utan att förstöra planen.' },
-    { title: 'Enkel loggning', text: 'Anteckna varje set och använd timern. Fungerar även om uppkopplingen bryts.' },
+    { title: 'Enkel loggning', text: 'Anteckna varje set och använd timern.' },
     { title: 'Övningskatalog', text: 'Över 140 övningar med sökning, filter och kort med bilder.' },
     { title: 'Skyddat konto', text: 'Logga in med Google eller e-post, tvåfaktorsverifiering och kryptering på enheten.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Nya block byggda på dina verkliga framsteg'
   ],
   premiumAnnual: 'eller 49,99 € per år (4,17 € i månaden)',
-  pricingNote: 'Planerade priser vid lanseringen. Manuell planering förblir gratis; automatisk generering och anpassning är Premium. Premium har 14 dagars gratis provperiod.',
+  pricingNote: 'Planerade priser vid lanseringen. Manuell planering förblir gratis; automatisk generering och anpassning är Premium.',
   faqTitle: 'Vanliga frågor',
   faq: [
     { q: 'Är det artificiell intelligens?', a: 'Nej. Motorn är deterministisk och bygger på träningsprinciper: dubbel progression, veckovolym per muskel, återhämtning och avlastning. Inga påhittade texter eller dold slump: den tillämpar kända regler på dina data och varje beslut förklaras.' },

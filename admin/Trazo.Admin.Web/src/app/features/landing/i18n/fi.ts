@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Treenaa', title: 'Se tietää, mitä teit viimeksi',
       text: 'Jokainen liike näyttää edellisen tuloksen ja ehdotetun painon. Setin kirjaus vie kaksi napautusta.',
-      points: ['Edellinen tulos ja tavoitepaino liikkeittäin', 'Sisäänrakennettu lepoajastin', 'Toimii, vaikka kuuluvuus katkeaa'],
+      points: ['Edellinen tulos ja tavoitepaino liikkeittäin', 'Sisäänrakennettu lepoajastin'],
       shots: [shot('16-session', 'Treenin tiedot'), shot('17-workout', 'Settien kirjaus')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Suunnittele omalla tavallasi', text: 'Luo makrosyklejä, mesosyklejä ja rutiineja ilmaiseksi ja ilman keinotekoisia rajoja.' },
     { title: 'Jokainen treeni selkeänä', text: 'Setit, toistot, RIR ja lepo jokaiselle liikkeelle, kuva ja tekniikka käden ulottuvilla.' },
     { title: 'Vaihda liikkeitä järkevästi', text: 'Tasoosi, välineisiisi ja rajoituksiisi sopivat vaihtoehdot rikkomatta ohjelmaa.' },
-    { title: 'Vaivaton kirjaus', text: 'Merkitse jokainen setti ja käytä ajastinta. Toimii, vaikka yhteys katkeaa.' },
+    { title: 'Vaivaton kirjaus', text: 'Merkitse jokainen setti ja käytä ajastinta.' },
     { title: 'Liikeluettelo', text: 'Yli 140 liikettä haulla, suodattimilla ja kuvallisilla korteilla.' },
     { title: 'Suojattu tili', text: 'Kirjaudu Googlella tai sähköpostilla, kaksivaiheinen vahvistus ja salaus laitteella.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Uudet jaksot todellisen edistymisesi pohjalta'
   ],
   premiumAnnual: 'tai 49,99 € vuodessa (4,17 € kuukaudessa)',
-  pricingNote: 'Julkaisuun suunnitellut hinnat. Itse suunnittelu pysyy ilmaisena; automaattinen luonti ja mukautus ovat Premiumia. Premiumissa on 14 päivän ilmainen kokeilu.',
+  pricingNote: 'Julkaisuun suunnitellut hinnat. Itse suunnittelu pysyy ilmaisena; automaattinen luonti ja mukautus ovat Premiumia.',
   faqTitle: 'Usein kysyttyä',
   faq: [
     { q: 'Onko se tekoälyä?', a: 'Ei. Moottori on deterministinen ja perustuu harjoittelun periaatteisiin: kaksoisprogressioon, viikkovolyymiin lihasta kohti, palautumiseen ja kevennyksiin. Ei keksittyä tekstiä eikä piilevää sattumaa: se soveltaa tunnettuja sääntöjä tietoihisi, ja jokainen päätös selitetään.' },

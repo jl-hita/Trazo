@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Trainen', title: 'Hij weet wat je vorige keer deed',
       text: 'Elke oefening toont je vorige prestatie en het voorgestelde gewicht. Een set registreren kost twee tikken.',
-      points: ['Vorige keer en doelgewicht bij elke oefening', 'Ingebouwde rusttimer', 'Werkt ook zonder verbinding'],
+      points: ['Vorige keer en doelgewicht bij elke oefening', 'Ingebouwde rusttimer'],
       shots: [shot('16-session', 'De training in detail'), shot('17-workout', 'Sets registreren')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Plan op jouw manier', text: 'Maak macrocycli, mesocycli en routines, gratis en zonder kunstmatige grenzen.' },
     { title: 'Elke training helder', text: 'Sets, herhalingen, RIR en rust per oefening, met afbeelding en techniek bij de hand.' },
     { title: 'Wissel slim van oefening', text: 'Geldige alternatieven voor je niveau, materiaal en beperkingen, zonder het plan te breken.' },
-    { title: 'Moeiteloos registreren', text: 'Noteer elke set en gebruik de rusttimer. Werkt ook zonder verbinding.' },
+    { title: 'Moeiteloos registreren', text: 'Noteer elke set en gebruik de rusttimer.' },
     { title: 'Oefeningencatalogus', text: 'Meer dan 140 oefeningen met zoeken, filters en geïllustreerde pagina’s.' },
     { title: 'Je account beschermd', text: 'Inloggen met Google of e-mail, tweestapsverificatie en versleutelde gegevens op je toestel.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Elk nieuw blok gemaakt uit je echte vooruitgang'
   ],
   premiumAnnual: 'Of € 49,99 per jaar · komt neer op € 4,17/maand',
-  pricingNote: 'Verwachte prijzen bij lancering. Handmatig plannen blijft gratis; automatisch maken en aanpassen wordt Premium. Premium bevat 14 dagen gratis proberen.',
+  pricingNote: 'Verwachte prijzen bij lancering. Handmatig plannen blijft gratis; automatisch maken en aanpassen wordt Premium.',
   faqTitle: 'Veelgestelde vragen',
   faq: [
     { q: 'Is het kunstmatige intelligentie?', a: 'Nee. De motor is deterministisch en gebouwd op trainingsregels: dubbele progressie, weekvolume per spier, herstel en deloads. Geen verzonnen tekst of verborgen toeval: hij past bekende regels toe op jouw gegevens en legt elke keuze uit.' },

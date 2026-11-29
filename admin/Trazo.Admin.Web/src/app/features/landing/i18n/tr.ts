@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Antrenman', title: 'Geçen sefer ne yaptığını bilir',
       text: 'Her egzersiz önceki performansını ve önerilen yükü gösterir. Set kaydetmek iki dokunuş.',
-      points: ['Her egzersizde son sefer ve hedef yük', 'Yerleşik dinlenme sayacı', 'Bağlantı kopsa da çalışır'],
+      points: ['Her egzersizde son sefer ve hedef yük', 'Yerleşik dinlenme sayacı'],
       shots: [shot('16-session', 'Seans ayrıntıları'), shot('17-workout', 'Set kaydı')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Kendi tarzında planla', text: 'Makrodöngü, mezodöngü ve rutin oluştur; ücretsiz ve yapay sınır olmadan.' },
     { title: 'Her seans net', text: 'Her egzersizin seti, tekrarı, RIR’ı ve dinlenmesi; görsel ve teknik elinin altında.' },
     { title: 'Egzersizleri bilinçli değiştir', text: 'Planı bozmadan seviyene, ekipmanına ve kısıtlamalarına uygun alternatifler.' },
-    { title: 'Zahmetsiz kayıt', text: 'Her seti not et ve sayacı kullan. Bağlantı kopsa da çalışır.' },
+    { title: 'Zahmetsiz kayıt', text: 'Her seti not et ve sayacı kullan.' },
     { title: 'Egzersiz kataloğu', text: 'Arama, filtre ve görselli kartlarla 140’tan fazla egzersiz.' },
     { title: 'Korunan hesabın', text: 'Google veya e-posta ile giriş, iki adımlı doğrulama ve cihazda şifreli veri.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Gerçek ilerlemenden oluşturulan her yeni blok'
   ],
   premiumAnnual: 'Veya yıllık 49,99 € · aylık 4,17 €’ya denk',
-  pricingNote: 'Lansman için öngörülen fiyatlar. Elle planlama ücretsiz kalacak; otomatik oluşturma ve uyarlama Premium olacak. Premium 14 gün ücretsiz deneme içerir.',
+  pricingNote: 'Lansman için öngörülen fiyatlar. Elle planlama ücretsiz kalacak; otomatik oluşturma ve uyarlama Premium olacak.',
   faqTitle: 'Sık sorulan sorular',
   faq: [
     { q: 'Bu yapay zekâ mı?', a: 'Hayır. Motor deterministiktir ve antrenman kurallarına dayanır: çift ilerleme, kas başına haftalık hacim, toparlanma ve hafifletmeler. Uydurulmuş metin veya gizli rastlantı yok: bilinen kuralları verilerine uygular ve her karar açıklanır.' },

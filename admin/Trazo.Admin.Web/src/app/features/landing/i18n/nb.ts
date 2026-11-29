@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Tren', title: 'Den vet hva du gjorde sist',
       text: 'Hver øvelse viser forrige resultat og foreslått vekt. Å logge et sett tar to trykk.',
-      points: ['Forrige resultat og målvekt per øvelse', 'Innebygd pauseklokke', 'Virker selv om dekningen forsvinner'],
+      points: ['Forrige resultat og målvekt per øvelse', 'Innebygd pauseklokke'],
       shots: [shot('16-session', 'Øktdetaljer'), shot('17-workout', 'Logging av sett')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planlegg på din måte', text: 'Lag makrosykluser, mesosykluser og rutiner, gratis og uten kunstige grenser.' },
     { title: 'Hver økt, tydelig', text: 'Sett, repetisjoner, RIR og pause for hver øvelse, med bilde og teknikk for hånden.' },
     { title: 'Bytt øvelser med omtanke', text: 'Alternativer som passer nivå, utstyr og begrensninger, uten å ødelegge planen.' },
-    { title: 'Enkel logging', text: 'Noter hvert sett og bruk klokken. Virker selv om nettet faller ut.' },
+    { title: 'Enkel logging', text: 'Noter hvert sett og bruk klokken.' },
     { title: 'Øvelseskatalog', text: 'Over 140 øvelser med søk, filtre og kort med bilder.' },
     { title: 'Trygg konto', text: 'Logg inn med Google eller e-post, tofaktorbekreftelse og kryptering på enheten.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Nye blokker bygget på din faktiske fremgang'
   ],
   premiumAnnual: 'eller 49,99 € i året (4,17 € i måneden)',
-  pricingNote: 'Planlagte priser ved lansering. Manuell planlegging forblir gratis; automatisk generering og tilpasning er Premium. Premium har 14 dagers gratis prøveperiode.',
+  pricingNote: 'Planlagte priser ved lansering. Manuell planlegging forblir gratis; automatisk generering og tilpasning er Premium.',
   faqTitle: 'Vanlige spørsmål',
   faq: [
     { q: 'Er det kunstig intelligens?', a: 'Nei. Motoren er deterministisk og bygger på treningsprinsipper: dobbel progresjon, ukevolum per muskel, restitusjon og avlastning. Ingen oppdiktede tekster eller skjult tilfeldighet: den bruker kjente regler på dine data, og hver beslutning forklares.' },

@@ -18,6 +18,15 @@ namespace Trazo.Api.Endpoints;
 
 public static class AuthenticationEndpoints
 {
+    /// <summary>
+    /// The limit of the calls an open session makes on its own (renewal, profile, sign-out). They must not share the small
+    /// per-address budget of the sign-in: many people can be behind one address.
+    /// </summary>
+    public const string SessionRateLimitPolicy = "session";
+
+    /// <summary>How long a client that never got the answer of a renewal can ask again with the token it still holds.</summary>
+    public static readonly TimeSpan RefreshRetryGrace = TimeSpan.FromMinutes(2);
+
     public static IEndpointRouteBuilder MapAuthenticationEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/auth").WithTags("Authentication")
@@ -29,10 +38,10 @@ public static class AuthenticationEndpoints
         group.MapPost("/google/nonce", (GoogleNonceStore nonces) =>
             Results.Ok(new { nonce = nonces.Issue(), expiresIn = (int)GoogleNonceStore.Lifetime.TotalSeconds }));
         group.MapPost("/2fa/verify", VerifyTwoFactorAsync);
-        group.MapPost("/refresh", RefreshAsync);
-        group.MapPost("/logout", LogoutAsync).RequireAuthorization();
-        group.MapPost("/logout-all", LogoutAllAsync).RequireAuthorization();
-        group.MapGet("/me", GetMe).RequireAuthorization();
+        group.MapPost("/refresh", RefreshAsync).RequireRateLimiting(SessionRateLimitPolicy);
+        group.MapPost("/logout", LogoutAsync).RequireAuthorization().RequireRateLimiting(SessionRateLimitPolicy);
+        group.MapPost("/logout-all", LogoutAllAsync).RequireAuthorization().RequireRateLimiting(SessionRateLimitPolicy);
+        group.MapGet("/me", GetMe).RequireAuthorization().RequireRateLimiting(SessionRateLimitPolicy);
         group.MapPost("/google/link", LinkGoogleAsync).RequireAuthorization();
         group.MapPost("/2fa/setup", SetupTwoFactorAsync).RequireAuthorization();
         group.MapPost("/2fa/enable", EnableTwoFactorAsync).RequireAuthorization();
@@ -479,17 +488,22 @@ public static class AuthenticationEndpoints
         var existing = await db.RefreshTokens.SingleOrDefaultAsync(x => x.TokenHash == hash, cancellationToken);
         if (existing is null || existing.ExpiresAt <= now)
             return Results.Unauthorized();
+        RefreshToken? unused = null;
         if (existing.RevokedAt is not null)
         {
-            // A previously rotated token being presented again indicates possible theft.
-            // Revoke the remaining active sessions in that user's token family.
-            if (existing.ReplacedByTokenHash is not null)
+            unused = await UnusedReplacementAsync(existing, db, now, cancellationToken);
+            if (unused is null)
             {
-                await db.RefreshTokens
-                    .Where(x => x.UserId == existing.UserId && x.RevokedAt == null)
-                    .ExecuteUpdateAsync(s => s.SetProperty(x => x.RevokedAt, now), cancellationToken);
+                // A previously rotated token being presented again indicates possible theft.
+                // Revoke the remaining active sessions in that user's token family.
+                if (existing.ReplacedByTokenHash is not null)
+                {
+                    await db.RefreshTokens
+                        .Where(x => x.UserId == existing.UserId && x.RevokedAt == null)
+                        .ExecuteUpdateAsync(s => s.SetProperty(x => x.RevokedAt, now), cancellationToken);
+                }
+                return Results.Unauthorized();
             }
-            return Results.Unauthorized();
         }
         var user = await db.Users.SingleOrDefaultAsync(x => x.Id == existing.UserId, cancellationToken);
         if (user is null || user.DisabledAt is not null) return Results.Unauthorized();
@@ -497,12 +511,19 @@ public static class AuthenticationEndpoints
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         var newRawToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
         var newHash = AuthTokenService.HashToken(newRawToken);
+        // The token that gets replaced: the one presented or, on a retry, the one whose delivery was lost.
+        var replacedId = unused?.Id ?? existing.Id;
         var updated = await db.RefreshTokens
-            .Where(x => x.Id == existing.Id && x.RevokedAt == null && x.ExpiresAt > now)
+            .Where(x => x.Id == replacedId && x.RevokedAt == null)
             .ExecuteUpdateAsync(s => s
                 .SetProperty(x => x.RevokedAt, now)
                 .SetProperty(x => x.ReplacedByTokenHash, newHash), cancellationToken);
-        if (updated != 1) return Results.Unauthorized();
+        // Another renewal got there first. Not a verdict on the session: asking again settles it.
+        if (updated != 1) return Results.StatusCode(StatusCodes.Status409Conflict);
+        // On a retry the presented token now leads to the new one. Its revocation time stays, so the grace never grows.
+        if (unused is not null)
+            await db.RefreshTokens.Where(x => x.Id == existing.Id)
+                .ExecuteUpdateAsync(s => s.SetProperty(x => x.ReplacedByTokenHash, newHash), cancellationToken);
 
         db.RefreshTokens.Add(new RefreshToken
         {
@@ -517,6 +538,20 @@ public static class AuthenticationEndpoints
         await transaction.CommitAsync(cancellationToken);
         return Results.Ok(new TokenResponse(tokens.CreateAccessToken(user), newRawToken, "Bearer",
             AuthTokenService.AccessTokenMinutes * 60, ToSummary(user)));
+    }
+
+    /// <summary>
+    /// The replacement of a rotated token that nobody has used yet, while the grace lasts. That is what a lost answer looks
+    /// like; a token whose replacement was used, signed out or revoked gets null.
+    /// </summary>
+    private static async Task<RefreshToken?> UnusedReplacementAsync(
+        RefreshToken rotated, TrazoDbContext db, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        if (rotated.ReplacedByTokenHash is null || rotated.RevokedAt is null || now - rotated.RevokedAt > RefreshRetryGrace)
+            return null;
+        var replacement = await db.RefreshTokens.AsNoTracking().SingleOrDefaultAsync(
+            x => x.TokenHash == rotated.ReplacedByTokenHash && x.UserId == rotated.UserId, cancellationToken);
+        return replacement is { RevokedAt: null } && replacement.ExpiresAt > now ? replacement : null;
     }
 
     private static async Task<IResult> LogoutAsync(

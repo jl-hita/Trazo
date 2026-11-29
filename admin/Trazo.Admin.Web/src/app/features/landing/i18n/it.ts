@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Allena', title: 'Sa cosa hai fatto l’ultima volta',
       text: 'Ogni esercizio mostra la prestazione precedente e il carico proposto. Registrare una serie richiede due tocchi.',
-      points: ['Ultima volta e carico obiettivo per ogni esercizio', 'Timer di recupero integrato', 'Funziona anche senza connessione'],
+      points: ['Ultima volta e carico obiettivo per ogni esercizio', 'Timer di recupero integrato'],
       shots: [shot('16-session', 'La sessione nel dettaglio'), shot('17-workout', 'Registrazione delle serie')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Pianifica a modo tuo', text: 'Crea macrocicli, mesocicli e routine, gratis e senza limiti artificiali.' },
     { title: 'Ogni sessione, chiara', text: 'Serie, ripetizioni, RIR e recupero di ogni esercizio, con immagine e tecnica a portata di mano.' },
     { title: 'Cambia esercizi con criterio', text: 'Alternative valide per livello, attrezzi e limitazioni, senza rompere il piano.' },
-    { title: 'Registrazione senza attriti', text: 'Annota ogni serie e usa il timer di recupero. Funziona anche senza connessione.' },
+    { title: 'Registrazione senza attriti', text: 'Annota ogni serie e usa il timer di recupero.' },
     { title: 'Catalogo esercizi', text: 'Oltre 140 esercizi con ricerca, filtri e schede con immagini.' },
     { title: 'Il tuo account, protetto', text: 'Accesso con Google o email, verifica in due passaggi e dati cifrati sul dispositivo.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Ogni nuovo blocco generato dai tuoi progressi reali'
   ],
   premiumAnnual: 'Oppure 49,99 € l’anno · pari a 4,17 €/mese',
-  pricingNote: 'Prezzi previsti al lancio. La pianificazione manuale resterà gratuita; generazione e adattamento automatici saranno Premium. Premium include 14 giorni di prova gratuita.',
+  pricingNote: 'Prezzi previsti al lancio. La pianificazione manuale resterà gratuita; generazione e adattamento automatici saranno Premium.',
   faqTitle: 'Domande frequenti',
   faq: [
     { q: 'È intelligenza artificiale?', a: 'No. Il motore è deterministico e basato su regole di allenamento: doppia progressione, volume settimanale per muscolo, recupero e scarichi. Niente testo inventato né casualità nascosta: applica regole note ai tuoi dati e spiega ogni decisione.' },

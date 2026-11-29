@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Entrenatu', title: 'Badaki azken aldian zer egin zenuen',
       text: 'Ariketa bakoitzak zure aurreko errendimendua eta proposatutako karga erakusten ditu. Seria bat erregistratzea bi ukitu dira.',
-      points: ['Azken aldia eta helburu-karga ariketa bakoitzean', 'Atseden-tenporizadore integratua', 'Konexioa galdu arren funtzionatzen du'],
+      points: ['Azken aldia eta helburu-karga ariketa bakoitzean', 'Atseden-tenporizadore integratua'],
       shots: [shot('16-session', 'Saioa xehetasunez'), shot('17-workout', 'Serien erregistroa')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planifikatu zure erara', text: 'Sortu makrozikloak, mesozikloak eta errutinak, doan eta muga artifizialik gabe.' },
     { title: 'Saio bakoitza, argi', text: 'Ariketa bakoitzaren seriak, errepikapenak, RIRa eta atsedena, irudia eta teknika eskura.' },
     { title: 'Aldatu ariketak irizpidez', text: 'Zure mailarako, ekipamendurako eta mugetarako balio duten alternatibak, plana hautsi gabe.' },
-    { title: 'Erregistro erraza', text: 'Idatzi seria bakoitza eta erabili tenporizadorea. Konexioa galdu arren funtzionatzen du.' },
+    { title: 'Erregistro erraza', text: 'Idatzi seria bakoitza eta erabili tenporizadorea.' },
     { title: 'Ariketa-katalogoa', text: '140 ariketa baino gehiago bilaketarekin, iragazkiekin eta irudidun fitxekin.' },
     { title: 'Zure kontua, babestuta', text: 'Sarbidea Google edo posta bidez, bi urratseko egiaztapena eta datu zifratuak gailuan.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Bloke berri bakoitza, zure benetako aurrerapenetik sortua'
   ],
   premiumAnnual: 'Edo 49,99 € urtean · 4,17 €/hilean',
-  pricingNote: 'Abiarazterako aurreikusitako prezioak. Eskuzko planifikazioak doan izaten jarraituko du; sorrera eta egokitzapen automatikoak Premium izango dira. Premiumek 14 eguneko doako proba dakar.',
+  pricingNote: 'Abiarazterako aurreikusitako prezioak. Eskuzko planifikazioak doan izaten jarraituko du; sorrera eta egokitzapen automatikoak Premium izango dira.',
   faqTitle: 'Ohiko galderak',
   faq: [
     { q: 'Adimen artifiziala da?', a: 'Ez. Motorra determinista da eta entrenamendu-arauetan oinarritzen da: progresio bikoitza, asteko bolumena muskuluka, errekuperazioa eta arintzeak. Ez dago asmatutako testurik ez ezkutuko zoririk: arau ezagunak aplikatzen dizkie zure datuei eta erabaki bakoitza azalduta iristen da.' },
