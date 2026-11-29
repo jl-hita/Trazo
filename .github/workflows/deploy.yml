@@ -1,17 +1,11 @@
 name: Deploy TRAZO
 
 on:
-  push:
+  # Deploy only after the complete Backend CI for this exact commit has passed.
+  workflow_run:
+    workflows: ["Backend CI"]
+    types: [completed]
     branches: [main]
-    paths:
-      - "src/**"
-      - "tests/**"
-      - "Trazo.sln"
-      - "Directory.Build.props"
-      - "global.json"
-      - "deploy/**"
-      - "admin/Trazo.Admin.Web/**"
-      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 # Solo un despliegue de producción a la vez; nunca interrumpir uno en curso.
@@ -20,13 +14,51 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
   deploy:
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/main')
     runs-on: [self-hosted, Linux, X64]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      # Manual deployments must also be backed by successful Backend CI for this exact commit.
+      - name: Verify Backend CI for manual deployment
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_API_URL: ${{ github.api_url }}
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          api="$GH_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/backend-ci.yml/runs?head_sha=$DEPLOY_SHA&branch=main&event=push&per_page=10"
+          for attempt in $(seq 1 180); do
+            response="$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api")" || {
+              sleep 15
+              continue
+            }
+            if jq -e --arg sha "$DEPLOY_SHA" '.workflow_runs | any(.head_sha == $sha and .status == "completed" and .conclusion == "success")' <<< "$response" >/dev/null; then
+              echo "Backend CI passed for $DEPLOY_SHA."
+              exit 0
+            fi
+            if jq -e --arg sha "$DEPLOY_SHA" '(.workflow_runs | map(select(.head_sha == $sha))) as $runs | ($runs | length) > 0 and all($runs[]; .status == "completed")' <<< "$response" >/dev/null; then
+              echo "Backend CI completed without a successful run for $DEPLOY_SHA."
+              exit 1
+            fi
+            echo "Waiting for Backend CI for $DEPLOY_SHA (attempt $attempt/180)..."
+            sleep 15
+          done
+          echo "Timed out waiting for successful Backend CI for $DEPLOY_SHA."
+          exit 1
 
       - name: Verify ASP.NET Core 10 runtime on the server
         run: |
@@ -60,12 +92,6 @@ jobs:
 
       - name: Build
         run: dotnet build Trazo.sln -c Release --no-restore
-
-      - name: Test
-        # La rúbrica de adaptación (muchos minutos) ya la exige el CI de cada pull request: no retrasa el despliegue.
-        run: dotnet test Trazo.sln -c Release --no-build --filter "FullyQualifiedName!~EngineSimulationTests.AdaptationScorecard"
-        env:
-          DOTNET_TieredPGO: "0"
 
       - name: Publish
         run: |
@@ -106,7 +132,7 @@ jobs:
 
       - name: Deploy atomically and smoke test
         env:
-          TRAZO_VERSION: ${{ github.sha }}
+          TRAZO_VERSION: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: bash deploy/scripts/trazo-deploy-atomic.sh
 
       # nginx se instala a mano como root: aquí solo se avisa si el servidor se ha quedado atrás.
@@ -121,7 +147,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: exercise-catalog-${{ github.sha }}
+          name: exercise-catalog-${{ github.event.workflow_run.head_sha || github.sha }}
           path: /var/lib/trazo/artifacts/exercise-catalog.json
           if-no-files-found: error
           retention-days: 30
