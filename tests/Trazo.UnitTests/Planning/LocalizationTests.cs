@@ -23,6 +23,23 @@ public sealed class LocalizerTests
         Assert.Equal("", Localizer.Translate("", AppLanguage.En));
     }
 
+    [Theory]
+    [InlineData("Haz 1 serie(s) de aproximación muy fáciles y lejos del fallo.", "Haz 1 serie de aproximación muy fácil y lejos del fallo.")]
+    [InlineData("Haz 2 serie(s) de aproximación muy fáciles y lejos del fallo.", "Haz 2 series de aproximación muy fáciles y lejos del fallo.")]
+    [InlineData("aproximación 1 serie(s) muy fácil(es);", "aproximación 1 serie muy fácil;")]
+    [InlineData("aproximación 3 serie(s) muy fácil(es);", "aproximación 3 series muy fáciles;")]
+    [InlineData("Vuelta tras una ausencia: 1 sesión(es) más ligeras.", "Vuelta tras una ausencia: 1 sesión más ligeras.")]
+    public void CountedNounsAgreeWithTheirNumberInSpanish(string stored, string shown) =>
+        Assert.Equal(shown, Localizer.Translate(stored, AppLanguage.Es));
+
+    [Fact]
+    public void CountedNounsAgreeWithTheirNumberInEnglish()
+    {
+        const string warmUp = "Haz {0} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar Pecho.";
+        Assert.StartsWith("Do 1 very easy warm-up set, far from failure", En(string.Format(warmUp, 1)));
+        Assert.StartsWith("Do 2 very easy warm-up sets, far from failure", En(string.Format(warmUp, 2)));
+    }
+
     [Fact]
     public void AWholeTextAndATemplateWithValuesAreTranslated()
     {
