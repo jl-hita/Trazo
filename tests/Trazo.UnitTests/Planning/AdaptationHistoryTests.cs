@@ -1,3 +1,5 @@
+using Trazo.Infrastructure.Persistence;
+using Trazo.Domain.Planning;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -81,6 +83,34 @@ public sealed class AdaptationHistoryTests() : PlansApiBase(enforced: true)
             Assert.Equal(0, review.GetProperty("sessionsChanged").GetInt32());
             Assert.StartsWith("Sesión revisada", review.GetProperty("summary").GetString());
         }
+    }
+
+    [Fact]
+    public async Task APauseOfTheProgressionCountsAsAChange()
+    {
+        var client = await StartAsync("hist-hold@example.com", premium: true);
+        var sessions = await BlockAsync(client);
+        Assert.Equal(HttpStatusCode.OK, (await LogAsync(client, sessions[0])).StatusCode);
+        var before = await AdaptationsAsync(client);
+        // The record the engine leaves when it pauses the progression: it rewrites no session.
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            var log = db.WorkoutLogs.AsNoTracking().Select(l => new { l.Id, l.PlanId, l.LoggedAt }).Single();
+            db.PlanAdaptations.Add(new PlanAdaptation
+            {
+                Id = Guid.NewGuid(), PlanId = log.PlanId, WorkoutLogId = log.Id, Kind = "hold_progression", ExerciseIds = [],
+                Explanation = "Se pausa la progresión de carga durante una semana.", AppliedAt = log.LoggedAt, EvidenceAt = log.LoggedAt
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var history = await AdaptationsAsync(client);
+
+        Assert.Equal(before.GetProperty("changes").GetInt32() + 1, history.GetProperty("changes").GetInt32());
+        Assert.Equal(before.GetProperty("planChanges").GetInt32() + 1, history.GetProperty("planChanges").GetInt32());
+        Assert.True(history.GetProperty("entries").EnumerateArray()
+            .Single(e => e.GetProperty("kind").GetString() == "hold_progression").GetProperty("changed").GetBoolean());
     }
 
     [Fact]

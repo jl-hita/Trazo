@@ -142,8 +142,45 @@ public static partial class Localizer
             AppLanguage.En => ToEnglish,
             _ => ToOthers.GetOrAdd(language, l => new Lazy<Direction>(() => To(l))).Value
         };
-        return direction.Translate(text);
+        var translated = direction.Translate(text);
+        return language is AppLanguage.Es or AppLanguage.En ? Agree(translated, language) : translated;
     }
+
+    /// <summary>
+    /// The engine writes counted nouns as "serie(s)" because it does not agree them with the number. Here the number is known, so
+    /// Spanish and English are given the form that goes with it; stored texts are covered too, as this runs when they are read.
+    /// </summary>
+    private static string Agree(string text, AppLanguage language)
+    {
+        if (!text.Contains('(', StringComparison.Ordinal)) return text;
+        if (language == AppLanguage.En)
+            return CountedEnglish().Replace(text, m => m.Groups["n"].Value + m.Groups["words"].Value + (m.Groups["n"].Value == "1" ? "" : "s"));
+
+        text = CountedSpanish().Replace(text, m =>
+        {
+            var one = m.Groups["n"].Value == "1";
+            var noun = m.Groups["noun"].Value switch
+            {
+                "serie(s)" => one ? "serie" : "series",
+                "sesión(es)" => one ? "sesión" : "sesiones",
+                _ => one ? "ajuste" : "ajustes"
+            };
+            var tail = m.Groups["tail"].Value switch
+            {
+                " de aproximación muy fáciles" => one ? " de aproximación muy fácil" : " de aproximación muy fáciles",
+                " muy fácil(es)" => one ? " muy fácil" : " muy fáciles",
+                var other => other
+            };
+            return m.Groups["n"].Value + " " + noun + tail;
+        });
+        return text;
+    }
+
+    [GeneratedRegex(@"\b(?<n>\d+) (?<noun>serie\(s\)|sesión\(es\)|ajuste\(s\))(?<tail> de aproximación muy fáciles| muy fácil\(es\))?")]
+    private static partial Regex CountedSpanish();
+
+    [GeneratedRegex(@"\b(?<n>\d+)(?<words>(?: [a-z-]+){0,3}? (?:set|session|adjustment))\(s\)")]
+    private static partial Regex CountedEnglish();
 
     /// <summary>A text with values, given by its Spanish template (<c>{0} días</c>): the template is translated and the values go in as they are.</summary>
     public static string Format(AppLanguage language, string template, params object[] values)

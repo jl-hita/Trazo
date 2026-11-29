@@ -1552,7 +1552,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var plan = await ActivePlanAsync(userId, ct);
         if (plan is null) return null;
         var planRows = EngineVisible(db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == plan.Id && a.Kind != LoadCarryKind));
-        var planChanges = await planRows.CountAsync(a => a.Kind != ReviewKind && a.Kind != SkipKind && a.SessionsChanged > 0, ct);
+        // A pause of the progression rewrites no session and is still a change, as the report of the workout counts it.
+        var holdKind = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.HoldProgression);
+        var planChanges = await planRows.CountAsync(
+            a => a.Kind != ReviewKind && a.Kind != SkipKind && (a.SessionsChanged > 0 || a.Kind == holdKind), ct);
         var planCount = await planRows.CountAsync(ct);
 
         var all = planRows;
@@ -1578,7 +1581,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         }
         var shown = await all.CountAsync(ct);
         var reviews = await all.CountAsync(a => a.Kind == ReviewKind, ct);
-        var changes = await all.CountAsync(a => a.Kind != ReviewKind && a.Kind != SkipKind && a.SessionsChanged > 0, ct);
+        var changes = await all.CountAsync(a => a.Kind != ReviewKind && a.Kind != SkipKind && (a.SessionsChanged > 0 || a.Kind == holdKind), ct);
         var adjusted = await all.Where(a => a.Kind != ReviewKind && a.Kind != SkipKind).SumAsync(a => (int?)a.SessionsChanged, ct) ?? 0;
         var rows = await all.OrderByDescending(a => a.AppliedAt).Take(Math.Clamp(take, 1, 100)).ToListAsync(ct);
 
@@ -1597,7 +1600,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var source = a.WorkoutLogId is { } logId && sources.TryGetValue(logId, out var s) ? s : null;
             return new AdaptationEntryView(
                 a.Id, a.AppliedAt, a.Kind, SummaryOf(a, refs), Tn(a.Explanation) ?? a.Explanation, refs, a.SessionsChanged,
-                a.Kind != ReviewKind && a.SessionsChanged > 0, source is null ? null : TitleOf(source.Title), source?.PerformedOn);
+                a.Kind != ReviewKind && (a.SessionsChanged > 0 || a.Kind == holdKind), source is null ? null : TitleOf(source.Title), source?.PerformedOn);
         }).ToList();
         return new AdaptationHistoryView(reviews, changes, adjusted, await subscriptions.HasPremiumAsync(userId, ct), entries,
             wholePlan ? "plan" : "block", planChanges, HasEarlier: planCount > shown);
