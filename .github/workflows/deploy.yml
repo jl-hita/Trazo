@@ -36,11 +36,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_API_URL: ${{ github.api_url }}
           DEPLOY_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          api="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/backend-ci.yml/runs?head_sha=$DEPLOY_SHA&branch=main&event=push&per_page=10"
-          for attempt in $(seq 1 60); do
+          api="$GH_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/backend-ci.yml/runs?head_sha=$DEPLOY_SHA&branch=main&event=push&per_page=10"
+          for attempt in $(seq 1 180); do
             response="$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api")" || {
               sleep 15
               continue
@@ -53,7 +54,7 @@ jobs:
               echo "Backend CI completed without a successful run for $DEPLOY_SHA."
               exit 1
             fi
-            echo "Waiting for Backend CI for $DEPLOY_SHA (attempt $attempt/60)..."
+            echo "Waiting for Backend CI for $DEPLOY_SHA (attempt $attempt/180)..."
             sleep 15
           done
           echo "Timed out waiting for successful Backend CI for $DEPLOY_SHA."
