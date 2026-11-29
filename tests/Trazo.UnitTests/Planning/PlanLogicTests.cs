@@ -231,6 +231,7 @@ public sealed class AdaptationPlannerTests
     private static SessionRecord Session(int day, WorkoutOutcome outcome = WorkoutOutcome.Completed, string recovery = "Good",
         string reason = "None", bool pain = false, decimal? rpe = 7, decimal? completion = 1m) =>
         new(T0.AddDays(day), outcome, reason, recovery, pain, rpe, completion);
+[Fact]    public void AnExerciseNothingWasNotedOfGetsNoAdvice()    {        var outcome = AdaptationPlanner.Evaluate(new AdaptationInput(            [Exposure(0, Sets(60, 10)), Exposure(0, [], id: "row")], [Session(0)], ["bench-press", "row"], [], T0.AddDays(1)));        Assert.Equal("bench-press", Assert.Single(outcome.Exercises).ExerciseId);    }
 
     private static AdaptationOutcome Run(IReadOnlyList<ExerciseExposureRecord> exposures, IReadOnlyList<SessionRecord> sessions,
         IReadOnlyList<TrainingAutoAdaptationRecord>? recent = null, string id = "bench-press") =>

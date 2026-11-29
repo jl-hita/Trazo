@@ -108,6 +108,8 @@ internal static class PageCatalog
          "{0}: worked {1} ago ({2} effective sets); needs about {3} more."),
         ("{0} días",
          "{0} days"),
+        ("{0} h",
+         "{0} h"),
         ("Idioma no admitido.",
          "Unsupported language."),
     ];

@@ -21,7 +21,7 @@ public static class TrainingExerciseAlternativeFinder
     private const int PoolPriorityWindow = 20;
 
     public const string NoAlternativeMessage =
-        "No hay en el catálogo ningún ejercicio revisado que pueda sustituir a este con tu nivel, objetivo y material. Consulta con tu profesional.";
+        "No hay en el catálogo ningún ejercicio revisado que pueda sustituir a este con tu nivel, objetivo y material.";
 
     public static TrainingAlternativeResult Find(
         string currentExerciseId,
