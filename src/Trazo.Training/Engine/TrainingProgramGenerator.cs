@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.20.0";
+    public const string EngineVersion = "0.21.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -305,7 +305,8 @@ public static class TrainingProgramGenerator
             Exercises = TrainingSessionExerciseOrderer.Reorder(
                 session.Exercises, catalog, request.MuscleVolumeTargets)
         }).ToArray();
-        var sessionsWithWarmups = ApplyLoadReferences(AddWarmupGuidance(orderedAllocatedSessions), request.LoadReferences);
+        var sessionsWithWarmups = ApplyLoadReferences(
+            AddWarmupGuidance(orderedAllocatedSessions), request.LoadReferences, useEarnedLoads: !request.IsDeload);
         var prescribedSessions = request.IsDeload
             ? ApplyConservativeDeload(sessionsWithWarmups)
             : request.Goal is TrainingGoal.Hypertrophy or TrainingGoal.Strength
@@ -632,7 +633,8 @@ public static class TrainingProgramGenerator
     /// </summary>
     private static IReadOnlyList<TrainingSessionPrescription> ApplyLoadReferences(
         IReadOnlyList<TrainingSessionPrescription> sessions,
-        IReadOnlyList<TrainingLoadReference>? references)
+        IReadOnlyList<TrainingLoadReference>? references,
+        bool useEarnedLoads)
     {
         if (references is null || references.Count == 0) return sessions;
         var byExercise = references
@@ -648,6 +650,10 @@ public static class TrainingProgramGenerator
                     new TrainingExecutedSet("working", reference.WeightKg, reference.Repetitions, reference.Rir, true),
                     Math.Clamp(reference.Sets, 1, 10)).ToArray();
                 var increment = exercise.SmallestLoadIncrementKg ?? TrainingLoadEstimator.IncrementFor(reference.WeightKg);
+                // A deload is not the place for a new load: it keeps the estimate from what was really lifted.
+                if (useEarnedLoads && reference.Earned?.FirstOrDefault(load =>
+                        load.MinRepetitions == exercise.MinRepetitions && load.MaxRepetitions == exercise.MaxRepetitions) is { } earned)
+                    return exercise with { TargetLoadKg = earned.LoadKg, LoadBasis = earned.Basis, SmallestLoadIncrementKg = increment };
                 var suggestion = TrainingLoadEstimator.Suggest(
                     sets, exercise.MinRepetitions, exercise.MaxRepetitions,
                     exercise.TargetRepetitionsInReserve, increment,

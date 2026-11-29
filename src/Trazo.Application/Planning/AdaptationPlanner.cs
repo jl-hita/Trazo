@@ -170,6 +170,20 @@ public static class AdaptationPlanner
         return new AdaptationOutcome(advice, sessionDecision.Action.ToString(), sessionDecision.Explanation, actions, notes, painPending, painExercises);
     }
 
+    /// <summary>
+    /// The load change the progression decides from the history of one exercise (oldest first, ending in the exposure that decides it),
+    /// as <see cref="Evaluate"/> decides it without a pause; null when the load stays. The caller answers for pauses and for pain
+    /// reported elsewhere.
+    /// </summary>
+    public static ExerciseAdvice? LoadChange(IReadOnlyList<ExerciseExposureRecord> history)
+    {
+        ArgumentNullException.ThrowIfNull(history);
+        if (history.Count == 0) return null;
+        var advice = AdviseExercise(history, holdActive: false, painPending: false);
+        return advice.NextLoadKg is > 0 && advice.Action is nameof(TrainingExerciseProgressionAction.IncreaseLoad)
+            or nameof(TrainingExerciseProgressionAction.ReduceLoad) ? advice : null;
+    }
+
     private static ExerciseAdvice AdviseExercise(IReadOnlyList<ExerciseExposureRecord> history, bool holdActive, bool painPending)
     {
         var latest = history[^1];

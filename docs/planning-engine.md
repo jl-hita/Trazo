@@ -991,3 +991,26 @@ API: `muscleContributions`, `hypertrophyPreferredRepRange` and `hypertrophyAllow
 admin editor (an editor that omits them keeps the stored ones); `directSetsByWeek` in the progress view; `directSets` and
 `indirectSets` in the rolling load. Stored prescriptions are not rewritten: without coefficients they count 1 and 0.5.
 Statistics of past weeks therefore show fewer sets for arms and other secondary muscles than they used to.
+
+## Engine 0.21.0: a load earned at the end of a block is kept
+
+The adaptation writes a new load into the next session that asks for the same repetition range. At the end of a block there is
+none to receive it: the next session is the deload, and the following block does not exist yet. The block that came after
+estimated its loads from what was lifted, found the repetitions inside the range and asked for the old load again. Without
+the reserve written, where three sessions at the top are needed, a plan that trains an exercise once a week reached the bar
+in the last week every time and never saw an increase.
+
+A new block now takes, for each exercise and repetition range, the load change (up or down) the progression decides from the
+last normal session of that range, as it is. Nothing is stored: it is worked out again from the same history with the same
+rules. It is not carried:
+
+- into a deload or a preparation block;
+- after more than 28 days since that session (product value);
+- from a late or deload workout;
+- when pain withholds the exercise's references, as before;
+- across a pause of the progression or an automatic deload (from `ProgressionHoldDays` before that session on);
+- from a range last trained more than 14 days before the last session of the exercise (product value);
+- into a block that asks for another range: that load is estimated as before.
+
+Thresholds, caps and the progression rules themselves are unchanged. The generation trace stores the carried loads with each
+load reference (`earned`).

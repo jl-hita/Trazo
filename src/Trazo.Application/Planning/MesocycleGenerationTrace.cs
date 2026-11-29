@@ -9,7 +9,8 @@ namespace Trazo.Application.Planning;
 
 /// <summary>Where one load reference given to the generator came from: the exposure workout log and top set, and the values used.</summary>
 public sealed record LoadReferenceSource(
-    string ExerciseId, Guid WorkoutLogId, int SetNumber, DateOnly PerformedOn, decimal WeightKg, int Repetitions, decimal? Rir, int CompletedSets);
+    string ExerciseId, Guid WorkoutLogId, int SetNumber, DateOnly PerformedOn, decimal WeightKg, int Repetitions, decimal? Rir, int CompletedSets,
+    IReadOnlyList<TrainingEarnedLoad>? Earned = null);
 
 /// <summary>
 /// The load references the generator received, with their provenance and the criteria that selected them. <see cref="References"/> is
@@ -145,7 +146,8 @@ public static class MesocycleGenerationTrace
         {
             exerciseId = r.ExerciseId, workoutLogId = r.WorkoutLogId, setNumber = r.SetNumber,
             performedOn = r.PerformedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-            weightKg = r.WeightKg, repetitions = r.Repetitions, rir = r.Rir, completedSets = r.CompletedSets
+            weightKg = r.WeightKg, repetitions = r.Repetitions, rir = r.Rir, completedSets = r.CompletedSets,
+            earned = (r.Earned ?? []).Select(e => new { minRepetitions = e.MinRepetitions, maxRepetitions = e.MaxRepetitions, loadKg = e.LoadKg }).ToArray()
         }).ToArray()
     };
 

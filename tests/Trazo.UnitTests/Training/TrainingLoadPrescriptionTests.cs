@@ -87,6 +87,30 @@ public sealed class TrainingLoadPrescriptionTests
     }
 
     [Fact]
+    public void AnEarnedLoadIsPrescribedAsItIsOnlyForItsRangeAndNeverInADeload()
+    {
+        var catalog = TrainingBlockProgressionTests.Catalog();
+        TrainingExercisePrescription[] Prescribe(bool deload, int minimum, int maximum)
+        {
+            var request = new TrainingProgramGenerationRequest(
+                TrainingGoal.Hypertrophy, TrainingExperience.Intermediate, new DateOnly(2026, 11, 9), 1,
+                [DayOfWeek.Monday, DayOfWeek.Thursday], 90, [], [], null, deload, TrainingProgramSplit.FullBody, 0,
+                [new TrainingLoadReference("ex-HorizontalPush", 80m, 10, 2m, 3, [new(minimum, maximum, 82.5m, "ganada")])]);
+            var result = TrainingProgramGenerator.Generate(request, catalog);
+            Assert.True(result.Succeeded, string.Join("; ", result.Errors));
+            return result.Prescription!.Sessions.SelectMany(s => s.Exercises).Where(e => e.ExerciseId == "ex-HorizontalPush").ToArray();
+        }
+        var range = Prescribe(false, 1, 2)[0];
+
+        var same = Prescribe(false, range.MinRepetitions, range.MaxRepetitions)
+            .Where(e => e.MinRepetitions == range.MinRepetitions && e.MaxRepetitions == range.MaxRepetitions).ToArray();
+        Assert.NotEmpty(same);
+        Assert.All(same, e => Assert.Equal((82.5m, "ganada"), (e.TargetLoadKg!.Value, e.LoadBasis)));
+        Assert.All(Prescribe(false, 1, 2), e => Assert.NotEqual(82.5m, e.TargetLoadKg));
+        Assert.All(Prescribe(true, range.MinRepetitions, range.MaxRepetitions), e => Assert.NotEqual(82.5m, e.TargetLoadKg));
+    }
+
+    [Fact]
     public void WithoutReferencesNoLoadIsPrescribed()
     {
         var plan = TrainingBlockProgressionTests.Generate(2);
