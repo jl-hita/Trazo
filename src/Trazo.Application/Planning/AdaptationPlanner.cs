@@ -164,6 +164,8 @@ public static class AdaptationPlanner
             var history = input.ExerciseHistory.Where(e => string.Equals(e.ExerciseId, exerciseId, StringComparison.Ordinal))
                 .OrderBy(e => e.At).ToArray();
             if (history.Length == 0) continue;
+            // Nothing noted of it this time (no set done, none skipped with a reason): it was not done, so there is nothing to say.
+            if (!history[^1].Sets.Any(s => s.Completed || s.Pain || !string.IsNullOrEmpty(s.SkippedReason))) continue;
             advice.Add(AdviseExercise(history, holdActive, painPending));
         }
 

@@ -2964,7 +2964,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                         T(p.Objective), p.StartPeriod, p.EndPeriod)).ToList()),
             T(plan.Origin == TrainingPlanOrigin.Manual ? ManualDisclaimer : Disclaimer),
             plan.SchedulingMode.ToString(), plan.SessionsPerPeriod,
-            DecodePriorities(plan.MusclePriorities).ToDictionary(pair => pair.Key.ToString(), pair => pair.Value.ToString()));
+            DecodePriorities(plan.MusclePriorities).ToDictionary(pair => pair.Key.ToString(), pair => pair.Value.ToString()),
+            EarliestLogDate: plan.StartDate.AddDays(-plan.ScheduleShiftDays));
     }
 
     /// <summary>What the user did with the exercise a swapped one replaced, shown only while the replacement has no history of its own.</summary>

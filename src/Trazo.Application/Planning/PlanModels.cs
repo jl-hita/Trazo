@@ -33,7 +33,9 @@ public sealed record PlanView(
     string SchedulingMode = "Calendar",
     int SessionsPerPeriod = 0,
     IReadOnlyDictionary<string, string>? MusclePriorities = null,
-    IReadOnlyList<PriorityDeliveryView>? PriorityDelivery = null);
+    IReadOnlyList<PriorityDeliveryView>? PriorityDelivery = null,
+    // The first day a workout of this plan can be dated.
+    DateOnly? EarliestLogDate = null);
 
 /// <summary>
 /// What a muscle priority asked for and what the block in progress really holds, in effective weekly sets. <c>Status</c> is Met, Below or Above;

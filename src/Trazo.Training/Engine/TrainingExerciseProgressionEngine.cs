@@ -95,7 +95,7 @@ public static class TrainingExerciseProgressionEngine
 
         if (!latest.AtTopOfRange && HasStagnated(prescription, exposures))
             return Recommendation(TrainingExerciseProgressionAction.StagnationReview,
-                "El rendimiento no mejora en tres exposiciones consecutivas. Antes de cambiar la carga, revisa adherencia, técnica, descansos, recuperación y si el rango/RIR siguen siendo adecuados con tu profesional.");
+                "El rendimiento no mejora en tres exposiciones consecutivas. Antes de cambiar la carga, revisa adherencia, técnica, descansos, recuperación y si el rango/RIR siguen siendo adecuados.");
 
         if (!latest.AtTopOfRange)
         {
@@ -318,7 +318,7 @@ public static class TrainingExerciseProgressionEngine
         return new(
             TrainingExerciseProgressionAction.ReduceLoad,
             $"En las dos últimas exposiciones con {current:0.##} kg no se completó el trabajo prescrito (series o mínimo de repeticiones). " +
-            $"Es probable que la carga fuera demasiado alta: reduce a unos {suggested:0.##} kg en la próxima sesión y vuelve a progresar desde ahí. Revísalo con tu profesional si hay dolor o fatiga.",
+            $"Es probable que la carga fuera demasiado alta: reduce a unos {suggested:0.##} kg en la próxima sesión y vuelve a progresar desde ahí. Revísalo si hay dolor o fatiga.",
             suggested, current - suggested, Enumerable.Repeat(prescription.MinRepetitions, prescription.PlannedWorkingSets).ToArray(), null);
     }
 

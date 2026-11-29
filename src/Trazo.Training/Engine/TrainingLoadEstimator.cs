@@ -81,7 +81,7 @@ public static class TrainingLoadEstimator
         var direction = rounded < load ? "reducida" : rounded > load ? "aumentada" : "mantenida";
         return new(rounded,
             $"Carga {direction} respecto a la última ({load:0.##} kg): estimación a partir de {avgReps:0.#} repeticiones " +
-            $"(fórmula de Epley, aproximada; cambio limitado al {(rounded < load ? maximumDropPercent ?? maximumChangePercent : rise):0.#} %). Revísala con tu profesional.");
+            $"(fórmula de Epley, aproximada; cambio limitado al {(rounded < load ? maximumDropPercent ?? maximumChangePercent : rise):0.#} %).");
     }
 
     public static decimal EstimateOneRepMax(decimal loadKg, int repetitions, decimal? rir) =>

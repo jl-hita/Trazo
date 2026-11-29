@@ -44,13 +44,13 @@ public static class TrainingAdaptationPolicy
                 + (stressWindow.Any(x => x.SetCompletionRatio is < 0.8m) ? 1 : 0);
             if (kinds >= 2)
                 return Decision(TrainingAdaptationAction.ProposeDeload,
-                    "Las tres últimas sesiones muestran señales de estrés combinadas (recuperación insuficiente, esfuerzo muy alto o series sin completar). Valora con tu profesional una semana de descarga; no se aplica automáticamente.");
+                    "Las tres últimas sesiones muestran señales de estrés combinadas (recuperación insuficiente, esfuerzo muy alto o series sin completar). Valora una semana de descarga.");
         }
 
         var latest = recentFeedback[^1];
         if (latest.SetCompletionRatio is < 0.8m)
             return Decision(TrainingAdaptationAction.HoldProgressionAndReview,
-                "Se completó menos del 80 % de las series planificadas. No aumentes la carga; revisa con tu profesional si influyeron fatiga, técnica, dolor, descansos o una planificación excesiva.");
+                "Se completó menos del 80 % de las series planificadas. No aumentes la carga; revisa si influyeron fatiga, técnica, dolor, descansos o una planificación excesiva.");
 
         var recent = recentFeedback.TakeLast(3).ToArray();
         var insufficientRecoveryCount = recent.Count(x =>
@@ -58,25 +58,25 @@ public static class TrainingAdaptationPolicy
 
         if (insufficientRecoveryCount >= 2)
             return Decision(TrainingAdaptationAction.ReviewAndReduceTrainingStress,
-                "La recuperación insuficiente se repite. Revisa con tu profesional el volumen, la intensidad y la separación entre sesiones futuras.");
+                "La recuperación insuficiente se repite. Revisa el volumen, la intensidad y la separación entre sesiones futuras.");
 
         if (((latest.Outcome is TrainingSessionOutcome.Partial or TrainingSessionOutcome.NotCompleted) &&
              (latest.NonCompletionReason is TrainingNonCompletionReason.Fatigue or TrainingNonCompletionReason.Illness)) ||
             latest.Recovery is TrainingRecoveryRating.Insufficient)
             return Decision(TrainingAdaptationAction.HoldProgressionAndReview,
-                "No aumentes automáticamente la exigencia. Revisa el contexto y confirma la recuperación con tu profesional antes de progresar.");
+                "No aumentes automáticamente la exigencia. Revisa el contexto y confirma que te has recuperado antes de progresar.");
 
         if (latest.Outcome is TrainingSessionOutcome.Partial or TrainingSessionOutcome.NotCompleted &&
             latest.NonCompletionReason is TrainingNonCompletionReason.Time)
             return Decision(TrainingAdaptationAction.ReorganizeFutureSessions,
-                "La sesión se completó solo parcialmente o se omitió por falta de tiempo; tu profesional puede reorganizar solo las sesiones futuras si el calendario y la recuperación lo permiten.");
+                "La sesión se completó solo parcialmente o se omitió por falta de tiempo; solo se pueden reorganizar las sesiones futuras si el calendario y la recuperación lo permiten.");
 
         // Progression is deliberately not inferred from session-level RPE or a client-supplied
         // boolean. Exercise progression requires per-set load/reps/RIR and is evaluated by
         // TrainingExerciseProgressionEngine against that exercise's prescription and history.
         if (latest.SessionRpe is >= 9)
             return Decision(TrainingAdaptationAction.HoldProgressionAndReview,
-                "El esfuerzo registrado fue muy alto. Mantén la progresión en pausa hasta revisar rendimiento y recuperación con tu profesional.");
+                "El esfuerzo registrado fue muy alto. Mantén la progresión en pausa hasta revisar rendimiento y recuperación.");
 
         return Decision(TrainingAdaptationAction.NoChange,
             "Los datos no justifican un cambio. Mantén la planificación actual y sigue registrando la respuesta.");
