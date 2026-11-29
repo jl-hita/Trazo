@@ -305,7 +305,7 @@ public sealed class EngineSimulationTests : PlansApiBase
     }
 
     /// <summary>Criteria recorded as not met in docs/engine-scorecard.md. Empty means every criterion has to pass.</summary>
-    private static readonly string[] KnownAdaptationFailures = ["A5"];
+    private static readonly string[] KnownAdaptationFailures = [];
 
     /// <summary>
     /// The adaptation half of docs/engine-scorecard.md. It lives hundreds of twelve-week plans (many minutes), so it runs in

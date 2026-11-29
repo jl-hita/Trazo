@@ -76,7 +76,8 @@ public static class MesocycleGenerator
             sequence ? [] : profile.TrainingDays, profile.MaxSessionMinutes, profile.AvailableEquipment, excluded,
             MuscleVolumeTargets: priorities.Targets.Count > 0 ? priorities.Targets : null, IsDeload: slot.IsDeload, Split: profile.Split,
             RotationIndex: Math.Abs(seed % 1000) + slot.Sequence,
-            LoadReferences: loadReferences,
+            // A preparation eases somebody in: no pending load change is asked of it.
+            LoadReferences: slot.IsPreparation ? loadReferences?.Select(r => r with { Earned = null }).ToArray() : loadReferences,
             PreviousBlockExerciseIds: previousBlockExerciseIds,
             ContinuesPreviousBlock: continuesPreviousBlock,
             ReturnsFromLighterBlock: !continuesPreviousBlock && slot.Sequence > 1,

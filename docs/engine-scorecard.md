@@ -55,8 +55,7 @@ sets away from a muscle under its target.
 
 A mandatory criterion must pass. Any other fails the build when it drops under its floor: what the engine reaches today with a
 small margin (G4 97 %, G5 97 %, G6 96 %, G7 99 %, G9 97 %, G10 76 %, G11 71 %, G12 90 %, G13 98.5 %). A floor is raised when
-the engine improves; lowering one needs the reason written here. In the adaptation half every criterion except the recorded
-failure (A5) must pass.
+the engine improves; lowering one needs the reason written here. In the adaptation half every criterion must pass.
 
 ## Adaptation
 
@@ -115,6 +114,21 @@ The count changed (a secondary muscle used to count a whole set), so these figur
   pulls in several beginner plans; it was 89 %), **G11** (74 %, it was 68 %) and **A5** (four of eight plans without the reserve
   see no load increase, as in 0.19.0).
 - G4 100 %, G5 99.6 %, G12 90.6 %.
+
+## Results of engine 0.21.0 (2026-11-29)
+
+| | Engine 0.20.0 | Engine 0.21.0 |
+|---|---|---|
+| Generation | 8.5 (11/13), all mandatory pass | 8.5 (11/13), same figures |
+| Adaptation | 9.0 (9/10), all mandatory pass | **10.0** (10/10), all mandatory pass |
+
+- **A5** passes: no plan without the reserve written is left without a load increase (the gap stays at 8.0 %). The cause was
+  not the progression rules: a load earned in the last week of a block was lost before the next one (see
+  `planning-engine.md`, engine 0.21.0).
+- **G10** and **G11** are unchanged and were left so on purpose: the pulling half of G10 counts sets by movement pattern, and
+  no generated plan of the audit had less effective volume for the back than for the chest; G11 must not be met by adding sets.
+  Known and not addressed: few hamstring sets in strength plans without a leg-curl machine, and a duration estimate that
+  leaves out the approach sets and the second side of one-limb exercises.
 
 ## Running it
 

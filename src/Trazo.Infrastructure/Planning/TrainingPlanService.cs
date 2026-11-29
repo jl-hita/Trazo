@@ -97,6 +97,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     private const int FutureToleranceMinutes = 5;
     private const int RecentLogsForHistory = 60;
     private const int LoadReferenceLogs = 40;
+    // A repetition range last trained longer than this before the last session of the exercise keeps no pending load change.
+    private const int EarnedLoadRangeAgeDays = 14;
+    // After a break longer than this a pending load change is dropped: the new block estimates from the last load lifted.
+    private const int EarnedLoadMaximumAgeDays = 28;
     /// <summary>Exposures of an exercise whose pain blocks increases (the window <see cref="AdaptationPlanner"/> uses).</summary>
     private const int PainExposureWindow = 3;
     /// <summary>Sessions in which a pain report blocks every automatic increase (the window of <c>TrainingAdaptationPolicy.Evaluate</c>).</summary>
@@ -1928,14 +1932,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var work = new List<(IReadOnlyCollection<string> PrimaryMuscles, int Sets)>();
             foreach (var exercise in exercises)
             {
-                var sets = LoggedSets.ProgressionRecords(log.Sets.Where(s => s.ExerciseId == exercise.ExerciseId));
                 var primaryMuscles = exercise.PrimaryMuscleGroups.Select(m => m.ToString()).ToList();
                 work.Add((primaryMuscles, exercise.Sets));
-                exposures.Add(new ExerciseExposureRecord(
-                    log.PerformedAt, exercise.ExerciseId, exercise.Sets, exercise.MinRepetitions, exercise.MaxRepetitions,
-                    exercise.TargetRepetitionsInReserve, exercise.ProgressionRule, eligible, sets, log.Outcome,
-                    SessionRecovery.ForExercise(log.Recovery, answers, primaryMuscles),
-                    original.TryGetValue(exercise.ExerciseId, out var dose) ? dose : null, session.MesocycleId));
+                exposures.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original));
             }
             var plannedSets = exercises.Sum(e => e.Sets);
             sessionRecords.Add(new SessionRecord(log.PerformedAt, log.Outcome, log.NonCompletionReason,
@@ -2849,8 +2848,82 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 break;
             }
         }
+        var earned = await EarnedLoadsAsync(userId, logs, references.Select(r => r.ExerciseId).ToHashSet(StringComparer.Ordinal),
+            deloadSessions, sessions.ToDictionary(s => s.Id, s => (s.MesocycleId, s.PrescriptionJson)), ct);
+        for (var i = 0; i < references.Count; i++)
+            if (earned.TryGetValue(references[i].ExerciseId, out var loads))
+            {
+                references[i] = references[i] with { Earned = loads };
+                sources[i] = sources[i] with { Earned = loads };
+            }
         return Result(references, sources, false, withheld.Order(StringComparer.Ordinal).ToArray());
     }
+
+    /// <summary>
+    /// The load changes decided by the last normal session of each exercise and repetition range. The adaptation writes such a change into
+    /// the next session that asks for the same range, but when that is a deload, or the block that follows does not exist yet, nothing
+    /// receives it: without this the new block would repeat the old load. A change is not carried from a late or deload workout, nor
+    /// across a pause of the progression or an automatic deload, after a long break, nor when the range was last trained long before
+    /// the exercise was.
+    /// </summary>
+    private async Task<IReadOnlyDictionary<string, IReadOnlyList<TrainingEarnedLoad>>> EarnedLoadsAsync(
+        Guid userId, IReadOnlyList<WorkoutLog> logs, IReadOnlySet<string> exercises, IReadOnlySet<Guid> deloadSessions,
+        IReadOnlyDictionary<Guid, (Guid MesocycleId, string PrescriptionJson)> sessions, CancellationToken ct)
+    {
+        var hold = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.HoldProgression);
+        var deload = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.Deload);
+        // Compared in memory: SQLite cannot filter by a DateTimeOffset, and these rows are few.
+        var pauses = (await db.PlanAdaptations.AsNoTracking()
+                .Where(a => (a.Kind == hold || a.Kind == deload) && db.TrainingPlans.Any(p => p.Id == a.PlanId && p.UserId == userId))
+                .Select(a => new { a.EvidenceAt, a.AppliedAt }).ToListAsync(ct))
+            .Select(a => a.EvidenceAt ?? a.AppliedAt).ToList();
+
+        var history = new List<(ExerciseExposureRecord Record, Guid PlanId, bool Late)>();
+        foreach (var log in logs.OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt))
+        {
+            if (!sessions.TryGetValue(log.PlannedSessionId, out var session)) continue;
+            var original = PrescriptionJson.OriginalSets(session.PrescriptionJson);
+            var answers = MuscleAnswers.Read(log.MuscleFeedbackJson);
+            var late = (log.LoggedAt - log.PerformedAt).TotalDays > Trazo.Application.Planning.Longitudinal.LongitudinalPolicy.LateRegistrationDays;
+            foreach (var exercise in PrescriptionJson.Read(session.PrescriptionJson).Where(e => exercises.Contains(e.ExerciseId)))
+                history.Add((ExposureOf(log, answers, session.MesocycleId, exercise, !deloadSessions.Contains(log.PlannedSessionId), original),
+                    log.PlanId, late));
+        }
+
+        var result = new Dictionary<string, IReadOnlyList<TrainingEarnedLoad>>(StringComparer.Ordinal);
+        foreach (var exercise in history.GroupBy(x => x.Record.ExerciseId, StringComparer.Ordinal))
+        {
+            var normal = exercise.Where(x => x.Record.ProgressionEligible && !x.Late).ToList();
+            if (normal.Count == 0) continue;
+            var oldest = normal[^1].Record.At.AddDays(-EarnedLoadRangeAgeDays);
+            var loads = new List<TrainingEarnedLoad>();
+            foreach (var range in normal.GroupBy(x => (x.Record.MinRepetitions, x.Record.MaxRepetitions)).OrderBy(g => g.Key))
+            {
+                var last = range.Last();
+                var since = last.Record.At.AddDays(-AdaptationPlanner.ProgressionHoldDays);
+                if (last.Record.At < oldest || last.Record.At < clock.GetUtcNow().AddDays(-EarnedLoadMaximumAgeDays)
+                    || pauses.Any(at => at > since)) continue;
+                var upTo = exercise.Where(x => x.PlanId == last.PlanId).Select(x => x.Record).ToList();
+                upTo = upTo.Take(upTo.FindIndex(record => ReferenceEquals(record, last.Record)) + 1).ToList();
+                if (AdaptationPlanner.LoadChange(upTo) is not { NextLoadKg: { } load } advice) continue;
+                var basis = $"Según tu último registro: {advice.Explanation}";
+                loads.Add(new TrainingEarnedLoad(range.Key.MinRepetitions, range.Key.MaxRepetitions, load,
+                    basis.Length <= 300 ? basis : basis[..300]));
+            }
+            if (loads.Count > 0) result[exercise.Key] = loads;
+        }
+        return result;
+    }
+
+    /// <summary>One exercise of a logged session as the progression reads it.</summary>
+    private static ExerciseExposureRecord ExposureOf(
+        WorkoutLog log, IReadOnlyDictionary<string, MuscleFeedbackInput> answers, Guid mesocycleId, TrainingExercisePrescription exercise,
+        bool eligible, IReadOnlyDictionary<string, int> originalSets) =>
+        new(log.PerformedAt, exercise.ExerciseId, exercise.Sets, exercise.MinRepetitions, exercise.MaxRepetitions,
+            exercise.TargetRepetitionsInReserve, exercise.ProgressionRule, eligible,
+            LoggedSets.ProgressionRecords(log.Sets.Where(s => s.ExerciseId == exercise.ExerciseId)), log.Outcome,
+            SessionRecovery.ForExercise(log.Recovery, answers, exercise.PrimaryMuscleGroups.Select(m => m.ToString()).ToList()),
+            originalSets.TryGetValue(exercise.ExerciseId, out var dose) ? dose : null, mesocycleId);
 
     private async Task<CandidateMappingResult> LoadCandidatesAsync(CancellationToken ct) =>
         ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct));

@@ -313,7 +313,7 @@ public abstract class MesocycleTraceabilityScenarios(string? postgres) : PlansAp
         Assert.Equal(3, criteria.GetProperty("painExposureWindow").GetInt32());
         // Only what the generator consumed: no notes, no other sets.
         Assert.DoesNotContain("private note", (await BlocksAsync()).Last().GenerationSnapshotJson);
-        Assert.Equal(["exerciseId", "workoutLogId", "setNumber", "performedOn", "weightKg", "repetitions", "rir", "completedSets"],
+        Assert.Equal(["exerciseId", "workoutLogId", "setNumber", "performedOn", "weightKg", "repetitions", "rir", "completedSets", "earned"],
             item.EnumerateObject().Select(p => p.Name).ToArray());
     }
 

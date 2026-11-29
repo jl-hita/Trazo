@@ -96,6 +96,13 @@ public static class TrainingLoadEstimator
 
 public sealed record TrainingLoadSuggestion(decimal LoadKg, string Basis);
 
-/// <summary>Last recorded performance of one exercise, used to prescribe a load for a new plan.</summary>
+/// <summary>
+/// Last recorded performance of one exercise, used to prescribe a load for a new plan. <see cref="Earned"/> holds the load changes the
+/// progression decided from that history, which a new block asking for the same range takes as they are.
+/// </summary>
 public sealed record TrainingLoadReference(
-    string ExerciseId, decimal WeightKg, int Repetitions, decimal? Rir = null, int Sets = 1);
+    string ExerciseId, decimal WeightKg, int Repetitions, decimal? Rir = null, int Sets = 1,
+    IReadOnlyList<TrainingEarnedLoad>? Earned = null);
+
+/// <summary>A load the progression engine moved to for one repetition range. It is not an estimate.</summary>
+public sealed record TrainingEarnedLoad(int MinRepetitions, int MaxRepetitions, decimal LoadKg, string Basis);
