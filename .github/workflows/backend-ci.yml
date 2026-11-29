@@ -10,6 +10,7 @@ on:
       - "Directory.Build.props"
       - "global.json"
       - "deploy/**"
+      - "admin/Trazo.Admin.Web/**"
       - ".github/workflows/**"
   # No path filter: these checks are required on main, so every pull request must report them.
   pull_request:
