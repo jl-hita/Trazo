@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Treine', title: 'Ele sabe o que você fez da última vez',
       text: 'Cada exercício mostra seu desempenho anterior e a carga sugerida. Registrar uma série leva dois toques.',
-      points: ['Última vez e carga alvo em cada exercício', 'Cronômetro de descanso integrado', 'Funciona mesmo sem conexão'],
+      points: ['Última vez e carga alvo em cada exercício', 'Cronômetro de descanso integrado'],
       shots: [shot('16-session', 'A sessão em detalhes'), shot('17-workout', 'Registro de séries')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planeje do seu jeito', text: 'Crie macrociclos, mesociclos e rotinas, de graça e sem limites artificiais.' },
     { title: 'Cada sessão, clara', text: 'Séries, repetições, RIR e descanso de cada exercício, com imagem e técnica à mão.' },
     { title: 'Troque exercícios com critério', text: 'Alternativas válidas para seu nível, equipamento e limitações, sem quebrar o plano.' },
-    { title: 'Registro sem atrito', text: 'Anote cada série e use o cronômetro de descanso. Funciona mesmo sem conexão.' },
+    { title: 'Registro sem atrito', text: 'Anote cada série e use o cronômetro de descanso.' },
     { title: 'Catálogo de exercícios', text: 'Mais de 140 exercícios com busca, filtros e fichas com imagens.' },
     { title: 'Sua conta, protegida', text: 'Acesso com Google ou e-mail, verificação em duas etapas e dados criptografados no aparelho.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Cada novo bloco gerado a partir do seu progresso real'
   ],
   premiumAnnual: 'Ou € 49,99 por ano · equivale a € 4,17/mês',
-  pricingNote: 'Preços previstos para o lançamento. O planejamento manual continuará grátis; a geração e a adaptação automáticas serão Premium. O Premium inclui 14 dias de teste grátis.',
+  pricingNote: 'Preços previstos para o lançamento. O planejamento manual continuará grátis; a geração e a adaptação automáticas serão Premium.',
   faqTitle: 'Perguntas frequentes',
   faq: [
     { q: 'É inteligência artificial?', a: 'Não. O motor é determinístico e se baseia em regras de treino: dupla progressão, volume semanal por músculo, recuperação e deload. Não há texto inventado nem acaso escondido: ele aplica regras conhecidas aos seus dados e cada decisão vem com explicação.' },

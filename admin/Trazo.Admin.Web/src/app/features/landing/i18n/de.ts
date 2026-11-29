@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Trainieren', title: 'Er weiß, was du letztes Mal geschafft hast',
       text: 'Jede Übung zeigt deine letzte Leistung und die vorgeschlagene Last. Einen Satz protokollierst du mit zwei Fingertipps.',
-      points: ['Letztes Mal und Ziellast bei jeder Übung', 'Integrierter Pausentimer', 'Funktioniert auch ohne Verbindung'],
+      points: ['Letztes Mal und Ziellast bei jeder Übung', 'Integrierter Pausentimer'],
       shots: [shot('16-session', 'Die Einheit im Detail'), shot('17-workout', 'Sätze protokollieren')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planen auf deine Art', text: 'Erstelle Makrozyklen, Mesozyklen und Routinen – kostenlos und ohne künstliche Grenzen.' },
     { title: 'Jede Einheit klar', text: 'Sätze, Wiederholungen, RIR und Pause jeder Übung, mit Bild und Technik zur Hand.' },
     { title: 'Übungen sinnvoll tauschen', text: 'Gültige Alternativen für dein Niveau, deine Ausrüstung und deine Einschränkungen, ohne den Plan zu zerstören.' },
-    { title: 'Protokoll ohne Reibung', text: 'Notiere jeden Satz und nutze den Pausentimer. Funktioniert auch ohne Verbindung.' },
+    { title: 'Protokoll ohne Reibung', text: 'Notiere jeden Satz und nutze den Pausentimer.' },
     { title: 'Übungskatalog', text: 'Über 140 Übungen mit Suche, Filtern und bebilderten Detailseiten.' },
     { title: 'Dein Konto, geschützt', text: 'Anmeldung mit Google oder E-Mail, Zwei-Faktor-Authentifizierung und verschlüsselte Daten auf dem Gerät.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Jeder neue Block aus deinem echten Fortschritt erstellt'
   ],
   premiumAnnual: 'Oder 49,99 € pro Jahr · entspricht 4,17 €/Monat',
-  pricingNote: 'Geplante Preise zum Start. Manuelles Planen bleibt kostenlos; automatisches Erstellen und Anpassen sind Premium. Premium enthält eine 14-tägige kostenlose Testphase.',
+  pricingNote: 'Geplante Preise zum Start. Manuelles Planen bleibt kostenlos; automatisches Erstellen und Anpassen sind Premium.',
   faqTitle: 'Häufige Fragen',
   faq: [
     { q: 'Ist das künstliche Intelligenz?', a: 'Nein. Der Motor ist deterministisch und beruht auf Trainingsregeln: doppelte Progression, Wochenvolumen pro Muskel, Erholung und Entlastungen. Es gibt keinen erfundenen Text und keinen versteckten Zufall: Er wendet bekannte Regeln auf deine Daten an, und jede Entscheidung wird erklärt.' },

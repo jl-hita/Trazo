@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Treniraj', title: 'Zna šta si radio prošli put',
       text: 'Svaka vežba pokazuje prethodni rezultat i predloženu težinu. Za zapis serije dovoljna su dva dodira.',
-      points: ['Prethodni rezultat i ciljna težina po vežbi', 'Ugrađen merač odmora', 'Radi i bez signala'],
+      points: ['Prethodni rezultat i ciljna težina po vežbi', 'Ugrađen merač odmora'],
       shots: [shot('16-session', 'Detalji treninga'), shot('17-workout', 'Beleženje serija')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planiraj po svome', text: 'Stvaraj makrocikluse, mezocikluse i rutine besplatno i bez veštačkih ograničenja.' },
     { title: 'Svaki trening pregledno', text: 'Serije, ponavljanja, RIR i odmor za svaku vežbu, sa slikom i tehnikom pri ruci.' },
     { title: 'Promišljene zamene vežbi', text: 'Zamene usklađene s nivoom, opremom i ograničenjima, bez rušenja plana.' },
-    { title: 'Jednostavno beleženje', text: 'Zapiši svaku seriju i koristi merač. Radi i kad veza padne.' },
+    { title: 'Jednostavno beleženje', text: 'Zapiši svaku seriju i koristi merač.' },
     { title: 'Katalog vežbi', text: 'Više od 140 vežbi s pretragom, filtrima i karticama sa slikama.' },
     { title: 'Zaštićen račun', text: 'Prijava Googleom ili e-poštom, dvofaktorska provera i šifrovanje na uređaju.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Novi blokovi izgrađeni na stvarnom napretku'
   ],
   premiumAnnual: 'ili 49,99 € godišnje (4,17 € mesečno)',
-  pricingNote: 'Planirane cene pri izlasku. Ručno planiranje ostaje besplatno; automatsko stvaranje i prilagodba su Premium. Premium ima 14 dana besplatnog probnog razdoblja.',
+  pricingNote: 'Planirane cene pri izlasku. Ručno planiranje ostaje besplatno; automatsko stvaranje i prilagodba su Premium.',
   faqTitle: 'Česta pitanja',
   faq: [
     { q: 'Je li to veštačka inteligencija?', a: 'Ne. Motor je deterministički i temelji se na načelima treninga: dvostrukom napredovanju, nedeljnom volumenu po mišiću, oporavku i rasterećenju. Nema izmišljenih tekstova ni skrivene slučajnosti: na tvoje podatke primenjuje poznata pravila i svaku odluku objašnjava.' },

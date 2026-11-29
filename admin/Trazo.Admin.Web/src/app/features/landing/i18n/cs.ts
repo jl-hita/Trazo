@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Trénuj', title: 'Ví, co jsi dělal(a) minule',
       text: 'Každý cvik ukazuje předchozí výsledek a navrženou váhu. Zápis série zabere dvě klepnutí.',
-      points: ['Předchozí výsledek a cílová váha u každého cviku', 'Zabudovaný časovač pauzy', 'Funguje i bez signálu'],
+      points: ['Předchozí výsledek a cílová váha u každého cviku', 'Zabudovaný časovač pauzy'],
       shots: [shot('16-session', 'Detail tréninku'), shot('17-workout', 'Zápis sérií')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Plánuj po svém', text: 'Tvoř makrocykly, mezocykly a rutiny zdarma a bez umělých omezení.' },
     { title: 'Každý trénink přehledně', text: 'Série, opakování, RIR a pauza u každého cviku, s obrázkem a technikou po ruce.' },
     { title: 'Vyměňuj cviky s rozmyslem', text: 'Alternativy odpovídající úrovni, vybavení a omezením, aniž by se plán rozpadl.' },
-    { title: 'Snadný zápis', text: 'Zapiš každou sérii a použij časovač. Funguje i při výpadku připojení.' },
+    { title: 'Snadný zápis', text: 'Zapiš každou sérii a použij časovač.' },
     { title: 'Katalog cviků', text: 'Přes 140 cviků s vyhledáváním, filtry a kartami s obrázky.' },
     { title: 'Chráněný účet', text: 'Přihlášení přes Google nebo e-mail, dvoufázové ověření a šifrování v zařízení.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Nové bloky postavené na skutečném pokroku'
   ],
   premiumAnnual: 'nebo 49,99 € ročně (4,17 € měsíčně)',
-  pricingNote: 'Plánované ceny při spuštění. Ruční plánování zůstává zdarma; automatické generování a přizpůsobení jsou Premium. Premium má 14denní zkušební dobu zdarma.',
+  pricingNote: 'Plánované ceny při spuštění. Ruční plánování zůstává zdarma; automatické generování a přizpůsobení jsou Premium.',
   faqTitle: 'Časté otázky',
   faq: [
     { q: 'Je to umělá inteligence?', a: 'Ne. Motor je deterministický a stojí na tréninkových principech: dvojitá progrese, týdenní objem na sval, regenerace a odlehčení. Žádné vymyšlené texty ani skrytá náhoda: na tvoje data uplatňuje známá pravidla a každé rozhodnutí vysvětlí.' },

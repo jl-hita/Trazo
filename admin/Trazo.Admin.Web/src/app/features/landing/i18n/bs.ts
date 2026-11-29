@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Treniraj', title: 'Zna što si radio prošli put',
       text: 'Svaka vježba pokazuje prethodni rezultat i predloženu težinu. Za zapis serije dovoljna su dva dodira.',
-      points: ['Prethodni rezultat i ciljna težina po vježbi', 'Ugrađen mjerač odmora', 'Radi i bez signala'],
+      points: ['Prethodni rezultat i ciljna težina po vježbi', 'Ugrađen mjerač odmora'],
       shots: [shot('16-session', 'Detalji treninga'), shot('17-workout', 'Bilježenje serija')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planiraj po svome', text: 'Stvaraj makrocikluse, mezocikluse i rutine besplatno i bez vještačkih ograničenja.' },
     { title: 'Svaki trening pregledno', text: 'Serije, ponavljanja, RIR i odmor za svaku vježbu, sa slikom i tehnikom pri ruci.' },
     { title: 'Promišljene zamjene vježbi', text: 'Zamjene usklađene s nivoom, opremom i ograničenjima, bez rušenja plana.' },
-    { title: 'Jednostavno bilježenje', text: 'Zapiši svaku seriju i koristi mjerač. Radi i kad veza padne.' },
+    { title: 'Jednostavno bilježenje', text: 'Zapiši svaku seriju i koristi mjerač.' },
     { title: 'Katalog vježbi', text: 'Više od 140 vježbi s pretragom, filtrima i karticama sa slikama.' },
     { title: 'Zaštićen račun', text: 'Prijava Googleom ili e-poštom, dvofaktorska provjera i šifriranje na uređaju.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Novi blokovi izgrađeni na stvarnom napretku'
   ],
   premiumAnnual: 'ili 49,99 € godišnje (4,17 € mjesečno)',
-  pricingNote: 'Planirane cijene pri izlasku. Ručno planiranje ostaje besplatno; automatsko stvaranje i prilagodba su Premium. Premium ima 14 dana besplatnog probnog razdoblja.',
+  pricingNote: 'Planirane cijene pri izlasku. Ručno planiranje ostaje besplatno; automatsko stvaranje i prilagodba su Premium.',
   faqTitle: 'Česta pitanja',
   faq: [
     { q: 'Je li to vještačka inteligencija?', a: 'Ne. Motor je deterministički i temelji se na načelima treninga: dvostrukom napredovanju, sedmičnom volumenu po mišiću, oporavku i rasterećenju. Nema izmišljenih tekstova ni skrivene slučajnosti: na tvoje podatke primjenjuje poznata pravila i svaku odluku objašnjava.' },

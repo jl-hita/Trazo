@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Trénuj', title: 'Vie, čo si robil(a) naposledy',
       text: 'Každý cvik ukazuje predchádzajúci výsledok a navrhnutú váhu. Zápis série zaberie dve ťuknutia.',
-      points: ['Predchádzajúci výsledok a cieľová váha pri každom cviku', 'Zabudovaný časovač pauzy', 'Funguje aj bez signálu'],
+      points: ['Predchádzajúci výsledok a cieľová váha pri každom cviku', 'Zabudovaný časovač pauzy'],
       shots: [shot('16-session', 'Detail tréningu'), shot('17-workout', 'Zápis sérií')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Plánuj po svojom', text: 'Tvor makrocykly, mezocykly a rutiny zadarmo a bez umelých obmedzení.' },
     { title: 'Každý tréning prehľadne', text: 'Série, opakovania, RIR a pauza pri každom cviku, s obrázkom a technikou po ruke.' },
     { title: 'Vymieňaj cviky s rozmyslom', text: 'Alternatívy zodpovedajúce úrovni, vybaveniu a obmedzeniam bez rozpadnutia plánu.' },
-    { title: 'Jednoduchý zápis', text: 'Zapíš každú sériu a použi časovač. Funguje aj pri výpadku pripojenia.' },
+    { title: 'Jednoduchý zápis', text: 'Zapíš každú sériu a použi časovač.' },
     { title: 'Katalóg cvikov', text: 'Vyše 140 cvikov s vyhľadávaním, filtrami a kartami s obrázkami.' },
     { title: 'Chránený účet', text: 'Prihlásenie cez Google alebo e-mail, dvojfázové overenie a šifrovanie v zariadení.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Nové bloky postavené na skutočnom pokroku'
   ],
   premiumAnnual: 'alebo 49,99 € ročne (4,17 € mesačne)',
-  pricingNote: 'Plánované ceny pri spustení. Ručné plánovanie zostáva zadarmo; automatické generovanie a prispôsobenie sú Premium. Premium má 14-dňovú skúšobnú dobu zadarmo.',
+  pricingNote: 'Plánované ceny pri spustení. Ručné plánovanie zostáva zadarmo; automatické generovanie a prispôsobenie sú Premium.',
   faqTitle: 'Časté otázky',
   faq: [
     { q: 'Je to umelá inteligencia?', a: 'Nie. Motor je deterministický a stojí na tréningových princípoch: dvojitá progresia, týždenný objem na sval, regenerácia a odľahčenie. Žiadne vymyslené texty ani skrytá náhoda: na tvoje údaje uplatňuje známe pravidlá a každé rozhodnutie vysvetlí.' },

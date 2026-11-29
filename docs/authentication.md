@@ -10,7 +10,8 @@
 - Short-lived JWT access tokens (60 minutes) and rotating opaque refresh tokens (30 days).
 - Refresh-token revocation on logout and logout-all.
 - Server-side roles: `user`, `admin`, `superadmin`.
-- Authentication endpoints are rate-limited to 10 requests per minute per client IP.
+- Sign-in, registration, 2FA and e-mail endpoints are rate-limited to 10 requests per minute per client IP.
+- Renewal, profile and sign-out have their own limit: 60 per minute per account, 300 per minute per IP for the anonymous renewal.
 
 Google accounts are not silently attached to an existing password account just because the email matches. The user must authenticate to the existing TRAZO account and explicitly link the Google identity. The Google email must be verified and match the TRAZO account email.
 
@@ -130,7 +131,7 @@ If the users table is empty, startup creates this account with the `superadmin` 
 
 - Passwords are hashed with ASP.NET Core's PBKDF2-based PasswordHasher; plaintext passwords are never persisted.
 - Failed password attempts trigger a 15-minute account lockout after five consecutive failures.
-- Refresh tokens are random, stored only as SHA-256 hashes, rotated on use and revocable.
+- Refresh tokens are random, stored only as SHA-256 hashes, rotated on use and revocable. Presenting a replaced token closes every session, except during the two minutes after it was replaced while its successor is still unused (a lost answer): a new successor is then issued. A renewal that loses a race answers 409, which is not a rejection of the session.
 - Two-factor login challenges expire after five minutes and are limited to five attempts.
 - Recovery codes are stored as hashes and consumed once.
 - JWT signing keys and Google client IDs are server configuration, not source code.

@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Train', title: 'It knows what you did last time',
       text: 'Every exercise shows your previous performance and the suggested load. Logging a set takes two taps.',
-      points: ['Last time and target load on every exercise', 'Built-in rest timer', 'Works even when you lose connection'],
+      points: ['Last time and target load on every exercise', 'Built-in rest timer'],
       shots: [shot('16-session', 'Session in detail'), shot('17-workout', 'Set logging')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Plan your way', text: 'Build your macrocycles, mesocycles and routines, free and with no artificial limits.' },
     { title: 'Every session, clear', text: 'Sets, reps, RIR and rest for each exercise, with its image and technique at hand.' },
     { title: 'Swap exercises wisely', text: 'Valid alternatives for your level, equipment and limitations, without breaking the plan.' },
-    { title: 'Frictionless logging', text: 'Log each set and use the built-in rest timer. It works even when you lose connection.' },
+    { title: 'Frictionless logging', text: 'Log each set and use the built-in rest timer.' },
     { title: 'Exercise catalogue', text: 'Over 140 exercises with search, filters and illustrated detail pages.' },
     { title: 'Your account, protected', text: 'Sign in with Google or email, two-step verification and data encrypted on your device.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Every new block generated from your real progress'
   ],
   premiumAnnual: 'Or €49.99 per year · equivalent to €4.17/month',
-  pricingNote: 'Planned launch pricing. Manual planning will remain free; automatic generation and adaptation will be Premium. Premium includes a 14-day free trial.',
+  pricingNote: 'Planned launch pricing. Manual planning will remain free; automatic generation and adaptation will be Premium.',
   faqTitle: 'Frequently asked questions',
   faq: [
     { q: 'Is it artificial intelligence?', a: 'No. The engine is deterministic and built on training rules: double progression, weekly volume per muscle, recovery and deloads. There is no made-up text or hidden randomness: it applies known rules to your data and every decision comes with its explanation.' },

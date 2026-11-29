@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Entrena', title: 'Sap què vas fer l’última vegada',
       text: 'Cada exercici mostra el rendiment anterior i la càrrega proposada. Registrar una sèrie són dos tocs.',
-      points: ['Última vegada i càrrega objectiu a cada exercici', 'Temporitzador de descans integrat', 'Funciona encara que perdis la connexió'],
+      points: ['Última vegada i càrrega objectiu a cada exercici', 'Temporitzador de descans integrat'],
       shots: [shot('16-session', 'La sessió al detall'), shot('17-workout', 'Registre de sèries')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planifica a la teva manera', text: 'Crea macrocicles, mesocicles i rutines, gratis i sense límits artificials.' },
     { title: 'Cada sessió, clara', text: 'Sèries, repeticions, RIR i descans de cada exercici, amb imatge i tècnica a mà.' },
     { title: 'Canvia exercicis amb criteri', text: 'Alternatives vàlides per al teu nivell, material i limitacions, sense trencar el pla.' },
-    { title: 'Registre sense fricció', text: 'Anota cada sèrie i fes servir el temporitzador. Funciona encara que perdis la connexió.' },
+    { title: 'Registre sense fricció', text: 'Anota cada sèrie i fes servir el temporitzador.' },
     { title: 'Catàleg d’exercicis', text: 'Més de 140 exercicis amb cerca, filtres i fitxes amb imatges.' },
     { title: 'El teu compte, protegit', text: 'Accés amb Google o correu, verificació en dos passos i dades xifrades al dispositiu.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Cada bloc nou, generat a partir del teu progrés real'
   ],
   premiumAnnual: 'O 49,99 € a l’any · equival a 4,17 €/mes',
-  pricingNote: 'Preus previstos per al llançament. La planificació manual continuarà sent gratuïta; la generació i l’adaptació automàtiques seran Premium. Premium inclou 14 dies de prova gratuïta.',
+  pricingNote: 'Preus previstos per al llançament. La planificació manual continuarà sent gratuïta; la generació i l’adaptació automàtiques seran Premium.',
   faqTitle: 'Preguntes freqüents',
   faq: [
     { q: 'És intel·ligència artificial?', a: 'No. El motor és determinista i es basa en regles d’entrenament: progressió doble, volum setmanal per múscul, recuperació i descàrregues. No hi ha text inventat ni atzar ocult: aplica regles conegudes a les teves dades i cada decisió arriba explicada.' },

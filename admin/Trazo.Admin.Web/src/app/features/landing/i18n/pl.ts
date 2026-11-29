@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Trening', title: 'Wie, co było ostatnio',
       text: 'Każde ćwiczenie pokazuje poprzedni wynik i proponowany ciężar. Zapisanie serii to dwa dotknięcia.',
-      points: ['Ostatni raz i ciężar docelowy w każdym ćwiczeniu', 'Wbudowany minutnik przerw', 'Działa nawet po utracie połączenia'],
+      points: ['Ostatni raz i ciężar docelowy w każdym ćwiczeniu', 'Wbudowany minutnik przerw'],
       shots: [shot('16-session', 'Szczegóły sesji'), shot('17-workout', 'Zapisywanie serii')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planuj po swojemu', text: 'Twórz makrocykle, mezocykle i rutyny — za darmo i bez sztucznych limitów.' },
     { title: 'Każda sesja jasna', text: 'Serie, powtórzenia, RIR i przerwy dla każdego ćwiczenia, z obrazkiem i techniką pod ręką.' },
     { title: 'Zamieniaj ćwiczenia z sensem', text: 'Zamienniki zgodne z poziomem, sprzętem i ograniczeniami, bez psucia planu.' },
-    { title: 'Zapis bez tarcia', text: 'Notuj każdą serię i korzystaj z minutnika. Działa nawet po utracie połączenia.' },
+    { title: 'Zapis bez tarcia', text: 'Notuj każdą serię i korzystaj z minutnika.' },
     { title: 'Katalog ćwiczeń', text: 'Ponad 140 ćwiczeń z wyszukiwarką, filtrami i kartami z obrazkami.' },
     { title: 'Chronione konto', text: 'Logowanie przez Google lub e-mail, weryfikacja dwuetapowa i zaszyfrowane dane na urządzeniu.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Każdy nowy blok generowany z Twoich rzeczywistych postępów'
   ],
   premiumAnnual: 'Lub 49,99 € rocznie · to 4,17 €/mies.',
-  pricingNote: 'Ceny planowane na premierę. Planowanie ręczne pozostanie darmowe; automatyczne generowanie i adaptacja będą Premium. Premium obejmuje 14 dni darmowego okresu próbnego.',
+  pricingNote: 'Ceny planowane na premierę. Planowanie ręczne pozostanie darmowe; automatyczne generowanie i adaptacja będą Premium.',
   faqTitle: 'Częste pytania',
   faq: [
     { q: 'Czy to sztuczna inteligencja?', a: 'Nie. Silnik jest deterministyczny i opiera się na zasadach treningu: podwójnej progresji, tygodniowej objętości na mięsień, regeneracji i odciążeniach. Bez zmyślonego tekstu i ukrytej losowości: stosuje znane reguły do Twoich danych, a każda decyzja jest wyjaśniona.' },

@@ -44,7 +44,7 @@ const content: LandingContent = {
     {
       kicker: 'Adestra', title: 'Sabe o que fixeches a última vez',
       text: 'Cada exercicio amosa o teu rendemento anterior e a carga proposta. Rexistrar unha serie son dous toques.',
-      points: ['Última vez e carga obxectivo en cada exercicio', 'Temporizador de descanso integrado', 'Funciona aínda que perdas a conexión'],
+      points: ['Última vez e carga obxectivo en cada exercicio', 'Temporizador de descanso integrado'],
       shots: [shot('16-session', 'A sesión en detalle'), shot('17-workout', 'Rexistro de series')]
     },
     {
@@ -60,7 +60,7 @@ const content: LandingContent = {
     { title: 'Planifica ao teu xeito', text: 'Crea macrociclos, mesociclos e rutinas, gratis e sen límites artificiais.' },
     { title: 'Cada sesión, clara', text: 'Series, repeticións, RIR e descanso de cada exercicio, con imaxe e técnica á man.' },
     { title: 'Cambia exercicios con criterio', text: 'Alternativas válidas para o teu nivel, material e limitacións, sen romper o plan.' },
-    { title: 'Rexistro sen fricción', text: 'Anota cada serie e usa o temporizador. Funciona aínda que perdas a conexión.' },
+    { title: 'Rexistro sen fricción', text: 'Anota cada serie e usa o temporizador.' },
     { title: 'Catálogo de exercicios', text: 'Máis de 140 exercicios con busca, filtros e fichas con imaxes.' },
     { title: 'A túa conta, protexida', text: 'Acceso con Google ou correo, verificación en dous pasos e datos cifrados no dispositivo.' }
   ],
@@ -88,7 +88,7 @@ const content: LandingContent = {
     'Cada novo bloque, xerado a partir do teu progreso real'
   ],
   premiumAnnual: 'Ou 49,99 € ao ano · equivale a 4,17 €/mes',
-  pricingNote: 'Prezos previstos para o lanzamento. A planificación manual seguirá sendo gratuíta; a xeración e a adaptación automáticas serán Premium. Premium inclúe 14 días de proba gratuíta.',
+  pricingNote: 'Prezos previstos para o lanzamento. A planificación manual seguirá sendo gratuíta; a xeración e a adaptación automáticas serán Premium.',
   faqTitle: 'Preguntas frecuentes',
   faq: [
     { q: 'É intelixencia artificial?', a: 'Non. O motor é determinista e baséase en regras de adestramento: dobre progresión, volume semanal por músculo, recuperación e descargas. Non hai texto inventado nin azar oculto: aplica regras coñecidas aos teus datos e cada decisión chega explicada.' },
