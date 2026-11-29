@@ -25,12 +25,37 @@ permissions:
   contents: read
 
 jobs:
+  # En main no se repiten las pruebas si el árbol de código es exactamente el que un pull request de este
+  # mismo repositorio ya aprobó (ver el job "record-tested-tree"). Ante cualquier duda, se ejecutan.
+  reuse:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      tested: ${{ steps.find.outputs.tested }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        if: github.event_name == 'push'
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            bash deploy/scripts/find-tested-tree.sh "$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+          else
+            echo "tested=false" >> "$GITHUB_OUTPUT"
+          fi
+
   # La batería es casi toda de integración (un host ASP.NET por test) y va limitada por CPU:
   # se reparte en jobs en paralelo. "rest" es el COMPLEMENTO de los demás (filtro negado), así una
   # clase nueva siempre se ejecuta en algún lado sin tocar este archivo. La rúbrica de adaptación
-  # vive cientos de planes enteros y va sola en su job; la de generación es rápida y va en "rest".
+  # vive cientos de planes enteros y tiene sus propios jobs (abajo); la de generación es rápida y va en "rest".
   test:
     name: test (${{ matrix.shard }})
+    needs: reuse
+    if: needs.reuse.outputs.tested != 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -40,8 +65,6 @@ jobs:
             filter: "Category!=Postgres&(FullyQualifiedName~ReferralApiTests|FullyQualifiedName~SubscriptionApiTests|FullyQualifiedName~AccountApiTests|FullyQualifiedName~WaitlistApiTests)"
           - shard: heavy-2
             filter: "Category!=Postgres&(FullyQualifiedName~PlansApiTests|FullyQualifiedName~FlexibleRegistrationTests|FullyQualifiedName~AdminOverviewApiTests|FullyQualifiedName~AsynchronousSplitApiTests|FullyQualifiedName~PushApiTests|FullyQualifiedName~PlansSubscriptionTests)"
-          - shard: scorecard
-            filter: "FullyQualifiedName~EngineSimulationTests.AdaptationScorecard"
           - shard: rest
             filter: "Category!=Postgres&FullyQualifiedName!~EngineSimulationTests.AdaptationScorecard&FullyQualifiedName!~ReferralApiTests&FullyQualifiedName!~SubscriptionApiTests&FullyQualifiedName!~AccountApiTests&FullyQualifiedName!~WaitlistApiTests&FullyQualifiedName!~PlansApiTests&FullyQualifiedName!~FlexibleRegistrationTests&FullyQualifiedName!~AdminOverviewApiTests&FullyQualifiedName!~AsynchronousSplitApiTests&FullyQualifiedName!~PushApiTests&FullyQualifiedName!~PlansSubscriptionTests"
     env:
@@ -63,10 +86,77 @@ jobs:
       - name: Test
         run: dotnet test Trazo.sln --configuration Release --no-build --filter "${{ matrix.filter }}" --logger "trx;LogFileName=trazo-tests.trx"
 
+  # La rúbrica de adaptación, repartida: cada parte vive unos planes y guarda sus resultados sin juzgarlos.
+  # El número de partes está en la matriz y en TRAZO_SCORECARD_SHARD: cambiarlos juntos.
+  scorecard:
+    name: scorecard (${{ matrix.part }})
+    needs: reuse
+    if: needs.reuse.outputs.tested != 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    env:
+      DOTNET_TieredPGO: "0"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      TRAZO_SCORECARD_SHARD: "${{ matrix.part }}/6"
+      TRAZO_SCORECARD_RESULTS: ${{ github.workspace }}/scorecard-results
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore
+        run: dotnet restore Trazo.sln
+      - name: Build
+        run: dotnet build Trazo.sln --configuration Release --no-restore
+      - name: Live the plans
+        run: dotnet test Trazo.sln --configuration Release --no-build --filter "FullyQualifiedName~EngineSimulationTests.AdaptationScorecard"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: scorecard-${{ matrix.part }}
+          path: scorecard-results/*.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  # Junta las partes y juzga la rúbrica; falla si falta alguna.
+  scorecard-verdict:
+    needs: scorecard
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_TieredPGO: "0"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      TRAZO_SCORECARD_RESULTS: ${{ github.workspace }}/scorecard-results
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: scorecard-*
+          path: scorecard-results
+      - name: Restore
+        run: dotnet restore Trazo.sln
+      - name: Build
+        run: dotnet build Trazo.sln --configuration Release --no-restore
+      - name: Judge the scorecard
+        shell: bash
+        run: |
+          dotnet test Trazo.sln --configuration Release --no-build --filter "FullyQualifiedName~EngineSimulationTests.AdaptationScorecard" --logger "console;verbosity=detailed" | tee scorecard.log
+          # It must really have run: an empty selection is a failure, not a pass.
+          grep -Eq "Total tests: +1|Passed +Trazo.UnitTests.Planning.EngineSimulationTests.AdaptationScorecard" scorecard.log
+
   # Migraciones y planificación sobre un PostgreSQL real (el resto de la batería usa SQLite): las migraciones
   # de aprendizaje y la reorganización por frecuencia con las migraciones reales.
   postgres:
     name: test (postgres)
+    needs: reuse
+    if: needs.reuse.outputs.tested != 'true'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -102,6 +192,8 @@ jobs:
 
   # El instalador de nginx y las rutas públicas contra un nginx real (el runner es desechable).
   nginx:
+    needs: reuse
+    if: needs.reuse.outputs.tested != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -113,7 +205,28 @@ jobs:
   # Un único check estable para el resto del repositorio: falla si cualquier reparto falla o se cancela.
   build-and-test:
     if: always()
-    needs: [test, postgres, nginx]
+    needs: [reuse, test, scorecard-verdict, postgres, nginx]
     runs-on: ubuntu-latest
     steps:
-      - run: test "${{ needs.test.result }}" = "success" && test "${{ needs.postgres.result }}" = "success" && test "${{ needs.nginx.result }}" = "success"
+      - if: needs.reuse.outputs.tested != 'true'
+        run: test "${{ needs.test.result }}" = "success" && test "${{ needs.scorecard-verdict.result }}" = "success" && test "${{ needs.postgres.result }}" = "success" && test "${{ needs.nginx.result }}" = "success"
+      - if: needs.reuse.outputs.tested == 'true'
+        run: echo "Este código ya pasó la batería completa en su pull request."
+
+  # Deja constancia del árbol exacto que se ha probado (el de la fusión con main), para no repetirlo tras fusionar.
+  record-tested-tree:
+    needs: build-and-test
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - id: tree
+        run: |
+          git rev-parse 'HEAD^{tree}' > tested-tree.txt
+          echo "sha=$(cat tested-tree.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tested-tree-${{ steps.tree.outputs.sha }}
+          path: tested-tree.txt
+          overwrite: true
+          retention-days: 14
