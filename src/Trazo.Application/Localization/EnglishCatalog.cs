@@ -450,6 +450,8 @@ internal static class EnglishCatalog
          "It was already used for another session."),
         ("Esta sesión ya está registrada.",
          "This session is already logged."),
+        ("Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.",
+         "Only the last logged workout can be undone, before the next block starts."),
         ("La fecha del entrenamiento no puede estar en el futuro.",
          "The workout date cannot be in the future."),
         ("No puede estar en el futuro.",

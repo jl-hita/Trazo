@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Pyynnön tunniste on jo käytetty toiseen treeniin.",
  "Ya se usó para otra sesión.": "Se on jo käytetty toiseen treeniin.",
  "Esta sesión ya está registrada.": "Tämä treeni on jo kirjattu.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Vain viimeksi kirjattu treeni voidaan perua ennen seuraavan jakson alkua.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Treenin päivämäärä ei voi olla tulevaisuudessa.",
  "No puede estar en el futuro.": "Se ei voi olla tulevaisuudessa.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Treeni ei voi olla ennen ohjelman alkua.",

@@ -13,6 +13,13 @@ endpoints of the plan API.
 - [7. Tests](#7-tests)
 - [8. Known limits and next steps](#8-known-limits-and-next-steps)
 
+## Undoing a workout
+
+`DELETE /api/v1/plans/current/sessions/{id}/log` removes the last registered workout of the active plan, so it can be recorded
+again. It is refused (`log_not_undoable`) once a later workout is registered or a block is generated after it. Each change the
+log made to a pending session is reverted while the session still reads as that change left it; sessions rewritten since keep
+their content. The log's audit rows are deleted, so their cooldowns end with it.
+
 ## 1. Inventory of the source engine
 
 Source: DietoExpress `Anguloso.Server/Logica/Training*.cs` and `Anguloso.Server/Controllers/TrainingPeriodization/*`

@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Eskaera-identifikatzaile hori beste saio batean erabili da jada.",
  "Ya se usó para otra sesión.": "Beste saio batean erabili da jada.",
  "Esta sesión ya está registrada.": "Saio hau dagoeneko erregistratuta dago.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Erregistratutako azken entrenamendua bakarrik desegin daiteke, hurrengo blokea hasi aurretik.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Entrenamenduaren data ezin da etorkizunekoa izan.",
  "No puede estar en el futuro.": "Ezin da etorkizunekoa izan.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Entrenamendua ezin da planaren hasiera baino lehenagokoa izan.",

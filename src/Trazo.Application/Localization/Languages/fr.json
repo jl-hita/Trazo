@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Cet identifiant de requête a déjà servi pour une autre séance.",
  "Ya se usó para otra sesión.": "Il a déjà servi pour une autre séance.",
  "Esta sesión ya está registrada.": "Cette séance est déjà enregistrée.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Seul le dernier entraînement enregistré peut être annulé, avant le début du bloc suivant.",
  "La fecha del entrenamiento no puede estar en el futuro.": "La date de l'entraînement ne peut pas être dans le futur.",
  "No puede estar en el futuro.": "Elle ne peut pas être dans le futur.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "L'entraînement ne peut pas précéder le début du programme.",

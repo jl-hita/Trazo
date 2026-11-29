@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Tento identifikátor požadavku byl už použit pro jiný trénink.",
  "Ya se usó para otra sesión.": "Byl už použit pro jiný trénink.",
  "Esta sesión ya está registrada.": "Tento trénink je už zapsán.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Vrátit lze jen poslední zapsaný trénink, než začne další blok.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Datum tréninku nemůže být v budoucnosti.",
  "No puede estar en el futuro.": "Nemůže být v budoucnosti.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Trénink nemůže být dříve než začátek plánu.",

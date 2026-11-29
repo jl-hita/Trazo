@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Die aanvraagidentificatie is al voor een andere training gebruikt.",
  "Ya se usó para otra sesión.": "Is al voor een andere training gebruikt.",
  "Esta sesión ya está registrada.": "Deze training is al geregistreerd.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Alleen de laatst geregistreerde training kan ongedaan worden gemaakt, vóór het volgende blok begint.",
  "La fecha del entrenamiento no puede estar en el futuro.": "De trainingsdatum mag niet in de toekomst liggen.",
  "No puede estar en el futuro.": "Mag niet in de toekomst liggen.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "De training mag niet vóór de start van het plan liggen.",

@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Ese identificador de petición xa se usou noutra sesión.",
  "Ya se usó para otra sesión.": "Xa se usou noutra sesión.",
  "Esta sesión ya está registrada.": "Esta sesión xa está rexistrada.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Só se pode desfacer o último adestramento rexistrado, antes de que comece o bloque seguinte.",
  "La fecha del entrenamiento no puede estar en el futuro.": "A data do adestramento non pode ser futura.",
  "No puede estar en el futuro.": "Non pode ser futura.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "O adestramento non pode ser anterior ao inicio do plan.",

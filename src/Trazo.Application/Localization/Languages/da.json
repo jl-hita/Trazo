@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Det anmodnings-id er allerede brugt til et andet pas.",
  "Ya se usó para otra sesión.": "Allerede brugt til et andet pas.",
  "Esta sesión ya está registrada.": "Dette pas er allerede registreret.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Kun det sidst registrerede pas kan fortrydes, inden næste blok begynder.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Træningsdatoen kan ikke ligge i fremtiden.",
  "No puede estar en el futuro.": "Kan ikke ligge i fremtiden.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Træningen kan ikke ligge før planens start.",

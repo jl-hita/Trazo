@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Taj je identifikator zahtjeva već upotrijebljen za drugi trening.",
  "Ya se usó para otra sesión.": "Već je upotrijebljen za drugi trening.",
  "Esta sesión ya está registrada.": "Ovaj je trening već zabilježen.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Može se poništiti samo posljednji zabilježeni trening, prije nego što počne sljedeći blok.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Datum treninga ne može biti u budućnosti.",
  "No puede estar en el futuro.": "Ne može biti u budućnosti.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Trening ne može biti prije početka plana.",
