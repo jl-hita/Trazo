@@ -20,7 +20,9 @@ public enum PlanFailure
     /// <summary>The app that asks cannot show something the plan has, and saving from it would lose it.</summary>
     AppUpdateRequired,
     /// <summary>The request notes down health data and the account has not consented to it.</summary>
-    HealthConsentRequired
+    HealthConsentRequired,
+    /// <summary>Something the plan did later rests on this workout, so it cannot be undone.</summary>
+    UndoNotAllowed
 }
 
 public sealed record PlanResult<T>(

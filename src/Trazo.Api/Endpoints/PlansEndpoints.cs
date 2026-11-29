@@ -156,6 +156,11 @@ public static class PlansEndpoints
             .Produces<LogResult>().ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status402PaymentRequired)
             .ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status409Conflict);
+        group.MapDelete("/current/sessions/{sessionId:guid}/log", UndoLogAsync).WithName("UndoPlanSessionLog")
+            .WithSummary("Deletes the last registered workout so it can be recorded again, and takes back the changes it made to pending sessions. Only before another workout is registered or the next block is generated. Repeating the call is harmless.")
+            .Produces<SessionView>()
+            .ProducesProblem(StatusCodes.Status402PaymentRequired)
+            .ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status409Conflict);
         group.MapGet("/current/sessions/{sessionId:guid}/exercises/{exerciseId}/alternatives", AlternativesAsync)
             .WithName("GetExerciseAlternatives")
             .WithSummary("Reviewed exercises that can replace one of the session, respecting level, goal, equipment and limitations.")
@@ -439,6 +444,14 @@ public static class PlansEndpoints
         return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
     }
 
+    private static async Task<IResult> UndoLogAsync(
+        Guid sessionId, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        var result = await plans.UndoLogAsync(userId, sessionId, ct);
+        return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
+
     private static async Task<IResult> AlternativesAsync(
         Guid sessionId, string exerciseId, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct, int limit = 5)
     {
@@ -487,6 +500,7 @@ public static class PlansEndpoints
             PlanFailure.PremiumRequired => Problem(StatusCodes.Status402PaymentRequired, result.Message!, "premium_required"),
             PlanFailure.ActivePlanExists => Problem(StatusCodes.Status409Conflict, result.Message!, "active_plan_exists"),
             PlanFailure.AlreadyLogged => Problem(StatusCodes.Status409Conflict, result.Message!, "session_already_logged"),
+            PlanFailure.UndoNotAllowed => Problem(StatusCodes.Status409Conflict, result.Message!, "log_not_undoable"),
             PlanFailure.SessionOutOfWindow => Problem(StatusCodes.Status409Conflict, result.Message!, "session_out_of_window"),
             PlanFailure.ConcurrentModification => Problem(StatusCodes.Status409Conflict, result.Message!, ConcurrentModificationCode),
             PlanFailure.AppUpdateRequired => Problem(StatusCodes.Status409Conflict, result.Message!, "app_update_required"),

@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "そのリクエストIDは別のトレーニングで使用済みです。",
  "Ya se usó para otra sesión.": "別のトレーニングで使用済みです。",
  "Esta sesión ya está registrada.": "このトレーニングは記録済みです。",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "取り消せるのは、次のブロックが始まる前の、最後に記録したトレーニングだけです。",
  "La fecha del entrenamiento no puede estar en el futuro.": "トレーニング日に未来の日付は指定できません。",
  "No puede estar en el futuro.": "未来の日付は指定できません。",
  "El entrenamiento no puede ser anterior al inicio del plan.": "トレーニング日はプラン開始より前にできません。",

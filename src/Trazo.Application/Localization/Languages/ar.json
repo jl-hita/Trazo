@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "استُخدم معرّف الطلب هذا لحصة أخرى.",
  "Ya se usó para otra sesión.": "استُخدم بالفعل لحصة أخرى.",
  "Esta sesión ya está registrada.": "هذه الحصة مسجلة بالفعل.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "لا يمكن التراجع إلا عن آخر تمرين مسجل، وقبل أن تبدأ الكتلة التالية.",
  "La fecha del entrenamiento no puede estar en el futuro.": "لا يمكن أن يكون تاريخ التمرين في المستقبل.",
  "No puede estar en el futuro.": "لا يمكن أن يكون في المستقبل.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "لا يمكن أن يسبق التمرين بداية الخطة.",

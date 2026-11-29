@@ -26,6 +26,8 @@ public interface ITrainingPlanService
     Task<PlanResult<PlanView>> UpdateManualAsync(Guid userId, ManualPlan manual, CancellationToken ct);
     Task<PlanView?> GetCurrentAsync(Guid userId, CancellationToken ct);
     Task<WeekView?> GetCurrentWeekAsync(Guid userId, CancellationToken ct);
+    /// <summary>Deletes the last registered workout and takes back what it changed in the pending sessions.</summary>
+    Task<PlanResult<SessionView>> UndoLogAsync(Guid userId, Guid sessionId, CancellationToken ct);
     Task<PlanResult<LogResult>> LogSessionAsync(Guid userId, Guid sessionId, ParsedLog log, CancellationToken ct);
     Task<PlanResult<AlternativesResult>> GetAlternativesAsync(Guid userId, Guid sessionId, string exerciseId, int limit, CancellationToken ct);
     Task<PlanResult<SessionView>> AddExerciseAsync(Guid userId, Guid sessionId, AddExerciseRequest request, CancellationToken ct);

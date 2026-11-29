@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Этот идентификатор запроса уже использован для другой тренировки.",
  "Ya se usó para otra sesión.": "Он уже использован для другой тренировки.",
  "Esta sesión ya está registrada.": "Эта тренировка уже записана.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Отменить можно только последнюю записанную тренировку, пока не начался следующий блок.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Дата тренировки не может быть в будущем.",
  "No puede estar en el futuro.": "Не может быть в будущем.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Тренировка не может быть раньше начала плана.",

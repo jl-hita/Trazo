@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Den förfrågningsidentifieraren har redan använts för ett annat pass.",
  "Ya se usó para otra sesión.": "Den har redan använts för ett annat pass.",
  "Esta sesión ya está registrada.": "Det här passet är redan loggat.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Endast det senast loggade passet kan ångras, innan nästa block börjar.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Träningsdatumet kan inte ligga i framtiden.",
  "No puede estar en el futuro.": "Det kan inte ligga i framtiden.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Träningspasset kan inte ligga före planens start.",

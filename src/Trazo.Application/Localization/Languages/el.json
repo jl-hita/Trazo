@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Αυτό το αναγνωριστικό αιτήματος χρησιμοποιήθηκε ήδη για άλλη προπόνηση.",
  "Ya se usó para otra sesión.": "Χρησιμοποιήθηκε ήδη για άλλη προπόνηση.",
  "Esta sesión ya está registrada.": "Αυτή η προπόνηση έχει ήδη καταγραφεί.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Μπορεί να αναιρεθεί μόνο η τελευταία καταγεγραμμένη προπόνηση, πριν ξεκινήσει το επόμενο μπλοκ.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Η ημερομηνία της προπόνησης δεν μπορεί να είναι στο μέλλον.",
  "No puede estar en el futuro.": "Δεν μπορεί να είναι στο μέλλον.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Η προπόνηση δεν μπορεί να είναι πριν από την αρχή του προγράμματος.",

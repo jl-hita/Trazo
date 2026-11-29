@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Den forespørsels-id-en er allerede brukt på en annen økt.",
  "Ya se usó para otra sesión.": "Allerede brukt på en annen økt.",
  "Esta sesión ya está registrada.": "Denne økten er allerede registrert.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Bare den sist loggførte økten kan angres, før neste blokk begynner.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Treningsdatoen kan ikke være i fremtiden.",
  "No puede estar en el futuro.": "Kan ikke være i fremtiden.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Treningen kan ikke være før planens start.",

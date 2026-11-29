@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "该请求 ID 已用于另一次训练。",
  "Ya se usó para otra sesión.": "已用于另一次训练。",
  "Esta sesión ya está registrada.": "该训练已记录。",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "只能撤销最后一次记录的训练，且须在下一阶段开始之前。",
  "La fecha del entrenamiento no puede estar en el futuro.": "训练日期不能是未来。",
  "No puede estar en el futuro.": "不能是未来。",
  "El entrenamiento no puede ser anterior al inicio del plan.": "训练日期不能早于计划开始。",

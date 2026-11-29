@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Bu istek kimliği başka bir seans için kullanıldı.",
  "Ya se usó para otra sesión.": "Başka bir seans için zaten kullanıldı.",
  "Esta sesión ya está registrada.": "Bu seans zaten kaydedildi.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Yalnızca en son kaydedilen antrenman, sonraki blok başlamadan geri alınabilir.",
  "La fecha del entrenamiento no puede estar en el futuro.": "Antrenman tarihi gelecekte olamaz.",
  "No puede estar en el futuro.": "Gelecekte olamaz.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "Antrenman planın başlangıcından önce olamaz.",

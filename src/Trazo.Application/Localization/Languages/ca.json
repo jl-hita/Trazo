@@ -211,6 +211,7 @@
  "Ese identificador de petición ya se usó para otra sesión.": "Aquest identificador de petició ja s'ha fet servir en una altra sessió.",
  "Ya se usó para otra sesión.": "Ja s'ha fet servir en una altra sessió.",
  "Esta sesión ya está registrada.": "Aquesta sessió ja està registrada.",
+ "Solo se puede deshacer el último entrenamiento registrado, antes de que empiece el siguiente bloque.": "Només es pot desfer l'últim entrenament registrat, abans que comenci el bloc següent.",
  "La fecha del entrenamiento no puede estar en el futuro.": "La data de l'entrenament no pot ser futura.",
  "No puede estar en el futuro.": "No pot ser futura.",
  "El entrenamiento no puede ser anterior al inicio del plan.": "L'entrenament no pot ser anterior a l'inici del pla.",
