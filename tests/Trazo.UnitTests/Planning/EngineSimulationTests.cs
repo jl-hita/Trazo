@@ -90,9 +90,14 @@ public sealed class EngineSimulationTests : PlansApiBase
     private sealed class Tally
     {
         public int Sessions, Increases, Reductions, Exercises, Underloaded, Overloaded, CompletedSets, ShortSets;
-        public readonly Dictionary<string, int> Applied = new(StringComparer.Ordinal);
+        public Dictionary<string, int> Applied = new(StringComparer.Ordinal);
         public double Gap;
     }
+
+    /// <summary>One plan of the scorecard once lived: what is needed to judge it, wherever it was run.</summary>
+    private sealed record Life(int Index, string Athlete, int Kind, int Seed, Tally Tally, List<Finding> Findings);
+
+    private static readonly JsonSerializerOptions LifeJson = new() { IncludeFields = true };
 
     private static int StableHash(string text) => text.Aggregate(17, (h, c) => unchecked(h * 31 + c)) & 0x7fffffff;
 
@@ -311,6 +316,9 @@ public sealed class EngineSimulationTests : PlansApiBase
     /// The adaptation half of docs/engine-scorecard.md. It lives hundreds of twelve-week plans (many minutes), so it runs in
     /// continuous integration (<c>CI=true</c>, in a job of its own) and, elsewhere, when <c>TRAZO_SCORECARD</c> names a report file.
     /// It fails when a mandatory criterion fails or one recorded as passing stops passing.
+    /// <para>The lives do not depend on each other, so continuous integration splits them: <c>TRAZO_SCORECARD_SHARD=i/n</c> lives
+    /// one part and writes it to the folder <c>TRAZO_SCORECARD_RESULTS</c>, judging nothing; a run with the folder alone reads
+    /// every part and judges them, and fails when one is missing.</para>
     /// </summary>
     [Fact]
     public async Task AdaptationScorecard()
@@ -328,12 +336,45 @@ public sealed class EngineSimulationTests : PlansApiBase
         ];
         var athletes = Athletes.Where(a => a.Name != "answers").Concat(extra).ToArray();
         (string Goal, string Experience, int Days)[] kinds = [("Hypertrophy", "Beginner", 3), ("Hypertrophy", "Intermediate", 4), ("Strength", "Intermediate", 3), ("Hypertrophy", "Advanced", 4)];
-        var findings = new List<Finding>();
-        var lives = new List<(string Athlete, int Kind, Tally Tally)>();
-        foreach (var athlete in athletes)
-        for (var kind = 0; kind < kinds.Length; kind++)
-        foreach (var seed in new[] { kind + 1, kind + 101 })
-            lives.Add((athlete.Name, kind, await LiveAsync(athlete, kinds[kind].Goal, kinds[kind].Experience, kinds[kind].Days, seed, findings)));
+        var planned = (from athlete in athletes
+                       from kind in Enumerable.Range(0, kinds.Length)
+                       from seed in new[] { kind + 1, kind + 101 }
+                       select (Athlete: athlete, Kind: kind, Seed: seed)).ToList();
+        async Task<Life> LifeAsync(int index)
+        {
+            var (athlete, kind, seed) = planned[index];
+            var found = new List<Finding>();
+            var tally = await LiveAsync(athlete, kinds[kind].Goal, kinds[kind].Experience, kinds[kind].Days, seed, found);
+            return new Life(index, athlete.Name, kind, seed, tally, found);
+        }
+
+        var results = Environment.GetEnvironmentVariable("TRAZO_SCORECARD_RESULTS");
+        var shard = Environment.GetEnvironmentVariable("TRAZO_SCORECARD_SHARD");
+        var lives = new List<Life>();
+        if (!string.IsNullOrEmpty(shard))
+        {
+            var parts = shard.Split('/');
+            int part = int.Parse(parts[0]), count = int.Parse(parts[1]);
+            Assert.True(count > 0 && part >= 0 && part < count, $"Invalid shard {shard}");
+            Assert.False(string.IsNullOrEmpty(results), "A shard needs TRAZO_SCORECARD_RESULTS to leave its lives in.");
+            for (var index = part; index < planned.Count; index += count) lives.Add(await LifeAsync(index));
+            Directory.CreateDirectory(results!);
+            File.WriteAllText(Path.Combine(results!, $"scorecard-{part}-of-{count}.json"), JsonSerializer.Serialize(lives, LifeJson));
+            return;
+        }
+        if (!string.IsNullOrEmpty(results))
+        {
+            foreach (var file in Directory.GetFiles(results, "scorecard-*.json", SearchOption.AllDirectories))
+                lives.AddRange(JsonSerializer.Deserialize<List<Life>>(File.ReadAllText(file), LifeJson)!);
+            lives = lives.OrderBy(l => l.Index).ToList();
+            // A part that did not arrive, or arrived twice, must never pass as a smaller scorecard.
+            Assert.Equal(planned.Select((p, i) => (i, p.Athlete.Name, p.Kind, p.Seed)), lives.Select(l => (l.Index, l.Athlete, l.Kind, l.Seed)));
+        }
+        else
+        {
+            for (var index = 0; index < planned.Count; index++) lives.Add(await LifeAsync(index));
+        }
+        var findings = lives.SelectMany(l => l.Findings).ToList();
 
         IEnumerable<Tally> Of(params string[] names) => lives.Where(l => names.Contains(l.Athlete)).Select(l => l.Tally);
         double Share(Func<Tally, double> part, Func<Tally, double> whole, string[] names) => Of(names).Sum(part) / Math.Max(1, Of(names).Sum(whole));

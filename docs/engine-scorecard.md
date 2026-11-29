@@ -136,3 +136,5 @@ The count changed (a secondary muscle used to count a whole set), so these figur
 # generation: part of every run; adaptation: with CI=true or a report file. Reports are written to <file>.*.md
 TRAZO_SCORECARD=<file> dotnet test Trazo.sln -c Release --filter "FullyQualifiedName~Scorecard"
 ```
+
+In continuous integration the adaptation half is split in six jobs (`TRAZO_SCORECARD_SHARD=i/6`, results in `TRAZO_SCORECARD_RESULTS`) and a last job judges all the parts together. A local run without those variables lives every plan.
