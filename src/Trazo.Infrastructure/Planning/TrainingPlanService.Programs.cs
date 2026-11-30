@@ -8,8 +8,8 @@ public sealed partial class TrainingPlanService
 {
     /// <summary>The same seed for every sheet, so a program looks the same each time it is read.</summary>
     private const int ProgramSheetSeed = 1;
-    /// <summary>The week the sheet describes: the second one, past the lighter introduction.</summary>
-    private const int ProgramSheetWeek = 2;
+    /// <summary>The first normal training week, after the introductory weeks with reduced volume.</summary>
+    private const int ProgramSheetWeek = 3;
 
     public async Task<IReadOnlyList<ProgramView>> GetProgramsAsync(Guid userId, CancellationToken ct)
     {
