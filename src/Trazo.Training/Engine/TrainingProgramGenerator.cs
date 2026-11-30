@@ -195,7 +195,7 @@ public static class TrainingProgramGenerator
                 }
 
                 // A dense session prefers, among the exercises about as good as the best one, those it can alternate.
-                if (request.Density is { Supersets: true })
+                if (request.Density is { Supersets: true, PreferPairableExercises: true })
                 {
                     var best = compatibleCandidates.Max(Score);
                     var pairable = compatibleCandidates
