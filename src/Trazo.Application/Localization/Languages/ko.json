@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "상체/하체 순환 · 주 5일",
  "Especialización · 4 días": "부위 집중 · 주 4일",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "상체/하체 분할에서 선택한 최대 세 개 근육의 세트를 늘립니다. 나머지는 평소 목표를 유지하지만 세션에 담기지 않으면 일부는 조금 줄 수 있습니다.",
- "Elige de uno a tres músculos para especializar.": "집중할 근육을 1~3개 선택하세요."
+ "Elige de uno a tres músculos para especializar.": "집중할 근육을 1~3개 선택하세요.",
+ "Densidad intermedia · 3 días": "중간 운동 밀도 · 주 3일",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "40~45분 동안 전신을 운동하는 세션을 주 3회 진행합니다. 주요 운동 선택을 바꾸거나 강도 기법을 강요하지 않고, 서로 잘 맞는 슈퍼세트로 시간을 절약합니다.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "세션 최대 시간은 {0}분에서 180분 사이여야 합니다."
 }

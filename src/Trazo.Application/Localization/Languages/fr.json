@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "Haut/bas en rotation · 5 jours",
  "Especialización · 4 días": "Spécialisation · 4 jours",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "Haut/bas avec plus de séries pour jusqu’à trois muscles de votre choix. Les autres gardent leur objectif habituel, même si certains peuvent en recevoir un peu moins quand la séance ne suffit pas.",
- "Elige de uno a tres músculos para especializar.": "Choisissez de un à trois muscles à spécialiser."
+ "Elige de uno a tres músculos para especializar.": "Choisissez de un à trois muscles à spécialiser.",
+ "Densidad intermedia · 3 días": "Densité intermédiaire · 3 jours",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Trois séances pour tout le corps de 40 à 45 minutes. Utilisez des superséries compatibles pour gagner du temps sans modifier le choix des exercices principaux ni imposer de techniques d’intensification.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "La durée maximale d’une séance doit être comprise entre {0} et 180 minutes."
 }

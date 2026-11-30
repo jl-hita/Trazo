@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "Άνω/κάτω σώμα σε εναλλαγή · 5 ημέρες",
  "Especialización · 4 días": "Εξειδίκευση · 4 ημέρες",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "Άνω/κάτω σώμα με περισσότερα σετ για έως τρεις μύες που επιλέγετε. Οι υπόλοιποι κρατούν τον κανονικό στόχο, αν και κάποιοι ίσως πάρουν λίγο λιγότερα αν δεν χωρούν στην προπόνηση.",
- "Elige de uno a tres músculos para especializar.": "Επιλέξτε έναν έως τρεις μύες για εξειδίκευση."
+ "Elige de uno a tres músculos para especializar.": "Επιλέξτε έναν έως τρεις μύες για εξειδίκευση.",
+ "Densidad intermedia · 3 días": "Μέτρια πυκνότητα προπόνησης · 3 ημέρες",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Τρεις προπονήσεις ολόκληρου σώματος διάρκειας 40 έως 45 λεπτών. Χρησιμοποίησε συμβατά supersets για εξοικονόμηση χρόνου, χωρίς να αλλάζει η επιλογή των βασικών ασκήσεων ή να απαιτούνται τεχνικές έντασης.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Η μέγιστη διάρκεια της προπόνησης πρέπει να είναι μεταξύ {0} και 180 λεπτών."
 }

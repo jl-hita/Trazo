@@ -29,7 +29,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
     public void TheLineupIsTheseTenPrograms() =>
         Assert.Equal(
             ["beginner-2", "full-body-3", "strength-3", "upper-lower-4", "upper-lower-5", "push-pull-legs-6", "muscle-focus-4",
-                "advanced-hybrid-5", "low-volume-2", "advanced-density-3"],
+                "advanced-hybrid-5", "low-volume-2", "intermediate-density-3", "advanced-density-3"],
             ProgramLibrary.All.Select(p => p.Id));
 
     [Fact]
@@ -218,7 +218,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
     {
         var user = await AddUserAsync("specialisation@example.com");
         var old = await JsonAsync(await ClientFor(user).GetAsync("/api/v1/plans/programs"));
-        Assert.Equal(9, old.GetArrayLength());
+        Assert.Equal(10, old.GetArrayLength());
         Assert.DoesNotContain(old.EnumerateArray(), p => p.GetProperty("id").GetString() == "muscle-focus-4");
 
         var client = ClientFor(user);
@@ -287,7 +287,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
     {
         var client = ClientFor(await AddUserAsync("program@example.com"));
         var list = await JsonAsync(await client.GetAsync("/api/v1/plans/programs"));
-        Assert.Equal(9, list.GetArrayLength());
+        Assert.Equal(10, list.GetArrayLength());
 
         var sheetResponse = await client.PostAsJsonAsync("/api/v1/plans/programs/full-body-3/sheet", new { });
         Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());

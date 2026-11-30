@@ -109,7 +109,7 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
             }
         });
         var stored = ProgramStrategy.FromJson((await PlanAsync()).GenerationStrategyJson);
-        Assert.Equal(new ProgramStrategy(density, 1, 30, Density: true), stored);
+        Assert.Equal(new ProgramStrategy(density, 1, 30, Density: true, PreferPairableExercises: true), stored);
 
         await TrainAsync(user, 1, 12);
 
@@ -351,6 +351,16 @@ public sealed class ProgramStrategyUnitTests
         Assert.False(stored.Density);
         Assert.Equal("""{"programId":"full-body-3","version":1,"minimumSessionMinutes":35}""", stored.ToJson());
         Assert.Null(ProgramStrategy.FromJson(null));
+    }
+
+    [Fact]
+    public void A_legacy_advanced_density_strategy_keeps_its_original_pairable_exercise_preference()
+    {
+        var stored = ProgramStrategy.FromJson("""{"programId":"advanced-density-3","version":1,"minimumSessionMinutes":30,"density":true}""")!;
+
+        Assert.True(stored.UsesPairableExercisePreference);
+        Assert.Null(stored.PreferPairableExercises);
+        Assert.DoesNotContain("usesPairableExercisePreference", stored.ToJson(), StringComparison.Ordinal);
     }
 
     [Theory]

@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "上下肢循环 · 每周 5 天",
  "Especialización · 4 días": "专项强化 · 每周 4 天",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "上下肢分化训练，为你选择的最多三块肌肉增加组数。其他肌肉保持正常目标，但如果单次训练装不下，个别肌肉可能会略少。",
- "Elige de uno a tres músculos para especializar.": "请选择 1 到 3 块要专项强化的肌肉。"
+ "Elige de uno a tres músculos para especializar.": "请选择 1 到 3 块要专项强化的肌肉。",
+ "Densidad intermedia · 3 días": "中等训练密度 · 每周3天",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "每周进行三次全身训练，每次40至45分钟。使用相互兼容的超级组节省时间，不改变主要动作的选择，也不强制采用强化技术。",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "单次训练的最长时长必须在{0}至180分钟之间。"
 }

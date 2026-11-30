@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "تناوب علوي/سفلي · 5 أيام",
  "Especialización · 4 días": "التخصص · 4 أيام",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "علوي/سفلي بمجموعات أكثر لما يصل إلى ثلاث عضلات تختارها. تحتفظ بقية العضلات بهدفها المعتاد، وقد يحصل بعضها على أقل قليلًا إذا لم تتسع الحصة.",
- "Elige de uno a tres músculos para especializar.": "اختر من عضلة إلى ثلاث عضلات للتخصص."
+ "Elige de uno a tres músculos para especializar.": "اختر من عضلة إلى ثلاث عضلات للتخصص.",
+ "Densidad intermedia · 3 días": "كثافة متوسطة · 3 أيام",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "ثلاث حصص لكامل الجسم مدتها من 40 إلى 45 دقيقة. استخدم المجموعات الفائقة المتوافقة لتوفير الوقت دون تغيير اختيار التمارين الرئيسية أو فرض تقنيات الشدة.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "يجب أن تتراوح المدة القصوى للجلسة بين {0} و180 دقيقة."
 }

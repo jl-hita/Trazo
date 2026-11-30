@@ -17,8 +17,14 @@ public sealed record ProgramStrategy(
     // Dense sessions: supersets decided before the sets are given out (see TrainingSupersetPairing). Not written when off, so a
     // strategy without the rule reads exactly as it was stored before the rule existed.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
-    bool Density = false)
+    bool Density = false,
+    // Advanced density keeps its original preference for pairable compound lifts. Null preserves that rule for old stored strategies.
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    bool? PreferPairableExercises = null)
 {
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool UsesPairableExercisePreference => PreferPairableExercises ??
+        string.Equals(ProgramId, "advanced-density-3", StringComparison.OrdinalIgnoreCase);
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     public string ToJson() => JsonSerializer.Serialize(this, Json);

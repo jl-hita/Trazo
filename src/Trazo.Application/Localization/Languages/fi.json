@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "Ylä-/alakroppa kierrossa · 5 päivää",
  "Especialización · 4 días": "Erikoistuminen · 4 päivää",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "Ylä-/alakroppajako, jossa enintään kolme valitsemaasi lihasta saa enemmän sarjoja. Muut pitävät tavallisen tavoitteensa, mutta osa voi saada hieman vähemmän, jos se ei mahdu harjoitukseen.",
- "Elige de uno a tres músculos para especializar.": "Valitse erikoistumiseen yhdestä kolmeen lihasta."
+ "Elige de uno a tres músculos para especializar.": "Valitse erikoistumiseen yhdestä kolmeen lihasta.",
+ "Densidad intermedia · 3 días": "Keskitasoinen harjoitustiheys · 3 päivää",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Kolme koko kehon harjoitusta, joiden kesto on 40–45 minuuttia. Säästä aikaa yhteensopivilla supersarjoilla muuttamatta pääliikkeiden valintaa tai vaatimatta tehostustekniikoita.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Harjoituksen enimmäiskeston on oltava {0}–180 minuuttia."
 }

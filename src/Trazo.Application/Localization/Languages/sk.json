@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "Horná/dolná polovica v rotácii · 5 dní",
  "Especialización · 4 días": "Špecializácia · 4 dni",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "Horná/dolná polovica s viacerými sériami najviac pre tri svaly podľa vášho výberu. Ostatné si držia bežný cieľ, hoci niektoré môžu dostať o niečo menej, ak sa to do tréningu nezmestí.",
- "Elige de uno a tres músculos para especializar.": "Vyberte jeden až tri svaly na špecializáciu."
+ "Elige de uno a tres músculos para especializar.": "Vyberte jeden až tri svaly na špecializáciu.",
+ "Densidad intermedia · 3 días": "Stredná hustota tréningu · 3 dni",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Tri tréningy celého tela v trvaní 40 až 45 minút. Používaj kompatibilné supersérie na úsporu času bez zmeny výberu hlavných cvikov a bez vyžadovania intenzifikačných techník.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Maximálna dĺžka tréningu musí byť medzi {0} a 180 minútami."
 }

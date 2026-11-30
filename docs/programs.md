@@ -16,9 +16,10 @@ cualquier plan generado ([plan-customisation.md](plan-customisation.md)). Nivele
 | `muscle-focus-4` | Especialización · 4 días | Hipertrofia | Intermedio | Torso/pierna | 4 | 75 | De 1 a 3 músculos a elegir |
 | `advanced-hybrid-5` | Hipertrofia avanzada · 5 días | Hipertrofia | Avanzado | Híbrido | 5 | 75 | |
 | `low-volume-2` | Bajo volumen · 2 días | Hipertrofia | Intermedio | Cuerpo completo | 2 | 45 | Todos los grupos principales en mantenimiento |
+| `intermediate-density-3` | Densidad intermedia · 3 días | Hipertrofia | Intermedio | Cuerpo completo | 3 | 45 | Superseries compatibles, sin sesgo de selección avanzado |
 | `advanced-density-3` | Densidad avanzada · 3 días | Hipertrofia | Avanzado | Cuerpo completo | 3 | 35 | Dosis normal, con superseries |
 
-Todos son de 12 semanas. Densidad avanzada permite sesiones desde 30 minutos; el resto conserva el mínimo general de 35. El reparto híbrido (torso, pierna, empuje, pierna, tirón) no se ofrece como opción
+Todos son de 12 semanas. Densidad avanzada permite sesiones desde 30 minutos; densidad intermedia desde 40; el resto conserva el mínimo general de 35. El reparto híbrido (torso, pierna, empuje, pierna, tirón) no se ofrece como opción
 suelta para no mostrar un valor sin nombre en apps anteriores. Los minutos son el **máximo** elegido: la ficha dice cuánto
 duran de verdad las sesiones con el material de la persona.
 
@@ -46,6 +47,17 @@ trabajo directo de gemelos. Iniciación deja más repeticiones en reserva y, con
 La ficha devuelve `untrainedMuscles`: los grupos principales a los que ningún ejercicio de la semana aporta nada. Ocurre
 sobre todo a principiantes con solo barra (deltoides e isquiotibiales). No se ha cambiado el nivel de ningún ejercicio del
 catálogo: es una decisión de entrenador pendiente (D8). Sin ningún material no se genera ningún programa.
+
+## Densidad intermedia
+
+`intermediate-density-3`: tres sesiones de cuerpo completo para nivel intermedio, 45 minutos por defecto y 40 como mínimo.
+Usa el mismo generador, asignador de volumen y catálogo que los demás programas. Activa las superseries compatibles
+antes de repartir las series para que el tiempo ahorrado entre en el presupuesto de sesión. A diferencia de densidad
+avanzada, **no sesga la selección de los ejercicios principales hacia variantes emparejables**: se elige por adecuación
+al perfil, objetivo y material. Mantiene el límite de dos accesorios densos por sesión y no exige técnicas intensivas;
+las técnicas automáticas intermedias siguen siendo ocasionales y sujetas a las reglas generales. El programa no promete
+más volumen por minuto en todos los gimnasios: con material limitado puede no encontrar parejas y se comporta como un
+plan normal de hipertrofia con un límite de tiempo.
 
 ## Densidad avanzada
 
@@ -85,9 +97,7 @@ aunque el sustituto no la admitiría.
 
 Al empezar un programa, el plan guarda una copia de sus reglas (`ProgramStrategy`: id, versión y reglas) en
 `training_plans."GenerationStrategyJson"`. Todos sus bloques se generan con esa copia (`ProfileOf`), incluido el reintento
-sin objetivos aprendidos, y cada traza de mesociclo la registra en `strategy` (esquema 4, que añade `strategy.density` y, en planes densos,
-`supersets`). Hoy las reglas son la
-duración mínima de sesión, que también limita el cambio de duración del plan, y la densidad.
+sin objetivos aprendidos, y cada traza de mesociclo la registra en `strategy` (esquema 4, que añade `strategy.density`, la preferencia de selección de densidad y, en planes densos, `supersets`). Hoy las reglas son la duración mínima de sesión, que también limita el cambio de duración del plan, la densidad y la preferencia por ejercicios emparejables. Las estrategias antiguas de `advanced-density-3` sin ese campo conservan la preferencia avanzada por compatibilidad.
 
 - La copia se escribe una vez: cambiar o retirar una receta no altera los planes ya empezados.
 - Los planes manuales, los generados desde el perfil propio y los anteriores a la columna no tienen estrategia y se generan

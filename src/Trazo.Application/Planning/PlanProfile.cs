@@ -55,6 +55,9 @@ public sealed record PlanProfile(
 
     /// <summary>Whether the program of the plan asks for dense sessions.</summary>
     public bool Dense => Strategy?.Density == true;
+
+    /// <summary>Whether exercise selection may prefer near-equal compound lifts that can be paired. Intermediate density leaves selection unchanged.</summary>
+    public bool DensityPreferPairableExercises => Strategy is { Density: true } strategy && strategy.UsesPairableExercisePreference;
 }
 
 public sealed record PlanProfileResult(PlanProfile? Profile, IReadOnlyDictionary<string, string[]> Errors)

@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "Over-/underkrop i rotation · 5 dage",
  "Especialización · 4 días": "Specialisering · 4 dage",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "Over-/underkrop med flere sæt til op til tre muskler, du vælger. De øvrige beholder deres normale mål, selvom nogle kan få lidt mindre, hvis det ikke kan nås i passet.",
- "Elige de uno a tres músculos para especializar.": "Vælg en til tre muskler at specialisere dig i."
+ "Elige de uno a tres músculos para especializar.": "Vælg en til tre muskler at specialisere dig i.",
+ "Densidad intermedia · 3 días": "Mellem træningstæthed · 3 dage",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Tre helkropspas på 40 til 45 minutter. Brug kompatible supersæt til at spare tid uden at ændre valget af hovedøvelser eller kræve intensitetsteknikker.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Den maksimale træningsvarighed skal være mellem {0} og 180 minutter."
 }

@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "上半身／下半身ローテーション・週5日",
  "Especialización · 4 días": "部位強化・週4日",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "上半身／下半身の分割で、選んだ最大3つの筋肉のセット数を増やします。ほかの筋肉は通常の目標のままですが、時間内に収まらない場合は少し減ることがあります。",
- "Elige de uno a tres músculos para especializar.": "強化する筋肉を1～3つ選んでください。"
+ "Elige de uno a tres músculos para especializar.": "強化する筋肉を1～3つ選んでください。",
+ "Densidad intermedia · 3 días": "中程度のトレーニング密度 · 週3日",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "40〜45分の全身トレーニングを週3回行います。メイン種目の選択を変えたり強度テクニックを必須にしたりせず、相性のよいスーパーセットで時間を節約します。",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "セッションの最大時間は{0}〜180分である必要があります。"
 }

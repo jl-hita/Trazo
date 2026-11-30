@@ -102,8 +102,8 @@ public sealed class DensityProgramTests
         Assert.Equal(TrainingExperience.Advanced, Recipe.MinimumExperience);
         Assert.Equal(TrainingProgramSplit.FullBody, Recipe.Split);
         Assert.Equal((3, 35, 30), (Recipe.SessionsPerWeek, Recipe.SessionMinutes, Recipe.MinimumSessionMinutes));
-        Assert.Equal(new ProgramStrategy(Id, 1, 30, Density: true), Recipe.Strategy);
-        Assert.Single(ProgramLibrary.All, p => p.Density);
+        Assert.Equal(new ProgramStrategy(Id, 1, 30, Density: true, PreferPairableExercises: true), Recipe.Strategy);
+        Assert.Equal(2, ProgramLibrary.All.Count(p => p.Density));
         foreach (var level in new[] { "Beginner", "Intermediate" })
         {
             var (_, problem) = ProgramLibrary.Request(Recipe, new PlanProfileInput(
@@ -112,6 +112,40 @@ public sealed class DensityProgramTests
         }
         Assert.NotEqual(Recipe.Name, Localizer.Translate(Recipe.Name, AppLanguage.En));
         Assert.NotEqual(Recipe.Description, Localizer.Translate(Recipe.Description, AppLanguage.En));
+    }
+
+    [Fact]
+    public void IntermediateDensityDoesNotBiasCompoundExerciseSelection()
+    {
+        var recipe = ProgramLibrary.Find("intermediate-density-3")!;
+        Assert.Equal(TrainingExperience.Intermediate, recipe.MinimumExperience);
+        Assert.Equal((3, 45, 40), (recipe.SessionsPerWeek, recipe.SessionMinutes, recipe.MinimumSessionMinutes));
+        Assert.False(recipe.Strategy.UsesPairableExercisePreference);
+
+        var (input, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
+            null, null, null, null, null, null, Machines, null, null, null, null, null));
+        Assert.Null(problem);
+        var parsed = PlanProfileParser.Parse(input, Start, recipe.Strategy);
+        Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
+        var profile = parsed.Profile!;
+        var dense = MesocycleGenerator.Generate(profile, 17, Block, Catalog, techniques: TechniqueAllowance.NoPain);
+        var plain = MesocycleGenerator.Generate(profile with { Strategy = null }, 17, Block, Catalog);
+        Assert.True(dense.Succeeded, string.Join(" | ", dense.Errors));
+        Assert.True(plain.Succeeded, string.Join(" | ", plain.Errors));
+
+        // The intermediate strategy may pair compatible exercises, but must not steer compound selection toward pairable variants.
+        foreach (var (denseSession, plainSession) in dense.Sessions.Zip(plain.Sessions))
+        {
+            var denseCompounds = PrescriptionJson.Read(denseSession.PrescriptionJson)
+                .Where(e => ById[e.ExerciseId].MovementPattern != TrainingMovementPattern.Accessory)
+                .Select(e => e.ExerciseId).Order(StringComparer.Ordinal).ToArray();
+            var plainCompounds = PrescriptionJson.Read(plainSession.PrescriptionJson)
+                .Where(e => ById[e.ExerciseId].MovementPattern != TrainingMovementPattern.Accessory)
+                .Select(e => e.ExerciseId).Order(StringComparer.Ordinal).ToArray();
+            Assert.Equal(plainCompounds, denseCompounds);
+            Assert.InRange(denseSession.EstimatedDurationMinutes, 1, 45);
+        }
+        Assert.Contains(dense.Sessions, s => PrescriptionJson.Supersets(s.PrescriptionJson).Count > 0);
     }
 
     [Fact]
@@ -376,6 +410,25 @@ public sealed class DensityProgramTests
 
 public sealed class DensityProgramApiTests() : PlansApiBase(enforced: false)
 {
+    [Fact]
+    public async Task IntermediateDensityIsListedAndEnforcesItsOwnLevelAndMinimumTime()
+    {
+        var client = ClientFor(await AddUserAsync("intermediate-density-program@example.com"));
+        var list = await JsonAsync(await client.GetAsync("/api/v1/plans/programs"));
+        var listed = Assert.Single(list.EnumerateArray(), p => p.GetProperty("id").GetString() == "intermediate-density-3");
+        Assert.Equal("Intermediate", listed.GetProperty("minimumExperience").GetString());
+        Assert.Equal(3, listed.GetProperty("sessionsPerWeek").GetInt32());
+        Assert.Equal(45, listed.GetProperty("sessionMinutes").GetInt32());
+        Assert.Equal(40, listed.GetProperty("minimumSessionMinutes").GetInt32());
+
+        var tooShort = await client.PostAsJsonAsync("/api/v1/plans/programs/intermediate-density-3", new { maxSessionMinutes = 39 });
+        Assert.Equal(HttpStatusCode.BadRequest, tooShort.StatusCode);
+
+        var created = await client.PostAsJsonAsync("/api/v1/plans/programs/intermediate-density-3", new { });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        Assert.Equal(45, (await JsonAsync(created)).GetProperty("maxSessionMinutes").GetInt32());
+    }
+
     [Fact]
     public async Task TheProgramIsListedPreviewedAndStartedByAdvancedLiftersOnly()
     {

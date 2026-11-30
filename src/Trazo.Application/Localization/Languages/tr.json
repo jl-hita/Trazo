@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "Dönüşümlü üst/alt vücut · 5 gün",
  "Especialización · 4 días": "Uzmanlaşma · 4 gün",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "Seçtiğin en fazla üç kas için daha çok set içeren üst/alt vücut programı. Diğerleri normal hedefini korur; ancak seansa sığmazsa bazıları biraz daha az alabilir.",
- "Elige de uno a tres músculos para especializar.": "Uzmanlaşmak için bir ila üç kas seç."
+ "Elige de uno a tres músculos para especializar.": "Uzmanlaşmak için bir ila üç kas seç.",
+ "Densidad intermedia · 3 días": "Orta antrenman yoğunluğu · 3 gün",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "40 ila 45 dakikalık üç tam vücut antrenmanı. Ana egzersizlerin seçimini değiştirmeden veya yoğunluk tekniklerini zorunlu kılmadan zaman kazanmak için uyumlu süpersetler kullanılır.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Maksimum antrenman süresi {0} ile 180 dakika arasında olmalıdır."
 }

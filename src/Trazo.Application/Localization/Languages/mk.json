@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "Горен/долен дел во ротација · 5 дена",
  "Especialización · 4 días": "Специјализација · 4 дена",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "Горен/долен дел со повеќе серии за најмногу три мускули по ваш избор. Останатите ја задржуваат вообичаената цел, иако некои може да добијат малку помалку ако не собира во тренингот.",
- "Elige de uno a tres músculos para especializar.": "Изберете од еден до три мускули за специјализација."
+ "Elige de uno a tres músculos para especializar.": "Изберете од еден до три мускули за специјализација.",
+ "Densidad intermedia · 3 días": "Средна густина на тренинг · 3 дена",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Три тренинзи за целото тело во траење од 40 до 45 минути. Користи компатибилни суперсерии за да заштедиш време без да го менуваш изборот на главните вежби или да наметнуваш интензивни техники.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Максималното времетраење на тренингот мора да биде меѓу {0} и 180 минути."
 }

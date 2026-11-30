@@ -657,5 +657,8 @@
  "Torso/pierna en rotación · 5 días": "Goiko/beheko gorputza txandaka · 5 egun",
  "Especialización · 4 días": "Espezializazioa · 4 egun",
  "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.": "Goiko/beheko gorputza, zuk aukeratutako gehienez hiru giharretarako serie gehiagorekin. Gainerakoek ohiko helburuari eusten diote, baina saioan sartzen ez bada batzuek zertxobait gutxiago jaso dezakete.",
- "Elige de uno a tres músculos para especializar.": "Aukeratu espezializatzeko gihar bat eta hiru artean."
+ "Elige de uno a tres músculos para especializar.": "Aukeratu espezializatzeko gihar bat eta hiru artean.",
+ "Densidad intermedia · 3 días": "Dentsitate ertaina · 3 egun",
+ "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Gorputz osoko hiru saio, 40 eta 45 minutu artekoak. Erabili elkarrekin bateragarriak diren superserieak denbora aurrezteko, ariketa nagusien hautaketa aldatu edo intentsitate-teknikak eskatu gabe.",
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Saioaren gehieneko iraupena {0} eta 180 minutu artekoa izan behar da."
 }
