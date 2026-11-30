@@ -47,7 +47,7 @@ public sealed record PlanProfile(
     TrainingReadiness Readiness = TrainingReadiness.Regular,
     /// <summary>Weeks at the start of the plan that are preparation; they are part of <see cref="TotalWeeks"/>. Zero for a regular plan.</summary>
     int PreparationWeeks = 0,
-    int MinimumSessionMinutes = MinimumSessionMinutes);
+    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes);
 
 public sealed record PlanProfileResult(PlanProfile? Profile, IReadOnlyDictionary<string, string[]> Errors)
 {
