@@ -58,5 +58,5 @@ public sealed partial class TrainingPlanService
     private ProgramView ToProgramView(ProgramRecipe recipe, bool locked) => new(
         recipe.Id, T(recipe.Name), T(recipe.Description), recipe.MinimumExperience.ToString(), recipe.SessionsPerWeek,
         recipe.SchedulingMode.ToString(), recipe.Split.ToString(), recipe.SessionMinutes, recipe.TotalWeeks,
-        recipe.Emphasised.Select(m => m.ToString()).ToList(), locked);
+        recipe.Emphasised.Select(m => m.ToString()).ToList(), locked, recipe.MinimumSessionMinutes);
 }
