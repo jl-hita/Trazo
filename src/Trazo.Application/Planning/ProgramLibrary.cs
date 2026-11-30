@@ -113,7 +113,8 @@ public static class ProgramLibrary
 /// <summary>A program as listed. <c>Locked</c> says the person needs Premium to start it.</summary>
 public sealed record ProgramView(
     string Id, string Name, string Description, string MinimumExperience, int SessionsPerWeek, string SchedulingMode, string Split,
-    int SessionMinutes, int TotalWeeks, IReadOnlyList<string> EmphasisedMuscles, bool Locked);
+    int SessionMinutes, int TotalWeeks, IReadOnlyList<string> EmphasisedMuscles, bool Locked,
+    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes);
 
 public sealed record ProgramMuscleSets(string Muscle, decimal WeeklySets);
 
