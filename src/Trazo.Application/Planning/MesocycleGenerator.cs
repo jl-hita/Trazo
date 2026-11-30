@@ -82,7 +82,10 @@ public static class MesocycleGenerator
             ContinuesPreviousBlock: continuesPreviousBlock,
             ReturnsFromLighterBlock: !continuesPreviousBlock && slot.Sequence > 1,
             SelectionSeed: seed,
-            Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null), catalog);
+            Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
+            MinimumSessionDurationMinutes: profile.MaxSessionMinutes < PlanProfileParser.MinimumSessionMinutes
+                ? profile.MaxSessionMinutes
+                : PlanProfileParser.MinimumSessionMinutes), catalog);
         if (!result.Succeeded) return new([], result.Errors, null);
 
         // The engine returns the sessions of every period in program order. A sequence plan keeps that order and has no dates;
