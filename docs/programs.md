@@ -16,7 +16,8 @@ cualquier plan generado ([plan-customisation.md](plan-customisation.md)). Nivele
 | `muscle-focus-4` | Especialización · 4 días | Hipertrofia | Intermedio | Torso/pierna | 4 | 75 | De 1 a 3 músculos a elegir |
 | `advanced-hybrid-5` | Hipertrofia avanzada · 5 días | Hipertrofia | Avanzado | Híbrido | 5 | 75 | |
 | `low-volume-2` | Bajo volumen · 2 días | Hipertrofia | Intermedio | Cuerpo completo | 2 | 45 | Todos los grupos principales en mantenimiento |
-| `intermediate-density-3` | Densidad intermedia · 3 días | Hipertrofia | Intermedio | Cuerpo completo | 3 | 45 | Superseries compatibles, sin sesgo de selección avanzado |\n| `advanced-density-3` | Densidad avanzada · 3 días | Hipertrofia | Avanzado | Cuerpo completo | 3 | 35 | Dosis normal, con superseries |
+| `intermediate-density-3` | Densidad intermedia · 3 días | Hipertrofia | Intermedio | Cuerpo completo | 3 | 45 | Superseries compatibles, sin sesgo de selección avanzado |
+| `advanced-density-3` | Densidad avanzada · 3 días | Hipertrofia | Avanzado | Cuerpo completo | 3 | 35 | Dosis normal, con superseries |
 
 Todos son de 12 semanas. Densidad avanzada permite sesiones desde 30 minutos; densidad intermedia desde 40; el resto conserva el mínimo general de 35. El reparto híbrido (torso, pierna, empuje, pierna, tirón) no se ofrece como opción
 suelta para no mostrar un valor sin nombre en apps anteriores. Los minutos son el **máximo** elegido: la ficha dice cuánto
