@@ -135,6 +135,17 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
             Assert.NotEqual(recipe.Description, Localizer.Translate(recipe.Description, AppLanguage.En));
         }
     }
+
+    [Fact]
+    public void NoProgramFallsBackToEnglishInAnyOtherLanguage()
+    {
+        var texts = ProgramLibrary.All.SelectMany(recipe => new[] { recipe.Name, recipe.Description })
+            .Concat(ProgramLibrary.All.Select(recipe => PlanProfileParser.SessionMinutesMessage(recipe.MinimumSessionMinutes)))
+            .Distinct().ToList();
+        foreach (var language in Enum.GetValues<AppLanguage>().Where(l => l is not (AppLanguage.Es or AppLanguage.En)))
+            Assert.All(texts, text => Assert.True(
+                Localizer.Translate(text, language) != Localizer.Translate(text, AppLanguage.En), $"{language}: {text}"));
+    }
 }
 
 public sealed class ProgramApiTests() : PlansApiBase(enforced: false)

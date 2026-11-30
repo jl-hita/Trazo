@@ -642,12 +642,12 @@
  "Todas las series llegaron al máximo del rango con al menos dos repeticiones más en reserva de lo previsto: la carga está muy por debajo de la tuya.": "所有组都达到了范围上限，而且余力比计划至少多两次：当前重量远低于你的水平。",
  "Se sube más de lo habitual, como máximo un 10 %.": "本次增幅大于平常，最多增加 10 %。",
  "Con la última subida no se llegó al mínimo del rango: vuelve a la carga anterior y progresa desde ahí.": "上次加重后未达到范围下限：回到之前的重量，从那里继续进步。",
- "La duración máxima de sesión debe estar entre 25 y 180 minutos.": "The maximum session length must be between 25 and 180 minutes.",
- "Hipertrofia exprés · 3 días": "Express hypertrophy · 3 days",
- "Bajo volumen · 2 días": "Low volume · 2 days",
- "Tres sesiones de cuerpo completo de 25 minutos. Prioriza los grandes grupos musculares y mantiene reducido el trabajo directo de brazos, hombros y gemelos. Puede usar superseries y técnicas en aislamientos compatibles cuando ahorran tiempo.": "Three 25-minute full-body sessions. It prioritises the major muscle groups and keeps direct work for arms, shoulders and calves reduced. It may use supersets and techniques on compatible isolation exercises when they save time.",
- "Dos sesiones de cuerpo completo de 45 minutos con objetivos reducidos de series para todos los grupos musculares principales. Una alternativa de menor volumen y frecuencia; no prescribe el fallo absoluto ni convierte las técnicas intensivas en obligatorias.": "Two 45-minute full-body sessions with reduced set targets for all major muscle groups. A lower-volume, lower-frequency alternative; it does not prescribe absolute failure or make intensity techniques mandatory.",
- "La duración máxima de sesión debe estar entre 30 y 180 minutos.": "The maximum session length must be between 30 and 180 minutes.",
- "Densidad avanzada · 3 días": "Advanced density · 3 days",
- "Tres sesiones de cuerpo completo de 30 a 35 minutos para usuarios avanzados. Cuando el material lo permite, alterna en superseries ejercicios que no compiten entre sí, como pecho y espalda. Solo de forma ocasional añade una técnica intensiva a un aislamiento, sin llevarte al fallo absoluto. En ese tiempo no se alcanza todo el volumen de un programa largo: se priorizan las series de calidad.": "Three full-body sessions of 30 to 35 minutes for advanced lifters. When the equipment allows it, exercises that do not compete with each other, such as chest and back, are alternated in supersets. Only occasionally does an isolation exercise get an intensity technique, never to absolute failure. That time does not reach all the volume of a longer program: quality sets come first."
+ "La duración máxima de sesión debe estar entre 25 y 180 minutos.": "单次训练最长时间必须在 25 到 180 分钟之间。",
+ "Hipertrofia exprés · 3 días": "快速增肌 · 每周 3 天",
+ "Bajo volumen · 2 días": "低训练量 · 每周 2 天",
+ "Tres sesiones de cuerpo completo de 25 minutos. Prioriza los grandes grupos musculares y mantiene reducido el trabajo directo de brazos, hombros y gemelos. Puede usar superseries y técnicas en aislamientos compatibles cuando ahorran tiempo.": "每周三次 25 分钟全身训练。优先训练大肌群，手臂、肩部和小腿的直接训练量保持较低。在适合的孤立动作上，如能节省时间，可能会使用超级组和强度技巧。",
+ "Dos sesiones de cuerpo completo de 45 minutos con objetivos reducidos de series para todos los grupos musculares principales. Una alternativa de menor volumen y frecuencia; no prescribe el fallo absoluto ni convierte las técnicas intensivas en obligatorias.": "每周两次 45 分钟全身训练，所有主要肌群的组数目标都较低。这是训练量和频率更低的选择；不要求练到完全力竭，也不强制使用强度技巧。",
+ "La duración máxima de sesión debe estar entre 30 y 180 minutos.": "单次训练最长时间必须在 30 到 180 分钟之间。",
+ "Densidad avanzada · 3 días": "进阶高密度 · 每周 3 天",
+ "Tres sesiones de cuerpo completo de 30 a 35 minutos para usuarios avanzados. Cuando el material lo permite, alterna en superseries ejercicios que no compiten entre sí, como pecho y espalda. Solo de forma ocasional añade una técnica intensiva a un aislamiento, sin llevarte al fallo absoluto. En ese tiempo no se alcanza todo el volumen de un programa largo: se priorizan las series de calidad.": "面向进阶者的每周三次 30 到 35 分钟全身训练。器械允许时，将互不影响的动作（如胸和背）组成超级组交替进行。只偶尔在孤立动作上加入强度技巧，且不会练到完全力竭。这样的时长达不到较长计划的全部训练量：优先保证高质量的组。"
 }
