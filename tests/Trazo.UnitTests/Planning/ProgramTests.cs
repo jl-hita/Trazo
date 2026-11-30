@@ -218,7 +218,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
     {
         var user = await AddUserAsync("specialisation@example.com");
         var old = await JsonAsync(await ClientFor(user).GetAsync("/api/v1/plans/programs"));
-        Assert.Equal(9, old.GetArrayLength());
+        Assert.Equal(10, old.GetArrayLength());
         Assert.DoesNotContain(old.EnumerateArray(), p => p.GetProperty("id").GetString() == "muscle-focus-4");
 
         var client = ClientFor(user);
