@@ -109,7 +109,7 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
             }
         });
         var stored = ProgramStrategy.FromJson((await PlanAsync()).GenerationStrategyJson);
-        Assert.Equal(new ProgramStrategy(density, 1, 30, Density: true), stored);
+        Assert.Equal(new ProgramStrategy(density, 1, 30, Density: true, PreferPairableExercises: true), stored);
 
         await TrainAsync(user, 1, 12);
 
