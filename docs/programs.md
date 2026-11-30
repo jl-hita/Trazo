@@ -44,7 +44,7 @@ Los programas son Premium, como todo plan generado; no cambian permisos ni suscr
 | Operación | Efecto |
 |---|---|
 | `GET /api/v1/plans/programs` | Los diez, traducidos; `locked` si falta Premium |
-| `POST /api/v1/plans/programs/{id}/sheet` | Ficha para el material y limitaciones enviados (cuerpo como el de crear plan, todo opcional). No guarda nada |
+| `POST /api/v1/plans/programs/{id}/sheet` | Ficha para el material, limitaciones y duración enviados (cuerpo como el de crear plan, todo opcional). Devuelve la duración elegida y el mínimo admitido por ese programa. No guarda nada |
 | `POST /api/v1/plans/programs/{id}` | Crea el plan (Premium). El programa fija objetivo, reparto, modo y prioridades; el usuario puede indicar nivel (igual o superior al mínimo), días (tantos como sesiones), minutos, semanas, material, limitaciones, exclusiones y fecha |
 
 El plan toma el nombre del programa.
