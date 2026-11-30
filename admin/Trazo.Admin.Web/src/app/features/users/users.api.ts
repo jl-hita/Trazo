@@ -45,6 +45,11 @@ export class UsersApi {
     return this.http.patch<AdminUserDetail>(`${API}/users/${id}`, changes);
   }
 
+  clearTrainingData(id: string, confirmEmail: string): Promise<{ trainingDataCleared: boolean; rowsDeleted: number }> {
+    return this.http.post<{ trainingDataCleared: boolean; rowsDeleted: number }>(
+      `${API}/users/${id}/clear-training-data`, { confirmEmail });
+  }
+
   deleteUser(id: string, confirmEmail: string): Promise<{ deleted: boolean; playSubscriptionNotCancelled: boolean }> {
     return this.http.delete<{ deleted: boolean; playSubscriptionNotCancelled: boolean }>(
       `${API}/users/${id}`, { body: { confirmEmail } });
