@@ -97,9 +97,7 @@ aunque el sustituto no la admitiría.
 
 Al empezar un programa, el plan guarda una copia de sus reglas (`ProgramStrategy`: id, versión y reglas) en
 `training_plans."GenerationStrategyJson"`. Todos sus bloques se generan con esa copia (`ProfileOf`), incluido el reintento
-sin objetivos aprendidos, y cada traza de mesociclo la registra en `strategy` (esquema 4, que añade `strategy.density` y, en planes densos,
-`supersets`). Hoy las reglas son la
-duración mínima de sesión, que también limita el cambio de duración del plan, y la densidad.
+sin objetivos aprendidos, y cada traza de mesociclo la registra en `strategy` (esquema 4, que añade `strategy.density`, la preferencia de selección de densidad y, en planes densos, `supersets`). Hoy las reglas son la duración mínima de sesión, que también limita el cambio de duración del plan, la densidad y la preferencia por ejercicios emparejables. Las estrategias antiguas de `advanced-density-3` sin ese campo conservan la preferencia avanzada por compatibilidad.
 
 - La copia se escribe una vez: cambiar o retirar una receta no altera los planes ya empezados.
 - Los planes manuales, los generados desde el perfil propio y los anteriores a la columna no tienen estrategia y se generan
