@@ -15,12 +15,13 @@ public sealed record ProgramRecipe(
     int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes,
     int StrategyVersion = 1,
     bool Density = false,
+    bool? PreferPairableExercises = null,
     TrainingGoal Goal = TrainingGoal.Hypertrophy,
     // Above zero, the person chooses which muscles (one to this many) the program emphasises.
     int MaximumChosenMuscles = 0)
 {
     /// <summary>What a plan started from this recipe keeps to generate its later blocks.</summary>
-    public ProgramStrategy Strategy => new(Id, StrategyVersion, MinimumSessionMinutes, Density);
+    public ProgramStrategy Strategy => new(Id, StrategyVersion, MinimumSessionMinutes, Density, PreferPairableExercises);
 
     /// <summary>The training days proposed when the user chooses none.</summary>
     public IReadOnlyList<DayOfWeek> DefaultDays => SessionsPerWeek switch
@@ -69,9 +70,14 @@ public static class ProgramLibrary
                 TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps,
                 TrainingMuscleGroup.Quadriceps, TrainingMuscleGroup.Hamstrings, TrainingMuscleGroup.Glutes,
                 TrainingMuscleGroup.Calves]),
+        Recipe("intermediate-density-3", "Densidad intermedia · 3 días",
+            "Tres sesiones de cuerpo completo de 40 a 45 minutos. Alterna en superseries ejercicios compatibles para ahorrar tiempo sin forzar técnicas intensivas ni cambiar la selección de los ejercicios principales.",
+            TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 3, 45, minimumSessionMinutes: 40) with
+            { Density = true, PreferPairableExercises = false },
         Recipe("advanced-density-3", "Densidad avanzada · 3 días",
             "Tres sesiones de cuerpo completo de 30 a 35 minutos para usuarios avanzados. Cuando el material lo permite, alterna en superseries ejercicios que no compiten entre sí, como pecho y espalda. Solo de forma ocasional añade una técnica intensiva a un aislamiento, sin llevarte al fallo absoluto. En ese tiempo no se alcanza todo el volumen de un programa largo: se priorizan las series de calidad.",
-            TrainingExperience.Advanced, TrainingProgramSplit.FullBody, 3, 35, minimumSessionMinutes: 30) with { Density = true }
+            TrainingExperience.Advanced, TrainingProgramSplit.FullBody, 3, 35, minimumSessionMinutes: 30) with
+            { Density = true, PreferPairableExercises = true }
     ];
 
     private static ProgramRecipe Recipe(
