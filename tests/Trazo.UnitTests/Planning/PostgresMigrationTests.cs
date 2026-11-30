@@ -186,6 +186,36 @@ public sealed class PostgresMigrationTests : IDisposable
         using (var db = Context()) db.Database.Migrate();
     }
 
+    [ScenarioFact]
+    public void The_proposal_text_migration_keeps_the_proposals_accepts_long_texts_and_goes_down_and_up_again()
+    {
+        const string BeforeText = "20261214100000_PlanGenerationStrategy";
+        using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeText);
+        var (user, plan) = (Guid.NewGuid(), Guid.NewGuid());
+        InsertMinimalRow("users", new() { ["Id"] = $"'{user}'", ["Role"] = "'user'" });
+        InsertMinimalRow("training_plans", new()
+        {
+            ["Id"] = $"'{plan}'", ["UserId"] = $"'{user}'", ["Status"] = "'Active'", ["Origin"] = "'Generated'", ["SchedulingMode"] = "'Calendar'"
+        });
+        InsertMinimalRow("frequency_proposals", new()
+        {
+            ["PlanId"] = $"'{plan}'", ["UserId"] = $"'{user}'", ["Status"] = "'accepted'", ["Reason"] = "'short'", ["PreviewJson"] = "'{}'"
+        });
+        const string Rows = "SELECT concat_ws('|', length(\"Reason\"), length(\"PreviewJson\")) FROM frequency_proposals";
+        const string Lengthen = "UPDATE frequency_proposals SET \"Reason\" = repeat('r', 1000), \"PreviewJson\" = repeat('p', 9000)";
+        Assert.ThrowsAny<Exception>(() => Execute(_connection, Lengthen));
+
+        using (var db = Context()) db.Database.Migrate();
+        using (var db = Context()) Assert.Empty(db.Database.GetPendingMigrations());
+        Assert.Equal("5|2", Query(_connection, Rows).Single());
+        Execute(_connection, Lengthen);
+        Assert.Equal("1000|9000", Query(_connection, Rows).Single());
+
+        using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeText);
+        Assert.Equal("900|4", Query(_connection, Rows).Single());
+        using (var db = Context()) db.Database.Migrate();
+    }
+
     /// <summary>Inserts one row giving a neutral value to every NOT NULL column without a default, so the test does not depend on the table's full shape.</summary>
     private void InsertMinimalRow(string table, Dictionary<string, string> values)
     {
