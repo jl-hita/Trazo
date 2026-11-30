@@ -14,7 +14,9 @@ public sealed partial class TrainingPlanService
     public async Task<IReadOnlyList<ProgramView>> GetProgramsAsync(Guid userId, CancellationToken ct)
     {
         var locked = !await subscriptions.HasPremiumAsync(userId, ct);
-        return ProgramLibrary.All.Select(recipe => ToProgramView(recipe, locked)).ToList();
+        // An app that cannot ask which muscles to emphasise is not offered a program it could not start.
+        return ProgramLibrary.All.Where(recipe => recipe.MaximumChosenMuscles == 0 || client.ProgramMuscles)
+            .Select(recipe => ToProgramView(recipe, locked)).ToList();
     }
 
     public async Task<PlanResult<ProgramSheetView>> GetProgramSheetAsync(Guid userId, string programId, PlanProfileInput own, CancellationToken ct)
@@ -47,16 +49,20 @@ public sealed partial class TrainingPlanService
         var sets = week.SelectMany(s => s.Exercises).SelectMany(e => e.Contributions().Select(c => (Muscle: c.Key, Sets: e.Sets * c.Value)))
             .GroupBy(x => x.Muscle).OrderByDescending(g => g.Sum(x => x.Sets)).ThenBy(g => g.Key)
             .Select(g => new ProgramMuscleSets(g.Key.ToString(), g.Sum(x => x.Sets))).ToList();
+        var trained = week.SelectMany(s => s.Exercises).SelectMany(e => e.Contributions().Keys).ToHashSet();
+        var untrained = TrainingMusclePriorityPlanner.Configurable.Where(m => !trained.Contains(m)).Select(m => m.ToString()).ToList();
         var first = week[0];
         var sample = new ProgramSampleSession(TitleOf(first.Session.Title), first.Session.EstimatedDurationMinutes,
             first.Exercises.OrderBy(e => e.Order).Select(e => new ProgramSampleExercise(
                 e.ExerciseId, NameOf(e.ExerciseId, e.ExerciseNameSnapshot), e.Sets, e.MinRepetitions, e.MaxRepetitions)).ToList());
         var locked = !await subscriptions.HasPremiumAsync(userId, ct);
-        return PlanResult<ProgramSheetView>.Ok(new ProgramSheetView(ToProgramView(recipe, locked) with { SessionMinutes = profile.MaxSessionMinutes }, equipment, sets, sample));
+        return PlanResult<ProgramSheetView>.Ok(new ProgramSheetView(ToProgramView(recipe, locked) with { SessionMinutes = profile.MaxSessionMinutes }, equipment, sets, sample,
+            week.Min(s => s.Session.EstimatedDurationMinutes), week.Max(s => s.Session.EstimatedDurationMinutes), untrained));
     }
 
     private ProgramView ToProgramView(ProgramRecipe recipe, bool locked) => new(
         recipe.Id, T(recipe.Name), T(recipe.Description), recipe.MinimumExperience.ToString(), recipe.SessionsPerWeek,
         recipe.SchedulingMode.ToString(), recipe.Split.ToString(), recipe.SessionMinutes, recipe.TotalWeeks,
-        recipe.Emphasised.Select(m => m.ToString()).ToList(), locked, recipe.MinimumSessionMinutes);
+        recipe.Emphasised.Select(m => m.ToString()).ToList(), locked, recipe.MinimumSessionMinutes,
+        recipe.Goal.ToString(), recipe.MaximumChosenMuscles);
 }

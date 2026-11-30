@@ -14,7 +14,10 @@ public sealed record ProgramRecipe(
     IReadOnlyList<TrainingMuscleGroup>? Maintained = null,
     int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes,
     int StrategyVersion = 1,
-    bool Density = false)
+    bool Density = false,
+    TrainingGoal Goal = TrainingGoal.Hypertrophy,
+    // Above zero, the person chooses which muscles (one to this many) the program emphasises.
+    int MaximumChosenMuscles = 0)
 {
     /// <summary>What a plan started from this recipe keeps to generate its later blocks.</summary>
     public ProgramStrategy Strategy => new(Id, StrategyVersion, MinimumSessionMinutes, Density);
@@ -31,8 +34,8 @@ public sealed record ProgramRecipe(
 }
 
 /// <summary>
-/// The prebuilt programs (docs/programs.md). All are hypertrophy plans and Premium, like every generated plan. Durations, levels
-/// and priorities are product choices, not demonstrated recommendations.
+/// The prebuilt programs (docs/programs.md). All are Premium, like every generated plan. Goals, durations, levels and
+/// priorities are product choices, not demonstrated recommendations.
 /// </summary>
 public static class ProgramLibrary
 {
@@ -42,27 +45,23 @@ public static class ProgramLibrary
 
     public static IReadOnlyList<ProgramRecipe> All { get; } =
     [
+        Recipe("beginner-2", "Iniciación · 2 días",
+            "Dos sesiones de cuerpo completo para empezar, con un esfuerzo moderado y margen para aprender la técnica.",
+            TrainingExperience.Beginner, TrainingProgramSplit.FullBody, 2, 45),
         Recipe("full-body-3", "Cuerpo completo · 3 días", FullBody, TrainingExperience.Beginner, TrainingProgramSplit.FullBody, 3, 60),
-        Recipe("full-body-4", "Cuerpo completo · 4 días", FullBody, TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 4, 60),
+        Recipe("strength-3", "Fuerza · 3 días",
+            "Tres sesiones de cuerpo completo para levantar cada vez más carga en los ejercicios principales, con pocas repeticiones y descansos largos.",
+            TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 3, 60) with { Goal = TrainingGoal.Strength },
         Recipe("upper-lower-4", "Torso/pierna · 4 días", UpperLower, TrainingExperience.Intermediate, TrainingProgramSplit.UpperLower, 4, 60),
-        Recipe("upper-lower-5", "Torso/pierna · 5 días", "Torso y pierna en rotación, sin días fijos: la semana siguiente continúa donde lo dejaste.",
+        Recipe("upper-lower-5", "Torso/pierna en rotación · 5 días", "Torso y pierna en rotación, sin días fijos: la semana siguiente continúa donde lo dejaste.",
             TrainingExperience.Intermediate, TrainingProgramSplit.UpperLower, 5, 60, mode: PlanSchedulingMode.Sequence),
-        Recipe("push-pull-legs-3", "Empuje/tirón/pierna · 3 días", PushPullLegs, TrainingExperience.Beginner, TrainingProgramSplit.PushPullLegs, 3, 60),
-        Recipe("push-pull-legs-6", "Empuje/tirón/pierna · 6 días", PushPullLegs, TrainingExperience.Intermediate, TrainingProgramSplit.PushPullLegs, 6, 60),
-        Recipe("chest-focus", "Especialización en pecho", "Torso/pierna con más series para el pecho.",
-            TrainingExperience.Intermediate, TrainingProgramSplit.UpperLower, 4, 75, [TrainingMuscleGroup.Chest]),
-        Recipe("back-focus", "Especialización en espalda", "Torso/pierna con más series para la espalda.",
-            TrainingExperience.Intermediate, TrainingProgramSplit.UpperLower, 4, 75, [TrainingMuscleGroup.Lats, TrainingMuscleGroup.UpperBack]),
-        Recipe("arms-shoulders-focus", "Especialización en brazos y hombros", "Torso/pierna con más series para brazos y hombros.",
-            TrainingExperience.Intermediate, TrainingProgramSplit.UpperLower, 4, 75,
-            [TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids]),
+        Recipe("push-pull-legs-6", "Empuje/tirón/pierna · 6 días", PushPullLegs, TrainingExperience.Intermediate, TrainingProgramSplit.PushPullLegs, 6, 45),
+        Recipe("muscle-focus-4", "Especialización · 4 días",
+            "Torso/pierna con más series para hasta tres músculos que elijas. El resto conserva su objetivo normal, aunque alguno puede recibir algo menos si no cabe en la sesión.",
+            TrainingExperience.Intermediate, TrainingProgramSplit.UpperLower, 4, 75) with
+            { MaximumChosenMuscles = TrainingMusclePriorityPlanner.MaximumEmphasizedMuscles },
         Recipe("advanced-hybrid-5", "Hipertrofia avanzada · 5 días", "Torso y pierna, y después empuje, pierna y tirón: cinco sesiones distintas.",
             TrainingExperience.Advanced, TrainingProgramSplit.Hybrid, 5, 75),
-        Recipe("express-hypertrophy-3", "Hipertrofia exprés · 3 días",
-            "Tres sesiones de cuerpo completo de 25 minutos. Prioriza los grandes grupos musculares y mantiene reducido el trabajo directo de brazos, hombros y gemelos. Puede usar superseries y técnicas en aislamientos compatibles cuando ahorran tiempo.",
-            TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 3, 25,
-            maintained: [TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Calves],
-            minimumSessionMinutes: 25),
         Recipe("low-volume-2", "Bajo volumen · 2 días",
             "Dos sesiones de cuerpo completo de 45 minutos con objetivos reducidos de series para todos los grupos musculares principales. Una alternativa de menor volumen y frecuencia; no prescribe el fallo absoluto ni convierte las técnicas intensivas en obligatorias.",
             TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 2, 45,
@@ -86,6 +85,8 @@ public static class ProgramLibrary
     public const string NotFound = "El programa no existe.";
     public const string MoreExperience = "Este programa requiere más experiencia.";
     public const string DaysMustMatch = "Elige tantos días como sesiones tiene el programa.";
+    public const string ChooseMuscles = "Elige de uno a tres músculos para especializar.";
+    private const string Emphasize = "emphasize";
 
     /// <summary>
     /// The profile request of a program: the recipe fixes what makes it that program; the person's level, days, time, equipment,
@@ -104,12 +105,20 @@ public static class ProgramLibrary
             : recipe.DefaultDays.Select(d => d.ToString()).ToArray();
         if (days is not null && days.Distinct(StringComparer.OrdinalIgnoreCase).Count() != recipe.SessionsPerWeek)
             problem ??= ("trainingDays", DaysMustMatch);
-        var priorities = recipe.Emphasised.ToDictionary(m => m.ToString(), _ => "emphasize");
+        var priorities = recipe.Emphasised.ToDictionary(m => m.ToString(), _ => Emphasize);
         foreach (var muscle in recipe.Maintained ?? [])
             priorities[muscle.ToString()] = "maintain";
+        if (recipe.MaximumChosenMuscles > 0)
+        {
+            // Only the emphasis is the person's to choose; the profile parser checks the muscle names.
+            foreach (var (muscle, priority) in own.MusclePriorities ?? new Dictionary<string, string>())
+                if (string.Equals(priority?.Trim(), Emphasize, StringComparison.OrdinalIgnoreCase)) priorities[muscle] = Emphasize;
+            if (priorities.Count == 0 || priorities.Count > recipe.MaximumChosenMuscles)
+                problem ??= ("musclePriorities", ChooseMuscles);
+        }
         return (own with
         {
-            Goal = nameof(TrainingGoal.Hypertrophy), Experience = experience, Split = recipe.Split.ToString(),
+            Goal = recipe.Goal.ToString(), Experience = experience, Split = recipe.Split.ToString(),
             SchedulingMode = recipe.SchedulingMode.ToString(), SessionsPerPeriod = sequence ? recipe.SessionsPerWeek : null,
             TrainingDays = days, MaxSessionMinutes = own.MaxSessionMinutes ?? recipe.SessionMinutes,
             TotalWeeks = own.TotalWeeks ?? recipe.TotalWeeks,
@@ -122,7 +131,8 @@ public static class ProgramLibrary
 public sealed record ProgramView(
     string Id, string Name, string Description, string MinimumExperience, int SessionsPerWeek, string SchedulingMode, string Split,
     int SessionMinutes, int TotalWeeks, IReadOnlyList<string> EmphasisedMuscles, bool Locked,
-    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes);
+    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes,
+    string Goal = nameof(TrainingGoal.Hypertrophy), int MaximumChosenMuscles = 0);
 
 public sealed record ProgramMuscleSets(string Muscle, decimal WeeklySets);
 
@@ -132,7 +142,9 @@ public sealed record ProgramSampleSession(string Title, int EstimatedDurationMin
 
 /// <summary>
 /// What a program looks like before starting it, for the person's equipment: the equipment it would use, the weekly sets per
-/// muscle of a normal week and one sample session. Nothing is stored and no other session is served.
+/// muscle of a normal week, how long its sessions are, the main muscles nothing would train and one sample session. Nothing
+/// is stored and no other session is served.
 /// </summary>
 public sealed record ProgramSheetView(
-    ProgramView Program, IReadOnlyList<string> Equipment, IReadOnlyList<ProgramMuscleSets> WeeklySets, ProgramSampleSession SampleSession);
+    ProgramView Program, IReadOnlyList<string> Equipment, IReadOnlyList<ProgramMuscleSets> WeeklySets, ProgramSampleSession SampleSession,
+    int ShortestSessionMinutes = 0, int LongestSessionMinutes = 0, IReadOnlyList<string>? UntrainedMuscles = null);
