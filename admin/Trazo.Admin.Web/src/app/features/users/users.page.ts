@@ -54,6 +54,8 @@ export class UsersPageComponent {
   protected readonly panelError = signal('');
   protected readonly confirming = signal<UserAction | null>(null);
   protected readonly deleteConfirm = signal('');
+  protected readonly clearTrainingDataConfirming = signal(false);
+  protected readonly trainingDataConfirm = signal('');
   protected readonly premiumGrants = signal<AdminPremiumGrant[]>([]);
   protected readonly premiumCurrent = computed(() => this.premiumGrants().some(g => g.isCurrent));
   protected readonly premiumLoading = signal(false);
@@ -227,6 +229,34 @@ export class UsersPageComponent {
     }
   }
 
+  protected requestClearTrainingData(): void {
+    this.clearTrainingDataConfirming.set(true);
+    this.trainingDataConfirm.set('');
+    this.message.set('');
+    this.panelError.set('');
+  }
+
+  protected cancelClearTrainingData(): void {
+    this.clearTrainingDataConfirming.set(false);
+    this.trainingDataConfirm.set('');
+  }
+
+  protected async clearTrainingData(): Promise<void> {
+    const u = this.selected();
+    if (!u || this.trainingDataConfirm().trim().toLowerCase() !== u.email.toLowerCase()) return;
+    this.busy.set(true);
+    this.panelError.set('');
+    try {
+      await this.api.clearTrainingData(u.id, this.trainingDataConfirm().trim());
+      this.cancelClearTrainingData();
+      this.message.set(this.copy.messages.trainingDataCleared);
+    } catch (e) {
+      this.panelError.set(errorMessage(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
   protected async sendPasswordInvitation(): Promise<void> {
     const u = this.selected();
     if (!u || u.hasPassword || u.disabled) return;
@@ -278,6 +308,7 @@ export class UsersPageComponent {
   private show(detail: AdminUserDetail): void {
     this.selected.set(detail);
     this.deleteConfirm.set('');
+    this.cancelClearTrainingData();
     this.editName.set(detail.displayName);
     this.editRole.set(detail.role);
     this.premiumGrants.set([]);

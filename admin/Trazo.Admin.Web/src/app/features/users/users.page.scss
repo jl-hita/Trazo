@@ -47,6 +47,8 @@
     .user-panel .premium-form input, .user-panel .premium-form select { width: 100%; box-sizing: border-box; }
     .user-panel .premium-current { color: #7fd3a0; font-size: 12px; margin: 0; }
     .user-panel .danger-zone { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid #5a2a2a; }
+    .user-panel .training-data-zone { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid #5a2a2a; }
+    .user-panel .training-data-zone h3 { margin: 0; color: #e4edf8; font-size: 13px; }
     .user-panel .empty { color: #8291a6; font-size: 13px; text-align: center; padding: 18px 0; }
     @media (max-width: 1280px) { .users-layout { grid-template-columns: 1fr; } .user-panel { position: static; } }
   

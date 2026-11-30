@@ -7,10 +7,11 @@ import { UsersPageComponent } from './users.page';
 
 const emptyPage = { items: [], page: 1, pageSize: 25, totalCount: 0, totalPages: 1 };
 
-async function createPage(listUsers: ReturnType<typeof vi.fn>) {
+async function createPage(listUsers: ReturnType<typeof vi.fn>, overrides: Record<string, unknown> = {}) {
   const api = {
     listUsers,
-    listPremiumGrants: vi.fn().mockResolvedValue([])
+    listPremiumGrants: vi.fn().mockResolvedValue([]),
+    ...overrides
   };
   await TestBed.configureTestingModule({
     imports: [UsersPageComponent],
@@ -67,4 +68,49 @@ describe('UsersPageComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Enviaremos un enlace seguro');
     expect(fixture.nativeElement.querySelector('#new-user-email')).not.toBeNull();
   });
+  it('requires an explicit email confirmation before clearing training data', async () => {
+    const summary = {
+      id: 'target', email: 'target@example.com', displayName: 'Target', role: 'user',
+      emailVerified: true, twoFactorEnabled: false, hasPassword: true, hasGoogle: false,
+      disabled: false, lockedOut: false, createdAt: '2026-01-01T00:00:00Z', lastLoginAt: null
+    };
+    const detail = { ...summary, failedLoginAttempts: 0, disabledAt: null, activeSessionCount: 0, sessions: [] };
+    const listUsers = vi.fn().mockResolvedValue({ ...emptyPage, items: [summary], totalCount: 1 });
+    const clearTrainingData = vi.fn().mockResolvedValue({ trainingDataCleared: true, rowsDeleted: 4 });
+    const { fixture } = await createPage(listUsers, {
+      getUser: vi.fn().mockResolvedValue(detail),
+      clearTrainingData
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    (fixture.nativeElement.querySelector('.users-table tr.row') as HTMLElement).click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const requestButton = Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>)
+      .find(button => button.textContent?.includes('Borrar datos de entrenamiento'));
+    expect(requestButton).toBeDefined();
+    requestButton!.click();
+    fixture.detectChanges();
+
+    const confirmInput = fixture.nativeElement.querySelector('#clear-training-data-email') as HTMLInputElement;
+    expect(confirmInput).not.toBeNull();
+    const confirmButton = Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>)
+      .find(button => button.textContent?.includes('Confirmar borrado de entrenamiento'));
+    expect(confirmButton).toBeDefined();
+    expect(confirmButton!.disabled).toBe(true);
+    expect(clearTrainingData).not.toHaveBeenCalled();
+
+    confirmInput.value = 'target@example.com';
+    confirmInput.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(confirmButton!.disabled).toBe(false);
+    confirmButton!.click();
+    await fixture.whenStable();
+    expect(clearTrainingData).toHaveBeenCalledWith('target', 'target@example.com');
+  });
+
 });

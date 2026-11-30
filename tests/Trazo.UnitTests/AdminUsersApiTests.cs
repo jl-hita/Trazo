@@ -11,6 +11,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Trazo.Api.Security;
 using Trazo.Domain.Identity;
+using Trazo.Domain.Planning;
+using Trazo.UnitTests.Planning;
 using Trazo.Infrastructure.Persistence;
 using Xunit;
 
@@ -26,6 +28,9 @@ public sealed class AdminUsersApiTests : IDisposable
 
     public AdminUsersApiTests()
     {
+        // This fixture normally creates only the identity schema. The reset test also needs
+        // the SQLite planning schema used by the planning API integration tests.
+        PlanTestSchema.Create(_fixture);
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment("Testing");
@@ -38,7 +43,8 @@ public sealed class AdminUsersApiTests : IDisposable
             {
                 services.RemoveAll<DbContextOptions<TrazoDbContext>>();
                 services.RemoveAll(typeof(IDbContextOptionsConfiguration<TrazoDbContext>));
-                services.AddDbContext<TrazoDbContext>(o => o.UseSqlite(_fixture.ConnectionString));
+                services.AddDbContext<TrazoDbContext>(o => o.UseSqlite(_fixture.ConnectionString)
+                    .ReplaceService<IModelCustomizer, PlanSqliteCustomizer>());
             });
         });
     }
@@ -298,6 +304,106 @@ public sealed class AdminUsersApiTests : IDisposable
         var after = await JsonAsync(await rootClient.GetAsync($"/api/v1/admin/users/{target.Id}/premium-grants"));
         Assert.Equal("voided", after[0].GetProperty("status").GetString());
         Assert.Equal("Testing period has ended", after[0].GetProperty("revocationReason").GetString());
+    }
+
+
+    [Fact]
+    public async Task ClearTrainingData_RequiresSuperadminAndMatchingEmail_AndPreservesTheAccount()
+    {
+        var root = await AddUserAsync("reset-root@example.com", "superadmin");
+        var target = await AddUserAsync("reset-target@example.com");
+        var admin = await AddUserAsync("reset-admin@example.com", "admin");
+        var rootClient = ClientFor(root);
+        var endpoint = $"/api/v1/admin/users/{target.Id}/clear-training-data";
+
+        Assert.Equal(HttpStatusCode.Forbidden,
+            (await ClientFor(admin).PostAsJsonAsync(endpoint, new { confirmEmail = target.Email })).StatusCode);
+
+        var grant = await rootClient.PostAsJsonAsync($"/api/v1/admin/users/{target.Id}/premium-grants",
+            new { permanent = true, reason = "Keep access after training reset" });
+        Assert.Equal(HttpStatusCode.Created, grant.StatusCode);
+
+        var now = DateTimeOffset.UtcNow;
+        var planId = Guid.NewGuid();
+        var logId = Guid.NewGuid();
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            var account = await db.Users.SingleAsync(x => x.Id == target.Id);
+            account.HealthConsentAt = now;
+            account.ResearchConsent = true;
+            db.TrainingPlans.Add(new TrainingPlan
+            {
+                Id = planId, UserId = target.Id, Goal = "Hypertrophy", Experience = "Intermediate", Split = "PPL",
+                StartDate = DateOnly.FromDateTime(now.UtcDateTime), TotalWeeks = 4,
+                MacrocycleName = "Test", MacrocycleNotes = "", EngineVersion = "test",
+                CreatedAt = now, UpdatedAt = now
+            });
+            var mesocycleId = Guid.NewGuid();
+            var sessionId = Guid.NewGuid();
+            db.TrainingPlanPhases.Add(new TrainingPlanPhase
+            {
+                Id = Guid.NewGuid(), PlanId = planId, SequenceNumber = 1, Name = "Accumulation",
+                PhaseType = "accumulation", StartPeriod = 1, EndPeriod = 4, Objective = "Build volume"
+            });
+            db.TrainingMesocycles.Add(new TrainingMesocycle
+            {
+                Id = mesocycleId, PlanId = planId, Sequence = 1, PhaseSequenceNumber = 1,
+                PhaseType = "accumulation", StartWeek = 1, Weeks = 4, CreatedAt = now
+            });
+            db.PlannedSessions.Add(new PlannedSession
+            {
+                Id = sessionId, PlanId = planId, MesocycleId = mesocycleId, WeekNumber = 1, SequenceIndex = 1,
+                Title = "Push", EstimatedDurationMinutes = 60, PrescriptionJson = "{\"exercises\":[]}", UpdatedAt = now
+            });
+            db.WorkoutLogs.Add(new WorkoutLog
+            {
+                Id = logId, UserId = target.Id, PlanId = planId, PlannedSessionId = sessionId,
+                LoggedAt = now, PerformedAt = now, PerformedOn = DateOnly.FromDateTime(now.UtcDateTime),
+                TimeZoneId = "Europe/Madrid", Outcome = WorkoutOutcome.Completed,
+                NonCompletionReason = "None", Recovery = "Good"
+            });
+            db.WorkoutSetLogs.Add(new WorkoutSetLog
+            {
+                Id = Guid.NewGuid(), WorkoutLogId = logId, ExerciseId = "bench-press", SetNumber = 1,
+                WeightKg = 60m, Repetitions = 10, Completed = true
+            });
+            db.PlanAdaptations.Add(new PlanAdaptation
+            {
+                Id = Guid.NewGuid(), PlanId = planId, WorkoutLogId = logId, Kind = "load_update",
+                Explanation = "Test adaptation", AppliedAt = now
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var rejected = await rootClient.PostAsJsonAsync(endpoint, new { confirmEmail = "not-the-email@example.com" });
+        Assert.Equal(HttpStatusCode.BadRequest, rejected.StatusCode);
+
+        var response = await rootClient.PostAsJsonAsync(endpoint, new { confirmEmail = target.Email });
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True((await JsonAsync(response)).GetProperty("trainingDataCleared").GetBoolean());
+
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            var account = await db.Users.SingleAsync(x => x.Id == target.Id);
+            Assert.Equal(target.Email, account.Email);
+            Assert.Equal("user", account.Role);
+            Assert.NotNull(account.HealthConsentAt);
+            Assert.InRange(Math.Abs((account.HealthConsentAt!.Value - now).Ticks), 0L, TimeSpan.TicksPerMillisecond);
+            Assert.True(account.ResearchConsent);
+            Assert.False(await db.TrainingPlans.AnyAsync(x => x.Id == planId));
+            Assert.False(await db.WorkoutLogs.AnyAsync(x => x.UserId == target.Id));
+            Assert.False(await db.WorkoutSetLogs.AnyAsync(x => x.WorkoutLogId == logId));
+            Assert.False(await db.PlanAdaptations.AnyAsync(x => x.PlanId == planId));
+        }
+
+        var grants = await JsonAsync(await rootClient.GetAsync($"/api/v1/admin/users/{target.Id}/premium-grants"));
+        Assert.Single(grants.EnumerateArray());
+
+        var repeated = await rootClient.PostAsJsonAsync(endpoint, new { confirmEmail = target.Email });
+        Assert.Equal(HttpStatusCode.OK, repeated.StatusCode);
+        Assert.Equal(0, (await JsonAsync(repeated)).GetProperty("rowsDeleted").GetInt32());
     }
 
 

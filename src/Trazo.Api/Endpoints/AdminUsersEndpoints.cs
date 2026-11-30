@@ -32,6 +32,8 @@ public static class AdminUsersEndpoints
         group.MapPost("/{id:guid}/unlock", UnlockAsync);
         group.MapPost("/{id:guid}/verify-email", VerifyEmailAsync);
         group.MapDelete("/{id:guid}", DeleteAsync).WithSummary("Permanently deletes the account and all its data. The body must repeat the account email.");
+        group.MapPost("/{id:guid}/clear-training-data", ClearTrainingDataAsync)
+            .WithSummary("Deletes a user's training plans, workout history and training adaptations while preserving the account.");
         return endpoints;
     }
 
@@ -214,6 +216,56 @@ public static class AdminUsersEndpoints
         return Results.Ok(await BuildDetailAsync(db, id, cancellationToken));
     }
 
+    private static async Task<IResult> ClearTrainingDataAsync(
+        Guid id,
+        [Microsoft.AspNetCore.Mvc.FromBody] ClearTrainingDataRequest request,
+        ClaimsPrincipal principal,
+        TrazoDbContext db,
+        ILoggerFactory loggerFactory,
+        CancellationToken cancellationToken)
+    {
+        var email = await db.Users.AsNoTracking().Where(x => x.Id == id)
+            .Select(x => x.Email).SingleOrDefaultAsync(cancellationToken);
+        if (email is null) return Results.NotFound();
+
+        // Require the administrator to repeat the target account's email. The UI also asks for confirmation,
+        // but the API enforces it independently so a direct request cannot bypass the safeguard.
+        if (!string.Equals(request.ConfirmEmail?.Trim(), email, StringComparison.OrdinalIgnoreCase))
+            return Results.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["confirmEmail"] = ["Type the exact email of the account whose training data will be cleared."]
+            });
+
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var plans = db.TrainingPlans.Where(p => p.UserId == id).Select(p => p.Id);
+        var rows = 0;
+
+        // Remove the user's own plan-review conversations before their plans.
+        rows += await db.PlanReviewMessages
+            .Where(m => db.PlanReviewRequests.Any(r => r.Id == m.RequestId && r.UserId == id))
+            .ExecuteDeleteAsync(cancellationToken);
+        rows += await db.PlanReviewRequests.Where(r => r.UserId == id).ExecuteDeleteAsync(cancellationToken);
+
+        // Delete the complete training history and every record derived from it, children before parents.
+        rows += await db.WorkoutSetLogs
+            .Where(s => db.WorkoutLogs.Any(l => l.Id == s.WorkoutLogId && l.UserId == id))
+            .ExecuteDeleteAsync(cancellationToken);
+        rows += await db.WorkoutLogs.Where(l => l.UserId == id).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.FrequencyProposals.Where(p => p.UserId == id).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.LongitudinalDecisions.Where(d => d.UserId == id).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.MuscleWeekObservations.Where(o => o.UserId == id).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.PlanAdaptations.Where(a => plans.Contains(a.PlanId)).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.PlanSessionAdjustments.Where(a => plans.Contains(a.PlanId)).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.PlannedSessions.Where(s => plans.Contains(s.PlanId)).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.TrainingMesocycles.Where(m => plans.Contains(m.PlanId)).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.TrainingPlanPhases.Where(p => plans.Contains(p.PlanId)).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.TrainingPlans.Where(p => p.UserId == id).ExecuteDeleteAsync(cancellationToken);
+
+        await transaction.CommitAsync(cancellationToken);
+        Log(loggerFactory, ActorId(principal), "cleared training data for", id);
+        return Results.Ok(new { trainingDataCleared = true, rowsDeleted = rows });
+    }
+
     private static async Task<IResult> DeleteAsync(
         Guid id, [Microsoft.AspNetCore.Mvc.FromBody] DeleteAdminUserRequest request, ClaimsPrincipal principal, TrazoDbContext db,
         Trazo.Infrastructure.Accounts.IAccountService accounts, ILoggerFactory loggerFactory, CancellationToken cancellationToken)
@@ -353,5 +405,7 @@ public sealed record AdminUserDetail(
 public sealed record CreateAdminUserRequest(string? DisplayName, string? Email, string? Role);
 
 public sealed record DeleteAdminUserRequest(string? ConfirmEmail);
+
+public sealed record ClearTrainingDataRequest(string? ConfirmEmail);
 
 public sealed record UpdateAdminUserRequest(string? DisplayName, string? Role);
