@@ -1027,3 +1027,9 @@ load reference (`earned`).
 A request may ask for density (`TrainingDensityRequest`); only the program `advanced-density-3` does. Supersets are then
 paired before the sets are given out (`TrainingSupersetPairing`), so the duration model counts a pair by rounds, and the
 rules are those of [programs.md](programs.md). A request without it generates exactly what 0.21.0 did.
+
+## Engine 0.23.0: emphasising the glutes never lowers their ceiling
+
+The default dose lets the glutes go further than other muscles, because every squat, hinge and single-leg lift trains them.
+Emphasising them replaced that margin with the narrow one of an explicit target, so asking for more could give less. An
+emphasis now keeps at least the default ceiling (never above twenty sets). A professional's exact target is unchanged.

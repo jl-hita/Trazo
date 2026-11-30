@@ -5,35 +5,47 @@ las limitaciones y las exclusiones del usuario siguen decidiendo los ejercicios,
 cualquier plan generado ([plan-customisation.md](plan-customisation.md)). Niveles, duraciones y prioridades son
 **decisiones de producto**, no recomendaciones demostradas.
 
-| Id | Programa | Nivel mínimo | Reparto | Días | Min | Énfasis |
-|---|---|---|---|---|---|---|
-| `full-body-3` | Cuerpo completo · 3 días | Principiante | Cuerpo completo | 3 | 60 | |
-| `full-body-4` | Cuerpo completo · 4 días | Intermedio | Cuerpo completo | 4 | 60 | |
-| `upper-lower-4` | Torso/pierna · 4 días | Intermedio | Torso/pierna | 4 | 60 | |
-| `upper-lower-5` | Torso/pierna · 5 días | Intermedio | Torso/pierna en rotación | 5 | 60 | |
-| `push-pull-legs-3` | Empuje/tirón/pierna · 3 días | Principiante | PPL | 3 | 60 | |
-| `push-pull-legs-6` | Empuje/tirón/pierna · 6 días | Intermedio | PPL | 6 | 60 | |
-| `chest-focus` | Especialización en pecho | Intermedio | Torso/pierna | 4 | 75 | Pecho |
-| `back-focus` | Especialización en espalda | Intermedio | Torso/pierna | 4 | 75 | Dorsales, espalda alta |
-| `arms-shoulders-focus` | Especialización en brazos y hombros | Intermedio | Torso/pierna | 4 | 75 | Bíceps, tríceps, deltoides |
-| `advanced-hybrid-5` | Hipertrofia avanzada · 5 días | Avanzado | Híbrido | 5 | 75 | |
-| `express-hypertrophy-3` | Hipertrofia exprés · 3 días | Intermedio | Cuerpo completo | 3 | 25 | Bíceps, tríceps, deltoides y gemelos en mantenimiento |
-| `low-volume-2` | Bajo volumen · 2 días | Intermedio | Cuerpo completo | 2 | 45 | Todos los grupos principales en mantenimiento |
-| `advanced-density-3` | Densidad avanzada · 3 días | Avanzado | Cuerpo completo | 3 | 35 | Dosis normal, con superseries |
+| Id | Programa | Objetivo | Nivel mínimo | Reparto | Días | Min | Énfasis |
+|---|---|---|---|---|---|---|---|
+| `beginner-2` | Iniciación · 2 días | Hipertrofia | Principiante | Cuerpo completo | 2 | 45 | |
+| `full-body-3` | Cuerpo completo · 3 días | Hipertrofia | Principiante | Cuerpo completo | 3 | 60 | |
+| `strength-3` | Fuerza · 3 días | Fuerza | Intermedio | Cuerpo completo | 3 | 60 | |
+| `upper-lower-4` | Torso/pierna · 4 días | Hipertrofia | Intermedio | Torso/pierna | 4 | 60 | |
+| `upper-lower-5` | Torso/pierna en rotación · 5 días | Hipertrofia | Intermedio | Torso/pierna en rotación | 5 | 60 | |
+| `push-pull-legs-6` | Empuje/tirón/pierna · 6 días | Hipertrofia | Intermedio | PPL | 6 | 45 | |
+| `muscle-focus-4` | Especialización · 4 días | Hipertrofia | Intermedio | Torso/pierna | 4 | 75 | De 1 a 3 músculos a elegir |
+| `advanced-hybrid-5` | Hipertrofia avanzada · 5 días | Hipertrofia | Avanzado | Híbrido | 5 | 75 | |
+| `low-volume-2` | Bajo volumen · 2 días | Hipertrofia | Intermedio | Cuerpo completo | 2 | 45 | Todos los grupos principales en mantenimiento |
+| `advanced-density-3` | Densidad avanzada · 3 días | Hipertrofia | Avanzado | Cuerpo completo | 3 | 35 | Dosis normal, con superseries |
 
-Todos son de hipertrofia y de 12 semanas. Express permite sesiones desde 25 minutos y Densidad avanzada desde 30; el resto conserva el mínimo general de 35 minutos. El reparto híbrido (torso, pierna, empuje, pierna, tirón) no se ofrece como opción
-suelta para no mostrar un valor sin nombre en apps anteriores.
+Todos son de 12 semanas. Densidad avanzada permite sesiones desde 30 minutos; el resto conserva el mínimo general de 35. El reparto híbrido (torso, pierna, empuje, pierna, tirón) no se ofrece como opción
+suelta para no mostrar un valor sin nombre en apps anteriores. Los minutos son el **máximo** elegido: la ficha dice cuánto
+duran de verdad las sesiones con el material de la persona.
 
+## Programas retirados (2026-11-30)
 
-## Hipertrofia exprés
+`express-hypertrophy-3` (muy poco volumen en 25 minutos), `full-body-4` (casi igual a Torso/pierna 4),
+`push-pull-legs-3` (casi todo una vez por semana y sin deltoides ni isquiotibiales con solo barra) y las tres
+especializaciones fijas, unidas en `muscle-focus-4`. Los planes ya empezados no cambian: cada uno guarda sus columnas y su
+copia de las reglas (los de Express conservan su mínimo de 25 minutos). Sus nombres siguen traducidos.
 
-`express-hypertrophy-3` es un programa intermedio de cuerpo completo, tres sesiones semanales y 25 minutos por sesión. Para que el tiempo sea viable, fija bíceps, tríceps, deltoides y gemelos en mantenimiento (objetivo reducido; el trabajo indirecto cuenta) y deja crecer al resto de grupos configurables. El generador sigue seleccionando ejercicios según material y limitaciones, distribuye las series dentro del límite temporal y solo puede aplicar superseries o técnicas en aislamientos compatibles cuando ahorran tiempo. No se promete que 25 minutos permitan alcanzar el volumen de un programa convencional: es una opción de menor volumen y mayor eficiencia temporal.
+## Especialización
 
-El mínimo de 25 minutos es una excepción del programa. Los planes generados normales siguen exigiendo 35 minutos como mínimo; la validación específica se aplica tanto a la ficha como al inicio del programa.
+La persona manda en `musclePriorities` de una a tres entradas `emphasize`; el resto de prioridades enviadas se ignoran. Sin
+elegir ninguna se puede leer la ficha, pero no empezar. Solo se lista a las apps que declaran
+`X-Client-Capabilities: program-muscles-1`: una app anterior no podría empezarlo.
 
-## Bajo volumen
+## Fuerza e iniciación
 
-`low-volume-2` ofrece dos sesiones de cuerpo completo de 45 minutos. Todos los grupos musculares configurables reciben el objetivo reducido de mantenimiento del planificador (la mitad aproximada de la dosis predeterminada, con el suelo interno existente). Es una opción de menor volumen y frecuencia, no un protocolo HIT: no cambia la prescripción de RIR para llevar todas las series al fallo ni obliga a utilizar técnicas intensivas.
+Usan las reglas ya existentes del generador para su objetivo y nivel; no tienen reglas propias. Fuerza pide nivel intermedio
+porque en el catálogo la sentadilla, el peso muerto y el press militar con barra no son de principiante; no prescribe
+trabajo directo de gemelos. Iniciación deja más repeticiones en reserva y, con dos días cortos, tampoco incluye gemelos.
+
+## Material insuficiente
+
+La ficha devuelve `untrainedMuscles`: los grupos principales a los que ningún ejercicio de la semana aporta nada. Ocurre
+sobre todo a principiantes con solo barra (deltoides e isquiotibiales). No se ha cambiado el nivel de ningún ejercicio del
+catálogo: es una decisión de entrenador pendiente (D8). Sin ningún material no se genera ningún programa.
 
 ## Densidad avanzada
 
@@ -96,15 +108,15 @@ Los programas son Premium, como todo plan generado; no cambian permisos ni suscr
 
 | Operación | Efecto |
 |---|---|
-| `GET /api/v1/plans/programs` | Los trece, traducidos; `locked` si falta Premium |
-| `POST /api/v1/plans/programs/{id}/sheet` | Ficha para el material, limitaciones y duración enviados (cuerpo como el de crear plan, todo opcional). Devuelve la duración elegida y el mínimo admitido por ese programa. No guarda nada |
-| `POST /api/v1/plans/programs/{id}` | Crea el plan (Premium). El programa fija objetivo, reparto, modo y prioridades; el usuario puede indicar nivel (igual o superior al mínimo), días (tantos como sesiones), minutos, semanas, material, limitaciones, exclusiones y fecha |
+| `GET /api/v1/plans/programs` | Los programas, traducidos, con `goal` y `maximumChosenMuscles`; `locked` si falta Premium |
+| `POST /api/v1/plans/programs/{id}/sheet` | Ficha para el material, limitaciones y duración enviados (cuerpo como el de crear plan, todo opcional). Devuelve la duración elegida y el mínimo admitido por ese programa, la sesión más corta y más larga (`shortestSessionMinutes`, `longestSessionMinutes`) y `untrainedMuscles`. No guarda nada |
+| `POST /api/v1/plans/programs/{id}` | Crea el plan (Premium). El programa fija objetivo, reparto, modo y prioridades (en la especialización las elige la persona); el usuario puede indicar nivel (igual o superior al mínimo), días (tantos como sesiones), minutos, semanas, material, limitaciones, exclusiones y fecha |
 
 El plan toma el nombre del programa.
 
 ## Límites conocidos
 
-- Con poco material algunos programas pierden variedad o no se pueden generar: la respuesta explica por qué.
-- En 3 días, los isquiotibiales quedan en torno a 4 series semanales en cuerpo completo y PPL; es lo que reparte hoy el motor.
+- Con poco material algunos programas pierden variedad o dejan músculos sin trabajar (ver arriba), o no se pueden generar.
+- En 3 días, los isquiotibiales quedan bajos en cuerpo completo; es lo que reparte hoy el motor.
 - Sin revisión por un entrenador (D8) ni traducciones revisadas por hablantes nativos.
 - La pantalla de la app no se ha probado en un dispositivo.

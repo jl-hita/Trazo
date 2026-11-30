@@ -21,6 +21,8 @@ namespace Trazo.UnitTests.Planning;
 /// </summary>
 public abstract class ProgramStrategyScenarios : PlansApiBase
 {
+    private const string Density = "advanced-density-3";
+    /// <summary>A program retired from the library: the plans started from it keep their 25-minute rule.</summary>
     private const string Express = "express-hypertrophy-3";
     private readonly AdjustableClock _clock;
 
@@ -84,42 +86,6 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
         Assert.Equal(program, strategy.GetProperty("programId").GetString());
         Assert.Equal(1, strategy.GetProperty("version").GetInt32());
         Assert.Equal(minimumMinutes, strategy.GetProperty("minimumSessionMinutes").GetInt32());
-    }
-
-    [ScenarioFact]
-    public async Task Every_block_of_an_express_plan_is_generated_with_its_rules_up_to_the_last_week()
-    {
-        var user = await StartProgramAsync(Express);
-        var stored = ProgramStrategy.FromJson((await PlanAsync()).GenerationStrategyJson);
-        Assert.Equal(new ProgramStrategy(Express, 1, 25), stored);
-
-        await TrainAsync(user, 1, 12);
-
-        var plan = await PlanAsync();
-        var blocks = await BlocksAsync();
-        Assert.Equal(12, blocks.Sum(b => b.Weeks));
-        Assert.True(blocks.Count >= 3, $"{blocks.Count} blocks");
-        Assert.Contains(blocks, b => b.IsDeload);
-        Assert.Equal(stored, ProgramStrategy.FromJson(plan.GenerationStrategyJson));
-        Assert.All(blocks, block =>
-        {
-            AssertGeneratedAs(block, Express, 25);
-            Assert.Equal(25, Snapshot(block).GetProperty("profile").GetProperty("maxSessionMinutes").GetInt32());
-            Assert.Equal(3 * block.Weeks, block.Sessions.Count);
-            Assert.All(block.Sessions, s => Assert.InRange(s.EstimatedDurationMinutes, 1, 25));
-        });
-
-        // The rest of the engine keeps working on those blocks: what was trained is read, exercises are carried or rotated
-        // from the previous block, the history is analysed and the deload is lighter.
-        var later = blocks.Skip(1).ToList();
-        Assert.All(later, b => Assert.NotEmpty(Snapshot(b).GetProperty("inputs").GetProperty("previousBlockExerciseIds").EnumerateArray()));
-        Assert.Contains(later, b => Snapshot(b).GetProperty("inputs").GetProperty("loadReferences").GetProperty("items").GetArrayLength() > 0);
-        Assert.True(await InDbAsync(db => db.MuscleWeekObservations.AnyAsync(o => o.PlanId == plan.Id)));
-        var deload = blocks.First(b => b.IsDeload);
-        var before = blocks.Last(b => b.Sequence < deload.Sequence);
-        static double SetsPerWeek(TrainingMesocycle b) =>
-            b.Sessions.Sum(s => PrescriptionJson.Read(s.PrescriptionJson).Sum(e => e.Sets)) / (double)b.Weeks;
-        Assert.True(SetsPerWeek(deload) < SetsPerWeek(before), $"{SetsPerWeek(deload)} / {SetsPerWeek(before)}");
     }
 
     [ScenarioFact]
@@ -209,23 +175,28 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
     [ScenarioFact]
     public async Task The_strategy_stored_in_the_plan_rules_even_when_the_library_no_longer_has_that_program()
     {
-        var user = await StartProgramAsync(Express);
-        // As a plan whose recipe was later retired or changed: nothing is looked up again.
-        await InDbAsync(db => db.Database.ExecuteSqlRawAsync(
-            "UPDATE training_plans SET \"GenerationStrategyJson\" = REPLACE(\"GenerationStrategyJson\", 'express-hypertrophy-3', 'retired-program')"));
-        Assert.Null(ProgramLibrary.Find("retired-program"));
+        var user = await StartProgramAsync("low-volume-2");
+        // As a plan of the retired express program: its stored rules and its 25 minutes. Nothing is looked up again.
+        var express = new ProgramStrategy(Express, 1, 25).ToJson();
+        await InDbAsync(db => db.Database.ExecuteSqlAsync(
+            $"UPDATE training_plans SET \"GenerationStrategyJson\" = {express}, \"MaxSessionMinutes\" = 25"));
+        Assert.Null(ProgramLibrary.Find(Express));
 
-        await TrainAsync(user, 1, 5);
+        await TrainAsync(user, 1, 12);
 
         var blocks = await BlocksAsync();
-        Assert.True(blocks.Count > 1);
-        AssertGeneratedAs(blocks.Last(), "retired-program", 25);
+        Assert.True(blocks.Count >= 3, $"{blocks.Count} blocks");
+        Assert.All(blocks.Skip(1), block =>
+        {
+            AssertGeneratedAs(block, Express, 25);
+            Assert.All(block.Sessions, s => Assert.InRange(s.EstimatedDurationMinutes, 1, 25));
+        });
     }
 
     [ScenarioFact]
     public async Task The_strategy_of_a_plan_cannot_be_rewritten()
     {
-        await StartProgramAsync(Express);
+        await StartProgramAsync(Density);
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => InDbAsync(async db =>
         {
@@ -235,9 +206,9 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
     }
 
     [ScenarioFact]
-    public async Task An_express_plan_can_change_its_session_time_within_its_own_minimum_and_keeps_it_in_the_next_block()
+    public async Task A_program_with_its_own_minimum_can_change_its_session_time_within_it_and_keeps_it_in_the_next_block()
     {
-        var user = await StartProgramAsync(Express);
+        var user = await StartProgramAsync(Density);
         var client = ClientFor(user);
         Task<HttpResponseMessage> Minutes(int minutes) => client.PutAsJsonAsync("/api/v1/plans/current/session-minutes", new { minutes });
 
@@ -245,15 +216,15 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
         Assert.True(longer.IsSuccessStatusCode, await longer.Content.ReadAsStringAsync());
         var back = await Minutes(30);
         Assert.True(back.IsSuccessStatusCode, await back.Content.ReadAsStringAsync());
-        var tooShort = await Minutes(24);
+        var tooShort = await Minutes(29);
         Assert.Equal(HttpStatusCode.BadRequest, tooShort.StatusCode);
-        Assert.Contains("25", await tooShort.Content.ReadAsStringAsync());
+        Assert.Contains("30", await tooShort.Content.ReadAsStringAsync());
 
         await TrainAsync(user, 1, 5);
 
         var last = (await BlocksAsync()).Last();
         Assert.True(last.Sequence > 1);
-        AssertGeneratedAs(last, Express, 25);
+        AssertGeneratedAs(last, Density, 30);
         Assert.All(last.Sessions, s => Assert.InRange(s.EstimatedDurationMinutes, 1, 30));
     }
 
@@ -309,13 +280,13 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
     [ScenarioFact]
     public async Task The_account_export_includes_the_strategy_of_the_plan()
     {
-        var user = await StartProgramAsync(Express);
+        var user = await StartProgramAsync(Density);
 
         var export = await ClientFor(user).GetAsync("/api/v1/account/export");
 
         Assert.True(export.IsSuccessStatusCode, await export.Content.ReadAsStringAsync());
         var strategy = (await JsonAsync(export)).GetProperty("plans")[0].GetProperty("strategy");
-        Assert.Equal(Express, strategy.GetProperty("programId").GetString());
+        Assert.Equal(Density, strategy.GetProperty("programId").GetString());
     }
 }
 
@@ -331,7 +302,8 @@ public sealed class ProgramStrategyUnitTests
     private static PlanProfile ProfileOfProgram(ProgramRecipe recipe)
     {
         var (request, _) = ProgramLibrary.Request(recipe, new PlanProfileInput(
-            null, null, null, null, null, null, Gym, null, null, null, null, null));
+            null, null, null, null, null, null, Gym, null, null, null, null, null,
+            MusclePriorities: new Dictionary<string, string> { ["Chest"] = "emphasize" }));
         var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.Strategy);
         Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
         return parsed.Profile!;
@@ -353,30 +325,6 @@ public sealed class ProgramStrategyUnitTests
     }
 
     [Fact]
-    public void The_fallback_without_learned_targets_keeps_the_strategy_of_the_plan()
-    {
-        var profile = ProfileOfProgram(ProgramLibrary.Find("express-hypertrophy-3")!);
-        var learned = new Dictionary<TrainingMuscleGroup, decimal> { [TrainingMuscleGroup.Chest] = 9m };
-        var attempts = 0;
-
-        // The attempt with learned targets fails; the second is the real generator on the same profile.
-        var (generation, used) = TrainingPlanService.GenerateWithFallback(learned, targets =>
-        {
-            attempts++;
-            return targets is null
-                ? MesocycleGenerator.Generate(profile, 7, Block, RealCatalog.Candidates())
-                : new MesocycleGeneration([], ["impossible"], null);
-        });
-
-        Assert.Equal(2, attempts);
-        Assert.Null(used);
-        Assert.True(generation.Succeeded, string.Join(" | ", generation.Errors));
-        Assert.All(generation.Sessions, s => Assert.InRange(s.EstimatedDurationMinutes, 1, 25));
-        // Without the strategy the same profile cannot be generated at all.
-        Assert.False(MesocycleGenerator.Generate(profile with { Strategy = null }, 7, Block, RealCatalog.Candidates()).Succeeded);
-    }
-
-    [Fact]
     public void The_fallback_without_learned_targets_keeps_a_dense_plan_dense()
     {
         var profile = ProfileOfProgram(ProgramLibrary.Find("advanced-density-3")!);
@@ -389,6 +337,9 @@ public sealed class ProgramStrategyUnitTests
         Assert.Null(used);
         Assert.True(generation.Succeeded, string.Join(" | ", generation.Errors));
         Assert.Contains(generation.Sessions, s => PrescriptionJson.Supersets(s.PrescriptionJson).Count > 0);
+        // The profile keeps the 30-minute rule: without the strategy it could not be generated at all.
+        Assert.False(MesocycleGenerator.Generate(
+            profile with { Strategy = null, MaxSessionMinutes = 30 }, 7, Block, RealCatalog.Candidates()).Succeeded);
     }
 
     [Fact]

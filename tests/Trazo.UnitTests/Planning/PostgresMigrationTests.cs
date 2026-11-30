@@ -162,7 +162,8 @@ public sealed class PostgresMigrationTests : IDisposable
                 ["MacrocycleName"] = $"'{name}'", ["MaxSessionMinutes"] = $"{minutes}"
             });
         }
-        var express = ProgramLibrary.Find("express-hypertrophy-3")!;
+        // The express program as it was when the migration was written; it has since left the library.
+        var express = (Name: "Hipertrofia exprés · 3 días", Strategy: new ProgramStrategy("express-hypertrophy-3", 1, 25));
         Plan(express.Name, "Generated", 25);
         Plan(express.Name, "Manual", 180);
         Plan(ProgramLibrary.Find("full-body-3")!.Name, "Generated", 60);

@@ -506,7 +506,13 @@ public static class TrainingProgramVolumeAllocator
         if (goal == TrainingGoal.Hypertrophy)
         {
             var tolerance = GetTargetTolerance(goal, experience, preferences, muscle);
-            return muscle == TrainingMuscleGroup.Glutes && !isExplicit ? Math.Min(tolerance * 2m, glutesLimit) : tolerance;
+            if (muscle != TrainingMuscleGroup.Glutes) return tolerance;
+            if (!isExplicit) return Math.Min(tolerance * 2m, glutesLimit);
+            // Emphasising the glutes must never lower the ceiling the default dose already had. A professional's exact target
+            // (no priority) keeps its narrow range.
+            var emphasised = (preferences ?? Array.Empty<TrainingMuscleVolumeTarget>())
+                .Any(p => p.MuscleGroup == muscle && p.Priority > 0 && !p.Maintenance && !p.Learned);
+            return emphasised ? Math.Max(tolerance, Math.Min(tolerance * 2m, glutesLimit)) : tolerance;
         }
 
         if (isExplicit)
