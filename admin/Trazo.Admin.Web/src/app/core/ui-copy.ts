@@ -133,6 +133,10 @@ export const UI_COPY = {
     markEmailVerified: 'Marcar correo como verificado',
     unlock: 'Desbloquear',
     enableAccount: 'Activar cuenta',
+    clearTrainingData: 'Borrar datos de entrenamiento',
+    clearTrainingDataWarning: 'Elimina permanentemente los planes, sesiones, registros de entrenamiento y datos de progresión. La cuenta, los permisos, Premium, los referidos y los consentimientos se conservan.',
+    typeEmailToConfirmTrainingData: 'Escribe el correo del usuario para confirmar el borrado',
+    confirmClearTrainingData: 'Confirmar borrado de entrenamiento',
     deleteAccount: 'Eliminar cuenta',
     deleteWarning: 'elimina permanentemente la cuenta y todos sus datos (planes, registros y suscripciones). No se puede deshacer.',
     confirmEmail: 'Escribe el correo para confirmar.',
@@ -156,6 +160,7 @@ export const UI_COPY = {
       permanentPremiumGranted: 'Acceso Premium permanente concedido.',
       premiumGranted: 'Tiempo Premium concedido.',
       premiumGrantRevoked: 'Concesión Premium revocada. Las compras de Google Play y las recompensas por invitación no se han modificado.',
+      trainingDataCleared: 'Datos de entrenamiento eliminados. La cuenta y sus datos administrativos se han conservado.',
       accountDeletedSubscriptionNotCancelled: 'Cuenta eliminada. La suscripción de Google Play NO se ha cancelado.',
       accountDeleted: 'Cuenta eliminada.',
       passwordSetupLinkSent: 'Enlace para configurar la contraseña enviado a '
