@@ -876,6 +876,8 @@ internal static class EnglishCatalog
          "Proposed macrocycle"),
         ("Descarga activa: reducción conservadora de series, mayor reserva respecto al fallo y progresión de carga pausada.",
          "Active deload: conservative reduction of sets, more reserve from failure and paused load progression."),
+        ("La duración máxima de sesión debe estar entre {0} y 180 minutos.",
+         "The maximum session length must be between {0} and 180 minutes."),
         ("La duración máxima de sesión debe estar entre 30 y 180 minutos.",
          "The maximum session length must be between 30 and 180 minutes."),
         ("Densidad intermedia · 3 días",
