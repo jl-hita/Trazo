@@ -851,8 +851,10 @@ public static class TrainingProgramGenerator
                     _ => "La distribución automática admite entre 2 y 4 días."
                 });
         }
-        if (request.MaximumSessionDurationMinutes is < 35 or > 180)
-            errors.Add("La duración máxima de sesión debe estar entre 35 y 180 minutos.");
+        if (request.MinimumSessionDurationMinutes is < 1 or > 180 || request.MaximumSessionDurationMinutes < request.MinimumSessionDurationMinutes || request.MaximumSessionDurationMinutes > 180)
+            errors.Add(request.MinimumSessionDurationMinutes == 25
+                ? "La duración máxima de sesión debe estar entre 25 y 180 minutos."
+                : "La duración máxima de sesión debe estar entre 35 y 180 minutos.");
         if (request.AvailableEquipment is null)
             errors.Add("Debe indicarse el equipamiento disponible, aunque sea una lista vacía.");
         if (request.ExcludedExerciseIds is null)
@@ -1431,7 +1433,9 @@ public sealed record TrainingProgramGenerationRequest(
     int SelectionSeed = 0,
     // A sequence (asynchronous) plan: the sessions follow one continuous rotation instead of the training days of a week, and
     // TrainingDays is ignored. Null for a calendar plan.
-    TrainingSessionSequence? Sequence = null);
+    TrainingSessionSequence? Sequence = null,
+    // The engine can generate short sessions, but ordinary profiles keep the 35-minute policy; only an explicit program opts into less.
+    int MinimumSessionDurationMinutes = 35);
 
 public sealed record TrainingExerciseCandidate(
     string ExerciseId,

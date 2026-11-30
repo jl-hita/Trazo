@@ -10,7 +10,9 @@ namespace Trazo.Application.Planning;
 public sealed record ProgramRecipe(
     string Id, string Name, string Description, TrainingExperience MinimumExperience, TrainingProgramSplit Split,
     PlanSchedulingMode SchedulingMode, int SessionsPerWeek, int SessionMinutes, int TotalWeeks,
-    IReadOnlyList<TrainingMuscleGroup> Emphasised)
+    IReadOnlyList<TrainingMuscleGroup> Emphasised,
+    IReadOnlyList<TrainingMuscleGroup>? Maintained = null,
+    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes)
 {
     /// <summary>The training days proposed when the user chooses none.</summary>
     public IReadOnlyList<DayOfWeek> DefaultDays => SessionsPerWeek switch
@@ -24,7 +26,7 @@ public sealed record ProgramRecipe(
 }
 
 /// <summary>
-/// The ten programs (docs/programs.md). All are hypertrophy plans and Premium, like every generated plan. Durations, levels
+/// The prebuilt programs (docs/programs.md). All are hypertrophy plans and Premium, like every generated plan. Durations, levels
 /// and priorities are product choices, not demonstrated recommendations.
 /// </summary>
 public static class ProgramLibrary
@@ -50,13 +52,26 @@ public static class ProgramLibrary
             TrainingExperience.Intermediate, TrainingProgramSplit.UpperLower, 4, 75,
             [TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids]),
         Recipe("advanced-hybrid-5", "Hipertrofia avanzada · 5 días", "Torso y pierna, y después empuje, pierna y tirón: cinco sesiones distintas.",
-            TrainingExperience.Advanced, TrainingProgramSplit.Hybrid, 5, 75)
+            TrainingExperience.Advanced, TrainingProgramSplit.Hybrid, 5, 75),
+        Recipe("express-hypertrophy-3", "Hipertrofia exprés · 3 días",
+            "Tres sesiones de cuerpo completo de 25 minutos. Prioriza los grandes grupos musculares y mantiene reducido el trabajo directo de brazos, hombros y gemelos. Puede usar superseries y técnicas en aislamientos compatibles cuando ahorran tiempo.",
+            TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 3, 25,
+            maintained: [TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Calves],
+            minimumSessionMinutes: 25),
+        Recipe("low-volume-2", "Bajo volumen · 2 días",
+            "Dos sesiones de cuerpo completo de 45 minutos con objetivos reducidos de series para todos los grupos musculares principales. Una alternativa de menor volumen y frecuencia; no prescribe el fallo absoluto ni convierte las técnicas intensivas en obligatorias.",
+            TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 2, 45,
+            maintained: [TrainingMuscleGroup.Chest, TrainingMuscleGroup.Lats, TrainingMuscleGroup.UpperBack,
+                TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps,
+                TrainingMuscleGroup.Quadriceps, TrainingMuscleGroup.Hamstrings, TrainingMuscleGroup.Glutes,
+                TrainingMuscleGroup.Calves])
     ];
 
     private static ProgramRecipe Recipe(
         string id, string name, string description, TrainingExperience minimum, TrainingProgramSplit split, int sessions, int minutes,
-        TrainingMuscleGroup[]? emphasised = null, PlanSchedulingMode mode = PlanSchedulingMode.Calendar) =>
-        new(id, name, description, minimum, split, mode, sessions, minutes, 12, emphasised ?? []);
+        TrainingMuscleGroup[]? emphasised = null, PlanSchedulingMode mode = PlanSchedulingMode.Calendar,
+        TrainingMuscleGroup[]? maintained = null, int minimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes) =>
+        new(id, name, description, minimum, split, mode, sessions, minutes, 12, emphasised ?? [], maintained ?? [], minimumSessionMinutes);
 
     public static ProgramRecipe? Find(string id) => All.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.OrdinalIgnoreCase));
 
@@ -81,13 +96,16 @@ public static class ProgramLibrary
             : recipe.DefaultDays.Select(d => d.ToString()).ToArray();
         if (days is not null && days.Distinct(StringComparer.OrdinalIgnoreCase).Count() != recipe.SessionsPerWeek)
             problem ??= ("trainingDays", DaysMustMatch);
+        var priorities = recipe.Emphasised.ToDictionary(m => m.ToString(), _ => "emphasize");
+        foreach (var muscle in recipe.Maintained ?? [])
+            priorities[muscle.ToString()] = "maintain";
         return (own with
         {
             Goal = nameof(TrainingGoal.Hypertrophy), Experience = experience, Split = recipe.Split.ToString(),
             SchedulingMode = recipe.SchedulingMode.ToString(), SessionsPerPeriod = sequence ? recipe.SessionsPerWeek : null,
             TrainingDays = days, MaxSessionMinutes = own.MaxSessionMinutes ?? recipe.SessionMinutes,
             TotalWeeks = own.TotalWeeks ?? recipe.TotalWeeks,
-            MusclePriorities = recipe.Emphasised.ToDictionary(m => m.ToString(), _ => "emphasize")
+            MusclePriorities = priorities
         }, problem);
     }
 }
@@ -95,7 +113,8 @@ public static class ProgramLibrary
 /// <summary>A program as listed. <c>Locked</c> says the person needs Premium to start it.</summary>
 public sealed record ProgramView(
     string Id, string Name, string Description, string MinimumExperience, int SessionsPerWeek, string SchedulingMode, string Split,
-    int SessionMinutes, int TotalWeeks, IReadOnlyList<string> EmphasisedMuscles, bool Locked);
+    int SessionMinutes, int TotalWeeks, IReadOnlyList<string> EmphasisedMuscles, bool Locked,
+    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes);
 
 public sealed record ProgramMuscleSets(string Muscle, decimal WeeklySets);
 

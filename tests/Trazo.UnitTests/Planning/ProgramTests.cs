@@ -19,14 +19,14 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
             null, null, null, null, null, null, equipment, null, null, null, null, null));
         Assert.Null(problem);
-        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30));
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
         Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
         return MesocycleGenerator.Generate(parsed.Profile!, 1, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates());
     }
 
     [Fact]
-    public void ThereAreTenProgramsWithTheirOwnIds() =>
-        Assert.Equal(10, ProgramLibrary.All.Select(p => p.Id).Distinct().Count());
+    public void ThereAreTwelveProgramsWithTheirOwnIds() =>
+        Assert.Equal(12, ProgramLibrary.All.Select(p => p.Id).Distinct().Count());
 
     [Fact]
     public void EveryProgramGenerates_InItsTime_WithItsSessions()
@@ -41,8 +41,10 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
             Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= recipe.SessionMinutes, $"{recipe.Id}: {s.EstimatedDurationMinutes}"));
             var sets = TrainingStimulus.Volume(week.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)));
             output.WriteLine($"{recipe.Id}: {string.Join(", ", sets.OrderByDescending(s => s.Value).Select(s => $"{s.Key} {s.Value}"))}");
+            var minimumEffectiveSets = recipe.Id == "low-volume-2" ? 2m : 4m;
             foreach (var muscle in new[] { TrainingMuscleGroup.Chest, TrainingMuscleGroup.Lats, TrainingMuscleGroup.Quadriceps, TrainingMuscleGroup.Hamstrings })
-                Assert.True(sets.GetValueOrDefault(muscle) >= 4, $"{recipe.Id}: {muscle} {sets.GetValueOrDefault(muscle)}");
+                Assert.True(sets.GetValueOrDefault(muscle) >= minimumEffectiveSets,
+                    $"{recipe.Id}: {muscle} {sets.GetValueOrDefault(muscle)} (minimum {minimumEffectiveSets})");
         }
     }
 
@@ -58,6 +60,52 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         Assert.Equal(recipe.SessionsPerWeek, generation.Sessions.Count(s => s.WeekNumber == 3));
         Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= recipe.SessionMinutes,
             $"{id}: {s.EstimatedDurationMinutes} minutes with {equipmentCsv}"));
+    }
+
+    [Fact]
+    public void ExpressProgramHasARealTwentyFiveMinuteFloorAndKeepsSecondaryMusclesAtMaintenance()
+    {
+        var recipe = ProgramLibrary.Find("express-hypertrophy-3")!;
+        Assert.Equal(25, recipe.SessionMinutes);
+        Assert.Equal(25, recipe.MinimumSessionMinutes);
+        Assert.Equal(3, recipe.SessionsPerWeek);
+        Assert.Equal(TrainingProgramSplit.FullBody, recipe.Split);
+
+        var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
+            null, null, null, null, null, null, Gym, null, null, null, null, null));
+        Assert.Null(problem);
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
+        Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
+        var profile = parsed.Profile!;
+        Assert.Equal(25, profile.MaxSessionMinutes);
+        var priorities = profile.MusclePriorities!;
+        foreach (var muscle in new[] { TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Calves })
+            Assert.Equal(TrainingMusclePriority.Maintain, priorities[muscle]);
+        Assert.DoesNotContain(TrainingMuscleGroup.Chest, priorities.Keys);
+
+        var ordinary = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30));
+        Assert.False(ordinary.Succeeded);
+        Assert.Contains("maxSessionMinutes", ordinary.Errors.Keys);
+    }
+
+    [Fact]
+    public void LowVolumeProgramMaintainsEveryConfigurableMuscleAndFitsTwoSessions()
+    {
+        var recipe = ProgramLibrary.Find("low-volume-2")!;
+        Assert.Equal(2, recipe.SessionsPerWeek);
+        Assert.Equal(45, recipe.SessionMinutes);
+        var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
+            null, null, null, null, null, null, Gym, null, null, null, null, null));
+        Assert.Null(problem);
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
+        Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
+        var priorities = parsed.Profile!.MusclePriorities!;
+        Assert.Equal(TrainingMusclePriorityPlanner.Configurable.Count, priorities.Count);
+        Assert.All(priorities.Values, priority => Assert.Equal(TrainingMusclePriority.Maintain, priority));
+        var generation = Generate(recipe, Gym);
+        Assert.True(generation.Succeeded, string.Join(" | ", generation.Errors));
+        Assert.Equal(2, generation.Sessions.Count(s => s.WeekNumber == 3));
+        Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= 45));
     }
 
     [Theory]
@@ -92,11 +140,53 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
 public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
 {
     [Fact]
+    public async Task ExpressProgramCanBePreviewedAndStartedAtTwentyFiveMinutes()
+    {
+        var client = ClientFor(await AddUserAsync("express-program@example.com"));
+        var sheetResponse = await client.PostAsJsonAsync("/api/v1/plans/programs/express-hypertrophy-3/sheet", new { });
+        Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());
+        var sheet = await JsonAsync(sheetResponse);
+        Assert.Equal(25, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        Assert.Equal(25, sheet.GetProperty("program").GetProperty("minimumSessionMinutes").GetInt32());
+        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 25);
+
+        var adjustedSheetResponse = await client.PostAsJsonAsync(
+            "/api/v1/plans/programs/express-hypertrophy-3/sheet", new { maxSessionMinutes = 40 });
+        Assert.True(adjustedSheetResponse.IsSuccessStatusCode, await adjustedSheetResponse.Content.ReadAsStringAsync());
+        var adjustedSheet = await JsonAsync(adjustedSheetResponse);
+        Assert.Equal(40, adjustedSheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        Assert.Equal(25, adjustedSheet.GetProperty("program").GetProperty("minimumSessionMinutes").GetInt32());
+        Assert.InRange(adjustedSheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 40);
+
+        var created = await client.PostAsJsonAsync("/api/v1/plans/programs/express-hypertrophy-3", new { });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var plan = await JsonAsync(created);
+        Assert.Equal(25, plan.GetProperty("maxSessionMinutes").GetInt32());
+    }
+
+    [Fact]
+    public async Task LowVolumeProgramCanBePreviewedAndStarted()
+    {
+        var client = ClientFor(await AddUserAsync("low-volume-program@example.com"));
+        var sheetResponse = await client.PostAsJsonAsync("/api/v1/plans/programs/low-volume-2/sheet", new { });
+        Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());
+        var sheet = await JsonAsync(sheetResponse);
+        Assert.Equal(45, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        Assert.Equal(35, sheet.GetProperty("program").GetProperty("minimumSessionMinutes").GetInt32());
+        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 45);
+
+        var created = await client.PostAsJsonAsync("/api/v1/plans/programs/low-volume-2", new { });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var plan = await JsonAsync(created);
+        Assert.Equal(45, plan.GetProperty("maxSessionMinutes").GetInt32());
+    }
+
+    [Fact]
     public async Task TheListAndASheetCanBeRead_AndAProgramStartsAPlanWithItsName()
     {
         var client = ClientFor(await AddUserAsync("program@example.com"));
         var list = await JsonAsync(await client.GetAsync("/api/v1/plans/programs"));
-        Assert.Equal(10, list.GetArrayLength());
+        Assert.Equal(12, list.GetArrayLength());
 
         var sheetResponse = await client.PostAsJsonAsync("/api/v1/plans/programs/full-body-3/sheet", new { });
         Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());

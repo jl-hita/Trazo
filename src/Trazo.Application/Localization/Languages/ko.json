@@ -641,5 +641,10 @@
  "@short:Sunday": "일",
  "Todas las series llegaron al máximo del rango con al menos dos repeticiones más en reserva de lo previsto: la carga está muy por debajo de la tuya.": "모든 세트가 범위의 최대치에 도달했고 여유 반복도 계획보다 2회 이상 많았습니다. 중량이 실력보다 훨씬 낮습니다.",
  "Se sube más de lo habitual, como máximo un 10 %.": "평소보다 크게, 최대 10 %까지 올립니다.",
- "Con la última subida no se llegó al mínimo del rango: vuelve a la carga anterior y progresa desde ahí.": "마지막 증량에서는 범위의 최소치에 도달하지 못했습니다. 이전 중량으로 돌아가 거기서부터 진행하세요."
+ "Con la última subida no se llegó al mínimo del rango: vuelve a la carga anterior y progresa desde ahí.": "마지막 증량에서는 범위의 최소치에 도달하지 못했습니다. 이전 중량으로 돌아가 거기서부터 진행하세요.",
+ "La duración máxima de sesión debe estar entre 25 y 180 minutos.": "The maximum session length must be between 25 and 180 minutes.",
+ "Hipertrofia exprés · 3 días": "Express hypertrophy · 3 days",
+ "Bajo volumen · 2 días": "Low volume · 2 days",
+ "Tres sesiones de cuerpo completo de 25 minutos. Prioriza los grandes grupos musculares y mantiene reducido el trabajo directo de brazos, hombros y gemelos. Puede usar superseries y técnicas en aislamientos compatibles cuando ahorran tiempo.": "Three 25-minute full-body sessions. It prioritises the major muscle groups and keeps direct work for arms, shoulders and calves reduced. It may use supersets and techniques on compatible isolation exercises when they save time.",
+ "Dos sesiones de cuerpo completo de 45 minutos con objetivos reducidos de series para todos los grupos musculares principales. Una alternativa de menor volumen y frecuencia; no prescribe el fallo absoluto ni convierte las técnicas intensivas en obligatorias.": "Two 45-minute full-body sessions with reduced set targets for all major muscle groups. A lower-volume, lower-frequency alternative; it does not prescribe absolute failure or make intensity techniques mandatory."
 }

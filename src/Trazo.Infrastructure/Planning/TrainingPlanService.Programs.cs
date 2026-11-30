@@ -24,7 +24,7 @@ public sealed partial class TrainingPlanService
             return PlanResult<ProgramSheetView>.Fail(PlanFailure.SessionNotFound, ProgramLibrary.NotFound);
         // The sheet shows the program itself: at its own level, whatever the reader's.
         var (request, _) = ProgramLibrary.Request(recipe, own with { Experience = null, TrainingDays = null });
-        var parsed = PlanProfileParser.Parse(request, Today);
+        var parsed = PlanProfileParser.Parse(request, Today, recipe.MinimumSessionMinutes);
         if (!parsed.Succeeded)
             return PlanResult<ProgramSheetView>.Fail(PlanFailure.InvalidRequest, "Revisa los datos del perfil.", parsed.Errors);
 
@@ -52,11 +52,11 @@ public sealed partial class TrainingPlanService
             first.Exercises.OrderBy(e => e.Order).Select(e => new ProgramSampleExercise(
                 e.ExerciseId, NameOf(e.ExerciseId, e.ExerciseNameSnapshot), e.Sets, e.MinRepetitions, e.MaxRepetitions)).ToList());
         var locked = !await subscriptions.HasPremiumAsync(userId, ct);
-        return PlanResult<ProgramSheetView>.Ok(new ProgramSheetView(ToProgramView(recipe, locked), equipment, sets, sample));
+        return PlanResult<ProgramSheetView>.Ok(new ProgramSheetView(ToProgramView(recipe, locked) with { SessionMinutes = profile.MaxSessionMinutes }, equipment, sets, sample));
     }
 
     private ProgramView ToProgramView(ProgramRecipe recipe, bool locked) => new(
         recipe.Id, T(recipe.Name), T(recipe.Description), recipe.MinimumExperience.ToString(), recipe.SessionsPerWeek,
         recipe.SchedulingMode.ToString(), recipe.Split.ToString(), recipe.SessionMinutes, recipe.TotalWeeks,
-        recipe.Emphasised.Select(m => m.ToString()).ToList(), locked);
+        recipe.Emphasised.Select(m => m.ToString()).ToList(), locked, recipe.MinimumSessionMinutes);
 }
