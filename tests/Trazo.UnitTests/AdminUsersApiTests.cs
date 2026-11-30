@@ -12,6 +12,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Trazo.Api.Security;
 using Trazo.Domain.Identity;
 using Trazo.Domain.Planning;
+using Trazo.UnitTests.Planning;
 using Trazo.Infrastructure.Persistence;
 using Xunit;
 
@@ -27,6 +28,9 @@ public sealed class AdminUsersApiTests : IDisposable
 
     public AdminUsersApiTests()
     {
+        // This fixture normally creates only the identity schema. The reset test also needs
+        // the SQLite planning schema used by the planning API integration tests.
+        PlanTestSchema.Create(_fixture);
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment("Testing");
@@ -39,7 +43,8 @@ public sealed class AdminUsersApiTests : IDisposable
             {
                 services.RemoveAll<DbContextOptions<TrazoDbContext>>();
                 services.RemoveAll(typeof(IDbContextOptionsConfiguration<TrazoDbContext>));
-                services.AddDbContext<TrazoDbContext>(o => o.UseSqlite(_fixture.ConnectionString));
+                services.AddDbContext<TrazoDbContext>(o => o.UseSqlite(_fixture.ConnectionString)
+                    .ReplaceService<IModelCustomizer, PlanSqliteCustomizer>());
             });
         });
     }
