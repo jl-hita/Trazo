@@ -59,8 +59,9 @@ public sealed class FrequencyProposalConfiguration : IEntityTypeConfiguration<Fr
         builder.Property(x => x.ToDays).HasMaxLength(80).IsRequired();
         builder.Property(x => x.FromSplit).HasMaxLength(20);
         builder.Property(x => x.ToSplit).HasMaxLength(20);
-        builder.Property(x => x.Reason).HasMaxLength(900).IsRequired();
-        builder.Property(x => x.PreviewJson).HasMaxLength(4000).IsRequired();
+        // Generated texts, as long as the plan makes them (a preview lists every muscle and quality warning): no length limit.
+        builder.Property(x => x.Reason).HasColumnType("text").IsRequired();
+        builder.Property(x => x.PreviewJson).HasColumnType("text").IsRequired();
         builder.Property(x => x.PolicyVersion).HasMaxLength(30).IsRequired();
         // At most one pending proposal per plan: two requests that refresh at once cannot leave two.
         builder.HasIndex(x => x.PlanId).IsUnique().HasFilter("\"Status\" = 'pending'");

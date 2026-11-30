@@ -20,17 +20,20 @@ public abstract class FrequencyReorganizationApiScenarios(string? postgres) : Pl
     private const string Url = "/api/v1/plans/current/frequency";
 
     /// <summary>A four-day plan whose user has trained Monday, Wednesday and Friday for five complete weeks.</summary>
-    private async Task<(TrazoUser User, HttpClient Client)> ThreeDaysForFiveWeeksAsync(bool registered = true)
+    private Task<(TrazoUser User, HttpClient Client)> ThreeDaysForFiveWeeksAsync(bool registered = true) =>
+        TrainedForFiveWeeksAsync(daysPerWeek: 3, registered);
+
+    private async Task<(TrazoUser User, HttpClient Client)> TrainedForFiveWeeksAsync(int daysPerWeek, bool registered)
     {
         var (user, client, _) = await StartPlanAsync();
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
         var plan = await db.TrainingPlans.SingleAsync(p => p.UserId == user.Id);
         plan.StartDate = DateOnly.FromDateTime(Now.UtcDateTime).AddDays(-35); // Monday, five complete weeks ago
-        var sessions = await db.PlannedSessions.Where(s => s.PlanId == plan.Id).OrderBy(s => s.SequenceIndex).Take(15).ToListAsync();
+        var sessions = await db.PlannedSessions.Where(s => s.PlanId == plan.Id).OrderBy(s => s.SequenceIndex).Take(5 * daysPerWeek).ToListAsync();
         for (var i = 0; i < sessions.Count; i++)
         {
-            var on = plan.StartDate.AddDays(7 * (i / 3) + (i % 3) * 2);
+            var on = plan.StartDate.AddDays(7 * (i / daysPerWeek) + (i % daysPerWeek) * 2);
             var at = new DateTimeOffset(on.ToDateTime(new TimeOnly(9, 0)), TimeSpan.Zero);
             db.WorkoutLogs.Add(new WorkoutLog
             {
@@ -54,10 +57,39 @@ public abstract class FrequencyReorganizationApiScenarios(string? postgres) : Pl
 
     private static string[] Days(JsonElement element) => element.EnumerateArray().Select(d => d.GetString()!).ToArray();
 
-    private async Task<int> CountAsync<T>(Func<TrazoDbContext, IQueryable<T>> query)
+    protected async Task<int> CountAsync<T>(Func<TrazoDbContext, IQueryable<T>> query)
     {
         using var scope = _factory.Services.CreateScope();
         return await query(scope.ServiceProvider.GetRequiredService<TrazoDbContext>()).CountAsync();
+    }
+
+    /// <summary>Reduced to two days over a full catalog: a preview with every muscle and its warnings, longer than the old column.</summary>
+    [ScenarioFact]
+    public async Task A_workout_is_registered_when_the_preview_of_the_proposal_it_brings_is_long()
+    {
+        var (user, client) = await TrainedForFiveWeeksAsync(daysPerWeek: 2, registered: false);
+        var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
+        var session = week.GetProperty("sessions").EnumerateArray().First(s => s.GetProperty("status").GetString() == "Planned");
+        var request = new { outcome = "Completed", sets = CompleteSets(session), clientRequestId = Guid.NewGuid() };
+        var url = $"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log";
+
+        var logged = await client.PostAsJsonAsync(url, request);
+
+        Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync());
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            var proposal = await db.FrequencyProposals.AsNoTracking().SingleAsync(p => p.UserId == user.Id);
+            Assert.True(proposal.PreviewJson.Length > 4000, $"{proposal.PreviewJson.Length} characters");
+        }
+        var pending = (await JsonAsync(await client.GetAsync(Url))).GetProperty("pending");
+        Assert.True(pending.GetProperty("preview").GetProperty("muscles").GetArrayLength() > 0);
+
+        // The app that lost the answer sends it again and gets the stored result.
+        var again = await client.PostAsJsonAsync(url, request);
+        Assert.True(again.IsSuccessStatusCode, await again.Content.ReadAsStringAsync());
+        Assert.True((await JsonAsync(again)).GetProperty("replayed").GetBoolean());
+        Assert.Equal(1, await CountAsync(db => db.FrequencyProposals));
     }
 
     [ScenarioFact]
@@ -262,7 +294,31 @@ public abstract class FrequencyReorganizationApiScenarios(string? postgres) : Pl
     }
 }
 
-public sealed class FrequencyReorganizationApiTests() : FrequencyReorganizationApiScenarios(null);
+public sealed class FrequencyReorganizationApiTests() : FrequencyReorganizationApiScenarios(null)
+{
+    /// <summary>A proposal that cannot be stored, whatever the reason, never turns a saved workout (or its undo) into an error.</summary>
+    [Fact]
+    public async Task A_proposal_that_cannot_be_saved_fails_neither_the_registration_nor_its_undo()
+    {
+        var (_, client, week) = await StartPlanAsync();
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            // Every statement on the proposals fails, as a database error would.
+            await db.Database.ExecuteSqlRawAsync("ALTER TABLE frequency_proposals RENAME TO frequency_proposals_away");
+        }
+        var session = week.GetProperty("sessions")[0];
+        var url = $"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log";
+
+        var logged = await client.PostAsJsonAsync(url, new { outcome = "Completed", sets = CompleteSets(session) });
+
+        Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync());
+        Assert.Equal("Completed", (await JsonAsync(logged)).GetProperty("session").GetProperty("status").GetString());
+        var undone = await client.DeleteAsync(url);
+        Assert.True(undone.IsSuccessStatusCode, await undone.Content.ReadAsStringAsync());
+        Assert.Equal(0, await CountAsync(db => db.WorkoutLogs));
+    }
+}
 
 /// <summary>The same scenarios on a real PostgreSQL with the real migrations (CI job "postgres"; needs TRAZO_TEST_POSTGRES).</summary>
 [Trait("Category", "Postgres")]

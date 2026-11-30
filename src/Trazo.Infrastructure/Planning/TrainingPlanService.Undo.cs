@@ -65,7 +65,7 @@ public sealed partial class TrainingPlanService
             db.ChangeTracker.Clear();
             return PlanResult<SessionView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
         }
-        await RefreshFrequencyProposalAsync(userId, ct);
+        await TryRefreshFrequencyProposalAsync(userId, ct);
         return await GetSessionAsync(userId, sessionId, ct);
     }
 

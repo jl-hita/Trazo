@@ -694,8 +694,8 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<int?>("ToMaxSessionMinutes").HasColumnType("integer");
             b.Property<int>("WeeksAnalysed").HasColumnType("integer");
             b.Property<int>("LowWeeks").HasColumnType("integer");
-            b.Property<string>("Reason").IsRequired().HasMaxLength(900).HasColumnType("character varying(900)");
-            b.Property<string>("PreviewJson").IsRequired().HasMaxLength(4000).HasColumnType("character varying(4000)");
+            b.Property<string>("Reason").IsRequired().HasColumnType("text");
+            b.Property<string>("PreviewJson").IsRequired().HasColumnType("text");
             b.Property<string>("PolicyVersion").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
             b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
             b.Property<DateTimeOffset?>("DecidedAt").HasColumnType("timestamp with time zone");

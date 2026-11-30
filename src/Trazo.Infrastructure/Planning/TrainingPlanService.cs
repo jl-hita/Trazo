@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Trazo.Application.Localization;
 using Trazo.Application.Planning;
 using Trazo.Application.Planning.Longitudinal;
@@ -83,7 +84,7 @@ public interface ITrainingPlanService
 /// training history without pre-generating the whole macrocycle. A period is a calendar week in calendar mode and a group
 /// of consecutive sessions in sequence mode. Every method is scoped to the supplied user and their active plan.
 /// </summary>
-public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client) : ITrainingPlanService
+public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILogger<TrainingPlanService>? logger = null) : ITrainingPlanService
 {
     public const string LockedMessage = "Este plan se generó automáticamente: para usarlo necesitas Premium.";
     public const string AdaptationLockedMessage = "La adaptación automática es una función Premium.";
@@ -1159,6 +1160,24 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             await SyncFrequencyProposalAsync(plan, ct);
     }
 
+    /// <summary>
+    /// The refresh that follows a write already saved (a workout registered or undone): its failure is reported, but never turns
+    /// that write into an error. The next write tries again.
+    /// </summary>
+    private async Task TryRefreshFrequencyProposalAsync(Guid userId, CancellationToken ct)
+    {
+        try
+        {
+            await RefreshFrequencyProposalAsync(userId, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // What could not be saved must not travel with a later save of this request.
+            db.ChangeTracker.Clear();
+            logger?.LogError(ex, "The frequency proposal could not be refreshed.");
+        }
+    }
+
     private sealed record FrequencyReading(FrequencyAssessment Assessment, IReadOnlyList<WeeklyAttendance> Weeks, List<FrequencyProposal> All);
 
     /// <summary>
@@ -1871,7 +1890,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             return await ReplayOrConflictAsync(stored, concurrent, log, ct);
         }
         // The user's pace may have just become a persistent change: this is the write that keeps the frequency proposal in line with it.
-        await RefreshFrequencyProposalAsync(userId, ct);
+        await TryRefreshFrequencyProposalAsync(userId, ct);
         return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, workout), report));
     }
 
