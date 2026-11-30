@@ -57,7 +57,14 @@ public static class ProgramLibrary
             "Tres sesiones de cuerpo completo de 25 minutos. Prioriza los grandes grupos musculares y mantiene reducido el trabajo directo de brazos, hombros y gemelos. Puede usar superseries y técnicas en aislamientos compatibles cuando ahorran tiempo.",
             TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 3, 25,
             maintained: [TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Calves],
-            minimumSessionMinutes: 25)
+            minimumSessionMinutes: 25),
+        Recipe("low-volume-2", "Bajo volumen · 2 días",
+            "Dos sesiones de cuerpo completo de 45 minutos con objetivos reducidos de series para todos los grupos musculares principales. Una alternativa de menor volumen y frecuencia; no prescribe el fallo absoluto ni convierte las técnicas intensivas en obligatorias.",
+            TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 2, 45,
+            maintained: [TrainingMuscleGroup.Chest, TrainingMuscleGroup.Lats, TrainingMuscleGroup.UpperBack,
+                TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps,
+                TrainingMuscleGroup.Quadriceps, TrainingMuscleGroup.Hamstrings, TrainingMuscleGroup.Glutes,
+                TrainingMuscleGroup.Calves])
     ];
 
     private static ProgramRecipe Recipe(
