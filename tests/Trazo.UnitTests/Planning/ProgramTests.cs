@@ -125,6 +125,13 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
         Assert.Equal(25, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
         Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 25);
 
+        var adjustedSheetResponse = await client.PostAsJsonAsync(
+            "/api/v1/plans/programs/express-hypertrophy-3/sheet", new { maxSessionMinutes = 40 });
+        Assert.True(adjustedSheetResponse.IsSuccessStatusCode, await adjustedSheetResponse.Content.ReadAsStringAsync());
+        var adjustedSheet = await JsonAsync(adjustedSheetResponse);
+        Assert.Equal(40, adjustedSheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        Assert.InRange(adjustedSheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 40);
+
         var created = await client.PostAsJsonAsync("/api/v1/plans/programs/express-hypertrophy-3", new { });
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         var plan = await JsonAsync(created);
