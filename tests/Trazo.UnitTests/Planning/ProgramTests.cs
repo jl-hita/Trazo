@@ -19,14 +19,14 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
             null, null, null, null, null, null, equipment, null, null, null, null, null));
         Assert.Null(problem);
-        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30));
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
         Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
         return MesocycleGenerator.Generate(parsed.Profile!, 1, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates());
     }
 
     [Fact]
     public void ThereAreTenProgramsWithTheirOwnIds() =>
-        Assert.Equal(10, ProgramLibrary.All.Select(p => p.Id).Distinct().Count());
+        Assert.Equal(11, ProgramLibrary.All.Select(p => p.Id).Distinct().Count());
 
     [Fact]
     public void EveryProgramGenerates_InItsTime_WithItsSessions()
@@ -58,6 +58,30 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         Assert.Equal(recipe.SessionsPerWeek, generation.Sessions.Count(s => s.WeekNumber == 3));
         Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= recipe.SessionMinutes,
             $"{id}: {s.EstimatedDurationMinutes} minutes with {equipmentCsv}"));
+    }
+
+    [Fact]
+    public void ExpressProgramHasARealTwentyFiveMinuteFloorAndKeepsSecondaryMusclesAtMaintenance()
+    {
+        var recipe = ProgramLibrary.Find("express-hypertrophy-3")!;
+        Assert.Equal(25, recipe.SessionMinutes);
+        Assert.Equal(25, recipe.MinimumSessionMinutes);
+        Assert.Equal(3, recipe.SessionsPerWeek);
+        Assert.Equal(TrainingProgramSplit.FullBody, recipe.Split);
+
+        var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
+            null, null, null, null, null, null, Gym, null, null, null, null, null));
+        Assert.Null(problem);
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
+        Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
+        Assert.Equal(25, parsed.Profile!.MaxSessionMinutes);
+        foreach (var muscle in new[] { TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Calves })
+            Assert.Equal(TrainingMusclePriority.Maintain, parsed.Profile.MusclePriorities![muscle]);
+        Assert.DoesNotContain(TrainingMuscleGroup.Chest, parsed.Profile.MusclePriorities.Keys);
+
+        var ordinary = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30));
+        Assert.False(ordinary.Succeeded);
+        Assert.Contains("maxSessionMinutes", ordinary.Errors.Keys);
     }
 
     [Theory]
@@ -92,11 +116,27 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
 public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
 {
     [Fact]
+    public async Task ExpressProgramCanBePreviewedAndStartedAtTwentyFiveMinutes()
+    {
+        var client = ClientFor(await AddUserAsync("express-program@example.com"));
+        var sheetResponse = await client.PostAsJsonAsync("/api/v1/plans/programs/express-hypertrophy-3/sheet", new { });
+        Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());
+        var sheet = await JsonAsync(sheetResponse);
+        Assert.Equal(25, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 25);
+
+        var created = await client.PostAsJsonAsync("/api/v1/plans/programs/express-hypertrophy-3", new { });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var plan = await JsonAsync(created);
+        Assert.Equal(25, plan.GetProperty("maxSessionMinutes").GetInt32());
+    }
+
+    [Fact]
     public async Task TheListAndASheetCanBeRead_AndAProgramStartsAPlanWithItsName()
     {
         var client = ClientFor(await AddUserAsync("program@example.com"));
         var list = await JsonAsync(await client.GetAsync("/api/v1/plans/programs"));
-        Assert.Equal(10, list.GetArrayLength());
+        Assert.Equal(11, list.GetArrayLength());
 
         var sheetResponse = await client.PostAsJsonAsync("/api/v1/plans/programs/full-body-3/sheet", new { });
         Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());
