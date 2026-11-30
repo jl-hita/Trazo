@@ -74,7 +74,9 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
                         outcome = "Completed", sets = CompleteSets(session, kg: 20m, reps: 12, rir: 3),
                         performedOn = session.GetProperty("date").GetString()
                     });
-                Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync());
+                if (!logged.IsSuccessStatusCode) await Task.Delay(500);
+                Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync() + await InDbAsync(async db =>
+                    JsonSerializer.Serialize(await db.ErrorReportOutbox.ToListAsync()) + JsonSerializer.Serialize(await db.ErrorTickets.ToListAsync())));
             }
         }
     }
