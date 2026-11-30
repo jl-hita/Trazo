@@ -146,6 +146,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
         Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());
         var sheet = await JsonAsync(sheetResponse);
         Assert.Equal(25, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        Assert.Equal(25, sheet.GetProperty("program").GetProperty("minimumSessionMinutes").GetInt32());
         Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 25);
 
         var adjustedSheetResponse = await client.PostAsJsonAsync(
@@ -153,6 +154,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
         Assert.True(adjustedSheetResponse.IsSuccessStatusCode, await adjustedSheetResponse.Content.ReadAsStringAsync());
         var adjustedSheet = await JsonAsync(adjustedSheetResponse);
         Assert.Equal(40, adjustedSheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        Assert.Equal(25, adjustedSheet.GetProperty("program").GetProperty("minimumSessionMinutes").GetInt32());
         Assert.InRange(adjustedSheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 40);
 
         var created = await client.PostAsJsonAsync("/api/v1/plans/programs/express-hypertrophy-3", new { });
@@ -169,6 +171,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
         Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());
         var sheet = await JsonAsync(sheetResponse);
         Assert.Equal(45, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        Assert.Equal(35, sheet.GetProperty("program").GetProperty("minimumSessionMinutes").GetInt32());
         Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 45);
 
         var created = await client.PostAsJsonAsync("/api/v1/plans/programs/low-volume-2", new { });
