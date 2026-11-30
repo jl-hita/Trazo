@@ -71,7 +71,7 @@ public static class ProgramLibrary
                 TrainingMuscleGroup.Quadriceps, TrainingMuscleGroup.Hamstrings, TrainingMuscleGroup.Glutes,
                 TrainingMuscleGroup.Calves]),
         Recipe("intermediate-density-3", "Densidad intermedia · 3 días",
-            "Tres sesiones de cuerpo completo de 40 a 45 minutos. Alterna en superseries ejercicios compatibles para ahorrar tiempo sin forzar técnicas intensivas ni cambiar la selección de los ejercicios principales.",
+            "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.",
             TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 3, 45, minimumSessionMinutes: 40) with
             { Density = true, PreferPairableExercises = false },
         Recipe("advanced-density-3", "Densidad avanzada · 3 días",
