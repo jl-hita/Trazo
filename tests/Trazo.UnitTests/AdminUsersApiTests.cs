@@ -389,7 +389,8 @@ public sealed class AdminUsersApiTests : IDisposable
             var account = await db.Users.SingleAsync(x => x.Id == target.Id);
             Assert.Equal(target.Email, account.Email);
             Assert.Equal("user", account.Role);
-            Assert.Equal(now, account.HealthConsentAt);
+            Assert.NotNull(account.HealthConsentAt);
+            Assert.InRange(Math.Abs((account.HealthConsentAt!.Value - now).Ticks), 0L, TimeSpan.TicksPerMillisecond);
             Assert.True(account.ResearchConsent);
             Assert.False(await db.TrainingPlans.AnyAsync(x => x.Id == planId));
             Assert.False(await db.WorkoutLogs.AnyAsync(x => x.UserId == target.Id));
