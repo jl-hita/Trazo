@@ -44,6 +44,9 @@ public sealed class TrainingPlanConfiguration : IEntityTypeConfiguration<Trainin
         builder.Property(x => x.MusclePriorities).AsJsonText();
         builder.Property(x => x.Readiness).HasMaxLength(20).IsRequired();
         builder.Property(x => x.EngineVersion).HasMaxLength(40).IsRequired();
+        // A plan stays the program it was started as: written once.
+        builder.Property(x => x.GenerationStrategyJson).HasColumnType("text").Metadata
+            .SetAfterSaveBehavior(Microsoft.EntityFrameworkCore.Metadata.PropertySaveBehavior.Throw);
         builder.Property(x => x.MacrocycleName).HasMaxLength(160).IsRequired();
         builder.Property(x => x.MacrocycleNotes).HasMaxLength(1000).IsRequired();
         // One active plan per user, enforced by the database so two concurrent requests cannot create two.

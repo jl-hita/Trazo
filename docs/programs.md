@@ -34,6 +34,23 @@ El mínimo de 25 minutos es una excepción del programa. Los planes generados no
 
 `low-volume-2` ofrece dos sesiones de cuerpo completo de 45 minutos. Todos los grupos musculares configurables reciben el objetivo reducido de mantenimiento del planificador (la mitad aproximada de la dosis predeterminada, con el suelo interno existente). Es una opción de menor volumen y frecuencia, no un protocolo HIT: no cambia la prescripción de RIR para llevar todas las series al fallo ni obliga a utilizar técnicas intensivas.
 
+## Estrategia de generación
+
+Al empezar un programa, el plan guarda una copia de sus reglas (`ProgramStrategy`: id, versión y reglas) en
+`training_plans."GenerationStrategyJson"`. Todos sus bloques se generan con esa copia (`ProfileOf`), incluido el reintento
+sin objetivos aprendidos, y cada traza de mesociclo la registra en `strategy` (esquema 3). Hoy la única regla es la
+duración mínima de sesión, que también limita el cambio de duración del plan.
+
+- La copia se escribe una vez: cambiar o retirar una receta no altera los planes ya empezados.
+- Los planes manuales, los generados desde el perfil propio y los anteriores a la columna no tienen estrategia y se generan
+  como siempre. La migración `PlanGenerationStrategy` se la da a los planes de Express que ya existían (por su nombre).
+- Lo que el plan guarda en sus columnas (reparto, días, minutos, prioridades) no se repite en la copia: puede cambiar
+  durante la vida del plan.
+
+Para añadir una regla: una propiedad nueva en `ProgramStrategy` cuyo valor por defecto signifique «sin regla», fijarla en la
+receta (subiendo `StrategyVersion` si cambia una ya publicada), pasarla del perfil al generador en `MesocycleGenerator` y
+cubrirla en `ProgramStrategyTests`.
+
 ## Premium (D7, opción B, aprobada)
 
 Los programas son Premium, como todo plan generado; no cambian permisos ni suscripciones. Antes de comprar se puede ver la

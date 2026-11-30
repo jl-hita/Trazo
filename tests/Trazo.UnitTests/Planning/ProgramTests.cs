@@ -19,7 +19,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
             null, null, null, null, null, null, equipment, null, null, null, null, null));
         Assert.Null(problem);
-        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.Strategy);
         Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
         return MesocycleGenerator.Generate(parsed.Profile!, 1, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates());
     }
@@ -74,7 +74,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
             null, null, null, null, null, null, Gym, null, null, null, null, null));
         Assert.Null(problem);
-        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.Strategy);
         Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
         var profile = parsed.Profile!;
         Assert.Equal(25, profile.MaxSessionMinutes);
@@ -97,7 +97,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
             null, null, null, null, null, null, Gym, null, null, null, null, null));
         Assert.Null(problem);
-        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.Strategy);
         Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
         var priorities = parsed.Profile!.MusclePriorities!;
         Assert.Equal(TrainingMusclePriorityPlanner.Configurable.Count, priorities.Count);

@@ -404,6 +404,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<bool>("IncludeDeloadPhases").HasColumnType("boolean");
             b.Property<int>("DeloadEveryTrainingWeeks").HasColumnType("integer");
             b.Property<int>("Seed").HasColumnType("integer");
+            b.Property<string>("GenerationStrategyJson").HasColumnType("text");
             b.Property<string>("EngineVersion").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)");
             b.Property<string>("MacrocycleName").IsRequired().HasMaxLength(160).HasColumnType("character varying(160)");
             b.Property<string>("MacrocycleNotes").IsRequired().HasMaxLength(1000).HasColumnType("character varying(1000)");

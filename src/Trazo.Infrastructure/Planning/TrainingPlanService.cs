@@ -263,7 +263,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             MusclePriorities = EncodePriorities(profile.MusclePriorities),
             IncludeDeloadPhases = profile.IncludeDeloadPhases, DeloadEveryTrainingWeeks = profile.DeloadEveryTrainingWeeks,
             Readiness = profile.Readiness.ToString(), PreparationWeeks = profile.PreparationWeeks,
-            Seed = planSeed, EngineVersion = string.Empty, MacrocycleName = name ?? macrocycle.Draft.Name,
+            Seed = planSeed, GenerationStrategyJson = profile.Strategy?.ToJson(), EngineVersion = string.Empty, MacrocycleName = name ?? macrocycle.Draft.Name,
             MacrocycleNotes = macrocycle.Draft.Notes, CreatedAt = now, UpdatedAt = now
         };
         var calendar = profile.SchedulingMode == PlanSchedulingMode.Calendar;
@@ -2653,21 +2653,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // priority planner already chose, by one set at most, and only with enough evidence; without it the block is generated as before.
         var learning = await LongitudinalLearning.ProposeAsync(db, plan, slot, profile, clock.GetUtcNow(), ct);
         var techniques = TechniquesFor(loadReferences);
-        var generation = MesocycleGenerator.Generate(
+        var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, targets => MesocycleGenerator.Generate(
             profile, plan.Seed, slot, candidates, previousIds, continuesPreviousBlock: continues,
-            loadReferences: loadReferences.References, rotationPosition: existingSessions, learnedTargets: learning.LearnedTargets,
-            techniques: techniques);
+            loadReferences: loadReferences.References, rotationPosition: existingSessions, learnedTargets: targets,
+            techniques: techniques));
         var decisions = learning.Decisions;
-        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? usedTargets = learning.LearnedTargets;
-        if (!generation.Succeeded && learning.LearnedTargets.Count > 0)
-        {
-            // A learned target must never make a block impossible: fall back to the plan's own targets and keep no decisions.
-            generation = MesocycleGenerator.Generate(
-                profile, plan.Seed, slot, candidates, previousIds, continuesPreviousBlock: continues,
-                loadReferences: loadReferences.References, rotationPosition: existingSessions, techniques: techniques);
-            decisions = [];
-            usedTargets = null;
-        }
+        if (usedTargets is null) decisions = [];
         if (!generation.Succeeded) return null;
 
         // The trace records the inputs this block was really generated from, read now: the plan may have changed since it was created.
@@ -2691,6 +2682,19 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             return await db.TrainingMesocycles.AsNoTracking().FirstOrDefaultAsync(m => m.PlanId == plan.Id && m.Sequence == slot.Sequence, ct);
         }
         return mesocycle;
+    }
+
+    /// <summary>
+    /// A learned target must never make a block impossible: the block is then generated with the plan's own targets and no
+    /// decisions are kept (the returned targets are null). Only the targets differ between both attempts, so the profile, and
+    /// with it the strategy of the plan, is the same.
+    /// </summary>
+    internal static (MesocycleGeneration Generation, IReadOnlyDictionary<TrainingMuscleGroup, decimal>? UsedTargets) GenerateWithFallback(
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal> learnedTargets,
+        Func<IReadOnlyDictionary<TrainingMuscleGroup, decimal>?, MesocycleGeneration> generate)
+    {
+        var generation = generate(learnedTargets);
+        return generation.Succeeded || learnedTargets.Count == 0 ? (generation, learnedTargets) : (generate(null), null);
     }
 
     /// <summary>
@@ -2776,7 +2780,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         plan.MaxSessionMinutes, plan.AvailableEquipment,
         plan.ExcludedExerciseIds, plan.Limitations, Enum.Parse<TrainingProgramSplit>(plan.Split), plan.IncludeDeloadPhases,
         plan.DeloadEveryTrainingWeeks, plan.SchedulingMode, plan.SessionsPerPeriod, DecodePriorities(plan.MusclePriorities),
-        Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks);
+        Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks, ProgramStrategy.FromJson(plan.GenerationStrategyJson));
 
     /// <summary>"Muscle:Priority" entries for the plan row; Grow is the default and is never stored.</summary>
     private static string[] EncodePriorities(IReadOnlyDictionary<TrainingMuscleGroup, TrainingMusclePriority>? priorities) =>

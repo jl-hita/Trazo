@@ -12,8 +12,12 @@ public sealed record ProgramRecipe(
     PlanSchedulingMode SchedulingMode, int SessionsPerWeek, int SessionMinutes, int TotalWeeks,
     IReadOnlyList<TrainingMuscleGroup> Emphasised,
     IReadOnlyList<TrainingMuscleGroup>? Maintained = null,
-    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes)
+    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes,
+    int StrategyVersion = 1)
 {
+    /// <summary>What a plan started from this recipe keeps to generate its later blocks.</summary>
+    public ProgramStrategy Strategy => new(Id, StrategyVersion, MinimumSessionMinutes);
+
     /// <summary>The training days proposed when the user chooses none.</summary>
     public IReadOnlyList<DayOfWeek> DefaultDays => SessionsPerWeek switch
     {

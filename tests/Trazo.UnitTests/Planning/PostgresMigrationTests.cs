@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql;
+using Trazo.Application.Planning;
 using Trazo.Infrastructure.Persistence;
 using Xunit;
 
@@ -145,6 +146,45 @@ public sealed class PostgresMigrationTests : IDisposable
     private const string BeforeTrace = "20261126100000_FrequencyProposals";
     private const string BeforePrescriptionHistory = "20261127100000_MesocycleGenerationTrace";
     private const string BeforeSessionVersion = "20261128100000_PrescriptionAdaptationHistory";
+
+    [ScenarioFact]
+    public void The_strategy_migration_gives_existing_express_plans_their_rule_leaves_the_others_alone_and_goes_down_and_up_again()
+    {
+        const string BeforeStrategy = "20261213100000_ExerciseStimulusAndRepRanges";
+        using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeStrategy);
+        void Plan(string name, string origin, int minutes)
+        {
+            var user = Guid.NewGuid();
+            InsertMinimalRow("users", new() { ["Id"] = $"'{user}'", ["Role"] = "'user'", ["Email"] = $"'{user}'", ["NormalizedEmail"] = $"'{user}'" });
+            InsertMinimalRow("training_plans", new()
+            {
+                ["UserId"] = $"'{user}'", ["Status"] = "'Active'", ["Origin"] = $"'{origin}'", ["SchedulingMode"] = "'Calendar'",
+                ["MacrocycleName"] = $"'{name}'", ["MaxSessionMinutes"] = $"{minutes}"
+            });
+        }
+        var express = ProgramLibrary.Find("express-hypertrophy-3")!;
+        Plan(express.Name, "Generated", 25);
+        Plan(express.Name, "Manual", 180);
+        Plan(ProgramLibrary.Find("full-body-3")!.Name, "Generated", 60);
+        Plan("Mi plan", "Generated", 75);
+
+        using (var db = Context()) db.Database.Migrate();
+        using (var db = Context()) Assert.Empty(db.Database.GetPendingMigrations());
+
+        const string Rows = "SELECT concat_ws('|', \"MacrocycleName\", \"Origin\", \"MaxSessionMinutes\", coalesce(\"GenerationStrategyJson\", '-')) " +
+            "FROM training_plans ORDER BY \"MaxSessionMinutes\"";
+        var rows = Query(_connection, Rows);
+        Assert.Equal(4, rows.Count);
+        // What the migration writes is exactly what the application writes for a new plan of that program.
+        Assert.Equal($"{express.Name}|Generated|25|{express.Strategy.ToJson()}", rows[0]);
+        Assert.All(rows.Skip(1), row => Assert.EndsWith("|-", row));
+
+        using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeStrategy);
+        Assert.DoesNotContain("GenerationStrategyJson", Query(_connection,
+            "SELECT column_name FROM information_schema.columns WHERE table_name = 'training_plans'"));
+        Assert.Equal("4", Query(_connection, "SELECT count(*)::text FROM training_plans").Single());
+        using (var db = Context()) db.Database.Migrate();
+    }
 
     /// <summary>Inserts one row giving a neutral value to every NOT NULL column without a default, so the test does not depend on the table's full shape.</summary>
     private void InsertMinimalRow(string table, Dictionary<string, string> values)

@@ -19,6 +19,9 @@
     <PackageReference Include="Microsoft.AspNetCore.DataProtection.Extensions" Version="10.0.15" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Trazo.UnitTests" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Seeds/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

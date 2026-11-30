@@ -105,6 +105,12 @@ public sealed class TrainingPlan
     public int PreparationWeeks { get; set; }
     /// <summary>Makes selection reproducible: the same profile and seed always give the same plan.</summary>
     public int Seed { get; set; }
+    /// <summary>
+    /// The generation rules of the prebuilt program the plan was started from (see <c>ProgramStrategy</c>), used by every
+    /// block of the plan. Written once, when the plan is created. Null for a manual plan, a plan generated from the user's own
+    /// profile and a program plan older than this column that needs no special rule.
+    /// </summary>
+    public string? GenerationStrategyJson { get; set; }
     public string EngineVersion { get; set; } = string.Empty;
     public string MacrocycleName { get; set; } = string.Empty;
     public string MacrocycleNotes { get; set; } = string.Empty;
