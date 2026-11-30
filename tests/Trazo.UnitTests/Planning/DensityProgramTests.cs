@@ -411,6 +411,25 @@ public sealed class DensityProgramTests
 public sealed class DensityProgramApiTests() : PlansApiBase(enforced: false)
 {
     [Fact]
+    public async Task IntermediateDensityIsListedAndEnforcesItsOwnLevelAndMinimumTime()
+    {
+        var client = ClientFor(await AddUserAsync("intermediate-density-program@example.com"));
+        var list = await JsonAsync(await client.GetAsync("/api/v1/plans/programs"));
+        var listed = Assert.Single(list.EnumerateArray(), p => p.GetProperty("id").GetString() == "intermediate-density-3");
+        Assert.Equal("Intermediate", listed.GetProperty("minimumExperience").GetString());
+        Assert.Equal(3, listed.GetProperty("sessionsPerWeek").GetInt32());
+        Assert.Equal(45, listed.GetProperty("sessionMinutes").GetInt32());
+        Assert.Equal(40, listed.GetProperty("minimumSessionMinutes").GetInt32());
+
+        var tooShort = await client.PostAsJsonAsync("/api/v1/plans/programs/intermediate-density-3", new { maxSessionMinutes = 39 });
+        Assert.Equal(HttpStatusCode.BadRequest, tooShort.StatusCode);
+
+        var created = await client.PostAsJsonAsync("/api/v1/plans/programs/intermediate-density-3", new { });
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        Assert.Equal(45, (await JsonAsync(created)).GetProperty("maxSessionMinutes").GetInt32());
+    }
+
+    [Fact]
     public async Task TheProgramIsListedPreviewedAndStartedByAdvancedLiftersOnly()
     {
         var client = ClientFor(await AddUserAsync("density-program@example.com"));
