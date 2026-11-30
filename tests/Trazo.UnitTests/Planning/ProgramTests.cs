@@ -76,8 +76,9 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         Assert.Null(problem);
         var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
         Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
-        Assert.Equal(25, parsed.Profile!.MaxSessionMinutes);
-        var priorities = parsed.Profile.MusclePriorities!;
+        var profile = parsed.Profile!;
+        Assert.Equal(25, profile.MaxSessionMinutes);
+        var priorities = profile.MusclePriorities!;
         foreach (var muscle in new[] { TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Calves })
             Assert.Equal(TrainingMusclePriority.Maintain, priorities[muscle]);
         Assert.DoesNotContain(TrainingMuscleGroup.Chest, priorities.Keys);
