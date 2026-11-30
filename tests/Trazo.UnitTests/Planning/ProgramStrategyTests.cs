@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -63,20 +64,15 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
             Assert.Equal(week, view.GetProperty("weekNumber").GetInt32());
             var sessions = view.GetProperty("sessions").EnumerateArray().ToList();
             Assert.True(sessions.Count > 0, $"week {week} has no sessions: {view}");
-            _clock.Now = Now.AddDays((week - 1) * 7 + 6);
-            var client = ClientFor(user);
-            foreach (var session in sessions)
+            // Trained on its own day, as a person who keeps up: a week logged all at once reads as fewer training days.
+            foreach (var session in sessions.OrderBy(s => s.GetProperty("date").GetString(), StringComparer.Ordinal))
             {
-                var logged = await client.PostAsJsonAsync(
+                var date = DateOnly.Parse(session.GetProperty("date").GetString()!, CultureInfo.InvariantCulture);
+                _clock.Now = new DateTimeOffset(date.ToDateTime(new TimeOnly(18, 0)), TimeSpan.Zero);
+                var logged = await ClientFor(user).PostAsJsonAsync(
                     $"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log",
-                    new
-                    {
-                        outcome = "Completed", sets = CompleteSets(session, kg: 20m, reps: 12, rir: 3),
-                        performedOn = session.GetProperty("date").GetString()
-                    });
-                if (!logged.IsSuccessStatusCode) await Task.Delay(500);
-                Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync() + await InDbAsync(async db =>
-                    JsonSerializer.Serialize(await db.ErrorReportOutbox.ToListAsync()) + JsonSerializer.Serialize(await db.ErrorTickets.ToListAsync())));
+                    new { outcome = "Completed", sets = CompleteSets(session, kg: 20m, reps: 12, rir: 3) });
+                Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync());
             }
         }
     }
