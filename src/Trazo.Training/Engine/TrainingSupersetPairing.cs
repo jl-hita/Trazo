@@ -121,4 +121,8 @@ public sealed record TrainingSupersetPair(
 /// <summary>Asks the generator for dense sessions.</summary>
 /// <param name="Supersets">False holds every superset back (recent pain); the other density rules still apply.</param>
 /// <param name="UnpairedExerciseIds">Exercises never put in a superset.</param>
-public sealed record TrainingDensityRequest(bool Supersets = true, IReadOnlyList<string>? UnpairedExerciseIds = null);
+public sealed record TrainingDensityRequest(
+    bool Supersets = true,
+    IReadOnlyList<string>? UnpairedExerciseIds = null,
+    // Advanced density may prefer an almost equally suitable pairable compound. Intermediate density must not.
+    bool PreferPairableExercises = true);
