@@ -11,6 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Trazo.Api.Security;
 using Trazo.Domain.Identity;
+using Trazo.Domain.Planning;
 using Trazo.Infrastructure.Persistence;
 using Xunit;
 
