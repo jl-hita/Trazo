@@ -48,14 +48,20 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("chest-focus", TrainingMuscleGroup.Chest)]
+    [InlineData("back-focus", TrainingMuscleGroup.Lats)]
     [InlineData("back-focus", TrainingMuscleGroup.UpperBack)]
     [InlineData("arms-shoulders-focus", TrainingMuscleGroup.Biceps)]
-    public void AFocusProgramGivesItsMuscleMoreThanThePlainSplit(string id, TrainingMuscleGroup muscle)
+    [InlineData("arms-shoulders-focus", TrainingMuscleGroup.Triceps)]
+    [InlineData("arms-shoulders-focus", TrainingMuscleGroup.Deltoids)]
+    public void AFocusProgramGivesEveryAdvertisedMuscleMoreThanThePlainSplit(string id, TrainingMuscleGroup muscle)
     {
         var focus = ProgramLibrary.Find(id)!;
         int Sets(ProgramRecipe recipe) => Generate(recipe, Gym).Sessions.Where(s => s.WeekNumber == 3)
-            .SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)).Where(e => e.StimulatedMuscles().Contains(muscle)).Sum(e => e.Sets);
-        Assert.True(Sets(focus) > Sets(focus with { Emphasised = [] }), $"{Sets(focus)} / {Sets(focus with { Emphasised = [] })}");
+            .SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson))
+            .Where(e => e.StimulatedMuscles().Contains(muscle)).Sum(e => e.Sets);
+        var focusedSets = Sets(focus);
+        var plainSets = Sets(focus with { Emphasised = [] });
+        Assert.True(focusedSets > plainSets, $"{id}/{muscle}: {focusedSets} / {plainSets}");
     }
 
     [Fact]
