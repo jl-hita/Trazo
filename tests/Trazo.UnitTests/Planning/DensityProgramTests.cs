@@ -102,8 +102,8 @@ public sealed class DensityProgramTests
         Assert.Equal(TrainingExperience.Advanced, Recipe.MinimumExperience);
         Assert.Equal(TrainingProgramSplit.FullBody, Recipe.Split);
         Assert.Equal((3, 35, 30), (Recipe.SessionsPerWeek, Recipe.SessionMinutes, Recipe.MinimumSessionMinutes));
-        Assert.Equal(new ProgramStrategy(Id, 1, 30, Density: true), Recipe.Strategy);
-        Assert.Single(ProgramLibrary.All, p => p.Density);
+        Assert.Equal(new ProgramStrategy(Id, 1, 30, Density: true, PreferPairableExercises: true), Recipe.Strategy);
+        Assert.Equal(2, ProgramLibrary.All.Count(p => p.Density));
         foreach (var level in new[] { "Beginner", "Intermediate" })
         {
             var (_, problem) = ProgramLibrary.Request(Recipe, new PlanProfileInput(
@@ -112,6 +112,40 @@ public sealed class DensityProgramTests
         }
         Assert.NotEqual(Recipe.Name, Localizer.Translate(Recipe.Name, AppLanguage.En));
         Assert.NotEqual(Recipe.Description, Localizer.Translate(Recipe.Description, AppLanguage.En));
+    }
+
+    [Fact]
+    public void IntermediateDensityDoesNotBiasCompoundExerciseSelection()
+    {
+        var recipe = ProgramLibrary.Find("intermediate-density-3")!;
+        Assert.Equal(TrainingExperience.Intermediate, recipe.MinimumExperience);
+        Assert.Equal((3, 45, 40), (recipe.SessionsPerWeek, recipe.SessionMinutes, recipe.MinimumSessionMinutes));
+        Assert.False(recipe.Strategy.UsesPairableExercisePreference);
+
+        var (input, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
+            null, null, null, null, null, null, Machines, null, null, null, null, null));
+        Assert.Null(problem);
+        var parsed = PlanProfileParser.Parse(input, Start, recipe.Strategy);
+        Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
+        var profile = parsed.Profile!;
+        var dense = MesocycleGenerator.Generate(profile, 17, Block, Catalog, techniques: TechniqueAllowance.NoPain);
+        var plain = MesocycleGenerator.Generate(profile with { Strategy = null }, 17, Block, Catalog);
+        Assert.True(dense.Succeeded, string.Join(" | ", dense.Errors));
+        Assert.True(plain.Succeeded, string.Join(" | ", plain.Errors));
+
+        // The intermediate strategy may pair compatible exercises, but must not steer compound selection toward pairable variants.
+        foreach (var (denseSession, plainSession) in dense.Sessions.Zip(plain.Sessions))
+        {
+            var denseCompounds = PrescriptionJson.Read(denseSession.PrescriptionJson)
+                .Where(e => ById[e.ExerciseId].MovementPattern != TrainingMovementPattern.Accessory)
+                .Select(e => e.ExerciseId).Order(StringComparer.Ordinal).ToArray();
+            var plainCompounds = PrescriptionJson.Read(plainSession.PrescriptionJson)
+                .Where(e => ById[e.ExerciseId].MovementPattern != TrainingMovementPattern.Accessory)
+                .Select(e => e.ExerciseId).Order(StringComparer.Ordinal).ToArray();
+            Assert.Equal(plainCompounds, denseCompounds);
+            Assert.InRange(denseSession.EstimatedDurationMinutes, 1, 45);
+        }
+        Assert.Contains(dense.Sessions, s => PrescriptionJson.Supersets(s.PrescriptionJson).Count > 0);
     }
 
     [Fact]
