@@ -171,6 +171,31 @@
             }
           </div>
 
+          <section class="training-data-zone" aria-labelledby="clear-training-data-heading">
+            <h3 id="clear-training-data-heading">{{ copy.clearTrainingData }}</h3>
+            <p class="hint">{{ copy.clearTrainingDataWarning }}</p>
+            @if (clearTrainingDataConfirming()) {
+              <trazo-form-field [label]="copy.typeEmailToConfirmTrainingData" controlId="clear-training-data-email">
+                <input type="email" [attr.aria-label]="copy.typeEmailToConfirmTrainingData"
+                  [ngModel]="trainingDataConfirm()" (ngModelChange)="trainingDataConfirm.set($event)"
+                  [placeholder]="u.email" id="clear-training-data-email" [disabled]="busy()">
+              </trazo-form-field>
+              <div class="actions">
+                <trazo-button variant="danger" type="button" (pressed)="clearTrainingData()"
+                  [disabled]="busy() || trainingDataConfirm().trim().toLowerCase() !== u.email.toLowerCase()">
+                  {{ copy.confirmClearTrainingData }}
+                </trazo-button>
+                <trazo-button variant="secondary" type="button" (pressed)="cancelClearTrainingData()" [disabled]="busy()">
+                  {{ copy.cancel }}
+                </trazo-button>
+              </div>
+            } @else {
+              <trazo-button variant="danger" type="button" (pressed)="requestClearTrainingData()" [disabled]="busy()">
+                {{ copy.clearTrainingData }}
+              </trazo-button>
+            }
+          </section>
+
           @if (!isSelf()) {
             <div class="danger-zone">
               <p class="hint">{{ copy.deleteAccount }}: {{ copy.deleteWarning }} {{ copy.confirmEmail }}</p>
