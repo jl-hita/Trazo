@@ -25,7 +25,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void ThereAreElevenProgramsWithTheirOwnIds() =>
+    public void ThereAreTwelveProgramsWithTheirOwnIds() =>
         Assert.Equal(12, ProgramLibrary.All.Select(p => p.Id).Distinct().Count());
 
     [Fact]
