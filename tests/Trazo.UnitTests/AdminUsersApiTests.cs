@@ -333,6 +333,41 @@ public sealed class AdminUsersApiTests : IDisposable
                 MacrocycleName = "Test", MacrocycleNotes = "", EngineVersion = "test",
                 CreatedAt = now, UpdatedAt = now
             });
+            var mesocycleId = Guid.NewGuid();
+            var sessionId = Guid.NewGuid();
+            var logId = Guid.NewGuid();
+            db.TrainingPlanPhases.Add(new TrainingPlanPhase
+            {
+                Id = Guid.NewGuid(), PlanId = planId, SequenceNumber = 1, Name = "Accumulation",
+                PhaseType = "accumulation", StartPeriod = 1, EndPeriod = 4, Objective = "Build volume"
+            });
+            db.TrainingMesocycles.Add(new TrainingMesocycle
+            {
+                Id = mesocycleId, PlanId = planId, Sequence = 1, PhaseSequenceNumber = 1,
+                PhaseType = "accumulation", StartWeek = 1, Weeks = 4, CreatedAt = now
+            });
+            db.PlannedSessions.Add(new PlannedSession
+            {
+                Id = sessionId, PlanId = planId, MesocycleId = mesocycleId, WeekNumber = 1, SequenceIndex = 1,
+                Title = "Push", EstimatedDurationMinutes = 60, PrescriptionJson = "{\"exercises\":[]}", UpdatedAt = now
+            });
+            db.WorkoutLogs.Add(new WorkoutLog
+            {
+                Id = logId, UserId = target.Id, PlanId = planId, PlannedSessionId = sessionId,
+                LoggedAt = now, PerformedAt = now, PerformedOn = DateOnly.FromDateTime(now.UtcDateTime),
+                TimeZoneId = "Europe/Madrid", Outcome = WorkoutOutcome.Completed,
+                NonCompletionReason = "None", Recovery = "Good"
+            });
+            db.WorkoutSetLogs.Add(new WorkoutSetLog
+            {
+                Id = Guid.NewGuid(), WorkoutLogId = logId, ExerciseId = "bench-press", SetNumber = 1,
+                WeightKg = 60m, Repetitions = 10, Completed = true
+            });
+            db.PlanAdaptations.Add(new PlanAdaptation
+            {
+                Id = Guid.NewGuid(), PlanId = planId, WorkoutLogId = logId, Kind = "load_update",
+                Explanation = "Test adaptation", AppliedAt = now
+            });
             await db.SaveChangesAsync();
         }
 
@@ -352,6 +387,9 @@ public sealed class AdminUsersApiTests : IDisposable
             Assert.Equal(now, account.HealthConsentAt);
             Assert.True(account.ResearchConsent);
             Assert.False(await db.TrainingPlans.AnyAsync(x => x.Id == planId));
+            Assert.False(await db.WorkoutLogs.AnyAsync(x => x.UserId == target.Id));
+            Assert.False(await db.WorkoutSetLogs.AnyAsync(x => x.WorkoutLogId == logId));
+            Assert.False(await db.PlanAdaptations.AnyAsync(x => x.PlanId == planId));
         }
 
         var grants = await JsonAsync(await rootClient.GetAsync($"/api/v1/admin/users/{target.Id}/premium-grants"));
