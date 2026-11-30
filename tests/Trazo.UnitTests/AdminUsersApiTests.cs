@@ -320,6 +320,7 @@ public sealed class AdminUsersApiTests : IDisposable
 
         var now = DateTimeOffset.UtcNow;
         var planId = Guid.NewGuid();
+        var logId = Guid.NewGuid();
         using (var scope = _factory.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
@@ -335,7 +336,6 @@ public sealed class AdminUsersApiTests : IDisposable
             });
             var mesocycleId = Guid.NewGuid();
             var sessionId = Guid.NewGuid();
-            var logId = Guid.NewGuid();
             db.TrainingPlanPhases.Add(new TrainingPlanPhase
             {
                 Id = Guid.NewGuid(), PlanId = planId, SequenceNumber = 1, Name = "Accumulation",
