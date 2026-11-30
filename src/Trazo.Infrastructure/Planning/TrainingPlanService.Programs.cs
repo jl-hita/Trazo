@@ -52,7 +52,7 @@ public sealed partial class TrainingPlanService
             first.Exercises.OrderBy(e => e.Order).Select(e => new ProgramSampleExercise(
                 e.ExerciseId, NameOf(e.ExerciseId, e.ExerciseNameSnapshot), e.Sets, e.MinRepetitions, e.MaxRepetitions)).ToList());
         var locked = !await subscriptions.HasPremiumAsync(userId, ct);
-        return PlanResult<ProgramSheetView>.Ok(new ProgramSheetView(ToProgramView(recipe, locked), equipment, sets, sample));
+        return PlanResult<ProgramSheetView>.Ok(new ProgramSheetView(ToProgramView(recipe, locked) with { SessionMinutes = profile.MaxSessionMinutes }, equipment, sets, sample));
     }
 
     private ProgramView ToProgramView(ProgramRecipe recipe, bool locked) => new(
