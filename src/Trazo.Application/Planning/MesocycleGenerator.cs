@@ -55,7 +55,8 @@ public static class MesocycleGenerator
         IReadOnlyList<TrainingLoadReference>? loadReferences = null,
         int rotationPosition = 0,
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? learnedTargets = null,
-        TechniqueAllowance? techniques = null)
+        TechniqueAllowance? techniques = null,
+        TrainingDensityRequest? density = null)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -83,7 +84,9 @@ public static class MesocycleGenerator
             ReturnsFromLighterBlock: !continuesPreviousBlock && slot.Sequence > 1,
             SelectionSeed: seed,
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
-            MinimumSessionDurationMinutes: profile.MinimumSessionMinutes), catalog);
+            MinimumSessionDurationMinutes: profile.MinimumSessionMinutes,
+            // Only the program of the plan makes it dense; the caller only says what pain holds back.
+            Density: profile.Dense ? density ?? new TrainingDensityRequest() : null), catalog);
         if (!result.Succeeded) return new([], result.Errors, null);
 
         // The engine returns the sessions of every period in program order. A sequence plan keeps that order and has no dates;
@@ -94,8 +97,7 @@ public static class MesocycleGenerator
                 : slot.IsPreparation ? PreparationPhase.Apply(session.Exercises, session.WeekNumber, slot.Weeks)
                 : session.Exercises
         }).ToArray();
-        var planned = phased.Select(session => new TechniqueSession(
-            session.WeekNumber, session.Exercises, session.EstimatedDurationMinutes, new Dictionary<string, string>(), [])).ToArray();
+        var planned = phased.Select(Planned).ToArray();
         // Techniques belong to training weeks: never a deload, a preparation, nor the introductory week of a new block.
         if (techniques is not null && !slot.IsDeload && !slot.IsPreparation && TechniquePlanner.Applies(profile))
         {
@@ -123,5 +125,20 @@ public static class MesocycleGenerator
                 : generated.OrderBy(session => session.Date).ThenBy(session => session.Title, StringComparer.Ordinal))
             .ToArray();
         return new(sessions, [], result.Prescription.QualityReport, result.Prescription.EngineVersion);
+    }
+
+    /// <summary>The session with the supersets the engine decided, if any, lettered in session order.</summary>
+    private static TechniqueSession Planned(TrainingSessionPrescription session)
+    {
+        var groups = new Dictionary<string, string>();
+        var supersets = new List<TrainingSupersetPrescription>();
+        foreach (var pair in session.SupersetPairs ?? [])
+        {
+            var group = ((char)('A' + supersets.Count)).ToString();
+            groups[pair.FirstExerciseId] = groups[pair.SecondExerciseId] = group;
+            var rounds = session.Exercises.Where(e => groups.GetValueOrDefault(e.ExerciseId) == group).Max(e => e.Sets);
+            supersets.Add(new(group, rounds, pair.RestBetweenSeconds, pair.RestAfterRoundSeconds, TechniqueReasons.ShortOnTime));
+        }
+        return new(session.WeekNumber, session.Exercises, session.EstimatedDurationMinutes, groups, supersets);
     }
 }

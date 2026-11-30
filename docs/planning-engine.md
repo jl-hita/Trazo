@@ -1021,3 +1021,9 @@ rules. It is not carried:
 
 Thresholds, caps and the progression rules themselves are unchanged. The generation trace stores the carried loads with each
 load reference (`earned`).
+
+## Engine 0.22.0: dense sessions
+
+A request may ask for density (`TrainingDensityRequest`); only the program `advanced-density-3` does. Supersets are then
+paired before the sets are given out (`TrainingSupersetPairing`), so the duration model counts a pair by rounds, and the
+rules are those of [programs.md](programs.md). A request without it generates exactly what 0.21.0 did.

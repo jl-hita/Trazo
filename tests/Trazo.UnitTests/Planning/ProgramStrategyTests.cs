@@ -123,6 +123,64 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
     }
 
     [ScenarioFact]
+    public async Task Every_block_of_a_dense_plan_keeps_its_supersets_rotation_and_adaptations()
+    {
+        const string density = "advanced-density-3";
+        // The small test catalog declares no techniques: the ones the real catalog admits are what makes an exercise pairable.
+        await InDbAsync(async db =>
+        {
+            var admitted = new[] { "chest-press-machine", "machine-shoulder-press", "seated-cable-row", "lat-pulldown" };
+            foreach (var item in await db.ExerciseCatalog.ToListAsync())
+                if (item.MovementPattern == "Accessory" || admitted.Contains(item.Id)) item.AllowedTechniques = ["DropSet", "MyoReps"];
+            return await db.SaveChangesAsync();
+        });
+        var user = await StartProgramAsync(density, new
+        {
+            availableEquipment = new[]
+            {
+                "barbell", "bench", "squat-rack", "dumbbell", "cable", "pull-up-bar", "chest-press-machine", "shoulder-press-machine",
+                "leg-press-machine", "leg-curl-machine", "leg-extension-machine", "calf-raise-machine"
+            }
+        });
+        var stored = ProgramStrategy.FromJson((await PlanAsync()).GenerationStrategyJson);
+        Assert.Equal(new ProgramStrategy(density, 1, 30, Density: true), stored);
+
+        await TrainAsync(user, 1, 12);
+
+        var plan = await PlanAsync();
+        var blocks = await BlocksAsync();
+        Assert.Equal(12, blocks.Sum(b => b.Weeks));
+        Assert.True(blocks.Count >= 3, $"{blocks.Count} blocks");
+        Assert.Equal(stored, ProgramStrategy.FromJson(plan.GenerationStrategyJson));
+        Assert.All(blocks, block =>
+        {
+            AssertGeneratedAs(block, density, 30);
+            Assert.True(Snapshot(block).GetProperty("strategy").GetProperty("density").GetBoolean());
+            Assert.True(Snapshot(block).GetProperty("supersets").GetProperty("allowed").GetBoolean());
+            Assert.Equal(3 * block.Weeks, block.Sessions.Count);
+            Assert.All(block.Sessions, s =>
+            {
+                Assert.InRange(s.EstimatedDurationMinutes, 1, 35);
+                Assert.NotEmpty(PrescriptionJson.Supersets(s.PrescriptionJson));
+            });
+        });
+
+        var later = blocks.Skip(1).ToList();
+        Assert.All(later, b => Assert.NotEmpty(Snapshot(b).GetProperty("inputs").GetProperty("previousBlockExerciseIds").EnumerateArray()));
+        Assert.Contains(later, b => Snapshot(b).GetProperty("inputs").GetProperty("loadReferences").GetProperty("items").GetArrayLength() > 0);
+        Assert.True(await InDbAsync(db => db.MuscleWeekObservations.AnyAsync(o => o.PlanId == plan.Id)));
+        static HashSet<string> Exercises(TrainingMesocycle b) =>
+            b.Sessions.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)).Select(e => e.ExerciseId).ToHashSet();
+        var training = blocks.Where(b => !b.IsDeload).ToList();
+        Assert.Contains(training.Skip(1), b => !Exercises(b).SetEquals(Exercises(training[0])));
+        var deload = blocks.First(b => b.IsDeload);
+        var before = blocks.Last(b => b.Sequence < deload.Sequence);
+        static double SetsPerWeek(TrainingMesocycle b) =>
+            b.Sessions.Sum(s => PrescriptionJson.Read(s.PrescriptionJson).Sum(e => e.Sets)) / (double)b.Weeks;
+        Assert.True(SetsPerWeek(deload) < SetsPerWeek(before), $"{SetsPerWeek(deload)} / {SetsPerWeek(before)}");
+    }
+
+    [ScenarioFact]
     public async Task A_sequence_program_keeps_its_strategy_and_its_rotation_from_block_to_block()
     {
         var user = await StartProgramAsync("upper-lower-5");
@@ -319,11 +377,27 @@ public sealed class ProgramStrategyUnitTests
     }
 
     [Fact]
+    public void The_fallback_without_learned_targets_keeps_a_dense_plan_dense()
+    {
+        var profile = ProfileOfProgram(ProgramLibrary.Find("advanced-density-3")!);
+        var learned = new Dictionary<TrainingMuscleGroup, decimal> { [TrainingMuscleGroup.Chest] = 9m };
+
+        var (generation, used) = TrainingPlanService.GenerateWithFallback(learned, targets => targets is null
+            ? MesocycleGenerator.Generate(profile, 7, Block, RealCatalog.Candidates())
+            : new MesocycleGeneration([], ["impossible"], null));
+
+        Assert.Null(used);
+        Assert.True(generation.Succeeded, string.Join(" | ", generation.Errors));
+        Assert.Contains(generation.Sessions, s => PrescriptionJson.Supersets(s.PrescriptionJson).Count > 0);
+    }
+
+    [Fact]
     public void A_stored_strategy_without_a_newer_rule_reads_with_that_rule_off()
     {
         var stored = ProgramStrategy.FromJson("""{"programId":"full-body-3","version":1}""")!;
 
         Assert.Equal(PlanProfileParser.MinimumSessionMinutes, stored.MinimumSessionMinutes);
+        Assert.False(stored.Density);
         Assert.Null(ProgramStrategy.FromJson(null));
     }
 

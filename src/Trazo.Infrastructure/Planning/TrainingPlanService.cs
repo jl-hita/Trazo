@@ -286,15 +286,16 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var loads = await LoadReferencesAsync(userId, ct);
         // A new plan always starts from its own baseline: nothing decided in another plan reaches its first block.
         var techniques = TechniquesFor(loads);
+        var density = DensityFor(loads);
         var generation = MesocycleGenerator.Generate(
-            profile, planSeed, firstSlot, candidates.Candidates, null, false, loads.References, techniques: techniques);
+            profile, planSeed, firstSlot, candidates.Candidates, null, false, loads.References, techniques: techniques, density: density);
         if (!generation.Succeeded)
             return PlanResult<PlanView>.Fail(PlanFailure.GenerationFailed,
                 "No se pudo generar un plan con ese perfil.", new Dictionary<string, string[]> { ["plan"] = generation.Errors.ToArray() });
         plan.EngineVersion = generation.EngineVersion;
         AddMesocycle(plan, firstSlot, generation, now, 1, MesocycleGenerationTrace.Capture(
             profile, planSeed, firstSlot, candidates.Candidates, generation, rotationPosition: 0, continuesPreviousBlock: false,
-            previousBlockExerciseIds: null, loadReferences: loads, learnedTargets: null, now, techniques));
+            previousBlockExerciseIds: null, loadReferences: loads, learnedTargets: null, now, techniques, density: density));
 
         db.TrainingPlans.Add(plan);
         try
@@ -2672,10 +2673,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // priority planner already chose, by one set at most, and only with enough evidence; without it the block is generated as before.
         var learning = await LongitudinalLearning.ProposeAsync(db, plan, slot, profile, clock.GetUtcNow(), ct);
         var techniques = TechniquesFor(loadReferences);
+        var density = DensityFor(loadReferences);
         var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, targets => MesocycleGenerator.Generate(
             profile, plan.Seed, slot, candidates, previousIds, continuesPreviousBlock: continues,
             loadReferences: loadReferences.References, rotationPosition: existingSessions, learnedTargets: targets,
-            techniques: techniques));
+            techniques: techniques, density: density));
         var decisions = learning.Decisions;
         if (usedTargets is null) decisions = [];
         if (!generation.Succeeded) return null;
@@ -2684,7 +2686,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var now = clock.GetUtcNow();
         var mesocycle = AddMesocycle(plan, slot, generation, now, firstIndex, MesocycleGenerationTrace.Capture(
             profile, plan.Seed, slot, candidates, generation, existingSessions, continues, previousIds, loadReferences, usedTargets, now, techniques,
-            await ShadowCarryAsync(plan, slot, profile, ct)));
+            await ShadowCarryAsync(plan, slot, profile, ct), density));
         // The plan is already tracked and the new block has a client-generated key: reached only through the plan's collection
         // EF would see it as an existing row (an UPDATE that affects nothing), so it is added explicitly.
         db.TrainingMesocycles.Add(mesocycle);
@@ -2758,6 +2760,13 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// </summary>
     private TechniqueAllowance? TechniquesFor(LoadReferenceSelection loads) =>
         client.Techniques && !loads.SuppressedByPain ? new TechniqueAllowance(loads.WithheldForPain) : null;
+
+    /// <summary>
+    /// What recent pain holds back in a dense program: every superset, or those of the exercises that hurt. It does not depend on
+    /// the app: supersets are how such a program fits its time.
+    /// </summary>
+    private static TrainingDensityRequest DensityFor(LoadReferenceSelection loads) =>
+        new(!loads.SuppressedByPain, loads.WithheldForPain.ToArray());
 
     /// <summary>Numbers the sessions of a block in program order (planned date, then title), continuing from <paramref name="firstIndex"/>.</summary>
     private static int NumberSessions(TrainingMesocycle mesocycle, int firstIndex)

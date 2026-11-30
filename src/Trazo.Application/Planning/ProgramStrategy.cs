@@ -13,7 +13,9 @@ namespace Trazo.Application.Planning;
 /// version of a recipe when its rules change.
 /// </remarks>
 public sealed record ProgramStrategy(
-    string ProgramId, int Version, int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes)
+    string ProgramId, int Version, int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes,
+    // Dense sessions: supersets decided before the sets are given out (see TrainingSupersetPairing).
+    bool Density = false)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 

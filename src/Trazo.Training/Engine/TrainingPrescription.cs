@@ -27,7 +27,10 @@ public sealed record TrainingSessionPrescription(
     DayOfWeek Day,
     string Title,
     int EstimatedDurationMinutes,
-    IReadOnlyList<TrainingExercisePrescription> Exercises);
+    IReadOnlyList<TrainingExercisePrescription> Exercises,
+    // The supersets of a dense session; null in every other one.
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<TrainingSupersetPair>? SupersetPairs = null);
 
 public sealed record TrainingExercisePrescription(
     string ExerciseId,

@@ -55,7 +55,7 @@ public abstract class MesocycleTraceabilityScenarios(string? postgres) : PlansAp
         Assert.Equal(CatalogFingerprint.Compute(PlanTestCatalog.Candidates()), block.CatalogFingerprint);
 
         var snapshot = Snapshot(block);
-        Assert.Equal(3, snapshot.GetProperty("schemaVersion").GetInt32());
+        Assert.Equal(4, snapshot.GetProperty("schemaVersion").GetInt32());
         // The first block has nothing to carry from.
         Assert.Equal(JsonValueKind.Null, snapshot.GetProperty("shadowCarry").ValueKind);
         var profile = snapshot.GetProperty("profile");

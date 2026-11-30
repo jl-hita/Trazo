@@ -13,10 +13,11 @@ public sealed record ProgramRecipe(
     IReadOnlyList<TrainingMuscleGroup> Emphasised,
     IReadOnlyList<TrainingMuscleGroup>? Maintained = null,
     int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes,
-    int StrategyVersion = 1)
+    int StrategyVersion = 1,
+    bool Density = false)
 {
     /// <summary>What a plan started from this recipe keeps to generate its later blocks.</summary>
-    public ProgramStrategy Strategy => new(Id, StrategyVersion, MinimumSessionMinutes);
+    public ProgramStrategy Strategy => new(Id, StrategyVersion, MinimumSessionMinutes, Density);
 
     /// <summary>The training days proposed when the user chooses none.</summary>
     public IReadOnlyList<DayOfWeek> DefaultDays => SessionsPerWeek switch
@@ -68,7 +69,10 @@ public static class ProgramLibrary
             maintained: [TrainingMuscleGroup.Chest, TrainingMuscleGroup.Lats, TrainingMuscleGroup.UpperBack,
                 TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps,
                 TrainingMuscleGroup.Quadriceps, TrainingMuscleGroup.Hamstrings, TrainingMuscleGroup.Glutes,
-                TrainingMuscleGroup.Calves])
+                TrainingMuscleGroup.Calves]),
+        Recipe("advanced-density-3", "Densidad avanzada · 3 días",
+            "Tres sesiones de cuerpo completo de 30 a 35 minutos para usuarios avanzados. Cuando el material lo permite, alterna en superseries ejercicios que no compiten entre sí, como pecho y espalda. Solo de forma ocasional añade una técnica intensiva a un aislamiento, sin llevarte al fallo absoluto. En ese tiempo no se alcanza todo el volumen de un programa largo: se priorizan las series de calidad.",
+            TrainingExperience.Advanced, TrainingProgramSplit.FullBody, 3, 35, minimumSessionMinutes: 30) with { Density = true }
     ];
 
     private static ProgramRecipe Recipe(

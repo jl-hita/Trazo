@@ -19,8 +19,9 @@ cualquier plan generado ([plan-customisation.md](plan-customisation.md)). Nivele
 | `advanced-hybrid-5` | Hipertrofia avanzada · 5 días | Avanzado | Híbrido | 5 | 75 | |
 | `express-hypertrophy-3` | Hipertrofia exprés · 3 días | Intermedio | Cuerpo completo | 3 | 25 | Bíceps, tríceps, deltoides y gemelos en mantenimiento |
 | `low-volume-2` | Bajo volumen · 2 días | Intermedio | Cuerpo completo | 2 | 45 | Todos los grupos principales en mantenimiento |
+| `advanced-density-3` | Densidad avanzada · 3 días | Avanzado | Cuerpo completo | 3 | 35 | Dosis normal, con superseries |
 
-Todos son de hipertrofia y de 12 semanas. Express permite sesiones desde 25 minutos; el resto conserva el mínimo general de 35 minutos. El reparto híbrido (torso, pierna, empuje, pierna, tirón) no se ofrece como opción
+Todos son de hipertrofia y de 12 semanas. Express permite sesiones desde 25 minutos y Densidad avanzada desde 30; el resto conserva el mínimo general de 35 minutos. El reparto híbrido (torso, pierna, empuje, pierna, tirón) no se ofrece como opción
 suelta para no mostrar un valor sin nombre en apps anteriores.
 
 
@@ -34,12 +35,47 @@ El mínimo de 25 minutos es una excepción del programa. Los planes generados no
 
 `low-volume-2` ofrece dos sesiones de cuerpo completo de 45 minutos. Todos los grupos musculares configurables reciben el objetivo reducido de mantenimiento del planificador (la mitad aproximada de la dosis predeterminada, con el suelo interno existente). Es una opción de menor volumen y frecuencia, no un protocolo HIT: no cambia la prescripción de RIR para llevar todas las series al fallo ni obliga a utilizar técnicas intensivas.
 
+## Densidad avanzada
+
+`advanced-density-3`: tres sesiones de cuerpo completo para nivel avanzado, 35 minutos por defecto y 30 como mínimo propio.
+Usa el mismo generador, asignador de volumen, catálogo y técnicas; su estrategia activa la regla `density`, que cambia solo
+esto (las cifras son **decisiones de producto**):
+
+- **Superseries decididas antes de repartir las series** (`TrainingSupersetPairing`), así el tiempo que liberan forma parte
+  del presupuesto de la sesión. En estos programas `TechniquePlanner` no añade otra.
+- **Qué se puede unir:** ejercicios en los que el catálogo admite alguna técnica; de los compuestos, solo empujes y tirones
+  de torso que admiten drop set (guiados o apoyados). Nunca sentadilla, bisagra, unilateral de pierna, press con barra ni
+  dominada.
+- **Compatibilidad:** ningún músculo cuenta media serie o más en los dos; dos compuestos solo como empuje y tirón. Orden de
+  preferencia: empuje + tirón, aislamientos antagonistas, aislamientos independientes, compuesto + aislamiento independiente.
+- **Descansos:** 15 s entre ejercicios y, tras la ronda, el descanso mayor de los dos menos 30 s (mínimo 60).
+- **Selección:** en los empujes y tirones de torso, entre candidatos casi igual de buenos se prefiere uno emparejable. Hasta
+  dos accesorios regulares (uno en un plan normal de hasta 40 min); con más, se quitan series a los compuestos. El accesorio
+  de gemelos puede tener prioridad aunque la sesión no pase de 45 min.
+- **Dolor:** los ejercicios con dolor reciente no se emparejan; con la señal que retira las cargas de referencia no hay
+  ninguna superserie en ese bloque y las sesiones se ajustan al tiempo con series normales.
+- **Técnicas:** la matriz de [prescription-techniques.md](prescription-techniques.md) sin cambios (solo aislamientos
+  admitidos, fuera de superserie, dos por sesión). Como los emparejamientos ocupan muchos aislamientos y el tiempo se llena,
+  aparecen **poco**: no se fuerzan.
+- Las superseries se generan aunque la app no declare `techniques-1` (sin ella no recibe las rondas); las técnicas, no.
+
+**Medido con el catálogo real** (semana 3, series efectivas sumadas de todos los músculos, frente al mismo perfil sin la
+regla): con máquinas guiadas, unas 96 frente a 82 a 35 minutos (+18 %) y 79 frente a 70 a 30 (+12 %). Con solo barra o
+mancuernas casi no hay empujes emparejables y la ganancia es nula.
+
+**Límites:** no alcanza la dosis de un programa largo (los objetivos avanzados son 12-20 series; aquí brazos, hombros e isquiotibiales
+quedan a menudo entre 4 y 9 y los gemelos en 0-4); el informe de calidad lo avisa. Con la zona lumbar limitada y sin
+máquina de curl femoral, los isquiotibiales pueden quedarse sin ningún ejercicio. Las dos primeras semanas del primer
+bloque quitan series y duran menos (unos 25-31 minutos). Un cambio de ejercicio hecho por el usuario conserva la superserie
+aunque el sustituto no la admitiría.
+
 ## Estrategia de generación
 
 Al empezar un programa, el plan guarda una copia de sus reglas (`ProgramStrategy`: id, versión y reglas) en
 `training_plans."GenerationStrategyJson"`. Todos sus bloques se generan con esa copia (`ProfileOf`), incluido el reintento
-sin objetivos aprendidos, y cada traza de mesociclo la registra en `strategy` (esquema 3). Hoy la única regla es la
-duración mínima de sesión, que también limita el cambio de duración del plan.
+sin objetivos aprendidos, y cada traza de mesociclo la registra en `strategy` (esquema 4, que añade `strategy.density` y, en planes densos,
+`supersets`). Hoy las reglas son la
+duración mínima de sesión, que también limita el cambio de duración del plan, y la densidad.
 
 - La copia se escribe una vez: cambiar o retirar una receta no altera los planes ya empezados.
 - Los planes manuales, los generados desde el perfil propio y los anteriores a la columna no tienen estrategia y se generan
@@ -60,7 +96,7 @@ Los programas son Premium, como todo plan generado; no cambian permisos ni suscr
 
 | Operación | Efecto |
 |---|---|
-| `GET /api/v1/plans/programs` | Los diez, traducidos; `locked` si falta Premium |
+| `GET /api/v1/plans/programs` | Los trece, traducidos; `locked` si falta Premium |
 | `POST /api/v1/plans/programs/{id}/sheet` | Ficha para el material, limitaciones y duración enviados (cuerpo como el de crear plan, todo opcional). Devuelve la duración elegida y el mínimo admitido por ese programa. No guarda nada |
 | `POST /api/v1/plans/programs/{id}` | Crea el plan (Premium). El programa fija objetivo, reparto, modo y prioridades; el usuario puede indicar nivel (igual o superior al mínimo), días (tantos como sesiones), minutos, semanas, material, limitaciones, exclusiones y fecha |
 
