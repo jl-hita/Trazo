@@ -47,7 +47,12 @@ public sealed record PlanProfile(
     TrainingReadiness Readiness = TrainingReadiness.Regular,
     /// <summary>Weeks at the start of the plan that are preparation; they are part of <see cref="TotalWeeks"/>. Zero for a regular plan.</summary>
     int PreparationWeeks = 0,
-    int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes);
+    /// <summary>The rules of the prebuilt program the plan comes from. Null for any other plan.</summary>
+    ProgramStrategy? Strategy = null)
+{
+    /// <summary>The shortest session this profile may be generated with.</summary>
+    public int MinimumSessionMinutes => Strategy?.MinimumSessionMinutes ?? PlanProfileParser.MinimumSessionMinutes;
+}
 
 public sealed record PlanProfileResult(PlanProfile? Profile, IReadOnlyDictionary<string, string[]> Errors)
 {
@@ -74,11 +79,13 @@ public static partial class PlanProfileParser
     [GeneratedRegex("^[a-z0-9][a-z0-9-]{0,99}$")]
     private static partial Regex ExerciseId();
 
-    public static PlanProfileResult Parse(PlanProfileInput input, DateOnly today, int minimumSessionMinutes = MinimumSessionMinutes)
+    /// <param name="strategy">The rules of the prebuilt program being started or previewed; never read from the client.</param>
+    public static PlanProfileResult Parse(PlanProfileInput input, DateOnly today, ProgramStrategy? strategy = null)
     {
         ArgumentNullException.ThrowIfNull(input);
+        var minimumSessionMinutes = strategy?.MinimumSessionMinutes ?? MinimumSessionMinutes;
         if (minimumSessionMinutes is < 1 or > 180)
-            throw new ArgumentOutOfRangeException(nameof(minimumSessionMinutes));
+            throw new ArgumentOutOfRangeException(nameof(strategy));
         var errors = new Dictionary<string, List<string>>();
         void Fail(string field, string message)
         {
@@ -122,12 +129,7 @@ public static partial class PlanProfileParser
 
         var minutes = input.MaxSessionMinutes ?? 60;
         if (minutes < minimumSessionMinutes || minutes > 180)
-        {
-            var message = minimumSessionMinutes == MinimumSessionMinutes
-                ? "La duración máxima de sesión debe estar entre 35 y 180 minutos."
-                : $"La duración máxima de sesión debe estar entre {minimumSessionMinutes} y 180 minutos.";
-            Fail("maxSessionMinutes", message);
-        }
+            Fail("maxSessionMinutes", SessionMinutesMessage(minimumSessionMinutes));
 
         var totalWeeks = input.TotalWeeks ?? DefaultTotalWeeks;
         if (totalWeeks is < MinimumTotalWeeks or > MaximumTotalWeeks)
@@ -193,8 +195,11 @@ public static partial class PlanProfileParser
         if (errors.Count > 0)
             return new(null, errors.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray()));
         return new(new PlanProfile(goal, experience, start, totalWeeks, days.Distinct().ToList(), minutes, equipment,
-            excluded, limitations, split, includeDeload, deloadEvery, mode, perPeriod, priorities, readiness, preparationWeeks, minimumSessionMinutes), new Dictionary<string, string[]>());
+            excluded, limitations, split, includeDeload, deloadEvery, mode, perPeriod, priorities, readiness, preparationWeeks, strategy), new Dictionary<string, string[]>());
     }
+
+    public static string SessionMinutesMessage(int minimum) =>
+        $"La duración máxima de sesión debe estar entre {minimum} y 180 minutos.";
 
     /// <summary>
     /// Validates the muscle priorities the same way the engine will read them (<see cref="TrainingMusclePriorityPlanner"/>) and

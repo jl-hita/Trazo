@@ -202,7 +202,7 @@ public static class PlansEndpoints
         var (own, problem) = ProgramLibrary.Request(recipe, request);
         if (problem is { } refused)
             return Results.ValidationProblem(new Dictionary<string, string[]> { [refused.Field] = [refused.Message] });
-        return await CreateFromAsync(own, recipe.Name, principal, plans, zones, accounts, ct, recipe.MinimumSessionMinutes);
+        return await CreateFromAsync(own, recipe.Name, principal, plans, zones, accounts, ct, recipe.Strategy);
     }
 
     private static Task<IResult> CreateAsync(
@@ -212,14 +212,14 @@ public static class PlansEndpoints
     private static async Task<IResult> CreateFromAsync(
         PlanProfileInput request, string? name, ClaimsPrincipal principal, ITrainingPlanService plans, IUserTimeZone zones,
         Trazo.Infrastructure.Accounts.IAccountService accounts, CancellationToken ct,
-        int minimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes)
+        ProgramStrategy? strategy = null)
     {
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         var sentZone = !string.IsNullOrWhiteSpace(request.TimeZone);
         if (sentZone && !UserTimeZone.TryParse(request.TimeZone, out _))
             return Results.ValidationProblem(new Dictionary<string, string[]> { ["timeZone"] = ["Usa un identificador IANA válido, por ejemplo Europe/Madrid."] });
         if (sentZone) zones.RequestOverride = request.TimeZone;
-        var parsed = PlanProfileParser.Parse(request, await plans.TodayAsync(userId, ct), minimumSessionMinutes);
+        var parsed = PlanProfileParser.Parse(request, await plans.TodayAsync(userId, ct), strategy);
         if (!parsed.Succeeded) return Results.ValidationProblem(parsed.Errors.ToDictionary(p => p.Key, p => p.Value));
         var result = await plans.CreateAsync(userId, parsed.Profile!, null, ct, name);
         if (result.Succeeded && sentZone) await accounts.SetTimeZoneAsync(userId, request.TimeZone!, ct);

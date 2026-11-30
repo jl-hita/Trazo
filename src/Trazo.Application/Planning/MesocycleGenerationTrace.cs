@@ -37,7 +37,7 @@ public sealed record GenerationTrace(
 public static class MesocycleGenerationTrace
 {
     /// <summary>Layout version of the snapshot JSON. Bump it when a field is added, removed or changes meaning.</summary>
-    public const int SnapshotSchemaVersion = 2;
+    public const int SnapshotSchemaVersion = 3;
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = false };
 
@@ -83,6 +83,12 @@ public static class MesocycleGenerationTrace
                 totalWeeks = profile.TotalWeeks
             },
             seed,
+            // The prebuilt program whose rules this block was generated with; null when the plan has none.
+            strategy = profile.Strategy is null ? null : new
+            {
+                programId = profile.Strategy.ProgramId, version = profile.Strategy.Version,
+                minimumSessionMinutes = profile.Strategy.MinimumSessionMinutes
+            },
             block = new
             {
                 sequence = slot.Sequence, phaseSequenceNumber = slot.PhaseSequenceNumber, phaseType = slot.PhaseType,

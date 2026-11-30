@@ -24,7 +24,7 @@ public sealed partial class TrainingPlanService
             return PlanResult<ProgramSheetView>.Fail(PlanFailure.SessionNotFound, ProgramLibrary.NotFound);
         // The sheet shows the program itself: at its own level, whatever the reader's.
         var (request, _) = ProgramLibrary.Request(recipe, own with { Experience = null, TrainingDays = null });
-        var parsed = PlanProfileParser.Parse(request, Today, recipe.MinimumSessionMinutes);
+        var parsed = PlanProfileParser.Parse(request, Today, recipe.Strategy);
         if (!parsed.Succeeded)
             return PlanResult<ProgramSheetView>.Fail(PlanFailure.InvalidRequest, "Revisa los datos del perfil.", parsed.Errors);
 

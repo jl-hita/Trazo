@@ -108,15 +108,20 @@ public sealed partial class TrainingPlanService
         if (plan is null) return PlanResult<PlanView>.Fail(PlanFailure.NoActivePlan, "No tienes un plan activo.");
         if (plan.Origin != TrainingPlanOrigin.Generated) return PlanResult<PlanView>.Fail(PlanFailure.NotAllowed, ManualEditorMessage);
         if (await IsLockedAsync(plan, ct)) return PlanResult<PlanView>.Fail(PlanFailure.PremiumRequired, LockedMessage);
-        if (minutes is < 35 or > 180)
-            return PlanResult<PlanView>.Fail(PlanFailure.InvalidRequest, "La duración máxima de sesión debe estar entre 35 y 180 minutos.",
-                new Dictionary<string, string[]> { ["minutes"] = ["La duración máxima de sesión debe estar entre 35 y 180 minutos."] });
+        // A program may allow sessions shorter than an ordinary plan, for its whole life.
+        var profile = ProfileOf(plan);
+        if (minutes < profile.MinimumSessionMinutes || minutes > 180)
+        {
+            var message = PlanProfileParser.SessionMinutesMessage(profile.MinimumSessionMinutes);
+            return PlanResult<PlanView>.Fail(PlanFailure.InvalidRequest, message,
+                new Dictionary<string, string[]> { ["minutes"] = [message] });
+        }
         if (plan.MaxSessionMinutes != minutes)
         {
             // The block must still be possible to generate with the new time, or the plan would stop at the next one.
             var candidates = (await LoadCandidatesAsync(ct)).Candidates;
             var slot = SlotsOf(plan).FirstOrDefault(s => plan.Mesocycles.All(m => m.Sequence != s.Sequence)) ?? SlotsOf(plan).Last();
-            var check = MesocycleGenerator.Generate(ProfileOf(plan) with { MaxSessionMinutes = minutes }, plan.Seed, slot, candidates,
+            var check = MesocycleGenerator.Generate(profile with { MaxSessionMinutes = minutes }, plan.Seed, slot, candidates,
                 await LastBlockExerciseIdsAsync(plan, ct));
             if (!check.Succeeded)
                 return PlanResult<PlanView>.Fail(PlanFailure.GenerationFailed, "No se pudo generar un plan con ese perfil.",
