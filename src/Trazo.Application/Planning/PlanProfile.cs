@@ -46,7 +46,8 @@ public sealed record PlanProfile(
     IReadOnlyDictionary<TrainingMuscleGroup, TrainingMusclePriority>? MusclePriorities = null,
     TrainingReadiness Readiness = TrainingReadiness.Regular,
     /// <summary>Weeks at the start of the plan that are preparation; they are part of <see cref="TotalWeeks"/>. Zero for a regular plan.</summary>
-    int PreparationWeeks = 0);
+    int PreparationWeeks = 0,
+    int MinimumSessionMinutes = MinimumSessionMinutes);
 
 public sealed record PlanProfileResult(PlanProfile? Profile, IReadOnlyDictionary<string, string[]> Errors)
 {
@@ -192,7 +193,7 @@ public static partial class PlanProfileParser
         if (errors.Count > 0)
             return new(null, errors.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray()));
         return new(new PlanProfile(goal, experience, start, totalWeeks, days.Distinct().ToList(), minutes, equipment,
-            excluded, limitations, split, includeDeload, deloadEvery, mode, perPeriod, priorities, readiness, preparationWeeks), new Dictionary<string, string[]>());
+            excluded, limitations, split, includeDeload, deloadEvery, mode, perPeriod, priorities, readiness, preparationWeeks, minimumSessionMinutes), new Dictionary<string, string[]>());
     }
 
     /// <summary>
