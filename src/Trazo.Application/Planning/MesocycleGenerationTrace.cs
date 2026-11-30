@@ -37,7 +37,7 @@ public sealed record GenerationTrace(
 public static class MesocycleGenerationTrace
 {
     /// <summary>Layout version of the snapshot JSON. Bump it when a field is added, removed or changes meaning.</summary>
-    public const int SnapshotSchemaVersion = 3;
+    public const int SnapshotSchemaVersion = 4;
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = false };
 
@@ -48,7 +48,7 @@ public static class MesocycleGenerationTrace
         MesocycleGeneration generation, int rotationPosition, bool continuesPreviousBlock,
         IReadOnlyList<string>? previousBlockExerciseIds, LoadReferenceSelection loadReferences,
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? learnedTargets, DateTimeOffset now, TechniqueAllowance? techniques = null,
-        ShadowCarry? shadowCarry = null)
+        ShadowCarry? shadowCarry = null, TrainingDensityRequest? density = null)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -87,7 +87,13 @@ public static class MesocycleGenerationTrace
             strategy = profile.Strategy is null ? null : new
             {
                 programId = profile.Strategy.ProgramId, version = profile.Strategy.Version,
-                minimumSessionMinutes = profile.Strategy.MinimumSessionMinutes
+                minimumSessionMinutes = profile.Strategy.MinimumSessionMinutes, density = profile.Strategy.Density
+            },
+            // Dense programs only: whether supersets were held back and the exercises kept out of them for pain.
+            supersets = !profile.Dense ? null : new
+            {
+                allowed = density?.Supersets ?? true,
+                unpairedExercises = (density?.UnpairedExerciseIds ?? []).Order(StringComparer.Ordinal).ToArray()
             },
             block = new
             {

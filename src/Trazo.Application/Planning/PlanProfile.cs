@@ -52,6 +52,9 @@ public sealed record PlanProfile(
 {
     /// <summary>The shortest session this profile may be generated with.</summary>
     public int MinimumSessionMinutes => Strategy?.MinimumSessionMinutes ?? PlanProfileParser.MinimumSessionMinutes;
+
+    /// <summary>Whether the program of the plan asks for dense sessions.</summary>
+    public bool Dense => Strategy?.Density == true;
 }
 
 public sealed record PlanProfileResult(PlanProfile? Profile, IReadOnlyDictionary<string, string[]> Errors)

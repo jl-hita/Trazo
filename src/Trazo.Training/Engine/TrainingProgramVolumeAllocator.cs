@@ -121,8 +121,7 @@ public static class TrainingProgramVolumeAllocator
                         var exercise = session.Exercises[exerciseIndex];
                         if (exercise.Sets >= MaximumSetsFor(exercise, goal, accessoryExerciseIds is not null))
                             continue;
-                        var addedDuration = AdditionalSetSeconds(exercise);
-                        if (duration + addedDuration > maximumSessionDurationMinutes * 60m ||
+                        if (duration + AdditionalSetSeconds(session, exercise) > maximumSessionDurationMinutes * 60m ||
                             ExceedsSessionDose(session, exercise))
                             continue;
 
@@ -183,7 +182,7 @@ public static class TrainingProgramVolumeAllocator
                             var exercise = session.Exercises[exerciseIndex];
                             if (accessoryExerciseIds.Contains(exercise.ExerciseId) ||
                                 exercise.Sets >= MaximumSetsFor(exercise, goal, true) ||
-                                duration + AdditionalSetSeconds(exercise) > limit ||
+                                duration + AdditionalSetSeconds(session, exercise) > limit ||
                                 ExceedsSessionDose(session, exercise))
                                 continue;
                             var tracked = exercise.StimulatedMuscles()
@@ -567,11 +566,26 @@ public static class TrainingProgramVolumeAllocator
             seconds += Math.Max(0, exercise.Sets - 1) * exercise.RestSeconds;
             seconds += TransitionSecondsPerExercise;
         }
+        // In a superset the rests are those of the round, not those between the sets of each exercise.
+        foreach (var pair in session.SupersetPairs ?? [])
+        {
+            var members = session.Exercises
+                .Where(e => e.ExerciseId == pair.FirstExerciseId || e.ExerciseId == pair.SecondExerciseId).ToArray();
+            if (members.Length != 2) continue;
+            seconds -= members.Sum(e => Math.Max(0, e.Sets - 1) * e.RestSeconds);
+            seconds += members.Max(e => e.Sets) * (pair.RestBetweenSeconds + pair.RestAfterRoundSeconds);
+        }
         return seconds;
     }
 
-    private static decimal AdditionalSetSeconds(TrainingExercisePrescription exercise) =>
-        ((exercise.MinRepetitions + exercise.MaxRepetitions) / 2m) * SecondsPerRepEstimate + exercise.RestSeconds;
+    /// <summary>What one more set of the exercise adds to the session: its work and rest, or its share of a superset round.</summary>
+    private static decimal AdditionalSetSeconds(TrainingSessionPrescription session, TrainingExercisePrescription exercise) =>
+        session.SupersetPairs is not { Count: > 0 }
+            ? ((exercise.MinRepetitions + exercise.MaxRepetitions) / 2m) * SecondsPerRepEstimate + exercise.RestSeconds
+            : EstimateDuration(session with
+            {
+                Exercises = session.Exercises.Select(e => e.Order == exercise.Order ? e with { Sets = e.Sets + 1 } : e).ToArray()
+            }) - EstimateDuration(session);
 
     private static string AppendAllocationRationale(string rationale)
     {

@@ -64,8 +64,10 @@ public static class TechniquePlanner
 
         var context = new Context(profile, catalog, allowance, loweredMuscles ?? []);
         var sessions = week.ToArray();
-        for (var index = 0; index < sessions.Length; index++)
-            sessions[index] = context.Superset(sessions, index);
+        // A dense program already has its supersets from the engine, decided together with the sets.
+        if (!profile.Dense)
+            for (var index = 0; index < sessions.Length; index++)
+                sessions[index] = context.Superset(sessions, index);
         var used = new HashSet<TrainingMuscleGroup>();
         // Emphasised muscles choose first, across the whole week; time-saving takes what is left.
         foreach (var reason in new[] { TechniqueReasons.PriorityMuscle, TechniqueReasons.ShortOnTime })

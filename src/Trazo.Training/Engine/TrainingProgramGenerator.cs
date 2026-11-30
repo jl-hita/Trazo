@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.21.0";
+    public const string EngineVersion = "0.22.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -102,6 +102,7 @@ public static class TrainingProgramGenerator
         }
 
         var sessionPatterns = PlanSessionPatterns(unit.Templates, request, Compatible);
+        var supersetPairs = SupersetPairing(request, catalog);
         var sessions = new List<TrainingSessionPrescription>();
         // The sessions of ONE unit (a week of a calendar plan, one pass through the cycle of a sequence plan) are chosen here. Their
         // selection does not depend on the week: it is stable across weeks to support measurable progression, and variety is managed
@@ -193,6 +194,15 @@ public static class TrainingProgramGenerator
                     if (heavy.Length > 0) compatibleCandidates = heavy;
                 }
 
+                // A dense session prefers, among the exercises about as good as the best one, those it can alternate.
+                if (request.Density is { Supersets: true })
+                {
+                    var best = compatibleCandidates.Max(Score);
+                    var pairable = compatibleCandidates
+                        .Where(x => best - Score(x) <= PoolPriorityWindow && TrainingSupersetPairing.IsEligible(x)).ToArray();
+                    if (pairable.Length > 0) compatibleCandidates = pairable;
+                }
+
                 // Strength progresses by adding load to the same lifts, so its selection depends only on the
                 // profile and the plan seed: every block of the plan trains the same exercises on the same days.
                 // The other goals rotate among the few best exercises from block to block.
@@ -266,7 +276,7 @@ public static class TrainingProgramGenerator
             AddOptionalAccessoryExercises(
                 request, catalog, equipment, excluded, sessions,
                 prescriptions, week, unit.Days[dayIndex], sessionTemplate.Title, unit.SessionsPerPeriod, unit.WeeksPerUnit,
-                isLastSessionOfUnit: dayIndex > 0 && dayIndex == unit.Templates.Count - 1);
+                isLastSessionOfUnit: dayIndex > 0 && dayIndex == unit.Templates.Count - 1, supersetPairs);
 
             // Final duration is calculated after weekly sets have been allocated.
             sessions.Add(new TrainingSessionPrescription(
@@ -274,7 +284,8 @@ public static class TrainingProgramGenerator
                 unit.Days[dayIndex],
                 sessionTemplate.Title,
                 WarmupAndTransitionsMinutes,
-                prescriptions));
+                prescriptions,
+                supersetPairs?.Invoke(prescriptions)));
         }
 
         // Accessory and core exercises: the allocator gives weekly volume to the compound lifts before them.
@@ -300,11 +311,11 @@ public static class TrainingProgramGenerator
         // exercise order; sorting earlier would silently move sets between exercises even though
         // the orderer itself only changes Order. Apply presentation/fatigue-aware ordering only
         // after weekly set allocation is complete.
-        var orderedAllocatedSessions = allocatedSessions.Select(session => session with
+        var orderedAllocatedSessions = allocatedSessions.Select(session => TrainingSupersetPairing.PlaceTogether(session with
         {
             Exercises = TrainingSessionExerciseOrderer.Reorder(
                 session.Exercises, catalog, request.MuscleVolumeTargets)
-        }).ToArray();
+        })).ToArray();
         var sessionsWithWarmups = ApplyLoadReferences(
             AddWarmupGuidance(orderedAllocatedSessions), request.LoadReferences, useEarnedLoads: !request.IsDeload);
         var prescribedSessions = request.IsDeload
@@ -312,6 +323,12 @@ public static class TrainingProgramGenerator
             : request.Goal is TrainingGoal.Hypertrophy or TrainingGoal.Strength
                 ? ApplyHypertrophyRamp(sessionsWithWarmups, request, catalog)
                 : ApplyIntraBlockProgression(sessionsWithWarmups, request.DurationWeeks, request.ContinuesPreviousBlock);
+        // A dense session says how long it really is after the ramp or the deload changed its sets.
+        if (request.Density is not null)
+            prescribedSessions = prescribedSessions.Select(session => session with
+            {
+                EstimatedDurationMinutes = (int)Math.Ceiling(TrainingProgramVolumeAllocator.EstimateDurationSeconds(session) / 60m)
+            }).ToArray();
         var plan = new TrainingProgramPrescription(
             EngineVersion,
             request.Goal.ToString(),
@@ -948,7 +965,8 @@ public static class TrainingProgramGenerator
         string title,
         int daysPerWeek,
         decimal weeksPerUnit,
-        bool isLastSessionOfUnit = false)
+        bool isLastSessionOfUnit = false,
+        Func<IReadOnlyList<TrainingExercisePrescription>, IReadOnlyList<TrainingSupersetPair>>? supersetPairs = null)
     {
         // The deficit of a unit is judged against its share of the weekly targets (the whole week for a calendar plan).
         var targets = TrainingProgramVolumeAllocator.GetWeeklyTargets(
@@ -960,7 +978,12 @@ public static class TrainingProgramGenerator
         // Short sessions must protect time for the core movement patterns. Accessory slots
         // scale with the available duration instead of being appended in the same quantity
         // to a 35-minute session and a 90-minute session.
-        var slots = request.MaximumSessionDurationMinutes <= 40
+        // A dense session finds room for one more by alternating exercises; more would take the time from the sets of the
+        // compound lifts. The duration check still protects its limit.
+        var dense = request.Density is not null;
+        var slots = dense
+            ? DenseAccessorySlots
+            : request.MaximumSessionDurationMinutes <= 40
             ? 1
             : request.MaximumSessionDurationMinutes <= 65
                 ? 2
@@ -1079,7 +1102,7 @@ public static class TrainingProgramGenerator
             var prioritizeCalfAccessory =
                 request.Goal == TrainingGoal.Hypertrophy && !hasDirectCalfAccessory &&
                 targets.ContainsKey(TrainingMuscleGroup.Calves) &&
-                request.MaximumSessionDurationMinutes > 45 &&
+                (dense || request.MaximumSessionDurationMinutes > 45) &&
                 (allowedMuscles is null || allowedMuscles.Contains(TrainingMuscleGroup.Calves));
             var prioritizeLatAccessory =
                 !hasDirectLatAccessory &&
@@ -1236,6 +1259,8 @@ public static class TrainingProgramGenerator
                     title,
                     WarmupAndTransitionsMinutes,
                     currentExercises.Append(prescription).ToArray());
+                if (supersetPairs is not null)
+                    durationSession = durationSession with { SupersetPairs = supersetPairs(durationSession.Exercises) };
                 if (TrainingProgramVolumeAllocator.EstimateDurationSeconds(durationSession) >
                     request.MaximumSessionDurationMinutes * 60m)
                     continue;
@@ -1261,6 +1286,17 @@ public static class TrainingProgramGenerator
     private const int DirectArmSets = 2;
     private const int MaximumWeeklyHamstringAccessories = 2;
     private const int ShortSessionMinutes = 45;
+    private const int DenseAccessorySlots = 2;
+
+    private static Func<IReadOnlyList<TrainingExercisePrescription>, IReadOnlyList<TrainingSupersetPair>>? SupersetPairing(
+        TrainingProgramGenerationRequest request, IReadOnlyCollection<TrainingExerciseCandidate> catalog)
+    {
+        if (request.Density is not { Supersets: true } density) return null;
+        var candidates = catalog.GroupBy(x => x.ExerciseId, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
+        var unpaired = (density.UnpairedExerciseIds ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return exercises => TrainingSupersetPairing.Pair(exercises, candidates, unpaired);
+    }
 
     private static DirectIsolationGap GetDirectIsolationGap(TrainingExerciseCandidate candidate)
     {
@@ -1435,7 +1471,9 @@ public sealed record TrainingProgramGenerationRequest(
     // TrainingDays is ignored. Null for a calendar plan.
     TrainingSessionSequence? Sequence = null,
     // The engine can generate short sessions, but ordinary profiles keep the 35-minute policy; only an explicit program opts into less.
-    int MinimumSessionDurationMinutes = 35);
+    int MinimumSessionDurationMinutes = 35,
+    // Dense sessions (see TrainingSupersetPairing). Null generates as always.
+    TrainingDensityRequest? Density = null);
 
 public sealed record TrainingExerciseCandidate(
     string ExerciseId,

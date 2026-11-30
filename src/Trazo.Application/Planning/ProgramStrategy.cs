@@ -13,7 +13,11 @@ namespace Trazo.Application.Planning;
 /// version of a recipe when its rules change.
 /// </remarks>
 public sealed record ProgramStrategy(
-    string ProgramId, int Version, int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes)
+    string ProgramId, int Version, int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes,
+    // Dense sessions: supersets decided before the sets are given out (see TrainingSupersetPairing). Not written when off, so a
+    // strategy without the rule reads exactly as it was stored before the rule existed.
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    bool Density = false)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 

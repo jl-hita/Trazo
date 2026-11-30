@@ -9,7 +9,7 @@ using Xunit.Abstractions;
 
 namespace Trazo.UnitTests.Planning;
 
-/// <summary>The ten programs over the real catalog: every one generates with a full gym, stays in its time and does what it says.</summary>
+/// <summary>The programs over the real catalog: every one generates with a full gym, stays in its time and does what it says.</summary>
 public sealed class ProgramLibraryTests(ITestOutputHelper output)
 {
     private static readonly string[] Gym = ["barbell", "bench", "squat-rack", "dumbbell", "cable", "machine", "pull-up-bar"];
@@ -25,8 +25,8 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void ThereAreTwelveProgramsWithTheirOwnIds() =>
-        Assert.Equal(12, ProgramLibrary.All.Select(p => p.Id).Distinct().Count());
+    public void ThereAreThirteenProgramsWithTheirOwnIds() =>
+        Assert.Equal(13, ProgramLibrary.All.Select(p => p.Id).Distinct().Count());
 
     [Fact]
     public void EveryProgramGenerates_InItsTime_WithItsSessions()
@@ -135,6 +135,17 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
             Assert.NotEqual(recipe.Description, Localizer.Translate(recipe.Description, AppLanguage.En));
         }
     }
+
+    [Fact]
+    public void NoProgramFallsBackToEnglishInAnyOtherLanguage()
+    {
+        var texts = ProgramLibrary.All.SelectMany(recipe => new[] { recipe.Name, recipe.Description })
+            .Concat(ProgramLibrary.All.Select(recipe => PlanProfileParser.SessionMinutesMessage(recipe.MinimumSessionMinutes)))
+            .Distinct().ToList();
+        foreach (var language in Enum.GetValues<AppLanguage>().Where(l => l is not (AppLanguage.Es or AppLanguage.En)))
+            Assert.All(texts, text => Assert.True(
+                Localizer.Translate(text, language) != Localizer.Translate(text, AppLanguage.En), $"{language}: {text}"));
+    }
 }
 
 public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
@@ -186,7 +197,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
     {
         var client = ClientFor(await AddUserAsync("program@example.com"));
         var list = await JsonAsync(await client.GetAsync("/api/v1/plans/programs"));
-        Assert.Equal(12, list.GetArrayLength());
+        Assert.Equal(13, list.GetArrayLength());
 
         var sheetResponse = await client.PostAsJsonAsync("/api/v1/plans/programs/full-body-3/sheet", new { });
         Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());
