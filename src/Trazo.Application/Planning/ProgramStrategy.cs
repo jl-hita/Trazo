@@ -22,6 +22,7 @@ public sealed record ProgramStrategy(
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     bool? PreferPairableExercises = null)
 {
+    [System.Text.Json.Serialization.JsonIgnore]
     public bool UsesPairableExercisePreference => PreferPairableExercises ??
         string.Equals(ProgramId, "advanced-density-3", StringComparison.OrdinalIgnoreCase);
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
