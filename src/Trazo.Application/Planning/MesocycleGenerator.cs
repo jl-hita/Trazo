@@ -86,7 +86,7 @@ public static class MesocycleGenerator
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
             MinimumSessionDurationMinutes: profile.MinimumSessionMinutes,
             // Only the program of the plan makes it dense; the caller only says what pain holds back.
-            Density: profile.Dense ? density ?? new TrainingDensityRequest(PreferPairableExercises: profile.DensityPreferPairableExercises) : null), catalog);
+            Density: profile.Dense ? (density ?? new TrainingDensityRequest()) with { PreferPairableExercises = profile.DensityPreferPairableExercises } : null), catalog);
         if (!result.Succeeded) return new([], result.Errors, null);
 
         // The engine returns the sessions of every period in program order. A sequence plan keeps that order and has no dates;
