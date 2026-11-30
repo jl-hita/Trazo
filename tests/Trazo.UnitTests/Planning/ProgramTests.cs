@@ -25,7 +25,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void ThereAreTenProgramsWithTheirOwnIds() =>
+    public void ThereAreElevenProgramsWithTheirOwnIds() =>
         Assert.Equal(11, ProgramLibrary.All.Select(p => p.Id).Distinct().Count());
 
     [Fact]
@@ -75,9 +75,10 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30), recipe.MinimumSessionMinutes);
         Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
         Assert.Equal(25, parsed.Profile!.MaxSessionMinutes);
+        var priorities = parsed.Profile.MusclePriorities!;
         foreach (var muscle in new[] { TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Triceps, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Calves })
-            Assert.Equal(TrainingMusclePriority.Maintain, parsed.Profile.MusclePriorities![muscle]);
-        Assert.DoesNotContain(TrainingMuscleGroup.Chest, parsed.Profile.MusclePriorities.Keys);
+            Assert.Equal(TrainingMusclePriority.Maintain, priorities[muscle]);
+        Assert.DoesNotContain(TrainingMuscleGroup.Chest, priorities.Keys);
 
         var ordinary = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 30));
         Assert.False(ordinary.Succeeded);
