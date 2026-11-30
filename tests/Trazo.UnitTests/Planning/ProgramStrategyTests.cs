@@ -398,6 +398,7 @@ public sealed class ProgramStrategyUnitTests
 
         Assert.Equal(PlanProfileParser.MinimumSessionMinutes, stored.MinimumSessionMinutes);
         Assert.False(stored.Density);
+        Assert.Equal("""{"programId":"full-body-3","version":1,"minimumSessionMinutes":35}""", stored.ToJson());
         Assert.Null(ProgramStrategy.FromJson(null));
     }
 

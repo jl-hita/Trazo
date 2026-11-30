@@ -879,7 +879,7 @@ internal static class EnglishCatalog
         ("La duración máxima de sesión debe estar entre 30 y 180 minutos.",
          "The maximum session length must be between 30 and 180 minutes."),
         ("Densidad avanzada · 3 días",
-         "Advanced density \u00b7 3 days"),
+         "Advanced density · 3 days"),
         ("Tres sesiones de cuerpo completo de 30 a 35 minutos para usuarios avanzados. Cuando el material lo permite, alterna en superseries ejercicios que no compiten entre sí, como pecho y espalda. Solo de forma ocasional añade una técnica intensiva a un aislamiento, sin llevarte al fallo absoluto. En ese tiempo no se alcanza todo el volumen de un programa largo: se priorizan las series de calidad.",
          "Three full-body sessions of 30 to 35 minutes for advanced lifters. When the equipment allows it, exercises that do not compete with each other, such as chest and back, are alternated in supersets. Only occasionally does an isolation exercise get an intensity technique, never to absolute failure. That time does not reach all the volume of a longer program: quality sets come first."),
     ];
