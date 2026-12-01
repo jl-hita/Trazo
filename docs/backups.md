@@ -65,6 +65,13 @@ Prueba mensual recomendada, en una base de prueba (no toca producción):
 sudo trazo-restore --identity ./trazo-backup.key --from-drive latest
 ```
 
+Ensayo completo (restaura la última copia en la base de prueba, la compara con la viva, comprueba las claves de Data Protection y mide el tiempo; no toca producción y borra todo al terminar, incluida la clave privada que se le pasa):
+
+```bash
+scp trazo-backup.key joso@servidor:/dev/shm/trazo-backup.key      # tmpfs: no toca disco
+ssh -t joso@servidor 'sudo bash ~/trazo-repo/deploy/scripts/rehearse-trazo-restore.sh /dev/shm/trazo-backup.key'
+```
+
 Desastre real en un servidor nuevo (tras `bootstrap-trazo-server.sh` y crear el rol `trazo_app`, con el servicio parado):
 
 ```bash
