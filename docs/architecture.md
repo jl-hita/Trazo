@@ -34,7 +34,7 @@ Important operational details:
 - Back up the database before deploying schema-changing releases.
 - For multiple API instances, run migrations as a single deployment step or use a deployment lock; do not let several instances race to migrate concurrently.
 
-The initial DbContext is intentionally empty, so there are no application tables until the first domain migrations are added. The automatic migration mechanism is already wired.
+The DbContext is no longer an empty scaffold: the repository contains the application's EF Core migrations for identity, catalogue, planning, subscriptions, promotions, referrals, diagnostics and related features. On a new database, startup applies the complete migration chain; on an existing database, it applies only migrations not yet recorded in EF Core's migration history. The authoritative schema history is the set of migrations under `src/Trazo.Infrastructure/Persistence/Migrations`, not a hand-maintained table list.
 
 ## Health endpoints
 

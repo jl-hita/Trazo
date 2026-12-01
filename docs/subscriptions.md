@@ -1,8 +1,8 @@
 # Subscriptions (Google Play Billing)
 
-TRAZO is paid, with a free trial of about 14 days configured as an offer on the base plan in Google Play.
-Payments are handled **only by Google Play Billing**. The backend is the source of truth for access: the
-Android app never decides on its own whether the user has paid.
+TRAZO supports free manual training plans and optional Premium access. Google Play Billing is integrated for store purchases, but subscription enforcement is **off by default**; while it remains off, authenticated users are not required to purchase a subscription. The backend is the source of truth for access: the Android app never decides on its own whether the user has paid.
+
+Do not confuse the two independent trial mechanisms: the account welcome grant is promotional Premium time (enabled by default, currently 30 days), while any free-trial offer on a Google Play base plan is configured separately in Play Console. This document does not assume a fixed Play offer duration.
 
 ## Flow
 
@@ -65,20 +65,9 @@ token); the API reports the one that grants access.
 var plans = app.MapGroup("/api/v1/plans").RequireActiveSubscription();
 ```
 
-> **Plans are not gated as a group.** Free users can use manual plans; only creating a generated plan carries
-> `RequireActiveSubscription()`. Whether a plan can be used depends on its `origin` (`Manual` | `Generated`): a generated
-> plan without Premium is read-only (`locked` on the week, `402 premium_required` on log, swap and alternatives), and
-> automatic adaptation is only applied with Premium (`adaptation.locked`). Administrators always count as Premium.
+> **Plans are not gated as a group.** The API applies subscription checks to selected generated-plan operations. Manual plans are free to create and edit. A generated plan without Premium is read-only: the week response marks it `locked`, and Premium-only operations such as logging/adaptation, substitutions and generated-plan changes can return `402 premium_required`. Automatic adaptation is not applied without Premium (`adaptation.locked`). Administrators bypass the subscription requirement.
 
-It answers `401` without a user, `402 { "error": "subscription_required" }` without access, and lets
-`admin` and `superadmin` through. Administrators therefore reach the planning-preview endpoints under
-`/api/v1/admin/...` as before.
-
-**Which endpoints to protect.** Nothing existing is closed: the exercise catalog
-(`/api/v1/exercises/...`) is public today and the code does not mark it as paid content. The endpoints that
-should use the filter are the future planning ones (plan/mesocycle generation and the current week), serving only
-the current week/mesocycle so the value cannot be downloaded in bulk by a lapsed subscriber. Whether the
-catalogue itself becomes paid is a product decision to take when the app consumes it.
+The endpoint filter answers `401` without a user, `402 subscription_required` without access, and lets `admin` and `superadmin` through. The filter is attached only where required; do not infer that every route in `/api/v1/plans` is gated. The exercise catalogue (`/api/v1/exercises/...`) is not subscription-gated by this mechanism.
 
 ## Configuration
 
