@@ -15,9 +15,7 @@ En el servidor compartido `weirdfish`:
 | Nginx | TCP 80 y 443 | Entrada pública y proxy inverso |
 | PostgreSQL | Local/privado | Bases de datos separadas |
 
-Hostname público previsto: `trazostrength.duckdns.org`. Es una elección pendiente de reservar y configurar; esta documentación no presupone que el registro DNS exista todavía.
-
-La idea es que Nginx atienda `https://trazostrength.duckdns.org` y reenvíe al API en `http://127.0.0.1:5001`. El puerto 5001 no se abre en el router. En el NAT solo se reenvían TCP 80 y 443 al servidor. DietoExpress conserva su hostname y upstream actuales.
+Hostname público de TRAZO: `trazostrength.duckdns.org`. El despliegue actual sirve la administración Angular y las rutas públicas bajo ese mismo origen; Nginx reenvía las rutas de API al upstream `http://127.0.0.1:5001` y sirve el frontend desde `/var/www/trazo` (enlace a la release activa). El puerto 5001 no se abre en el router. En el NAT solo se reenvían TCP 80 y 443 al servidor. DietoExpress conserva su hostname y upstream actuales.
 
 ## 2. Requisitos previos
 
@@ -198,13 +196,13 @@ journalctl -u trazo -f
 
 ## 5. Nginx, DNS y NAT
 
-Cuando hayas reservado el hostname y apuntado DuckDNS a la IP pública:
+El servidor ya tiene el hostname `trazostrength.duckdns.org` y el virtual host Nginx correspondiente. Para instalar o actualizar la configuración mantenida en el repositorio, ejecuta desde la raíz:
 
-1. Reenvía en el router únicamente TCP 80 y TCP 443 hacia el servidor.
-2. Emite un certificado TLS para `trazostrength.duckdns.org`.
-3. Crea un virtual host Nginx para ese hostname y reenvía al upstream `http://127.0.0.1:5001`.
-4. Conserva los encabezados `Host`, `X-Real-IP`, `X-Forwarded-For` y `X-Forwarded-Proto`.
-5. Comprueba que el API solo escucha en loopback y que el puerto 5001 no está publicado en el router.
+```bash
+sudo bash deploy/scripts/install-trazo-nginx.sh
+```
+
+La configuración versionada está en `deploy/nginx/trazo-site.conf` (incluida por el virtual host del servidor). Sirve Angular desde `/var/www/trazo`, aplica fallback SPA a `index.html` y reenvía `/api/`, health checks y rutas públicas específicas a `127.0.0.1:5001`. Conserva los encabezados `Host`, `X-Real-IP`, `X-Forwarded-For` y `X-Forwarded-Proto`. Comprueba que el API solo escucha en loopback y que el puerto 5001 no está publicado en el router.
 
 La API ya procesa encabezados forwarded de un proxy local y aplica HTTPS redirection fuera de Development. No habilites el puerto 5001 en Internet ni configures Kestrel en `0.0.0.0` para este diseño.
 
@@ -255,7 +253,7 @@ cd admin/Trazo.Admin.Web
 npm run build
 ```
 
-La salida se genera en `dist/trazo-admin-web`. Puede servirse como contenido estático mediante Nginx con fallback de rutas SPA a `index.html` y `location /api` apuntando a la API (mismo origen). Si el panel se publica en otro hostname o puerto, añade ese origen exacto a `Cors__AllowedOrigins` y cambia las rutas relativas por una URL base. **Nota:** la configuración Nginx actual (`deploy/nginx/trazo.conf`) solo hace proxy a la API y no publica el build de Angular; hasta que se añada, usa el túnel SSH descrito arriba.
+El workflow de despliegue ejecuta `npm ci` y `npm run build`, comprueba `dist/trazo-admin-web/browser/index.html` y copia ese contenido a `/tmp/trazo-frontend`. El script de despliegue atómico lo incorpora a la release activa, que Nginx sirve desde `/var/www/trazo`. Para desarrollo local, el proxy de `ng serve` sigue reenviando `/api` y `/health` a la API local; no necesitas publicar Angular por separado.
 
 ## 8. Importación privada desde DietoExpress
 
@@ -297,7 +295,7 @@ Si pruebas flujos de correo, añade las variables SMTP de la sección 3. En desa
 - [ ] OAuth Web y Android configurados con las huellas correctas.
 - [ ] Si se usó `BootstrapAdmin__*` en lugar del asistente, esas variables se eliminaron tras la primera creación.
 - [ ] API escuchando solo en `127.0.0.1:5001`.
-- [ ] Nginx proxy a 5001; NAT limitado a 80/443.
+- [ ] Nginx sirve Angular desde la release activa y reenvía API/health a 5001; NAT limitado a 80/443.
 - [ ] Health y readiness correctos desde localhost y desde HTTPS público.
 - [ ] Copias de seguridad de PostgreSQL y Data Protection probadas.
 - [ ] Importación RepDB aplazada hasta verificar la licencia.
