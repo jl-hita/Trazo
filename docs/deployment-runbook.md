@@ -37,14 +37,14 @@ Crea el usuario `trazo`, `/opt/trazo`, `/var/lib/trazo/data-protection-keys`, `/
 Después edita `/etc/trazo/trazo.env` solo para la contraseña de BD. Google, SMTP y la cuenta superadmin se configuran desde el asistente de primer arranque del frontend (ver `docs/configuration-and-deployment.md`, sección 3.1): complétalo **inmediatamente** tras el primer despliegue, porque quien llegue primero a la URL pública se queda con la instalación.
 
 ### 5. Runner de GitHub Actions
-Es un runner **por repositorio**: el de DietoExpress no sirve para TRAZO. Instala otro, en su propio directorio y con su propio servicio, como `joso`:
+Es un runner **por repositorio**: el de DietoExpress no sirve para TRAZO. Instala otro, en su propio directorio y con su propio servicio, como el usuario sin privilegios `trazo-runner` (lo crea `provision-trazo-deploy.sh`; no pertenece a `wheel` ni tiene sudo general):
 
 1. GitHub → `jl-hita/Trazo` → Settings → Actions → Runners → **New self-hosted runner** → Linux x64. GitHub muestra los comandos y el token de registro (caduca en 1 hora).
 2. ```bash
-   sudo install -d -o joso -g joso /opt/actions-runner-trazo && cd /opt/actions-runner-trazo   # en /opt, no en /home: con SELinux Enforcing systemd no ejecuta runsvc.sh desde user_home_t
+   sudo install -d -o trazo-runner -g trazo-runner /opt/actions-runner-trazo && cd /opt/actions-runner-trazo   # en /opt, no en /home: con SELinux Enforcing systemd no ejecuta runsvc.sh desde user_home_t
    # descargar y extraer según las instrucciones de GitHub, luego:
    ./config.sh --url https://github.com/jl-hita/Trazo --token <TOKEN> --name weirdfish-trazo
-   sudo ./svc.sh install joso && sudo ./svc.sh start
+   sudo ./svc.sh install trazo-runner && sudo ./svc.sh start
    ```
    Las etiquetas por defecto (`self-hosted`, `Linux`, `X64`) coinciden con el workflow.
 
@@ -105,7 +105,8 @@ Se conservan las 5 últimas releases. El rollback revierte el código, **no** el
 Backups diarios cifrados de la BD y los secretos a Google Drive, y cómo restaurarlos: [docs/backups.md](backups.md).
 
 ## Seguridad del diseño
-- El runner (`joso`) no escribe en `/opt/trazo`; solo puede invocar `trazo-deploy` con un SHA validado.
+- El runner (`trazo-runner`) no escribe en `/opt/trazo`; solo puede invocar `trazo-deploy` con un SHA validado, y no comparte usuario con ninguna persona.
+- Un runner que ya corra como `joso` se traslada con `sudo bash deploy/scripts/migrate-trazo-runner.sh` (con el repositorio actualizado y sin despliegues en curso); después, retirar `joso` de `trazo-deploy-atomic.sh` y `trazo-deploy-root.sh`.
 - El servicio corre como `trazo`, sin shell, con `ProtectSystem=strict` y escritura solo en `/var/lib/trazo`.
 - Los secretos viven únicamente en `/etc/trazo/trazo.env` (0640 root:trazo); nada en el repositorio ni en el runner.
 - Kestrel escucha solo en `127.0.0.1:5001`; Nginx es la única entrada pública.

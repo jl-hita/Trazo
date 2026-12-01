@@ -10,6 +10,14 @@ set -Eeuo pipefail
 SOURCE_HELPER="$1"
 ROOT_HELPER="/usr/local/sbin/trazo-deploy"
 SUDOERS_FILE="/etc/sudoers.d/trazo-deploy"
+RUNNER_USER="trazo-runner"
+
+# Usuario propio del runner: sin sudo general, sin grupo wheel y sin acceso a
+# los datos de ninguna persona.
+if ! getent passwd "$RUNNER_USER" >/dev/null; then
+  useradd --create-home --shell /bin/bash --comment "GitHub Actions runner de TRAZO" "$RUNNER_USER"
+  echo "Usuario creado: $RUNNER_USER"
+fi
 
 [[ "$SOURCE_HELPER" == /* && -f "$SOURCE_HELPER" && ! -L "$SOURCE_HELPER" ]] || {
   echo "ERROR: la ruta debe ser absoluta y apuntar a un archivo regular, no a un enlace." >&2
@@ -24,7 +32,7 @@ trap 'rm -f "$tmp"' EXIT
 cat > "$tmp" <<'EOF'
 # El runner de TRAZO solo puede ejecutar el helper con un identificador de
 # versión validado; no obtiene sudo para comandos genéricos.
-joso ALL=(root) NOPASSWD: /usr/local/sbin/trazo-deploy ^[A-Za-z0-9._-]{7,80}$
+trazo-runner ALL=(root) NOPASSWD: /usr/local/sbin/trazo-deploy ^[A-Za-z0-9._-]{7,80}$
 EOF
 chown root:root "$tmp"
 chmod 0440 "$tmp"
