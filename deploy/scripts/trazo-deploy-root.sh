@@ -6,8 +6,12 @@ export PATH
 
 # Helper privilegiado instalado como root en /usr/local/sbin/trazo-deploy.
 # Solo acepta una versión; todas las rutas y opciones son fijas.
-[[ "$(id -u)" -eq 0 && "${SUDO_USER:-}" == "joso" ]] || {
-  echo "ERROR: este helper solo puede invocarlo joso mediante sudo." >&2
+# "joso" solo se admite mientras el runner no se haya migrado a trazo-runner
+# (deploy/scripts/migrate-trazo-runner.sh); retirarlo después. La regla sudoers
+# decide quién puede llamar; esto es una segunda comprobación.
+RUNNER="${SUDO_USER:-}"
+[[ "$(id -u)" -eq 0 && ( "$RUNNER" == "trazo-runner" || "$RUNNER" == "joso" ) ]] || {
+  echo "ERROR: este helper solo puede invocarlo el usuario del runner mediante sudo." >&2
   exit 1
 }
 [[ "$#" -eq 1 ]] || { echo "ERROR: uso: trazo-deploy VERSION" >&2; exit 2; }
@@ -33,7 +37,7 @@ fail() { echo "ERROR: $*" >&2; exit 1; }
 [[ "$VERSION" =~ ^[A-Za-z0-9._-]{7,80}$ ]] || fail "identificador de versión no válido."
 for s in "$STAGE" "$WEB_STAGE"; do
   [[ -d "$s" && ! -L "$s" ]] || fail "falta el staging $s o es un enlace."
-  [[ "$(stat -c '%U' "$s")" == "joso" ]] || fail "el staging $s debe pertenecer a joso."
+  [[ "$(stat -c '%U' "$s")" == "$RUNNER" ]] || fail "el staging $s debe pertenecer a $RUNNER."
   [[ -z "$(find "$s" -type l -print -quit)" ]] || fail "el staging $s no puede contener enlaces simbólicos."
 done
 [[ -f "$STAGE/Trazo.Api.dll" ]] || fail "falta Trazo.Api.dll en la publicación."
@@ -86,7 +90,7 @@ if [[ -L "$WEB_ROOT" ]]; then
 fi
 [[ ! -e "$TARGET" && ! -L "$TARGET" && ! -e "$WEB_TARGET" && ! -L "$WEB_TARGET" ]] || fail "la versión $VERSION ya existe; no se sobrescriben releases."
 
-# El runner (joso) nunca puede escribir en /opt/trazo ni en /var/www/trazo*.
+# El runner nunca puede escribir en /opt/trazo ni en /var/www/trazo*.
 install -d -o root -g root -m 0755 "$APP_ROOT" "$RELEASES" "$WEB_RELEASES" "$TARGET" "$WEB_TARGET"
 rsync -a --delete "$STAGE/" "$TARGET/"
 rsync -a --delete "$WEB_STAGE/" "$WEB_TARGET/"
