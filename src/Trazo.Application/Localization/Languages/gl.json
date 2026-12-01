@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Elixe de un a tres músculos para especializarte.",
  "Densidad intermedia · 3 días": "Densidade intermedia · 3 días",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Tres sesións de corpo completo de 40 a 45 minutos. Usa superseries compatibles para aforrar tempo sen cambiar a selección dos exercicios principais nin esixir técnicas de intensidade.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "A duración máxima da sesión debe estar entre {0} e 180 minutos."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "A duración máxima da sesión debe estar entre {0} e 180 minutos.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Os días de adestramento só se poden cambiar nun plan xerado con calendario que non sexa un programa.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "Xa non quedan semanas do plan nas que aplicar o cambio.",
+ "Esa distribución no admite ese número de días.": "Esa distribución non admite ese número de días.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Non se puido xerar un plan con eses días; o plan non se modificou.",
+ "Los días indicados no son válidos.": "Os días indicados non son válidos.",
+ "Cambiaste tus días de entrenamiento.": "Cambiaches os teus días de adestramento.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Cambiaches os teus días de adestramento ou a distribución: aplícase desde a semana que vén e o anterior non cambia."
 }

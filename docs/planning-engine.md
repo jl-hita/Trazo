@@ -814,7 +814,7 @@ days do not mean longer sessions. Longitudinal targets are clamped to each new b
 A proposal is created, kept or withdrawn when a workout is registered (`RefreshFrequencyProposalAsync`), never from a read: `GET` only reports
 the pace and shows the pending proposal while the pattern that created it still holds, and accepting re-checks that. Dismissing starts a cooldown for the same days. Returning to the original days is offered when the user trains them again, and
 `POST /plans/current/frequency/revert` goes back at any time; every step stays in the history. Manual and sequence plans are excluded.
-Endpoints: `GET /plans/current/frequency`, `POST .../proposals/{id}/accept`, `.../dismiss`, `POST .../revert`.
+The user can also change the days directly, from next week (docs/plan-customisation.md). Endpoints: `GET /plans/current/frequency`, `POST .../proposals/{id}/accept`, `.../dismiss`, `POST .../revert`.
 
 ## Pain precedence in the loads a new plan starts from
 

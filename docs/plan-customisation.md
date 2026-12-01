@@ -12,11 +12,29 @@ propuesta del motor.
 |---|---|
 | `PUT /api/v1/plans/current/sessions/{id}/exercises` | Reescribe una sesión pendiente de un plan generado: quitar, añadir, sustituir, reordenar, series, repeticiones, RIR, descanso, técnica y superseries. Mismo formato y validación que una rutina manual. `scope`: `session` (por defecto) o `plan` |
 | `PUT /api/v1/plans/current/session-minutes` | Cambia el tiempo por sesión (35-180) desde el próximo bloque |
+| `POST /api/v1/plans/current/training-days/preview` | Qué cambiaría con otros días y reparto. No guarda nada |
+| `PUT /api/v1/plans/current/training-days` | Cambia los días (2-6) y el reparto desde la semana siguiente |
 | `DELETE /api/v1/plans/current/adjustments` | Olvida los cambios duraderos. Las sesiones ya escritas no cambian |
 
 - Premium, como el resto del plan generado; los permisos no cambian. Los planes manuales usan su editor.
 - Un ejercicio nuevo tiene que ser compatible con el perfil. Con técnicas o superseries hace falta `techniques-1`.
 - La vista de sesión indica `customised` cuando tiene valores fijados por el usuario.
+
+## Cambiar los días y el reparto
+
+- Solo planes generados con calendario, que no vengan de un programa y no hayan terminado (`canChangeTrainingDays` en el plan).
+- Cuerpo: `{ "days": ["Monday", "Thursday"], "split": "FullBody" }`. Sin `split` se mantiene el actual si admite esos días; si no,
+  el recomendado. `Automatic` con 5 días es `Hybrid` y con 6 `PushPullLegs`, como al crear un plan.
+- Se aplica desde la semana siguiente del plan (las semanas empiezan el día en que empezó el plan), o desde la primera si aún
+  no ha empezado. Una semana con algo registrado u omitido, y las anteriores, no se tocan.
+- Las sesiones pendientes de esas semanas se **generan de nuevo** dentro de la misma estructura de bloques. Con ello se pierden
+  los autoajustes y los cambios puntuales que tuvieran; la vista previa dice cuántas son. Los cambios duraderos se vuelven a
+  aplicar a las sesiones con el mismo título y la vista previa nombra los que se quedan sin sitio.
+- La traza original del bloque es inmutable: cada regeneración añade su traza a `RegenerationsJson`.
+- Se anota en `plan_adaptations` (`training_days`, origen `user`) y como propuesta de frecuencia aceptada (`user`): las
+  pendientes se retiran, el ritmo se vuelve a medir contra los días nuevos y no se ofrece "volver" a los anteriores.
+- Duración por sesión, prioridades, limitaciones y equipo se mantienen. Si no se puede generar, no cambia nada.
+- Un registro hecho sin conexión sobre una sesión sustituida se rechaza (la sesión ya no existe).
 
 ## Qué se guarda
 

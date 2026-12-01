@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "请选择 1 到 3 块要专项强化的肌肉。",
  "Densidad intermedia · 3 días": "中等训练密度 · 每周3天",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "每周进行三次全身训练，每次40至45分钟。使用相互兼容的超级组节省时间，不改变主要动作的选择，也不强制采用强化技术。",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "单次训练的最长时长必须在{0}至180分钟之间。"
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "单次训练的最长时长必须在{0}至180分钟之间。",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "只有非固定课程、带日程的生成计划才能更改训练日。",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "计划中已没有可应用此更改的周次。",
+ "Esa distribución no admite ese número de días.": "该分化方式不支持这个天数。",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "无法用这些训练日生成计划；计划未被修改。",
+ "Los días indicados no son válidos.": "所选日期无效。",
+ "Cambiaste tus días de entrenamiento.": "你更改了训练日。",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "你更改了训练日或分化方式：从下周起生效，此前内容不变。"
 }

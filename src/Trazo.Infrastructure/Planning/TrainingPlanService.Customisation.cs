@@ -170,18 +170,20 @@ public sealed partial class TrainingPlanService
     }
 
     /// <summary>
-    /// Puts the user's lasting changes on a block that has just been generated. The engine's own proposal stays as the original
+    /// Puts the user's lasting changes on sessions of a block that have just been generated. The engine's own proposal stays as the original
     /// prescription of each session, and the change is recorded as the user's.
     /// </summary>
     private async Task ApplyAdjustmentsAsync(
-        TrainingPlan plan, TrainingMesocycle block, IReadOnlyCollection<TrainingExerciseCandidate> candidates, DateTimeOffset now, CancellationToken ct)
+        TrainingPlan plan, TrainingMesocycle block, IEnumerable<PlannedSession> sessions, CandidateMappingResult catalog, DateTimeOffset now,
+        CancellationToken ct)
     {
         var stored = await db.PlanSessionAdjustments.AsNoTracking().Where(a => a.PlanId == plan.Id).ToListAsync(ct);
         if (stored.Count == 0) return;
+        var candidates = catalog.Candidates;
         var excluded = ExcludedFor(plan, candidates);
         var changes = new List<SessionChange>();
         var exercises = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var session in block.Sessions)
+        foreach (var session in sessions)
         {
             if (stored.FirstOrDefault(a => a.SessionTitle == session.Title) is not { } own) continue;
             var adjustment = UserAdjustments.Read(own.AdjustmentJson);

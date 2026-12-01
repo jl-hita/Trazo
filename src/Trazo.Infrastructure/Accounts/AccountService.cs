@@ -424,7 +424,8 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
             Feedback: feedback.Select(f => new ExportFeedback(f.CreatedAt, f.Category, f.Message, f.Screen, f.AppVersion, f.Device)).ToList(),
             Blocks: blocks.OrderBy(b => b.PlanId).ThenBy(b => b.Sequence).Select(b => new ExportBlock(
                 b.PlanId, b.Sequence, b.PhaseType, b.IsDeload, b.StartWeek, b.Weeks, b.CreatedAt, b.EngineVersion,
-                b.GenerationSnapshotJson is { } snapshot ? ParseJson(snapshot) : null)).ToList(),
+                b.GenerationSnapshotJson is { } snapshot ? ParseJson(snapshot) : null,
+                b.RegenerationsJson is { } regenerated ? ParseJson(regenerated) : null)).ToList(),
             Reviews: reviewRequests.OrderBy(r => r.CreatedAt).Select(r => new ExportReview(
                 r.PlanId, r.Status.ToString(), r.CreatedAt, r.ReviewedAt,
                 messages.Where(m => m.RequestId == r.Id).OrderBy(m => m.CreatedAt)
@@ -471,7 +472,7 @@ public sealed record AccountExport(
 
 public sealed record ExportBlock(
     Guid PlanId, int Sequence, string Type, bool IsDeload, int StartWeek, int Weeks, DateTimeOffset CreatedAt, string? EngineVersion,
-    JsonElement? GeneratedFrom);
+    JsonElement? GeneratedFrom, JsonElement? Regenerations = null);
 public sealed record ExportReview(Guid PlanId, string Status, DateTimeOffset RequestedAt, DateTimeOffset? ReviewedAt, IReadOnlyList<ExportReviewMessage> Messages);
 /// <summary>Author is "user" or "staff".</summary>
 public sealed record ExportReviewMessage(string Author, string Text, DateTimeOffset SentAt);

@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Valitse erikoistumiseen yhdestä kolmeen lihasta.",
  "Densidad intermedia · 3 días": "Keskitasoinen harjoitustiheys · 3 päivää",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Kolme koko kehon harjoitusta, joiden kesto on 40–45 minuuttia. Säästä aikaa yhteensopivilla supersarjoilla muuttamatta pääliikkeiden valintaa tai vaatimatta tehostustekniikoita.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Harjoituksen enimmäiskeston on oltava {0}–180 minuuttia."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Harjoituksen enimmäiskeston on oltava {0}–180 minuuttia.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Treenipäiviä voi muuttaa vain luodussa kalenteriohjelmassa, joka ei ole valmisohjelma.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "Ohjelmassa ei ole enää viikkoja, joihin muutosta voisi soveltaa.",
+ "Esa distribución no admite ese número de días.": "Tuo jako ei salli tuota päivien määrää.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Näillä päivillä ei voitu luoda ohjelmaa; ohjelmaa ei muutettu.",
+ "Los días indicados no son válidos.": "Annetut päivät eivät kelpaa.",
+ "Cambiaste tus días de entrenamiento.": "Muutit treenipäiviäsi.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Muutit treenipäiviäsi tai jakoa: muutos on voimassa ensi viikosta, eikä aiempi muutu."
 }

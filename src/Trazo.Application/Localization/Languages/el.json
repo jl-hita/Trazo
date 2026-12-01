@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Επιλέξτε έναν έως τρεις μύες για εξειδίκευση.",
  "Densidad intermedia · 3 días": "Μέτρια πυκνότητα προπόνησης · 3 ημέρες",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Τρεις προπονήσεις ολόκληρου σώματος διάρκειας 40 έως 45 λεπτών. Χρησιμοποίησε συμβατά supersets για εξοικονόμηση χρόνου, χωρίς να αλλάζει η επιλογή των βασικών ασκήσεων ή να απαιτούνται τεχνικές έντασης.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Η μέγιστη διάρκεια της προπόνησης πρέπει να είναι μεταξύ {0} και 180 λεπτών."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Η μέγιστη διάρκεια της προπόνησης πρέπει να είναι μεταξύ {0} και 180 λεπτών.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Οι ημέρες προπόνησης αλλάζουν μόνο σε δημιουργημένο πρόγραμμα με ημερολόγιο που δεν είναι έτοιμο πρόγραμμα.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "Δεν απομένουν εβδομάδες στο πρόγραμμα για να εφαρμοστεί η αλλαγή.",
+ "Esa distribución no admite ese número de días.": "Αυτός ο διαχωρισμός δεν επιτρέπει αυτόν τον αριθμό ημερών.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Δεν ήταν δυνατή η δημιουργία προγράμματος με αυτές τις ημέρες· το πρόγραμμα δεν άλλαξε.",
+ "Los días indicados no son válidos.": "Οι ημέρες που δόθηκαν δεν είναι έγκυρες.",
+ "Cambiaste tus días de entrenamiento.": "Άλλαξες τις ημέρες προπόνησής σου.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Άλλαξες τις ημέρες προπόνησης ή τον διαχωρισμό: ισχύει από την επόμενη εβδομάδα και τα προηγούμενα δεν αλλάζουν."
 }

@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Kies één tot drie spieren om op te specialiseren.",
  "Densidad intermedia · 3 días": "Gemiddelde trainingsdichtheid · 3 dagen",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Drie full-bodytrainingen van 40 tot 45 minuten. Gebruik compatibele supersets om tijd te besparen zonder de keuze van de belangrijkste oefeningen te wijzigen of intensiteitstechnieken te vereisen.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "De maximale trainingsduur moet tussen {0} en 180 minuten liggen."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "De maximale trainingsduur moet tussen {0} en 180 minuten liggen.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Trainingsdagen kun je alleen wijzigen in een gemaakt plan met kalender dat geen programma is.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "Er zijn geen weken meer in het plan om de wijziging op toe te passen.",
+ "Esa distribución no admite ese número de días.": "Die indeling past niet bij dat aantal dagen.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Met die dagen kon geen plan worden gemaakt; het plan is niet gewijzigd.",
+ "Los días indicados no son válidos.": "De opgegeven dagen zijn niet geldig.",
+ "Cambiaste tus días de entrenamiento.": "Je hebt je trainingsdagen gewijzigd.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Je hebt je trainingsdagen of de indeling gewijzigd: dit geldt vanaf volgende week en wat ervoor ligt verandert niet."
 }

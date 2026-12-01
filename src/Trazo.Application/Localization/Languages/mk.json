@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Изберете од еден до три мускули за специјализација.",
  "Densidad intermedia · 3 días": "Средна густина на тренинг · 3 дена",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Три тренинзи за целото тело во траење од 40 до 45 минути. Користи компатибилни суперсерии за да заштедиш време без да го менуваш изборот на главните вежби или да наметнуваш интензивни техники.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Максималното времетраење на тренингот мора да биде меѓу {0} и 180 минути."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Максималното времетраење на тренингот мора да биде меѓу {0} и 180 минути.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Деновите за тренинг можат да се менуваат само во создаден план со календар што не е програма.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "Во планот не останаа недели на кои би се применила промената.",
+ "Esa distribución no admite ese número de días.": "Таа поделба не дозволува толкав број денови.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Не можеше да се создаде план со тие денови; планот не е изменет.",
+ "Los días indicados no son válidos.": "Наведените денови не се важечки.",
+ "Cambiaste tus días de entrenamiento.": "Ги смени твоите денови за тренинг.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Ги смени деновите за тренинг или поделбата: важи од следната недела, а претходното не се менува."
 }

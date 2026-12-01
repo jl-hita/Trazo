@@ -78,6 +78,15 @@ public static class PlansEndpoints
         group.MapPut("/current/session-minutes", UpdateSessionMinutesAsync).WithName("UpdatePlanSessionMinutes")
             .WithSummary("Changes the time per session of a generated plan, from the next block on. Premium.")
             .Produces<PlanView>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapPost("/current/training-days/preview", PreviewTrainingDaysAsync).WithName("PreviewPlanTrainingDays")
+            .WithSummary("What new training days (and split) would change in a generated calendar plan: the date they start, a typical week before and after, and what is replaced. Stores nothing. Premium.")
+            .Produces<TrainingDaysPreview>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status402PaymentRequired)
+            .ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status422UnprocessableEntity);
+        group.MapPut("/current/training-days", UpdateTrainingDaysAsync).WithName("UpdatePlanTrainingDays")
+            .WithSummary("Changes the training days (and split) from next week on: the pending sessions from then are generated again; the week in progress and what was logged stay. Premium.")
+            .Produces<PlanView>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status402PaymentRequired)
+            .ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status409Conflict)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity);
         group.MapDelete("/current/adjustments", ClearAdjustmentsAsync).WithName("ClearPlanAdjustments")
             .WithSummary("Forgets the user's lasting changes: blocks generated from now on are the engine's proposal.")
             .Produces(StatusCodes.Status204NoContent).ProducesProblem(StatusCodes.Status404NotFound);
@@ -270,6 +279,22 @@ public static class PlansEndpoints
     {
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         var result = await plans.UpdateSessionMinutesAsync(userId, request.Minutes ?? 0, ct);
+        return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
+
+    private static async Task<IResult> PreviewTrainingDaysAsync(
+        TrainingDaysRequest request, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        var result = await plans.PreviewTrainingDaysAsync(userId, request, ct);
+        return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
+
+    private static async Task<IResult> UpdateTrainingDaysAsync(
+        TrainingDaysRequest request, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        var result = await plans.UpdateTrainingDaysAsync(userId, request, ct);
         return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
     }
 
