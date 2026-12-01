@@ -3,15 +3,10 @@ set -Eeuo pipefail
 
 # Punto de entrada no privilegiado del runner self-hosted de TRAZO.
 # Toda operación privilegiada queda encapsulada en un helper root-owned.
-# "joso" solo se admite mientras el runner no se haya migrado a trazo-runner
-# (deploy/scripts/migrate-trazo-runner.sh); retirarlo después.
-case "$(id -un)" in
-  trazo-runner|joso) ;;
-  *)
-    echo "ERROR: el despliegue debe ejecutarse como trazo-runner." >&2
-    exit 1
-    ;;
-esac
+[[ "$(id -un)" == "trazo-runner" ]] || {
+  echo "ERROR: el despliegue debe ejecutarse como trazo-runner." >&2
+  exit 1
+}
 
 VERSION="${TRAZO_VERSION:-}"
 [[ "$VERSION" =~ ^[A-Za-z0-9._-]{7,80}$ ]] || {

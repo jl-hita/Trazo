@@ -6,12 +6,10 @@ export PATH
 
 # Helper privilegiado instalado como root en /usr/local/sbin/trazo-deploy.
 # Solo acepta una versión; todas las rutas y opciones son fijas.
-# "joso" solo se admite mientras el runner no se haya migrado a trazo-runner
-# (deploy/scripts/migrate-trazo-runner.sh); retirarlo después. La regla sudoers
-# decide quién puede llamar; esto es una segunda comprobación.
+# La regla sudoers decide quién puede llamar; esto es una segunda comprobación.
 RUNNER="${SUDO_USER:-}"
-[[ "$(id -u)" -eq 0 && ( "$RUNNER" == "trazo-runner" || "$RUNNER" == "joso" ) ]] || {
-  echo "ERROR: este helper solo puede invocarlo el usuario del runner mediante sudo." >&2
+[[ "$(id -u)" -eq 0 && "$RUNNER" == "trazo-runner" ]] || {
+  echo "ERROR: este helper solo puede invocarlo trazo-runner mediante sudo." >&2
   exit 1
 }
 [[ "$#" -eq 1 ]] || { echo "ERROR: uso: trazo-deploy VERSION" >&2; exit 2; }

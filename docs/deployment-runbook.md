@@ -106,7 +106,7 @@ Backups diarios cifrados de la BD y los secretos a Google Drive, y cómo restaur
 
 ## Seguridad del diseño
 - El runner (`trazo-runner`) no escribe en `/opt/trazo`; solo puede invocar `trazo-deploy` con un SHA validado, y no comparte usuario con ninguna persona.
-- Un runner que ya corra como `joso` se traslada con `sudo bash deploy/scripts/migrate-trazo-runner.sh` (con el repositorio actualizado y sin despliegues en curso); después, retirar `joso` de `trazo-deploy-atomic.sh` y `trazo-deploy-root.sh`.
+- Un runner que ya corra como `joso` se traslada con `sudo bash deploy/scripts/migrate-trazo-runner.sh` (con el repositorio actualizado y sin despliegues en curso). Hecho en el servidor el 2026-12-01.
 - El servicio corre como `trazo`, sin shell, con `ProtectSystem=strict` y escritura solo en `/var/lib/trazo`.
 - Los secretos viven únicamente en `/etc/trazo/trazo.env` (0640 root:trazo); nada en el repositorio ni en el runner.
 - Kestrel escucha solo en `127.0.0.1:5001`; Nginx es la única entrada pública.
