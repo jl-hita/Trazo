@@ -119,9 +119,7 @@ text so the same mapping works on PostgreSQL and on SQLite in tests. A partial u
    sessions, several weeks, the whole macrocycle or an export (a test asserts that). `GET /current` shows phases (name,
    type, dates, objective) and never an exercise. The algorithm, its tables and its parameters live only on the server.
    A per-user rate limit (`plans`, 120 requests a minute) makes scraping slow.
-3. **Subscription gate.** The group is `.RequireActiveSubscription()` (see `docs/subscriptions.md`): with subscriptions
-   enforced, a user without access gets `402 subscription_required`; administrators skip the check; while the switch is
-   off everyone signed in has access.
+3. **Subscription gate.** Subscription enforcement is applied to selected generated-plan endpoints, not to the whole route group (see `docs/subscriptions.md`). With enforcement on, gated requests without access get `402 subscription_required`; administrators skip the check. Manual-plan creation and editing remain free. With enforcement off, authenticated users pass the subscription filter.
 4. **Ownership.** Every call resolves the caller's single active plan first and looks sessions up *inside that plan*, so
    another user's session id is answered `404`, never `403` (no information leak). A user has one active plan; creating
    another returns `409 active_plan_exists` until the first is archived (`POST /current/archive`, history is kept).
