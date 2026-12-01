@@ -121,6 +121,8 @@ Create a dedicated PostgreSQL database and configure the connection string throu
 
 ```bash
 export ConnectionStrings__Trazo="Host=localhost;Database=trazo;Username=trazo;Password=your-password"
+# Required by Program.cs: at least 32 UTF-8 bytes. Generate a fresh local key; never commit it.
+export Authentication__Jwt__SigningKey="$(openssl rand -base64 48)"
 dotnet restore Trazo.sln
 dotnet build Trazo.sln
 dotnet test Trazo.sln
