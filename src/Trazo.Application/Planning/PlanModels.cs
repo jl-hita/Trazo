@@ -35,7 +35,9 @@ public sealed record PlanView(
     IReadOnlyDictionary<string, string>? MusclePriorities = null,
     IReadOnlyList<PriorityDeliveryView>? PriorityDelivery = null,
     // The first day a workout of this plan can be dated.
-    DateOnly? EarliestLogDate = null);
+    DateOnly? EarliestLogDate = null,
+    // Whether the user can change the training days and split: a generated calendar plan, not a prebuilt program, not finished.
+    bool CanChangeTrainingDays = false);
 
 /// <summary>
 /// What a muscle priority asked for and what the block in progress really holds, in effective weekly sets. <c>Status</c> is Met, Below or Above;
@@ -312,6 +314,20 @@ public sealed record ManualPlanInput(
 public sealed record SessionEditRequest(string? Scope, ManualExerciseInput[]? Exercises, ManualSupersetInput[]? Supersets = null);
 
 public sealed record SessionMinutesRequest(int? Minutes);
+
+/// <summary>The weekdays wanted (English names) and the split; a null split keeps the current one if those days allow it.</summary>
+public sealed record TrainingDaysRequest(string[]? Days, string? Split = null);
+
+/// <summary>
+/// What a change of training days would do. <c>Changes</c> is false when days and split are already the plan's. <c>Comparison</c> is one
+/// typical week of the same block with the current and the new days. <c>AdjustedSessions</c> counts the sessions to be replaced that no
+/// longer read as generated (automatic adjustments or the user's own changes); <c>LostAdjustments</c> are the sessions whose lasting
+/// changes have no session of the same name to return to.
+/// </summary>
+public sealed record TrainingDaysPreview(
+    int FromWeek, DateOnly FromDate, IReadOnlyList<string> Days, string Split, string CurrentSplit, IReadOnlyList<string> Splits,
+    string RecommendedSplit, bool Changes, Frequency.FrequencyPreview? Comparison, int ReplacedSessions, int AdjustedSessions,
+    IReadOnlyList<string> LostAdjustments);
 
 public sealed record ManualDayInput(string? Day, string? Title, ManualExerciseInput[]? Exercises, ManualSupersetInput[]? Supersets = null);
 

@@ -63,7 +63,7 @@ public sealed class IntelligenceExportService(TrazoDbContext db, TimeProvider cl
         var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(x => planIds.Contains(x.PlanId))
             .Select(x => new { x.Id, x.PlanId, x.Sequence, x.PhaseSequenceNumber, x.PhaseType, x.IsDeload,
                 x.StartWeek, x.Weeks, x.GenerationSnapshotJson, x.SnapshotSchemaVersion, x.EngineVersion,
-                x.CatalogFingerprint, x.GeneratedAt, x.CreatedAt }).ToListAsync(ct);
+                x.CatalogFingerprint, x.GeneratedAt, x.CreatedAt, x.RegenerationsJson }).ToListAsync(ct);
         var sessions = await db.PlannedSessions.AsNoTracking().Where(x => planIds.Contains(x.PlanId))
             .Select(x => new { x.Id, x.PlanId, x.MesocycleId, x.WeekNumber, x.Date, x.SequenceIndex,
                 x.EstimatedDurationMinutes, x.PrescriptionJson, x.OriginalPrescriptionJson, x.OriginalPrescriptionSchemaVersion,
@@ -97,7 +97,7 @@ public sealed class IntelligenceExportService(TrazoDbContext db, TimeProvider cl
         {
             x.Id, x.PlanId, x.Sequence, x.PhaseSequenceNumber, x.PhaseType, x.IsDeload, x.StartWeek, x.Weeks,
             GenerationSnapshotJson = SafeJson(x.GenerationSnapshotJson), x.SnapshotSchemaVersion, x.EngineVersion,
-            x.CatalogFingerprint, x.GeneratedAt, x.CreatedAt
+            x.CatalogFingerprint, x.GeneratedAt, x.CreatedAt, RegenerationsJson = SafeJson(x.RegenerationsJson)
         }).ToArray();
         var sessionData = sessions.Select(x => new
         {
@@ -135,7 +135,7 @@ public sealed class IntelligenceExportService(TrazoDbContext db, TimeProvider cl
             phases = phases.Select(x => new { id = Key(x.Id), plan = Key(x.PlanId), x.SequenceNumber, x.PhaseType, x.StartPeriod, x.EndPeriod, x.StartDate, x.EndDate }).ToArray(),
             mesocycles = mesocycleData.Select(x => new { id = Key(x.Id), plan = Key(x.PlanId), x.Sequence, x.PhaseSequenceNumber,
                 x.PhaseType, x.IsDeload, x.StartWeek, x.Weeks, generationSnapshot = x.GenerationSnapshotJson, x.SnapshotSchemaVersion,
-                x.EngineVersion, x.CatalogFingerprint, x.GeneratedAt, x.CreatedAt }).ToArray(),
+                x.EngineVersion, x.CatalogFingerprint, x.GeneratedAt, x.CreatedAt, regenerations = x.RegenerationsJson }).ToArray(),
             sessions = sessionData.Select(x => new { id = Key(x.Id), plan = Key(x.PlanId), mesocycle = Key(x.MesocycleId),
                 x.WeekNumber, x.Date, x.SequenceIndex, x.EstimatedDurationMinutes, prescription = x.PrescriptionJson,
                 originalPrescription = x.OriginalPrescriptionJson, x.OriginalPrescriptionSchemaVersion, x.PrescriptionSource, x.Status, x.Version, x.UpdatedAt }).ToArray(),

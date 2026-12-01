@@ -165,6 +165,11 @@ public sealed class TrainingMesocycle
     public string? CatalogFingerprint { get; set; }
     /// <summary>When the block was generated.</summary>
     public DateTimeOffset? GeneratedAt { get; set; }
+    /// <summary>
+    /// One entry for every time the pending part of the block was generated again (the user changed the training days), with the first
+    /// week replaced and the trace of that generation. The trace above stays the one of the original sessions. Null: never regenerated.
+    /// </summary>
+    public string? RegenerationsJson { get; set; }
 
     public List<PlannedSession> Sessions { get; set; } = [];
 }

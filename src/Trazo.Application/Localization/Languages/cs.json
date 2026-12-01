@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Vyberte jeden až tři svaly ke specializaci.",
  "Densidad intermedia · 3 días": "Střední hustota tréninku · 3 dny",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Tři tréninky celého těla v délce 40 až 45 minut. Používej kompatibilní supersérie k úspoře času, aniž by se měnil výběr hlavních cviků nebo vyžadovaly intenzifikační techniky.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Maximální délka tréninku musí být mezi {0} a 180 minutami."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Maximální délka tréninku musí být mezi {0} a 180 minutami.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Tréninkové dny lze měnit jen ve vygenerovaném plánu s kalendářem, který není programem.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "V plánu už nezbývají týdny, na které by se změna použila.",
+ "Esa distribución no admite ese número de días.": "Toto rozdělení takový počet dní neumožňuje.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Pro tyto dny nebylo možné vygenerovat plán; plán se nezměnil.",
+ "Los días indicados no son válidos.": "Zadané dny nejsou platné.",
+ "Cambiaste tus días de entrenamiento.": "Změnil(a) jsi své tréninkové dny.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Změnil(a) jsi tréninkové dny nebo rozdělení: platí od příštího týdne a předchozí se nemění."
 }

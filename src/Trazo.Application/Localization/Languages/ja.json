@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "強化する筋肉を1～3つ選んでください。",
  "Densidad intermedia · 3 días": "中程度のトレーニング密度 · 週3日",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "40〜45分の全身トレーニングを週3回行います。メイン種目の選択を変えたり強度テクニックを必須にしたりせず、相性のよいスーパーセットで時間を節約します。",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "セッションの最大時間は{0}〜180分である必要があります。"
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "セッションの最大時間は{0}〜180分である必要があります。",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "トレーニング日を変更できるのは、プログラムではないカレンダー付きの自動作成プランのみです。",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "変更を適用できる週がプランに残っていません。",
+ "Esa distribución no admite ese número de días.": "その分割法は、その日数に対応していません。",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "その曜日ではプランを作成できませんでした。プランは変更されていません。",
+ "Los días indicados no son válidos.": "指定された曜日が正しくありません。",
+ "Cambiaste tus días de entrenamiento.": "トレーニング日を変更しました。",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "トレーニング日または分割法を変更しました。来週から適用され、それより前は変わりません。"
 }

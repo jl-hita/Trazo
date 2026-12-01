@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Wybierz od jednego do trzech mięśni do specjalizacji.",
  "Densidad intermedia · 3 días": "Średnia gęstość treningu · 3 dni",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Trzy treningi całego ciała trwające od 40 do 45 minut. Używaj zgodnych superserii, aby oszczędzać czas bez zmiany doboru głównych ćwiczeń i bez wymagania technik intensyfikacyjnych.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Maksymalny czas treningu musi wynosić od {0} do 180 minut."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Maksymalny czas treningu musi wynosić od {0} do 180 minut.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Dni treningowe można zmienić tylko w wygenerowanym planie z kalendarzem, który nie jest programem.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "W planie nie ma już tygodni, do których można zastosować zmianę.",
+ "Esa distribución no admite ese número de días.": "Ten podział nie pozwala na taką liczbę dni.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Nie udało się wygenerować planu z tymi dniami; plan nie został zmieniony.",
+ "Los días indicados no son válidos.": "Podane dni są nieprawidłowe.",
+ "Cambiaste tus días de entrenamiento.": "Zmieniono Twoje dni treningowe.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Zmieniono Twoje dni treningowe lub podział: obowiązuje od przyszłego tygodnia, a wcześniejsze się nie zmienia."
 }

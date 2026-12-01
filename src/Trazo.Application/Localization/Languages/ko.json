@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "집중할 근육을 1~3개 선택하세요.",
  "Densidad intermedia · 3 días": "중간 운동 밀도 · 주 3일",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "40~45분 동안 전신을 운동하는 세션을 주 3회 진행합니다. 주요 운동 선택을 바꾸거나 강도 기법을 강요하지 않고, 서로 잘 맞는 슈퍼세트로 시간을 절약합니다.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "세션 최대 시간은 {0}분에서 180분 사이여야 합니다."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "세션 최대 시간은 {0}분에서 180분 사이여야 합니다.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "운동 요일은 프로그램이 아닌, 일정이 있는 생성 플랜에서만 바꿀 수 있어요.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "변경을 적용할 주가 플랜에 남아 있지 않아요.",
+ "Esa distribución no admite ese número de días.": "해당 분할은 그 일수를 지원하지 않아요.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "그 요일로는 플랜을 만들 수 없었어요. 플랜은 바뀌지 않았어요.",
+ "Los días indicados no son válidos.": "선택한 요일이 올바르지 않아요.",
+ "Cambiaste tus días de entrenamiento.": "운동 요일을 바꿨어요.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "운동 요일이나 분할을 바꿨어요. 다음 주부터 적용되며 이전 내용은 그대로예요."
 }

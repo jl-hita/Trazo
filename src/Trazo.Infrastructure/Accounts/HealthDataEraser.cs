@@ -30,8 +30,12 @@ internal static class HealthDataEraser
         var planIds = plans.Select(p => p.Id).ToList();
 
         // The trace of each generated block copies the profile, injury areas and pain-based decisions included.
-        foreach (var block in await db.TrainingMesocycles.Where(m => planIds.Contains(m.PlanId) && m.GenerationSnapshotJson != null).ToListAsync(ct))
+        foreach (var block in await db.TrainingMesocycles
+                     .Where(m => planIds.Contains(m.PlanId) && (m.GenerationSnapshotJson != null || m.RegenerationsJson != null)).ToListAsync(ct))
+        {
             block.GenerationSnapshotJson = Scrub(block.GenerationSnapshotJson);
+            block.RegenerationsJson = Scrub(block.RegenerationsJson);
+        }
 
         var logs = await db.WorkoutLogs.Include(l => l.Sets).Where(l => l.UserId == userId).ToListAsync(ct);
         foreach (var log in logs)

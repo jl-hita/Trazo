@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Выберите от одной до трёх мышц для специализации.",
  "Densidad intermedia · 3 días": "Средняя плотность тренировок · 3 дня",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Три тренировки на всё тело продолжительностью от 40 до 45 минут. Используйте совместимые суперсеты, чтобы экономить время, не меняя выбор основных упражнений и не требуя интенсивных техник.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Максимальная продолжительность тренировки должна составлять от {0} до 180 минут."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Максимальная продолжительность тренировки должна составлять от {0} до 180 минут.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Дни тренировок можно менять только в созданном плане с календарём, который не является программой.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "В плане не осталось недель, к которым можно применить изменение.",
+ "Esa distribución no admite ese número de días.": "Этот сплит не подходит для такого количества дней.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Не удалось создать план с этими днями; план не изменён.",
+ "Los días indicados no son válidos.": "Указанные дни недопустимы.",
+ "Cambiaste tus días de entrenamiento.": "Дни тренировок изменены.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Изменены дни тренировок или сплит: действует со следующей недели, предыдущее не меняется."
 }

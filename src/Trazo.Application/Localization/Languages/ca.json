@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Tria d'un a tres músculs per especialitzar-te.",
  "Densidad intermedia · 3 días": "Densitat intermèdia · 3 dies",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Tres sessions de cos complet de 40 a 45 minuts. Fes servir supersèries compatibles per estalviar temps sense canviar la selecció dels exercicis principals ni exigir tècniques d’intensitat.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "La durada màxima de la sessió ha d’estar entre {0} i 180 minuts."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "La durada màxima de la sessió ha d’estar entre {0} i 180 minuts.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Els dies d'entrenament només es poden canviar en un pla generat amb calendari que no sigui un programa.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "Ja no queden setmanes del pla on aplicar el canvi.",
+ "Esa distribución no admite ese número de días.": "Aquesta distribució no admet aquest nombre de dies.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "No s'ha pogut generar un pla amb aquests dies; el pla no s'ha modificat.",
+ "Los días indicados no son válidos.": "Els dies indicats no són vàlids.",
+ "Cambiaste tus días de entrenamiento.": "Has canviat els teus dies d'entrenament.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Has canviat els teus dies d'entrenament o la distribució: s'aplica a partir de la setmana vinent i l'anterior no canvia."
 }

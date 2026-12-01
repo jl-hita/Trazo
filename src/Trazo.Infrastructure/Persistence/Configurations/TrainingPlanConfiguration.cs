@@ -87,6 +87,7 @@ public sealed class TrainingMesocycleConfiguration : IEntityTypeConfiguration<Tr
         builder.Property(x => x.GenerationSnapshotJson).HasColumnType("text");
         builder.Property(x => x.EngineVersion).HasMaxLength(40);
         builder.Property(x => x.CatalogFingerprint).HasMaxLength(64);
+        builder.Property(x => x.RegenerationsJson).HasColumnType("text");
         // Immutable: once written, EF throws if code tries to change any of them.
         foreach (var trace in new[] { nameof(TrainingMesocycle.GenerationSnapshotJson), nameof(TrainingMesocycle.SnapshotSchemaVersion),
                      nameof(TrainingMesocycle.EngineVersion), nameof(TrainingMesocycle.CatalogFingerprint), nameof(TrainingMesocycle.GeneratedAt) })

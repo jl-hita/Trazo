@@ -74,6 +74,10 @@ public interface ITrainingPlanService
     Task<PlanResult<SessionView>> EditSessionAsync(Guid userId, Guid sessionId, ManualDay wanted, bool fromNowOn, CancellationToken ct);
     /// <summary>Changes the time per session of a generated plan, from the next block on (Premium).</summary>
     Task<PlanResult<PlanView>> UpdateSessionMinutesAsync(Guid userId, int minutes, CancellationToken ct);
+    /// <summary>What changing the training days (and split) of a generated calendar plan would do. Nothing is stored (Premium).</summary>
+    Task<PlanResult<TrainingDaysPreview>> PreviewTrainingDaysAsync(Guid userId, TrainingDaysRequest request, CancellationToken ct);
+    /// <summary>Changes the training days (and split) from next week on: the pending sessions from then are generated again (Premium).</summary>
+    Task<PlanResult<PlanView>> UpdateTrainingDaysAsync(Guid userId, TrainingDaysRequest request, CancellationToken ct);
     /// <summary>Forgets the user's lasting changes: later blocks are the engine's proposal again.</summary>
     Task<PlanResult<bool>> ClearAdjustmentsAsync(Guid userId, CancellationToken ct);
 }
@@ -1121,6 +1125,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         FrequencyProposal? active = null;
         foreach (var p in proposals.Where(p => p.Status == FrequencyProposal.Accepted).OrderBy(p => p.DecidedAt))
         {
+            // Days the user chose are the plan's days from then on: there is no reduction to go back from.
+            if (p.Kind == UserDaysProposal) { active = null; continue; }
             var to = SplitDays(p.ToDays);
             var from = SplitDays(p.FromDays);
             if (active is not null && to.OrderBy(x => x).SequenceEqual(SplitDays(active.FromDays).OrderBy(x => x))) active = null;
@@ -2648,7 +2654,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// <summary>Generates the block of the given slot from the catalog and what the user has done so far.</summary>
     private async Task<TrainingMesocycle?> GenerateMesocycleAsync(TrainingPlan plan, MesocycleSlot slot, CancellationToken ct)
     {
-        var candidates = (await LoadCandidatesAsync(ct)).Candidates;
+        var candidates = await LoadCandidatesAsync(ct);
         var previous = plan.Mesocycles.Where(m => m.Sequence < slot.Sequence).OrderByDescending(m => m.Sequence).FirstOrDefault();
         IReadOnlyList<string>? previousIds = null;
         if (previous is not null)
@@ -2664,34 +2670,17 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // continues from its last session whatever the period or block boundary, and what is persisted is the only state it needs.
         var existingSessions = await db.PlannedSessions.AsNoTracking().Where(s => s.PlanId == plan.Id).Select(s => (int?)s.SequenceIndex).MaxAsync(ct) ?? 0;
         var firstIndex = existingSessions + 1;
-        var profile = ProfileOf(plan);
-        var loadReferences = await LoadReferencesAsync(plan.UserId, ct);
-        // A preparation is as light as a deload: the block after it eases in too, instead of starting at full effort.
-        var continues = previous is { IsDeload: false } && previous.PhaseType != PreparationPhase.PhaseType
-            && previous.Sequence == slot.Sequence - 1;
-        // What this user's own history says about the weekly dose of each muscle (see LongitudinalLearning). It only moves the targets the
-        // priority planner already chose, by one set at most, and only with enough evidence; without it the block is generated as before.
-        var learning = await LongitudinalLearning.ProposeAsync(db, plan, slot, profile, clock.GetUtcNow(), ct);
-        var techniques = TechniquesFor(loadReferences);
-        var density = DensityFor(loadReferences);
-        var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, targets => MesocycleGenerator.Generate(
-            profile, plan.Seed, slot, candidates, previousIds, continuesPreviousBlock: continues,
-            loadReferences: loadReferences.References, rotationPosition: existingSessions, learnedTargets: targets,
-            techniques: techniques, density: density));
-        var decisions = learning.Decisions;
-        if (usedTargets is null) decisions = [];
-        if (!generation.Succeeded) return null;
+        var continues = ContinuesFrom(previous, slot);
+        var build = await BuildBlockAsync(plan, slot, candidates, previousIds, continues, existingSessions, learn: true, ct);
+        if (!build.Generation.Succeeded) return null;
 
-        // The trace records the inputs this block was really generated from, read now: the plan may have changed since it was created.
         var now = clock.GetUtcNow();
-        var mesocycle = AddMesocycle(plan, slot, generation, now, firstIndex, MesocycleGenerationTrace.Capture(
-            profile, plan.Seed, slot, candidates, generation, existingSessions, continues, previousIds, loadReferences, usedTargets, now, techniques,
-            await ShadowCarryAsync(plan, slot, profile, ct), density));
+        var mesocycle = AddMesocycle(plan, slot, build.Generation, now, firstIndex, build.Trace!);
         // The plan is already tracked and the new block has a client-generated key: reached only through the plan's collection
         // EF would see it as an existing row (an UPDATE that affects nothing), so it is added explicitly.
         db.TrainingMesocycles.Add(mesocycle);
-        db.LongitudinalDecisions.AddRange(decisions);
-        await ApplyAdjustmentsAsync(plan, mesocycle, candidates, now, ct);
+        db.LongitudinalDecisions.AddRange(build.Decisions);
+        await ApplyAdjustmentsAsync(plan, mesocycle, mesocycle.Sessions, candidates, now, ct);
         try
         {
             await db.SaveChangesAsync(ct);
@@ -2703,6 +2692,42 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             return await db.TrainingMesocycles.AsNoTracking().FirstOrDefaultAsync(m => m.PlanId == plan.Id && m.Sequence == slot.Sequence, ct);
         }
         return mesocycle;
+    }
+
+    private sealed record BlockBuild(MesocycleGeneration Generation, GenerationTrace? Trace, IReadOnlyList<LongitudinalDecision> Decisions);
+
+    /// <summary>A preparation is as light as a deload: the block after it eases in too, instead of starting at full effort.</summary>
+    private static bool ContinuesFrom(TrainingMesocycle? previous, MesocycleSlot slot) =>
+        previous is { IsDeload: false } && previous.PhaseType != PreparationPhase.PhaseType && previous.Sequence == slot.Sequence - 1;
+
+    /// <summary>
+    /// Runs the generator for one block with the plan as it is now. It stores nothing: the caller saves the sessions, the trace and the
+    /// learning decisions together. The trace is null when the block could not be generated.
+    /// </summary>
+    private async Task<BlockBuild> BuildBlockAsync(
+        TrainingPlan plan, MesocycleSlot slot, CandidateMappingResult candidates, IReadOnlyList<string>? previousIds, bool continues,
+        int rotationPosition, bool learn, CancellationToken ct)
+    {
+        var profile = ProfileOf(plan);
+        var loadReferences = await LoadReferencesAsync(plan.UserId, ct);
+        // What this user's own history says about the weekly dose of each muscle (see LongitudinalLearning). It only moves the targets the
+        // priority planner already chose, by one set at most, and only with enough evidence; without it the block is generated as before.
+        var learning = learn
+            ? await LongitudinalLearning.ProposeAsync(db, plan, slot, profile, clock.GetUtcNow(), ct)
+            : LongitudinalProposal.None;
+        var techniques = TechniquesFor(loadReferences);
+        var density = DensityFor(loadReferences);
+        var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, targets => MesocycleGenerator.Generate(
+            profile, plan.Seed, slot, candidates.Candidates, previousIds, continuesPreviousBlock: continues,
+            loadReferences: loadReferences.References, rotationPosition: rotationPosition, learnedTargets: targets,
+            techniques: techniques, density: density));
+        if (!generation.Succeeded) return new(generation, null, []);
+
+        // The trace records the inputs this block was really generated from, read now: the plan may have changed since it was created.
+        var trace = MesocycleGenerationTrace.Capture(
+            profile, plan.Seed, slot, candidates.Candidates, generation, rotationPosition, continues, previousIds, loadReferences, usedTargets,
+            clock.GetUtcNow(), techniques, await ShadowCarryAsync(plan, slot, profile, ct), density);
+        return new(generation, trace, usedTargets is null ? [] : learning.Decisions);
     }
 
     /// <summary>
@@ -2777,6 +2802,16 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return firstIndex;
     }
 
+    private static PlannedSession NewSession(Guid planId, Guid mesocycleId, GeneratedSession session, DateTimeOffset now) => new()
+    {
+        Id = Guid.NewGuid(), PlanId = planId, MesocycleId = mesocycleId, WeekNumber = session.WeekNumber, Date = session.Date,
+        Title = session.Title, EstimatedDurationMinutes = session.EstimatedDurationMinutes,
+        PrescriptionJson = session.PrescriptionJson, Status = PlannedSessionStatus.Planned, UpdatedAt = now,
+        // The prescription as the engine produced it, copied verbatim: later edits (the engine's or the user's) never touch it.
+        OriginalPrescriptionJson = session.PrescriptionJson, OriginalPrescriptionSchemaVersion = PrescriptionChangeTrace.SnapshotSchemaVersion,
+        PrescriptionSource = PrescriptionSources.Engine
+    };
+
     private static TrainingMesocycle AddMesocycle(
         TrainingPlan plan, MesocycleSlot slot, MesocycleGeneration generation, DateTimeOffset now, int firstIndex, GenerationTrace trace)
     {
@@ -2788,15 +2823,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             EngineVersion = trace.EngineVersion, CatalogFingerprint = trace.CatalogFingerprint, GeneratedAt = trace.GeneratedAt
         };
         foreach (var session in generation.Sessions)
-            mesocycle.Sessions.Add(new PlannedSession
-            {
-                Id = Guid.NewGuid(), PlanId = plan.Id, MesocycleId = mesocycle.Id, WeekNumber = session.WeekNumber, Date = session.Date,
-                Title = session.Title, EstimatedDurationMinutes = session.EstimatedDurationMinutes,
-                PrescriptionJson = session.PrescriptionJson, Status = PlannedSessionStatus.Planned, UpdatedAt = now,
-                // The prescription as the engine produced it, copied verbatim: later edits (the engine's or the user's) never touch it.
-                OriginalPrescriptionJson = session.PrescriptionJson, OriginalPrescriptionSchemaVersion = PrescriptionChangeTrace.SnapshotSchemaVersion,
-                PrescriptionSource = PrescriptionSources.Engine
-            });
+            mesocycle.Sessions.Add(NewSession(plan.Id, mesocycle.Id, session, now));
         NumberSessions(mesocycle, firstIndex);
         plan.Mesocycles.Add(mesocycle);
         return mesocycle;
@@ -2997,7 +3024,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             T(plan.Origin == TrainingPlanOrigin.Manual ? ManualDisclaimer : Disclaimer),
             plan.SchedulingMode.ToString(), plan.SessionsPerPeriod,
             DecodePriorities(plan.MusclePriorities).ToDictionary(pair => pair.Key.ToString(), pair => pair.Value.ToString()),
-            EarliestLogDate: plan.StartDate.AddDays(-plan.ScheduleShiftDays));
+            EarliestLogDate: plan.StartDate.AddDays(-plan.ScheduleShiftDays),
+            CanChangeTrainingDays: plan.Status == TrainingPlanStatus.Active && CanChangeDays(plan) && position.State != PlanTimeline.Finished);
     }
 
     /// <summary>What the user did with the exercise a swapped one replaced, shown only while the replacement has no history of its own.</summary>

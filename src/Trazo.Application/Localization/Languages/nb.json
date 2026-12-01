@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Velg én til tre muskler å spesialisere deg på.",
  "Densidad intermedia · 3 días": "Middels treningsdensitet · 3 dager",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Tre helkroppsøkter på 40 til 45 minutter. Bruk kompatible supersett for å spare tid uten å endre valget av hovedøvelser eller kreve intensitetsteknikker.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Maksimal øktlengde må være mellom {0} og 180 minutter."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Maksimal øktlengde må være mellom {0} og 180 minutter.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Treningsdagene kan bare endres i en generert plan med kalender som ikke er et program.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "Det er ingen uker igjen i planen å bruke endringen på.",
+ "Esa distribución no admite ese número de días.": "Den inndelingen tillater ikke det antallet dager.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Det gikk ikke å lage en plan med de dagene; planen er ikke endret.",
+ "Los días indicados no son válidos.": "Dagene som er oppgitt, er ikke gyldige.",
+ "Cambiaste tus días de entrenamiento.": "Du har endret treningsdagene dine.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Du har endret treningsdagene eller inndelingen: det gjelder fra neste uke, og det tidligere endres ikke."
 }

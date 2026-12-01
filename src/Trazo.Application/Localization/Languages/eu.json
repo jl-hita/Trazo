@@ -660,5 +660,12 @@
  "Elige de uno a tres músculos para especializar.": "Aukeratu espezializatzeko gihar bat eta hiru artean.",
  "Densidad intermedia · 3 días": "Dentsitate ertaina · 3 egun",
  "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.": "Gorputz osoko hiru saio, 40 eta 45 minutu artekoak. Erabili elkarrekin bateragarriak diren superserieak denbora aurrezteko, ariketa nagusien hautaketa aldatu edo intentsitate-teknikak eskatu gabe.",
- "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Saioaren gehieneko iraupena {0} eta 180 minutu artekoa izan behar da."
+ "La duración máxima de sesión debe estar entre {0} y 180 minutos.": "Saioaren gehieneko iraupena {0} eta 180 minutu artekoa izan behar da.",
+ "Los días de entrenamiento solo se pueden cambiar en un plan generado con calendario que no sea un programa.": "Entrenamendu-egunak egutegia duen sortutako plan batean soilik alda daitezke, eta ez programa batean.",
+ "Ya no quedan semanas del plan en las que aplicar el cambio.": "Planean ez da geratzen aldaketa aplikatzeko asterik.",
+ "Esa distribución no admite ese número de días.": "Banaketa horrek ez du egun kopuru hori onartzen.",
+ "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Ezin izan da egun horiekin planik sortu; plana ez da aldatu.",
+ "Los días indicados no son válidos.": "Adierazitako egunak ez dira baliozkoak.",
+ "Cambiaste tus días de entrenamiento.": "Zure entrenamendu-egunak aldatu dituzu.",
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Entrenamendu-egunak edo banaketa aldatu dituzu: datorren astetik aplikatzen da eta aurrekoa ez da aldatzen."
 }
