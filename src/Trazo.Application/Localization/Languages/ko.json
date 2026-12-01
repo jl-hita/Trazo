@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "그 요일로는 플랜을 만들 수 없었어요. 플랜은 바뀌지 않았어요.",
  "Los días indicados no son válidos.": "선택한 요일이 올바르지 않아요.",
  "Cambiaste tus días de entrenamiento.": "운동 요일을 바꿨어요.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "운동 요일이나 분할을 바꿨어요. 다음 주부터 적용되며 이전 내용은 그대로예요."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "운동 요일이나 분할을 바꿨어요. 다음 주부터 적용되며 이전 내용은 그대로예요.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "다음에는 정해진 범위나 목표 RIR을 넘지 않는 선에서 세트당 최대 1회만 더 하세요.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "더 어려운 변형이나 중량 운동으로 넘어가기 전에 다른 세션에서 한 번 더 반복하세요.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "더 어려운 변형이나 중량 운동으로 넘어가세요.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "무게를 추가하세요. {0} kg부터 시작하고 반복 범위의 하단으로 돌아가세요.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "보조를 약 {0} kg으로 줄이고 반복 범위의 하단으로 돌아가세요."
 }

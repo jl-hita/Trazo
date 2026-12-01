@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Не удалось создать план с этими днями; план не изменён.",
  "Los días indicados no son válidos.": "Указанные дни недопустимы.",
  "Cambiaste tus días de entrenamiento.": "Дни тренировок изменены.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Изменены дни тренировок или сплит: действует со следующей недели, предыдущее не меняется."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Изменены дни тренировок или сплит: действует со следующей недели, предыдущее не меняется.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "В следующий раз добавь не больше одного повторения в подходе, не выходя за заданный диапазон и не теряя целевой RIR.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Повтори это ещё на одной тренировке, прежде чем переходить к более сложному варианту или упражнению с отягощением.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Перейди к более сложному варианту или упражнению с отягощением.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Добавь вес: начни с {0} кг и вернись к нижней границе диапазона повторений.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Уменьши помощь примерно до {0} кг и вернись к нижней границе диапазона повторений."
 }

@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Ezin izan da egun horiekin planik sortu; plana ez da aldatu.",
  "Los días indicados no son válidos.": "Adierazitako egunak ez dira baliozkoak.",
  "Cambiaste tus días de entrenamiento.": "Zure entrenamendu-egunak aldatu dituzu.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Entrenamendu-egunak edo banaketa aldatu dituzu: datorren astetik aplikatzen da eta aurrekoa ez da aldatzen."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Entrenamendu-egunak edo banaketa aldatu dituzu: datorren astetik aplikatzen da eta aurrekoa ez da aldatzen.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Hurrengoan, gehitu gehienez errepikapen bat serie bakoitzeko, ezarritako tartea gainditu gabe edo RIR helburua galdu gabe.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Errepikatu beste saio batean, aldaera zailago batera edo kargadun ariketa batera pasatu aurretik.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Pasa aldaera zailago batera edo kargadun ariketa batera.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Gehitu pisua: hasi {0} kg-rekin eta itzuli errepikapen-tartearen beheko muturrera.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Murriztu laguntza {0} kg ingurura eta itzuli errepikapen-tartearen beheko muturrera."
 }

@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using Trazo.Application.Catalog;
 using Trazo.Domain.Training;
 using Trazo.Infrastructure.Persistence;
+using Trazo.Training;
 
 namespace Trazo.Infrastructure.Seeding;
 
@@ -82,7 +83,8 @@ public sealed class ExerciseCatalogSeeder(
         row.InstructionsEs.SequenceEqual(m.InstructionsEs) && row.TipsEs.SequenceEqual(m.TipsEs) &&
         row.ForceType == m.ForceType && row.Mechanic == m.Mechanic && row.Difficulty == m.Difficulty &&
         row.Equipment == m.Equipment && row.BodyPart == m.BodyPart && row.Met.Equals(m.Met) &&
-        row.IsUnilateral == m.IsUnilateral && row.IsBodyweight == m.IsBodyweight && row.MovementPattern == m.MovementPattern &&
+        row.IsUnilateral == m.IsUnilateral && row.IsBodyweight == m.IsBodyweight && row.LoadMode == (m.LoadMode ?? TrainingLoadModes.Default(m.IsBodyweight).ToString()) &&
+        row.MovementPattern == m.MovementPattern &&
         row.PrimaryMuscles.SequenceEqual(m.PrimaryMuscles) && row.SecondaryMuscles.SequenceEqual(m.SecondaryMuscles) &&
         row.MinimumExperience == m.MinimumExperience && row.SuitableGoals.SequenceEqual(m.SuitableGoals) &&
         row.RequiredEquipment.SequenceEqual(m.RequiredEquipment) && row.SelectionPriority == m.SelectionPriority &&
@@ -103,6 +105,7 @@ public sealed class ExerciseCatalogSeeder(
         row.InstructionsEs = m.InstructionsEs; row.TipsEs = m.TipsEs; row.ForceType = m.ForceType; row.Mechanic = m.Mechanic;
         row.Difficulty = m.Difficulty; row.Equipment = m.Equipment; row.BodyPart = m.BodyPart; row.Met = m.Met;
         row.IsUnilateral = m.IsUnilateral; row.IsBodyweight = m.IsBodyweight; row.MovementPattern = m.MovementPattern;
+        row.LoadMode = m.LoadMode ?? TrainingLoadModes.Default(m.IsBodyweight).ToString();
         row.PrimaryMuscles = m.PrimaryMuscles; row.SecondaryMuscles = m.SecondaryMuscles;
         row.MinimumExperience = m.MinimumExperience; row.SuitableGoals = m.SuitableGoals;
         row.RequiredEquipment = m.RequiredEquipment; row.SelectionPriority = m.SelectionPriority;

@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "تعذّر إنشاء خطة بهذه الأيام؛ لم يتم تعديل الخطة.",
  "Los días indicados no son válidos.": "الأيام المحددة غير صالحة.",
  "Cambiaste tus días de entrenamiento.": "غيّرتَ أيام تمرينك.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "غيّرتَ أيام تمرينك أو التقسيم: يُطبَّق ابتداءً من الأسبوع القادم ولا يتغير ما سبقه."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "غيّرتَ أيام تمرينك أو التقسيم: يُطبَّق ابتداءً من الأسبوع القادم ولا يتغير ما سبقه.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "أضف تكرارًا واحدًا كحد أقصى لكل مجموعة في المرة القادمة، دون تجاوز النطاق المحدد أو فقدان RIR المستهدف.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "كرّر ذلك في جلسة أخرى قبل الانتقال إلى نسخة أصعب أو إلى تمرين بحمل.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "انتقل إلى نسخة أصعب أو إلى تمرين بحمل.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "أضف وزنًا: ابدأ بـ {0} كغ وعد إلى أسفل نطاق التكرارات.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "قلّل المساعدة إلى نحو {0} كغ وعد إلى أسفل نطاق التكرارات."
 }

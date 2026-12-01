@@ -125,7 +125,19 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         _today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(clock.GetUtcNow(), zone).DateTime);
         // Exercise names are stored in Spanish in the prescription; in any other language they are read from the catalog, once per request.
         if (Lang != AppLanguage.Es && _names is null) _names = await ExerciseNamesAsync(ct);
+        await EnsureLoadModesAsync(ct);
     }
+
+    private Dictionary<string, string>? _loadModes;
+
+    /// <summary>What the weight of a set means, once per request: the prescription does not store it, the catalog does.</summary>
+    private async Task EnsureLoadModesAsync(CancellationToken ct) =>
+        _loadModes ??= (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.LoadMode }).ToListAsync(ct))
+            .ToDictionary(e => e.Id, e => e.LoadMode, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The load mode of an exercise (External when the catalog does not know it, as for a custom one).</summary>
+    private string LoadModeOf(string exerciseId) =>
+        _loadModes is not null && _loadModes.TryGetValue(exerciseId, out var mode) ? mode : nameof(TrainingLoadMode.External);
 
     /// <summary>The names of the catalog in the request's language, in English where there is no translation.</summary>
     private async Task<Dictionary<string, string>> ExerciseNamesAsync(CancellationToken ct)
@@ -1936,6 +1948,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         TrainingPlan plan, PlannedSession logged, WorkoutLog workout, IReadOnlyList<TrainingExercisePrescription> prescribed,
         DateTimeOffset now, CancellationToken ct)
     {
+        await EnsureLoadModesAsync(ct);
         var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == plan.Id).ToDictionaryAsync(m => m.Id, ct);
         var pastLogs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets)
             .Where(l => l.PlanId == plan.Id && l.Id != workout.Id).OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt)
@@ -2934,6 +2947,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         Guid userId, IReadOnlyList<WorkoutLog> logs, IReadOnlySet<string> exercises, IReadOnlySet<Guid> deloadSessions,
         IReadOnlyDictionary<Guid, (Guid MesocycleId, string PrescriptionJson)> sessions, CancellationToken ct)
     {
+        await EnsureLoadModesAsync(ct);
         var hold = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.HoldProgression);
         var deload = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.Deload);
         // Compared in memory: SQLite cannot filter by a DateTimeOffset, and these rows are few.
@@ -2980,14 +2994,15 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     }
 
     /// <summary>One exercise of a logged session as the progression reads it.</summary>
-    private static ExerciseExposureRecord ExposureOf(
+    private ExerciseExposureRecord ExposureOf(
         WorkoutLog log, IReadOnlyDictionary<string, MuscleFeedbackInput> answers, Guid mesocycleId, TrainingExercisePrescription exercise,
         bool eligible, IReadOnlyDictionary<string, int> originalSets) =>
         new(log.PerformedAt, exercise.ExerciseId, exercise.Sets, exercise.MinRepetitions, exercise.MaxRepetitions,
             exercise.TargetRepetitionsInReserve, exercise.ProgressionRule, eligible,
             LoggedSets.ProgressionRecords(log.Sets.Where(s => s.ExerciseId == exercise.ExerciseId)), log.Outcome,
             SessionRecovery.ForExercise(log.Recovery, answers, exercise.PrimaryMuscleGroups.Select(m => m.ToString()).ToList()),
-            originalSets.TryGetValue(exercise.ExerciseId, out var dose) ? dose : null, mesocycleId);
+            originalSets.TryGetValue(exercise.ExerciseId, out var dose) ? dose : null, mesocycleId,
+            TrainingLoadModes.Parse(LoadModeOf(exercise.ExerciseId)));
 
     private async Task<CandidateMappingResult> LoadCandidatesAsync(CancellationToken ct) =>
         ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct));
@@ -3047,7 +3062,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             PrescriptionJson.SupersetGroup(session.PrescriptionJson, e.ExerciseId),
             PrescriptionJson.IsExtra(session.PrescriptionJson, e.ExerciseId),
             ReplacedReference(session, e.ExerciseId, last),
-            client.Techniques ? e.Technique : null)).ToList(),
+            client.Techniques ? e.Technique : null,
+            LoadModeOf(e.ExerciseId))).ToList(),
         log is null ? null : new LogView(
             log.Id, log.LoggedAt, log.Outcome.ToString(), log.NonCompletionReason, log.Recovery, log.SessionRpe, log.PainReported, log.Notes,
             (client.Techniques ? log.Sets : log.Sets.Main()).OrderBy(s => s.ExerciseId, StringComparer.Ordinal).ThenBy(s => s.SetNumber).ThenBy(s => s.SegmentIndex)

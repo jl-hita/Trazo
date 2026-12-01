@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Δεν ήταν δυνατή η δημιουργία προγράμματος με αυτές τις ημέρες· το πρόγραμμα δεν άλλαξε.",
  "Los días indicados no son válidos.": "Οι ημέρες που δόθηκαν δεν είναι έγκυρες.",
  "Cambiaste tus días de entrenamiento.": "Άλλαξες τις ημέρες προπόνησής σου.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Άλλαξες τις ημέρες προπόνησης ή τον διαχωρισμό: ισχύει από την επόμενη εβδομάδα και τα προηγούμενα δεν αλλάζουν."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Άλλαξες τις ημέρες προπόνησης ή τον διαχωρισμό: ισχύει από την επόμενη εβδομάδα και τα προηγούμενα δεν αλλάζουν.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Πρόσθεσε το πολύ μία επανάληψη ανά σετ την επόμενη φορά, χωρίς να ξεπεράσεις το καθορισμένο εύρος ή να χάσεις το στόχο RIR.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Επανέλαβέ το σε μία ακόμη συνεδρία πριν περάσεις σε πιο δύσκολη παραλλαγή ή σε άσκηση με φορτίο.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Πέρασε σε πιο δύσκολη παραλλαγή ή σε άσκηση με φορτίο.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Πρόσθεσε βάρος: ξεκίνα με {0} kg και γύρνα στο κάτω άκρο του εύρους επαναλήψεων.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Μείωσε τη βοήθεια στα {0} kg περίπου και γύρνα στο κάτω άκρο του εύρους επαναλήψεων."
 }

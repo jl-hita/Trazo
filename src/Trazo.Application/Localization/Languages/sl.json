@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "S temi dnevi načrta ni bilo mogoče ustvariti; načrt ni spremenjen.",
  "Los días indicados no son válidos.": "Navedeni dnevi niso veljavni.",
  "Cambiaste tus días de entrenamiento.": "Spremenil(a) si dneve vadbe.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Spremenil(a) si dneve vadbe ali razdelitev: velja od naslednjega tedna, prejšnje pa se ne spremeni."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Spremenil(a) si dneve vadbe ali razdelitev: velja od naslednjega tedna, prejšnje pa se ne spremeni.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Naslednjič dodaj največ eno ponovitev na serijo, ne da bi presegel predpisani razpon ali izgubil ciljni RIR.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Ponovi to še na eni vadbi, preden preideš na težjo različico ali vajo z obremenitvijo.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Preidi na težjo različico ali vajo z obremenitvijo.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Dodaj težo: začni z {0} kg in se vrni na spodnjo mejo razpona ponovitev.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Zmanjšaj pomoč na približno {0} kg in se vrni na spodnjo mejo razpona ponovitev."
 }

@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Не можеше да се создаде план со тие денови; планот не е изменет.",
  "Los días indicados no son válidos.": "Наведените денови не се важечки.",
  "Cambiaste tus días de entrenamiento.": "Ги смени твоите денови за тренинг.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Ги смени деновите за тренинг или поделбата: важи од следната недела, а претходното не се менува."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Ги смени деновите за тренинг или поделбата: важи од следната недела, а претходното не се менува.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Следниот пат додади најмногу едно повторување по серија, без да го надминеш пропишаниот опсег или да ја изгубиш целната RIR.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Повтори го во уште една сесија пред да преминеш на потешка варијанта или на вежба со оптоварување.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Премини на потешка варијанта или на вежба со оптоварување.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Додади тежина: започни со {0} кг и врати се на долната граница на опсегот на повторувања.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Намали ја помошта на околу {0} кг и врати се на долната граница на опсегот на повторувања."
 }

@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "No s'ha pogut generar un pla amb aquests dies; el pla no s'ha modificat.",
  "Los días indicados no son válidos.": "Els dies indicats no són vàlids.",
  "Cambiaste tus días de entrenamiento.": "Has canviat els teus dies d'entrenament.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Has canviat els teus dies d'entrenament o la distribució: s'aplica a partir de la setmana vinent i l'anterior no canvia."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Has canviat els teus dies d'entrenament o la distribució: s'aplica a partir de la setmana vinent i l'anterior no canvia.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Afegeix com a màxim una repetició per sèrie la propera vegada, sense superar el rang prescrit ni perdre l'RIR objectiu.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Repeteix-ho en una altra sessió abans de passar a una variant més difícil o a un exercici amb càrrega.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Passa a una variant més difícil o a un exercici amb càrrega.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Afegeix llast: comença amb {0} kg i torna a l'extrem inferior del rang de repeticions.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Redueix l'ajuda a uns {0} kg i torna a l'extrem inferior del rang de repeticions."
 }

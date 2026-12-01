@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "その曜日ではプランを作成できませんでした。プランは変更されていません。",
  "Los días indicados no son válidos.": "指定された曜日が正しくありません。",
  "Cambiaste tus días de entrenamiento.": "トレーニング日を変更しました。",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "トレーニング日または分割法を変更しました。来週から適用され、それより前は変わりません。"
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "トレーニング日または分割法を変更しました。来週から適用され、それより前は変わりません。",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "次回は、規定の範囲や目標RIRを崩さない範囲で、1セットあたり最大1回だけレップを増やしてください。",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "より難しいバリエーションや負荷のある種目に進む前に、別のセッションでもう一度行ってください。",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "より難しいバリエーションか、負荷のある種目に進んでください。",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "重りを追加します。{0} kgから始めて、レップ範囲の下限に戻ってください。",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "補助を約{0} kgまで減らし、レップ範囲の下限に戻ってください。"
 }

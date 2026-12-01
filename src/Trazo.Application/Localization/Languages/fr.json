@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Impossible de générer un programme avec ces jours ; le programme n'a pas été modifié.",
  "Los días indicados no son válidos.": "Les jours indiqués ne sont pas valides.",
  "Cambiaste tus días de entrenamiento.": "Tu as changé tes jours d'entraînement.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Tu as changé tes jours d'entraînement ou la répartition : cela s'applique dès la semaine prochaine et ce qui précède ne change pas."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Tu as changé tes jours d'entraînement ou la répartition : cela s'applique dès la semaine prochaine et ce qui précède ne change pas.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Ajoute au maximum une répétition par série la prochaine fois, sans dépasser la plage prescrite ni perdre le RIR cible.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Répète-le lors d'une autre séance avant de passer à une variante plus difficile ou à un exercice avec charge.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Passe à une variante plus difficile ou à un exercice avec charge.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Ajoute du poids : commence avec {0} kg et reviens au bas de la plage de répétitions.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Réduis l'assistance à environ {0} kg et reviens au bas de la plage de répétitions."
 }

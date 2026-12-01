@@ -141,7 +141,7 @@
   },
   {
     "id": "assisted-pull-ups",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Dominadas Asistidas",
     "nameEn": "Assisted Pull-Up",
@@ -166,6 +166,7 @@
     "met": 6,
     "isUnilateral": false,
     "isBodyweight": false,
+    "loadMode": "Assisted",
     "movementPattern": "VerticalPull",
     "primaryMuscles": [
       "Lats"
@@ -1015,7 +1016,7 @@
   },
   {
     "id": "bent-knee-inverted-row",
-    "version": 7,
+    "version": 8,
     "source": "trazo-curated",
     "nameEs": "Remo Invertido con Rodillas Flexionadas",
     "nameEn": "Bent-Knee Inverted Row",
@@ -1038,6 +1039,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "HorizontalPull",
     "primaryMuscles": [
       "Lats",
@@ -1086,7 +1088,7 @@
   },
   {
     "id": "bodyweight-calf-raise",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Elevación de Gemelos con Peso Corporal",
     "nameEn": "Bodyweight Calf Raise",
@@ -1111,6 +1113,7 @@
     "met": 3.5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "BodyweightLoadable",
     "movementPattern": "Accessory",
     "primaryMuscles": [
       "Calves"
@@ -1147,7 +1150,7 @@
   },
   {
     "id": "bodyweight-reverse-lunge",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Zancada Inversa con Peso Corporal",
     "nameEn": "Bodyweight Reverse Lunge",
@@ -1170,6 +1173,7 @@
     "met": 5,
     "isUnilateral": true,
     "isBodyweight": true,
+    "loadMode": "BodyweightLoadable",
     "movementPattern": "SingleLeg",
     "primaryMuscles": [
       "Glutes",
@@ -1209,7 +1213,7 @@
   },
   {
     "id": "bodyweight-squat",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Sentadilla con Peso Corporal",
     "nameEn": "Bodyweight Squat",
@@ -1232,6 +1236,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "BodyweightLoadable",
     "movementPattern": "Squat",
     "primaryMuscles": [
       "Glutes",
@@ -1948,7 +1953,7 @@
   },
   {
     "id": "captains-chair-knee-raise",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Elevación de Rodillas en Silla Romana",
     "nameEn": "Captain's Chair Knee Raise",
@@ -1973,6 +1978,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Core",
     "primaryMuscles": [
       "HipFlexors",
@@ -2371,7 +2377,7 @@
   },
   {
     "id": "chin-ups",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Dominadas en Supinación",
     "nameEn": "Chin-Ups",
@@ -2394,6 +2400,7 @@
     "met": 6,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "BodyweightLoadable",
     "movementPattern": "VerticalPull",
     "primaryMuscles": [
       "Lats"
@@ -2705,7 +2712,7 @@
   },
   {
     "id": "dead-bug",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Dead Bug",
     "nameEn": "Dead Bug",
@@ -2729,6 +2736,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Core",
     "primaryMuscles": [
       "Abdominals"
@@ -2907,7 +2915,7 @@
   },
   {
     "id": "dragon-flag",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Dragon Flag",
     "nameEn": "Dragon Flag",
@@ -2930,6 +2938,7 @@
     "met": 6,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Core",
     "primaryMuscles": [
       "Abdominals"
@@ -3583,7 +3592,7 @@
   },
   {
     "id": "elevated-pike-push-up",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pica con Manos Elevadas",
     "nameEn": "Elevated Pike Push-Up",
@@ -3606,6 +3615,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "VerticalPush",
     "primaryMuscles": [
       "Deltoids"
@@ -3789,7 +3799,7 @@
   },
   {
     "id": "glute-bridge",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Puente de Glúteos",
     "nameEn": "Glute Bridge",
@@ -3814,6 +3824,7 @@
     "met": 3.5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "BodyweightLoadable",
     "movementPattern": "Hinge",
     "primaryMuscles": [
       "Glutes"
@@ -4121,7 +4132,7 @@
   },
   {
     "id": "handstand-push-up",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pino",
     "nameEn": "Handstand Push-Up",
@@ -4144,6 +4155,7 @@
     "met": 7,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "VerticalPush",
     "primaryMuscles": [
       "Deltoids"
@@ -4186,7 +4198,7 @@
   },
   {
     "id": "hanging-knee-raise",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Elevación de Rodillas Colgado",
     "nameEn": "Hanging Knee Raise",
@@ -4211,6 +4223,7 @@
     "met": 6,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Core",
     "primaryMuscles": [
       "HipFlexors",
@@ -4255,7 +4268,7 @@
   },
   {
     "id": "hanging-leg-raise",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Elevación de Piernas Colgado",
     "nameEn": "Hanging Leg Raise",
@@ -4278,6 +4291,7 @@
     "met": 6,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Core",
     "primaryMuscles": [
       "HipFlexors",
@@ -4929,7 +4943,7 @@
   },
   {
     "id": "incline-push-ups",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Flexiones Inclinadas",
     "nameEn": "Incline Push-Up",
@@ -4954,6 +4968,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "HorizontalPush",
     "primaryMuscles": [
       "Chest"
@@ -5211,7 +5226,7 @@
   },
   {
     "id": "knee-push-ups",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Flexiones con Rodillas Apoyadas",
     "nameEn": "Knee Push-Up",
@@ -5237,6 +5252,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "HorizontalPush",
     "primaryMuscles": [
       "Chest"
@@ -5689,7 +5705,7 @@
   },
   {
     "id": "lying-leg-raise",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Elevación de Piernas Tumbado",
     "nameEn": "Lying Leg Raise",
@@ -5712,6 +5728,7 @@
     "met": 3.5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Core",
     "primaryMuscles": [
       "Abdominals",
@@ -6225,7 +6242,7 @@
   },
   {
     "id": "negative-pull-up",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Dominadas Negativas",
     "nameEn": "Negative Pull-Up",
@@ -6248,6 +6265,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "VerticalPull",
     "primaryMuscles": [
       "Lats"
@@ -6291,7 +6309,7 @@
   },
   {
     "id": "nordic-hamstring-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl Nórdico de Isquiotibiales",
     "nameEn": "Nordic Hamstring Curl",
@@ -6317,6 +6335,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Accessory",
     "primaryMuscles": [
       "Hamstrings"
@@ -6567,7 +6586,7 @@
   },
   {
     "id": "parallel-bar-dips",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Fondos en Paralelas",
     "nameEn": "Parallel Bar Dips",
@@ -6590,6 +6609,7 @@
     "met": 3.5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "HorizontalPush",
     "primaryMuscles": [
       "Chest",
@@ -6912,7 +6932,7 @@
   },
   {
     "id": "pike-push-up",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pica",
     "nameEn": "Pike Push-Up",
@@ -6935,6 +6955,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "VerticalPush",
     "primaryMuscles": [
       "Deltoids"
@@ -6978,7 +6999,7 @@
   },
   {
     "id": "pistol-squat",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Sentadilla a una Pierna (Pistol)",
     "nameEn": "Pistol Squat",
@@ -7001,6 +7022,7 @@
     "met": 6,
     "isUnilateral": true,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "SingleLeg",
     "primaryMuscles": [
       "Glutes",
@@ -7043,7 +7065,7 @@
   },
   {
     "id": "plank",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Plancha Frontal",
     "nameEn": "Plank",
@@ -7066,6 +7088,7 @@
     "met": 3.5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Core",
     "primaryMuscles": [
       "Abdominals"
@@ -7238,7 +7261,7 @@
   },
   {
     "id": "pull-up",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Dominadas",
     "nameEn": "Pull-Up",
@@ -7261,6 +7284,7 @@
     "met": 6,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "BodyweightLoadable",
     "movementPattern": "VerticalPull",
     "primaryMuscles": [
       "Lats"
@@ -7377,7 +7401,7 @@
   },
   {
     "id": "push-up",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Flexiones",
     "nameEn": "Push-Up",
@@ -7402,6 +7426,7 @@
     "met": 5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "HorizontalPush",
     "primaryMuscles": [
       "Chest"
@@ -7587,7 +7612,7 @@
   },
   {
     "id": "reverse-nordic-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl Nórdico Inverso",
     "nameEn": "Reverse Nordic Curl",
@@ -7613,6 +7638,7 @@
     "met": 3.5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Accessory",
     "primaryMuscles": [
       "Quadriceps"
@@ -8266,7 +8292,7 @@
   },
   {
     "id": "side-lying-hip-abduction",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Abducción de Cadera Tumbado de Lado",
     "nameEn": "Side-Lying Hip Abduction",
@@ -8290,6 +8316,7 @@
     "met": 3.5,
     "isUnilateral": true,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Accessory",
     "primaryMuscles": [
       "Abductors",
@@ -8328,7 +8355,7 @@
   },
   {
     "id": "side-lying-hip-adduction",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Aducción de Cadera Tumbado de Lado",
     "nameEn": "Side-Lying Hip Adduction",
@@ -8354,6 +8381,7 @@
     "met": 3.5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Accessory",
     "primaryMuscles": [
       "Adductors"
@@ -8390,7 +8418,7 @@
   },
   {
     "id": "side-plank",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Plancha Lateral",
     "nameEn": "Side Plank",
@@ -8415,6 +8443,7 @@
     "met": 3.5,
     "isUnilateral": false,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Core",
     "primaryMuscles": [
       "Obliques",
@@ -8593,7 +8622,7 @@
   },
   {
     "id": "single-leg-glute-bridge",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Puente de Glúteos a una Pierna",
     "nameEn": "Single-Leg Glute Bridge",
@@ -8616,6 +8645,7 @@
     "met": 4,
     "isUnilateral": true,
     "isBodyweight": true,
+    "loadMode": "BodyweightLoadable",
     "movementPattern": "Hinge",
     "primaryMuscles": [
       "Glutes"
@@ -9185,7 +9215,7 @@
   },
   {
     "id": "standing-hip-abduction",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Abducción de Cadera de Pie",
     "nameEn": "Standing Hip Abduction",
@@ -9211,6 +9241,7 @@
     "met": 3.5,
     "isUnilateral": true,
     "isBodyweight": true,
+    "loadMode": "Bodyweight",
     "movementPattern": "Accessory",
     "primaryMuscles": [
       "Abductors",
@@ -9252,7 +9283,7 @@
   },
   {
     "id": "step-ups",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Subidas al Escalón",
     "nameEn": "Step-Up",
@@ -9278,6 +9309,7 @@
     "met": 5,
     "isUnilateral": true,
     "isBodyweight": true,
+    "loadMode": "BodyweightLoadable",
     "movementPattern": "SingleLeg",
     "primaryMuscles": [
       "Glutes",
