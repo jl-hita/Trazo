@@ -110,3 +110,6 @@ Backups diarios cifrados de la BD y los secretos a Google Drive, y cómo restaur
 - Los secretos viven únicamente en `/etc/trazo/trazo.env` (0640 root:trazo); nada en el repositorio ni en el runner.
 - Kestrel escucha solo en `127.0.0.1:5001`; Nginx es la única entrada pública.
 - Los workflows se ejecutan en tu servidor: no permitas que PRs de terceros disparen jobs en el runner (el workflow solo se activa con push a `main` y manualmente).
+
+## Monitor externo
+El workflow `Uptime monitor` consulta cada 10 minutos, desde los runners de GitHub, `https://<host>/health/ready` (tres intentos) y la caducidad del certificado (aviso con menos de 14 días). Si falla, el trabajo queda en rojo y GitHub avisa por correo y en su app móvil. Para un aviso propio al móvil, crea el secret `MONITOR_NOTIFY_URL` (una URL a la que se hace POST, p. ej. un tema secreto de ntfy): solo se avisa al caer y al recuperarse. El host se cambia con la variable de repositorio `MONITOR_HOST` (por defecto `trazostrength.duckdns.org`). GitHub desactiva los workflows programados tras 60 días sin actividad en el repositorio.
