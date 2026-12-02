@@ -352,6 +352,7 @@
  "No hay en el catálogo ningún ejercicio revisado que pueda sustituir a este con tu nivel, objetivo y material.": "Luettelossa ei ole tarkistettua liikettä, joka voisi korvata tämän tasollasi, tavoitteellasi ja välineilläsi.",
  "Consulta con tu profesional.": "Puhu ammattilaisen kanssa.",
  "Haz {0} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar {1}.": "Tee {0} hyvin kevyttä lämmittelysettiä kaukana uupumuksesta ennen työsettejä valmistellaksesi liikettä {1}.",
+ "Series de aproximación hasta el peso de trabajo (porcentaje × repeticiones): {0}. Descansa 1-2 minutos entre ellas. No cuentan como series de trabajo.": "Nousevat lämmittelysarjat työpainoon asti (prosentti × toistot): {0}. Lepää niiden välissä 1-2 minuuttia. Niitä ei lasketa työsarjoiksi.",
  "No cuentan como series de trabajo.": "Niitä ei lasketa työseteiksi.",
  "No hay ejercicios compatibles para el patrón '{0}'.": "Liikemallille '{0}' ei ole sopivia liikkeitä.",
  "Comprueba aprobación, patrón, objetivo, nivel mínimo, material disponible y ejercicios excluidos.": "Tarkista hyväksyntä, liikemalli, tavoite, vähimmäistaso, käytettävissä olevat välineet ja poissuljetut liikkeet.",

@@ -352,6 +352,7 @@
  "No hay en el catálogo ningún ejercicio revisado que pueda sustituir a este con tu nivel, objetivo y material.": "Det finns ingen granskad övning i katalogen som kan ersätta den här med din nivå, ditt mål och din utrustning.",
  "Consulta con tu profesional.": "Prata med din tränare.",
  "Haz {0} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar {1}.": "Gör {0} mycket lätta uppvärmningsset, långt från utmattning, före arbetsseten, för att förbereda {1}.",
+ "Series de aproximación hasta el peso de trabajo (porcentaje × repeticiones): {0}. Descansa 1-2 minutos entre ellas. No cuentan como series de trabajo.": "Uppbyggnadsset upp till arbetsvikten (procent × repetitioner): {0}. Vila 1-2 minuter mellan dem. De räknas inte som arbetsset.",
  "No cuentan como series de trabajo.": "De räknas inte som arbetsset.",
  "No hay ejercicios compatibles para el patrón '{0}'.": "Det finns inga förenliga övningar för rörelsemönstret '{0}'.",
  "Comprueba aprobación, patrón, objetivo, nivel mínimo, material disponible y ejercicios excluidos.": "Kontrollera godkännande, mönster, mål, lägsta nivå, tillgänglig utrustning och uteslutna övningar.",

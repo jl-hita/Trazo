@@ -352,6 +352,7 @@
  "No hay en el catálogo ningún ejercicio revisado que pueda sustituir a este con tu nivel, objetivo y material.": "あなたのレベル・目標・器具で代わりになる確認済みの種目はカタログにありません。",
  "Consulta con tu profesional.": "専門家に相談してください。",
  "Haz {0} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar {1}.": "{1}の準備として、作業セットの前に限界に余裕のある非常に軽いウォームアップを{0}セット行ってください。",
+ "Series de aproximación hasta el peso de trabajo (porcentaje × repeticiones): {0}. Descansa 1-2 minutos entre ellas. No cuentan como series de trabajo.": "作業重量までのアップセット（割合 × 回数）：{0}。セット間は1〜2分休みます。作業セットには数えません。",
  "No cuentan como series de trabajo.": "作業セットには数えません。",
  "No hay ejercicios compatibles para el patrón '{0}'.": "パターン「{0}」に合う種目がありません。",
  "Comprueba aprobación, patrón, objetivo, nivel mínimo, material disponible y ejercicios excluidos.": "承認状況、パターン、目標、最低レベル、利用できる器具、除外種目を確認してください。",

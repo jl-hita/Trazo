@@ -173,8 +173,8 @@ public static class TrainingPrescriptionValidator
                     errors.Add($"{exercisePrefix}: el incremento mínimo de carga debe ser positivo cuando se especifica.");
                 if (exercise.MaximumLoadIncreasePercent is <= 0 or > 10)
                     errors.Add($"{exercisePrefix}: el incremento máximo de carga debe ser mayor que 0 y no superar el 10 % cuando se especifica.");
-                if (exercise.WarmupSets is < 0 or > 3 || exercise.WarmupNote?.Length > 300)
-                    errors.Add($"{exercisePrefix}: las series de aproximación deben estar entre 0 y 3 y la nota admite hasta 300 caracteres.");
+                if (exercise.WarmupSets is < 0 or > TrainingWarmupRamp.MaximumSets || exercise.WarmupNote?.Length > 300)
+                    errors.Add($"{exercisePrefix}: las series de aproximación deben estar entre 0 y 4 y la nota admite hasta 300 caracteres.");
                 if (exercise.TargetLoadKg is <= 0 or > 1000 || exercise.LoadBasis?.Length > 300)
                     errors.Add($"{exercisePrefix}: la carga objetivo debe ser positiva (máximo 1000 kg) y su motivo admite hasta 300 caracteres.");
                 if (!Enum.IsDefined(exercise.ProgressionRule))
