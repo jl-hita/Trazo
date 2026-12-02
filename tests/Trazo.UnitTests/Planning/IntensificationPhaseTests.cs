@@ -43,6 +43,23 @@ public sealed class IntensificationPhaseTests
     }
 
     [Fact]
+    public void TheLastWeekOfAStrengthPlanKeepsTheIntensityWithFewerSets()
+    {
+        var profile = PlanTestCatalog.Profile(TrainingGoal.Strength, TrainingExperience.Advanced, 4,
+            ["barbell", "bench", "squat-rack", "dumbbell", "cable", "machine", "pull-up-bar"], null, null);
+        var slot = new MesocycleSlot(3, 2, "intensification", profile.TotalWeeks - 3, 4);
+
+        var block = MesocycleGenerator.Generate(profile, 7, slot, PlanTestCatalog.Candidates(), continuesPreviousBlock: true);
+
+        Assert.True(block.Succeeded);
+        var before = block.Sessions.Where(s => s.WeekNumber == profile.TotalWeeks - 1).SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)).ToList();
+        var last = block.Sessions.Where(s => s.WeekNumber == profile.TotalWeeks).SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)).ToList();
+        Assert.True(last.Sum(e => e.Sets) <= before.Sum(e => e.Sets) * 0.7m);
+        Assert.Equal(before.Select(e => (e.ExerciseId, e.MinRepetitions, e.MaxRepetitions)), last.Select(e => (e.ExerciseId, e.MinRepetitions, e.MaxRepetitions)));
+        Assert.Equal(FinalTaper.Objective, MacrocyclePlanner.Build(profile).Draft!.Phases[^1].Objective);
+    }
+
+    [Fact]
     public void AnIntensificationBlockOfAStrengthPlanLowersTheHeavyLiftsComparedWithAccumulation()
     {
         var profile = PlanTestCatalog.Profile(TrainingGoal.Strength, TrainingExperience.Advanced, 4,

@@ -1091,6 +1091,13 @@ longer gets "very easy" approach sets. It gets steps up to the working weight (`
 - Ramping up before heavy work is common coaching practice. The exact steps are a product convention, not a figure from a guideline.
 - Only blocks generated from this version on. DietoExpress has its own copy of the engine and does not have this change.
 
+## Final taper of strength plans
+
+When the plan ends in an intensification phase (strength, non-beginners, six weeks or more), its last week keeps exercises, loads,
+repetitions and effort and halves the sets (the main lifts keep at least two), without intensity techniques (`FinalTaper`,
+Application layer, engine untouched). Basis: reducing volume with intensity kept for up to two weeks (Travis et al. 2020, Sports
+8:125). The exact rounding is a product choice. No one-repetition maximum test is prescribed.
+
 ## Engine 0.25.0: the bench press opens a session of a strength week
 
 Generated strength weeks of two or three days never opened a session with the bench press: it came after the squat at 5-8, while the

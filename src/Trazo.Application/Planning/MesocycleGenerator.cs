@@ -91,13 +91,17 @@ public static class MesocycleGenerator
 
         // The engine returns the sessions of every period in program order. A sequence plan keeps that order and has no dates;
         // a calendar plan places each session on its training day of the week.
+        var taper = FinalTaper.Applies(profile, slot);
         var phased = result.Prescription!.Sessions.Select(session => session with
         {
-            Exercises = slot.PhaseType == IntensificationPhase.PhaseType ? IntensificationPhase.Apply(session.Exercises)
+            Exercises = slot.PhaseType == IntensificationPhase.PhaseType
+                ? taper && session.WeekNumber == slot.Weeks
+                    ? FinalTaper.Apply(IntensificationPhase.Apply(session.Exercises))
+                    : IntensificationPhase.Apply(session.Exercises)
                 : slot.IsPreparation ? PreparationPhase.Apply(session.Exercises, session.WeekNumber, slot.Weeks,
                     PreparationPhase.ProfileFor(profile.Readiness, profile.Experience, profile.LongBreak))
                 : session.Exercises
-        }).Select(session => slot.IsPreparation
+        }).Select(session => slot.IsPreparation || (taper && session.WeekNumber == slot.Weeks)
             // The engine estimated the session before it was lowered: a shorter session says so, the same way the engine does for its own changes.
             ? session with { EstimatedDurationMinutes = (int)Math.Ceiling(TrainingProgramVolumeAllocator.EstimateDurationSeconds(session) / 60m) }
             : session).ToArray();
@@ -108,7 +112,7 @@ public static class MesocycleGenerator
             var introduction = slot.Weeks >= 3 && !continuesPreviousBlock ? 1 : 0;
             var lowered = learnedTargets?.Keys.ToArray() ?? [];
             foreach (var group in planned.Select((session, index) => (session, index))
-                         .Where(x => x.session.WeekNumber != introduction).GroupBy(x => x.session.WeekNumber).ToArray())
+                         .Where(x => x.session.WeekNumber != introduction && !(taper && x.session.WeekNumber == slot.Weeks)).GroupBy(x => x.session.WeekNumber).ToArray())
             {
                 var week = TechniquePlanner.ApplyToWeek(
                     profile, group.Select(x => x.session).ToArray(), catalog, techniques, lowered);
