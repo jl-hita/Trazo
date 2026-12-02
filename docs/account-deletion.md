@@ -38,7 +38,9 @@ two-factor authentication (TOTP or an unused recovery code).
 
 ## Health data consent
 
-Injury areas, pain and discomfort marks and illness as a reason are health data (GDPR art. 9). The app asks for an explicit, optional
+Injury areas, pain and discomfort marks, illness as a reason and the optional body data used to estimate calories (weight, height,
+sex, year of birth; `body_profiles`, erased on withdrawal) are health data (GDPR art. 9). Endurance activities (`cardio_activities`)
+are training history: kept on withdrawal, deleted with the account. The app asks for an explicit, optional
 consent the first time one of them is about to be entered; `GET /api/v1/account` reports it as `healthConsent`.
 
 - `PUT /api/v1/account/health-consent` `{"consent": true}` records the date it was given.
