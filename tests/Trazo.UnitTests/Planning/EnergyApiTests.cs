@@ -38,6 +38,8 @@ public sealed class EnergyApiTests() : PlansApiBase(enforced: false)
         await client.PostAsJsonAsync("/api/v1/energy/activities", Ride(key));
         Assert.Equal(1, (await JsonAsync(await client.GetAsync("/api/v1/energy/activities?from=2026-11-01"))).GetArrayLength());
 
+        // Test accounts start with the consent given: take it back first.
+        await client.PutAsJsonAsync("/api/v1/account/health-consent", new { consent = false });
         Assert.Equal(HttpStatusCode.Forbidden, (await client.PutAsJsonAsync("/api/v1/energy/body", Body)).StatusCode);
         await client.PutAsJsonAsync("/api/v1/account/health-consent", new { consent = true });
         Assert.Equal(HttpStatusCode.OK, (await client.PutAsJsonAsync("/api/v1/energy/body", Body)).StatusCode);
