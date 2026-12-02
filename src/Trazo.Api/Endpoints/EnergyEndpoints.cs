@@ -61,7 +61,7 @@ public static class EnergyEndpoints
         if (request.HeightCm is < 100 or > 250) errors["heightCm"] = ["La altura debe estar entre 100 y 250 cm."];
         if (sex is not (null or "female" or "male")) errors["sex"] = ["Usa female o male, o déjalo vacío."];
         var year = clock.GetUtcNow().Year;
-        if (request.BirthYear is { } born && (born < year - 100 || born > year - 14)) errors["birthYear"] = ["El año de nacimiento no es válido."];
+        if (request.BirthYear is { } born && (born < year - 100 || born > year - 16)) errors["birthYear"] = ["El año de nacimiento no es válido."];
         if (errors.Count > 0) return Results.ValidationProblem(errors);
         if (!await db.Users.AnyAsync(u => u.Id == userId && u.HealthConsentAt != null, ct))
             return Results.Problem(statusCode: StatusCodes.Status403Forbidden, title: "health_consent_required",
