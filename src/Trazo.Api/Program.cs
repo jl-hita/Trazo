@@ -341,6 +341,7 @@ app.MapGet("/api/v1", () => Results.Ok(new
 .WithName("ApiInfo");
 
 app.MapExerciseCatalogEndpoints();
+app.MapEnergyEndpoints();
 app.MapSetupEndpoints();
 app.MapAuthenticationEndpoints();
 app.MapAdminUsersEndpoints();

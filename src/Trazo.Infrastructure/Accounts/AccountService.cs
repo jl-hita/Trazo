@@ -279,6 +279,8 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         rows += await StepAsync(db.CampaignAttributions.Where(a => a.UserId == userId), ct);
         rows += await StepAsync(db.RefreshTokens.Where(t => t.UserId == userId), ct);
         rows += await StepAsync(db.FeedbackEntries.Where(f => f.UserId == userId), ct);
+        rows += await StepAsync(db.BodyProfiles.Where(b => b.UserId == userId), ct);
+        rows += await StepAsync(db.CardioActivities.Where(a => a.UserId == userId), ct);
         rows += await StepAsync(db.DeviceTokens.Where(t => t.UserId == userId), ct);
         rows += await StepAsync(db.AuthChallenges.Where(c => c.UserId == userId), ct);
         rows += await StepAsync(db.AuthRecoveryCodes.Where(c => c.UserId == userId), ct);
@@ -384,6 +386,9 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         var waitlist = await db.WaitlistEntries.AsNoTracking().Where(w => w.Email == waitlistEmail).ToListAsync(ct);
         var invited = invitations.FirstOrDefault(r => r.ReferredUserId == userId);
 
+        var body = await db.BodyProfiles.AsNoTracking().FirstOrDefaultAsync(b => b.UserId == userId, ct);
+        var activities = (await db.CardioActivities.AsNoTracking().Where(a => a.UserId == userId).ToListAsync(ct)).OrderBy(a => a.Date).ToList();
+
         return new AccountExport(
             clock.GetUtcNow(), "2",
             new ExportAccount(user.Id, user.Email, user.DisplayName, user.Role, user.EmailVerifiedAt, user.PasswordHash is not null,
@@ -440,7 +445,9 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
                 invitations.Where(r => r.ReferrerUserId == userId).OrderBy(r => r.AttributedAt)
                     .Select(r => new ExportInvitation(r.AttributedAt, r.Status, null, null, r.RewardDays)).ToList()),
             Campaign: attribution.Select(a => new ExportCampaign(campaigns.GetValueOrDefault(a.CampaignId), a.Source, a.AttributedAt)).ToList(),
-            Waitlist: waitlist.Select(w => new ExportWaitlist(w.Language, w.CreatedAt, w.ConsentAt, w.ConfirmedAt, w.InvitedAt)).ToList());
+            Waitlist: waitlist.Select(w => new ExportWaitlist(w.Language, w.CreatedAt, w.ConsentAt, w.ConfirmedAt, w.InvitedAt)).ToList(),
+            BodyData: body is null ? null : new ExportBodyData(body.WeightKg, body.HeightCm, body.Sex, body.BirthYear, body.UpdatedAt),
+            Activities: activities.Select(a => new ExportActivity(a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard)).ToList());
     }
 
     private static JsonElement ParseJson(string json)
@@ -468,7 +475,12 @@ public sealed record AccountExport(
     IReadOnlyList<ExportProductEvent>? ProductEvents = null,
     ExportReferrals? Referrals = null,
     IReadOnlyList<ExportCampaign>? Campaign = null,
-    IReadOnlyList<ExportWaitlist>? Waitlist = null);
+    IReadOnlyList<ExportWaitlist>? Waitlist = null,
+    ExportBodyData? BodyData = null,
+    IReadOnlyList<ExportActivity>? Activities = null);
+
+public sealed record ExportBodyData(decimal WeightKg, int? HeightCm, string? Sex, int? BirthYear, DateTimeOffset UpdatedAt);
+public sealed record ExportActivity(DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard);
 
 public sealed record ExportBlock(
     Guid PlanId, int Sequence, string Type, bool IsDeload, int StartWeek, int Weeks, DateTimeOffset CreatedAt, string? EngineVersion,

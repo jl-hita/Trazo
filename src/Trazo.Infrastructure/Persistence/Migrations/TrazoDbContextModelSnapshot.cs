@@ -202,6 +202,37 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.ToTable("error_report_outbox");
         });
 
+        modelBuilder.Entity("Trazo.Domain.Energy.BodyProfile", b =>
+        {
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.Property<decimal>("WeightKg").HasPrecision(5, 1).HasColumnType("numeric(5,1)");
+            b.Property<int?>("HeightCm").HasColumnType("integer");
+            b.Property<string>("Sex").HasMaxLength(6).HasColumnType("character varying(6)");
+            b.Property<int?>("BirthYear").HasColumnType("integer");
+            b.Property<DateTimeOffset>("UpdatedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("UserId");
+            b.ToTable("body_profiles");
+        });
+
+        modelBuilder.Entity("Trazo.Domain.Energy.CardioActivity", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.Property<DateOnly>("Date").HasColumnType("date");
+            b.Property<string>("Kind").IsRequired().HasMaxLength(8).HasColumnType("character varying(8)");
+            b.Property<int>("Minutes").HasColumnType("integer");
+            b.Property<int?>("DistanceMeters").HasColumnType("integer");
+            b.Property<int?>("AverageWatts").HasColumnType("integer");
+            b.Property<string>("Stroke").HasMaxLength(12).HasColumnType("character varying(12)");
+            b.Property<bool>("Hard").HasColumnType("boolean");
+            b.Property<Guid>("ClientRequestId").HasColumnType("uuid");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("Id");
+            b.HasIndex("UserId", "ClientRequestId").IsUnique();
+            b.HasIndex("UserId", "Date");
+            b.ToTable("cardio_activities");
+        });
+
         modelBuilder.Entity("Trazo.Domain.Support.FeedbackEntry", b =>
         {
             b.Property<Guid>("Id").HasColumnType("uuid");
