@@ -21,6 +21,9 @@ internal static class HealthDataEraser
     /// <summary>Changes the tracked rows; the caller saves them inside its transaction.</summary>
     public static async Task EraseAsync(TrazoDbContext db, Guid userId, CancellationToken ct)
     {
+        // Weight, height, sex and birth year are only kept with this consent.
+        db.BodyProfiles.RemoveRange(await db.BodyProfiles.Where(b => b.UserId == userId).ToListAsync(ct));
+
         var plans = await db.TrainingPlans.Where(p => p.UserId == userId).ToListAsync(ct);
         foreach (var plan in plans)
         {
