@@ -126,6 +126,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             }
         };
     });
+builder.Services.AddMemoryCache();
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy(SetupEndpoints.SuperadminPolicy, p => p.RequireRole("superadmin"));

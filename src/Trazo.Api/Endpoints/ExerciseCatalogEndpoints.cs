@@ -2,6 +2,10 @@ using Trazo.Training;
 using Trazo.Api.Support;
 using Trazo.Application.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text.Json;
 using Trazo.Domain.Training;
 using Trazo.Infrastructure.Persistence;
 
@@ -22,6 +26,12 @@ public static class ExerciseCatalogEndpoints
             .WithName("GetAllExercises")
             .WithSummary("Get every active exercise with its complete metadata, including required equipment.");
 
+        group.MapGet("/catalog", CompactCatalogAsync)
+            .WithName("GetCompactExerciseCatalog")
+            .WithSummary("Every active exercise with what the app needs to build a plan offline. Revalidate with If-None-Match.")
+            .Produces<IReadOnlyList<CompactExercise>>()
+            .Produces(StatusCodes.Status304NotModified);
+
         group.MapGet("/options", OptionsAsync)
             .WithName("GetExerciseFilterOptions")
             .WithSummary("Vocabulary of the catalog filters (movement patterns, muscles, equipment, levels) with Spanish labels and counts.")
@@ -36,6 +46,59 @@ public static class ExerciseCatalogEndpoints
             .WithSummary("Get the complete details of one exercise.");
 
         return endpoints;
+    }
+
+    /// <summary>How long one built copy of the compact catalog is served before the database is read again.</summary>
+    public static readonly TimeSpan CompactCatalogLifetime = TimeSpan.FromMinutes(1);
+
+    private sealed record CompactSnapshot(string ETag, byte[] Json, byte[] Gzip);
+
+    // Every app asks for this on start-up: the answer is built once a minute per language and is usually a bodyless 304.
+    private static async Task<IResult> CompactCatalogAsync(
+        TrazoDbContext db, HttpContext http, RequestLanguage requestLanguage, IMemoryCache cache, CancellationToken cancellationToken)
+    {
+        var code = requestLanguage.Current is AppLanguage.Es or AppLanguage.En ? null : requestLanguage.Current.Code();
+        var snapshot = await cache.GetOrCreateAsync($"exercise-catalog:{code}", async entry =>
+        {
+            entry.AbsoluteExpirationRelativeToNow = CompactCatalogLifetime;
+            return await BuildSnapshotAsync(db, code, cancellationToken);
+        });
+
+        http.Response.Headers.ETag = snapshot!.ETag;
+        http.Response.Headers.CacheControl = "public, no-cache";
+        http.Response.Headers.Vary = "Accept-Language, Accept-Encoding";
+        // A proxy that compresses on its own marks the tag as weak (W/"..."): it still names the same catalog.
+        if (http.Request.Headers.IfNoneMatch.ToString().Contains(snapshot.ETag, StringComparison.Ordinal))
+            return Results.StatusCode(StatusCodes.Status304NotModified);
+
+        var gzip = http.Request.Headers.AcceptEncoding.ToString().Contains("gzip", StringComparison.OrdinalIgnoreCase);
+        if (gzip) http.Response.Headers.ContentEncoding = "gzip";
+        return Results.Bytes(gzip ? snapshot.Gzip : snapshot.Json, "application/json; charset=utf-8");
+    }
+
+    private static async Task<CompactSnapshot> BuildSnapshotAsync(TrazoDbContext db, string? code, CancellationToken cancellationToken)
+    {
+        var items = await db.ExerciseCatalog.AsNoTracking()
+            .Where(x => x.IsActive)
+            .OrderByDescending(x => x.SelectionPriority).ThenBy(x => x.NameEs).ThenBy(x => x.Id)
+            .Select(x => new CompactExercise(
+                x.Id, x.NameEs, x.NameEn, x.Difficulty, x.Equipment, x.RequiredEquipment, x.MovementPattern,
+                x.PrimaryMuscles, x.SecondaryMuscles, x.MinimumExperience, x.IsUnilateral, x.IsBodyweight,
+                x.SelectionPriority, x.AllowedTechniques, x.LoadMode, null))
+            .ToListAsync(cancellationToken);
+
+        if (code is not null)
+        {
+            var names = await db.ExerciseCatalogTranslations.AsNoTracking()
+                .Where(t => t.LanguageCode == code && t.Status == "published" && t.Name != null)
+                .ToDictionaryAsync(t => t.ExerciseId, t => t.Name, cancellationToken);
+            items = items.Select(i => i with { LocalizedName = names.GetValueOrDefault(i.Id) }).ToList();
+        }
+
+        var json = JsonSerializer.SerializeToUtf8Bytes(items, JsonSerializerOptions.Web);
+        using var compressed = new MemoryStream();
+        using (var stream = new GZipStream(compressed, CompressionLevel.SmallestSize, leaveOpen: true)) stream.Write(json);
+        return new CompactSnapshot("\"" + Convert.ToHexString(SHA256.HashData(json))[..24] + "\"", json, compressed.ToArray());
     }
 
     private static async Task<IResult> AllAsync(TrazoDbContext db, CancellationToken cancellationToken)
@@ -294,6 +357,12 @@ public sealed record ExerciseCatalogListItem(
     string? LocalizedName = null,
     // What the weight of a set means: External, Bodyweight, BodyweightLoadable or Assisted.
     string LoadMode = "External");
+
+/// <summary>One exercise of the compact catalog: no descriptions or instructions, so the whole list stays small.</summary>
+public sealed record CompactExercise(
+    string Id, string NameEs, string NameEn, string Difficulty, string? Equipment, string[] RequiredEquipment, string MovementPattern,
+    string[] PrimaryMuscles, string[] SecondaryMuscles, string MinimumExperience, bool IsUnilateral, bool IsBodyweight,
+    int SelectionPriority, string[] AllowedTechniques, string LoadMode, string? LocalizedName);
 
 public sealed record ExerciseCatalogDetail(
     string Id,
