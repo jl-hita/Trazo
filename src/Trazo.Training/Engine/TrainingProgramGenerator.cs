@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.24.0";
+    public const string EngineVersion = "0.25.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -760,7 +760,27 @@ public static class TrainingProgramGenerator
             }
             result[index] = patterns;
         }
+        // The extra press needs room: shorter sessions keep their week as it was.
+        if (request.Goal == TrainingGoal.Strength && request.MaximumSessionDurationMinutes >= MinutesForTheExtraPress)
+            OpenWithBench(result, compatible);
         return result;
+    }
+
+    private const int MinutesForTheExtraPress = 60;
+
+    /// <summary>
+    /// A strength week where no session opens with a horizontal press (two or three full-body days, where it only shows up behind the
+    /// squat) would never train the bench press heavy and fresh. The session that opens with the overhead press then opens with the
+    /// horizontal one and keeps the overhead press right after it.
+    /// </summary>
+    private static void OpenWithBench(
+        IReadOnlyList<TrainingMovementPattern>[] sessions, Func<TrainingMovementPattern, TrainingExerciseCandidate[]> compatible)
+    {
+        if (sessions.Any(s => s.Count > 0 && s[0] == TrainingMovementPattern.HorizontalPush)) return;
+        if (!compatible(TrainingMovementPattern.HorizontalPush).Any(TrainingExerciseSelection.IsHeavy)) return;
+        var index = Array.FindIndex(sessions, s => s.Count > 0 && s[0] == TrainingMovementPattern.VerticalPush
+            && !s.Contains(TrainingMovementPattern.HorizontalPush));
+        if (index >= 0) sessions[index] = [TrainingMovementPattern.HorizontalPush, .. sessions[index]];
     }
 
     // A professional's explicit priority/target always overrides the default core exclusion.

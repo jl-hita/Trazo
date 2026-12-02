@@ -1090,3 +1090,10 @@ longer gets "very easy" approach sets. It gets steps up to the working weight (`
 - `warmupSets` may now be up to 4. The app shows the count and the note as before.
 - Ramping up before heavy work is common coaching practice. The exact steps are a product convention, not a figure from a guideline.
 - Only blocks generated from this version on. DietoExpress has its own copy of the engine and does not have this change.
+
+## Engine 0.25.0: the bench press opens a session of a strength week
+
+Generated strength weeks of two or three days never opened a session with the bench press: it came after the squat at 5-8, while the
+overhead press got five heavy sets. When no session opens with a horizontal press, the one that opens with the overhead press now
+opens with the horizontal one and keeps the overhead press after it. Only for sessions of 60 minutes or more. Weekly frequency helps
+strength (Pelland et al. 2026); which session changes is a product choice.
