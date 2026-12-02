@@ -94,9 +94,13 @@ public static class MesocycleGenerator
         var phased = result.Prescription!.Sessions.Select(session => session with
         {
             Exercises = slot.PhaseType == IntensificationPhase.PhaseType ? IntensificationPhase.Apply(session.Exercises)
-                : slot.IsPreparation ? PreparationPhase.Apply(session.Exercises, session.WeekNumber, slot.Weeks)
+                : slot.IsPreparation ? PreparationPhase.Apply(session.Exercises, session.WeekNumber, slot.Weeks,
+                    PreparationPhase.ProfileFor(profile.Readiness, profile.Experience, profile.LongBreak))
                 : session.Exercises
-        }).ToArray();
+        }).Select(session => slot.IsPreparation
+            // The engine estimated the session before it was lowered: a shorter session says so, the same way the engine does for its own changes.
+            ? session with { EstimatedDurationMinutes = (int)Math.Ceiling(TrainingProgramVolumeAllocator.EstimateDurationSeconds(session) / 60m) }
+            : session).ToArray();
         var planned = phased.Select(Planned).ToArray();
         // Techniques belong to training weeks: never a deload, a preparation, nor the introductory week of a new block.
         if (techniques is not null && !slot.IsDeload && !slot.IsPreparation && TechniquePlanner.Applies(profile))

@@ -182,6 +182,9 @@ internal static class EnglishCatalog
          "The first {0} weeks are preparation (few sets, far from failure); the plan starts after them."),
         ("Las cifras son una decisión de producto, no una pauta de ACSM.",
          "The figures are a product decision, not an ACSM guideline."),
+        // Plans created before the wording changed keep the old sentences above; these are the ones new plans carry.
+        ("Fase de puesta a punto: menos series y parando con unas repeticiones de margen. El entrenamiento normal empieza cuando termina esta fase.",
+         "Tune-up phase: fewer sets and stopping a few reps short of failure. Regular training begins when this phase ends."),
         ("El punto de partida debe ser uno de: {0}.",
          "The starting point must be one of: {0}."),
         ("Un plan sin preparación no puede indicar semanas de preparación.",

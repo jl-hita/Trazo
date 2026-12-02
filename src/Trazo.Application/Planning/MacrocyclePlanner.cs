@@ -49,8 +49,8 @@ public static class MacrocyclePlanner
         var draft = rest.Draft with
         {
             StartDate = profile.StartDate,
-            Notes = $"Las primeras {preparation} semanas son de preparación (pocas series, lejos del fallo); el plan empieza después. " +
-                "Las cifras son una decisión de producto, no una pauta de ACSM. " + rest.Draft.Notes,
+            // The phase says what the preparation is (its objective); the notes keep to the plan proper.
+            Notes = rest.Draft.Notes,
             Phases = phases
         };
         return new(draft, []);

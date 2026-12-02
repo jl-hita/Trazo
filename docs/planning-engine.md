@@ -520,28 +520,46 @@ shared engine) rewrites the generated prescription: lifts worked in 6 repetition
 target RIR drops by one (never below 1), rest grows 30 s (max 300 s) and the target load, when there is one, follows the range with the Epley ratio (capped at +8 %,
 rounded to the load increment). Accessories keep their volume and range. Double progression and the adaptation work on the new range unchanged.
 
-## Preparation for newcomers and returners (`readiness`, `preparationWeeks`)
+## Preparation for newcomers and returners (`readiness`, `longBreak`, `preparationWeeks`)
 
-`POST /api/v1/plans` accepts `readiness` (`Regular` by default, `New` or `Returning`) and `preparationWeeks` (1 to 4). `GET /api/v1/plans/options` announces
-them in `preparation` (the starting points, the limits, the suggestions and `minimumWeeksAfter`). The first weeks of the plan are then a phase of type
-`preparation`, named "Preparación"; the plan proper (accumulation, intensification, deloads) follows it.
+`POST /api/v1/plans` accepts `readiness` (`Regular` by default, `New` or `Returning`), `longBreak` (only for `Returning`: the break lasted three months or more) and
+`preparationWeeks` (1 to 4). `GET /api/v1/plans/options` announces them in `preparation` (the starting points, the limits, the suggestions and `minimumWeeksAfter`).
+The first weeks of the plan are then a phase of type `preparation`, named "Preparación" ("Preparation"), the tune-up before the plan proper (accumulation, intensification, deloads).
+What the literature supports and what is a product decision is in [preparation-evidence.md](preparation-evidence.md).
 
-- **Weeks.** `New` suggests 2. `Returning` suggests 2, or 3 after a long break (the client tells the break from its answer and sends the weeks; the server
-  default for `Returning` is 2). The user may change it within 1 to 4. The preparation is part of `totalWeeks`, and at least `minimumWeeksAfter` (4) weeks
-  must remain after it, or the request is rejected with a `preparationWeeks` error. `Regular` with `preparationWeeks > 0` is rejected too.
+- **Weeks.** `New` suggests 2. `Returning` suggests 2, or 3 with `longBreak` (the client sends the weeks it suggested; the server default follows `longBreak`). The user may change it
+  within 1 to 4. The preparation is part of `totalWeeks`, and at least `minimumWeeksAfter` (4) weeks must remain after it, or the request is rejected with a `preparationWeeks` error.
+  `Regular` with `preparationWeeks > 0` is rejected too; `longBreak` on `Regular` or `New` is ignored.
 - **Macrocycle.** `MacrocyclePlanner` builds the plan proper as if it started when the preparation ends (deloads, and the intensification half of a strength plan,
   are laid over the remaining weeks only) and puts the preparation phase in front. Phase numbers are renumbered; the end date does not change.
 - **Prescription.** The engine generates the block as accumulation and `PreparationPhase.Apply` lowers it (the same pattern as `IntensificationPhase`; the shared
-  engine is untouched). Sets are scaled from 50 % in the first week to 75 % in the last (linear, rounded, never below one set), and the reserve is at least 4
-  repetitions (3 in the last week of a preparation longer than one week). It never makes an exercise harder than the engine asked.
-- **Learning.** The preparation is a deliberate low volume, so the longitudinal layer learns nothing from it: no proposal is made for a preparation block and its weeks
-  are observed as `excluded` with reason `preparation`.
-- **Storage.** `training_plans.Readiness` and `PreparationWeeks` (migration `PreparationPhase`, additive with defaults).
+  engine is untouched). Exercises, equipment, muscle priorities and repetition ranges are the engine's; no techniques are applied. Three profiles, by the starting point, the level
+  and the length of the break (`PreparationPhase.ProfileFor`):
 
-**None of the figures is a guideline.** What the literature supports is the direction (little volume at the start, whole-body work two or three days a week,
-moderate loads and a gentle return: ACSM 2009 position stand; reviews of minimal dose in beginners; detraining reviews). It does not give a number of weeks, a percentage of
-volume or a rest interval; those are product decisions. The 48 hours between sessions of the same muscle that the design asks for are not enforced: the days are the user's.
-Known limits: the session duration estimate is that of the unscaled block, and the automatic adaptation may still add volume if the user finds the sessions easy.
+  | Profile | Who | Volume first -> last week | Reserve (RIR) |
+  |---|---|---|---|
+  | `novice` | `New`, or `Returning` with level Beginner | 50 % -> 75 % | 4, 3 in the last week |
+  | `experienced-long-break` | `Returning`, Intermediate or Advanced, `longBreak` | 60 % -> 85 % | 4, 3 in the last week |
+  | `experienced-short-break` | `Returning`, Intermediate or Advanced, no `longBreak` | 75 % -> 90 % | 3 |
+
+  The volume is linear between the two ends. The sets of a session are scaled **as a whole** (ties round down) and taken from the exercises with most sets, the last first on a tie,
+  never below one set per exercise: scaling each exercise on its own left, e.g., two-set exercises untouched at 75 %. The reserve is never lower than what the engine already asked, and
+  the estimated duration of the session is recomputed with the sets. A session of few exercises with one or two sets each cannot go below one set per exercise: the floor wins.
+- **Adaptation.** What lowers the dose stays on in a preparation (fatigue and recovery rules, deloads, pain, the reduction of a set from muscle answers, easing back in after an absence,
+  load progression of the double progression). What raises the dose does not: no set is added to a muscle from the answers of a preparation, neither inside it nor in the first blocks
+  after it (those answers are left out of the evidence for an addition; fatigue and discomfort answers still count). `restore_sets` can only give back a set that was taken, never above the dose.
+- **Learning.** The preparation is a deliberate low volume, so the longitudinal layer learns nothing from it: no proposal is made for a preparation block and its weeks
+  are observed as `excluded` with reason `preparation`. The block after it eases in like one after a deload.
+- **Transition.** No second phase: the first block of the plan proper starts from where the engine starts any block that comes after a lighter one. Measured in the tests, its
+  first week is at about the volume of the last week of the preparation and at most 1.5 times it.
+- **Storage.** `training_plans.Readiness`, `PreparationWeeks` (migration `PreparationPhase`) and `LongBreak` (migration `PreparationLongBreak`), both additive with defaults.
+  Plans that exist keep `LongBreak = false`; their sessions are already generated and do not change.
+
+**None of the figures is a guideline.** The literature supports the direction (little volume at the start, whole-body work two or three days a week, moderate loads, staying
+away from failure while the reserve is poorly estimated, and a gentler start for a newcomer than for a lifter who comes back) and gives no number of weeks, percentage of
+volume or reserve; those are product decisions. The 48 hours between sessions of the same muscle are not enforced: the days are the user's.
+Known limits: the loads of somebody who comes back come from their last recorded sessions, whatever their age, so a long break is not yet discounted in them (the reserve of 3-4 and the
+engine's load progression are what protect the first sessions); the weeks do not take the frequency into account; the break is asked as short or long.
 
 ## Next session and recovery (`GET /api/v1/plans/current/next`)
 

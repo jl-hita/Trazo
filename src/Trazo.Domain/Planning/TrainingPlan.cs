@@ -103,6 +103,8 @@ public sealed class TrainingPlan
     public string Readiness { get; set; } = "Regular";
     /// <summary>Weeks at the start of the plan that are preparation (part of <see cref="TotalWeeks"/>); zero when there is none.</summary>
     public int PreparationWeeks { get; set; }
+    /// <summary>A "Returning" plan whose break was long (three months or more): an experienced lifter then gets a heavier-handed preparation than after a short one.</summary>
+    public bool LongBreak { get; set; }
     /// <summary>Makes selection reproducible: the same profile and seed always give the same plan.</summary>
     public int Seed { get; set; }
     /// <summary>
