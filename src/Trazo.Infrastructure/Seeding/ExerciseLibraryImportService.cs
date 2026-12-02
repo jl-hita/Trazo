@@ -185,12 +185,12 @@ public sealed class ExerciseLibraryImportService(
             INSERT INTO exercise_catalog
                 (exercise_id, "Source", "NameEn", "NameEs", "DescriptionEs", "InstructionsEs", "TipsEs",
                  "ForceType", "Mechanic", "Difficulty", "Equipment", "BodyPart", "Met", "IsUnilateral",
-                 "IsBodyweight", "MovementPattern", "PrimaryMuscles", "SecondaryMuscles", "MinimumExperience",
+                 "IsBodyweight", "LoadMode", "MovementPattern", "PrimaryMuscles", "SecondaryMuscles", "MinimumExperience",
                  "SuitableGoals", "RequiredEquipment", "SelectionPriority", "SeedVersion", "CreatedAt", "UpdatedAt")
             VALUES
                 (@id, @source, @name_en, @name_es, @description, @instructions, @tips,
                  @force, @mechanic, @difficulty, @equipment, @body_part, @met, @unilateral,
-                 @bodyweight, @pattern, @primary, @secondary, @experience, @goals, @required_equipment,
+                 @bodyweight, CASE WHEN @bodyweight THEN 'Bodyweight' ELSE 'External' END, @pattern, @primary, @secondary, @experience, @goals, @required_equipment,
                  @priority, 1, NOW(), NOW())
             ON CONFLICT (exercise_id) DO UPDATE SET
                 "Source" = EXCLUDED."Source", "NameEn" = EXCLUDED."NameEn", "NameEs" = EXCLUDED."NameEs",
@@ -198,6 +198,7 @@ public sealed class ExerciseLibraryImportService(
                 "TipsEs" = EXCLUDED."TipsEs", "ForceType" = EXCLUDED."ForceType", "Mechanic" = EXCLUDED."Mechanic",
                 "Difficulty" = EXCLUDED."Difficulty", "Equipment" = EXCLUDED."Equipment", "BodyPart" = EXCLUDED."BodyPart",
                 "Met" = EXCLUDED."Met", "IsUnilateral" = EXCLUDED."IsUnilateral", "IsBodyweight" = EXCLUDED."IsBodyweight",
+                "LoadMode" = EXCLUDED."LoadMode",
                 "MovementPattern" = EXCLUDED."MovementPattern", "PrimaryMuscles" = EXCLUDED."PrimaryMuscles",
                 "SecondaryMuscles" = EXCLUDED."SecondaryMuscles", "MinimumExperience" = EXCLUDED."MinimumExperience",
                 "SuitableGoals" = EXCLUDED."SuitableGoals", "RequiredEquipment" = EXCLUDED."RequiredEquipment",

@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Pro tyto dny nebylo možné vygenerovat plán; plán se nezměnil.",
  "Los días indicados no son válidos.": "Zadané dny nejsou platné.",
  "Cambiaste tus días de entrenamiento.": "Změnil(a) jsi své tréninkové dny.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Změnil(a) jsi tréninkové dny nebo rozdělení: platí od příštího týdne a předchozí se nemění."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Změnil(a) jsi tréninkové dny nebo rozdělení: platí od příštího týdne a předchozí se nemění.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Příště přidej nejvýše jedno opakování v každé sérii, aniž bys překročil předepsaný rozsah nebo ztratil cílové RIR.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Zopakuj to v další tréninkové jednotce, než přejdeš na těžší variantu nebo cvik se zátěží.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Přejdi na těžší variantu nebo cvik se zátěží.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Přidej zátěž: začni s {0} kg a vrať se na dolní hranici rozsahu opakování.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Sniž pomoc na asi {0} kg a vrať se na dolní hranici rozsahu opakování."
 }

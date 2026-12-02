@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Bu günlerle plan oluşturulamadı; plan değiştirilmedi.",
  "Los días indicados no son válidos.": "Belirtilen günler geçerli değil.",
  "Cambiaste tus días de entrenamiento.": "Antrenman günlerini değiştirdin.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Antrenman günlerini veya bölünmeyi değiştirdin: gelecek haftadan itibaren geçerli, öncesi değişmez."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Antrenman günlerini veya bölünmeyi değiştirdin: gelecek haftadan itibaren geçerli, öncesi değişmez.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Bir dahaki sefere, belirlenen aralığı aşmadan ve hedef RIR'ı kaybetmeden set başına en fazla bir tekrar ekle.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Daha zor bir varyasyona veya yüklü bir harekete geçmeden önce bunu bir seansta daha tekrarla.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Daha zor bir varyasyona veya yüklü bir harekete geç.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Ağırlık ekle: {0} kg ile başla ve tekrar aralığının alt sınırına dön.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Yardımı yaklaşık {0} kg'a düşür ve tekrar aralığının alt sınırına dön."
 }

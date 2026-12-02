@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Näillä päivillä ei voitu luoda ohjelmaa; ohjelmaa ei muutettu.",
  "Los días indicados no son válidos.": "Annetut päivät eivät kelpaa.",
  "Cambiaste tus días de entrenamiento.": "Muutit treenipäiviäsi.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Muutit treenipäiviäsi tai jakoa: muutos on voimassa ensi viikosta, eikä aiempi muutu."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Muutit treenipäiviäsi tai jakoa: muutos on voimassa ensi viikosta, eikä aiempi muutu.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Lisää ensi kerralla enintään yksi toisto sarjaa kohden ylittämättä määrättyä vaihteluväliä tai menettämättä tavoite-RIR:ää.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Toista se vielä yhdessä harjoituksessa, ennen kuin siirryt vaikeampaan muunnelmaan tai kuormitettuun liikkeeseen.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Siirry vaikeampaan muunnelmaan tai kuormitettuun liikkeeseen.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Lisää painoa: aloita {0} kg:sta ja palaa toistoalueen alapäähän.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Vähennä apua noin {0} kg:aan ja palaa toistoalueen alapäähän."
 }

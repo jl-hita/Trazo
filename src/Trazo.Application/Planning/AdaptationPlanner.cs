@@ -21,7 +21,9 @@ public sealed record ExerciseExposureRecord(
     string Recovery,
     int? OriginalPlannedSets = null,
     /// <summary>The block (mesocycle) the session belongs to; null when unknown.</summary>
-    Guid? Block = null);
+    Guid? Block = null,
+    /// <summary>What the weight of a set means for this exercise.</summary>
+    TrainingLoadMode LoadMode = TrainingLoadMode.External);
 
 public sealed record SessionRecord(
     DateTimeOffset At, WorkoutOutcome Outcome, string Reason, string Recovery, bool Pain, decimal? Rpe, decimal? CompletionRatio);
@@ -193,7 +195,7 @@ public static class AdaptationPlanner
         var increment = TrainingLoadEstimator.IncrementFor(lastLoad ?? TrainingLoadEstimator.LightLoadThresholdKg);
         var prescription = new TrainingExerciseProgressionPrescription(
             latest.ExerciseId, latest.PlannedSets, latest.MinRepetitions, latest.MaxRepetitions, latest.TargetRir,
-            latest.Rule, lastLoad is null ? null : increment);
+            latest.Rule, lastLoad is null ? null : increment, LoadMode: latest.LoadMode);
         // An exercise can come twice a week with different repetition ranges (a heavy day and a volume day): each range
         // progresses on its own exposures. Pain is read on all of them, whatever the range.
         var exposures = history.Where(e => e.MinRepetitions == latest.MinRepetitions && e.MaxRepetitions == latest.MaxRepetitions)
@@ -212,6 +214,8 @@ public static class AdaptationPlanner
 
         // The next session shows the suggested load; otherwise the load that was actually used, unless pain was reported.
         decimal? next = result.SuggestedLoadKg ?? (painNow ? null : lastLoad);
+        // A bodyweight exercise has no load to carry over, and an added load of zero is no target.
+        if (latest.LoadMode == TrainingLoadMode.Bodyweight || next is <= 0) next = null;
         return new ExerciseAdvice(latest.ExerciseId, result.Action.ToString(), result.Explanation, next, result.SuggestedRepetitionsBySet);
     }
 

@@ -22,6 +22,7 @@ public static class ExerciseCatalogVocabulary
 
     public static readonly IReadOnlyList<string> Difficulties = ["beginner", "intermediate", "advanced"];
     public static readonly IReadOnlyList<string> Mechanics = ["compound", "isolation"];
+    public static readonly IReadOnlyList<string> LoadModes = Enum.GetNames<TrainingLoadMode>().Order(StringComparer.Ordinal).ToArray();
     public static readonly IReadOnlyList<string> ForceTypes = ["push", "pull", "static", "dynamic"];
     public static readonly IReadOnlyList<string> BodyParts =
         ["chest", "back", "shoulders", "upper_arms", "lower_arms", "core", "upper_legs", "lower_legs", "full_body"];

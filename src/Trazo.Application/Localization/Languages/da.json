@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Der kunne ikke genereres en plan med de dage; planen er ikke ændret.",
  "Los días indicados no son válidos.": "De valgte dage er ikke gyldige.",
  "Cambiaste tus días de entrenamiento.": "Du har ændret dine træningsdage.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Du har ændret dine træningsdage eller opdelingen: det gælder fra næste uge, og det tidligere ændres ikke."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Du har ændret dine træningsdage eller opdelingen: det gælder fra næste uge, og det tidligere ændres ikke.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Tilføj højst én gentagelse pr. sæt næste gang, uden at overskride det foreskrevne interval eller miste mål-RIR.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Gentag det i endnu en session, før du går videre til en sværere variant eller en øvelse med belastning.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Gå videre til en sværere variant eller en øvelse med belastning.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Tilføj vægt: start med {0} kg og gå tilbage til den nedre grænse af gentagelsesintervallet.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Reducér hjælpen til omkring {0} kg og gå tilbage til den nedre grænse af gentagelsesintervallet."
 }

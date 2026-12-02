@@ -45,6 +45,29 @@ public sealed class ManualTechniqueApiTests() : PlansApiBase(enforced: false)
         (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions")[0];
 
     [Fact]
+    public async Task EachExerciseOfThePlanSaysWhatItsWeightMeans()
+    {
+        var client = await UserAsync("loadmode@example.com", capable: false);
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            var ohp = await db.ExerciseCatalog.SingleAsync(x => x.Id == "ohp");
+            ohp.LoadMode = "Assisted";
+            await db.SaveChangesAsync();
+        }
+        var created = await client.PostAsJsonAsync(Url, Plan(
+            new { exerciseId = "dumbbell-curl", sets = 3, restSeconds = 90 }, new { exerciseId = "ohp", sets = 3, restSeconds = 90 }));
+        Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+
+        var modes = (await FirstSessionAsync(client)).GetProperty("exercises").EnumerateArray()
+            .ToDictionary(e => e.GetProperty("exerciseId").GetString()!, e => e.GetProperty("loadMode").GetString());
+
+        // Served to an app that declares no capability too: an old app ignores the field.
+        Assert.Equal("External", modes["dumbbell-curl"]);
+        Assert.Equal("Assisted", modes["ohp"]);
+    }
+
+    [Fact]
     public async Task ASupersetTakesUpToFourExercises_AndItsRestsCountByRounds()
     {
         var client = await UserAsync("four@example.com");

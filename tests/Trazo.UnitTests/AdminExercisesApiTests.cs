@@ -137,6 +137,40 @@ public sealed class AdminExercisesApiTests : IDisposable
     }
 
     [Fact]
+    public async Task TheLoadModeIsDerivedStatedKeptAndServedByTheCatalog()
+    {
+        var client = await ClientAsync("superadmin");
+        object Body(string? id, string? loadMode, bool bodyweight = true) => new
+        {
+            id, nameEs = "Dominadas", nameEn = "Pull-ups", descriptionEs = "Tracción vertical.",
+            instructionsEs = new[] { "Cuelga de la barra.", "Tira hacia arriba.", "Baja con control." }, difficulty = "intermediate",
+            bodyPart = "back", forceType = "pull", mechanic = "compound", movementPattern = "VerticalPull", primaryMuscles = new[] { "Lats" },
+            minimumExperience = "Intermediate", suitableGoals = new[] { "Hypertrophy" }, isBodyweight = bodyweight, loadMode,
+            requiredEquipment = bodyweight ? new[] { "pull-up-bar" } : new[] { "assisted-pull-up-machine" }, selectionPriority = 60
+        };
+
+        // Nothing said: a bodyweight exercise is Bodyweight.
+        Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/admin/exercises", Body("pull-up-mode", null))).StatusCode);
+        Assert.Equal("Bodyweight", (await JsonAsync(await client.GetAsync("/api/v1/admin/exercises/pull-up-mode"))).GetProperty("loadMode").GetString());
+
+        // Stated, and served by the public catalog (detail and list).
+        Assert.Equal(HttpStatusCode.OK, (await client.PutAsJsonAsync("/api/v1/admin/exercises/pull-up-mode", Body("pull-up-mode", "BodyweightLoadable"))).StatusCode);
+        var publicClient = await ClientAsync(null);
+        Assert.Equal("BodyweightLoadable", (await JsonAsync(await publicClient.GetAsync("/api/v1/exercises/pull-up-mode"))).GetProperty("loadMode").GetString());
+        var all = await JsonAsync(await publicClient.GetAsync("/api/v1/exercises/all"));
+        Assert.Equal("BodyweightLoadable", all.EnumerateArray().Single(e => e.GetProperty("id").GetString() == "pull-up-mode").GetProperty("loadMode").GetString());
+
+        // An editor that does not send it keeps the stored one.
+        Assert.Equal(HttpStatusCode.OK, (await client.PutAsJsonAsync("/api/v1/admin/exercises/pull-up-mode", Body("pull-up-mode", null))).StatusCode);
+        Assert.Equal("BodyweightLoadable", (await JsonAsync(await client.GetAsync("/api/v1/admin/exercises/pull-up-mode"))).GetProperty("loadMode").GetString());
+
+        // A mode that does not fit the exercise is refused.
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PutAsJsonAsync("/api/v1/admin/exercises/pull-up-mode", Body("pull-up-mode", "Assisted"))).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync("/api/v1/admin/exercises", Body("assisted-mode", "Bodyweight", bodyweight: false))).StatusCode);
+        Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/admin/exercises", Body("assisted-mode", "Assisted", bodyweight: false))).StatusCode);
+    }
+
+    [Fact]
     public async Task List_FiltersAndOptions()
     {
         var client = await ClientAsync("superadmin");

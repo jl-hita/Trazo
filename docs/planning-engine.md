@@ -391,6 +391,30 @@ Rules (see `docs/engine-async-split-audit-and-design.md` in the Android repo for
 Migration `20261117100000_WorkoutPerformedAtAndSessionSequence`: `PerformedAt = LoggedAt`, `PerformedOn` = day of `LoggedAt` in `Europe/Madrid`, `TimeZoneId = 'Europe/Madrid'` for old logs;
 `SequenceIndex` numbered per plan by (`Date`, `Title`, `Id`); drops the now-redundant `IX_workout_logs_UserId` (covered by the new `(UserId, ClientRequestId)` index). Clients that do not send `performedAt` keep working unchanged.
 
+## What the weight of a set means (`loadMode`)
+
+Every exercise has a `loadMode` (catalog and `exercises[]` of the plan): `External` (the load that is moved: the weight is required),
+`Bodyweight` (no load; the app does not ask for a weight), `BodyweightLoadable` (the body plus an optional added load: empty or 0 means
+"just my body") and `Assisted` (the weight is the help of a machine; less help is progress). The seed states it (`loadMode` in
+`exercise-catalog.json`, absent means `External`, or `Bodyweight` for an `isBodyweight` exercise). The API sends it always: an app
+that does not know it ignores it and keeps asking for a weight.
+
+The progression (`TrainingExerciseProgressionEngine.Evaluate`) leaves `External` exactly as it was. For the other modes it reads
+every set at a constant load, so repetitions, reserve, pain, recovery and stagnation are judged as for any exercise, and translates
+the answer:
+
+| Mode | Below the top of the range | Top of the range, confirmed |
+|---|---|---|
+| `Bodyweight` | `AddRepetitions`, no load | `AdvanceVariation` (a harder variation or an exercise with load); a weight typed by mistake is ignored |
+| `BodyweightLoadable`, no added load | `AddRepetitions` | `IncreaseLoad` to the first added load (2.5 kg) |
+| `BodyweightLoadable`, with added load | as an external load | as an external load |
+| `Assisted` | `AddRepetitions` | `ReduceLoad`: 2.5 kg less help; with none to take away, `AdvanceVariation` |
+
+Failing the minimum of the range twice at the same weight is a review (`HoldAndReview`) for these modes, never a lighter load: for an
+assisted exercise a lower number would mean *more* difficulty. Not done yet: raising the repetition range of a `Bodyweight` exercise up
+to about 30 before moving on, the chain of variations (`progressesTo`), timed exercises and the user's body weight
+(see the Android repository, `docs/design-load-mode.md`).
+
 ## Last performance and proposed load
 
 Each exercise of `GET /plans/current/week` carries `lastPerformance` (null when the user never logged it): the date and the completed,

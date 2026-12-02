@@ -29,13 +29,108 @@ public static class TrainingExerciseProgressionEngine
             .Select(group => (decimal?)group.Key)
             .FirstOrDefault();
 
+    /// <summary>
+    /// The suggestion for the next exposure. A load that is moved (<see cref="TrainingLoadMode.External"/>) goes through the double
+    /// progression as it always did; an exercise whose weight means something else (the body, an optional added load, or the help of a
+    /// machine) is read by <see cref="EvaluateWithoutExternalLoad"/>.
+    /// </summary>
     public static TrainingExerciseProgressionRecommendation Evaluate(
         TrainingExerciseProgressionPrescription prescription,
         IReadOnlyList<TrainingExerciseExposure> history)
     {
         ArgumentNullException.ThrowIfNull(prescription);
         ArgumentNullException.ThrowIfNull(history);
+        return prescription.LoadMode == TrainingLoadMode.External
+            ? EvaluateCore(prescription, history)
+            : EvaluateWithoutExternalLoad(prescription, history);
+    }
 
+    /// <summary>The load every set is read at when the weight is not part of the decision (any positive value would do).</summary>
+    private const decimal ConstantLoadKg = 1m;
+
+    /// <summary>
+    /// Bodyweight, bodyweight with an optional added load, and assisted exercises. When the weight is not a load to progress from (the
+    /// body alone, no weight logged, or one typed by mistake), every set is read at a constant load: repetitions, reserve, pain,
+    /// recovery and stagnation are judged as for any exercise, and the answer is translated into what makes sense for the mode. An
+    /// added load that is really there (more than zero, in a loadable exercise) is progressed like an external load.
+    /// </summary>
+    private static TrainingExerciseProgressionRecommendation EvaluateWithoutExternalLoad(
+        TrainingExerciseProgressionPrescription prescription, IReadOnlyList<TrainingExerciseExposure> history)
+    {
+        var mode = prescription.LoadMode;
+        var latestSets = history.Count == 0 ? [] : history[^1].WorkingSets;
+        if (mode == TrainingLoadMode.BodyweightLoadable && latestSets.Any(set => set.Completed && set.WeightKg is > 0))
+            return EvaluateCore(prescription, history);
+
+        var constant = history
+            .Select(exposure => exposure with
+            {
+                WorkingSets = exposure.WorkingSets.Select(set => set with { WeightKg = ConstantLoadKg }).ToArray()
+            })
+            .ToArray();
+        var plain = prescription with { LoadMode = TrainingLoadMode.External, SmallestLoadIncrementKg = null, MaximumLoadIncreasePercent = null };
+        var raw = EvaluateCore(plain, constant);
+        // Only the assisted exercise keeps a number: the help the last exposure was done with.
+        var assistance = mode == TrainingLoadMode.Assisted && history.Count > 0 ? MainLoad(history[^1].WorkingSets) : null;
+        return ForMode(mode, raw, assistance);
+    }
+
+    private static TrainingExerciseProgressionRecommendation ForMode(
+        TrainingLoadMode mode, TrainingExerciseProgressionRecommendation raw, decimal? assistance)
+    {
+        switch (raw.Action)
+        {
+            case TrainingExerciseProgressionAction.AddRepetitions:
+                return raw with
+                {
+                    Explanation = "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.",
+                    SuggestedLoadKg = null, LoadIncreaseKg = null
+                };
+            case TrainingExerciseProgressionAction.ConfirmTopOfRange:
+                // The text about the missing RIR says nothing about the load and stays as it is.
+                return raw.Explanation.Contains("Sin el RIR apuntado", StringComparison.Ordinal)
+                    ? raw
+                    : raw with { Explanation = "Has alcanzado el máximo del rango. Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga." };
+            case TrainingExerciseProgressionAction.IncreaseLoad:
+                return AtTheLimit(mode, raw, assistance);
+            case TrainingExerciseProgressionAction.ReduceLoad:
+                // The load of a failed exposure is not one to lower here: the person reviews it.
+                return Recommendation(TrainingExerciseProgressionAction.HoldAndReview,
+                    "No se alcanzó el mínimo del rango prescrito. Mantén la carga y revisa técnica, descanso, fatiga y contexto; no compenses aumentando el esfuerzo.");
+            default:
+                return raw;
+        }
+    }
+
+    /// <summary>The top of the range was confirmed: the next step depends on what the weight means.</summary>
+    private static TrainingExerciseProgressionRecommendation AtTheLimit(
+        TrainingLoadMode mode, TrainingExerciseProgressionRecommendation raw, decimal? assistance)
+    {
+        const string confirmed = "Dos exposiciones consecutivas cumplen el rango y el RIR.";
+        var back = raw.SuggestedRepetitionsBySet;
+        if (mode == TrainingLoadMode.BodyweightLoadable)
+        {
+            var start = TrainingLoadEstimator.DefaultLoadIncrementKg;
+            return new(TrainingExerciseProgressionAction.IncreaseLoad,
+                $"{confirmed} Añade lastre: empieza con {start:0.##} kg y vuelve al extremo inferior del rango de repeticiones.",
+                start, start, back, null);
+        }
+        if (mode == TrainingLoadMode.Assisted && assistance is > 0)
+        {
+            var next = Math.Max(0m, assistance.Value - TrainingLoadEstimator.DefaultLoadIncrementKg);
+            if (next > 0)
+                return new(TrainingExerciseProgressionAction.ReduceLoad,
+                    $"{confirmed} Reduce la ayuda a unos {next:0.##} kg y vuelve al extremo inferior del rango de repeticiones.",
+                    next, assistance.Value - next, back, null);
+        }
+        return new(TrainingExerciseProgressionAction.AdvanceVariation,
+            $"{confirmed} Pasa a una variante más difícil o a un ejercicio con carga.", null, null, null, null);
+    }
+
+    private static TrainingExerciseProgressionRecommendation EvaluateCore(
+        TrainingExerciseProgressionPrescription prescription,
+        IReadOnlyList<TrainingExerciseExposure> history)
+    {
         var validation = ValidatePrescription(prescription);
         if (validation is not null)
             return Recommendation(TrainingExerciseProgressionAction.InvalidPrescription, validation);
@@ -448,7 +543,9 @@ public sealed record TrainingExerciseProgressionPrescription(
     decimal? TargetRir,
     TrainingProgressionRule ProgressionRule,
     decimal? SmallestLoadIncrementKg = null,
-    decimal? MaximumLoadIncreasePercent = null);
+    decimal? MaximumLoadIncreasePercent = null,
+    // What the weight of a set means. Anything but External is read by EvaluateWithoutExternalLoad.
+    TrainingLoadMode LoadMode = TrainingLoadMode.External);
 
 public sealed record TrainingExerciseExposure(
     IReadOnlyList<TrainingExecutedSet> WorkingSets,
@@ -484,7 +581,9 @@ public enum TrainingExerciseProgressionAction
     ConfirmTopOfRange,
     IncreaseLoad,
     StagnationReview,
-    ReduceLoad
+    ReduceLoad,
+    /// <summary>The top of the range was confirmed in an exercise that cannot carry more load: the next step is another exercise.</summary>
+    AdvanceVariation
 }
 
 public sealed record TrainingExerciseProgressionRecommendation(

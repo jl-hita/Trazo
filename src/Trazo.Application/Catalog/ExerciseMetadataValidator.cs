@@ -19,7 +19,9 @@ public sealed record ExerciseMetadata(
     IReadOnlyDictionary<string, decimal>? MuscleContributions = null,
     // Both ranges or neither.
     TrainingRepetitionRange? HypertrophyPreferredRepRange = null,
-    TrainingRepetitionRange? HypertrophyAllowedRepRange = null);
+    TrainingRepetitionRange? HypertrophyAllowedRepRange = null,
+    // What the weight of a set means (a name of TrainingLoadMode). Absent: External, or Bodyweight when the exercise is a bodyweight one.
+    string? LoadMode = null);
 
 /// <summary>The texts of an exercise in one language.</summary>
 public sealed record ExerciseText(string Name, string Description, string[] Instructions, string[] Tips);
@@ -137,6 +139,15 @@ public static partial class ExerciseMetadataValidator
         if (input.IsBodyweight && techniques.Contains("DropSet"))
             Fail("allowedTechniques", "A bodyweight exercise has no load to drop.");
 
+        var loadMode = string.IsNullOrWhiteSpace(input.LoadMode)
+            ? TrainingLoadModes.Default(input.IsBodyweight).ToString()
+            : One("loadMode", input.LoadMode, ExerciseCatalogVocabulary.LoadModes);
+        var movesBody = loadMode is nameof(TrainingLoadMode.Bodyweight) or nameof(TrainingLoadMode.BodyweightLoadable);
+        if (movesBody && !input.IsBodyweight)
+            Fail("loadMode", "Only a bodyweight exercise can have the body as its load.");
+        else if (input.IsBodyweight && !movesBody && ExerciseCatalogVocabulary.LoadModes.Contains(loadMode))
+            Fail("loadMode", "A bodyweight exercise is Bodyweight or BodyweightLoadable.");
+
         var displayEquipment = input.Equipment?.Trim();
         if (string.IsNullOrEmpty(displayEquipment)) displayEquipment = null;
         else if (!DisplayEquipmentPattern().IsMatch(displayEquipment))
@@ -160,7 +171,7 @@ public static partial class ExerciseMetadataValidator
             One("minimumExperience", input.MinimumExperience, ExerciseCatalogVocabulary.Experiences),
             Many("suitableGoals", input.SuitableGoals, ExerciseCatalogVocabulary.Goals, 1),
             equipment, input.SelectionPriority, effective, emphasis, input.LimitationAreas is null ? null : areas, input.MetadataReviewed, techniques,
-            contributions, preferredRange, allowedRange);
+            contributions, preferredRange, allowedRange, loadMode);
 
         return new ExerciseValidation(clean, errors.ToDictionary(e => e.Key, e => e.Value.ToArray(), StringComparer.Ordinal));
     }

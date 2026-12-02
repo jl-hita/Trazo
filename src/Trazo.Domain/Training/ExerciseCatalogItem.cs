@@ -21,6 +21,8 @@ public sealed class ExerciseCatalogItem
     public double Met { get; set; }
     public bool IsUnilateral { get; set; }
     public bool IsBodyweight { get; set; }
+    /// <summary>What the weight of a set means: <c>External</c>, <c>Bodyweight</c>, <c>BodyweightLoadable</c> or <c>Assisted</c> (names of <c>TrainingLoadMode</c>).</summary>
+    public string LoadMode { get; set; } = "External";
     public required string MovementPattern { get; set; }
     public string[] PrimaryMuscles { get; set; } = [];
     public string[] SecondaryMuscles { get; set; } = [];

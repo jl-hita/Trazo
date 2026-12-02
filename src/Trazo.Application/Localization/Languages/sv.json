@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Det gick inte att skapa en plan med de dagarna; planen har inte ändrats.",
  "Los días indicados no son válidos.": "De angivna dagarna är inte giltiga.",
  "Cambiaste tus días de entrenamiento.": "Du har ändrat dina träningsdagar.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Du har ändrat dina träningsdagar eller uppdelningen: det gäller från nästa vecka och det tidigare ändras inte."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Du har ändrat dina träningsdagar eller uppdelningen: det gäller från nästa vecka och det tidigare ändras inte.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Lägg till högst en repetition per set nästa gång, utan att överskrida det föreskrivna intervallet eller tappa mål-RIR.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Upprepa det i ytterligare ett pass innan du går vidare till en svårare variant eller en övning med belastning.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Gå vidare till en svårare variant eller en övning med belastning.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Lägg till vikt: börja med {0} kg och gå tillbaka till nedre delen av repetitionsintervallet.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Minska hjälpen till cirka {0} kg och gå tillbaka till nedre delen av repetitionsintervallet."
 }

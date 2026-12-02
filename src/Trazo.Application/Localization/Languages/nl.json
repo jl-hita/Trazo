@@ -667,5 +667,10 @@
  "No se pudo generar un plan con esos días; el plan no se ha modificado.": "Met die dagen kon geen plan worden gemaakt; het plan is niet gewijzigd.",
  "Los días indicados no son válidos.": "De opgegeven dagen zijn niet geldig.",
  "Cambiaste tus días de entrenamiento.": "Je hebt je trainingsdagen gewijzigd.",
- "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Je hebt je trainingsdagen of de indeling gewijzigd: dit geldt vanaf volgende week en wat ervoor ligt verandert niet."
+ "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia.": "Je hebt je trainingsdagen of de indeling gewijzigd: dit geldt vanaf volgende week en wat ervoor ligt verandert niet.",
+ "Añade como máximo una repetición por serie en la próxima exposición, sin superar el rango prescrito ni perder el RIR objetivo.": "Voeg de volgende keer hooguit één herhaling per set toe, zonder het voorgeschreven bereik te overschrijden of de doel-RIR te verliezen.",
+ "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Herhaal dat in nog een sessie voordat je overgaat op een zwaardere variant of een oefening met gewicht.",
+ "Pasa a una variante más difícil o a un ejercicio con carga.": "Ga over op een zwaardere variant of een oefening met gewicht.",
+ "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Voeg gewicht toe: begin met {0} kg en ga terug naar de onderkant van het herhalingsbereik.",
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Verlaag de hulp naar ongeveer {0} kg en ga terug naar de onderkant van het herhalingsbereik."
 }

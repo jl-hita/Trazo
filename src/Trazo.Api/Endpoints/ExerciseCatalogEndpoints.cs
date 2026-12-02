@@ -51,7 +51,8 @@ public static class ExerciseCatalogEndpoints
                 x.PreferredMinRepetitions == null || x.PreferredMaxRepetitions == null
                     ? null : new TrainingRepetitionRange(x.PreferredMinRepetitions.Value, x.PreferredMaxRepetitions.Value),
                 x.AllowedMinRepetitions == null || x.AllowedMaxRepetitions == null
-                    ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value)))
+                    ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value),
+                x.LoadMode))
             .ToListAsync(cancellationToken);
 
         return Results.Ok(exercises);
@@ -144,7 +145,9 @@ public static class ExerciseCatalogEndpoints
                 x.MinimumExperience,
                 x.IsUnilateral,
                 x.IsBodyweight,
-                x.SelectionPriority))
+                x.SelectionPriority,
+                null,
+                x.LoadMode))
             .ToListAsync(cancellationToken);
 
         if (code is not null)
@@ -258,7 +261,8 @@ public static class ExerciseCatalogEndpoints
                 x.PreferredMinRepetitions == null || x.PreferredMaxRepetitions == null
                     ? null : new TrainingRepetitionRange(x.PreferredMinRepetitions.Value, x.PreferredMaxRepetitions.Value),
                 x.AllowedMinRepetitions == null || x.AllowedMaxRepetitions == null
-                    ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value)))
+                    ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value),
+                x.LoadMode))
             .SingleOrDefaultAsync(cancellationToken);
 
         return exercise is null ? Results.NotFound() : Results.Ok(exercise);
@@ -287,7 +291,9 @@ public sealed record ExerciseCatalogListItem(
     bool IsUnilateral,
     bool IsBodyweight,
     int SelectionPriority,
-    string? LocalizedName = null);
+    string? LocalizedName = null,
+    // What the weight of a set means: External, Bodyweight, BodyweightLoadable or Assisted.
+    string LoadMode = "External");
 
 public sealed record ExerciseCatalogDetail(
     string Id,
@@ -318,7 +324,9 @@ public sealed record ExerciseCatalogDetail(
     IReadOnlyDictionary<string, decimal> MuscleContributions,
     // Suggestions for hypertrophy, never limits on what a person writes in their own plan. Null when not stated.
     TrainingRepetitionRange? HypertrophyPreferredRepRange,
-    TrainingRepetitionRange? HypertrophyAllowedRepRange);
+    TrainingRepetitionRange? HypertrophyAllowedRepRange,
+    // What the weight of a set means: External, Bodyweight, BodyweightLoadable or Assisted.
+    string LoadMode = "External");
 
 public sealed record FilterOption(string Key, string Label, int Count);
 
