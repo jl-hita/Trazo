@@ -747,6 +747,8 @@ internal static class EnglishCatalog
          "No deloads are included: they are added only if the professional decides so."),
         ("Reducción temporal y explícita del estrés de entrenamiento (fase decidida por el profesional).",
          "Temporary and explicit reduction of training stress (a phase decided by the professional)."),
+        ("Cargas más altas y repeticiones bajas en los básicos. La última semana del plan mantiene las cargas con la mitad de series para llegar descansado.",
+         "Heavier loads and lower repetitions in the main lifts. The last week of the plan keeps the loads with half the sets so you finish rested."),
         ("Cargas más altas y repeticiones bajas en los básicos, manteniendo el volumen de accesorios.",
          "Heavier loads and lower repetitions in the main lifts, keeping the accessory volume."),
         ("Acumular volumen técnico en los básicos con progresión de carga.",
