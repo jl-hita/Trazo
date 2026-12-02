@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.23.0";
+    public const string EngineVersion = "0.24.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -611,7 +611,7 @@ public static class TrainingProgramGenerator
     /// approach sets only when it trains a primary muscle that no earlier exercise of the session
     /// already worked as a primary mover (e.g. bench press -> cable fly: the chest is already warm,
     /// but lateral raises still need their own). The session's first exercise gets two sets, the rest
-    /// one. Core-only exercises are skipped. These sets are not counted in weekly volume and their
+    /// one. A heavy low-repetition lift gets the ramp of <see cref="TrainingWarmupRamp"/> instead. Core-only exercises are skipped. These sets are not counted in weekly volume and their
     /// time is covered by the fixed warm-up/transition allowance of the session estimate.
     /// This is an internal product convention, not a figure taken from a guideline.
     /// </summary>
@@ -630,7 +630,14 @@ public static class TrainingProgramGenerator
                     muscle is TrainingMuscleGroup.Abdominals or TrainingMuscleGroup.Obliques);
                 var cold = exercise.PrimaryMuscleGroups.Where(muscle => !warmed.Contains(muscle)).ToArray();
                 warmed.UnionWith(exercise.PrimaryMuscleGroups);
-                if (coreOnly || cold.Length == 0) return exercise;
+                if (coreOnly) return exercise;
+                if (TrainingWarmupRamp.Applies(exercise.MaxRepetitions, exercise.RestSeconds))
+                {
+                    isFirst = false;
+                    var ramp = TrainingWarmupRamp.For(exercise.RestSeconds);
+                    return exercise with { WarmupSets = ramp.Sets, WarmupNote = ramp.Note };
+                }
+                if (cold.Length == 0) return exercise;
                 var sets = isFirst ? 2 : 1;
                 isFirst = false;
                 return exercise with

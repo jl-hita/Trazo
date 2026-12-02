@@ -352,6 +352,7 @@
  "No hay en el catálogo ningún ejercicio revisado que pueda sustituir a este con tu nivel, objetivo y material.": "目录中没有符合你水平、目标和器械、经审核可替换它的动作。",
  "Consulta con tu profesional.": "请与专业人士沟通。",
  "Haz {0} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar {1}.": "在正式组之前做 {0} 组非常轻松、远离力竭的热身组，为{1}做准备。",
+ "Series de aproximación hasta el peso de trabajo (porcentaje × repeticiones): {0}. Descansa 1-2 minutos entre ellas. No cuentan como series de trabajo.": "逐步加到正式组重量的热身组（百分比 × 次数）：{0}。组间休息1-2分钟。不计入正式组。",
  "No cuentan como series de trabajo.": "不计入正式组。",
  "No hay ejercicios compatibles para el patrón '{0}'.": "动作模式“{0}”没有匹配的动作。",
  "Comprueba aprobación, patrón, objetivo, nivel mínimo, material disponible y ejercicios excluidos.": "请检查审核状态、模式、目标、最低水平、可用器械和排除动作。",

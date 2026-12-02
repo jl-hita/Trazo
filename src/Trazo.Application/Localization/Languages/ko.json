@@ -352,6 +352,7 @@
  "No hay en el catálogo ningún ejercicio revisado que pueda sustituir a este con tu nivel, objetivo y material.": "수준, 목표, 장비에 맞춰 이 운동을 대신할 검토된 운동이 카탈로그에 없습니다.",
  "Consulta con tu profesional.": "전문가와 상의하세요.",
  "Haz {0} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar {1}.": "{1} 준비를 위해 본 세트 전에 실패 지점과 먼 아주 가벼운 워밍업 {0}세트를 하세요.",
+ "Series de aproximación hasta el peso de trabajo (porcentaje × repeticiones): {0}. Descansa 1-2 minutos entre ellas. No cuentan como series de trabajo.": "본 세트 중량까지 올리는 준비 세트(비율 × 반복 횟수): {0}. 세트 사이에 1~2분 쉬세요. 본 세트에는 포함되지 않습니다.",
  "No cuentan como series de trabajo.": "본 세트로 계산하지 않습니다.",
  "No hay ejercicios compatibles para el patrón '{0}'.": "패턴 '{0}'에 맞는 운동이 없습니다.",
  "Comprueba aprobación, patrón, objetivo, nivel mínimo, material disponible y ejercicios excluidos.": "승인, 패턴, 목표, 최소 수준, 사용 가능한 장비, 제외 운동을 확인하세요.",

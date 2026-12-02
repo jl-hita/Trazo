@@ -240,7 +240,17 @@ public static class TrainingAdaptationPrescriptionAdjuster
             var coreOnly = muscles.All(name => name is "Abdominals" or "Obliques");
             var cold = muscles.Where(name => !warmed.Contains(name)).ToArray();
             warmed.UnionWith(muscles);
-            if (coreOnly || cold.Length == 0) continue;
+            if (coreOnly) continue;
+            var rest = ReadInt(item, "restSeconds", 0);
+            if (TrainingWarmupRamp.Applies(ReadInt(item, "maxRepetitions", int.MaxValue), rest))
+            {
+                isFirst = false;
+                var ramp = TrainingWarmupRamp.For(rest);
+                item["warmupSets"] = ramp.Sets;
+                item["warmupNote"] = ramp.Note;
+                continue;
+            }
+            if (cold.Length == 0) continue;
             var sets = isFirst ? 2 : 1;
             isFirst = false;
             item["warmupSets"] = sets;

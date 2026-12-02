@@ -759,6 +759,8 @@ internal static class EnglishCatalog
          "There is no reviewed exercise in the catalog that can replace this one with your level, goal and equipment."),
         ("Consulta con tu profesional.",
          "Talk to your professional."),
+        ("Series de aproximación hasta el peso de trabajo (porcentaje × repeticiones): {0}. Descansa 1-2 minutos entre ellas. No cuentan como series de trabajo.",
+         "Ramp-up sets to your working weight (percentage × repetitions): {0}. Rest 1-2 minutes between them. They do not count as working sets."),
         ("Haz {0} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar {1}.",
          "Do {0} very easy warm-up set(s), far from failure, before the working sets, to prepare {1}."),
         ("No cuentan como series de trabajo.",

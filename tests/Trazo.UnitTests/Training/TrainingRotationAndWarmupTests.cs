@@ -84,6 +84,34 @@ public sealed class TrainingRotationAndWarmupTests
         Assert.Empty(TrainingPrescriptionValidator.Validate(plan));
     }
 
+    [Theory]
+    [InlineData(240, 4, "85 %")]
+    [InlineData(180, 3, "80 %")]
+    public void AHeavyLowRepetitionLiftRampsUpToItsWorkingWeight(int rest, int sets, string lastStep)
+    {
+        var squat = Ex("squat", "Sentadilla", 1, [TrainingMuscleGroup.Quadriceps], []) with { MinRepetitions = 3, MaxRepetitions = 6, RestSeconds = rest };
+        var session = new TrainingSessionPrescription(1, DayOfWeek.Monday, "Pierna", 60, [squat]);
+
+        var result = TrainingProgramGenerator.AddWarmupGuidanceForTesting([session]).Single().Exercises.Single();
+
+        Assert.Equal(sets, result.WarmupSets);
+        Assert.Contains(lastStep, result.WarmupNote);
+    }
+
+    [Fact]
+    public void StrengthPlansRampTheirMainLiftsAndStayWithinTheSession()
+    {
+        var plan = TrainingBlockProgressionTests.Generate(1, TrainingGoal.Strength, 2, 90);
+
+        Assert.All(plan.Sessions, session =>
+        {
+            Assert.All(session.Exercises.Where(e => TrainingWarmupRamp.Applies(e.MaxRepetitions, e.RestSeconds)),
+                e => Assert.InRange(e.WarmupSets ?? 0, 3, 4));
+            Assert.True(session.EstimatedDurationMinutes <= 90);
+        });
+        Assert.Empty(TrainingPrescriptionValidator.Validate(plan));
+    }
+
     [Fact]
     public void ValidatorRejectsOutOfRangeWarmupSets()
     {
@@ -92,7 +120,7 @@ public sealed class TrainingRotationAndWarmupTests
         {
             Sessions = plan.Sessions.Select(s => s with
             {
-                Exercises = s.Exercises.Select(e => e with { WarmupSets = 4 }).ToArray()
+                Exercises = s.Exercises.Select(e => e with { WarmupSets = 5 }).ToArray()
             }).ToArray()
         };
         Assert.Contains(TrainingPrescriptionValidator.Validate(bad), e => e.Contains("aproximación"));

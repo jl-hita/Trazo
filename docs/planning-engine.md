@@ -1073,3 +1073,20 @@ rules are those of [programs.md](programs.md). A request without it generates ex
 The default dose lets the glutes go further than other muscles, because every squat, hinge and single-leg lift trains them.
 Emphasising them replaced that margin with the narrow one of an explicit target, so asking for more could give less. An
 emphasis now keeps at least the default ceiling (never above twenty sets). A professional's exact target is unchanged.
+
+## Engine 0.24.0: ramp-up sets for the heavy lifts
+
+A heavy low-repetition lift (at most 6 repetitions with 180 s of rest or more, which only the main lifts of strength plans meet) no
+longer gets "very easy" approach sets. It gets steps up to the working weight (`TrainingWarmupRamp`):
+
+| Rest of the lift | Approach sets (percentage of the working weight × repetitions) |
+|---|---|
+| 240 s or more (non-beginners) | 40 % × 5, 60 % × 3, 75 % × 2, 85 % × 1 |
+| 180-239 s (beginners) | 50 % × 5, 65 % × 3, 80 % × 2 |
+
+- Percentages, not kilos: the working weight can change after the block is generated.
+- The same rule applies after an exercise swap, and the session estimate adds 90 s per approach set beyond two, so strength plans fit
+  slightly less working volume in short sessions.
+- `warmupSets` may now be up to 4. The app shows the count and the note as before.
+- Ramping up before heavy work is common coaching practice. The exact steps are a product convention, not a figure from a guideline.
+- Only blocks generated from this version on. DietoExpress has its own copy of the engine and does not have this change.

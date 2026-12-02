@@ -571,6 +571,7 @@ public static class TrainingProgramVolumeAllocator
             seconds += exercise.Sets * averageRepetitions * SecondsPerRepEstimate;
             seconds += Math.Max(0, exercise.Sets - 1) * exercise.RestSeconds;
             seconds += TransitionSecondsPerExercise;
+            seconds += TrainingWarmupRamp.ExtraSeconds(exercise.MaxRepetitions, exercise.RestSeconds);
         }
         // In a superset the rests are those of the round, not those between the sets of each exercise.
         foreach (var pair in session.SupersetPairs ?? [])
