@@ -25,7 +25,9 @@ public sealed record PlanProfileInput(
     /// <summary>"Regular" (default), "New" or "Returning": the last two start the plan with a preparation (see <see cref="PreparationPhase"/>).</summary>
     string? Readiness = null,
     /// <summary>Weeks of preparation (1-4, counted inside <c>TotalWeeks</c>); when absent the readiness gives its default.</summary>
-    int? PreparationWeeks = null);
+    int? PreparationWeeks = null,
+    /// <summary>Only for "Returning": the break lasted <see cref="PreparationPhase.LongBreakMonths"/> months or more. It sets the default weeks and, for an experienced lifter, how light the preparation is.</summary>
+    bool? LongBreak = null);
 
 /// <summary>A validated, typed profile the engine can use.</summary>
 public sealed record PlanProfile(
@@ -48,7 +50,9 @@ public sealed record PlanProfile(
     /// <summary>Weeks at the start of the plan that are preparation; they are part of <see cref="TotalWeeks"/>. Zero for a regular plan.</summary>
     int PreparationWeeks = 0,
     /// <summary>The rules of the prebuilt program the plan comes from. Null for any other plan.</summary>
-    ProgramStrategy? Strategy = null)
+    ProgramStrategy? Strategy = null,
+    /// <summary>A "Returning" plan whose break was long (see <see cref="PreparationPhase.ProfileFor"/>). False for any other plan.</summary>
+    bool LongBreak = false)
 {
     /// <summary>The shortest session this profile may be generated with.</summary>
     public int MinimumSessionMinutes => Strategy?.MinimumSessionMinutes ?? PlanProfileParser.MinimumSessionMinutes;
@@ -145,13 +149,16 @@ public static partial class PlanProfileParser
         if (!string.IsNullOrWhiteSpace(input.Readiness) && !TryEnum(input.Readiness, out readiness))
             Fail("readiness", $"El punto de partida debe ser uno de: {string.Join(", ", Enum.GetNames<TrainingReadiness>())}.");
         var preparationWeeks = 0;
+        var longBreak = false;
         if (readiness == TrainingReadiness.Regular)
         {
             if (input.PreparationWeeks is > 0) Fail("preparationWeeks", "Un plan sin preparación no puede indicar semanas de preparación.");
         }
         else
         {
-            preparationWeeks = input.PreparationWeeks ?? PreparationPhase.DefaultWeeks(readiness);
+            // The length of a break only means something for somebody who comes back; for a newcomer it is ignored, not an error.
+            longBreak = readiness == TrainingReadiness.Returning && input.LongBreak == true;
+            preparationWeeks = input.PreparationWeeks ?? PreparationPhase.DefaultWeeks(readiness, longBreak);
             if (preparationWeeks is < PreparationPhase.MinimumWeeks or > PreparationPhase.MaximumWeeks)
                 Fail("preparationWeeks", $"La preparación debe durar entre {PreparationPhase.MinimumWeeks} y {PreparationPhase.MaximumWeeks} semanas.");
             else if (totalWeeks - preparationWeeks < PreparationPhase.MinimumWeeksAfter)
@@ -201,7 +208,7 @@ public static partial class PlanProfileParser
         if (errors.Count > 0)
             return new(null, errors.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray()));
         return new(new PlanProfile(goal, experience, start, totalWeeks, days.Distinct().ToList(), minutes, equipment,
-            excluded, limitations, split, includeDeload, deloadEvery, mode, perPeriod, priorities, readiness, preparationWeeks, strategy), new Dictionary<string, string[]>());
+            excluded, limitations, split, includeDeload, deloadEvery, mode, perPeriod, priorities, readiness, preparationWeeks, strategy, longBreak), new Dictionary<string, string[]>());
     }
 
     public static string SessionMinutesMessage(int minimum) =>

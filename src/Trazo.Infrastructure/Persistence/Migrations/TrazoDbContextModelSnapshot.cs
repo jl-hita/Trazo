@@ -395,6 +395,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<int>("ScheduleShiftDays").HasColumnType("integer");
             b.Property<string>("Readiness").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
             b.Property<int>("PreparationWeeks").HasColumnType("integer");
+            b.Property<bool>("LongBreak").HasColumnType("boolean");
             b.Property<string[]>("TrainingDays").IsRequired().HasColumnType("text");
             b.Property<int>("MaxSessionMinutes").HasColumnType("integer");
             b.Property<string[]>("AvailableEquipment").IsRequired().HasColumnType("text");

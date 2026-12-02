@@ -279,7 +279,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             ExcludedExerciseIds = profile.ExcludedExerciseIds.ToArray(), Limitations = profile.Limitations.ToArray(),
             MusclePriorities = EncodePriorities(profile.MusclePriorities),
             IncludeDeloadPhases = profile.IncludeDeloadPhases, DeloadEveryTrainingWeeks = profile.DeloadEveryTrainingWeeks,
-            Readiness = profile.Readiness.ToString(), PreparationWeeks = profile.PreparationWeeks,
+            Readiness = profile.Readiness.ToString(), PreparationWeeks = profile.PreparationWeeks, LongBreak = profile.LongBreak,
             Seed = planSeed, GenerationStrategyJson = profile.Strategy?.ToJson(), EngineVersion = string.Empty, MacrocycleName = name ?? macrocycle.Draft.Name,
             MacrocycleNotes = macrocycle.Draft.Notes, CreatedAt = now, UpdatedAt = now
         };
@@ -2195,9 +2195,14 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         bool IsLight(PlannedSession s) =>
             (mesocycles.TryGetValue(s.MesocycleId, out var meso) && meso.IsDeload) || PrescriptionJson.IsAdaptationDeload(s.PrescriptionJson);
         // A deload is light on purpose, so it is never evidence for more or less volume; its discomfort answers still count.
-        var records = ordered.Select((l, index) => new TrainingMuscleFeedbackRecord(
+        // A preparation is a deliberately low dose, so its answers about low stimulus say nothing about how much a muscle needs: they never
+        // lead to more volume, neither inside the preparation nor in the first blocks after it. What says "too much" (fatigue, discomfort)
+        // still counts there, because a conservative reduction is exactly what the preparation wants.
+        bool InPreparation(PlannedSession s) => mesocycles.TryGetValue(s.MesocycleId, out var prep) && prep.PhaseType == PreparationPhase.PhaseType;
+        List<TrainingMuscleFeedbackRecord> RecordsOf(IReadOnlyList<WorkoutLog> from) => from.Select((l, index) => new TrainingMuscleFeedbackRecord(
             DateOnly.FromDayNumber(index), IsLight(sessions[l.PlannedSessionId]) ? "deload" : l.Outcome.ToString(), l.ExerciseFeedbackJson,
             PrescriptionJson.CompleteStimulus(sessions[l.PlannedSessionId].PrescriptionJson, stimulus))).ToList();
+        var withoutPreparation = ordered.Where(l => !InPreparation(sessions[l.PlannedSessionId])).ToList();
 
         // Every session of the block in progress, tracked: the pending ones carry the changes already made in this request.
         var blockSessions = await db.PlannedSessions
@@ -2211,8 +2216,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var maximumSets = TrainingProgramVolumeAllocator.GetMaximumSetsPerExercise(
             Enum.TryParse<TrainingGoal>(plan.Goal, out var goal) ? goal : TrainingGoal.Hypertrophy);
         // Without the health consent discomfort is never stored, so its absence cannot be what stops an added set.
-        var fromExercises = TrainingMuscleFeedbackAdapter.Evaluate(TrainingMuscleFeedbackMapper.Map(records), planned, ceilings,
-            maximumSetsPerExercise: maximumSets, discomfortNotCollected: !await HasHealthConsentAsync(plan.UserId, ct));
+        var discomfortNotCollected = !await HasHealthConsentAsync(plan.UserId, ct);
+        IReadOnlyList<TrainingMuscleFeedbackDecision> FromExercises(IReadOnlyList<WorkoutLog> from) =>
+            TrainingMuscleFeedbackAdapter.Evaluate(TrainingMuscleFeedbackMapper.Map(RecordsOf(from)), planned, ceilings,
+                maximumSetsPerExercise: maximumSets, discomfortNotCollected: discomfortNotCollected);
 
         var recentChanges = await RecentMuscleChangesAsync(plan.Id, evidenceNow, ct);
         var cooling = recentChanges.SelectMany(a => a.ExerciseIds).ToHashSet(StringComparer.Ordinal);
@@ -2229,15 +2236,19 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             foreach (var muscle in change.ExerciseIds.SelectMany(id => primary.TryGetValue(id, out var of) ? of : []).Select(m => m.ToString()))
                 if (!lastChange.TryGetValue(muscle, out var at) || (change.EvidenceAt ?? change.AppliedAt) > at)
                     lastChange[muscle] = change.EvidenceAt ?? change.AppliedAt;
-        var fromMuscles = TrainingMuscleAnswerAdapter.Evaluate(
+        IReadOnlyList<TrainingMuscleFeedbackDecision> FromMuscles(IReadOnlyList<WorkoutLog> from) => TrainingMuscleAnswerAdapter.Evaluate(
             // Answers older than the comparison window say nothing about how the muscle is doing today.
-            MuscleSessions(ordered.Where(l => (evidenceNow - l.PerformedAt).TotalDays <= LongitudinalPolicy.ComparableGapDays).ToList(),
+            MuscleSessions(from.Where(l => (evidenceNow - l.PerformedAt).TotalDays <= LongitudinalPolicy.ComparableGapDays).ToList(),
                     sessions, stimulus, exposures, IsLight)
                 .Where(s => !lastChange.TryGetValue(s.Session.Muscle, out var at) || s.At > at).Select(s => s.Session).ToList(),
             maximumSets);
+        // Reductions read every workout; additions only read the ones that were not a preparation, and none is made inside one.
+        var increases = InPreparation(logged) ? [] : FromMuscles(withoutPreparation).Concat(FromExercises(withoutPreparation))
+            .Where(d => d.Action == TrainingMuscleFeedbackAction.AddSet);
+        var decisions = FromMuscles(ordered).Concat(FromExercises(ordered)).Where(d => d.Action != TrainingMuscleFeedbackAction.AddSet).Concat(increases).ToList();
 
         var changedNow = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var decision in fromMuscles.Concat(fromExercises))
+        foreach (var decision in decisions)
         {
             if (decision.Action is TrainingMuscleFeedbackAction.PauseExercise or TrainingMuscleFeedbackAction.SuggestSwap)
             {
@@ -2848,7 +2859,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         plan.MaxSessionMinutes, plan.AvailableEquipment,
         plan.ExcludedExerciseIds, plan.Limitations, Enum.Parse<TrainingProgramSplit>(plan.Split), plan.IncludeDeloadPhases,
         plan.DeloadEveryTrainingWeeks, plan.SchedulingMode, plan.SessionsPerPeriod, DecodePriorities(plan.MusclePriorities),
-        Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks, ProgramStrategy.FromJson(plan.GenerationStrategyJson));
+        Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks, ProgramStrategy.FromJson(plan.GenerationStrategyJson), plan.LongBreak);
 
     /// <summary>"Muscle:Priority" entries for the plan row; Grow is the default and is never stored.</summary>
     private static string[] EncodePriorities(IReadOnlyDictionary<TrainingMuscleGroup, TrainingMusclePriority>? priorities) =>
