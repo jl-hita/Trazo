@@ -42,6 +42,8 @@ public static class AccountData
         [typeof(PlanSessionAdjustment)] = nameof(AccountExport.SessionAdjustments),
         [typeof(Trazo.Domain.Push.DeviceToken)] = nameof(AccountExport.NotificationDevices),
         [typeof(Trazo.Domain.Support.FeedbackEntry)] = nameof(AccountExport.Feedback),
+        [typeof(Trazo.Domain.Energy.BodyProfile)] = nameof(AccountExport.BodyData),
+        [typeof(Trazo.Domain.Energy.CardioActivity)] = nameof(AccountExport.Activities),
         [typeof(Trazo.Domain.Growth.PremiumGrant)] = nameof(AccountExport.PremiumGrants),
         [typeof(Trazo.Domain.Growth.GrowthEvent)] = nameof(AccountExport.ProductEvents),
         [typeof(Trazo.Domain.Growth.ReferralCode)] = nameof(AccountExport.Referrals),
