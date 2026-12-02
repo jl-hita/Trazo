@@ -36,11 +36,11 @@ public static class MacrocyclePlanner
 {
     public static TrainingMacrocycleDraftResult Build(PlanProfile profile)
     {
-        if (profile.PreparationWeeks <= 0) return BuildPlan(profile);
+        if (profile.PreparationWeeks <= 0) return BuildTapered(profile);
         // The preparation comes first and is not part of the plan proper: accumulation, intensification and deloads are laid over
         // the weeks that remain, as if the plan started when the preparation ends.
         var preparation = profile.PreparationWeeks;
-        var rest = BuildPlan(profile with { StartDate = profile.StartDate.AddDays(7 * preparation), TotalWeeks = profile.TotalWeeks - preparation });
+        var rest = BuildTapered(profile with { StartDate = profile.StartDate.AddDays(7 * preparation), TotalWeeks = profile.TotalWeeks - preparation });
         if (rest.Draft is null) return rest;
         var first = new TrainingMacrocycleDraftPhase(
             "Preparación", 1, profile.StartDate, profile.StartDate.AddDays(7 * preparation - 1), PreparationPhase.Objective, PreparationPhase.PhaseType);
@@ -54,6 +54,16 @@ public static class MacrocyclePlanner
             Phases = phases
         };
         return new(draft, []);
+    }
+
+    private static TrainingMacrocycleDraftResult BuildTapered(PlanProfile profile)
+    {
+        var result = BuildPlan(profile);
+        if (result.Draft is not { } draft || draft.Phases.Count == 0 || draft.Phases[^1].PhaseType != IntensificationPhase.PhaseType)
+            return result;
+        var phases = draft.Phases.ToList();
+        phases[^1] = phases[^1] with { Objective = FinalTaper.Objective };
+        return new(draft with { Phases = phases }, []);
     }
 
     private static TrainingMacrocycleDraftResult BuildPlan(PlanProfile profile)
