@@ -62,7 +62,7 @@ public sealed class TrainingMacrocycleDraftTests
     }
 
     [Theory]
-    [InlineData(3)]
+    [InlineData(2)]
     [InlineData(9)]
     public void DeloadIntervalOutsideTheEditableReferenceRangeIsRejectedOnlyWhenDeloadsAreRequested(int interval)
     {
@@ -70,6 +70,15 @@ public sealed class TrainingMacrocycleDraftTests
             new(Start, 12, TrainingGoal.Strength, TrainingExperience.Beginner, true, interval)).Succeeded);
         Assert.True(TrainingMacrocycleDraftBuilder.Build(
             new(Start, 12, TrainingGoal.Strength, TrainingExperience.Beginner, false, interval)).Succeeded);
+    }
+
+    [Theory]
+    [InlineData(3)]
+    [InlineData(8)]
+    public void DeloadIntervalsAtBothEndsOfTheEditableRangeAreAccepted(int interval)
+    {
+        Assert.True(TrainingMacrocycleDraftBuilder.Build(
+            new(Start, 12, TrainingGoal.Strength, TrainingExperience.Beginner, true, interval)).Succeeded);
     }
 
     [Fact]
