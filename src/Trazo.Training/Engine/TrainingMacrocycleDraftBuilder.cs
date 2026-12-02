@@ -4,13 +4,13 @@ namespace Trazo.Training;
 /// Builds an editable macrocycle DRAFT (nothing is persisted or applied). The phase split is an
 /// internal product heuristic, not a scheme prescribed by ACSM or another verified guideline.
 /// Deload phases are never added unless the professional explicitly asks for them, and then at the
-/// interval the professional chooses (4–8 training weeks, a planning reference, not a rule).
+/// interval the professional chooses (3–8 training weeks, a planning reference, not a rule).
 /// </summary>
 public static class TrainingMacrocycleDraftBuilder
 {
     public const int MinimumWeeks = 2;
     public const int MaximumWeeks = 52;
-    public const int MinimumDeloadInterval = 4;
+    public const int MinimumDeloadInterval = 3;
     public const int MaximumDeloadInterval = 8;
 
     public static TrainingMacrocycleDraftResult Build(TrainingMacrocycleDraftRequest request)
