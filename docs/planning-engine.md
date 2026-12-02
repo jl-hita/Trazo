@@ -1097,3 +1097,10 @@ When the plan ends in an intensification phase (strength, non-beginners, six wee
 repetitions and effort and halves the sets (the main lifts keep at least two), without intensity techniques (`FinalTaper`,
 Application layer, engine untouched). Basis: reducing volume with intensity kept for up to two weeks (Travis et al. 2020, Sports
 8:125). The exact rounding is a product choice. No one-repetition maximum test is prescribed.
+
+## Engine 0.25.0: the bench press opens a session of a strength week
+
+Generated strength weeks of two or three days never opened a session with the bench press: it came after the squat at 5-8, while the
+overhead press got five heavy sets. When no session opens with a horizontal press, the one that opens with the overhead press now
+opens with the horizontal one and keeps the overhead press after it. Only for sessions of 60 minutes or more. Weekly frequency helps
+strength (Pelland et al. 2026); which session changes is a product choice.

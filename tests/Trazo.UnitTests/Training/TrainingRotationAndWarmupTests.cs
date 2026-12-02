@@ -112,6 +112,22 @@ public sealed class TrainingRotationAndWarmupTests
         Assert.Empty(TrainingPrescriptionValidator.Validate(plan));
     }
 
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void AStrengthWeekOpensOneSessionWithTheBenchPress(int days)
+    {
+        var profile = Trazo.UnitTests.Planning.PlanTestCatalog.Profile(TrainingGoal.Strength, TrainingExperience.Intermediate, days,
+            ["barbell", "bench", "squat-rack", "dumbbell", "cable", "machine", "pull-up-bar"], null, null, 12, 60);
+
+        var block = Trazo.Application.Planning.MesocycleGenerator.Generate(
+            profile, 7, new Trazo.Application.Planning.MesocycleSlot(1, 1, "accumulation", 1, 4), Trazo.UnitTests.Planning.RealCatalog.Candidates());
+
+        Assert.True(block.Succeeded);
+        var week = block.Sessions.Where(s => s.WeekNumber == 2).Select(s => Trazo.Application.Planning.PrescriptionJson.Read(s.PrescriptionJson)).ToList();
+        Assert.Contains(week, s => s[0].ExerciseId == "bench-press" && s[0].MaxRepetitions <= 6);
+    }
+
     [Fact]
     public void ValidatorRejectsOutOfRangeWarmupSets()
     {
