@@ -51,7 +51,7 @@ public sealed class SetupFixture : IDisposable
               "ErrorType" TEXT NOT NULL, "StackTrace" TEXT NOT NULL, "OriginalStackTrace" TEXT NULL, "Occurrences" INTEGER NOT NULL,
               "FirstSeenAt" TEXT NOT NULL, "LastSeenAt" TEXT NOT NULL, "Status" TEXT NOT NULL);
             CREATE TABLE body_profiles ("UserId" TEXT PRIMARY KEY, "WeightKg" TEXT NOT NULL, "HeightCm" INTEGER NULL, "Sex" TEXT NULL, "BirthYear" INTEGER NULL, "UpdatedAt" TEXT NOT NULL);
-            CREATE TABLE cardio_activities ("Id" TEXT PRIMARY KEY, "UserId" TEXT NOT NULL, "Date" TEXT NOT NULL, "Kind" TEXT NOT NULL, "Minutes" INTEGER NOT NULL, "DistanceMeters" INTEGER NULL, "AverageWatts" INTEGER NULL, "Stroke" TEXT NULL, "Hard" INTEGER NOT NULL, "ClientRequestId" TEXT NOT NULL, "CreatedAt" TEXT NOT NULL);
+            CREATE TABLE cardio_activities ("Id" TEXT PRIMARY KEY, "UserId" TEXT NOT NULL, "Date" TEXT NOT NULL, "Kind" TEXT NOT NULL, "Minutes" INTEGER NOT NULL, "DistanceMeters" INTEGER NULL, "AverageWatts" INTEGER NULL, "BikeType" TEXT NULL, "Stroke" TEXT NULL, "Hard" INTEGER NOT NULL, "ClientRequestId" TEXT NOT NULL, "CreatedAt" TEXT NOT NULL);
             CREATE UNIQUE INDEX "IX_cardio_activities_UserId_ClientRequestId" ON cardio_activities ("UserId", "ClientRequestId");
             CREATE TABLE feedback_entries (
               "Id" TEXT PRIMARY KEY, "UserId" TEXT NOT NULL, "CreatedAt" TEXT NOT NULL, "Category" TEXT NOT NULL, "Message" TEXT NOT NULL,

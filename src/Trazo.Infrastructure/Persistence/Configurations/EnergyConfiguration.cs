@@ -24,6 +24,7 @@ public sealed class CardioActivityConfiguration : IEntityTypeConfiguration<Cardi
         b.HasKey(x => x.Id);
         b.Property(x => x.Kind).HasMaxLength(8).IsRequired();
         b.Property(x => x.Stroke).HasMaxLength(12);
+        b.Property(x => x.BikeType).HasMaxLength(16);
         b.HasIndex(x => new { x.UserId, x.ClientRequestId }).IsUnique();
         b.HasIndex(x => new { x.UserId, x.Date });
     }

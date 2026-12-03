@@ -18,6 +18,9 @@ public sealed class EnergyApiTests() : PlansApiBase(enforced: false)
     {
         var body = new BodyData(80, null, null, null);
         Assert.Equal(748, EnergyCalculator.Cardio(body, "bike", 60, null, 200, null, false).Kcal);
+        Assert.Equal(680, EnergyCalculator.Cardio(body, "bike", 60, null, null, null, false, "mountain").Kcal);
+        Assert.Equal(320, EnergyCalculator.Cardio(body, "bike", 60, null, null, null, false, "electric").Kcal);
+        Assert.Equal(544, EnergyCalculator.Cardio(body, "bike", 60, null, null, null, false, "stationary").Kcal);
         var run = EnergyCalculator.Cardio(body, "run", 60, 10_000, null, null, false);
         Assert.Equal(884, run.Kcal);
         Assert.Equal((751, 1017), (run.LowKcal, run.HighKcal));
@@ -53,6 +56,33 @@ public sealed class EnergyApiTests() : PlansApiBase(enforced: false)
         var body = await JsonAsync(await client.GetAsync("/api/v1/energy/body"));
         Assert.Equal(JsonValueKind.Null, body.GetProperty("weightKg").ValueKind);
         Assert.Equal(1, (await JsonAsync(await client.GetAsync("/api/v1/energy/activities?from=2026-11-01"))).GetArrayLength());
+    }
+
+    [Fact]
+    public async Task CardioActivitiesCanBeEditedAndKeepTheirActivityDateAndBikeType()
+    {
+        var client = ClientFor(await AddUserAsync("energy-edit@example.com"));
+        var key = Guid.NewGuid();
+        var created = await JsonAsync(await client.PostAsJsonAsync("/api/v1/energy/activities", new
+        {
+            date = "2026-12-01", kind = "bike", minutes = 60, distanceMeters = 25000,
+            bikeType = "road", hard = false, clientRequestId = key
+        }));
+        var id = created.GetProperty("id").GetGuid();
+        var edited = await JsonAsync(await client.PutAsJsonAsync($"/api/v1/energy/activities/{id}", new
+        {
+            date = "2026-12-02", kind = "bike", minutes = 75, distanceMeters = (int?)null,
+            averageSpeedKmh = 24.0, bikeType = "mountain", hard = true, clientRequestId = key
+        }));
+        Assert.Equal("2026-12-02", edited.GetProperty("date").GetString());
+        Assert.Equal("mountain", edited.GetProperty("bikeType").GetString());
+        Assert.Equal(75, edited.GetProperty("minutes").GetInt32());
+        Assert.Equal(30000, edited.GetProperty("distanceMeters").GetInt32());
+        Assert.Equal(24.0, edited.GetProperty("averageSpeedKmh").GetDouble());
+        var listed = await JsonAsync(await client.GetAsync("/api/v1/energy/activities?from=2026-12-02&to=2026-12-02"));
+        Assert.Single(listed.EnumerateArray());
+        var export = await JsonAsync(await client.GetAsync("/api/v1/account/export"));
+        Assert.Equal("mountain", export.GetProperty("activities")[0].GetProperty("bikeType").GetString());
     }
 
     [Fact]

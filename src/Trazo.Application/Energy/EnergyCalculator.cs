@@ -14,7 +14,7 @@ public sealed record StrengthWork(int Sets, int Repetitions, int RestSeconds, st
 /// </summary>
 public static class EnergyCalculator
 {
-    public const string Method = "met-2024.1";
+    public const string Method = "met-2024.2";
     public const decimal Margin = 0.15m;
 
     private const double SecondsPerRepetition = 3.5;
@@ -39,7 +39,7 @@ public static class EnergyCalculator
     }
 
     /// <summary>Kind: run, walk, bike or swim. Without a distance (or watts) the effort chosen by the user decides.</summary>
-    public static EnergyEstimate Cardio(BodyData body, string kind, int minutes, int? distanceMeters, int? watts, string? stroke, bool hard)
+    public static EnergyEstimate Cardio(BodyData body, string kind, int minutes, int? distanceMeters, int? watts, string? stroke, bool hard, string? bikeType = null)
     {
         double? metresPerMinute = distanceMeters is > 0 ? (double)distanceMeters.Value / minutes : null;
         if (kind == "bike" && watts is > 0)
@@ -58,16 +58,29 @@ public static class EnergyCalculator
         {
             "run" => hard ? 10.5 : 7.5,
             "walk" => hard ? 4.8 : 3.5,
-            "bike" => metresPerMinute is { } speed ? CyclingMet(speed * 0.06) : hard ? 9.0 : 5.8,
+            "bike" => CyclingMet(bikeType, metresPerMinute is { } speed ? speed * 0.06 : null, hard),
             _ => SwimmingMet(stroke, metresPerMinute, hard)
         };
         return FromMet(body, met, minutes);
     }
 
-    private static double CyclingMet(double kmh) => kmh switch
+    private static double CyclingMet(string? bikeType, double? kmh, bool hard)
     {
-        < 16 => 4.0, < 19 => 6.8, < 22.5 => 8.0, < 25.7 => 10.0, < 32 => 12.0, _ => 16.8
-    };
+        // Speed is useful only on broadly comparable surfaces; use effort categories for MTB, e-bikes and stationary bikes.
+        return bikeType switch
+        {
+            "mountain" => hard ? 14.0 : 8.5,
+            "electric" => hard ? 6.0 : 4.0,
+            "stationary" => hard ? 9.0 : 6.8,
+            "urban" => kmh is { } urbanSpeed
+                ? urbanSpeed < 16 ? 4.0 : urbanSpeed < 19 ? 6.0 : urbanSpeed < 22.5 ? 7.5 : hard ? 9.0 : 8.0
+                : hard ? 7.5 : 5.5,
+            _ => kmh is { } roadSpeed ? roadSpeed switch
+            {
+                < 16 => 4.0, < 19 => 6.8, < 22.5 => 8.0, < 25.7 => 10.0, < 32 => 12.0, _ => 16.8
+            } : hard ? 9.0 : 5.8
+        };
+    }
 
     private static double SwimmingMet(string? stroke, double? metresPerMinute, bool hard) => stroke switch
     {

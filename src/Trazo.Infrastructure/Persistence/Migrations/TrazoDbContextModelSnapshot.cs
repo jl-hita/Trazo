@@ -223,6 +223,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<int>("Minutes").HasColumnType("integer");
             b.Property<int?>("DistanceMeters").HasColumnType("integer");
             b.Property<int?>("AverageWatts").HasColumnType("integer");
+            b.Property<string>("BikeType").HasMaxLength(16).HasColumnType("character varying(16)");
             b.Property<string>("Stroke").HasMaxLength(12).HasColumnType("character varying(12)");
             b.Property<bool>("Hard").HasColumnType("boolean");
             b.Property<Guid>("ClientRequestId").HasColumnType("uuid");
