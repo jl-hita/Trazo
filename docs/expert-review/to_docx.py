@@ -70,6 +70,7 @@ def convert(name, landscape=False, one_per_page=False):
 
 
 if __name__ == '__main__':
+    convert('casos-breve')
     convert('casos', one_per_page=True)
     convert('respuestas-trazo')
     convert('hoja-valoracion', landscape=True)

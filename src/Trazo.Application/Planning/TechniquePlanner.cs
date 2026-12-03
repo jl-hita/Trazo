@@ -157,7 +157,7 @@ public static class TechniquePlanner
             var session = week[index];
             if (session.Supersets.Count > 0) return session;
             var volume = Volume(week);
-            var maximumSets = TrainingProgramVolumeAllocator.GetMaximumSetsPerExercise(profile.Goal);
+            var maximumSets = TrainingProgramVolumeAllocator.GetMaximumSetsPerExercise(profile.Goal, profile.Experience);
             var needing = session.Exercises.OrderBy(e => e.Order)
                 .Where(e => e.Sets < maximumSets && e.PrimaryMuscleGroups.Any(m => IsShort(m, volume)) &&
                             !painful.Contains(e.ExerciseId) && NoRoomForAnotherSet(session, e) &&

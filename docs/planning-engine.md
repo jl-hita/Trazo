@@ -1147,3 +1147,16 @@ Reviewed and left as they are:
 - **Strength, six days:** the second push and pull days hold two lifts and about seven sets, using a third of a 90-minute session.
 - **Five sessions of upper/lower in 45 minutes:** the lower days use about half of the time and end slightly under their targets.
 - A vertical pull often gets two sets while a straight-arm pulldown accompanies it; a coach might merge them.
+
+## Engine 0.28.0: beginners and shoulders
+
+From a review of the expert cases (`docs/expert-review`). Blocks already generated do not change.
+
+- **Beginners, hypertrophy and general fitness:** no exercise goes past four sets (five were being prescribed). Three was tried
+  and left two-day weeks short of volume with the exercises these plans hold. Strength is unchanged: its accessories already stop at
+  three and the main lift is the training itself.
+- **Shoulder limitation:** horizontal presses with a fixed bar (barbell, Smith) are left out when another horizontal press can be
+  done with the equipment, and no horizontal press is prescribed under 6-10 repetitions at 2 in reserve, in strength and
+  intensification blocks too; their target load is not carried into the new range. Read from movement pattern and equipment. With
+  only a barbell the press stays, at the lighter range. A precaution, not a diagnosis; both are product choices awaiting a coach.
+

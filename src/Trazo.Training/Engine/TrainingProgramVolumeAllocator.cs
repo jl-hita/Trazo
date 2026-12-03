@@ -87,7 +87,7 @@ public static class TrainingProgramVolumeAllocator
             {
                 Exercises = session.Exercises.Select(exercise => exercise with
                 {
-                    Sets = Math.Clamp(exercise.Sets, MinimumSetsPerExercise, MaximumSetsFor(exercise, goal, accessoryExerciseIds is not null))
+                    Sets = Math.Clamp(exercise.Sets, MinimumSetsPerExercise, MaximumSetsFor(exercise, goal, accessoryExerciseIds is not null, experience))
                 }).ToArray()
             });
         foreach (var week in output.Keys.Select(key => key.WeekNumber).Distinct().Order())
@@ -119,7 +119,7 @@ public static class TrainingProgramVolumeAllocator
                     for (var exerciseIndex = 0; exerciseIndex < session.Exercises.Count; exerciseIndex++)
                     {
                         var exercise = session.Exercises[exerciseIndex];
-                        if (exercise.Sets >= MaximumSetsFor(exercise, goal, accessoryExerciseIds is not null))
+                        if (exercise.Sets >= MaximumSetsFor(exercise, goal, accessoryExerciseIds is not null, experience))
                             continue;
                         if (duration + AdditionalSetSeconds(session, exercise) > maximumSessionDurationMinutes * 60m ||
                             ExceedsSessionDose(session, exercise))
@@ -181,7 +181,7 @@ public static class TrainingProgramVolumeAllocator
                         {
                             var exercise = session.Exercises[exerciseIndex];
                             if (accessoryExerciseIds.Contains(exercise.ExerciseId) ||
-                                exercise.Sets >= MaximumSetsFor(exercise, goal, true) ||
+                                exercise.Sets >= MaximumSetsFor(exercise, goal, true, experience) ||
                                 duration + AdditionalSetSeconds(session, exercise) > limit ||
                                 ExceedsSessionDose(session, exercise))
                                 continue;
@@ -259,15 +259,30 @@ public static class TrainingProgramVolumeAllocator
     /// Shared per-exercise working-set ceiling for generation and feedback-based volume increases.
     /// Strength uses three sets per exercise; other goals retain the five-set product ceiling.
     /// </summary>
-    public static int GetMaximumSetsPerExercise(TrainingGoal goal) =>
-        goal == TrainingGoal.Strength ? MaximumSetsPerExerciseForStrength : MaximumSetsPerExercise;
+    public static int GetMaximumSetsPerExercise(TrainingGoal goal, TrainingExperience? experience = null)
+    {
+        var ceiling = goal == TrainingGoal.Strength ? MaximumSetsPerExerciseForStrength : MaximumSetsPerExercise;
+        return CapsBeginner(goal, experience) ? Math.Min(ceiling, MaximumSetsPerExerciseForBeginners) : ceiling;
+    }
+
+    private static bool CapsBeginner(TrainingGoal goal, TrainingExperience? experience) =>
+        goal != TrainingGoal.Strength && experience == TrainingExperience.Beginner;
+
+    /// <summary>
+    /// Somebody starting has no history to say what they tolerate: no exercise piles up five sets. A product limit. Three would
+    /// be closer to the usual advice, but with the exercises these plans hold it left two-day weeks short of volume. Strength is
+    /// not capped here: its accessories already stop at three and the main lift is the training itself.
+    /// </summary>
+    public const int MaximumSetsPerExerciseForBeginners = 4;
 
     /// <summary>
     /// Ceiling for one exercise. In a generated plan (the generator tells the allocator which exercises are
     /// accessories) the main lift of a strength session may reach five sets; everything else keeps the shared ceiling.
     /// </summary>
-    internal static int MaximumSetsFor(TrainingExercisePrescription exercise, TrainingGoal goal, bool generatedPlan) =>
-        generatedPlan && goal == TrainingGoal.Strength && exercise.Order == 1
+    internal static int MaximumSetsFor(
+        TrainingExercisePrescription exercise, TrainingGoal goal, bool generatedPlan, TrainingExperience? experience = null) =>
+        generatedPlan && CapsBeginner(goal, experience) ? GetMaximumSetsPerExercise(goal, experience)
+        : generatedPlan && goal == TrainingGoal.Strength && exercise.Order == 1
             ? MaximumSetsForStrengthPrimaryLift
             : GetMaximumSetsPerExercise(goal);
 

@@ -1,4 +1,4 @@
-# TRAZO · Respuestas de la aplicación (motor 0.27.0)
+# TRAZO · Respuestas de la aplicación (motor 0.28.0)
 
 **No enviar a un entrenador hasta tener sus respuestas escritas.**
 
@@ -18,29 +18,29 @@ Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 | Extensión de Piernas | 2 | 8-15 | 3 | 90 s |
 | Curl de Bíceps en Máquina | 3 | 8-15 | 3 | 90 s |
 
-**Cuerpo completo B** (unos 39 min)
+**Cuerpo completo B** (unos 38 min)
 
 | Ejercicio | Series | Repeticiones | RIR | Descanso |
 |---|---|---|---|---|
 | Hack Squat | 2 | 8-15 | 3 | 120 s |
 | Jalón al Pecho con Barra en V | 2 | 8-12 | 3 | 120 s |
-| Press de Hombros en Máquina | 5 | 8-12 | 3 | 120 s |
+| Press de Hombros en Máquina | 4 | 8-12 | 3 | 120 s |
 | Zancada Inversa con Mancuernas | 2 | 8-15 | 3 | 90 s |
 | Aperturas en Máquina | 2 | 8-15 | 3 | 90 s |
-| Extensión de Tríceps sobre la Cabeza en Polea | 3 | 8-15 | 3 | 90 s |
+| Extensión de Tríceps sobre la Cabeza en Polea | 4 | 8-15 | 3 | 90 s |
 | Jalón con Brazos Rectos | 2 | 10-20 | 3 | 90 s |
 
-**Cuerpo completo C** (unos 57 min)
+**Cuerpo completo C** (unos 51 min)
 
 | Ejercicio | Series | Repeticiones | RIR | Descanso |
 |---|---|---|---|---|
 | Sentadilla Goblet | 2 | 8-15 | 3 | 120 s |
-| Press de Banca con Barra | 5 | 8-12 | 3 | 120 s |
+| Press de Banca con Barra | 4 | 8-12 | 3 | 120 s |
 | Remo Unilateral Sentado en Polea | 4 | 8-12 | 3 | 120 s |
 | Peso Muerto Rumano con Mancuernas | 3 | 8-12 | 3 | 120 s |
-| Elevación de Gemelos en Máquina | 5 | 8-20 | 3 | 90 s |
+| Elevación de Gemelos en Máquina | 4 | 8-20 | 3 | 90 s |
 | Curl de Bíceps en Máquina | 2 | 8-15 | 3 | 90 s |
-| Elevaciones Laterales a un Brazo en Máquina de Discos | 5 | 10-20 | 3 | 90 s |
+| Elevaciones Laterales a un Brazo en Máquina de Discos | 4 | 10-20 | 3 | 90 s |
 
 
 
@@ -48,24 +48,24 @@ Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 
 Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 
-**Cuerpo completo A** (unos 38 min)
+**Cuerpo completo A** (unos 36 min)
 
 | Ejercicio | Series | Repeticiones | RIR | Descanso |
 |---|---|---|---|---|
 | Prensa de Piernas | 2 | 8-15 | 3 | 120 s |
-| Press Inclinado en Máquina Smith | 5 | 8-12 | 3 | 120 s |
+| Press Inclinado en Máquina Smith | 4 | 8-12 | 3 | 120 s |
 | Remo en Máquina con Apoyo en el Pecho | 4 | 8-12 | 3 | 120 s |
 | Peso Muerto Rumano con Mancuernas | 2 | 8-12 | 3 | 120 s |
 | Curl de Piernas Sentado | 2 | 8-15 | 3 | 90 s |
 | Extensión de Piernas | 2 | 8-15 | 3 | 90 s |
 
-**Cuerpo completo B** (unos 36 min)
+**Cuerpo completo B** (unos 33 min)
 
 | Ejercicio | Series | Repeticiones | RIR | Descanso |
 |---|---|---|---|---|
 | Hack Squat | 3 | 8-15 | 3 | 120 s |
 | Jalón al Pecho con Barra en V | 2 | 8-12 | 3 | 120 s |
-| Press de Hombros en Máquina | 5 | 8-12 | 3 | 120 s |
+| Press de Hombros en Máquina | 4 | 8-12 | 3 | 120 s |
 | Peso Muerto Rumano con Mancuernas | 2 | 8-12 | 3 | 90 s |
 | Aperturas en Máquina | 2 | 8-15 | 3 | 90 s |
 | Jalón con Brazos Rectos | 2 | 10-20 | 3 | 90 s |
@@ -75,11 +75,11 @@ Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 | Ejercicio | Series | Repeticiones | RIR | Descanso |
 |---|---|---|---|---|
 | Sentadilla Goblet | 3 | 8-15 | 3 | 120 s |
-| Press de Banca con Barra | 5 | 8-12 | 3 | 120 s |
+| Press de Banca con Barra | 4 | 8-12 | 3 | 120 s |
 | Remo Unilateral Sentado en Polea | 4 | 8-12 | 3 | 120 s |
 | Peso Muerto Rumano con Mancuernas | 2 | 8-12 | 3 | 120 s |
 | Elevaciones Laterales a un Brazo en Máquina de Discos | 4 | 10-20 | 3 | 90 s |
-| Extensión de Tríceps sobre la Cabeza en Polea | 2 | 8-15 | 3 | 90 s |
+| Extensión de Tríceps sobre la Cabeza en Polea | 3 | 8-15 | 3 | 90 s |
 
 
 
@@ -334,13 +334,13 @@ Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 
 Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 
-**Tren superior A** (unos 53 min)
+**Tren superior A** (unos 50 min)
 
 | Ejercicio | Series | Repeticiones | RIR | Descanso |
 |---|---|---|---|---|
-| Press de Banca con Barra | 5 | 3-6 | 2 | 240 s |
-| Remo con Barra Inclinado | 3 | 5-8 | 2 | 180 s |
-| Jalón al Pecho | 3 | 5-8 | 2 | 180 s |
+| Remo con Barra Inclinado | 5 | 3-6 | 2 | 240 s |
+| Press de Banca con Mancuernas | 3 | 6-10 | 2 | 180 s |
+| Jalón al Pecho | 2 | 5-8 | 2 | 180 s |
 | Aperturas en Máquina | 2 | 8-15 | 2 | 90 s |
 | Pájaro en Máquina | 3 | 8-15 | 2 | 90 s |
 | Jalón con Brazos Rectos | 2 | 8-15 | 2 | 90 s |
@@ -354,15 +354,15 @@ Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 | Peso Muerto con Barra Hexagonal | 2 | 5-8 | 2 | 180 s |
 | Curl de Piernas Sentado | 3 | 8-15 | 2 | 90 s |
 
-**Tren superior B** (unos 53 min)
+**Tren superior B** (unos 50 min)
 
 | Ejercicio | Series | Repeticiones | RIR | Descanso |
 |---|---|---|---|---|
 | Remo con Barra Inclinado | 5 | 3-6 | 2 | 240 s |
-| Press en Banco Inclinado con Barra | 3 | 5-8 | 2 | 180 s |
-| Jalón al Pecho | 3 | 5-8 | 2 | 180 s |
-| Extensión de Tríceps en Polea | 2 | 8-15 | 2 | 90 s |
+| Press con Mancuernas en Banco Inclinado | 3 | 6-10 | 2 | 180 s |
+| Jalón al Pecho | 2 | 5-8 | 2 | 180 s |
 | Pájaro en Máquina | 3 | 8-15 | 2 | 90 s |
+| Aperturas en Máquina | 2 | 8-15 | 2 | 90 s |
 | Face Pull en Polea | 2 | 8-15 | 2 | 90 s |
 
 **Tren inferior B** (unos 39 min)

@@ -149,7 +149,7 @@ public sealed partial class TrainingPlanService
     }
 
     private static HashSet<string> ExcludedFor(TrainingPlan plan, IReadOnlyCollection<TrainingExerciseCandidate> candidates) =>
-        plan.ExcludedExerciseIds.Concat(LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates))
+        plan.ExcludedExerciseIds.Concat(LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates, plan.AvailableEquipment, plan.ExcludedExerciseIds))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
     private static bool IsLight(TrainingMesocycle block, PlannedSession session) =>

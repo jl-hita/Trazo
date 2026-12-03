@@ -1085,9 +1085,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
         // Pending sessions already generated keep nothing the new areas rule out; later blocks are generated with them.
         var candidates = (await LoadCandidatesAsync(ct)).Candidates;
-        var excluded = plan.ExcludedExerciseIds.Concat(LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates))
+        var excluded = plan.ExcludedExerciseIds.Concat(LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates, plan.AvailableEquipment, plan.ExcludedExerciseIds))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var ruledOut = LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var ruledOut = LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates, plan.AvailableEquipment, plan.ExcludedExerciseIds).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var pending = ruledOut.Count == 0 ? [] : await db.PlannedSessions
             .Where(s => s.PlanId == plan.Id && s.Status == PlannedSessionStatus.Planned).OrderBy(s => s.SequenceIndex).ToListAsync(ct);
         var changes = new List<SessionChange>();
@@ -2231,7 +2231,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var planned = WeekVolume(logged.WeekNumber);
         var ceilings = planned.Keys.ToDictionary(m => m, _ => MuscleWeeklyCeiling, StringComparer.Ordinal);
         var maximumSets = TrainingProgramVolumeAllocator.GetMaximumSetsPerExercise(
-            Enum.TryParse<TrainingGoal>(plan.Goal, out var goal) ? goal : TrainingGoal.Hypertrophy);
+            Enum.TryParse<TrainingGoal>(plan.Goal, out var goal) ? goal : TrainingGoal.Hypertrophy,
+            Enum.TryParse<TrainingExperience>(plan.Experience, out var level) ? level : null);
         // Without the health consent discomfort is never stored, so its absence cannot be what stops an added set.
         var discomfortNotCollected = !await HasHealthConsentAsync(plan.UserId, ct);
         IReadOnlyList<TrainingMuscleFeedbackDecision> FromExercises(IReadOnlyList<WorkoutLog> from) =>
@@ -2486,7 +2487,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         if (prescribed.Any(e => string.Equals(e.ExerciseId, candidate.ExerciseId, StringComparison.OrdinalIgnoreCase)))
             return PlanResult<SessionView>.Fail(PlanFailure.NotAllowed, "Ese ejercicio ya está en la sesión.");
         // The user chooses freely, but never something the profile rules out (injuries or exercises they excluded).
-        var excluded = plan.ExcludedExerciseIds.Concat(LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates))
+        var excluded = plan.ExcludedExerciseIds.Concat(LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates, plan.AvailableEquipment, plan.ExcludedExerciseIds))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         if (excluded.Contains(candidate.ExerciseId))
             return PlanResult<SessionView>.Fail(PlanFailure.NotAllowed, "Ese ejercicio no es compatible con tu perfil.");
@@ -2538,7 +2539,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     {
         var plan = context.Plan!;
         var excluded = plan.ExcludedExerciseIds
-            .Concat(LimitationRules.ExcludedExerciseIds(plan.Limitations, context.Candidates!))
+            .Concat(LimitationRules.ExcludedExerciseIds(plan.Limitations, context.Candidates!, plan.AvailableEquipment, plan.ExcludedExerciseIds))
             .Concat(context.Prescribed!.Select(e => e.ExerciseId))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         return TrainingExerciseAlternativeFinder.Find(
