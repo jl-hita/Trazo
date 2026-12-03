@@ -71,12 +71,14 @@ public sealed class EnergyApiTests() : PlansApiBase(enforced: false)
         var id = created.GetProperty("id").GetGuid();
         var edited = await JsonAsync(await client.PutAsJsonAsync($"/api/v1/energy/activities/{id}", new
         {
-            date = "2026-12-02", kind = "bike", minutes = 75, distanceMeters = 30000,
-            bikeType = "mountain", hard = true, clientRequestId = key
+            date = "2026-12-02", kind = "bike", minutes = 75, distanceMeters = (int?)null,
+            averageSpeedKmh = 24.0, bikeType = "mountain", hard = true, clientRequestId = key
         }));
         Assert.Equal("2026-12-02", edited.GetProperty("date").GetString());
         Assert.Equal("mountain", edited.GetProperty("bikeType").GetString());
         Assert.Equal(75, edited.GetProperty("minutes").GetInt32());
+        Assert.Equal(30000, edited.GetProperty("distanceMeters").GetInt32());
+        Assert.Equal(24.0, edited.GetProperty("averageSpeedKmh").GetDouble());
         var listed = await JsonAsync(await client.GetAsync("/api/v1/energy/activities?from=2026-12-02&to=2026-12-02"));
         Assert.Single(listed.EnumerateArray());
         var export = await JsonAsync(await client.GetAsync("/api/v1/account/export"));
