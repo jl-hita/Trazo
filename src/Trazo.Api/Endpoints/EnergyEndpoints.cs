@@ -17,9 +17,9 @@ public static class EnergyEndpoints
     public sealed record BodyDataRequest(decimal? WeightKg, int? HeightCm, string? Sex, int? BirthYear);
     public sealed record BodyDataView(decimal? WeightKg, int? HeightCm, string? Sex, int? BirthYear);
     public sealed record ActivityRequest(
-        DateOnly? Date, string? Kind, int? Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, Guid? ClientRequestId);
+        DateOnly? Date, string? Kind, int? Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, Guid? ClientRequestId, string? BikeType = null);
     public sealed record ActivityView(
-        Guid Id, DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, EnergyEstimate? Energy);
+        Guid Id, DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType, EnergyEstimate? Energy);
     /// <summary>Null when there is no body data, or nothing to estimate from. Planned: from the prescription, not from what was done.</summary>
     public sealed record SessionEnergyView(EnergyEstimate? Energy, bool Planned, string Method);
     public sealed record EnergyWeekView(DateOnly WeekStart, int Kcal, int LowKcal, int HighKcal, int StrengthKcal, int CardioKcal);
@@ -27,6 +27,7 @@ public static class EnergyEndpoints
 
     private static readonly string[] Kinds = ["run", "walk", "bike", "swim"];
     private static readonly string[] Strokes = ["crawl", "breaststroke", "backstroke", "butterfly"];
+    private static readonly string[] BikeTypes = ["road", "mountain", "urban", "electric", "stationary"];
 
     public static IEndpointRouteBuilder MapEnergyEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -36,10 +37,23 @@ public static class EnergyEndpoints
         group.MapDelete("/body", DeleteBodyAsync);
         group.MapGet("/activities", ListActivitiesAsync);
         group.MapPost("/activities", AddActivityAsync);
+        group.MapPut("/activities/{id:guid}", UpdateActivityAsync);
         group.MapDelete("/activities/{id:guid}", DeleteActivityAsync);
         group.MapGet("/sessions/{sessionId:guid}", SessionAsync);
         group.MapGet("/summary", SummaryAsync);
         return endpoints;
+    }
+
+    private static DateOnly LocalToday(TimeProvider clock, string? timeZoneId)
+    {
+        var instant = clock.GetUtcNow();
+        if (!string.IsNullOrWhiteSpace(timeZoneId))
+        {
+            try { return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(instant, TimeZoneInfo.FindSystemTimeZoneById(timeZoneId)).DateTime); }
+            catch (TimeZoneNotFoundException) { }
+            catch (InvalidTimeZoneException) { }
+        }
+        return DateOnly.FromDateTime(instant.UtcDateTime);
     }
 
     private static Guid? User(ClaimsPrincipal principal) => SubscriptionEndpoints.UserId(principal);
@@ -93,17 +107,18 @@ public static class EnergyEndpoints
 
     private static ActivityView View(CardioActivity a, BodyData? body) => new(
         a.Id, a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard,
-        body is null ? null : EnergyCalculator.Cardio(body, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard));
+        body is null ? null : EnergyCalculator.Cardio(body, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType));
 
     private static async Task<IResult> ListActivitiesAsync(
-        DateOnly? from, DateOnly? to, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
+        DateOnly? from, DateOnly? to, string? timeZoneId, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
-        var start = from ?? DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime).AddDays(-28);
-        var end = to ?? start.AddDays(366);
+        var today = LocalToday(clock, timeZoneId);
+        var start = from ?? today.AddDays(-365);
+        var end = to ?? today;
         var body = await BodyAsync(db, userId, clock, ct);
         var activities = await db.CardioActivities.AsNoTracking()
-            .Where(a => a.UserId == userId && a.Date >= start && a.Date <= end).OrderByDescending(a => a.Date).Take(200).ToListAsync(ct);
+            .Where(a => a.UserId == userId && a.Date >= start && a.Date <= end).OrderByDescending(a => a.Date).ThenByDescending(a => a.CreatedAt).Take(1000).ToListAsync(ct);
         return Results.Ok(activities.Select(a => View(a, body)).ToList());
     }
 
@@ -112,11 +127,13 @@ public static class EnergyEndpoints
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var errors = new Dictionary<string, string[]>();
-        var today = DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
+        var today = LocalToday(clock, null);
         var kind = request.Kind?.Trim().ToLowerInvariant();
+        var bikeType = kind == "bike" ? request.BikeType?.Trim().ToLowerInvariant() ?? "road" : null;
         var stroke = kind == "swim" ? request.Stroke?.Trim().ToLowerInvariant() ?? "crawl" : null;
         if (kind is null || !Kinds.Contains(kind)) errors["kind"] = ["Usa run, walk, bike o swim."];
         if (stroke is not null && !Strokes.Contains(stroke)) errors["stroke"] = ["El estilo no es válido."];
+        if (bikeType is not null && !BikeTypes.Contains(bikeType)) errors["bikeType"] = ["La modalidad de bicicleta no es válida."];
         if (request.Date is not { } date || date < today.AddYears(-1) || date > today.AddYears(1)) errors["date"] = ["La fecha no es válida."];
         if (request.Minutes is not (>= 1 and <= 1440)) errors["minutes"] = ["La duración debe estar entre 1 y 1440 minutos."];
         if (request.DistanceMeters is < 0 or > 1_000_000) errors["distanceMeters"] = ["La distancia no es válida."];
@@ -137,11 +154,43 @@ public static class EnergyEndpoints
                 Id = Guid.NewGuid(), UserId = userId, Date = request.Date!.Value, Kind = kind!, Minutes = request.Minutes!.Value,
                 DistanceMeters = request.DistanceMeters is > 0 ? request.DistanceMeters : null,
                 AverageWatts = kind == "bike" && request.AverageWatts is > 0 ? request.AverageWatts : null,
-                Stroke = stroke, Hard = request.Hard, ClientRequestId = request.ClientRequestId!.Value, CreatedAt = clock.GetUtcNow()
+                Stroke = stroke, Hard = request.Hard, BikeType = bikeType, ClientRequestId = request.ClientRequestId!.Value, CreatedAt = clock.GetUtcNow()
             };
             db.CardioActivities.Add(activity);
             await db.SaveChangesAsync(ct);
         }
+        return Results.Ok(View(activity, await BodyAsync(db, userId, clock, ct)));
+    }
+
+    private static async Task<IResult> UpdateActivityAsync(
+        Guid id, ActivityRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
+    {
+        if (User(principal) is not { } userId) return Results.Unauthorized();
+        var kind = request.Kind?.Trim().ToLowerInvariant();
+        var stroke = kind == "swim" ? request.Stroke?.Trim().ToLowerInvariant() ?? "crawl" : null;
+        var bikeType = kind == "bike" ? request.BikeType?.Trim().ToLowerInvariant() ?? "road" : null;
+        var errors = new Dictionary<string, string[]>();
+        var today = LocalToday(clock, null);
+        if (kind is null || !Kinds.Contains(kind)) errors["kind"] = ["Usa run, walk, bike o swim."];
+        if (stroke is not null && !Strokes.Contains(stroke)) errors["stroke"] = ["El estilo no es válido."];
+        if (bikeType is not null && !BikeTypes.Contains(bikeType)) errors["bikeType"] = ["La modalidad de bicicleta no es válida."];
+        if (request.Date is not { } date || date < today.AddYears(-1) || date > today.AddDays(1)) errors["date"] = ["La fecha no es válida."];
+        if (request.Minutes is not (>= 1 and <= 1440)) errors["minutes"] = ["La duración debe estar entre 1 y 1440 minutos."];
+        if (request.DistanceMeters is < 0 or > 1_000_000) errors["distanceMeters"] = ["La distancia no es válida."];
+        if (request.AverageWatts is < 0 or > 2000) errors["averageWatts"] = ["La potencia no es válida."];
+        if (request.ClientRequestId is not { } key || key == Guid.Empty) errors["clientRequestId"] = ["A request id is required."];
+        if (errors.Count > 0) return Results.ValidationProblem(errors);
+        var activity = await db.CardioActivities.FirstOrDefaultAsync(a => a.Id == id && a.UserId == userId, ct);
+        if (activity is null) return Results.NotFound();
+        activity.Date = request.Date!.Value;
+        activity.Kind = kind!;
+        activity.Minutes = request.Minutes!.Value;
+        activity.DistanceMeters = request.DistanceMeters is > 0 ? request.DistanceMeters : null;
+        activity.AverageWatts = kind == "bike" && request.AverageWatts is > 0 ? request.AverageWatts : null;
+        activity.Stroke = stroke;
+        activity.BikeType = bikeType;
+        activity.Hard = request.Hard;
+        await db.SaveChangesAsync(ct);
         return Results.Ok(View(activity, await BodyAsync(db, userId, clock, ct)));
     }
 
@@ -210,14 +259,14 @@ public static class EnergyEndpoints
     }
 
     private static async Task<IResult> SummaryAsync(
-        ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct, int weeks = 8)
+        ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct, int weeks = 8, string? timeZoneId = null)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var body = await BodyAsync(db, userId, clock, ct);
         if (body is null) return Results.Ok(new EnergySummaryView(false, [], EnergyCalculator.Method));
 
         static DateOnly Monday(DateOnly day) => day.AddDays(-(((int)day.DayOfWeek + 6) % 7));
-        var today = DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
+        var today = LocalToday(clock, timeZoneId);
         var start = Monday(today).AddDays(-7 * (Math.Clamp(weeks, 1, 26) - 1));
 
         var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets)
