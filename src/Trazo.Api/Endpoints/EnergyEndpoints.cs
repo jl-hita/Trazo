@@ -5,6 +5,7 @@ using Trazo.Application.Planning;
 using Trazo.Domain.Energy;
 using Trazo.Domain.Planning;
 using Trazo.Infrastructure.Persistence;
+using Trazo.Infrastructure.Planning;
 
 namespace Trazo.Api.Endpoints;
 
@@ -44,17 +45,8 @@ public static class EnergyEndpoints
         return endpoints;
     }
 
-    private static DateOnly LocalToday(TimeProvider clock, string? timeZoneId)
-    {
-        var instant = clock.GetUtcNow();
-        if (!string.IsNullOrWhiteSpace(timeZoneId))
-        {
-            try { return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(instant, TimeZoneInfo.FindSystemTimeZoneById(timeZoneId)).DateTime); }
-            catch (TimeZoneNotFoundException) { }
-            catch (InvalidTimeZoneException) { }
-        }
-        return DateOnly.FromDateTime(instant.UtcDateTime);
-    }
+    private static DateOnly LocalToday(TimeProvider clock, TimeZoneInfo timeZone) =>
+        DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(clock.GetUtcNow(), timeZone).DateTime);
 
     private static Guid? User(ClaimsPrincipal principal) => SubscriptionEndpoints.UserId(principal);
 
@@ -66,7 +58,7 @@ public static class EnergyEndpoints
     }
 
     private static async Task<IResult> PutBodyAsync(
-        BodyDataRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, IUserTimeZone userTimeZone, CancellationToken ct)
+        BodyDataRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var errors = new Dictionary<string, string[]>();
@@ -110,7 +102,7 @@ public static class EnergyEndpoints
         body is null ? null : EnergyCalculator.Cardio(body, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType));
 
     private static async Task<IResult> ListActivitiesAsync(
-        DateOnly? from, DateOnly? to, string? timeZoneId, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
+        DateOnly? from, DateOnly? to, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, IUserTimeZone userTimeZone, CancellationToken ct)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var today = LocalToday(clock, await userTimeZone.ResolveAsync(userId, ct));
@@ -123,7 +115,7 @@ public static class EnergyEndpoints
     }
 
     private static async Task<IResult> AddActivityAsync(
-        ActivityRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
+        ActivityRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, IUserTimeZone userTimeZone, CancellationToken ct)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var errors = new Dictionary<string, string[]>();
@@ -163,14 +155,14 @@ public static class EnergyEndpoints
     }
 
     private static async Task<IResult> UpdateActivityAsync(
-        Guid id, ActivityRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
+        Guid id, ActivityRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, IUserTimeZone userTimeZone, CancellationToken ct)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var kind = request.Kind?.Trim().ToLowerInvariant();
         var stroke = kind == "swim" ? request.Stroke?.Trim().ToLowerInvariant() ?? "crawl" : null;
         var bikeType = kind == "bike" ? request.BikeType?.Trim().ToLowerInvariant() ?? "road" : null;
         var errors = new Dictionary<string, string[]>();
-        var today = LocalToday(clock, null);
+        var today = LocalToday(clock, await userTimeZone.ResolveAsync(userId, ct));
         if (kind is null || !Kinds.Contains(kind)) errors["kind"] = ["Usa run, walk, bike o swim."];
         if (stroke is not null && !Strokes.Contains(stroke)) errors["stroke"] = ["El estilo no es válido."];
         if (bikeType is not null && !BikeTypes.Contains(bikeType)) errors["bikeType"] = ["La modalidad de bicicleta no es válida."];
@@ -269,7 +261,7 @@ public static class EnergyEndpoints
         if (body is null) return Results.Ok(new EnergySummaryView(false, [], EnergyCalculator.Method));
 
         static DateOnly Monday(DateOnly day) => day.AddDays(-(((int)day.DayOfWeek + 6) % 7));
-        var today = LocalToday(clock, timeZoneId);
+        var today = LocalToday(clock, await userTimeZone.ResolveAsync(userId, ct));
         var start = Monday(today).AddDays(-7 * (Math.Clamp(weeks, 1, 26) - 1));
 
         var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets)
