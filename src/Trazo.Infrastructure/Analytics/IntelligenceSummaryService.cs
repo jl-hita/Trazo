@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Trazo.Application.Planning;
+using Trazo.Training;
 using Trazo.Domain.Planning;
 using Trazo.Infrastructure.Persistence;
 
@@ -36,7 +38,9 @@ public sealed record IntelligenceSummary(
     IReadOnlyList<IntelligenceAdaptationSummary> Adaptations,
     IReadOnlyList<IntelligenceObservationSummary> Observations,
     IReadOnlyList<IntelligenceDecisionSummary> Decisions,
-    IReadOnlyList<IntelligenceEngineComparison>? EngineComparison = null);
+    IReadOnlyList<IntelligenceEngineComparison>? EngineComparison = null,
+    IReadOnlyList<IntelligenceCorrectionSignals>? Corrections = null,
+    IReadOnlyList<IntelligenceArchiveReason>? ArchiveReasons = null);
 
 /// <summary>
 /// What people did with the blocks of one engine version, aggregated, from consenting users only; a version with too few of
@@ -44,6 +48,26 @@ public sealed record IntelligenceSummary(
 /// </summary>
 public sealed record IntelligenceEngineComparison(
     string EngineVersion, int Users, int SessionsPlanned, int Workouts, decimal CompletedShare, decimal PainShare, decimal UserChangedShare);
+
+/// <summary>
+/// How often people did something other than what the engine prescribed, per engine version and experience, from consenting users
+/// and generated plans only; a group with too few of them is not shown. Every share is of what could have shown the signal. It says
+/// where to look, not why: somebody may change a weight because the engine was wrong, or because the gym has other plates.
+/// </summary>
+/// <param name="Exercises">Exercises of the logged sessions.</param>
+/// <param name="SwappedShare">Exercises the user replaced.</param>
+/// <param name="AddedShare">Exercises the user added.</param>
+/// <param name="LoadTargets">Exercises that had a target load and were logged with a weight.</param>
+/// <param name="LoadLowerShare">Of those, done more than 5 % under the target.</param>
+/// <param name="LoadHigherShare">Of those, done more than 5 % over it.</param>
+/// <param name="SkippedSetShare">Logged main sets that were not done.</param>
+public sealed record IntelligenceCorrectionSignals(
+    string EngineVersion, string Experience, int Users, int Workouts, int Exercises, decimal SwappedShare, decimal AddedShare,
+    int LoadTargets, decimal LoadLowerShare, decimal LoadHigherShare, decimal SkippedSetShare, decimal SkippedFatigueShare,
+    decimal SkippedPainShare, decimal NotCompletedShare, decimal PainShare);
+
+/// <summary>Why consenting users archived generated plans; a reason given by too few people is not shown.</summary>
+public sealed record IntelligenceArchiveReason(string Reason, int Users, int Plans);
 
 public interface IIntelligenceSummaryService
 {
@@ -146,7 +170,82 @@ public sealed class IntelligenceSummaryService(TrazoDbContext db, TimeProvider c
             adaptations,
             observations,
             decisions,
-            await CompareEnginesAsync(start, end, cancellationToken));
+            await CompareEnginesAsync(start, end, cancellationToken),
+            await CorrectionsAsync(start, end, cancellationToken),
+            await ArchiveReasonsAsync(start, end, cancellationToken));
+    }
+
+    /// <summary>Beyond this proportion a weight is read as changed on purpose and not as rounding to the plates at hand.</summary>
+    private const decimal LoadTolerance = 0.05m;
+
+    private async Task<IReadOnlyList<IntelligenceCorrectionSignals>> CorrectionsAsync(
+        DateTimeOffset start, DateTimeOffset end, CancellationToken ct)
+    {
+        var rows = await (from log in db.WorkoutLogs.AsNoTracking()
+                          join session in db.PlannedSessions.AsNoTracking() on log.PlannedSessionId equals session.Id
+                          join block in db.TrainingMesocycles.AsNoTracking() on session.MesocycleId equals block.Id
+                          join plan in db.TrainingPlans.AsNoTracking() on log.PlanId equals plan.Id
+                          join user in db.Users.AsNoTracking() on plan.UserId equals user.Id
+                          where user.ResearchConsent && plan.Origin == TrainingPlanOrigin.Generated && block.EngineVersion != null
+                              && log.PerformedAt >= start && log.PerformedAt < end
+                          select new
+                          {
+                              Version = block.EngineVersion!, plan.Experience, plan.UserId, LogId = log.Id, log.Outcome, log.PainReported,
+                              session.PrescriptionJson
+                          }).ToListAsync(ct);
+        var logIds = rows.Select(r => r.LogId).ToList();
+        var sets = (await db.WorkoutSetLogs.AsNoTracking().Where(s => logIds.Contains(s.WorkoutLogId) && s.SegmentIndex == 0)
+            .ToListAsync(ct)).ToLookup(s => s.WorkoutLogId);
+
+        static decimal Share(int part, int whole) => whole == 0 ? 0m : Math.Round(part / (decimal)whole, 3);
+        return rows.GroupBy(r => (r.Version, r.Experience))
+            .Where(g => g.Select(r => r.UserId).Distinct().Count() >= MinimumUsersPerGroup)
+            .Select(g =>
+            {
+                int exercises = 0, swapped = 0, added = 0, targets = 0, lower = 0, higher = 0, all = 0, skipped = 0, tired = 0, hurt = 0;
+                foreach (var row in g)
+                {
+                    var done = sets[row.LogId].ToList();
+                    all += done.Count;
+                    skipped += done.Count(s => !s.Completed);
+                    tired += done.Count(s => !s.Completed && string.Equals(s.SkippedReason, "fatigue", StringComparison.OrdinalIgnoreCase));
+                    hurt += done.Count(s => !s.Completed && string.Equals(s.SkippedReason, "pain", StringComparison.OrdinalIgnoreCase));
+                    foreach (var exercise in PrescriptionJson.Read(row.PrescriptionJson))
+                    {
+                        exercises++;
+                        if (PrescriptionJson.SwappedFrom(row.PrescriptionJson, exercise.ExerciseId) is not null) swapped++;
+                        if (PrescriptionJson.IsExtra(row.PrescriptionJson, exercise.ExerciseId)) added++;
+                        if (exercise.TargetLoadKg is not > 0) continue;
+                        var used = TrainingExerciseProgressionEngine.MainLoad(done
+                            .Where(s => s.Completed && s.WeightKg is > 0 && string.Equals(s.ExerciseId, exercise.ExerciseId, StringComparison.OrdinalIgnoreCase))
+                            .Select(s => new TrainingExecutedSet("working", s.WeightKg, s.Repetitions, s.Rir, true)));
+                        if (used is not > 0) continue;
+                        targets++;
+                        if (used < exercise.TargetLoadKg * (1 - LoadTolerance)) lower++;
+                        else if (used > exercise.TargetLoadKg * (1 + LoadTolerance)) higher++;
+                    }
+                }
+                return new IntelligenceCorrectionSignals(
+                    g.Key.Version, g.Key.Experience, g.Select(r => r.UserId).Distinct().Count(), g.Count(), exercises,
+                    Share(swapped, exercises), Share(added, exercises), targets, Share(lower, targets), Share(higher, targets),
+                    Share(skipped, all), Share(tired, all), Share(hurt, all),
+                    Share(g.Count(r => r.Outcome == WorkoutOutcome.NotCompleted), g.Count()), Share(g.Count(r => r.PainReported), g.Count()));
+            })
+            .OrderBy(s => s.EngineVersion, StringComparer.Ordinal).ThenBy(s => s.Experience, StringComparer.Ordinal).ToList();
+    }
+
+    private async Task<IReadOnlyList<IntelligenceArchiveReason>> ArchiveReasonsAsync(
+        DateTimeOffset start, DateTimeOffset end, CancellationToken ct)
+    {
+        var rows = await (from plan in db.TrainingPlans.AsNoTracking()
+                          join user in db.Users.AsNoTracking() on plan.UserId equals user.Id
+                          where user.ResearchConsent && plan.Origin == TrainingPlanOrigin.Generated && plan.ArchiveReason != null
+                              && plan.UpdatedAt >= start && plan.UpdatedAt < end
+                          select new { plan.ArchiveReason, plan.UserId }).ToListAsync(ct);
+        return rows.GroupBy(r => r.ArchiveReason!.Value)
+            .Select(g => new IntelligenceArchiveReason(g.Key.ToString(), g.Select(r => r.UserId).Distinct().Count(), g.Count()))
+            .Where(r => r.Users >= MinimumUsersPerGroup)
+            .OrderByDescending(r => r.Plans).ThenBy(r => r.Reason, StringComparer.Ordinal).ToList();
     }
 
     private async Task<IReadOnlyList<IntelligenceEngineComparison>> CompareEnginesAsync(

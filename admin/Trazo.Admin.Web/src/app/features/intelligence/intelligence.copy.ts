@@ -51,6 +51,24 @@ export const INTELLIGENCE_COPY = {
   fatigueSignals: 'Señales de fatiga',
   observationFootnote: 'No mezcles periodos válidos, parciales y excluidos al estimar respuestas. El cambio de rendimiento es un indicador observado, no una medida directa de hipertrofia.',
   noObservations: 'No hay observaciones longitudinales actualizadas en el periodo.',
+  corrections: 'Dónde corrige el usuario al motor',
+  correctionColumns: {
+    version: 'Motor', experience: 'Nivel', users: 'Personas', workouts: 'Entrenos', swapped: 'Ejercicios cambiados', added: 'Añadidos',
+    lower: 'Carga por debajo', higher: 'Carga por encima', skipped: 'Series sin hacer', fatigue: 'por fatiga', pain: 'por dolor',
+    notCompleted: 'No completados', painSessions: 'Con dolor'
+  },
+  correctionsFootnote: 'Solo personas con consentimiento de investigación y planes generados; los grupos de menos de 5 personas no se muestran. Carga por debajo o por encima: más de un 5 % respecto al objetivo. Indica dónde mirar, no la causa.',
+  noCorrections: 'Todavía no hay grupos con suficientes personas.',
+  archiveReasons: 'Por qué archivan sus planes',
+  reason: 'Motivo',
+  people: 'Personas',
+  plans: 'Planes',
+  noArchiveReasons: 'Ningún motivo reúne todavía suficientes personas.',
+  experienceLabels: { Beginner: 'Principiante', Intermediate: 'Intermedio', Advanced: 'Avanzado' },
+  archiveReasonLabels: {
+    PlanCompleted: 'Plan terminado', WantNewPlan: 'Quiere otro plan', NoTime: 'Falta de tiempo', TooDemanding: 'Demasiado exigente',
+    TooEasy: 'Demasiado fácil', Discomfort: 'Molestias', GoalsChanged: 'Cambió de objetivo', NotConvinced: 'No le convence', Other: 'Otro'
+  },
   invalidPeriod: 'El periodo no es válido.',
   loadError: 'No se han podido cargar los datos de Intelligence.',
   invalidZip: 'La API no ha devuelto un ZIP válido.',

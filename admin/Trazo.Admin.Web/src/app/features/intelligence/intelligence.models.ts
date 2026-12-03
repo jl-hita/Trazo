@@ -9,4 +9,10 @@ export interface IntelligenceSummary {
     performanceSamples: number; fatigueSignals: number; averagePerformanceChange: number | null;
   }[];
   decisions: { action: string; policyVersion: string; count: number }[];
+  corrections?: {
+    engineVersion: string; experience: string; users: number; workouts: number; exercises: number; swappedShare: number; addedShare: number;
+    loadTargets: number; loadLowerShare: number; loadHigherShare: number; skippedSetShare: number; skippedFatigueShare: number;
+    skippedPainShare: number; notCompletedShare: number; painShare: number;
+  }[];
+  archiveReasons?: { reason: string; users: number; plans: number }[];
 }

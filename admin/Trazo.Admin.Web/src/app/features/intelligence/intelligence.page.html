@@ -70,6 +70,26 @@
           </section>
         </div>
 
+        <h2 class="ti-section">{{ copy.corrections }}</h2>
+        <section class="ti-panel">
+          @if (d.corrections?.length) {
+            <trazo-table tableClass="ti-table"><thead><tr><th>{{ copy.correctionColumns.version }}</th><th>{{ copy.correctionColumns.experience }}</th><th>{{ copy.correctionColumns.users }}</th><th>{{ copy.correctionColumns.workouts }}</th><th>{{ copy.correctionColumns.swapped }}</th><th>{{ copy.correctionColumns.added }}</th><th>{{ copy.correctionColumns.lower }}</th><th>{{ copy.correctionColumns.higher }}</th><th>{{ copy.correctionColumns.skipped }}</th><th>{{ copy.correctionColumns.fatigue }}</th><th>{{ copy.correctionColumns.pain }}</th><th>{{ copy.correctionColumns.notCompleted }}</th><th>{{ copy.correctionColumns.painSessions }}</th></tr></thead>
+              <tbody>@for (c of d.corrections; track c.engineVersion + c.experience) {
+                <tr><td>{{c.engineVersion}}</td><td>{{experienceLabel(c.experience)}}</td><td>{{n(c.users)}}</td><td>{{n(c.workouts)}}</td><td>{{share(c.swappedShare)}}</td><td>{{share(c.addedShare)}}</td><td>{{c.loadTargets ? share(c.loadLowerShare) : '—'}}</td><td>{{c.loadTargets ? share(c.loadHigherShare) : '—'}}</td><td>{{share(c.skippedSetShare)}}</td><td>{{share(c.skippedFatigueShare)}}</td><td>{{share(c.skippedPainShare)}}</td><td>{{share(c.notCompletedShare)}}</td><td>{{share(c.painShare)}}</td></tr>
+              }</tbody>
+            </trazo-table>
+          } @else { <p class="empty">{{ copy.noCorrections }}</p> }
+          <p class="foot">{{ copy.correctionsFootnote }}</p>
+        </section>
+
+        <section class="ti-panel"><h2>{{ copy.archiveReasons }}</h2>
+          @if (d.archiveReasons?.length) {
+            <trazo-table tableClass="ti-table"><thead><tr><th>{{ copy.reason }}</th><th>{{ copy.people }}</th><th>{{ copy.plans }}</th></tr></thead>
+              <tbody>@for (r of d.archiveReasons; track r.reason) { <tr><td>{{reasonLabel(r.reason)}}</td><td>{{n(r.users)}}</td><td>{{n(r.plans)}}</td></tr> }</tbody>
+            </trazo-table>
+          } @else { <p class="empty">{{ copy.noArchiveReasons }}</p> }
+        </section>
+
         <h2 class="ti-section">{{ copy.muscleResponse }}</h2>
         <section class="ti-panel">
           @if (d.observations.length) {
