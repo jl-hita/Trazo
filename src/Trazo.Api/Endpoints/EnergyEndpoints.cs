@@ -106,7 +106,7 @@ public static class EnergyEndpoints
     }
 
     private static ActivityView View(CardioActivity a, BodyData? body) => new(
-        a.Id, a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard,
+        a.Id, a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType,
         body is null ? null : EnergyCalculator.Cardio(body, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType));
 
     private static async Task<IResult> ListActivitiesAsync(
@@ -174,10 +174,13 @@ public static class EnergyEndpoints
         if (kind is null || !Kinds.Contains(kind)) errors["kind"] = ["Usa run, walk, bike o swim."];
         if (stroke is not null && !Strokes.Contains(stroke)) errors["stroke"] = ["El estilo no es válido."];
         if (bikeType is not null && !BikeTypes.Contains(bikeType)) errors["bikeType"] = ["La modalidad de bicicleta no es válida."];
-        if (request.Date is not { } date || date < today.AddYears(-1) || date > today.AddDays(1)) errors["date"] = ["La fecha no es válida."];
+        if (request.Date is not { } date || date < today.AddYears(-1) || date > today.AddYears(1)) errors["date"] = ["La fecha no es válida."];
         if (request.Minutes is not (>= 1 and <= 1440)) errors["minutes"] = ["La duración debe estar entre 1 y 1440 minutos."];
         if (request.DistanceMeters is < 0 or > 1_000_000) errors["distanceMeters"] = ["La distancia no es válida."];
         if (request.AverageWatts is < 0 or > 2000) errors["averageWatts"] = ["La potencia no es válida."];
+        var distanceLimit = kind switch { "swim" => 150, "walk" => 270, "run" => 420, _ => 1500 };
+        if (request.DistanceMeters is { } metres && request.Minutes is > 0 && metres / request.Minutes > distanceLimit)
+            errors["distanceMeters"] = ["La distancia es demasiado grande para ese tiempo."];
         if (request.ClientRequestId is not { } key || key == Guid.Empty) errors["clientRequestId"] = ["A request id is required."];
         if (errors.Count > 0) return Results.ValidationProblem(errors);
         var activity = await db.CardioActivities.FirstOrDefaultAsync(a => a.Id == id && a.UserId == userId, ct);
