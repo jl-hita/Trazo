@@ -69,9 +69,9 @@ public static class EnergyCalculator
         // Speed is useful only on broadly comparable surfaces; use effort categories for MTB, e-bikes and stationary bikes.
         return bikeType switch
         {
-            "mountain" => hard ? 10.5 : 8.5,
-            "electric" => hard ? 6.8 : 4.5,
-            "stationary" => hard ? 10.0 : 7.0,
+            "mountain" => hard ? 14.0 : 8.5,
+            "electric" => hard ? 6.0 : 4.0,
+            "stationary" => hard ? 9.0 : 6.8,
             "urban" => kmh is { } urbanSpeed
                 ? urbanSpeed < 16 ? 4.0 : urbanSpeed < 19 ? 6.0 : urbanSpeed < 22.5 ? 7.5 : hard ? 9.0 : 8.0
                 : hard ? 7.5 : 5.5,
