@@ -118,7 +118,7 @@ public static class EnergyEndpoints
         var end = to ?? today;
         var body = await BodyAsync(db, userId, clock, ct);
         var activities = await db.CardioActivities.AsNoTracking()
-            .Where(a => a.UserId == userId && a.Date >= start && a.Date <= end).OrderByDescending(a => a.Date).ThenByDescending(a => a.CreatedAt).Take(1000).ToListAsync(ct);
+            .Where(a => a.UserId == userId && a.Date >= start && a.Date <= end).OrderByDescending(a => a.Date).ThenByDescending(a => a.CreatedAt).ToListAsync(ct);
         return Results.Ok(activities.Select(a => View(a, body)).ToList());
     }
 
