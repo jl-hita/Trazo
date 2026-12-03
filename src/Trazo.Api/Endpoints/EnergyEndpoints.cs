@@ -175,6 +175,7 @@ public static class EnergyEndpoints
         if (request.Minutes is not (>= 1 and <= 1440)) errors["minutes"] = ["La duración debe estar entre 1 y 1440 minutos."];
         if (request.DistanceMeters is < 0 or > 1_000_000) errors["distanceMeters"] = ["La distancia no es válida."];
         if (request.AverageWatts is < 0 or > 2000) errors["averageWatts"] = ["La potencia no es válida."];
+        if (request.AverageSpeedKmh is < 1 or > 80) errors["averageSpeedKmh"] = ["La velocidad media debe estar entre 1 y 80 km/h."];
         var distanceLimit = kind switch { "swim" => 150, "walk" => 270, "run" => 420, _ => 1500 };
         if (request.DistanceMeters is { } metres && request.Minutes is > 0 && metres / request.Minutes > distanceLimit)
             errors["distanceMeters"] = ["La distancia es demasiado grande para ese tiempo."];
