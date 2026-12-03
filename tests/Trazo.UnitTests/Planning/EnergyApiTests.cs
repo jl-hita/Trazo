@@ -79,6 +79,8 @@ public sealed class EnergyApiTests() : PlansApiBase(enforced: false)
         Assert.Equal(75, edited.GetProperty("minutes").GetInt32());
         var listed = await JsonAsync(await client.GetAsync("/api/v1/energy/activities?from=2026-12-02&to=2026-12-02"));
         Assert.Single(listed.EnumerateArray());
+        var export = await JsonAsync(await client.GetAsync("/api/v1/account/export"));
+        Assert.Equal("mountain", export.GetProperty("activities")[0].GetProperty("bikeType").GetString());
     }
 
     [Fact]
