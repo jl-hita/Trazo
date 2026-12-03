@@ -680,5 +680,6 @@
  "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "{0}の週セットを試しに1つ増やします（{1}→{2}）。直近2ブロックでパフォーマンスが上がらず、疲労や違和感なく完了し、少ないと感じたと回答したためです。",
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}：{1}前の有酸素運動で脚に負担が残っている可能性があります。あと約{2}待つのがおすすめです。",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "{0}のボリュームは据え置きです（週{1}セット）。1セット追加を試す時期でしたが、セッションの時間や上限に収まりません。",
- "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "記録された重量が前回よりはるかに大きいため、繰り返されるまで基準にしません。入力ミスなら修正してください。"
+ "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "記録された重量が前回よりはるかに大きいため、繰り返されるまで基準にしません。入力ミスなら修正してください。",
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "ディロード週を省きます。前のブロックでは疲労・痛み・違和感なく完了し、パフォーマンスも維持されたためです。次のディロードは予定どおりです。"
 }
