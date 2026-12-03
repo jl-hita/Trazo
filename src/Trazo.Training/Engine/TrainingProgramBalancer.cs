@@ -19,7 +19,7 @@ public static class TrainingProgramBalancer
         IReadOnlyList<TrainingSessionPrescription> sessions, IReadOnlyCollection<TrainingExerciseCandidate> catalog,
         TrainingGoal goal, int maximumSessionDurationMinutes,
         IReadOnlyDictionary<TrainingMuscleGroup, decimal> ceilings,
-        IReadOnlyDictionary<TrainingMuscleGroup, decimal> targets, decimal weeksPerGroup = 1m)
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal> targets, decimal weeksPerGroup = 1m, TrainingExperience? experience = null)
     {
         ArgumentNullException.ThrowIfNull(sessions);
         ArgumentNullException.ThrowIfNull(catalog);
@@ -52,13 +52,13 @@ public static class TrainingProgramBalancer
             {
                 if (PullDeficit(group, patterns) > 0m)
                 {
-                    if (Add(group, e => IsPull(patterns, e) && Fits(e), goal, maximumSessionDurationMinutes)) continue;
+                    if (Add(group, e => IsPull(patterns, e) && Fits(e), goal, maximumSessionDurationMinutes, experience)) continue;
                     if (Remove(group, e => IsPush(patterns, e) && !IsMainLift(e, goal) && Spare(e))) continue;
                 }
                 if (HamstringDeficit(group) > 0m)
                 {
                     if (Add(group, e => Trains(e, TrainingMuscleGroup.Hamstrings) && !e.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Quadriceps) && Fits(e),
-                            goal, maximumSessionDurationMinutes)) continue;
+                            goal, maximumSessionDurationMinutes, experience)) continue;
                     if (Remove(group, e => Trains(e, TrainingMuscleGroup.Quadriceps) && !Trains(e, TrainingMuscleGroup.Hamstrings) &&
                             !IsMainLift(e, goal) && Spare(e))) continue;
                 }
@@ -96,14 +96,15 @@ public static class TrainingProgramBalancer
     }
 
     private static bool Add(
-        TrainingSessionPrescription[] week, Func<TrainingExercisePrescription, bool> wanted, TrainingGoal goal, int maximumMinutes)
+        TrainingSessionPrescription[] week, Func<TrainingExercisePrescription, bool> wanted, TrainingGoal goal, int maximumMinutes,
+        TrainingExperience? experience)
     {
         foreach (var (session, index, exercise) in week
                      .SelectMany((s, i) => s.Exercises.Select(e => (Session: s, Index: i, Exercise: e)))
                      .Where(x => wanted(x.Exercise))
                      .OrderBy(x => x.Exercise.Sets).ThenBy(x => x.Index).ThenBy(x => x.Exercise.Order))
         {
-            if (exercise.Sets >= TrainingProgramVolumeAllocator.MaximumSetsFor(exercise, goal, generatedPlan: true) ||
+            if (exercise.Sets >= TrainingProgramVolumeAllocator.MaximumSetsFor(exercise, goal, generatedPlan: true, experience) ||
                 TrainingProgramVolumeAllocator.ExceedsSessionDose(session, exercise))
                 continue;
             var changed = With(session, exercise, exercise.Sets + 1);

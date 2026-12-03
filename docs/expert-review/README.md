@@ -5,7 +5,8 @@ are no results.**
 
 | File | For whom |
 |---|---|
-| `casos.docx` | Send first, alone: the cases with space to answer |
+| `casos-breve.docx` | **Send first, alone**: 8 cases, about 20 minutes, without the product name. Maps to cases C01, C02, C08, C10, C12, C13, C16 and C20 |
+| `casos.docx` | The 20 full cases, only for a coach willing to spend a few hours |
 | `respuestas-trazo.docx` | Keep until every coach has answered |
 | `hoja-valoracion.docx` | Second step: blind rating of two proposals per case |
 | `to_docx.py` | Rebuilds the Word files from the Markdown |

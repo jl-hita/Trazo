@@ -63,7 +63,7 @@ public static class MesocycleGenerator
         ArgumentNullException.ThrowIfNull(catalog);
 
         var excluded = profile.ExcludedExerciseIds
-            .Concat(LimitationRules.ExcludedExerciseIds(profile.Limitations, catalog))
+            .Concat(LimitationRules.ExcludedExerciseIds(profile.Limitations, catalog, profile.AvailableEquipment, profile.ExcludedExerciseIds))
             .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
 
         var sequence = profile.SchedulingMode == Trazo.Domain.Planning.PlanSchedulingMode.Sequence;
@@ -105,6 +105,12 @@ public static class MesocycleGenerator
             // The engine estimated the session before it was lowered: a shorter session says so, the same way the engine does for its own changes.
             ? session with { EstimatedDurationMinutes = (int)Math.Ceiling(TrainingProgramVolumeAllocator.EstimateDurationSeconds(session) / 60m) }
             : session).ToArray();
+        var presses = catalog.Where(c => c.MovementPattern == TrainingMovementPattern.HorizontalPush)
+            .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        phased = phased.Select(session => session with
+        {
+            Exercises = LimitationRules.ProtectPresses(session.Exercises, profile.Limitations, presses)
+        }).ToArray();
         var planned = phased.Select(Planned).ToArray();
         // Techniques belong to training weeks: never a deload, a preparation, nor the introductory week of a new block.
         if (techniques is not null && !slot.IsDeload && !slot.IsPreparation && TechniquePlanner.Applies(profile))

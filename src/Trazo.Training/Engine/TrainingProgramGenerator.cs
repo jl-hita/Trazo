@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.27.0";
+    public const string EngineVersion = "0.28.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -304,7 +304,7 @@ public static class TrainingProgramGenerator
                 unit.SessionsPerPeriod, request.MaximumSessionDurationMinutes),
             TrainingProgramVolumeAllocator.GetWeeklyTargets(request.Goal, request.Experience, request.MuscleVolumeTargets,
                 unit.SessionsPerPeriod, request.MaximumSessionDurationMinutes),
-            unit.WeeksPerUnit);
+            unit.WeeksPerUnit, request.Experience);
         var allocatedSessions = unit.LayOut(balanced, request.DurationWeeks);
 
         // Allocate volume before reordering. The allocator resolves exact ties by the current
@@ -390,7 +390,7 @@ public static class TrainingProgramGenerator
         var ceilings = TrainingProgramVolumeAllocator.GetWeeklyCeilings(
             request.Goal, request.Experience, request.MuscleVolumeTargets,
             sessionsPerWeek, request.MaximumSessionDurationMinutes);
-        var maxSets = TrainingProgramVolumeAllocator.GetMaximumSetsPerExercise(request.Goal);
+        var maxSets = TrainingProgramVolumeAllocator.GetMaximumSetsPerExercise(request.Goal, request.Experience);
         // Volume ramp (trimmed first weeks, extra set in the last one) is hypertrophy-only; strength
         // progresses through load, so it only gets the effort ramp and the legacy week-1 trim.
         var rampVolume = request.Goal == TrainingGoal.Hypertrophy;
