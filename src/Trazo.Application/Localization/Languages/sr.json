@@ -678,5 +678,7 @@
  "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Smanji pomoć na oko {0} kg i vrati se na donju granicu raspona ponavljanja.",
  "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Уклања се додата недељна серија за {0} (са {1} на {2}) јер је последњи блок уз повећани обим показао умор, нелагодност или слабо присуство.",
  "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Додаје се једна недељна серија за {0} (са {1} на {2}) као проба: у последња два блока резултат није растао, завршио си посао без умора и нелагодности и одговорио да ти се чинило мало.",
- "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: аеробна активност од пре {1} можда је оптеретила ноге; боље сачекати још око {2}."
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: аеробна активност од пре {1} можда је оптеретила ноге; боље сачекати још око {2}.",
+ "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Обим за {0} остаје ({1} серија недељно): требало је пробати серију више, али не стаје у време или границе твојих тренинга.",
+ "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Уписано оптерећење је много веће од претходног: неће бити референца док га не поновиш. Ако је грешка, исправи га."
 }

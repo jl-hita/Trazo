@@ -678,5 +678,7 @@
  "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "将辅助减少到约{0} kg，并回到次数范围的下端。",
  "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "{0}减少一组之前增加的每周组数（从{1}到{2}），因为上一个训练块在提高训练量后出现了疲劳、不适或出勤不足。",
  "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "{0}试着增加一组每周组数（从{1}到{2}）：最近两个训练块表现没有提升，你在没有疲劳和不适的情况下完成了训练，并回答说量偏少。",
- "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}：{1}前的有氧活动可能让双腿疲劳，建议再等约{2}。"
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}：{1}前的有氧活动可能让双腿疲劳，建议再等约{2}。",
+ "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "{0}的训练量保持不变（每周{1}组）：本应尝试多加一组，但超出了你训练的时间或上限。",
+ "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "记录的重量远高于上次：在你重复之前不会作为参考。如果是录入错误，请更正。"
 }
