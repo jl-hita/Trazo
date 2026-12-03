@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Powtórz to na jeszcze jednym treningu, zanim przejdziesz do trudniejszego wariantu lub ćwiczenia z obciążeniem.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Przejdź do trudniejszego wariantu lub ćwiczenia z obciążeniem.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Dodaj obciążenie: zacznij od {0} kg i wróć do dolnej granicy zakresu powtórzeń.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Zmniejsz pomoc do około {0} kg i wróć do dolnej granicy zakresu powtórzeń."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Zmniejsz pomoc do około {0} kg i wróć do dolnej granicy zakresu powtórzeń.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Usuwamy dodaną serię tygodniową dla {0} (z {1} na {2}), bo ostatni blok z większą objętością pokazał zmęczenie, dyskomfort lub niską frekwencję.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Dodajemy na próbę jedną serię tygodniową dla {0} (z {1} na {2}): w dwóch ostatnich blokach wyniki nie rosły, wykonałeś pracę bez zmęczenia i dyskomfortu i odpowiedziałeś, że to było mało.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: aktywność aerobowa sprzed {1} mogła obciążyć nogi; lepiej poczekać jeszcze około {2}."
 }

@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Errepikatu beste saio batean, aldaera zailago batera edo kargadun ariketa batera pasatu aurretik.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Pasa aldaera zailago batera edo kargadun ariketa batera.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Gehitu pisua: hasi {0} kg-rekin eta itzuli errepikapen-tartearen beheko muturrera.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Murriztu laguntza {0} kg ingurura eta itzuli errepikapen-tartearen beheko muturrera."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Murriztu laguntza {0} kg ingurura eta itzuli errepikapen-tartearen beheko muturrera.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "{0} muskuluaren asteko serie gehigarri bat kentzen da ({1}-tik {2}-ra), azken blokean nekea, ondoeza edo asistentzia urria agertu delako bolumen igoarekin.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "{0} muskuluari asteko serie bat gehitzen zaio ({1}-tik {2}-ra), probatzeko: azken bi blokeetan errendimendua ez da igo, lana neke eta ondoezik gabe osatu duzu eta gutxi iruditu zaizula erantzun duzu.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: duela {1} egindako jarduera aerobikoak hankak kargatu ditzake; komeni da beste {2} inguru itxaratea."
 }

@@ -104,6 +104,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     private const int FutureToleranceMinutes = 5;
     private const int RecentLogsForHistory = 60;
     private const int LoadReferenceLogs = 40;
+    /// <summary><c>suggestionBasis</c> of an exercise last done too long ago to propose a load (see <see cref="StaleHistory"/>).</summary>
+    private const string RecalibrateBasis = "recalibrate";
     // A repetition range last trained longer than this before the last session of the exercise keeps no pending load change.
     private const int EarnedLoadRangeAgeDays = 14;
     // After a break longer than this a pending load change is dropped: the new block estimates from the last load lifted.
@@ -298,6 +300,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // Generate the first block now: if the profile cannot be satisfied (no exercise for a movement pattern, for
         // example) the user hears it immediately and nothing is stored.
         var candidates = await LoadCandidatesAsync(ct);
+        var poorlyTolerated = await PoorlyToleratedAsync(userId, ct);
+        candidates = candidates with { Candidates = ExerciseTolerance.Deprioritise(candidates.Candidates, poorlyTolerated) };
         var firstSlot = SlotsOf(plan).First(slot => slot.Contains(1));
         var loads = await LoadReferencesAsync(userId, ct);
         // A new plan always starts from its own baseline: nothing decided in another plan reaches its first block.
@@ -762,7 +766,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 PrescriptionJson.Read(PrescriptionJson.CompleteStimulus(s.PrescriptionJson, stimulus)).Select(e => new RecoveryPlannedExercise(
                     e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, e.ExerciseId, Coefficients(e))).ToList())).ToList();
             var recommendation = RecoveryAdvisor.Recommend(
-                candidates, await RecoveryHistoryAsync(userId, clock.GetUtcNow(), ct), clock.GetUtcNow(), Enum.Parse<TrainingExperience>(plan.Experience), Lang);
+                candidates, await RecoveryHistoryAsync(userId, clock.GetUtcNow(), ct), clock.GetUtcNow(), Enum.Parse<TrainingExperience>(plan.Experience), Lang,
+                await RecoveryCardioAsync(userId, clock.GetUtcNow(), ct));
             availability = new AvailabilityView(
                 recommendation.Next.State.ToString(), recommendation.Next.AvailableAt, recommendation.Next.Reasons,
                 recommendation.Alternatives.Select(a => new RecoveryAlternativeView(a.SessionId, a.SequenceIndex, TitleOf(a.Title))).ToList());
@@ -1551,6 +1556,18 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             exposures.Add(new RecoveryExposure(log.PerformedAt, exercises, log.Recovery, log.SessionRpe, log.PainReported));
         }
         return exposures;
+    }
+
+    /// <summary>The runs and rides of the last days. Only a day is stored, so midday of it is assumed, never a time still to come.</summary>
+    private async Task<IReadOnlyList<RecoveryCardio>> RecoveryCardioAsync(Guid userId, DateTimeOffset now, CancellationToken ct)
+    {
+        var since = DateOnly.FromDateTime(now.AddDays(-RecoveryLookbackDays).UtcDateTime);
+        var rows = await db.CardioActivities.AsNoTracking().Where(a => a.UserId == userId && a.Date >= since && a.Date <= Today).ToListAsync(ct);
+        return rows.Select(a =>
+        {
+            var midday = new DateTimeOffset(a.Date.ToDateTime(new TimeOnly(12, 0)), TimeSpan.Zero);
+            return new RecoveryCardio(midday < now ? midday : now, a.Kind, a.Minutes, a.Hard);
+        }).ToList();
     }
 
     private static HashSet<string> LoadedExercises(string? json)
@@ -2605,7 +2622,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             decimal? suggested = null;
             string? basis = null;
             int? usedSessions = null;
-            if (heaviest is > 0)
+            if (heaviest is > 0 && StaleHistory.IsStale(latest.First().LoggedAt, clock.GetUtcNow()))
+            {
+                // Too old to say what the user lifts today: what was done is still shown, no load is proposed.
+                basis = RecalibrateBasis;
+            }
+            else if (heaviest is > 0)
             {
                 // Proposing a heavier load is automatic progression, a Premium feature; everyone gets the last load to start from.
                 var range = ranges[byExercise.Key];
@@ -2622,7 +2644,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 // latest) instead of repeating the last one: a bad day does not drag the load down nor a good one push it up. Premium, like every automatic load.
                 if (premium && !atTop)
                 {
-                    var recent = byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).Take(LoadEstimationSessions).ToList();
+                    var recent = StaleHistory.SinceLastBreak(byExercise.GroupBy(r => r.Id).OrderBy(g => g.First().LoggedAt).ToList(), g => g.First().LoggedAt)
+                        .Reverse().Take(LoadEstimationSessions).ToList();
                     if (LoadEstimation.Estimate(
                             recent.Select(g => g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0)
                                 .Select(r => new TrainingExecutedSet("working", r.WeightKg, r.Repetitions, r.Rir, true)).ToList()).ToList(),
@@ -2741,6 +2764,13 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             : LongitudinalProposal.None;
         var techniques = TechniquesFor(loadReferences);
         var density = DensityFor(loadReferences);
+        // Exercises the user keeps complaining about give way to an equivalent one, also when the previous block had them.
+        var poorlyTolerated = await PoorlyToleratedAsync(plan.UserId, ct);
+        if (poorlyTolerated.Count > 0)
+        {
+            candidates = candidates with { Candidates = ExerciseTolerance.Deprioritise(candidates.Candidates, poorlyTolerated) };
+            previousIds = previousIds?.Where(id => !poorlyTolerated.Contains(id)).ToArray();
+        }
         var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, targets => MesocycleGenerator.Generate(
             profile, plan.Seed, slot, candidates.Candidates, previousIds, continuesPreviousBlock: continues,
             loadReferences: loadReferences.References, rotationPosition: rotationPosition, learnedTargets: targets,
@@ -2925,6 +2955,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             {
                 var late = (exposure.Log.LoggedAt - exposure.Log.PerformedAt).TotalDays > Trazo.Application.Planning.Longitudinal.LongitudinalPolicy.LateRegistrationDays;
                 if (late || deloadSessions.Contains(exposure.Log.PlannedSessionId)) continue;
+                // Exposures come newest first: from the first stale one on, there is no reference and the user finds the load again.
+                if (StaleHistory.IsStale(exposure.Log.PerformedAt, clock.GetUtcNow())) break;
                 var done = exposure.Sets.Main().Where(s => s.Completed && s.WeightKg is > 0 && s.Repetitions is > 0).ToList();
                 if (done.Count == 0) continue;
                 // The load most sets were done with, as the progression reads it: one heavy attempt does not start the next block.
@@ -3015,6 +3047,40 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             originalSets.TryGetValue(exercise.ExerciseId, out var dose) ? dose : null, mesocycleId,
             TrainingLoadModes.Parse(LoadModeOf(exercise.ExerciseId)));
 
+    /// <summary>See <see cref="ExerciseTolerance"/>: only what the user reported about discomfort and pain.</summary>
+    private async Task<IReadOnlySet<string>> PoorlyToleratedAsync(Guid userId, CancellationToken ct)
+    {
+        var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.UserId == userId)
+            .OrderByDescending(l => l.PerformedAt).Take(LoadReferenceLogs).ToListAsync(ct);
+        var exposures = new List<ToleranceExposure>();
+        foreach (var log in logs)
+        {
+            var uncomfortable = Uncomfortable(log.ExerciseFeedbackJson);
+            foreach (var group in log.Sets.GroupBy(s => s.ExerciseId, StringComparer.OrdinalIgnoreCase))
+                exposures.Add(new ToleranceExposure(group.Key, log.PerformedAt, uncomfortable.Contains(group.Key)
+                    || group.Any(s => s.PainReported || string.Equals(s.SkippedReason, "pain", StringComparison.OrdinalIgnoreCase))));
+        }
+        return ExerciseTolerance.PoorlyTolerated(exposures, clock.GetUtcNow());
+    }
+
+    private static HashSet<string> Uncomfortable(string? json)
+    {
+        var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(json)) return result;
+        try
+        {
+            using var document = System.Text.Json.JsonDocument.Parse(json);
+            if (document.RootElement.ValueKind != System.Text.Json.JsonValueKind.Array) return result;
+            foreach (var item in document.RootElement.EnumerateArray())
+                if (item.TryGetProperty("exerciseId", out var id) && item.TryGetProperty("discomfort", out var d)
+                    && d.ValueKind == System.Text.Json.JsonValueKind.String && d.GetString()?.ToLowerInvariant() is "mild" or "strong"
+                    && id.GetString() is { } name)
+                    result.Add(name);
+        }
+        catch (System.Text.Json.JsonException) { /* Unreadable feedback is missing feedback, never a complaint. */ }
+        return result;
+    }
+
     private async Task<CandidateMappingResult> LoadCandidatesAsync(CancellationToken ct) =>
         ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct));
 
@@ -3064,7 +3130,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     private SessionView ToSessionView(PlannedSession session, WorkoutLog? log, IReadOnlyDictionary<string, LastPerformanceView>? last = null) => new(
         session.Id, session.WeekNumber, session.Date, session.Date?.DayOfWeek, TitleOf(session.Title), session.EstimatedDurationMinutes,
         session.Status.ToString(),
-        PrescriptionJson.Read(session.PrescriptionJson).OrderBy(e => e.Order).Select(e => new ExerciseView(
+        PrescriptionJson.Read(session.PrescriptionJson).OrderBy(e => e.Order)
+            // A target written before a long break is not shown for a session still to be done; the stored prescription is left alone.
+            .Select(e => log is null && last is not null && last.GetValueOrDefault(e.ExerciseId)?.SuggestionBasis == RecalibrateBasis
+                ? e with { TargetLoadKg = null, LoadBasis = null } : e)
+            .Select(e => new ExerciseView(
             e.ExerciseId, NameOf(e.ExerciseId, e.ExerciseNameSnapshot), e.Order, e.Sets, e.MinRepetitions, e.MaxRepetitions, e.TargetRepetitionsInReserve,
             e.RestSeconds, e.ProgressionRule.ToString(), e.TargetLoadKg, Tn(e.LoadBasis), e.WarmupSets, Tn(e.WarmupNote),
             e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), e.SecondaryMuscleGroups.Select(m => m.ToString()).ToList(),

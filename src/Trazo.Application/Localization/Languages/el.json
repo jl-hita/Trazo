@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Επανέλαβέ το σε μία ακόμη συνεδρία πριν περάσεις σε πιο δύσκολη παραλλαγή ή σε άσκηση με φορτίο.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Πέρασε σε πιο δύσκολη παραλλαγή ή σε άσκηση με φορτίο.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Πρόσθεσε βάρος: ξεκίνα με {0} kg και γύρνα στο κάτω άκρο του εύρους επαναλήψεων.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Μείωσε τη βοήθεια στα {0} kg περίπου και γύρνα στο κάτω άκρο του εύρους επαναλήψεων."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Μείωσε τη βοήθεια στα {0} kg περίπου και γύρνα στο κάτω άκρο του εύρους επαναλήψεων.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Αφαιρείται μία πρόσθετη εβδομαδιαία σειρά για {0} (από {1} σε {2}), επειδή το τελευταίο μπλοκ με αυξημένο όγκο έδειξε κόπωση, ενοχλήσεις ή χαμηλή συμμετοχή.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Προστίθεται μία εβδομαδιαία σειρά για {0} (από {1} σε {2}) δοκιμαστικά: στα δύο τελευταία μπλοκ η απόδοση δεν ανέβηκε, ολοκλήρωσες τη δουλειά χωρίς κόπωση ή ενοχλήσεις και απάντησες ότι σου φάνηκε λίγη.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: η αερόβια δραστηριότητα πριν από {1} ίσως κούρασε τα πόδια· καλύτερα να περιμένεις περίπου {2} ακόμη."
 }

@@ -19,7 +19,7 @@ public sealed record LongitudinalProposal(
 /// 1. refreshes the observations whose logs changed since they were built (idempotent: a period is rebuilt from its logs and its row is
 ///    updated, so a session is never counted twice and a late registration only makes its own period stale);
 /// 2. reads, for each muscle, how the finished blocks of THIS plan went (falling performance with fatigue or not);
-/// 3. decides the weekly target of each muscle for the new block: it can only lower it, or give a reduction back, never raise it.
+/// 3. decides the weekly target of each muscle for the new block within the limits of <see cref="LongitudinalPolicy"/>.
 /// It adds the observation and decision rows to the context but does not save: the caller saves them together with the new block, in
 /// the same transaction, so a block and the decisions behind it are stored or lost together. Data of one user is never read for another.
 /// </summary>
@@ -40,7 +40,7 @@ public static class LongitudinalLearning
         var applied = await db.LongitudinalDecisions.AsNoTracking().Where(d => d.PlanId == plan.Id).ToListAsync(ct);
         var result = LongitudinalEngine.Propose(
             plan.Id, slot.Sequence, baselines, observations,
-            applied.Select(d => new AppliedTarget(d.MesocycleSequence, d.Muscle, d.ProposedSets)).ToList());
+            applied.Select(d => new AppliedTarget(d.MesocycleSequence, d.Muscle, d.ProposedSets, d.BaselineSets)).ToList());
 
         var decisions = new List<LongitudinalDecision>();
         foreach (var decision in result.Decisions)

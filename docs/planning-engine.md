@@ -795,7 +795,11 @@ their level contradicted siblings that were already Beginner (for example `seate
 `cable-lateral-raise`, `cable-reverse-fly`, `dumbbell-reverse-fly`, `cable-overhead-tricep-extension` and `straight-arm-pulldown`.
 `ExerciseSeedAuditTests` pins the families that must share a level and the exercises that must NOT be relaxed.
 
-## Longitudinal learning (policy `longitudinal-2.0`)
+## Longitudinal learning (policy `longitudinal-3.0`)
+
+Since `longitudinal-3.0` (engine 0.26.0) a target can also be raised above the plan's own, by one set and at most two, under the
+conditions of [engine-individualisation-spec.md](engine-individualisation-spec.md), section 2.2. That section replaces every
+statement below that learning only lowers a target.
 
 What it is for: to notice, from the user's own workouts, that a muscle has been getting more work than that user can sustain, and to take
 one set a week off it in the NEXT block. It never touches the block in progress, and it never RAISES a weekly target above what the plan
@@ -1104,3 +1108,12 @@ Generated strength weeks of two or three days never opened a session with the be
 overhead press got five heavy sets. When no session opens with a horizontal press, the one that opens with the overhead press now
 opens with the horizontal one and keeps the overhead press after it. Only for sessions of 60 minutes or more. Weekly frequency helps
 strength (Pelland et al. 2026); which session changes is a product choice.
+
+## Engine 0.26.0: individualisation
+
+Details, evidence and limits: [engine-individualisation-spec.md](engine-individualisation-spec.md).
+
+- Response state and data confidence per muscle and block; volume can go above the plan's target under strict conditions.
+- No load is proposed for an exercise not trained for more than 42 days (`suggestionBasis: "recalibrate"`).
+- Repeated discomfort or pain makes an exercise give way to an equivalent one.
+- Hard or long runs and rides lengthen the recovery advice for the legs.

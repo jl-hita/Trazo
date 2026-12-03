@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Повтори го во уште една сесија пред да преминеш на потешка варијанта или на вежба со оптоварување.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Премини на потешка варијанта или на вежба со оптоварување.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Додади тежина: започни со {0} кг и врати се на долната граница на опсегот на повторувања.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Намали ја помошта на околу {0} кг и врати се на долната граница на опсегот на повторувања."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Намали ја помошта на околу {0} кг и врати се на долната граница на опсегот на повторувања.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Се отстранува додадена неделна серија за {0} (од {1} на {2}) затоа што последниот блок со зголемен обем покажа замор, непријатност или слабо присуство.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Се додава една неделна серија за {0} (од {1} на {2}) како проба: во последните два блока изведбата не порасна, ја заврши работата без замор и непријатност и одговори дека ти се чинела малку.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: аеробната активност пред {1} можеби ги оптоварила нозете; подобро почекај уште околу {2}."
 }

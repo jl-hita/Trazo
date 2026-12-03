@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Répète-le lors d'une autre séance avant de passer à une variante plus difficile ou à un exercice avec charge.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Passe à une variante plus difficile ou à un exercice avec charge.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Ajoute du poids : commence avec {0} kg et reviens au bas de la plage de répétitions.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Réduis l'assistance à environ {0} kg et reviens au bas de la plage de répétitions."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Réduis l'assistance à environ {0} kg et reviens au bas de la plage de répétitions.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Une série hebdomadaire ajoutée est retirée pour {0} (de {1} à {2}) car le dernier bloc a montré de la fatigue, des gênes ou peu d'assiduité avec le volume augmenté.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Une série hebdomadaire est ajoutée pour {0} (de {1} à {2}) à l'essai : sur les deux derniers blocs la performance n'a pas progressé, tu as fait le travail sans fatigue ni gêne et tu as répondu que cela te semblait peu.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0} : l'activité aérobie d'il y a {1} a pu solliciter les jambes ; mieux vaut attendre encore environ {2}."
 }

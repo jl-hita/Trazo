@@ -1,3 +1,5 @@
+using Trazo.Training;
+
 namespace Trazo.Application.Planning.Longitudinal;
 
 /// <summary>
@@ -9,15 +11,17 @@ namespace Trazo.Application.Planning.Longitudinal;
 /// - It records, per muscle and per week, what was prescribed, what was done and which unfavourable signals appeared (observations).
 /// - It can LOWER the weekly target of a muscle when repeated weeks show falling performance together with fatigue or sets under the
 ///   repetition range, and it gives the reduction back (never above the plan's own target) when a later block no longer shows that.
-/// - It never RAISES a weekly target above what the plan itself prescribes. A better performance on an exercise is not evidence that
-///   the muscles it trains respond to more volume, so nothing is inferred from it.
+/// - It may RAISE a weekly target above the plan's own, one set at a time and at most <see cref="MaximumAboveBaselineSets"/>, only after
+///   two consecutive blocks at the same dose in which performance stalled, almost every set was done, nothing showed fatigue, pain or
+///   discomfort AND the user answered that the work felt low. A better performance never raises a dose, and neither does silence.
+///   The extra volume is taken back as soon as a block shows fatigue, pain or poor attendance.
 /// - Pain always prevails: while pain is recorded in the recent blocks nothing is given back and nothing is learned from those sessions.
 /// The weekly volume itself (the baseline) is decided by the priority planner and the allocator; this layer cannot move it outside the
-/// band between the baseline and <see cref="MaximumBelowBaselineSets"/> sets under it (never under the baseline's floor).
+/// band from <see cref="MaximumBelowBaselineSets"/> sets under the baseline (never under its floor) to the increase ceiling above it.
 /// </summary>
 public static class LongitudinalPolicy
 {
-    public const string Version = "longitudinal-2.0";
+    public const string Version = "longitudinal-3.0";
 
     // ---- Quality of an exposure
     /// <summary>A muscle worked with fewer effective sets than this in a session did not get a real exposure (same limit as <c>LoadMetrics</c>).</summary>
@@ -47,4 +51,22 @@ public static class LongitudinalPolicy
     /// <summary>Largest change of the weekly target between two consecutive blocks.</summary>
     public const decimal StepSets = 1m;
     public const decimal MaximumBelowBaselineSets = 3m;
+
+    // ---- Response and confidence
+    /// <summary>Average change between comparable exposures from which a block counts as progressing.</summary>
+    public const decimal ProgressingPercent = 0.5m;
+    public const decimal LowAdherenceRatio = 0.8m;
+    public const int ModerateConfidenceSamples = 3;
+    public const int HighConfidencePeriods = 4;
+    public const int HighConfidenceSamples = 6;
+    public const int HighConfidenceAnswers = 3;
+
+    // ---- Raising a dose
+    public const decimal MaximumAboveBaselineSets = TrainingMusclePriorityPlanner.MaximumLearnedIncreaseSets;
+    public const int BlocksNeededToIncrease = 2;
+    public const decimal IncreaseAdherenceRatio = 0.9m;
+    public const int IncreaseMinimumAnswers = 2;
+    public const decimal IncreaseLowStimulusShare = 0.5m;
+    /// <summary>Muscles that may go up in the same new block: session time is shared, and a change must stay attributable.</summary>
+    public const int MaximumIncreasesPerBlock = 2;
 }

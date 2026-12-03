@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Daha zor bir varyasyona veya yüklü bir harekete geçmeden önce bunu bir seansta daha tekrarla.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Daha zor bir varyasyona veya yüklü bir harekete geç.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Ağırlık ekle: {0} kg ile başla ve tekrar aralığının alt sınırına dön.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Yardımı yaklaşık {0} kg'a düşür ve tekrar aralığının alt sınırına dön."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Yardımı yaklaşık {0} kg'a düşür ve tekrar aralığının alt sınırına dön.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "{0} için eklenen haftalık bir set kaldırılıyor ({1} → {2}); çünkü artırılmış hacimle son blokta yorgunluk, rahatsızlık veya düşük katılım görüldü.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "{0} için deneme amaçlı bir haftalık set ekleniyor ({1} → {2}): son iki blokta performans artmadı, işi yorgunluk ve rahatsızlık olmadan tamamladın ve az geldiğini söyledin.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: {1} önceki aerobik aktivite bacaklarını yormuş olabilir; yaklaşık {2} daha beklemek iyi olur."
 }

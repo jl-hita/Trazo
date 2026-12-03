@@ -26,6 +26,9 @@ public sealed record RecoveryPlannedExercise(
     IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, int Sets, string ExerciseId = "",
     IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
 
+/// <summary>An aerobic activity the user wrote down: "run", "walk", "bike" or "swim".</summary>
+public sealed record RecoveryCardio(DateTimeOffset At, string Kind, int Minutes, bool Hard);
+
 /// <summary>A pending session the advisor can assess, with its prescribed work.</summary>
 public sealed record RecoveryCandidate(Guid SessionId, int SequenceIndex, string Title, IReadOnlyList<RecoveryPlannedExercise> Exercises);
 
@@ -59,11 +62,12 @@ public static class RecoveryAdvisor
 
     public static RecoveryRecommendation Recommend(
         IReadOnlyList<RecoveryCandidate> candidates, IReadOnlyList<RecoveryExposure> history, DateTimeOffset now, TrainingExperience experience,
-        AppLanguage language = AppLanguage.Es)
+        AppLanguage language = AppLanguage.Es, IReadOnlyList<RecoveryCardio>? cardio = null)
     {
         ArgumentNullException.ThrowIfNull(candidates);
         if (candidates.Count == 0) throw new ArgumentException("At least one candidate is needed.", nameof(candidates));
         var readyAt = MuscleReadiness(history, experience);
+        AddCardio(readyAt, cardio ?? []);
         var assessed = candidates.OrderBy(c => c.SequenceIndex).Take(AlternativeCandidates + 1)
             .Select(c => Assess(c, readyAt, now, language)).ToList();
         var next = assessed[0];
@@ -78,7 +82,7 @@ public static class RecoveryAdvisor
         AppLanguage language = AppLanguage.Es) =>
         Assess(candidate, MuscleReadiness(history, experience), now, language);
 
-    private sealed record Readiness(DateTimeOffset At, DateTimeOffset PerformedAt, double Sets);
+    private sealed record Readiness(DateTimeOffset At, DateTimeOffset PerformedAt, double Sets, bool Aerobic = false);
 
     private static RecoveryAssessment Assess(RecoveryCandidate candidate, Dictionary<string, Readiness> readyAt, DateTimeOffset now, AppLanguage language)
     {
@@ -92,11 +96,43 @@ public static class RecoveryAdvisor
 
         var availableAt = limiting.Max(l => l.Readiness.At);
         var state = availableAt - now <= TimeSpan.FromHours(CautionHours) ? RecoveryState.Caution : RecoveryState.Wait;
-        var reasons = limiting.OrderByDescending(l => l.Readiness.At).Take(3).Select(l => Localizer.Format(language,
-            "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.",
-            Label(l.Muscle, language), Hours(now - l.Readiness.PerformedAt, language), Math.Round(l.Readiness.Sets), Hours(l.Readiness.At - now, language))).ToList();
+        var reasons = limiting.OrderByDescending(l => l.Readiness.At).Take(3).Select(l => l.Readiness.Aerobic
+            ? Localizer.Format(language, "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.",
+                Label(l.Muscle, language), Hours(now - l.Readiness.PerformedAt, language), Hours(l.Readiness.At - now, language))
+            : Localizer.Format(language, "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.",
+                Label(l.Muscle, language), Hours(now - l.Readiness.PerformedAt, language), Math.Round(l.Readiness.Sets), Hours(l.Readiness.At - now, language))).ToList();
         return new(candidate.SessionId, candidate.SequenceIndex, candidate.Title, state, availableAt, reasons);
     }
+
+    /// <summary>
+    /// A hard or very long run or ride can leave the legs tired for the next leg session. It only lengthens the advice for those
+    /// muscles, never the prescription: combining aerobic and strength work does not in itself cost size or maximal strength
+    /// (Schumann et al. 2022). Walking and swimming add nothing. The hours and minutes are product values, not measured ones.
+    /// </summary>
+    private static void AddCardio(Dictionary<string, Readiness> readyAt, IReadOnlyList<RecoveryCardio> cardio)
+    {
+        foreach (var activity in cardio)
+        {
+            var (hours, muscles) = activity.Kind switch
+            {
+                "run" when activity.Hard && activity.Minutes >= HardRunMinutes => (24, RunMuscles),
+                "run" when activity.Minutes >= LongRunMinutes => (18, RunMuscles),
+                "bike" when activity.Hard && activity.Minutes >= HardRideMinutes => (18, RideMuscles),
+                "bike" when activity.Minutes >= LongRideMinutes => (12, RideMuscles),
+                _ => (0, Array.Empty<string>())
+            };
+            foreach (var muscle in muscles)
+            {
+                var at = activity.At.AddHours(hours);
+                if (!readyAt.TryGetValue(muscle, out var current) || at > current.At)
+                    readyAt[muscle] = new Readiness(at, activity.At, 0, Aerobic: true);
+            }
+        }
+    }
+
+    public const int HardRunMinutes = 20, LongRunMinutes = 75, HardRideMinutes = 30, LongRideMinutes = 120;
+    private static readonly string[] RunMuscles = ["Quadriceps", "Hamstrings", "Glutes", "Calves"];
+    private static readonly string[] RideMuscles = ["Quadriceps", "Glutes"];
 
     /// <summary>For each muscle, when it will be recovered according to the workout that keeps it busy the longest.</summary>
     private static Dictionary<string, Readiness> MuscleReadiness(IReadOnlyList<RecoveryExposure> history, TrainingExperience experience)

@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "より難しいバリエーションや負荷のある種目に進む前に、別のセッションでもう一度行ってください。",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "より難しいバリエーションか、負荷のある種目に進んでください。",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "重りを追加します。{0} kgから始めて、レップ範囲の下限に戻ってください。",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "補助を約{0} kgまで減らし、レップ範囲の下限に戻ってください。"
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "補助を約{0} kgまで減らし、レップ範囲の下限に戻ってください。",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "{0}の追加した週セットを1つ減らします（{1}→{2}）。直近のブロックで、量を増やした状態で疲労・違和感・参加不足が見られたためです。",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "{0}の週セットを試しに1つ増やします（{1}→{2}）。直近2ブロックでパフォーマンスが上がらず、疲労や違和感なく完了し、少ないと感じたと回答したためです。",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}：{1}前の有酸素運動で脚に負担が残っている可能性があります。あと約{2}待つのがおすすめです。"
 }

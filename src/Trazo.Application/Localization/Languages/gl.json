@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Repíteo noutra sesión antes de pasar a unha variante máis difícil ou a un exercicio con carga.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Pasa a unha variante máis difícil ou a un exercicio con carga.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Engade lastre: comeza con {0} kg e volve ao extremo inferior do rango de repeticións.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Reduce a axuda a uns {0} kg e volve ao extremo inferior do rango de repeticións."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Reduce a axuda a uns {0} kg e volve ao extremo inferior do rango de repeticións.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Quítase unha serie semanal engadida de {0} (de {1} a {2}) porque o último bloque amosou fatiga, molestias ou pouca asistencia co volume aumentado.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Engádese unha serie semanal de {0} (de {1} a {2}) para probar: nos dous últimos bloques o rendemento non subiu, completaches o traballo sen fatiga nin molestias e respondiches que che parecía pouco.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: a actividade aeróbica de hai {1} pode ter cargado as pernas; convén agardar unhas {2} máis."
 }
