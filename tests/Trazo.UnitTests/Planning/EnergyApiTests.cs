@@ -19,8 +19,8 @@ public sealed class EnergyApiTests() : PlansApiBase(enforced: false)
         var body = new BodyData(80, null, null, null);
         Assert.Equal(748, EnergyCalculator.Cardio(body, "bike", 60, null, 200, null, false).Kcal);
         Assert.Equal(680, EnergyCalculator.Cardio(body, "bike", 60, null, null, null, false, "mountain").Kcal);
-        Assert.Equal(360, EnergyCalculator.Cardio(body, "bike", 60, null, null, null, false, "electric").Kcal);
-        Assert.Equal(560, EnergyCalculator.Cardio(body, "bike", 60, null, null, null, false, "stationary").Kcal);
+        Assert.Equal(320, EnergyCalculator.Cardio(body, "bike", 60, null, null, null, false, "electric").Kcal);
+        Assert.Equal(544, EnergyCalculator.Cardio(body, "bike", 60, null, null, null, false, "stationary").Kcal);
         var run = EnergyCalculator.Cardio(body, "run", 60, 10_000, null, null, false);
         Assert.Equal(884, run.Kcal);
         Assert.Equal((751, 1017), (run.LowKcal, run.HighKcal));
