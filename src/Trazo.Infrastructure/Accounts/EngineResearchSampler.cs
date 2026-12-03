@@ -20,7 +20,7 @@ public static class EngineResearchSampler
     /// <summary>Actions of <c>LongitudinalPolicy</c>.</summary>
     public static readonly IReadOnlySet<string> DecisionActions = new HashSet<string>(StringComparer.Ordinal)
     {
-        "decrease", "restore", "hold", "abstain"
+        "decrease", "restore", "hold", "abstain", "increase"
     };
 
     private static readonly IReadOnlySet<string> Qualities = new HashSet<string>(StringComparer.Ordinal) { "valid", "partial", "excluded" };

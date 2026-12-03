@@ -79,6 +79,9 @@ export class IntelligencePageComponent {
   }
   protected sourceLabel(value: string | null): string { return (INTELLIGENCE_COPY.sourceLabels as Record<string, string>)[value ?? 'unknown'] ?? INTELLIGENCE_COPY.sourceLabels.unknown; }
   protected qualityLabel(value: string): string { return (INTELLIGENCE_COPY.qualityLabels as Record<string, string>)[value] ?? value; }
+  protected share(value: number): string { return formatUiPercent(value, 0); }
+  protected experienceLabel(value: string): string { return (INTELLIGENCE_COPY.experienceLabels as Record<string, string>)[value] ?? value; }
+  protected reasonLabel(value: string): string { return (INTELLIGENCE_COPY.archiveReasonLabels as Record<string, string>)[value] ?? value; }
   private today(): string { return this.localDate(new Date()); }
   private daysAgo(days: number): string { const date = new Date(); date.setDate(date.getDate() - days); return this.localDate(date); }
   private localDate(date: Date): string {

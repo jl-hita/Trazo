@@ -10,6 +10,7 @@ agregados; **el texto legal lo aprueba el titular antes de publicarlo**.
 |---|---|
 | Exportación de Trazo Intelligence filtrada por consentimiento | Hecho |
 | Comparación por versión del motor (solo con consentimiento, mínimo 5 personas por grupo) en `GET /admin/intelligence/summary` | Hecho; sin pantalla en la consola |
+| «Dónde corrige el usuario al motor» y «Por qué archivan» (resumen y consola, solo con consentimiento, mínimo 5 personas) | Hecho |
 | Interruptor en la app (Cuenta, apagado por defecto) | Hecho (Trazo.Android#117); sin probar en un dispositivo |
 | Política de privacidad y consentimiento de salud de la app | Actualizados con la redacción aprobada por el titular (2026-11-27) |
 
@@ -66,3 +67,14 @@ creados en el periodo y con los archivados en él con motivo. Es una opinión de
 
 Pendiente: el plazo de conservación de las exportaciones (la política no lo dice) y confirmar la base jurídica con quien revise
 la parte legal.
+
+## Señales de corrección del motor
+
+Para saber dónde revisar el motor cuando haya usuarios. Por versión de motor y nivel, solo planes generados de personas con
+consentimiento y grupos de 5 personas o más (`IntelligenceSummaryService`): ejercicios cambiados y añadidos, carga usada más de un
+5 % por debajo o por encima de la objetivo, series sin hacer (por fatiga y por dolor), entrenos no completados y con dolor. Aparte,
+los motivos de archivado que reúnen 5 personas o más. No se guarda ningún dato nuevo ni sale ninguna fila individual.
+
+Límites: describen, no explican (una carga distinta puede deberse a los discos del gimnasio); con pocos usuarios no se verá nada; la
+fecha de archivado se aproxima con la última modificación del plan; una persona que cambia de plan o de motor cuenta en cada grupo.
+
