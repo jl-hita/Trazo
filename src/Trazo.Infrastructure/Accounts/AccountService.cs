@@ -450,7 +450,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
             Campaign: attribution.Select(a => new ExportCampaign(campaigns.GetValueOrDefault(a.CampaignId), a.Source, a.AttributedAt)).ToList(),
             Waitlist: waitlist.Select(w => new ExportWaitlist(w.Language, w.CreatedAt, w.ConsentAt, w.ConfirmedAt, w.InvitedAt)).ToList(),
             BodyData: body is null ? null : new ExportBodyData(body.WeightKg, body.HeightCm, body.Sex, body.BirthYear, body.UpdatedAt),
-            Activities: activities.Select(a => new ExportActivity(a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard)).ToList());
+            Activities: activities.Select(a => new ExportActivity(a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType)).ToList());
     }
 
     private static JsonElement ParseJson(string json)
@@ -483,7 +483,7 @@ public sealed record AccountExport(
     IReadOnlyList<ExportActivity>? Activities = null);
 
 public sealed record ExportBodyData(decimal WeightKg, int? HeightCm, string? Sex, int? BirthYear, DateTimeOffset UpdatedAt);
-public sealed record ExportActivity(DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard);
+public sealed record ExportActivity(DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType = null);
 
 public sealed record ExportBlock(
     Guid PlanId, int Sequence, string Type, bool IsDeload, int StartWeek, int Weeks, DateTimeOffset CreatedAt, string? EngineVersion,
