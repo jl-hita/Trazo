@@ -2627,6 +2627,13 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 // Too old to say what the user lifts today: what was done is still shown, no load is proposed.
                 basis = RecalibrateBasis;
             }
+            else if (heaviest is > 0 && byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).Skip(1).FirstOrDefault()
+                         ?.Max(r => r.WeightKg) is { } before && LoadJump.IsUnconfirmed(heaviest.Value, before))
+            {
+                // Written once and far above the time before: the earlier load is proposed until the new one is repeated.
+                suggested = before;
+                basis = "repeat";
+            }
             else if (heaviest is > 0)
             {
                 // Proposing a heavier load is automatic progression, a Premium feature; everyone gets the last load to start from.
@@ -2771,10 +2778,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             candidates = candidates with { Candidates = ExerciseTolerance.Deprioritise(candidates.Candidates, poorlyTolerated) };
             previousIds = previousIds?.Where(id => !poorlyTolerated.Contains(id)).ToArray();
         }
-        var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, targets => MesocycleGenerator.Generate(
+        MesocycleGeneration Generate(IReadOnlyDictionary<TrainingMuscleGroup, decimal>? targets) => MesocycleGenerator.Generate(
             profile, plan.Seed, slot, candidates.Candidates, previousIds, continuesPreviousBlock: continues,
             loadReferences: loadReferences.References, rotationPosition: rotationPosition, learnedTargets: targets,
-            techniques: techniques, density: density));
+            techniques: techniques, density: density);
+        learning = WithoutUndeliveredRaises(learning, Generate);
+        var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, Generate);
         if (!generation.Succeeded) return new(generation, null, []);
 
         // The trace records the inputs this block was really generated from, read now: the plan may have changed since it was created.
@@ -2782,6 +2791,28 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             profile, plan.Seed, slot, candidates.Candidates, generation, rotationPosition, continues, previousIds, loadReferences, usedTargets,
             clock.GetUtcNow(), techniques, await ShadowCarryAsync(plan, slot, profile, ct), density);
         return new(generation, trace, usedTargets is null ? [] : learning.Decisions);
+    }
+
+    /// <summary>A raise that would not add any work to the block is recorded as a hold, with its reason (see <see cref="VolumeDelivery"/>).</summary>
+    private static LongitudinalProposal WithoutUndeliveredRaises(
+        LongitudinalProposal learning, Func<IReadOnlyDictionary<TrainingMuscleGroup, decimal>, MesocycleGeneration> generate)
+    {
+        var raises = learning.Decisions.Where(d => d.Action == "increase")
+            .Select(d => (Muscle: Enum.Parse<TrainingMuscleGroup>(d.Muscle), d.PreviousSets, d.BaselineSets)).ToList();
+        var undelivered = VolumeDelivery.Undelivered(learning.LearnedTargets, raises, generate);
+        if (undelivered.Count == 0) return learning;
+        var targets = learning.LearnedTargets.ToDictionary(p => p.Key, p => p.Value);
+        foreach (var muscle in undelivered)
+        {
+            var decision = learning.Decisions.First(d => d.Action == "increase" && d.Muscle == muscle.ToString());
+            decision.Action = "hold";
+            decision.ProposedSets = decision.PreviousSets;
+            decision.Reason = string.Format(System.Globalization.CultureInfo.InvariantCulture, VolumeDelivery.NotDeliveredReason,
+                MuscleNames.Es(decision.Muscle), decision.PreviousSets.ToString("0", System.Globalization.CultureInfo.InvariantCulture));
+            if (decision.PreviousSets == decision.BaselineSets) targets.Remove(muscle);
+            else targets[muscle] = decision.PreviousSets;
+        }
+        return learning with { LearnedTargets = targets };
     }
 
     /// <summary>
@@ -2949,6 +2980,13 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         foreach (var exercise in byExercise)
         {
             var exposures = exercise.ToList();
+            // A load far above the one before, written once, is not a reference yet (see LoadJump).
+            var loadsUsed = exposures
+                .Select(e => (e.Log.Id, Load: TrainingExerciseProgressionEngine.MainLoad(e.Sets.Main().Where(s => s.Completed && s.WeightKg is > 0 && s.Repetitions is > 0)
+                    .Select(s => new TrainingExecutedSet("working", s.WeightKg, s.Repetitions, s.Rir, true)))))
+                .Where(x => x.Load is > 0).Take(2).ToList();
+            if (loadsUsed.Count == 2 && LoadJump.IsUnconfirmed(loadsUsed[0].Load!.Value, loadsUsed[1].Load!.Value))
+                exposures = exposures.Where(e => e.Log.Id != loadsUsed[0].Id).ToList();
             // Pain is read on every recent exposure, also a late or deload one: the safety signal never depends on data quality.
             if (exposures.Take(PainExposureWindow).Any(e => e.Sets.Any(HasPain))) { withheld.Add(exercise.Key); continue; }
             foreach (var exposure in exposures)

@@ -678,5 +678,7 @@
  "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Sniž pomoc na asi {0} kg a vrať se na dolní hranici rozsahu opakování.",
  "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Odebírá se přidaná týdenní série pro {0} (z {1} na {2}), protože poslední blok se zvýšeným objemem ukázal únavu, potíže nebo nízkou docházku.",
  "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Přidává se jedna týdenní série pro {0} (z {1} na {2}) na zkoušku: v posledních dvou blocích výkon nerostl, práci jsi dokončil bez únavy a potíží a odpověděl jsi, že ti to připadalo málo.",
- "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: aerobní aktivita před {1} mohla zatížit nohy; je lepší počkat ještě asi {2}."
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: aerobní aktivita před {1} mohla zatížit nohy; je lepší počkat ještě asi {2}.",
+ "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Objem pro {0} zůstává ({1} sérií týdně): měla se vyzkoušet série navíc, ale nevejde se do času nebo limitů tvých tréninků.",
+ "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Zapsaná zátěž je mnohem vyšší než předchozí: nepoužije se jako reference, dokud ji nezopakuješ. Pokud šlo o chybu, oprav ji."
 }

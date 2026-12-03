@@ -107,6 +107,8 @@ Not covered: adversarial records at load level (wrong units, duplicated sessions
 re-tested here), a person who systematically misreports "felt low" (bounded to +2 sets by design), comparison with alternative
 policies on the same population, and any human validation.
 
+The athlete bank, policy comparison and adversarial cases added later are in [engine-validation.md](engine-validation.md).
+
 ### 4.2 Expert comparison protocol (pending, no results exist)
 
 1. Build 20 cases from the profiles of `engine-scorecard.md` plus: returner after 8 months, recurrent shoulder discomfort, runner

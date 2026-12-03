@@ -213,6 +213,12 @@ public static class AdaptationPlanner
                 Explanation = "No se incrementa la carga ni las repeticiones porque se ha declarado dolor. La progresión automática queda en pausa hasta revisarlo."
             };
         var painNow = HasPain(latest);
+        var earlier = history.Count > 1 ? WorkingLoad(history[^2]) : null;
+        if (!painNow && lastLoad is { } now && earlier is { } before && history[^2].MinRepetitions == latest.MinRepetitions
+            && LoadJump.IsUnconfirmed(now, before))
+            return new ExerciseAdvice(latest.ExerciseId, nameof(TrainingExerciseProgressionAction.HoldAndReview),
+                "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.",
+                before, null);
 
         // The next session shows the suggested load; otherwise the load that was actually used, unless pain was reported.
         decimal? next = result.SuggestedLoadKg ?? (painNow ? null : lastLoad);

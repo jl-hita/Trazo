@@ -37,6 +37,10 @@ internal sealed class PlanSimulator
     internal static readonly DateTimeOffset Start = new(2026, 11, 16, 9, 0, 0, TimeSpan.Zero);
 
     public PlanProfile Profile { get; set; }
+    /// <summary>The library this plan is generated from.</summary>
+    public IReadOnlyCollection<TrainingExerciseCandidate> Library { get; init; } = Catalog;
+    /// <summary>Another way of deciding, to compare policies; null runs production's.</summary>
+    public Func<PlanSimulator, LongitudinalResult, LongitudinalResult>? Policy { get; init; }
     public int Seed { get; }
     public Guid UserId { get; } = Guid.NewGuid();
     public Guid PlanId { get; } = Guid.NewGuid();
@@ -66,7 +70,7 @@ internal sealed class PlanSimulator
     public MesocycleGeneration Generate(bool deload, IReadOnlyDictionary<TrainingMuscleGroup, decimal>? learned)
     {
         var generation = MesocycleGenerator.Generate(
-            Profile, Seed, SlotFor(deload), Catalog, _previousIds, continuesPreviousBlock: NextSequence > 1, learnedTargets: learned);
+            Profile, Seed, SlotFor(deload), Library, _previousIds, continuesPreviousBlock: NextSequence > 1, learnedTargets: learned);
         Assert.True(generation.Succeeded, string.Join("; ", generation.Errors));
         return generation;
     }
@@ -83,10 +87,27 @@ internal sealed class PlanSimulator
     public (MesocycleGeneration Block, LongitudinalResult Result) RunBlock(Behavior behavior, bool deload = false, bool learn = true)
     {
         var result = learn && !deload ? Decide() : new LongitudinalResult(new Dictionary<TrainingMuscleGroup, decimal>(), []);
+        if (Policy is not null && learn && !deload) result = Policy(this, result);
+        result = Delivered(result, deload);
         var block = Generate(deload, result.LearnedTargets);
-        foreach (var d in result.Decisions) Applied.Add(new AppliedTarget(NextSequence, d.Muscle, d.ProposedSets));
+        // As production stores them: with the baseline they were taken from, or a raised dose would not stand.
+        foreach (var d in result.Decisions) Applied.Add(new AppliedTarget(NextSequence, d.Muscle, d.ProposedSets, d.BaselineSets));
         Train(block, behavior, deload);
         return (block, result);
+    }
+
+    /// <summary>The same check as the service: a raise that adds no work is a hold.</summary>
+    private LongitudinalResult Delivered(LongitudinalResult result, bool deload)
+    {
+        var raises = result.Decisions.Where(d => d.Action == VolumeAction.Increase)
+            .Select(d => (Enum.Parse<TrainingMuscleGroup>(d.Muscle), d.PreviousSets, d.BaselineSets)).ToList();
+        var undelivered = VolumeDelivery.Undelivered(result.LearnedTargets, raises, targets => Generate(deload, targets))
+            .Select(m => m.ToString()).ToHashSet();
+        if (undelivered.Count == 0) return result;
+        var decisions = result.Decisions.Select(d => undelivered.Contains(d.Muscle)
+            ? d with { Action = VolumeAction.Hold, ProposedSets = d.PreviousSets } : d).ToList();
+        return new LongitudinalResult(decisions.Where(d => d.LearnedTarget is not null)
+            .ToDictionary(d => Enum.Parse<TrainingMuscleGroup>(d.Muscle), d => d.ProposedSets), decisions);
     }
 
     public void Train(MesocycleGeneration block, Behavior behavior, bool deload = false)
