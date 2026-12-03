@@ -89,7 +89,7 @@ below is a product heuristic.**
 | Repetition, rest and technique review | Not done in this change (0.20.0 and 0.24.0 did part) | Expert review of generated plans |
 | Adaptive block length and deload by indicators | Not done | Today: calendar placement plus reactive deload. Real data on how often the reactive one fires |
 | Concurrent training in generation (not just advice) | Not done | Real cardio records; the evidence does not justify a penalty by default |
-| 5 and 6 day plan audit | Not repeated here | See `engine-scorecard.md` |
+| 5 and 6 day plan audit | Done in 0.27.0 | See "Engine 0.27.0" in `planning-engine.md`; strength B days remain thin |
 | Individual repetition-range or per-exercise response | Not done | Long histories; high risk of fitting noise |
 | Maintenance / minimum effective volume estimation | Not done | Not estimable from lift performance with this data |
 | Response state and volume decisions visible in Android | Not done | Product decision on what is worth showing |

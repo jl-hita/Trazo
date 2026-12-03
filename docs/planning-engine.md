@@ -1117,3 +1117,23 @@ Details, evidence and limits: [engine-individualisation-spec.md](engine-individu
 - No load is proposed for an exercise not trained for more than 42 days (`suggestionBasis: "recalibrate"`).
 - Repeated discomfort or pain makes an exercise give way to an equivalent one.
 - Hard or long runs and rides lengthen the recovery advice for the legs.
+
+## Engine 0.27.0: five and six day audit
+
+Plans of five and six sessions generated over the seed catalogue and read set by set.
+
+- **Full body, five or six sessions per period** (sequence plans): with the squat in both sessions quadriceps reached 30 effective
+  sets a week and glutes 24. Session A now holds the squat and session B the hinge and the single-leg work; the measured maximum is 19.
+- **Pushes with the body alone** (pike push-up) lose 15 selection points past the beginner level, so a loadable press wins when
+  there is one. Without any other option they are still used.
+
+Reviewed and left as they are:
+
+- **Rest** (90-150 s in hypertrophy, 180-240 s on heavy lifts): a Bayesian meta-analysis of 9 studies found a small benefit above
+  60 s and no appreciable difference beyond 90 s ([Singer et al. 2024](https://pubmed.ncbi.nlm.nih.gov/39205815/), abstract only).
+- **Repetition ranges and reserve**: no fault found in the generated plans.
+- **Push/pull/legs in five sessions of a calendar plan** trains the legs once a week (hamstrings about 7.5 sets in the measured
+  profile). The app proposes the hybrid week; this one is only produced when asked for.
+- **Strength, six days:** the second push and pull days hold two lifts and about seven sets, using a third of a 90-minute session.
+- **Five sessions of upper/lower in 45 minutes:** the lower days use about half of the time and end slightly under their targets.
+- A vertical pull often gets two sets while a straight-arm pulldown accompanies it; a coach might merge them.

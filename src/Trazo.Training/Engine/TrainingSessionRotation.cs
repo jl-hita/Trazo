@@ -42,6 +42,18 @@ public static class TrainingSessionRotation
     private static readonly SessionTemplate FullBodyB = new("Cuerpo completo B",
         [TrainingMovementPattern.Squat, TrainingMovementPattern.VerticalPull, TrainingMovementPattern.VerticalPush, TrainingMovementPattern.SingleLeg, TrainingMovementPattern.Core]);
 
+    // Full body five or six times in seven days: every session trains the whole body but each lower pattern only every other
+    // one. With the squat in both, plus the accessories, quadriceps went far past the weekly ceiling.
+    private static readonly SessionTemplate FrequentFullBodyA = FullBodyA with
+    {
+        Patterns = [TrainingMovementPattern.Squat, TrainingMovementPattern.HorizontalPush, TrainingMovementPattern.HorizontalPull, TrainingMovementPattern.Core]
+    };
+
+    private static readonly SessionTemplate FrequentFullBodyB = FullBodyB with
+    {
+        Patterns = [TrainingMovementPattern.Hinge, TrainingMovementPattern.VerticalPull, TrainingMovementPattern.VerticalPush, TrainingMovementPattern.SingleLeg, TrainingMovementPattern.Core]
+    };
+
     private static readonly SessionTemplate UpperA = new("Tren superior A",
         [TrainingMovementPattern.HorizontalPush, TrainingMovementPattern.HorizontalPull, TrainingMovementPattern.VerticalPush, TrainingMovementPattern.VerticalPull, TrainingMovementPattern.Core]);
 
@@ -137,6 +149,7 @@ public static class TrainingSessionRotation
             };
         return split switch
         {
+            TrainingProgramSplit.FullBody when sessionsPerPeriod >= 5 => [FrequentFullBodyA, FrequentFullBodyB],
             TrainingProgramSplit.FullBody => [FullBodyA, FullBodyB],
             TrainingProgramSplit.UpperLower => [UpperA, LowerA, UpperB, LowerB],
             TrainingProgramSplit.PushPullLegs => [Push, Pull, Legs, PushB, PullB, LegsB],
