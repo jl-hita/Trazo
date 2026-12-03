@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "在换成更难的变式或带负重的动作之前，请在另一次训练中再重复一次。",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "换成更难的变式或带负重的动作。",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "增加负重：从{0} kg开始，并回到次数范围的下端。",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "将辅助减少到约{0} kg，并回到次数范围的下端。"
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "将辅助减少到约{0} kg，并回到次数范围的下端。",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "{0}减少一组之前增加的每周组数（从{1}到{2}），因为上一个训练块在提高训练量后出现了疲劳、不适或出勤不足。",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "{0}试着增加一组每周组数（从{1}到{2}）：最近两个训练块表现没有提升，你在没有疲劳和不适的情况下完成了训练，并回答说量偏少。",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}：{1}前的有氧活动可能让双腿疲劳，建议再等约{2}。"
 }

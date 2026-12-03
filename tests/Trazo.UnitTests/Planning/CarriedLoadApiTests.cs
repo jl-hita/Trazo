@@ -1,3 +1,4 @@
+using Trazo.Application.Planning;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -112,14 +113,27 @@ public sealed class CarriedLoadApiTests : PlansApiBase
     public async Task AfterALongBreakTheNewBlockStartsFromTheLoadLifted()
     {
         var lived = await LiveFirstBlockAndDeloadAsync("away@example.com");
-        // Past the age of a pending change; a sequence plan waits where it was.
-        Clock.Now = Clock.Now.AddDays(40);
+        // Past the age of a pending change and short of a stale history; a sequence plan waits where it was.
+        Clock.Now = Clock.Now.AddDays(26);
 
         var loads = await SecondBlockLoadsAsync(lived.Client);
 
         var carried = lived.Earned.Where(e => loads.ContainsKey(e.Key)).ToList();
         Assert.NotEmpty(carried);
         Assert.All(carried, e => Assert.True(loads[e.Key] < e.Value, $"{e.Key.Exercise}: {loads[e.Key]} after a break"));
+    }
+
+    [Fact]
+    public async Task AfterMoreThanSixWeeksAwayTheNewBlockAsksForNoLoad()
+    {
+        var lived = await LiveFirstBlockAndDeloadAsync("longaway@example.com");
+        Clock.Now = Clock.Now.AddDays(StaleHistory.Days + 1);
+
+        var loads = await SecondBlockLoadsAsync(lived.Client);
+
+        var carried = lived.Earned.Where(e => loads.ContainsKey(e.Key)).ToList();
+        Assert.NotEmpty(carried);
+        Assert.All(carried, e => Assert.Null(loads[e.Key]));
     }
 
     [Fact]

@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Повтори это ещё на одной тренировке, прежде чем переходить к более сложному варианту или упражнению с отягощением.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Перейди к более сложному варианту или упражнению с отягощением.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Добавь вес: начни с {0} кг и вернись к нижней границе диапазона повторений.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Уменьши помощь примерно до {0} кг и вернись к нижней границе диапазона повторений."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Уменьши помощь примерно до {0} кг и вернись к нижней границе диапазона повторений.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Убираем добавленный недельный подход для {0} (с {1} до {2}): в последнем блоке с увеличенным объёмом были усталость, дискомфорт или низкая посещаемость.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Добавляем для пробы один недельный подход для {0} (с {1} до {2}): в двух последних блоках результат не рос, вы выполнили работу без усталости и дискомфорта и ответили, что этого мало.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: аэробная нагрузка {1} назад могла утомить ноги; лучше подождать ещё около {2}."
 }

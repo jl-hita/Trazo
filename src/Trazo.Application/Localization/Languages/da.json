@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Gentag det i endnu en session, før du går videre til en sværere variant eller en øvelse med belastning.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Gå videre til en sværere variant eller en øvelse med belastning.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Tilføj vægt: start med {0} kg og gå tilbage til den nedre grænse af gentagelsesintervallet.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Reducér hjælpen til omkring {0} kg og gå tilbage til den nedre grænse af gentagelsesintervallet."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Reducér hjælpen til omkring {0} kg og gå tilbage til den nedre grænse af gentagelsesintervallet.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Et tilføjet ugentligt sæt for {0} fjernes (fra {1} til {2}), fordi den seneste blok viste træthed, ubehag eller lavt fremmøde med den øgede mængde.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Et ugentligt sæt for {0} tilføjes (fra {1} til {2}) som forsøg: i de to seneste blokke steg præstationen ikke, du gennemførte arbejdet uden træthed eller ubehag og svarede, at det føltes for lidt.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: den aerobe aktivitet for {1} siden kan have belastet benene; vent helst cirka {2} mere."
 }

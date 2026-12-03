@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Ripetilo in un'altra sessione prima di passare a una variante più difficile o a un esercizio con carico.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Passa a una variante più difficile o a un esercizio con carico.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Aggiungi peso: inizia con {0} kg e torna all'estremo inferiore dell'intervallo di ripetizioni.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Riduci l'assistenza a circa {0} kg e torna all'estremo inferiore dell'intervallo di ripetizioni."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Riduci l'assistenza a circa {0} kg e torna all'estremo inferiore dell'intervallo di ripetizioni.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Si toglie una serie settimanale aggiunta per {0} (da {1} a {2}) perché l'ultimo blocco ha mostrato affaticamento, fastidi o poca presenza con il volume aumentato.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Si aggiunge una serie settimanale per {0} (da {1} a {2}) in prova: negli ultimi due blocchi la prestazione non è salita, hai completato il lavoro senza affaticamento né fastidi e hai risposto che ti sembrava poco.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: l'attività aerobica di {1} fa può aver affaticato le gambe; meglio aspettare circa altre {2}."
 }

@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Wiederhole das in einer weiteren Einheit, bevor du zu einer schwereren Variante oder einer Übung mit Last wechselst.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Wechsle zu einer schwereren Variante oder einer Übung mit Last.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Füge Gewicht hinzu: Beginne mit {0} kg und gehe zurück an das untere Ende des Wiederholungsbereichs.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Reduziere die Unterstützung auf etwa {0} kg und gehe zurück an das untere Ende des Wiederholungsbereichs."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Reduziere die Unterstützung auf etwa {0} kg und gehe zurück an das untere Ende des Wiederholungsbereichs.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Ein zusätzlicher Wochensatz für {0} wird entfernt (von {1} auf {2}), weil der letzte Block mit erhöhtem Volumen Ermüdung, Beschwerden oder geringe Teilnahme zeigte.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Ein Wochensatz für {0} kommt hinzu (von {1} auf {2}), als Versuch: In den letzten zwei Blöcken stieg die Leistung nicht, du hast alles ohne Ermüdung oder Beschwerden geschafft und geantwortet, dass es sich wenig anfühlte.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: Die Ausdaueraktivität vor {1} kann die Beine belastet haben; warte besser noch etwa {2}."
 }

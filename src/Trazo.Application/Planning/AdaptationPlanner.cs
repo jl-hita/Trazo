@@ -190,6 +190,8 @@ public static class AdaptationPlanner
 
     private static ExerciseAdvice AdviseExercise(IReadOnlyList<ExerciseExposureRecord> history, bool holdActive, bool painPending)
     {
+        // Exposures from before a long break are not evidence of what the user can do now.
+        history = StaleHistory.SinceLastBreak(history, e => e.At);
         var latest = history[^1];
         var lastLoad = WorkingLoad(latest);
         var increment = TrainingLoadEstimator.IncrementFor(lastLoad ?? TrainingLoadEstimator.LightLoadThresholdKg);

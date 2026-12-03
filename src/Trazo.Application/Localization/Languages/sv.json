@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Upprepa det i ytterligare ett pass innan du går vidare till en svårare variant eller en övning med belastning.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Gå vidare till en svårare variant eller en övning med belastning.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Lägg till vikt: börja med {0} kg och gå tillbaka till nedre delen av repetitionsintervallet.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Minska hjälpen till cirka {0} kg och gå tillbaka till nedre delen av repetitionsintervallet."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Minska hjälpen till cirka {0} kg och gå tillbaka till nedre delen av repetitionsintervallet.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Ett tillagt veckoset för {0} tas bort (från {1} till {2}) eftersom förra blocket med ökad volym visade trötthet, obehag eller låg närvaro.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Ett veckoset för {0} läggs till (från {1} till {2}) på prov: under de två senaste blocken ökade inte prestationen, du klarade arbetet utan trötthet eller obehag och svarade att det kändes lite.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: konditionspasset för {1} sedan kan ha belastat benen; vänta helst ungefär {2} till."
 }

@@ -11,7 +11,7 @@ public enum TrainingMusclePriority
     Maintain
 }
 
-/// <summary>The weekly target of a muscle before learning and the floor a learned reduction may not go under (effective sets). A learned change never goes above the target.</summary>
+/// <summary>The weekly target of a muscle before learning and the floor a learned reduction may not go under (effective sets).</summary>
 public sealed record TrainingMuscleBaseline(
     TrainingMuscleGroup Muscle, TrainingMusclePriority Priority, decimal Target, decimal Floor);
 
@@ -41,6 +41,13 @@ public static class TrainingMusclePriorityPlanner
     public const int MaximumEmphasizedMuscles = 3;
     public const decimal EmphasisTargetCeiling = 18m;
     public const decimal MaintenanceFloorSets = 2m;
+    /// <summary>Most a learned target may go above the plan's own, and the weekly total it can never pass (product limits).</summary>
+    public const decimal MaximumLearnedIncreaseSets = 2m;
+    public const decimal LearnedWeeklyCeiling = 20m;
+
+    public static decimal LearnedCeiling(TrainingMuscleBaseline baseline) => baseline.Priority == TrainingMusclePriority.Maintain
+        ? baseline.Target
+        : Math.Max(baseline.Target, Math.Min(LearnedWeeklyCeiling, baseline.Target + MaximumLearnedIncreaseSets));
 
     /// <summary>
     /// Muscles a user can prioritise. Core and the small stabilisers are left out on purpose: direct core work is opt-in
@@ -101,7 +108,7 @@ public static class TrainingMusclePriorityPlanner
 
     /// <param name="learnedTargets">
     /// Weekly targets the longitudinal layer proposes for muscles whose history justifies a change (absent = no change). They are
-    /// clamped here between the floor and the target of <see cref="Baselines"/>: a learned value can only LOWER a target, never raise it.
+    /// clamped here between the floor of <see cref="Baselines"/> and <see cref="LearnedCeiling"/>.
     /// </param>
     public static TrainingMusclePriorityResult Build(
         TrainingGoal goal,
@@ -119,7 +126,7 @@ public static class TrainingMusclePriorityPlanner
         // A learned target only counts for a muscle that has a baseline, and is brought inside that baseline's limits.
         var learned = (learnedTargets ?? new Dictionary<TrainingMuscleGroup, decimal>())
             .Where(pair => limits.ContainsKey(pair.Key))
-            .ToDictionary(pair => pair.Key, pair => Math.Clamp(Math.Round(pair.Value), limits[pair.Key].Floor, limits[pair.Key].Target));
+            .ToDictionary(pair => pair.Key, pair => Math.Clamp(Math.Round(pair.Value), limits[pair.Key].Floor, LearnedCeiling(limits[pair.Key])));
         if (chosen.Length == 0 && learned.Count == 0) return new([], [], []);
 
         var errors = new List<string>();
@@ -164,7 +171,9 @@ public static class TrainingMusclePriorityPlanner
         foreach (var (muscle, target) in learned.Where(pair => chosen.All(c => c.Key != pair.Key)).OrderBy(pair => pair.Key))
         {
             targets.Add(new TrainingMuscleVolumeTarget(muscle, Priority: 0, TargetWeeklyPrimarySets: target, Learned: true));
-            notes.Add($"{muscle}: objetivo de {target:0} series efectivas por semana, reducido por señales de fatiga repetidas.");
+            notes.Add(target > DefaultOf(muscle)
+                ? $"{muscle}: objetivo de {target:0} series efectivas por semana, ampliado tras bloques estancados y bien tolerados."
+                : $"{muscle}: objetivo de {target:0} series efectivas por semana, reducido por señales de fatiga repetidas.");
         }
         return new(targets, [], notes);
     }

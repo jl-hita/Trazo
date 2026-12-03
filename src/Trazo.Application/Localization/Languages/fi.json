@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Toista se vielä yhdessä harjoituksessa, ennen kuin siirryt vaikeampaan muunnelmaan tai kuormitettuun liikkeeseen.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Siirry vaikeampaan muunnelmaan tai kuormitettuun liikkeeseen.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Lisää painoa: aloita {0} kg:sta ja palaa toistoalueen alapäähän.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Vähennä apua noin {0} kg:aan ja palaa toistoalueen alapäähän."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Vähennä apua noin {0} kg:aan ja palaa toistoalueen alapäähän.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Lisätty viikkosarja poistetaan ({0}: {1} → {2}), koska viime jaksolla näkyi väsymystä, vaivoja tai vähäistä osallistumista lisätyllä määrällä.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Yksi viikkosarja lisätään kokeeksi ({0}: {1} → {2}): kahdella viime jaksolla suorituskyky ei noussut, teit työn ilman väsymystä tai vaivoja ja vastasit, että se tuntui vähältä.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: {1} sitten tehty aerobinen liikunta on voinut kuormittaa jalkoja; kannattaa odottaa vielä noin {2}."
 }

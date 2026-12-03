@@ -26,12 +26,38 @@ public static class BlockAssessor
         var verdict = BlockVerdict.Insufficient;
         if (valid.Count >= LongitudinalPolicy.MinimumValidPeriods)
             verdict = unfavorable >= LongitudinalPolicy.RepeatedUnfavorablePeriods ? BlockVerdict.Unfavorable : BlockVerdict.Stable;
+        // Attendance counts the weeks with no workout at all, which the other readings leave out.
+        var expected = periods.Where(p => p.Quality is "valid" or "partial" || p.Reason == "no_valid_exposure").ToList();
+        var prescribed = expected.Sum(p => p.PrescribedSets);
+        var adherence = prescribed <= 0m ? 0m : Math.Round(Math.Min(1m, expected.Sum(p => p.PerformedSets) / prescribed), 2);
+        var compared = valid.Where(p => p.PerformanceChangePercent is not null).ToList();
+        var samples = compared.Sum(p => p.PerformanceSamples);
+        decimal? change = compared.Count == 0 ? null : Math.Round(compared.Average(p => p.PerformanceChangePercent!.Value), 2);
+        var answers = valid.Sum(p => p.FeedbackAnswers);
+        var fatigued = valid.Count(IsFatigued);
+        var state = Classify(valid.Count, adherence, change, fatigued, unfavorable);
+        var confidence = valid.Count >= LongitudinalPolicy.HighConfidencePeriods && samples >= LongitudinalPolicy.HighConfidenceSamples
+                && answers >= LongitudinalPolicy.HighConfidenceAnswers ? ResponseConfidence.High
+            : valid.Count >= LongitudinalPolicy.MinimumValidPeriods && samples >= LongitudinalPolicy.ModerateConfidenceSamples
+                ? ResponseConfidence.Moderate : ResponseConfidence.Low;
         return new BlockSummary(
             block.PlanId, block.Sequence, valid.Count, counted.Count - valid.Count, valid.Count(IsDeclining), unfavorable, valid.Count(IsFatigued),
             counted.Count == 0 ? 0m : Math.Round(counted.Average(p => p.PerformedSets), 1),
             counted.Count == 0 ? 0m : Math.Round(counted.Average(p => p.PrescribedSets), 1),
             periods.Count == 0 ? 0 : periods.Min(p => p.Period), periods.Count == 0 ? 0 : periods.Max(p => p.Period),
-            periods.Any(p => p.PainSessions > 0), verdict);
+            periods.Any(p => p.PainSessions > 0), verdict,
+            change, samples, answers, valid.Sum(p => p.LowStimulusAnswers), valid.Sum(p => p.DiscomfortAnswers), adherence, state, confidence);
+    }
+
+    private static ResponseState Classify(int validPeriods, decimal adherence, decimal? change, int fatigued, int unfavorable)
+    {
+        if (adherence > 0m && adherence < LongitudinalPolicy.LowAdherenceRatio) return ResponseState.LowAdherence;
+        if (validPeriods < LongitudinalPolicy.MinimumValidPeriods) return ResponseState.InsufficientData;
+        if (change is not { } value) return ResponseState.NotComparable;
+        var tired = unfavorable >= LongitudinalPolicy.RepeatedUnfavorablePeriods || fatigued >= LongitudinalPolicy.RepeatedUnfavorablePeriods;
+        return value >= LongitudinalPolicy.ProgressingPercent
+            ? tired ? ResponseState.ProgressingWithFatigue : ResponseState.ProgressingWellTolerated
+            : tired ? ResponseState.StalledWithFatigue : ResponseState.StalledWellTolerated;
     }
 
     public static bool IsDeclining(MuscleWeekObservation p) => p.PerformanceChangePercent is { } c && c <= LongitudinalPolicy.DecliningPercent;

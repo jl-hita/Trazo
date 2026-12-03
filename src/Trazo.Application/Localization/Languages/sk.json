@@ -675,5 +675,8 @@
  "Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga.": "Zopakuj to v ďalšom tréningu skôr, než prejdeš na ťažšiu variantu alebo cvik so záťažou.",
  "Pasa a una variante más difícil o a un ejercicio con carga.": "Prejdi na ťažšiu variantu alebo cvik so záťažou.",
  "Añade lastre: empieza con {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Pridaj záťaž: začni s {0} kg a vráť sa na dolnú hranicu rozsahu opakovaní.",
- "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Zníž pomoc na približne {0} kg a vráť sa na dolnú hranicu rozsahu opakovaní."
+ "Reduce la ayuda a unos {0} kg y vuelve al extremo inferior del rango de repeticiones.": "Zníž pomoc na približne {0} kg a vráť sa na dolnú hranicu rozsahu opakovaní.",
+ "Se quita una serie semanal añadida de {0} (de {1} a {2}) porque el último bloque mostró fatiga, molestias o poca asistencia con el volumen subido.": "Odoberá sa pridaná týždenná séria pre {0} (z {1} na {2}), lebo posledný blok so zvýšeným objemom ukázal únavu, ťažkosti alebo nízku účasť.",
+ "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "Pridáva sa jedna týždenná séria pre {0} (z {1} na {2}) na skúšku: v posledných dvoch blokoch výkon nerástol, prácu si dokončil bez únavy a ťažkostí a odpovedal si, že ti to pripadalo málo.",
+ "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: aeróbna aktivita pred {1} mohla zaťažiť nohy; je lepšie počkať ešte asi {2}."
 }
