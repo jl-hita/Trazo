@@ -18,9 +18,9 @@ public static class EnergyEndpoints
     public sealed record BodyDataRequest(decimal? WeightKg, int? HeightCm, string? Sex, int? BirthYear);
     public sealed record BodyDataView(decimal? WeightKg, int? HeightCm, string? Sex, int? BirthYear);
     public sealed record ActivityRequest(
-        DateOnly? Date, string? Kind, int? Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, Guid? ClientRequestId, string? BikeType = null);
+        DateOnly? Date, string? Kind, int? Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, Guid? ClientRequestId, string? BikeType = null, double? AverageSpeedKmh = null);
     public sealed record ActivityView(
-        Guid Id, DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType, EnergyEstimate? Energy);
+        Guid Id, DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType, double? AverageSpeedKmh, EnergyEstimate? Energy);
     /// <summary>Null when there is no body data, or nothing to estimate from. Planned: from the prescription, not from what was done.</summary>
     public sealed record SessionEnergyView(EnergyEstimate? Energy, bool Planned, string Method);
     public sealed record EnergyWeekView(DateOnly WeekStart, int Kcal, int LowKcal, int HighKcal, int StrengthKcal, int CardioKcal);
@@ -99,6 +99,7 @@ public static class EnergyEndpoints
 
     private static ActivityView View(CardioActivity a, BodyData? body) => new(
         a.Id, a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType,
+        a.Kind == "bike" && a.DistanceMeters is > 0 ? Math.Round(a.DistanceMeters.Value * 60.0 / (a.Minutes * 1000.0), 1) : null,
         body is null ? null : EnergyCalculator.Cardio(body, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType));
 
     private static async Task<IResult> ListActivitiesAsync(
@@ -130,6 +131,7 @@ public static class EnergyEndpoints
         if (request.Minutes is not (>= 1 and <= 1440)) errors["minutes"] = ["La duración debe estar entre 1 y 1440 minutos."];
         if (request.DistanceMeters is < 0 or > 1_000_000) errors["distanceMeters"] = ["La distancia no es válida."];
         if (request.AverageWatts is < 0 or > 2000) errors["averageWatts"] = ["La potencia no es válida."];
+        if (request.AverageSpeedKmh is < 1 or > 80) errors["averageSpeedKmh"] = ["La velocidad media debe estar entre 1 y 80 km/h."];
         // Faster than any person: the distance or the time is a typing mistake.
         var limit = kind switch { "swim" => 150, "walk" => 270, "run" => 420, _ => 1500 };
         if (request.DistanceMeters is { } metres && request.Minutes is > 0 && metres / request.Minutes > limit)
@@ -144,7 +146,10 @@ public static class EnergyEndpoints
             activity = new CardioActivity
             {
                 Id = Guid.NewGuid(), UserId = userId, Date = request.Date!.Value, Kind = kind!, Minutes = request.Minutes!.Value,
-                DistanceMeters = request.DistanceMeters is > 0 ? request.DistanceMeters : null,
+                DistanceMeters = request.DistanceMeters is > 0 ? request.DistanceMeters
+                    : kind == "bike" && request.AverageSpeedKmh is > 0
+                        ? (int)Math.Round(request.AverageSpeedKmh.Value * request.Minutes!.Value * 1000 / 60.0, MidpointRounding.AwayFromZero)
+                        : null,
                 AverageWatts = kind == "bike" && request.AverageWatts is > 0 ? request.AverageWatts : null,
                 Stroke = stroke, Hard = request.Hard, BikeType = bikeType, ClientRequestId = request.ClientRequestId!.Value, CreatedAt = clock.GetUtcNow()
             };
@@ -180,7 +185,10 @@ public static class EnergyEndpoints
         activity.Date = request.Date!.Value;
         activity.Kind = kind!;
         activity.Minutes = request.Minutes!.Value;
-        activity.DistanceMeters = request.DistanceMeters is > 0 ? request.DistanceMeters : null;
+        activity.DistanceMeters = request.DistanceMeters is > 0 ? request.DistanceMeters
+            : kind == "bike" && request.AverageSpeedKmh is > 0
+                ? (int)Math.Round(request.AverageSpeedKmh.Value * request.Minutes!.Value * 1000 / 60.0, MidpointRounding.AwayFromZero)
+                : null;
         activity.AverageWatts = kind == "bike" && request.AverageWatts is > 0 ? request.AverageWatts : null;
         activity.Stroke = stroke;
         activity.BikeType = bikeType;
