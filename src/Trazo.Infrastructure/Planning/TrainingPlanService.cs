@@ -2724,6 +2724,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // continues from its last session whatever the period or block boundary, and what is persisted is the only state it needs.
         var existingSessions = await db.PlannedSessions.AsNoTracking().Where(s => s.PlanId == plan.Id).Select(s => (int?)s.SequenceIndex).MaxAsync(ct) ?? 0;
         var firstIndex = existingSessions + 1;
+        // An automatically placed deload is left out when the block before shows no need for it (see DeloadNeed).
+        var skippedDeload = slot.IsDeload && await CanSkipDeloadAsync(plan, slot, ct);
+        var deloadPhase = slot.PhaseSequenceNumber;
+        if (skippedDeload) slot = slot with { PhaseType = "accumulation" };
         var continues = ContinuesFrom(previous, slot);
         var build = await BuildBlockAsync(plan, slot, candidates, previousIds, continues, existingSessions, learn: true, ct);
         if (!build.Generation.Succeeded) return null;
@@ -2734,6 +2738,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // EF would see it as an existing row (an UPDATE that affects nothing), so it is added explicitly.
         db.TrainingMesocycles.Add(mesocycle);
         db.LongitudinalDecisions.AddRange(build.Decisions);
+        if (skippedDeload) RecordSkippedDeload(plan, deloadPhase, mesocycle.Sessions.Count, now);
         await ApplyAdjustmentsAsync(plan, mesocycle, mesocycle.Sessions, candidates, now, ct);
         try
         {
@@ -2746,6 +2751,46 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             return await db.TrainingMesocycles.AsNoTracking().FirstOrDefaultAsync(m => m.PlanId == plan.Id && m.Sequence == slot.Sequence, ct);
         }
         return mesocycle;
+    }
+
+    private static readonly string[] EasingKinds = ["deload", "raise_reserve", "reduction_sets", MuscleReduceKind, ReentryKind];
+
+    private async Task<bool> CanSkipDeloadAsync(TrainingPlan plan, MesocycleSlot slot, CancellationToken ct)
+    {
+        // Only a deload TRAZO placed itself, in a generated hypertrophy plan that is not a prebuilt programme.
+        if (plan.Origin != TrainingPlanOrigin.Generated || plan.Goal != nameof(TrainingGoal.Hypertrophy) || plan.GenerationStrategyJson is not null
+            || plan.DeloadEveryTrainingWeeks != PlanProfileParser.AutomaticDeload) return false;
+        var before = plan.Mesocycles.Where(m => m.Sequence < slot.Sequence).OrderByDescending(m => m.Sequence).ToList();
+        if (before.FirstOrDefault() is not { IsDeload: false } last || last.PhaseType == PreparationPhase.PhaseType) return false;
+        var next = SlotsOf(plan).FirstOrDefault(s => s.Sequence == slot.Sequence + 1);
+        if (next is null || next.IsDeload) return false;
+
+        var periods = Enumerable.Range(last.StartWeek, last.Weeks).ToList();
+        var rows = await LongitudinalLearning.ObserveAsync(db, plan, periods, clock.GetUtcNow(), ct);
+        var sessionIds = await db.PlannedSessions.AsNoTracking().Where(s => s.MesocycleId == last.Id).Select(s => s.Id).ToListAsync(ct);
+        var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => sessionIds.Contains(l.PlannedSessionId)).ToListAsync(ct);
+        var trouble = logs.Any(l => l.PainReported || l.Sets.Any(s => s.PainReported)
+            || l.NonCompletionReason is "Fatigue" or "Illness");
+        var logIds = logs.Select(l => (Guid?)l.Id).ToList();
+        var eased = await db.PlanAdaptations.AsNoTracking()
+            .AnyAsync(a => a.PlanId == plan.Id && EasingKinds.Contains(a.Kind) && logIds.Contains(a.WorkoutLogId), ct);
+        var weeks = before.TakeWhile(m => !m.IsDeload && m.PhaseType != PreparationPhase.PhaseType).Sum(m => m.Weeks);
+        return DeloadNeed.CanSkip(new DeloadEvidence(rows, trouble, eased, weeks, next.Weeks));
+    }
+
+    /// <summary>The phase stops being a deload and the change is written where the user sees what the engine adjusted.</summary>
+    private void RecordSkippedDeload(TrainingPlan plan, int phaseSequence, int sessions, DateTimeOffset now)
+    {
+        var phase = plan.Phases.First(p => p.SequenceNumber == phaseSequence);
+        var training = plan.Phases.Where(p => p.PhaseType == "accumulation").OrderBy(p => p.SequenceNumber).ToList();
+        phase.PhaseType = "accumulation";
+        phase.Name = $"Acumulación {training.Count + 1}";
+        phase.Objective = training.FirstOrDefault()?.Objective ?? phase.Objective;
+        db.PlanAdaptations.Add(new PlanAdaptation
+        {
+            Id = Guid.NewGuid(), PlanId = plan.Id, Kind = "deload_skipped", ExerciseIds = [], SessionsChanged = sessions,
+            Explanation = DeloadNeed.SkippedExplanation, AppliedAt = now, EvidenceAt = now
+        });
     }
 
     private sealed record BlockBuild(MesocycleGeneration Generation, GenerationTrace? Trace, IReadOnlyList<LongitudinalDecision> Decisions);

@@ -311,6 +311,8 @@ internal static class EnglishCatalog
          "The volume of {0} stays ({1} weekly sets): one more set was due as a trial, but it does not fit the time or limits of your sessions."),
         ("La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.",
          "The load written down is far above the previous one: it is not used as a reference until you repeat it. If it was a mistake, correct it."),
+        ("Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.",
+         "The deload week is left out: in the previous block you completed the work with no fatigue, pain or discomfort and performance held. The next deload stays where it was."),
         ("El volumen no sube por una mejora de rendimiento.",
          "Volume does not go up because performance improves."),
         ("El plan no tiene días fijos.",

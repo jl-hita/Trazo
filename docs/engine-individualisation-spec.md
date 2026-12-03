@@ -87,7 +87,7 @@ below is a product heuristic.**
 | Biomechanical metadata (resistance profile, stability, joint and systemic cost) | Not done | A reviewed source per exercise. Add as nullable catalogue fields where null means unknown; never filled by inference |
 | Selection using that metadata and mesocycle-level redundancy | Not done | The metadata above |
 | Repetition, rest and technique review | Not done in this change (0.20.0 and 0.24.0 did part) | Expert review of generated plans |
-| Adaptive block length and deload by indicators | Not done | Today: calendar placement plus reactive deload. Real data on how often the reactive one fires |
+| Adaptive block length and deload by indicators | Partly: an automatic deload can be left out (see `planning-engine.md`, "Deload weeks") | Prolonging, ending or restructuring blocks is not done; the one-week block it creates is too short for a longitudinal verdict, which delays a volume raise |
 | Concurrent training in generation (not just advice) | Not done | Real cardio records; the evidence does not justify a penalty by default |
 | 5 and 6 day plan audit | Done in 0.27.0 | See "Engine 0.27.0" in `planning-engine.md`; strength B days remain thin |
 | Individual repetition-range or per-exercise response | Not done | Long histories; high risk of fitting noise |

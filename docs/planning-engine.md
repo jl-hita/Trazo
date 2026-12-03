@@ -224,6 +224,16 @@ of training weeks is longer than four, the training weeks are spread evenly betw
 last week is never a deload. 12 weeks give training 1-4, deload 5, training 6-8, deload 9, training 10-12. An explicit
 interval (4-8) goes to the engine unchanged. The plan stores 0 in `DeloadEveryTrainingWeeks` for "automatic".
 
+**An automatic deload can be left out** (`DeloadNeed`, decided when its week is reached). Only in a generated hypertrophy plan, with
+automatic placement and no prebuilt programme, with Premium adaptation being what generates the block, and only if all of this holds
+for the block before: at least 3 weeks properly recorded; 90 % of the sets done; no fatigued week, pain, discomfort, or session lost
+to fatigue or illness; no reduction already made by the engine; at most 10 % of the compared lifts falling; and at least 6 answers
+about how the work felt (silence keeps the deload). Never twice in a row: no more than 8 training weeks without one. The week
+becomes a one-week accumulation block, its phase is renamed, and the change is listed as `deload_skipped`. The figures are product
+values. Evidence is thin: a week of complete rest added nothing to growth and cost some strength in one trial (Coleman et al. 2024),
+and deload design otherwise rests on expert consensus (Bell et al. 2023). The engine never moves a deload earlier by this rule; the
+reactive deload of section 6 does that.
+
 ### Create
 
 ```json

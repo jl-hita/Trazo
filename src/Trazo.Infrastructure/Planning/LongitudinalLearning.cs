@@ -58,6 +58,20 @@ public static class LongitudinalLearning
         return new LongitudinalProposal(result.LearnedTargets, decisions);
     }
 
+    /// <summary>The observations of the given periods as they stand now. Read only: nothing is added to the context.</summary>
+    public static async Task<IReadOnlyList<MuscleWeekObservation>> ObserveAsync(
+        TrazoDbContext db, TrainingPlan plan, IReadOnlyList<int> periods, DateTimeOffset now, CancellationToken ct)
+    {
+        var sessions = await db.PlannedSessions.AsNoTracking().Where(s => s.PlanId == plan.Id).ToListAsync(ct);
+        var observed = sessions.Where(s => periods.Contains(s.WeekNumber)).Select(s => s.Id).ToList();
+        var history = await HistoryForAsync(db, plan.UserId, observed, ct);
+        var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == plan.Id)
+            .ToDictionaryAsync(m => m.Id, m => (m.Sequence, m.IsDeload), ct);
+        var stimulus = (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.EffectiveSecondaryMuscles }).ToListAsync(ct))
+            .ToDictionary(e => e.Id, e => (IReadOnlyList<string>)e.EffectiveSecondaryMuscles, StringComparer.OrdinalIgnoreCase);
+        return MuscleWeekObserver.Build(new ObserverInput(plan.UserId, plan.Id, sessions, history, mesocycles, periods, now, null, stimulus));
+    }
+
     /// <summary>
     /// Rebuilds the observations of every period of the user's plans whose logs are newer than what the stored rows were built from, plus
     /// the periods that fell between two trained ones with no workout at all (a skipped week is evidence of irregularity). Rows are

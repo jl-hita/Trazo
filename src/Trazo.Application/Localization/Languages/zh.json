@@ -680,5 +680,6 @@
  "Se añade una serie semanal de {0} (de {1} a {2}) para probar: en los dos últimos bloques el rendimiento no subió, completaste el trabajo sin fatiga ni molestias y respondiste que te parecía poco.": "{0}试着增加一组每周组数（从{1}到{2}）：最近两个训练块表现没有提升，你在没有疲劳和不适的情况下完成了训练，并回答说量偏少。",
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}：{1}前的有氧活动可能让双腿疲劳，建议再等约{2}。",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "{0}的训练量保持不变（每周{1}组）：本应尝试多加一组，但超出了你训练的时间或上限。",
- "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "记录的重量远高于上次：在你重复之前不会作为参考。如果是录入错误，请更正。"
+ "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "记录的重量远高于上次：在你重复之前不会作为参考。如果是录入错误，请更正。",
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "本次省略减载周：上一训练块中你在没有疲劳、疼痛和不适的情况下完成了训练，表现保持稳定。下一次减载保持原计划。"
 }
