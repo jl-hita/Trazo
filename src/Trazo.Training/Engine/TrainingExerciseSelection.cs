@@ -100,6 +100,8 @@ internal static class TrainingExerciseSelection
         return candidate.MinimumExperience == TrainingExperience.Beginner ? TrainingLoadTier.Bodyweight : TrainingLoadTier.Loadable;
     }
 
+    private const int UnloadablePushPenalty = 15;
+
     public static bool IsHeavy(TrainingExerciseCandidate candidate) => LoadTier(candidate) == TrainingLoadTier.Heavy;
 
     /// <summary>The curated priority corrected for this goal and level. Core and accessory exercises keep the catalog value.</summary>
@@ -117,6 +119,12 @@ internal static class TrainingExerciseSelection
             TrainingLoadTier.Loadable => strength ? -6 : 0,
             _ => 0
         };
+
+        // A push done with the body alone (a pike push-up) cannot be loaded like the press it stands for. Pulls and dips need
+        // their bar and are demanding as they are. Without any implement it is still the exercise used.
+        if (!beginner && candidate.MovementPattern is TrainingMovementPattern.VerticalPush or TrainingMovementPattern.HorizontalPush
+            && Tokens(candidate).All(token => token is "step"))
+            score -= UnloadablePushPenalty;
 
         if (strength)
         {
