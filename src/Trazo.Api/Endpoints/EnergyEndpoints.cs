@@ -278,7 +278,7 @@ public static class EnergyEndpoints
         var sessions = await db.PlannedSessions.AsNoTracking().Where(s => sessionIds.Contains(s.Id)).ToListAsync(ct);
         var catalog = await CatalogAsync(db, sessions, ct);
         var activities = await db.CardioActivities.AsNoTracking()
-            .Where(a => a.UserId == userId && a.Date >= start && a.Date <= today.AddDays(1)).ToListAsync(ct);
+            .Where(a => a.UserId == userId && a.Date >= start && a.Date <= today).ToListAsync(ct);
 
         var byId = sessions.ToDictionary(s => s.Id);
         var done = logs
