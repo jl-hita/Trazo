@@ -66,7 +66,7 @@ public static class EnergyEndpoints
     }
 
     private static async Task<IResult> PutBodyAsync(
-        BodyDataRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
+        BodyDataRequest request, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, IUserTimeZone userTimeZone, CancellationToken ct)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var errors = new Dictionary<string, string[]>();
@@ -113,7 +113,7 @@ public static class EnergyEndpoints
         DateOnly? from, DateOnly? to, string? timeZoneId, ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
-        var today = LocalToday(clock, timeZoneId);
+        var today = LocalToday(clock, await userTimeZone.ResolveAsync(userId, ct));
         var start = from ?? today.AddDays(-365);
         var end = to ?? today;
         var body = await BodyAsync(db, userId, clock, ct);
@@ -127,7 +127,7 @@ public static class EnergyEndpoints
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var errors = new Dictionary<string, string[]>();
-        var today = LocalToday(clock, null);
+        var today = LocalToday(clock, await userTimeZone.ResolveAsync(userId, ct));
         var kind = request.Kind?.Trim().ToLowerInvariant();
         var bikeType = kind == "bike" ? request.BikeType?.Trim().ToLowerInvariant() ?? "road" : null;
         var stroke = kind == "swim" ? request.Stroke?.Trim().ToLowerInvariant() ?? "crawl" : null;
@@ -262,7 +262,7 @@ public static class EnergyEndpoints
     }
 
     private static async Task<IResult> SummaryAsync(
-        ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct, int weeks = 8, string? timeZoneId = null)
+        ClaimsPrincipal principal, TrazoDbContext db, TimeProvider clock, CancellationToken ct, IUserTimeZone userTimeZone, int weeks = 8)
     {
         if (User(principal) is not { } userId) return Results.Unauthorized();
         var body = await BodyAsync(db, userId, clock, ct);
