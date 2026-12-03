@@ -24,6 +24,7 @@ public sealed class CardioActivity
     public int Minutes { get; set; }
     public int? DistanceMeters { get; set; }
     public int? AverageWatts { get; set; }
+    public string? BikeType { get; set; }
     /// <summary>"crawl", "breaststroke", "backstroke" or "butterfly".</summary>
     public string? Stroke { get; set; }
     public bool Hard { get; set; }
