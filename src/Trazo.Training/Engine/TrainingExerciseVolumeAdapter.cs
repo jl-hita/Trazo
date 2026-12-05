@@ -86,7 +86,7 @@ public static class TrainingExerciseVolumeAdapter
                 }
 
                 recommendations.Add(new(group.Key, TrainingExerciseVolumeAction.ProposeReduceOneSet,
-                    "En al menos dos de las tres exposiciones recientes se repite una señal específica de fatiga. Se propone revisar una reducción de una serie solo en este ejercicio; requiere aprobación profesional.",
+                    "En al menos dos de las tres exposiciones recientes se repite una señal específica de fatiga. Se propone reducir una serie solo en este ejercicio.",
                     latest.PlannedWorkingSets - 1, recent.Length));
                 continue;
             }
@@ -107,7 +107,7 @@ public static class TrainingExerciseVolumeAdapter
                 latestExposure.OriginalPlannedSets > latestExposure.PlannedWorkingSets)
             {
                 recommendations.Add(new(group.Key, TrainingExerciseVolumeAction.ProposeRestoreOneSet,
-                    "Las tres últimas exposiciones se completaron con el volumen reducido y sin señales de fatiga. Se propone recuperar una serie (sin superar la dosis original); requiere aprobación profesional.",
+                    "Las tres últimas exposiciones se completaron con el volumen reducido y sin señales de fatiga. Se propone recuperar una serie (sin superar la dosis original).",
                     latestExposure.PlannedWorkingSets + 1, recent.Length));
                 continue;
             }

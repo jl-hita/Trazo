@@ -43,7 +43,8 @@ public sealed partial class TrainingPlanService
         var guidance = new SessionGuidance();
         var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.UserId == userId)
             .OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt).Take(LoadReferenceLogs).ToListAsync(ct);
-        guidance.Held = IncreaseGuard.HeldExercises(logs);
+        var pain = await PainStateAsync(userId, ct);
+        guidance.Held = IncreaseGuard.HeldExercises(logs, pain);
 
         var hold = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.HoldProgression);
         var deload = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.Deload);
@@ -53,7 +54,7 @@ public sealed partial class TrainingPlanService
                 .Where(a => (a.Kind == hold || a.Kind == deload) && db.TrainingPlans.Any(p => p.Id == a.PlanId && p.UserId == userId))
                 .Select(a => new { a.EvidenceAt, a.AppliedAt }).ToListAsync(ct))
             .Any(a => (a.EvidenceAt ?? a.AppliedAt) > since);
-        guidance.AllHeld = paused || IncreaseGuard.SessionPain(logs);
+        guidance.AllHeld = paused || IncreaseGuard.SessionPain(logs, pain);
 
         var blocks = sessions.Select(s => s.MesocycleId).Distinct().ToList();
         var deloadBlocks = (await db.TrainingMesocycles.AsNoTracking().Where(m => m.IsDeload && blocks.Contains(m.Id)).Select(m => m.Id).ToListAsync(ct)).ToHashSet();

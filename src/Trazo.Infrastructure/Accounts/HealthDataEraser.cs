@@ -24,6 +24,8 @@ internal static class HealthDataEraser
         // Weight, height, sex and birth year are only kept with this consent.
         db.BodyProfiles.RemoveRange(await db.BodyProfiles.Where(b => b.UserId == userId).ToListAsync(ct));
 
+        db.PainHolds.RemoveRange(await db.PainHolds.Where(h => h.UserId == userId).ToListAsync(ct));
+
         var plans = await db.TrainingPlans.Where(p => p.UserId == userId).ToListAsync(ct);
         foreach (var plan in plans)
         {

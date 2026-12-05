@@ -43,7 +43,7 @@ public static class TrainingAutoAdaptationPolicy
             _ => (TrainingAutoAdaptationKind.None, 0)
         };
         if (kind == TrainingAutoAdaptationKind.None)
-            return new(kind, [], "Esta señal requiere revisión de una persona; no se aplica nada automáticamente.");
+            return new(kind, [], "Con esta señal no se aplica nada automáticamente.");
 
         if (recentlyApplied.Any(item => item.Kind == kind && now - item.AppliedAt < TimeSpan.FromDays(cooldownDays)))
             return new(TrainingAutoAdaptationKind.None, [],

@@ -64,6 +64,7 @@ whole transaction is rolled back). All sessions end with it: refresh tokens are 
 | `device_tokens` (push), `refresh_tokens`, `auth_challenges`, `auth_recovery_codes`, `email_action_tokens` | sessions, 2FA challenges, recovery codes, email links |
 | `subscriptions` | Google Play purchase (including the encrypted purchase token) |
 | `training_plans`, `training_plan_phases`, `training_mesocycles`, `planned_sessions` | profile (limitations, equipment) and the plan |
+| `pain_holds` | what a pain report is holding back and when the person said it was gone (health data: also erased when the consent is withdrawn; in the export as `painHolds`) |
 | `workout_logs`, `workout_set_logs` | logged sessions: loads, repetitions, RIR, recovery, **pain reported, free notes** |
 | `plan_adaptations` | changes the engine made to the plan |
 | `muscle_week_observations` | per muscle and week observations (deleted before the plans; an anonymous copy of the counters is kept, see "Anonymous engine research") |

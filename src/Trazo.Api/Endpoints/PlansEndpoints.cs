@@ -165,6 +165,12 @@ public static class PlansEndpoints
             .Produces<LogResult>().ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status402PaymentRequired)
             .ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status409Conflict);
+        group.MapGet("/pain-holds", PainHoldsAsync).WithName("GetPainHolds")
+            .WithSummary("What a pain report is holding back until the user confirms it is gone: no load, repetition or set goes up meanwhile. A hold without an exercise covers the whole plan.")
+            .Produces<IReadOnlyList<PainHoldView>>();
+        group.MapPost("/pain-holds/{holdId:guid}/resolve", ResolvePainHoldAsync).WithName("ResolvePainHold")
+            .WithSummary("The user confirms that this pain is gone. It lifts that hold only; nothing else is ever lifted without this confirmation, and repeating it is harmless.")
+            .Produces(StatusCodes.Status204NoContent).ProducesProblem(StatusCodes.Status404NotFound);
         group.MapDelete("/current/sessions/{sessionId:guid}/log", UndoLogAsync).WithName("UndoPlanSessionLog")
             .WithSummary("Deletes the last registered workout so it can be recorded again, and takes back the changes it made to pending sessions. Only before another workout is registered or the next block is generated. Repeating the call is harmless.")
             .Produces<SessionView>()
@@ -476,6 +482,16 @@ public static class PlansEndpoints
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         var result = await plans.UndoLogAsync(userId, sessionId, ct);
         return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
+
+    private static async Task<IResult> PainHoldsAsync(ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct) =>
+        UserId(principal) is { } userId ? Results.Ok(await plans.GetPainHoldsAsync(userId, ct)) : Results.Unauthorized();
+
+    private static async Task<IResult> ResolvePainHoldAsync(
+        Guid holdId, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        return await plans.ResolvePainHoldAsync(userId, holdId, ct) ? Results.NoContent() : Results.NotFound();
     }
 
     private static async Task<IResult> AlternativesAsync(

@@ -49,21 +49,36 @@ public static class LimitationRules
         return alternative ? presses.Where(Fixed).Select(c => c.ExerciseId).ToArray() : [];
     }
 
-    /// <summary>With a shoulder limitation no press is prescribed heavier than this range, whatever the goal.</summary>
+    /// <summary>
+    /// With a shoulder limitation no press is prescribed heavier than this range, nor closer to failure than
+    /// <see cref="ShoulderPressMinimumReserve"/>, whatever the goal or the week of the block.
+    /// </summary>
     public const int ShoulderPressMinimumRepetitions = 6;
     public const int ShoulderPressMaximumRepetitions = 10;
+    public const decimal ShoulderPressMinimumReserve = 2m;
 
     public static IReadOnlyList<TrainingExercisePrescription> ProtectPresses(
         IReadOnlyList<TrainingExercisePrescription> exercises, IEnumerable<string> limitations, IReadOnlySet<string> pressIds) =>
-        !ProtectsPresses(limitations) ? exercises : exercises.Select(e =>
-            !pressIds.Contains(e.ExerciseId) || e.MinRepetitions >= ShoulderPressMinimumRepetitions ? e : e with
-            {
-                MinRepetitions = ShoulderPressMinimumRepetitions,
-                MaxRepetitions = Math.Max(ShoulderPressMaximumRepetitions, e.MaxRepetitions),
-                TargetRepetitionsInReserve = Math.Max(2m, e.TargetRepetitionsInReserve ?? 2m),
-                // The load was estimated for the heavier range: it is found again.
-                TargetLoadKg = null, LoadBasis = null
-            }).ToArray();
+        !ProtectsPresses(limitations) ? exercises : exercises.Select(e => !pressIds.Contains(e.ExerciseId) ? e : Protect(e)).ToArray();
+
+    /// <summary>The range and the reserve are checked apart: a range that is already moderate still needs its reserve.</summary>
+    private static TrainingExercisePrescription Protect(TrainingExercisePrescription e)
+    {
+        var heavy = e.MinRepetitions < ShoulderPressMinimumRepetitions;
+        var close = e.TargetRepetitionsInReserve is not { } reserve || reserve < ShoulderPressMinimumReserve;
+        // A technique has its own reserve for the segments it adds: it stays, at the protected reserve.
+        var closeTechnique = e.Technique is { TargetRir: var own } && own < ShoulderPressMinimumReserve;
+        if (!heavy && !close && !closeTechnique) return e;
+        if (close) e = e with { TargetRepetitionsInReserve = ShoulderPressMinimumReserve };
+        if (closeTechnique) e = e with { Technique = e.Technique! with { TargetRir = ShoulderPressMinimumReserve } };
+        return !heavy ? e : e with
+        {
+            MinRepetitions = ShoulderPressMinimumRepetitions,
+            MaxRepetitions = Math.Max(ShoulderPressMaximumRepetitions, e.MaxRepetitions),
+            // The load was estimated for the heavier range: it is found again.
+            TargetLoadKg = null, LoadBasis = null
+        };
+    }
 
     /// <summary>Whether the limitations ask for the presses to be protected.</summary>
     public static bool ProtectsPresses(IEnumerable<string> limitations) => limitations.Select(Canonical).Contains(Shoulder);
@@ -86,21 +101,34 @@ public static class LimitationRules
     public static string ProtectStored(string json, IEnumerable<string> limitations, IReadOnlySet<string> pressIds)
     {
         var stored = PrescriptionJson.Read(json);
-        var changed = ProtectPresses(stored, limitations, pressIds).Where((e, i) => !ReferenceEquals(e, stored[i]))
-            .ToDictionary(e => e.ExerciseId, StringComparer.OrdinalIgnoreCase);
+        var changed = ProtectPresses(stored, limitations, pressIds).Select((e, i) => (Now: e, Was: stored[i]))
+            .Where(x => !ReferenceEquals(x.Now, x.Was)).ToDictionary(x => x.Now.ExerciseId, StringComparer.OrdinalIgnoreCase);
         if (changed.Count == 0) return json;
         var root = JsonNode.Parse(json)!.AsObject();
         foreach (var item in root["exercises"]!.AsArray().OfType<JsonObject>())
         {
-            if (!changed.TryGetValue((string)item["exerciseId"]!, out var e)) continue;
-            item["minRepetitions"] = e.MinRepetitions;
-            item["maxRepetitions"] = e.MaxRepetitions;
-            item["targetRepetitionsInReserve"] = e.TargetRepetitionsInReserve;
-            item.Remove("targetLoadKg");
-            item.Remove("loadBasis");
+            if (!changed.TryGetValue((string)item["exerciseId"]!, out var x)) continue;
+            var (e, was) = x;
+            var written = new HashSet<string>();
+            void Write(string field, JsonNode? value)
+            {
+                item[field] = value;
+                written.Add(field);
+            }
+            if (e.MinRepetitions != was.MinRepetitions || e.MaxRepetitions != was.MaxRepetitions)
+            {
+                Write("minRepetitions", e.MinRepetitions);
+                Write("maxRepetitions", e.MaxRepetitions);
+                item.Remove("targetLoadKg");
+                item.Remove("loadBasis");
+            }
+            if (e.TargetRepetitionsInReserve != was.TargetRepetitionsInReserve)
+                Write("targetRepetitionsInReserve", e.TargetRepetitionsInReserve);
+            // Only the reserve of the technique is written: the rest of it, and the user's mark on it, stay.
+            if (e.Technique?.TargetRir != was.Technique?.TargetRir && item["technique"] is JsonObject technique)
+                technique["targetRir"] = e.Technique!.TargetRir;
             if (item[UserAdjustments.FixedMark] is not JsonArray marks) continue;
-            var kept = marks.Select(m => (string)m!)
-                .Where(m => m is not ("minRepetitions" or "maxRepetitions" or "targetRepetitionsInReserve")).ToArray();
+            var kept = marks.Select(m => (string)m!).Where(m => !written.Contains(m)).ToArray();
             item.Remove(UserAdjustments.FixedMark);
             if (kept.Length > 0) item[UserAdjustments.FixedMark] = new JsonArray(kept.Select(m => (JsonNode?)JsonValue.Create(m)).ToArray());
         }

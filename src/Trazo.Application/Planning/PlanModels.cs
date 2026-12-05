@@ -370,3 +370,6 @@ public sealed record FrequencyProposalView(
 /// <summary>Where the user's real pace stands (Insufficient, OnTrack, Transient, PersistentReduction, PersistentReturn), the pending proposal if any, and the history.</summary>
 public sealed record FrequencyOverviewView(
     string Pattern, string Message, FrequencyProposalView? Pending, IReadOnlyList<FrequencyProposalView> History, bool CanRevert);
+
+/// <summary>Something pain holds back until the person says it is gone. Without an exercise it is the whole plan.</summary>
+public sealed record PainHoldView(Guid Id, string? ExerciseId, string? ExerciseName, DateTimeOffset Since);
