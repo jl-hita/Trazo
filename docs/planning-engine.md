@@ -1191,7 +1191,7 @@ Hypertrophy and general fitness: before an exercise takes a fifth set, one of th
 its own primary muscles are still under their weekly target. The weekly targets, ceilings and the order compound before accessory are unchanged. Blocks already
 generated do not change.
 
-Measured on 360 hypertrophy profiles (intermediate and advanced, 2-4 days, 40-90 minutes, full gym and dumbbells-bench-bar,
+Measured on 180 hypertrophy profiles (intermediate and advanced, 2-4 days, 40-90 minutes, full gym and dumbbells-bench-bar,
 three seeds), week 3:
 
 | | 0.28.0 | 0.29.0 |
