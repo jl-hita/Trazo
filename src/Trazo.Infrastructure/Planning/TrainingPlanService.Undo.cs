@@ -52,6 +52,13 @@ public sealed partial class TrainingPlanService
                 left.RemoveAt(index);
             }
         }
+        // What comes back may be older than a limitation, or than a fix of its protection: it holds all the same.
+        if (LimitationRules.ProtectsPresses(plan.Limitations) && touched.Count > 0)
+        {
+            var presses = LimitationRules.PressIds((await LoadCandidatesAsync(ct)).Candidates);
+            foreach (var pending in touched)
+                pending.PrescriptionJson = LimitationRules.ProtectStored(pending.PrescriptionJson, plan.Limitations, presses);
+        }
         db.PlanAdaptations.RemoveRange(rows);
         db.WorkoutLogs.Remove(workout);
         session.Status = PlannedSessionStatus.Planned;

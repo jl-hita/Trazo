@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Trazo.Infrastructure.Persistence;
+using Trazo.Infrastructure.Planning;
 using Trazo.Infrastructure.Seeding;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
@@ -26,6 +27,12 @@ public static class DatabaseInitialization
         await seeder.SeedAsync();
         await LogSeedDifferencesAsync(scope.ServiceProvider);
         await scope.ServiceProvider.GetRequiredService<ExerciseImageSeeder>().SeedAsync();
+
+        // After the seed, so the catalog says which exercises are presses.
+        var repaired = await ShoulderPressRepair.RunAsync(db);
+        if (repaired > 0)
+            scope.ServiceProvider.GetRequiredService<ILogger<ExerciseSeedReportService>>()
+                .LogWarning("Shoulder press protection applied to {Sessions} pending sessions stored without it.", repaired);
 
         // Export the effective database catalog (including administrator edits), not just seed files.
         await scope.ServiceProvider.GetRequiredService<ExerciseCatalogArtifactExporter>().GenerateAsync();
