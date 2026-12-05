@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Den automatiske progresjonen er på pause til du bekrefter at det ikke lenger gjør vondt.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Ingen sett gis tilbake fordi det finnes uavklart smerte.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Ingen sett legges til ut fra muskeltilbakemeldinger fordi det finnes uavklart smerte.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Det var smerte sist, og du har bekreftet at den er borte: den økten teller ikke for mer belastning. Registrer en vanlig økt først."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Det var smerte sist, og du har bekreftet at den er borte: den økten teller ikke for mer belastning. Registrer en vanlig økt først.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Volumet for {0} beholdes ({1} sett i uken): det finnes en smerte du ikke har bekreftet er borte, og det ekstra settet ville belaste den."
 }

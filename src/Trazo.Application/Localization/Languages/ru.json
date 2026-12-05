@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Автоматическая прогрессия приостановлена, пока вы не подтвердите, что боли больше нет.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Подход не возвращается, потому что боль не устранена.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "По отзывам о мышцах подход не добавляется, потому что боль не устранена.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "В прошлый раз была боль, и вы подтвердили, что она прошла: та тренировка не даёт повода увеличить вес. Сначала запишите обычную тренировку."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "В прошлый раз была боль, и вы подтвердили, что она прошла: та тренировка не даёт повода увеличить вес. Сначала запишите обычную тренировку.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Объём для {0} не меняется ({1} подходов в неделю): есть боль, исчезновение которой вы не подтвердили, и лишний подход нагрузил бы это место."
 }

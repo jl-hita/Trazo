@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Автоматската прогресија останува паузирана додека не потврдиш дека веќе не боли.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Не се враќа ниту една серија бидејќи има нерешена болка.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Не се додава серија од повратните информации за мускулите бидејќи има нерешена болка.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Минатиот пат имаше болка и потврди дека поминала: тој тренинг не се брои за зголемување на товарот. Прво запиши нормален тренинг."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Минатиот пат имаше болка и потврди дека поминала: тој тренинг не се брои за зголемување на товарот. Прво запиши нормален тренинг.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Обемот за {0} останува ист ({1} серии неделно): постои болка за која не си потврдил дека поминала и дополнителната серија би ја оптоварила."
 }

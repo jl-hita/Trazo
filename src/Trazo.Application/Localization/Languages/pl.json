@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Automatyczna progresja pozostaje wstrzymana, dopóki nie potwierdzisz, że już nie boli.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Żadna seria nie wraca, ponieważ ból nie został rozwiązany.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Na podstawie informacji o mięśniach nie dodaje się serii, ponieważ ból nie został rozwiązany.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Ostatnio był ból i potwierdzono, że ustąpił: tamten trening nie liczy się do zwiększenia obciążenia. Najpierw zapisz normalny trening."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Ostatnio był ból i potwierdzono, że ustąpił: tamten trening nie liczy się do zwiększenia obciążenia. Najpierw zapisz normalny trening.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Objętość dla {0} bez zmian ({1} serii tygodniowo): jest ból, którego ustąpienia nie potwierdzono, a dodatkowa seria by go obciążyła."
 }

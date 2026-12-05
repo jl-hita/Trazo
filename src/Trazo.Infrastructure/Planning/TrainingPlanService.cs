@@ -2949,6 +2949,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             profile, plan.Seed, slot, candidates.Candidates, previousIds, continuesPreviousBlock: continues,
             loadReferences: loadReferences.References, rotationPosition: rotationPosition, learnedTargets: targets,
             techniques: techniques, density: density);
+        learning = WithoutRaisesUnderPain(learning, await PainStateAsync(plan.UserId, ct), Generate);
         learning = WithoutUndeliveredRaises(learning, Generate);
         var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, Generate);
         if (!generation.Succeeded) return new(generation, null, []);
@@ -2958,6 +2959,28 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             profile, plan.Seed, slot, candidates.Candidates, generation, rotationPosition, continues, previousIds, loadReferences, usedTargets,
             clock.GetUtcNow(), techniques, await ShadowCarryAsync(plan, slot, profile, ct), density);
         return new(generation, trace, usedTargets is null ? [] : learning.Decisions);
+    }
+
+    /// <summary>A raise an open pain hold does not allow is recorded as a hold, with its reason (see <see cref="PainSafeRaises"/>).</summary>
+    private static LongitudinalProposal WithoutRaisesUnderPain(
+        LongitudinalProposal learning, PainState pain, Func<IReadOnlyDictionary<TrainingMuscleGroup, decimal>, MesocycleGeneration> generate)
+    {
+        var blocked = PainSafeRaises.Blocked(learning.LearnedTargets, learning.Raises, pain.SessionOpen, pain.OpenExercises, generate);
+        if (blocked.Count == 0) return learning;
+        var targets = learning.LearnedTargets.ToDictionary(p => p.Key, p => p.Value);
+        foreach (var raise in learning.Raises.Where(r => blocked.Contains(r.Muscle)))
+        {
+            if (raise.Previous == raise.Baseline) targets.Remove(raise.Muscle);
+            else targets[raise.Muscle] = raise.Previous;
+            var decision = learning.Decisions.FirstOrDefault(d => d.Action is "increase" or "restore" && d.Muscle == raise.Muscle.ToString());
+            if (decision is null) continue;
+            decision.Action = "hold";
+            decision.ProposedSets = decision.PreviousSets;
+            decision.Reason = string.Format(System.Globalization.CultureInfo.InvariantCulture, PainSafeRaises.HeldReason,
+                MuscleNames.Es(decision.Muscle), decision.PreviousSets.ToString("0", System.Globalization.CultureInfo.InvariantCulture));
+        }
+        // What is left to check for delivery is what still goes up.
+        return learning with { LearnedTargets = targets, Raises = learning.Raises.Where(r => !blocked.Contains(r.Muscle)).ToList() };
     }
 
     /// <summary>A raise that would not add any work to the block is recorded as a hold, with its reason (see <see cref="VolumeDelivery"/>).</summary>

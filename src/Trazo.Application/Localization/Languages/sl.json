@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Samodejno stopnjevanje ostane ustavljeno, dokler ne potrdiš, da ne boli več.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Nobena serija se ne vrne, ker je bolečina še nerešena.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Na podlagi odzivov o mišicah se ne doda nobena serija, ker je bolečina še nerešena.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Zadnjič je bila prisotna bolečina in potrdil si, da je minila: ta vadba ne šteje za večjo obremenitev. Najprej zabeleži običajno vadbo."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Zadnjič je bila prisotna bolečina in potrdil si, da je minila: ta vadba ne šteje za večjo obremenitev. Najprej zabeleži običajno vadbo.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Obseg za {0} ostane enak ({1} serij na teden): obstaja bolečina, za katero nisi potrdil, da je minila, in dodatna serija bi jo obremenila."
 }

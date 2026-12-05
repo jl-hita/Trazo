@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Den automatiska progressionen är pausad tills du bekräftar att det inte längre gör ont.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Inget set ges tillbaka eftersom det finns olöst smärta.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Inget set läggs till utifrån muskelåterkoppling eftersom det finns olöst smärta.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Det fanns smärta förra gången och du har bekräftat att den är borta: det passet räknas inte för ökad belastning. Registrera ett vanligt pass först."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Det fanns smärta förra gången och du har bekräftat att den är borta: det passet räknas inte för ökad belastning. Registrera ett vanligt pass först.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Volymen för {0} behålls ({1} set i veckan): det finns en smärta som du inte har bekräftat är borta, och det extra setet skulle belasta den."
 }

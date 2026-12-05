@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Artık ağrımadığını onaylayana kadar otomatik ilerleme duraklatılmış kalır.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Çözülmemiş ağrı olduğu için hiçbir set geri verilmez.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Çözülmemiş ağrı olduğu için kas geri bildirimine göre set eklenmez.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Geçen sefer ağrı vardı ve geçtiğini onayladın: o seans yükü artırmak için sayılmaz. Önce normal bir seans kaydet."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Geçen sefer ağrı vardı ve geçtiğini onayladın: o seans yükü artırmak için sayılmaz. Önce normal bir seans kaydet.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "{0} hacmi aynı kalıyor (haftada {1} set): geçtiğini onaylamadığın bir ağrı var ve fazladan set onu yükler."
 }

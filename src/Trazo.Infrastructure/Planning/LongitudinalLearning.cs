@@ -11,6 +11,12 @@ namespace Trazo.Infrastructure.Planning;
 public sealed record LongitudinalProposal(
     IReadOnlyDictionary<TrainingMuscleGroup, decimal> LearnedTargets, IReadOnlyList<LongitudinalDecision> Decisions)
 {
+    /// <summary>
+    /// Every target that goes up in this block (a set more or a set given back), also when its decision was stored by an earlier
+    /// generation of the same block.
+    /// </summary>
+    public IReadOnlyList<(TrainingMuscleGroup Muscle, decimal Previous, decimal Baseline)> Raises { get; init; } = [];
+
     public static readonly LongitudinalProposal None = new(new Dictionary<TrainingMuscleGroup, decimal>(), []);
 }
 
@@ -55,7 +61,11 @@ public static class LongitudinalLearning
                 SignalsJson = decision.SignalsJson, Reason = Truncate(decision.Reason, 600), PolicyVersion = LongitudinalPolicy.Version, CreatedAt = now
             });
         }
-        return new LongitudinalProposal(result.LearnedTargets, decisions);
+        return new LongitudinalProposal(result.LearnedTargets, decisions)
+        {
+            Raises = result.Decisions.Where(d => d.Action is VolumeAction.Increase or VolumeAction.Restore)
+                .Select(d => (Enum.Parse<TrainingMuscleGroup>(d.Muscle), d.PreviousSets, d.BaselineSets)).ToList()
+        };
     }
 
     /// <summary>The observations of the given periods as they stand now. Read only: nothing is added to the context.</summary>
