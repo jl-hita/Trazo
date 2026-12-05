@@ -84,8 +84,9 @@ One change: `dumbbell-shoulder-press` 75 → 85.
   hypertrophy studies, abstract only; none specific to shoulder presses). EMG differences between implements say nothing about growth.
 - The catalog already ranks the dumbbell bench press with the barbell and Smith presses (96). 75 put the dumbbell overhead press
   with secondary options, with no recorded reason.
-- It stays under the machine (96) as a default, not as a lesser stimulus: the machine is easier to learn and to load in small
-  steps. The value is a tier, not a measurement; anything from 76 to 95 selects the same.
+- 85 and not 96 is a tier, not a measurement. It does **not** keep the machine as the default: within 20 points the generator
+  rotates by the plan seed, so in hypertrophy and general fitness about half of the gym plans now open with, or only have, the
+  dumbbell press (100 of 200 seeds), beginners included. Anything from 76 to 95 selects the same.
 - 96 was rejected: it replaced the barbell press in strength plans and dropped the second variant in dumbbell plans.
 - The barbell presses stay: their trunk and lower back demand and the rack are a reason not to be a default, and no evidence says
   more. For a coach to review.

@@ -5,8 +5,8 @@ using Xunit;
 namespace Trazo.UnitTests.Planning;
 
 /// <summary>
-/// The vertical presses of the shipped catalog (docs/exercise-catalog-audit.md): the machine stays the default, dumbbells are a
-/// full alternative, and nothing else about a week changes for it.
+/// The vertical presses of the shipped catalog (docs/exercise-catalog-audit.md): in hypertrophy the machine and dumbbells are
+/// alternatives the plan seed rotates between; strength keeps the barbell.
 /// </summary>
 public sealed class VerticalPressPriorityTests
 {
@@ -47,6 +47,14 @@ public sealed class VerticalPressPriorityTests
         Assert.All(Presses(null, TrainingGoal.Strength, TrainingExperience.Intermediate, seed), id => Assert.Equal("ohp", id));
         Assert.All(Presses(["barbell", "squat-rack", "bench", "dumbbell"], TrainingGoal.Strength, TrainingExperience.Intermediate, seed),
             id => Assert.Equal("ohp", id));
+    }
+
+    [Fact]
+    public void EitherOfTheTwoCanOpenAGymHypertrophyPlan()
+    {
+        var first = Enumerable.Range(1, 8).Select(seed => Presses(null, TrainingGoal.Hypertrophy, TrainingExperience.Intermediate, seed)[0]).ToHashSet();
+
+        Assert.Equal(["dumbbell-shoulder-press", "machine-shoulder-press"], first.Order(StringComparer.Ordinal));
     }
 
     [Fact]
