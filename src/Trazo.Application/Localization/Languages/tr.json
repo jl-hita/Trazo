@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Ağrı bildirildiği için ne yük ne de tekrar artırılır.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Artık ağrımadığını onaylayana kadar otomatik ilerleme duraklatılmış kalır.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Çözülmemiş ağrı olduğu için hiçbir set geri verilmez.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Çözülmemiş ağrı olduğu için kas geri bildirimine göre set eklenmez."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Çözülmemiş ağrı olduğu için kas geri bildirimine göre set eklenmez.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Geçen sefer ağrı vardı ve geçtiğini onayladın: o seans yükü artırmak için sayılmaz. Önce normal bir seans kaydet."
 }

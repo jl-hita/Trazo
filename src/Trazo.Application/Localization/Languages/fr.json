@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Ni la charge ni les répétitions n'augmentent car une douleur a été déclarée.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "La progression automatique reste suspendue jusqu'à ce que tu confirmes que ça ne fait plus mal.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Aucune série n'est rendue car une douleur n'est pas résolue.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Aucune série n'est ajoutée d'après les retours musculaires car une douleur n'est pas résolue."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Aucune série n'est ajoutée d'après les retours musculaires car une douleur n'est pas résolue.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Il y a eu une douleur la dernière fois et tu as confirmé qu'elle a disparu : cette séance ne compte pas pour augmenter la charge. Enregistre d'abord une séance normale."
 }

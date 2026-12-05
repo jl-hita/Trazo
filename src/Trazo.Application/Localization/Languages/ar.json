@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "لا يزيد الحمل ولا التكرارات لأنه تم الإبلاغ عن ألم.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "يبقى التدرج التلقائي متوقفًا حتى تؤكد أن الألم زال.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "لا تُستعاد أي مجموعة لوجود ألم لم يُحسم بعد.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "لا تُضاف أي مجموعة بناءً على ملاحظاتك العضلية لوجود ألم لم يُحسم بعد."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "لا تُضاف أي مجموعة بناءً على ملاحظاتك العضلية لوجود ألم لم يُحسم بعد.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "كان هناك ألم في المرة الأخيرة وقد أكدت أنه زال: تلك الحصة لا تُحتسب لزيادة الحمل. سجّل حصة عادية أولًا."
 }

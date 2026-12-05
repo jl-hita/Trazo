@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Kuormaa tai toistoja ei lisätä, koska kipua on ilmoitettu.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Automaattinen eteneminen on tauolla, kunnes vahvistat, ettei enää satu.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Sarjaa ei palauteta, koska kipu on vielä selvittämättä.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Lihaspalautteen perusteella ei lisätä sarjaa, koska kipu on vielä selvittämättä."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Lihaspalautteen perusteella ei lisätä sarjaa, koska kipu on vielä selvittämättä.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Viime kerralla oli kipua, ja olet vahvistanut sen menneen ohi: sitä harjoitusta ei lasketa kuorman lisäämiseen. Kirjaa ensin tavallinen harjoitus."
 }

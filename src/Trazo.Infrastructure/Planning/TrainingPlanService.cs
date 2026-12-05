@@ -2664,7 +2664,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             .ToListAsync(ct);
         foreach (var byExercise in rows.Where(r => r.WeightKg is > 0).GroupBy(r => r.ExerciseId))
             guidance.Lifted[byExercise.Key] = byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).First().Max(r => r.WeightKg!.Value);
-        // A set done with pain is never what a load is proposed from.
+        // A set done with pain is never what a load is proposed from, and an exercise done with pain (told on the session or on
+        // the exercise, also once confirmed as gone) never earns more load: only a normal session afterwards does.
+        var painful = await PainfulExposuresAsync(userId, ct);
+        var newest = rows.GroupBy(r => r.ExerciseId)
+            .ToDictionary(g => g.Key, g => g.OrderByDescending(r => r.LoggedAt).First().Id, StringComparer.Ordinal);
         rows = rows.Where(r => !r.PainReported).ToList();
 
         // The range each of those workouts was asked for, read from the prescription of the session it was done in.
@@ -2686,6 +2690,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var latest = history[0];
             var sets = latest.OrderBy(r => r.SetNumber).ToList();
             var heaviest = sets.Max(r => r.WeightKg);
+            var clean = history.Where(g => !painful(g.Key, key.ExerciseId)).ToList();
+            var painLast = painful(newest[key.ExerciseId], key.ExerciseId) || painful(latest.Key, key.ExerciseId);
             decimal? suggested = null;
             string? basis = null;
             int? usedSessions = null;
@@ -2705,6 +2711,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 suggested = heaviest;
                 basis = "repeat";
             }
+            else if (heaviest is > 0 && painLast)
+            {
+                // Nothing goes up after pain: the lighter of what was done then and in the last normal session.
+                suggested = clean.FirstOrDefault()?.Max(r => r.WeightKg) is { } normal ? Math.Min(normal, heaviest.Value) : heaviest;
+                basis = "repeat";
+            }
             else if (heaviest is > 0 && history.Skip(1).FirstOrDefault()?.Max(r => r.WeightKg) is { } before
                      && LoadJump.IsUnconfirmed(heaviest.Value, before))
             {
@@ -2720,7 +2732,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 // by the progression itself, which then writes it as the target.
                 var step = TrainingLoadEstimator.IncrementFor(heaviest.Value);
                 var atTop = premium && step <= heaviest.Value * TrainingExerciseProgressionEngine.DefaultMaximumLoadIncreasePercent / 100m && TopOfRangeConfirmed(
-                    history.Select(g => g.Select(r => (r.WeightKg, r.Repetitions, r.Rir)).ToList()).ToList(),
+                    // A session with pain in between breaks the run of sessions that earn the step.
+                    history.TakeWhile(g => !painful(g.Key, key.ExerciseId))
+                        .Select(g => g.Select(r => (r.WeightKg, r.Repetitions, r.Rir)).ToList()).ToList(),
                     heaviest.Value, key.Max, key.Rir);
                 suggested = atTop ? heaviest + step : heaviest;
                 basis = atTop ? "increase" : "repeat";
@@ -2728,7 +2742,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 // latest) instead of repeating the last one: a bad day does not drag the load down nor a good one push it up. Premium, like every automatic load.
                 if (premium && !atTop)
                 {
-                    var recent = StaleHistory.SinceLastBreak(history.AsEnumerable().Reverse().ToList(), g => g.First().LoggedAt)
+                    var recent = StaleHistory.SinceLastBreak(clean.AsEnumerable().Reverse().ToList(), g => g.First().LoggedAt)
                         .Reverse().Take(LoadEstimationSessions).ToList();
                     if (LoadEstimation.Estimate(
                             recent.Select(g => g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0)
@@ -2745,6 +2759,16 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 sets[0].PerformedOn,
                 sets.Select(r => new LastSetView(r.SetNumber, r.WeightKg, r.Repetitions, r.Rir)).ToList(), suggested, basis, usedSessions);
         }
+    }
+
+    /// <summary>Whether a workout of this user was done with pain for an exercise: on the exercise, its sets or the whole session.</summary>
+    private async Task<Func<Guid, string, bool>> PainfulExposuresAsync(Guid userId, CancellationToken ct)
+    {
+        var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.UserId == userId
+            && (l.PainReported || l.ExerciseFeedbackJson != null || l.Sets.Any(s => s.PainReported || s.SkippedReason == "pain"))).ToListAsync(ct);
+        var sessions = logs.Where(l => l.PainReported).Select(l => l.Id).ToHashSet();
+        var exercises = logs.ToDictionary(l => l.Id, PainState.PainfulExercises);
+        return (log, exercise) => sessions.Contains(log) || (exercises.TryGetValue(log, out var hurt) && hurt.Contains(exercise));
     }
 
     private sealed record StoredAnswer(string? ExerciseId, string? Stimulus, string? Discomfort, string? PreFatigue, bool? Pain);
@@ -3137,7 +3161,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 var late = (exposure.Log.LoggedAt - exposure.Log.PerformedAt).TotalDays > Trazo.Application.Planning.Longitudinal.LongitudinalPolicy.LateRegistrationDays;
                 if (late || deloadSessions.Contains(exposure.Log.PlannedSessionId)) continue;
                 // A pain the person has since closed no longer holds, but what was done with it is still not a reference.
-                if (exposure.Log.PainReported || exposure.Sets.Any(IncreaseGuard.HasPain)) continue;
+                if (exposure.Log.PainReported || PainState.PainfulExercises(exposure.Log).Contains(exercise.Key)) continue;
                 // Exposures come newest first: from the first stale one on, there is no reference and the user finds the load again.
                 if (StaleHistory.IsStale(exposure.Log.PerformedAt, clock.GetUtcNow())) break;
                 var done = exposure.Sets.Main().Where(s => s.Completed && s.WeightKg is > 0 && s.Repetitions is > 0).ToList();
@@ -3242,7 +3266,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             SessionRecovery.ForExercise(log.Recovery, answers, exercise.PrimaryMuscleGroups.Select(m => m.ToString()).ToList()),
             originalSets.TryGetValue(id, out var dose) ? dose : null, mesocycleId,
             TrainingLoadModes.Parse(LoadModeOf(id)),
-            IncreaseGuard.ToldStrong(log.ExerciseFeedbackJson).Contains(id) || (counts && IncreaseGuard.ToldPain(log.ExerciseFeedbackJson).Contains(id)));
+            IncreaseGuard.ToldStrong(log.ExerciseFeedbackJson).Contains(id) || (counts && IncreaseGuard.ToldPain(log.ExerciseFeedbackJson).Contains(id)),
+            ClosedPain: closed);
     }
 
     /// <summary>See <see cref="ExerciseTolerance"/>: only what the user reported about discomfort and pain.</summary>

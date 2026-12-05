@@ -25,7 +25,9 @@ public sealed record ExerciseExposureRecord(
     /// <summary>What the weight of a set means for this exercise.</summary>
     TrainingLoadMode LoadMode = TrainingLoadMode.External,
     /// <summary>The user answered that the exercise gave a strong discomfort: no automatic increase follows from it.</summary>
-    bool StrongDiscomfort = false);
+    bool StrongDiscomfort = false,
+    /// <summary>Done with a pain since confirmed as gone: no signal any more, and no basis for an increase either.</summary>
+    bool ClosedPain = false);
 
 public sealed record SessionRecord(
     DateTimeOffset At, WorkoutOutcome Outcome, string Reason, string Recovery, bool Pain, decimal? Rpe, decimal? CompletionRatio);
@@ -200,6 +202,9 @@ public static class AdaptationPlanner
             or nameof(TrainingExerciseProgressionAction.ReduceLoad) ? advice : null;
     }
 
+    public const string ClosedPainExplanation =
+        "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.";
+
     private static ExerciseAdvice AdviseExercise(IReadOnlyList<ExerciseExposureRecord> history, bool holdActive, bool painPending)
     {
         // Exposures from before a long break are not evidence of what the user can do now.
@@ -224,7 +229,11 @@ public static class AdaptationPlanner
             {
                 Explanation = "No se incrementa la carga ni las repeticiones porque se ha declarado dolor. La progresión automática queda en pausa hasta que confirmes que ya no duele."
             };
-        var painNow = HasPain(latest);
+        // Say why, instead of the engine's general words for a session that does not count (those speak of a deload).
+        if (latest.ClosedPain && result.Action == TrainingExerciseProgressionAction.HoldAndReview && !history.TakeLast(3).Any(HasPain))
+            result = result with { Explanation = ClosedPainExplanation };
+        // The load of a session done with pain is not carried on as a target either.
+        var painNow = HasPain(latest) || latest.ClosedPain;
         var earlier = history.Count > 1 ? WorkingLoad(history[^2]) : null;
         if (!painNow && lastLoad is { } now && earlier is { } before && history[^2].MinRepetitions == latest.MinRepetitions
             && LoadJump.IsUnconfirmed(now, before))

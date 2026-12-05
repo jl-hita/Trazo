@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "由于报告了疼痛，重量和次数都不会增加。",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "在你确认不再疼痛之前，自动递进保持暂停。",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "由于仍有未解决的疼痛，不恢复任何组数。",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "由于仍有未解决的疼痛，不会根据肌肉反馈增加组数。"
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "由于仍有未解决的疼痛，不会根据肌肉反馈增加组数。",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "上次训练时有疼痛，你已确认它消失：那次训练不能作为增加重量的依据。请先记录一次正常训练。"
 }

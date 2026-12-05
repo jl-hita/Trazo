@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Ez dira ez karga ez errepikapenak handitzen, mina adierazi delako.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Aurrerapen automatikoa geldituta dago jada minik ematen ez duela baieztatu arte.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Ez da serierik berreskuratzen, konpondu gabeko mina dagoelako.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Ez da serierik gehitzen muskuluei buruzko erantzunengatik, konpondu gabeko mina dagoelako."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Ez da serierik gehitzen muskuluei buruzko erantzunengatik, konpondu gabeko mina dagoelako.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Azken aldian mina egon zen eta desagertu dela baieztatu duzu: saio hori ez da kontuan hartzen karga igotzeko. Erregistratu lehenik saio normal bat."
 }

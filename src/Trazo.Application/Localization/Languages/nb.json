@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Verken belastning eller repetisjoner økes fordi det er meldt smerte.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Den automatiske progresjonen er på pause til du bekrefter at det ikke lenger gjør vondt.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Ingen sett gis tilbake fordi det finnes uavklart smerte.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Ingen sett legges til ut fra muskeltilbakemeldinger fordi det finnes uavklart smerte."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Ingen sett legges til ut fra muskeltilbakemeldinger fordi det finnes uavklart smerte.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Det var smerte sist, og du har bekreftet at den er borte: den økten teller ikke for mer belastning. Registrer en vanlig økt først."
 }

@@ -749,6 +749,8 @@ internal static class EnglishCatalog
          "No set is given back because there is unresolved pain."),
         ("No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.",
          "No set is added from muscle feedback because there is unresolved pain."),
+        ("La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.",
+         "There was pain last time and you have confirmed it is gone: that session does not count towards more load. Record a normal session first."),
         ("Has indicado molestias fuertes en este ejercicio.",
          "You reported strong discomfort in this exercise."),
         ("Se pausa su progresión.",

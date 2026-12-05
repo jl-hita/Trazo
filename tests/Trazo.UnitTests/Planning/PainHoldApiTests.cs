@@ -27,11 +27,11 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
             .SelectMany(w => w.GetProperty("sessions").EnumerateArray()).ToList();
 
     private static async Task<JsonElement> LogAsync(
-        HttpClient client, JsonElement session, bool sessionPain = false, string[]? painOn = null, string[]? strongOn = null)
+        HttpClient client, JsonElement session, bool sessionPain = false, string[]? painOn = null, string[]? strongOn = null, int kg = 40)
     {
         var sets = session.GetProperty("exercises").EnumerateArray().Select(e => new
         {
-            exerciseId = e.GetProperty("exerciseId").GetString()!, setNumber = 1, weightKg = 40,
+            exerciseId = e.GetProperty("exerciseId").GetString()!, setNumber = 1, weightKg = kg,
             repetitions = e.GetProperty("maxRepetitions").GetInt32(), rir = 3, completed = true,
             painReported = painOn?.Contains(e.GetProperty("exerciseId").GetString()) ?? false
         }).ToArray();
@@ -135,6 +135,76 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
                 Assert.True(shown.GetProperty(field).GetDecimal() <= 40m);
     }
 
+    [Theory]
+    [InlineData("none")]
+    [InlineData("session")]
+    [InlineData("exercise")]
+    [InlineData("sets")]
+    public async Task ASessionDoneWithPainNeverProposesMoreLoad_AlsoOnceConfirmed(string told)
+    {
+        var (user, client, week) = await StartPlanAsync();
+        var exercise = FirstExercise(week.GetProperty("sessions")[0]);
+        bool Has(JsonElement s) => s.GetProperty("exercises").EnumerateArray().Any(e => e.GetProperty("exerciseId").GetString() == exercise);
+        // Only the sessions asking the same range of it: a load is earned and proposed within one range.
+        JsonElement Of(JsonElement s) => s.GetProperty("exercises").EnumerateArray().Single(e => e.GetProperty("exerciseId").GetString() == exercise);
+        (int, int) Range(JsonElement s) => (Of(s).GetProperty("minRepetitions").GetInt32(), Of(s).GetProperty("maxRepetitions").GetInt32());
+        var range = Range(week.GetProperty("sessions")[0]);
+        var occurrences = (await SessionsAsync(client)).Where(s => Has(s) && Range(s) == range).ToList();
+        // Every prescribed set at the top of the range, heavy enough for one step to be within what the progression allows.
+        async Task Record(JsonElement session, bool withPain)
+        {
+            var sets = session.GetProperty("exercises").EnumerateArray().SelectMany(e => Enumerable.Range(1, e.GetProperty("sets").GetInt32())
+                .Select(n => new
+                {
+                    exerciseId = e.GetProperty("exerciseId").GetString()!, setNumber = n, weightKg = 100,
+                    repetitions = e.GetProperty("maxRepetitions").GetInt32(), rir = 3, completed = true,
+                    painReported = withPain && told == "sets" && e.GetProperty("exerciseId").GetString() == exercise
+                })).ToArray();
+            (await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetGuid()}/log", new
+            {
+                outcome = "Completed", painReported = withPain && told == "session", sets,
+                exerciseFeedback = withPain && told == "exercise" ? new Dictionary<string, object> { [exercise] = new { pain = true } } : null
+            })).EnsureSuccessStatusCode();
+        }
+        await Record(occurrences[0], withPain: false);
+        await Record(occurrences[1], withPain: true);
+        foreach (var hold in await HoldsAsync(client))
+            (await client.PostAsync($"/api/v1/plans/pain-holds/{hold.GetProperty("id").GetGuid()}/resolve", null)).EnsureSuccessStatusCode();
+
+        // The week view is the one that shows the last performance and what is proposed from it: look at it two weeks later.
+        await InDbAsync(async db =>
+        {
+            var plan = await db.TrainingPlans.SingleAsync(p => p.UserId == user.Id);
+            plan.StartDate = plan.StartDate.AddDays(-14);
+            return await db.SaveChangesAsync();
+        });
+        var pending = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions").EnumerateArray()
+            .Where(s => s.GetProperty("status").GetString() == "Planned" && Has(s) && Range(s) == range).ToList();
+        Assert.NotEmpty(pending);
+        Assert.Contains(pending, s => s.GetProperty("exercises").EnumerateArray().Single(e => e.GetProperty("exerciseId").GetString() == exercise)
+            .GetProperty("lastPerformance").ValueKind == JsonValueKind.Object);
+        // The control: without pain these two sessions do earn more, so the cases with pain are really being held back.
+        if (told == "none")
+        {
+            var offered = pending.SelectMany(s => new[]
+            {
+                Of(s).GetProperty("targetLoadKg"),
+                Of(s).GetProperty("lastPerformance") is { ValueKind: JsonValueKind.Object } l ? l.GetProperty("suggestedLoadKg") : default
+            }).Where(v => v.ValueKind == JsonValueKind.Number).Select(v => v.GetDecimal()).ToList();
+            Assert.True(offered.Any(v => v > 100m), "offered " + string.Join(", ", offered));
+            return;
+        }
+        foreach (var session in pending)
+        {
+            var shown = session.GetProperty("exercises").EnumerateArray().Single(e => e.GetProperty("exerciseId").GetString() == exercise);
+            if (shown.GetProperty("targetLoadKg").ValueKind == JsonValueKind.Number)
+                Assert.True(shown.GetProperty("targetLoadKg").GetDecimal() <= 100m, $"target {shown.GetProperty("targetLoadKg")}");
+            if (shown.GetProperty("lastPerformance") is { ValueKind: JsonValueKind.Object } last
+                && last.GetProperty("suggestedLoadKg").ValueKind == JsonValueKind.Number)
+                Assert.True(last.GetProperty("suggestedLoadKg").GetDecimal() <= 100m, $"suggested {last.GetProperty("suggestedLoadKg")}");
+        }
+    }
+
     [Fact]
     public async Task SomebodyElsesHoldIsNotFound_AndUndoingTheWorkoutTakesItsHold()
     {
@@ -227,7 +297,16 @@ public abstract class PostgresPainHoldScenarios(string postgres) : PlansApiBase(
         Assert.Equal(1, await db.PainHolds.CountAsync(h => h.UserId == user.Id));
         await db.PainHolds.ExecuteDeleteAsync();
 
-        Assert.Equal(1, await PainHoldBackfill.RunAsync(db));
+        // Several processes starting at once open it once between them.
+        async Task<int> InItsOwnScope(Func<TrazoDbContext, Task<int>> work)
+        {
+            using var own = _factory.Services.CreateScope();
+            return await work(own.ServiceProvider.GetRequiredService<TrazoDbContext>());
+        }
+        var runs = await Task.WhenAll(Enumerable.Range(0, 6).Select(_ => Task.Run(() => InItsOwnScope(PainHoldBackfill.RunAsync))));
+        Assert.Equal(1, runs.Sum());
+        Assert.Equal(1, await db.PainHolds.CountAsync(h => h.UserId == user.Id));
+        await Task.WhenAll(Enumerable.Range(0, 6).Select(_ => Task.Run(() => InItsOwnScope(ShoulderPressRepair.RunAsync))));
         Assert.Equal(0, await PainHoldBackfill.RunAsync(db));
         await ShoulderPressRepair.RunAsync(db);
         Assert.Equal(0, await ShoulderPressRepair.RunAsync(db));

@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "痛みが報告されたため、重量も回数も増やしません。",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "もう痛くないと確認するまで、自動の漸進は一時停止されます。",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "解消されていない痛みがあるため、セットは戻しません。",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "解消されていない痛みがあるため、筋肉のフィードバックによるセット追加はしません。"
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "解消されていない痛みがあるため、筋肉のフィードバックによるセット追加はしません。",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "前回は痛みがあり、解消したことを確認済みです。そのセッションは重量を上げる根拠にはなりません。まず通常のセッションを記録してください。"
 }

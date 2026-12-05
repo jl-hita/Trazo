@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Gewicht en herhalingen gaan niet omhoog omdat er pijn is gemeld.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "De automatische opbouw blijft gepauzeerd totdat je bevestigt dat het geen pijn meer doet.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Er wordt geen set teruggegeven omdat er nog onopgeloste pijn is.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Er wordt geen set toegevoegd op basis van spierfeedback omdat er nog onopgeloste pijn is."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Er wordt geen set toegevoegd op basis van spierfeedback omdat er nog onopgeloste pijn is.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "De vorige keer was er pijn en je hebt bevestigd dat die weg is: die sessie telt niet mee om het gewicht te verhogen. Leg eerst een normale sessie vast."
 }

@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Zátěž ani opakování se nezvyšují, protože byla nahlášena bolest.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Automatická progrese zůstává pozastavena, dokud nepotvrdíš, že už to nebolí.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Žádná série se nevrací, protože bolest ještě není vyřešena.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Na základě zpětné vazby o svalech se žádná série nepřidává, protože bolest ještě není vyřešena."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Na základě zpětné vazby o svalech se žádná série nepřidává, protože bolest ještě není vyřešena.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Minule tu byla bolest a potvrdil(a) jsi, že odezněla: ten trénink se pro zvýšení zátěže nepočítá. Nejdřív zapiš normální trénink."
 }

@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Hverken belastning eller gentagelser øges, fordi der er meldt smerte.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Den automatiske progression er på pause, indtil du bekræfter, at det ikke længere gør ondt.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Intet sæt gives tilbage, fordi der er uafklaret smerte.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Intet sæt tilføjes ud fra muskelfeedback, fordi der er uafklaret smerte."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Intet sæt tilføjes ud fra muskelfeedback, fordi der er uafklaret smerte.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Der var smerte sidst, og du har bekræftet, at den er væk: den træning tæller ikke til mere belastning. Registrér først en normal træning."
 }

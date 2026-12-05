@@ -145,6 +145,34 @@ public sealed class ShoulderPressReserveStoredPlanTests() : PlansApiBase(enforce
     }
 
     [Fact]
+    public async Task AnotherProcessRepairingAtTheSameTimeDoesNotStopTheStartUp()
+    {
+        var (_, _, _) = await StartPlanAsync(profile: Profile(goal: "Strength", limitations: new[] { "Shoulder" }));
+        var presses = LimitationRules.PressIds(PlanTestCatalog.Candidates());
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            foreach (var session in await db.PlannedSessions.ToListAsync())
+                session.PrescriptionJson = WithLowReserve(session.PrescriptionJson, presses);
+            await db.SaveChangesAsync();
+        }
+        // The other process gets in right between the reading and the saving of the first session.
+        Race.Arm(async () =>
+        {
+            using var other = _factory.Services.CreateScope();
+            await ShoulderPressRepair.RunAsync(other.ServiceProvider.GetRequiredService<TrazoDbContext>());
+        });
+
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            await ShoulderPressRepair.RunAsync(db);
+            Assert.All((await db.PlannedSessions.AsNoTracking().ToListAsync()).SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson))
+                .Where(e => presses.Contains(e.ExerciseId)), e => Assert.True(e.TargetRepetitionsInReserve >= 2m));
+        }
+    }
+
+    [Fact]
     public async Task UndoingAWorkoutDoesNotBringBackAPressWithoutItsReserve()
     {
         var (user, client, week) = await StartPlanAsync(profile: Profile(goal: "Strength", limitations: new[] { "Shoulder" }));

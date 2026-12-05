@@ -699,5 +699,6 @@
  "No se incrementa la carga ni las repeticiones porque se ha declarado dolor.": "Ни вес, ни повторения не увеличиваются, потому что сообщалось о боли.",
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Автоматическая прогрессия приостановлена, пока вы не подтвердите, что боли больше нет.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Подход не возвращается, потому что боль не устранена.",
- "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "По отзывам о мышцах подход не добавляется, потому что боль не устранена."
+ "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "По отзывам о мышцах подход не добавляется, потому что боль не устранена.",
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "В прошлый раз была боль, и вы подтвердили, что она прошла: та тренировка не даёт повода увеличить вес. Сначала запишите обычную тренировку."
 }

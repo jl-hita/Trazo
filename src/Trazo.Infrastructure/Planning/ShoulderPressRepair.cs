@@ -27,16 +27,28 @@ public static class ShoulderPressRepair
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var ids = plans.Keys.ToList();
         var sessions = await db.PlannedSessions.Where(s => ids.Contains(s.PlanId) && s.Status == PlannedSessionStatus.Planned).ToListAsync();
+        var wrong = sessions.Where(s => LimitationRules.ProtectStored(s.PrescriptionJson, plans[s.PlanId], presses) != s.PrescriptionJson)
+            .Select(s => s.Id).ToList();
         var repaired = 0;
-        foreach (var session in sessions)
-        {
-            var safe = LimitationRules.ProtectStored(session.PrescriptionJson, plans[session.PlanId], presses);
-            if (safe == session.PrescriptionJson) continue;
-            session.PrescriptionJson = safe;
-            session.UpdatedAt = DateTimeOffset.UtcNow;
-            repaired++;
-        }
-        if (repaired > 0) await db.SaveChangesAsync();
+        // One by one and read again: another process repairing, or the person editing, at the same time never stops the start-up.
+        foreach (var id in wrong)
+            for (var attempt = 0; ; attempt++)
+            {
+                db.ChangeTracker.Clear();
+                var session = await db.PlannedSessions.FirstAsync(s => s.Id == id);
+                var safe = LimitationRules.ProtectStored(session.PrescriptionJson, plans[session.PlanId], presses);
+                if (safe == session.PrescriptionJson || session.Status != PlannedSessionStatus.Planned) break;
+                session.PrescriptionJson = safe;
+                session.UpdatedAt = DateTimeOffset.UtcNow;
+                try
+                {
+                    await db.SaveChangesAsync();
+                    repaired++;
+                    break;
+                }
+                catch (DbUpdateConcurrencyException) when (attempt < 2) { }
+            }
+        db.ChangeTracker.Clear();
         return repaired;
     }
 }
