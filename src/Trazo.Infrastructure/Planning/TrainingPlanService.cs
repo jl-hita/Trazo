@@ -2090,6 +2090,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 window = IsSequence(plan)
                     ? upcoming.Take(Math.Max(1, plan.SessionsPerPeriod)) // no calendar: the next rotation of sessions
                     : upcoming.Where(s => s.Date <= Today.AddDays(TrainingAutoAdaptationPolicy.DeloadWindowDays));
+            // A block the plan already made a deload is not lightened a second time.
+            if (action.Kind == TrainingAutoAdaptationKind.Deload)
+                window = window.Where(s => !(mesocycles.TryGetValue(s.MesocycleId, out var planned) && planned.IsDeload));
             else if (action.Kind == TrainingAutoAdaptationKind.RaiseReserve)
                 window = upcoming.Take(MaximumFutureSessionsToAdapt);
             else if (action.Kind == TrainingAutoAdaptationKind.HoldProgression)
