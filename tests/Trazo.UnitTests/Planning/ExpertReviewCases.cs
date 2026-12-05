@@ -15,7 +15,7 @@ namespace Trazo.UnitTests.Planning;
 public sealed class ExpertReviewCases
 {
     private static readonly CultureInfo Es = CultureInfo.GetCultureInfo("es-ES");
-    private static readonly DateTimeOffset Now = new(2026, 12, 3, 18, 0, 0, TimeSpan.Zero);
+    internal static readonly DateTimeOffset Now = new(2026, 12, 3, 18, 0, 0, TimeSpan.Zero);
 
     private sealed record Case(string Id, string Title, string Situation, string Question, string Answer);
 
@@ -103,10 +103,10 @@ public sealed class ExpertReviewCases
 
     // ---------------------------------------------------------------- next block
 
-    private sealed record Week(
+    internal sealed record Week(
         decimal Change, int Fatigue = 0, int Answers = 2, int Low = 0, int Discomfort = 0, int Pain = 0, decimal Done = 1m);
 
-    private static List<MuscleWeekObservation> Rows(Guid plan, int sequence, Week week) => Enumerable.Range(0, 4).Select(i => new MuscleWeekObservation
+    internal static List<MuscleWeekObservation> Rows(Guid plan, int sequence, Week week) => Enumerable.Range(0, 4).Select(i => new MuscleWeekObservation
     {
         Id = Guid.NewGuid(), UserId = Guid.Empty, PlanId = plan, Period = (sequence - 1) * 4 + i + 1, MesocycleSequence = sequence, Muscle = "Chest",
         Quality = "valid", PrescribedSets = 13m, PerformedSets = 13m * week.Done, Exposures = 2, CompletedSets = (int)(13 * week.Done),
@@ -166,7 +166,7 @@ public sealed class ExpertReviewCases
 
     // ---------------------------------------------------------------- loads
 
-    private static ExerciseExposureRecord Press(int daysAgo, decimal load, int reps, decimal rir = 2m, bool pain = false) => new(
+    internal static ExerciseExposureRecord Press(int daysAgo, decimal load, int reps, decimal rir = 2m, bool pain = false) => new(
         Now.AddDays(-daysAgo), "bench-press", 3, 8, 12, 2m, TrainingProgressionRule.DoubleProgression, true,
         Enumerable.Range(0, 3).Select(_ => new SetRecord(load, reps, rir, true, null, pain)).ToList(), WorkoutOutcome.Completed, "Good");
 

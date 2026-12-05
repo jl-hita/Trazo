@@ -117,7 +117,7 @@ Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 |---|---|---|---|---|
 | Jalón al Pecho | 2 | 6-12 | 2 | 150 s |
 | Press de Banca con Barra | 5 | 6-12 | 2 | 120 s |
-| Press de Hombros en Máquina | 5 | 6-12 | 2 | 120 s |
+| Press de Hombros con Mancuernas | 5 | 6-12 | 2 | 120 s |
 | Remo Unilateral Sentado en Polea | 5 | 6-12 | 2 | 120 s |
 | Curl de Bíceps en Máquina | 3 | 8-15 | 2 | 90 s |
 | Elevaciones Laterales a un Brazo en Máquina de Discos | 3 | 10-20 | 2 | 90 s |
@@ -172,11 +172,11 @@ Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 | Extensión de Piernas | 2 | 8-15 | 2 | 90 s |
 | Curl de Piernas Sentado | 3 | 8-15 | 2 | 90 s |
 
-**Empuje B** (unos 45 min)
+**Empuje B** (unos 43 min)
 
 | Ejercicio | Series | Repeticiones | RIR | Descanso |
 |---|---|---|---|---|
-| Press de Hombros en Máquina | 5 | 6-12 | 2 | 150 s |
+| Press de Hombros con Mancuernas | 5 | 6-12 | 2 | 120 s |
 | Press de Banca con Barra | 5 | 6-12 | 2 | 120 s |
 | Extensión de Tríceps sobre la Cabeza en Polea | 3 | 8-15 | 2 | 90 s |
 | Elevaciones Laterales a un Brazo en Máquina de Discos | 3 | 10-20 | 2 | 90 s |
@@ -309,7 +309,7 @@ Semana 3 del primer bloque (las otras cambian poco en series y RIR).
 |---|---|---|---|---|
 | Jalón al Pecho | 3 | 6-12 | 2 | 150 s |
 | Press de Banca con Barra | 4 | 6-12 | 2 | 120 s |
-| Press de Hombros en Máquina | 5 | 6-12 | 2 | 120 s |
+| Press de Hombros con Mancuernas | 5 | 6-12 | 2 | 120 s |
 | Remo Unilateral Sentado en Polea | 4 | 6-12 | 2 | 120 s |
 | Curl de Bíceps en Máquina | 5 | 8-15 | 2 | 90 s |
 | Elevaciones Laterales a un Brazo en Máquina de Discos | 3 | 10-20 | 2 | 90 s |
