@@ -1917,7 +1917,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             Outcome = log.Outcome, NonCompletionReason = log.NonCompletionReason, Recovery = log.Recovery,
             SessionRpe = log.SessionRpe, PainReported = log.Pain, Notes = log.Notes,
             ExerciseFeedbackJson = log.ExerciseFeedback is { Count: > 0 }
-                ? System.Text.Json.JsonSerializer.Serialize(log.ExerciseFeedback.Select(p => new { exerciseId = p.Key, p.Value.Stimulus, p.Value.Discomfort, p.Value.PreFatigue }), new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web) { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull })
+                ? System.Text.Json.JsonSerializer.Serialize(log.ExerciseFeedback.Select(p => new { exerciseId = p.Key, p.Value.Stimulus, p.Value.Discomfort, p.Value.PreFatigue, Pain = p.Value.Pain ? true : (bool?)null }), new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web) { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull })
                 : null,
             MuscleFeedbackJson = MuscleAnswers.Serialize(log.MuscleFeedback)
         };
@@ -2046,7 +2046,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             .Select(a => new TrainingAutoAdaptationRecord(KindOf(a.Kind), a.EvidenceAt ?? a.AppliedAt)).ToList();
 
         var outcome = AdaptationPlanner.Evaluate(new AdaptationInput(
-            exposures, sessionRecords, prescribed.Select(e => e.ExerciseId).ToArray(), recent, evidenceNow));
+            exposures, sessionRecords, prescribed.Select(e => e.ExerciseId).ToArray(), recent, evidenceNow,
+            IncreaseGuard.HeldExercises(logs.AsEnumerable().Reverse())));
 
         // Sessions that can still change: pending ones AFTER the furthest point of the program already resolved. This is the
         // program order (SequenceIndex), not the planned date: forgotten sessions of the past never use up an adaptation, and
@@ -2737,6 +2738,23 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         }
     }
 
+    private sealed record StoredAnswer(string? ExerciseId, string? Stimulus, string? Discomfort, string? PreFatigue, bool? Pain);
+
+    private static Dictionary<string, ExerciseFeedbackInput>? AnswersOf(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return null;
+        try
+        {
+            var answers = new Dictionary<string, ExerciseFeedbackInput>(StringComparer.Ordinal);
+            foreach (var row in System.Text.Json.JsonSerializer.Deserialize<StoredAnswer?[]>(
+                         json, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)) ?? [])
+                if (row?.ExerciseId is { Length: > 0 } id)
+                    answers.TryAdd(id, new ExerciseFeedbackInput(row.Stimulus, row.Discomfort, row.PreFatigue, row.Pain == true));
+            return answers.Count > 0 ? answers : null;
+        }
+        catch (System.Text.Json.JsonException) { return null; }
+    }
+
     private static string SpanishArea(string area) => area switch
     {
         "Knee" => "Rodilla", "Shoulder" => "Hombro", "LowerBack" => "Zona lumbar", "Wrist" => "Muñeca", "Elbow" => "Codo", _ => area
@@ -3084,6 +3102,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var deloadSessions = sessions.Where(s => deloadBlocks.Contains(s.MesocycleId) || PrescriptionJson.IsAdaptationDeload(s.PrescriptionJson))
             .Select(s => s.Id).ToHashSet();
 
+        var held = IncreaseGuard.HeldExercises(logs);
         var references = new List<TrainingLoadReference>();
         var sources = new List<LoadReferenceSource>();
         var withheld = new List<string>();
@@ -3102,8 +3121,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 exposures = exposures.Where(e => e.Log.Id != loadsUsed[0].Id).ToList();
             // Pain and strong discomfort are read on every recent exposure, also a late or deload one: the safety signal never
             // depends on data quality.
-            if (exposures.Take(PainExposureWindow).Any(e => e.Sets.Any(IncreaseGuard.HasPain)
-                    || IncreaseGuard.StrongDiscomfort(e.Log.ExerciseFeedbackJson).Contains(exercise.Key))) { withheld.Add(exercise.Key); continue; }
+            if (held.Contains(exercise.Key)) { withheld.Add(exercise.Key); continue; }
             foreach (var exposure in exposures)
             {
                 var late = (exposure.Log.LoggedAt - exposure.Log.PerformedAt).TotalDays > Trazo.Application.Planning.Longitudinal.LongitudinalPolicy.LateRegistrationDays;
@@ -3199,7 +3217,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             SessionRecovery.ForExercise(log.Recovery, answers, exercise.PrimaryMuscleGroups.Select(m => m.ToString()).ToList()),
             originalSets.TryGetValue(exercise.ExerciseId, out var dose) ? dose : null, mesocycleId,
             TrainingLoadModes.Parse(LoadModeOf(exercise.ExerciseId)),
-            IncreaseGuard.StrongDiscomfort(log.ExerciseFeedbackJson).Contains(exercise.ExerciseId));
+            IncreaseGuard.Marked(log.ExerciseFeedbackJson).Contains(exercise.ExerciseId));
 
     /// <summary>See <see cref="ExerciseTolerance"/>: only what the user reported about discomfort and pain.</summary>
     private async Task<IReadOnlySet<string>> PoorlyToleratedAsync(Guid userId, CancellationToken ct)
@@ -3308,7 +3326,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             log.Id, log.LoggedAt, log.Outcome.ToString(), log.NonCompletionReason, log.Recovery, log.SessionRpe, log.PainReported, log.Notes,
             (client.Techniques ? log.Sets : log.Sets.Main()).OrderBy(s => s.ExerciseId, StringComparer.Ordinal).ThenBy(s => s.SetNumber).ThenBy(s => s.SegmentIndex)
                 .Select(s => new LoggedSetView(s.ExerciseId, s.SetNumber, s.WeightKg, s.Repetitions, s.Rir, s.Completed, s.SkippedReason, s.PainReported, s.SegmentIndex)).ToList(),
-            log.PerformedAt, log.PerformedOn),
+            log.PerformedAt, log.PerformedOn, AnswersOf(log.ExerciseFeedbackJson)),
         session.SequenceIndex,
         client.Techniques
             ? TechniqueRules.WithinSets(PrescriptionJson.Supersets(session.PrescriptionJson),

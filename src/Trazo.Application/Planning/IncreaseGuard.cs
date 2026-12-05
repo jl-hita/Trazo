@@ -17,8 +17,11 @@ public static class IncreaseGuard
     public static bool HasPain(WorkoutSetLog set) =>
         set.PainReported || string.Equals(set.SkippedReason, "pain", StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>The exercises answered with a strong discomfort in one workout. Unreadable feedback is missing feedback.</summary>
-    public static IReadOnlySet<string> StrongDiscomfort(string? exerciseFeedbackJson)
+    /// <summary>
+    /// The exercises one workout marked as holding an increase: a strong discomfort, or pain told about an exercise that was no
+    /// longer in the session. Unreadable feedback is missing feedback.
+    /// </summary>
+    public static IReadOnlySet<string> Marked(string? exerciseFeedbackJson)
     {
         var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (string.IsNullOrWhiteSpace(exerciseFeedbackJson)) return result;
@@ -28,8 +31,9 @@ public static class IncreaseGuard
             if (document.RootElement.ValueKind != JsonValueKind.Array) return result;
             foreach (var item in document.RootElement.EnumerateArray())
                 if (item.ValueKind == JsonValueKind.Object && item.TryGetProperty("exerciseId", out var id) && id.ValueKind == JsonValueKind.String
-                    && item.TryGetProperty("discomfort", out var d) && d.ValueKind == JsonValueKind.String
-                    && string.Equals(d.GetString(), "strong", StringComparison.OrdinalIgnoreCase))
+                    && ((item.TryGetProperty("discomfort", out var d) && d.ValueKind == JsonValueKind.String
+                         && string.Equals(d.GetString(), "strong", StringComparison.OrdinalIgnoreCase))
+                        || (item.TryGetProperty("pain", out var p) && p.ValueKind == JsonValueKind.True)))
                     result.Add(id.GetString()!);
         }
         catch (JsonException) { }
@@ -46,7 +50,7 @@ public static class IncreaseGuard
         var held = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var log in latestFirst)
         {
-            var strong = StrongDiscomfort(log.ExerciseFeedbackJson);
+            var strong = Marked(log.ExerciseFeedbackJson);
             foreach (var exercise in log.Sets.Select(s => s.ExerciseId).Concat(strong).Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 var exposure = seen.GetValueOrDefault(exercise);

@@ -85,6 +85,59 @@ public sealed class ExercisePainFlowApiTests() : PlansApiBase(enforced: false)
         Assert.Equal("IncreaseLoad", Action(logged, logged.Exercises[1]));
     }
 
+    [Theory]
+    [InlineData(true, null)]
+    [InlineData(false, "strong")]
+    public async Task AMarkOnAnExerciseSwappedOutOfTheSessionHoldsItTheNextTime(bool pain, string? discomfort)
+    {
+        var (_, client, week) = await StartPlanAsync("swap@example.com");
+        var session = week.GetProperty("sessions")[0];
+        var id = session.GetProperty("id").GetGuid();
+        var exercises = session.GetProperty("exercises").EnumerateArray().Select(e => e.GetProperty("exerciseId").GetString()!).ToList();
+        var original = exercises[0];
+        var alternative = (await JsonAsync(await client.GetAsync($"/api/v1/plans/current/sessions/{id}/exercises/{original}/alternatives")))
+            .GetProperty("alternatives")[0].GetProperty("exerciseId").GetString()!;
+        var swapped = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{id}/exercises/{original}/swap", new { replacementExerciseId = alternative });
+        Assert.True(swapped.StatusCode == HttpStatusCode.OK, await swapped.Content.ReadAsStringAsync());
+
+        var response = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{id}/log", new
+        {
+            outcome = "Completed", sets = CompleteSets(await JsonAsync(swapped)),
+            exerciseFeedback = new Dictionary<string, object> { [original] = new { pain, discomfort } }
+        });
+        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+
+        // The log gives it back, so undoing and sending again keeps it.
+        var log = (await JsonAsync(response)).GetProperty("session").GetProperty("log");
+        var answer = log.GetProperty("exerciseFeedback").GetProperty(original);
+        Assert.Equal(pain, answer.GetProperty("pain").GetBoolean());
+        // The next session that has the exercise is shown with its increase on hold.
+        var later = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/block"))).GetProperty("weeks").EnumerateArray()
+            .SelectMany(w => w.GetProperty("sessions").EnumerateArray())
+            .Where(s => s.GetProperty("id").GetGuid() != id).SelectMany(s => s.GetProperty("exercises").EnumerateArray())
+            .Where(e => e.GetProperty("exerciseId").GetString() == original).ToList();
+        Assert.NotEmpty(later);
+        Assert.All(later, e => Assert.True(e.GetProperty("increaseOnHold").GetBoolean()));
+    }
+
+    [Fact]
+    public async Task WithoutTheHealthConsentASwappedMarkIsNotStoredEither()
+    {
+        var (_, client, week) = await StartPlanAsync("noswap@example.com");
+        (await client.PutAsJsonAsync("/api/v1/account/health-consent", new { consent = false })).EnsureSuccessStatusCode();
+        var session = week.GetProperty("sessions")[0];
+
+        var response = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetGuid()}/log", new
+        {
+            outcome = "Completed", sets = CompleteSets(session),
+            exerciseFeedback = new Dictionary<string, object> { ["bench-press"] = new { pain = true, discomfort = "strong" } }
+        });
+
+        Assert.True(response.StatusCode == HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+        var log = (await JsonAsync(response)).GetProperty("session").GetProperty("log");
+        Assert.True(!log.TryGetProperty("exerciseFeedback", out var f) || f.ValueKind == JsonValueKind.Null);
+    }
+
     [Fact]
     public async Task WithoutTheHealthConsentTheMarkIsNotStored()
     {

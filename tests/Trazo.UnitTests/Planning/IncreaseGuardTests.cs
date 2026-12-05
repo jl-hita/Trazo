@@ -27,5 +27,5 @@ public sealed class IncreaseGuardTests
     [InlineData("not json")]
     [InlineData("{}")]
     [InlineData("""[{"exerciseId":"bench","discomfort":3},1]""")]
-    public void UnreadableFeedbackIsNotAStrongDiscomfort(string? json) => Assert.Empty(IncreaseGuard.StrongDiscomfort(json));
+    public void UnreadableFeedbackIsNotAStrongDiscomfort(string? json) => Assert.Empty(IncreaseGuard.Marked(json));
 }
