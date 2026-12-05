@@ -1188,3 +1188,10 @@ From a review of the expert cases (`docs/expert-review`). Blocks already generat
 
   The last row is what the catalog declares today; it has not been reviewed by a clinician.
 
+## Engine 0.28.1: shoulder reserve in the peak week
+
+A press whose range was already moderate kept the reserve of the block ramp, one repetition in the last week. Range and reserve
+are now checked apart, so every press that stays keeps two repetitions in reserve in every week. Undoing a workout applies the
+protection to what it brings back. Unlike other engine changes, this one reaches blocks already generated: at start-up, pending
+sessions of active plans with a shoulder limitation are repaired. Logged sessions are not touched. A technique the person adds
+to a press is not covered by this change.
