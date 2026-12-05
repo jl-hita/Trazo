@@ -36,7 +36,9 @@ public sealed record AdaptationInput(
     IReadOnlyList<SessionRecord> SessionHistory,
     IReadOnlyCollection<string> ExercisesInLoggedSession,
     IReadOnlyList<TrainingAutoAdaptationRecord> RecentlyApplied,
-    DateTimeOffset Now);
+    DateTimeOffset Now,
+    /// <summary><see cref="IncreaseGuard.HeldExercises"/> of the same workouts: also holds what was marked outside a session's sets.</summary>
+    IReadOnlySet<string>? Held = null);
 
 /// <summary>The engine's reading of one exercise after a session. <see cref="NextLoadKg"/> is what the next session should show.</summary>
 public sealed record ExerciseAdvice(
@@ -108,7 +110,8 @@ public static class AdaptationPlanner
         var painExercises = input.ExerciseHistory
             .GroupBy(e => e.ExerciseId, StringComparer.Ordinal)
             .Where(group => group.OrderBy(e => e.At).TakeLast(IncreaseGuard.ExerciseWindow).Any(e => HasPain(e) || e.StrongDiscomfort))
-            .Select(group => group.Key).OrderBy(id => id, StringComparer.Ordinal).ToArray();
+            .Select(group => group.Key)
+            .Union(input.Held ?? new HashSet<string>(), StringComparer.Ordinal).OrderBy(id => id, StringComparer.Ordinal).ToArray();
 
         void TryDecide(string proposalAction, IReadOnlyList<string> targets, string explanation)
         {
@@ -171,7 +174,7 @@ public static class AdaptationPlanner
             if (history.Length == 0) continue;
             // Nothing noted of it this time (no set done, none skipped with a reason): it was not done, so there is nothing to say.
             if (!history[^1].Sets.Any(s => s.Completed || s.Pain || !string.IsNullOrEmpty(s.SkippedReason))) continue;
-            advice.Add(AdviseExercise(history, holdActive, painPending));
+            advice.Add(AdviseExercise(history, holdActive || input.Held?.Contains(exerciseId) == true, painPending));
         }
 
         return new AdaptationOutcome(advice, sessionDecision.Action.ToString(), sessionDecision.Explanation, actions, notes, painPending, painExercises);
