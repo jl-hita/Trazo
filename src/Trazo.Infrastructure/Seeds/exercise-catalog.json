@@ -3395,7 +3395,7 @@
   },
   {
     "id": "dumbbell-shoulder-press",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Press de Hombros con Mancuernas",
     "nameEn": "Dumbbell Shoulder Press",
@@ -3438,7 +3438,7 @@
     "requiredEquipment": [
       "dumbbell"
     ],
-    "selectionPriority": 75,
+    "selectionPriority": 85,
     "isActive": true,
     "effectiveSecondaryMuscles": [
       "Triceps"

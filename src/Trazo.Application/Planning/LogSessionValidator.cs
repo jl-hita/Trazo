@@ -87,8 +87,8 @@ public static class LogSessionValidator
             if (stimulus == Invalid) Fail(field, $"El estímulo debe ser: {string.Join(", ", StimulusAnswers)}.");
             if (discomfort == Invalid) Fail(field, $"Las molestias deben ser: {string.Join(", ", DiscomfortAnswers)}.");
             if (preFatigue == Invalid) Fail(field, $"La fatiga previa debe ser: {string.Join(", ", PreFatigueAnswers)}.");
-            if (stimulus is null && discomfort is null && preFatigue is null) continue;
-            feedback[id] = new ExerciseFeedbackInput(stimulus, discomfort, preFatigue);
+            if (stimulus is null && discomfort is null && preFatigue is null && !answer.Pain) continue;
+            feedback[id] = new ExerciseFeedbackInput(stimulus, discomfort, preFatigue, answer.Pain);
         }
 
         var muscles = new SortedDictionary<string, MuscleFeedbackInput>(StringComparer.Ordinal);

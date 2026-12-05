@@ -9,6 +9,7 @@ are no results.**
 | `casos.docx` | The 20 full cases, only for a coach willing to spend a few hours |
 | `respuestas-trazo.docx` | Keep until every coach has answered |
 | `hoja-valoracion.docx` | Second step: blind rating of two proposals per case |
+| `criterios.md` | What the automated battery blocks and what it only reports (Spanish). Not for coaches before they answer |
 | `to_docx.py` | Rebuilds the Word files from the Markdown |
 
 ## Procedure
@@ -30,6 +31,9 @@ are no results.**
 - Bodyweight and age are given as context; the engine does not read them.
 
 ## Regenerating
+
+The current answers come from engine 0.28.0 with the catalogue of `main` at `b7997af`. Regenerate them after any change to the
+generator or to the exercise catalogue.
 
 ```powershell
 $env:TRAZO_EXPERT_CASES="$PWD\docs\expert-review"; dotnet test tests/Trazo.UnitTests --filter "FullyQualifiedName~ExpertReviewCases"

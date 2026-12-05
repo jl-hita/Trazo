@@ -493,6 +493,9 @@ of that muscle on those days stops the increase. A person with the health consen
 stored, so its absence does not stop the increase. Each change stays for the rest of the block (never in a deload, whose answers are not volume
 evidence either), has a 14-day cooldown per exercise (an added set, also per muscle) and is audited as `muscle_add_set` / `muscle_reduce_set`.
 A set the answers took away is not given back by the fatigue rule in that block. The next block starts from its own prescription.
+`exerciseFeedback` also accepts `pain: true`, sent for an exercise swapped out during the workout (one still in the session
+flags its sets). It holds that exercise like a strong discomfort. The log returns what was answered.
+
 Discomfort never changes an exercise or its sets by itself: mild repeated or strong discomfort adds a note (swap or review
 suggestion) to the adaptation report. A strong one also stops every automatic increase of that exercise (load, repetitions, sets).
 
