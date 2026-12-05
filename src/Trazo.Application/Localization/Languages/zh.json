@@ -681,5 +681,10 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}：{1}前的有氧活动可能让双腿疲劳，建议再等约{2}。",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "{0}的训练量保持不变（每周{1}组）：本应尝试多加一组，但超出了你训练的时间或上限。",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "记录的重量远高于上次：在你重复之前不会作为参考。如果是录入错误，请更正。",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "本次省略减载周：上一训练块中你在没有疲劳、疼痛和不适的情况下完成了训练，表现保持稳定。下一次减载保持原计划。"
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "本次省略减载周：上一训练块中你在没有疲劳、疼痛和不适的情况下完成了训练，表现保持稳定。下一次减载保持原计划。",
+ "El usuario indicó zonas lesionadas ({0}).": "用户报告了受伤部位（{0}）。",
+ "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "对这些部位施加负荷的动作已在后续训练中替换。",
+ "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "没有合适替代的动作已从后续训练中移除。",
+ "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "后续的推举动作改为中等次数，并保留更多余力次数。",
+ "Las zonas se tendrán en cuenta en los bloques siguientes.": "后续训练阶段会考虑这些部位。"
 }

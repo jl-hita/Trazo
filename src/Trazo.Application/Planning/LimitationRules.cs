@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using Trazo.Application.Catalog;
 using Trazo.Training;
 
@@ -54,7 +55,7 @@ public static class LimitationRules
 
     public static IReadOnlyList<TrainingExercisePrescription> ProtectPresses(
         IReadOnlyList<TrainingExercisePrescription> exercises, IEnumerable<string> limitations, IReadOnlySet<string> pressIds) =>
-        !limitations.Select(Canonical).Contains(Shoulder) ? exercises : exercises.Select(e =>
+        !ProtectsPresses(limitations) ? exercises : exercises.Select(e =>
             !pressIds.Contains(e.ExerciseId) || e.MinRepetitions >= ShoulderPressMinimumRepetitions ? e : e with
             {
                 MinRepetitions = ShoulderPressMinimumRepetitions,
@@ -63,6 +64,57 @@ public static class LimitationRules
                 // The load was estimated for the heavier range: it is found again.
                 TargetLoadKg = null, LoadBasis = null
             }).ToArray();
+
+    /// <summary>Whether the limitations ask for the presses to be protected.</summary>
+    public static bool ProtectsPresses(IEnumerable<string> limitations) => limitations.Select(Canonical).Contains(Shoulder);
+
+    /// <summary>The presses the shoulder protection applies to.</summary>
+    public static IReadOnlySet<string> PressIds(IEnumerable<TrainingExerciseCandidate> catalog) =>
+        catalog.Where(c => c.MovementPattern == TrainingMovementPattern.HorizontalPush)
+            .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// <see cref="ProtectPresses"/> on a session already stored: the same rule a new block is generated with, applied to what is
+    /// pending, swapped in, added or edited. It writes only the fields the rule changes, and a value the user had fixed on one of
+    /// them gives way, as safety comes before the user's choices.
+    /// </summary>
+    public static string ProtectStored(string json, IEnumerable<string> limitations, IReadOnlySet<string> pressIds)
+    {
+        var stored = PrescriptionJson.Read(json);
+        var changed = ProtectPresses(stored, limitations, pressIds).Where((e, i) => !ReferenceEquals(e, stored[i]))
+            .ToDictionary(e => e.ExerciseId, StringComparer.OrdinalIgnoreCase);
+        if (changed.Count == 0) return json;
+        var root = JsonNode.Parse(json)!.AsObject();
+        foreach (var item in root["exercises"]!.AsArray().OfType<JsonObject>())
+        {
+            if (!changed.TryGetValue((string)item["exerciseId"]!, out var e)) continue;
+            item["minRepetitions"] = e.MinRepetitions;
+            item["maxRepetitions"] = e.MaxRepetitions;
+            item["targetRepetitionsInReserve"] = e.TargetRepetitionsInReserve;
+            item.Remove("targetLoadKg");
+            item.Remove("loadBasis");
+            if (item[UserAdjustments.FixedMark] is not JsonArray marks) continue;
+            var kept = marks.Select(m => (string)m!)
+                .Where(m => m is not ("minRepetitions" or "maxRepetitions" or "targetRepetitionsInReserve")).ToArray();
+            item.Remove(UserAdjustments.FixedMark);
+            if (kept.Length > 0) item[UserAdjustments.FixedMark] = new JsonArray(kept.Select(m => (JsonNode?)JsonValue.Create(m)).ToArray());
+        }
+        return root.ToJsonString();
+    }
+
+    /// <summary>
+    /// A stored session without one exercise that a limitation rules out and nothing compatible can replace. Safety comes first:
+    /// unlike a user's own removal, this one may leave the session empty.
+    /// </summary>
+    public static AdjustedPrescription Withdraw(string json, string exerciseId, IReadOnlyCollection<TrainingExerciseCandidate> catalog)
+    {
+        if (PrescriptionJson.Read(json).Count > 1)
+            return UserAdjustments.Apply(json, new SessionAdjustment([exerciseId], []), catalog, new HashSet<string>());
+        var root = JsonNode.Parse(json)!.AsObject();
+        root["exercises"] = new JsonArray();
+        root.Remove("supersets");
+        return new(root.ToJsonString(), 0);
+    }
 
     /// <summary>Ids of the catalog exercises to avoid for the given limitations.</summary>
     public static IReadOnlyList<string> ExcludedExerciseIds(

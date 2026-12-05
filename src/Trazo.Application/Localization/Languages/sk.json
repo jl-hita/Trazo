@@ -681,5 +681,10 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: aeróbna aktivita pred {1} mohla zaťažiť nohy; je lepšie počkať ešte asi {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Objem pre {0} ostáva ({1} sérií týždenne): mala sa vyskúšať séria navyše, ale nezmestí sa do času alebo limitov tvojich tréningov.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Zapísaná záťaž je oveľa vyššia než predchádzajúca: nepoužije sa ako referencia, kým ju nezopakuješ. Ak to bola chyba, oprav ju.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Odľahčovací týždeň sa vynecháva: v predchádzajúcom bloku si prácu dokončil bez únavy, bolesti a ťažkostí a výkon sa udržal. Ďalšie odľahčenie ostáva na svojom mieste."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Odľahčovací týždeň sa vynecháva: v predchádzajúcom bloku si prácu dokončil bez únavy, bolesti a ťažkostí a výkon sa udržal. Ďalšie odľahčenie ostáva na svojom mieste.",
+ "El usuario indicó zonas lesionadas ({0}).": "Používateľ uviedol zranené oblasti ({0}).",
+ "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Cviky, ktoré ich zaťažujú, boli v nadchádzajúcich tréningoch nahradené.",
+ "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Cviky bez vhodnej náhrady boli z nadchádzajúcich tréningov odstránené.",
+ "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Zostávajúce tlaky prechádzajú na stredný počet opakovaní s väčšou rezervou.",
+ "Las zonas se tendrán en cuenta en los bloques siguientes.": "Tieto oblasti sa zohľadnia v ďalších blokoch."
 }

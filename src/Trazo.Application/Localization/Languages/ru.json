@@ -681,5 +681,10 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: аэробная нагрузка {1} назад могла утомить ноги; лучше подождать ещё около {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Объём для {0} остаётся прежним ({1} подходов в неделю): пора было попробовать ещё один подход, но он не помещается во время или лимиты ваших тренировок.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Записанный вес намного больше прежнего: он не станет ориентиром, пока вы его не повторите. Если это ошибка, исправьте.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Разгрузочная неделя пропускается: в прошлом блоке вы выполнили работу без усталости, боли и дискомфорта, а результаты держались. Следующая разгрузка остаётся на месте."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Разгрузочная неделя пропускается: в прошлом блоке вы выполнили работу без усталости, боли и дискомфорта, а результаты держались. Следующая разгрузка остаётся на месте.",
+ "El usuario indicó zonas lesionadas ({0}).": "Пользователь указал травмированные зоны ({0}).",
+ "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Упражнения, нагружающие их, заменены в предстоящих тренировках.",
+ "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Упражнения без подходящей замены убраны из предстоящих тренировок.",
+ "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Предстоящие жимы переведены на умеренное число повторений с большим запасом.",
+ "Las zonas se tendrán en cuenta en los bloques siguientes.": "Эти зоны будут учтены в следующих блоках."
 }

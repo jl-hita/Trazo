@@ -681,5 +681,10 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: aerobna dejavnost pred {1} je morda obremenila noge; bolje počakati še približno {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Obseg za {0} ostane enak ({1} serij na teden): na vrsti je bil poskus serije več, a ne gre v čas ali omejitve tvojih vadb.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Zapisana obremenitev je precej višja od prejšnje: ne bo referenca, dokler je ne ponoviš. Če je napaka, jo popravi.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Razbremenilni teden se izpusti: v prejšnjem bloku si delo opravil brez utrujenosti, bolečin in nelagodja, zmogljivost pa se je ohranila. Naslednja razbremenitev ostane na svojem mestu."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Razbremenilni teden se izpusti: v prejšnjem bloku si delo opravil brez utrujenosti, bolečin in nelagodja, zmogljivost pa se je ohranila. Naslednja razbremenitev ostane na svojem mestu.",
+ "El usuario indicó zonas lesionadas ({0}).": "Uporabnik je navedel poškodovana območja ({0}).",
+ "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Vaje, ki jih obremenjujejo, so v prihodnjih treningih zamenjane.",
+ "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Vaje brez ustrezne zamenjave so odstranjene iz prihodnjih treningov.",
+ "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Preostali potiski preidejo na zmerno število ponovitev z več ponovitvami v rezervi.",
+ "Las zonas se tendrán en cuenta en los bloques siguientes.": "Ta območja bodo upoštevana v naslednjih blokih."
 }

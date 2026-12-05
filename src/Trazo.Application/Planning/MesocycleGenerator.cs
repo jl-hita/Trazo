@@ -105,8 +105,7 @@ public static class MesocycleGenerator
             // The engine estimated the session before it was lowered: a shorter session says so, the same way the engine does for its own changes.
             ? session with { EstimatedDurationMinutes = (int)Math.Ceiling(TrainingProgramVolumeAllocator.EstimateDurationSeconds(session) / 60m) }
             : session).ToArray();
-        var presses = catalog.Where(c => c.MovementPattern == TrainingMovementPattern.HorizontalPush)
-            .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var presses = LimitationRules.PressIds(catalog);
         phased = phased.Select(session => session with
         {
             Exercises = LimitationRules.ProtectPresses(session.Exercises, profile.Limitations, presses)

@@ -681,5 +681,10 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: ربما أجهد النشاط الهوائي قبل {1} ساقيك؛ يُستحسن الانتظار نحو {2} أخرى.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "يبقى حجم {0} كما هو ({1} مجموعات أسبوعيًا): حان تجربة مجموعة إضافية لكنها لا تتسع لوقت حصصك أو حدودها.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "الوزن المسجل أكبر بكثير من السابق: لن يُستخدم مرجعًا حتى تكرره. إن كان خطأ فصحّحه.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "تم تخطي أسبوع تخفيف الحمل: في الكتلة السابقة أنجزت العمل دون تعب أو ألم أو انزعاج وحافظ الأداء على مستواه. يبقى التخفيف التالي في موعده."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "تم تخطي أسبوع تخفيف الحمل: في الكتلة السابقة أنجزت العمل دون تعب أو ألم أو انزعاج وحافظ الأداء على مستواه. يبقى التخفيف التالي في موعده.",
+ "El usuario indicó zonas lesionadas ({0}).": "أبلغ المستخدم عن مناطق مصابة ({0}).",
+ "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "استُبدلت التمارين التي تُحمّلها في الجلسات المتبقية.",
+ "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "أُزيلت من الجلسات المتبقية التمارين التي لا بديل مناسبًا لها.",
+ "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "تنتقل تمارين الضغط المتبقية إلى تكرارات معتدلة مع تكرارات احتياطية أكثر.",
+ "Las zonas se tendrán en cuenta en los bloques siguientes.": "ستُراعى هذه المناطق في الكتل التالية."
 }

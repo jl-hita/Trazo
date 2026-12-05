@@ -23,7 +23,9 @@ public sealed record ExerciseExposureRecord(
     /// <summary>The block (mesocycle) the session belongs to; null when unknown.</summary>
     Guid? Block = null,
     /// <summary>What the weight of a set means for this exercise.</summary>
-    TrainingLoadMode LoadMode = TrainingLoadMode.External);
+    TrainingLoadMode LoadMode = TrainingLoadMode.External,
+    /// <summary>The user answered that the exercise gave a strong discomfort: no automatic increase follows from it.</summary>
+    bool StrongDiscomfort = false);
 
 public sealed record SessionRecord(
     DateTimeOffset At, WorkoutOutcome Outcome, string Reason, string Recovery, bool Pain, decimal? Rpe, decimal? CompletionRatio);
@@ -57,7 +59,8 @@ public sealed record AdaptationOutcome(
 
     /// <summary>
     /// True when no automatic INCREASE (load, repetitions or sets) may be applied to <paramref name="exerciseId"/>:
-    /// either a pain report is pending review for the whole plan (general pain) or the exercise itself carries pain.
+    /// either a pain report is pending review for the whole plan (general pain) or the exercise itself carries pain or a
+    /// strong discomfort.
     /// </summary>
     public bool BlocksIncreaseFor(string exerciseId) =>
         PainReviewPending || PainExercises.Contains(exerciseId, StringComparer.Ordinal);
@@ -104,7 +107,7 @@ public static class AdaptationPlanner
         var painPending = sessionDecision.Action == TrainingAdaptationAction.PauseAffectedExerciseAndReview;
         var painExercises = input.ExerciseHistory
             .GroupBy(e => e.ExerciseId, StringComparer.Ordinal)
-            .Where(group => group.OrderBy(e => e.At).TakeLast(3).Any(HasPain))
+            .Where(group => group.OrderBy(e => e.At).TakeLast(IncreaseGuard.ExerciseWindow).Any(e => HasPain(e) || e.StrongDiscomfort))
             .Select(group => group.Key).OrderBy(id => id, StringComparer.Ordinal).ToArray();
 
         void TryDecide(string proposalAction, IReadOnlyList<string> targets, string explanation)
@@ -205,7 +208,7 @@ public static class AdaptationPlanner
         if (history.TakeLast(3).Any(HasPain)) exposures[^1] = exposures[^1] with { PainReported = true };
 
         var raw = TrainingExerciseProgressionEngine.Evaluate(prescription, exposures);
-        var result = TrainingProgressionHold.Apply(raw, holdActive);
+        var result = TrainingProgressionHold.Apply(raw, holdActive || history.TakeLast(IncreaseGuard.ExerciseWindow).Any(e => e.StrongDiscomfort));
         // Say WHY the increase was withheld: a pain report is a different reason from a routine progression pause.
         if (painPending && !ReferenceEquals(result, raw) && result.Action == TrainingExerciseProgressionAction.HoldAndReview)
             result = result with

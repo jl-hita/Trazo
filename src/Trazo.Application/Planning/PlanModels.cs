@@ -74,7 +74,11 @@ public sealed record ExerciseView(
     // Only for apps that declare the techniques capability; null means straight sets.
     Trazo.Training.TrainingTechniquePrescription? Technique = null,
     // What the weight of a set means: External, Bodyweight, BodyweightLoadable or Assisted. An app that does not know it keeps asking for a weight.
-    string LoadMode = "External");
+    string LoadMode = "External",
+    /// <summary>
+    /// Pain, a strong discomfort, a pause or a deload: neither the plan nor the app may propose more load than was last lifted.
+    /// </summary>
+    bool IncreaseOnHold = false);
 
 /// <summary>One set of the last time the user did an exercise.</summary>
 public sealed record LastSetView(int SetNumber, decimal? WeightKg, int? Repetitions, decimal? Rir);

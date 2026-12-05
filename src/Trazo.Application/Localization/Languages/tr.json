@@ -681,5 +681,10 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: {1} önceki aerobik aktivite bacaklarını yormuş olabilir; yaklaşık {2} daha beklemek iyi olur.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "{0} hacmi aynı kalıyor (haftada {1} set): bir set daha denemenin sırasıydı ama antrenmanlarının süresine veya sınırlarına sığmıyor.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Kaydedilen yük öncekinden çok daha yüksek: tekrarlamadan referans alınmaz. Hataysa düzelt.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Yük azaltma haftası atlanıyor: önceki blokta işi yorgunluk, ağrı ve rahatsızlık olmadan tamamladın ve performans korundu. Sonraki yük azaltma yerinde kalıyor."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Yük azaltma haftası atlanıyor: önceki blokta işi yorgunluk, ağrı ve rahatsızlık olmadan tamamladın ve performans korundu. Sonraki yük azaltma yerinde kalıyor.",
+ "El usuario indicó zonas lesionadas ({0}).": "Kullanıcı sakatlanan bölgeleri bildirdi ({0}).",
+ "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Bu bölgeleri yükleyen egzersizler kalan antrenmanlarda değiştirildi.",
+ "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Uygun bir alternatifi olmayanlar kalan antrenmanlardan çıkarıldı.",
+ "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Kalan pres hareketleri orta tekrar aralığına, yedekte daha fazla tekrarla geçiyor.",
+ "Las zonas se tendrán en cuenta en los bloques siguientes.": "Bu bölgeler sonraki bloklarda dikkate alınacak."
 }
