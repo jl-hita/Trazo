@@ -140,7 +140,7 @@ public static class TrainingExerciseProgressionEngine
         // Never let a later pain-free record erase a recent unresolved pain signal.
         if (history.TakeLast(3).Any(x => x.PainReported))
             return Recommendation(TrainingExerciseProgressionAction.HoldAndReview,
-                "Hay una señal reciente de dolor. No progreses este ejercicio hasta revisar el problema y confirmar que es seguro retomarlo.");
+                "Hay una señal de dolor. No subas este ejercicio hasta que confirmes que ya no duele. Si sigue, consulta a un profesional sanitario.");
 
         if (prescription.ProgressionRule != TrainingProgressionRule.DoubleProgression)
             return Recommendation(TrainingExerciseProgressionAction.NotApplicable,

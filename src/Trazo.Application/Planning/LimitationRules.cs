@@ -66,8 +66,11 @@ public static class LimitationRules
     {
         var heavy = e.MinRepetitions < ShoulderPressMinimumRepetitions;
         var close = e.TargetRepetitionsInReserve is not { } reserve || reserve < ShoulderPressMinimumReserve;
-        if (!heavy && !close) return e;
+        // A technique has its own reserve for the segments it adds: it stays, at the protected reserve.
+        var closeTechnique = e.Technique is { TargetRir: var own } && own < ShoulderPressMinimumReserve;
+        if (!heavy && !close && !closeTechnique) return e;
         if (close) e = e with { TargetRepetitionsInReserve = ShoulderPressMinimumReserve };
+        if (closeTechnique) e = e with { Technique = e.Technique! with { TargetRir = ShoulderPressMinimumReserve } };
         return !heavy ? e : e with
         {
             MinRepetitions = ShoulderPressMinimumRepetitions,
@@ -121,6 +124,9 @@ public static class LimitationRules
             }
             if (e.TargetRepetitionsInReserve != was.TargetRepetitionsInReserve)
                 Write("targetRepetitionsInReserve", e.TargetRepetitionsInReserve);
+            // Only the reserve of the technique is written: the rest of it, and the user's mark on it, stay.
+            if (e.Technique?.TargetRir != was.Technique?.TargetRir && item["technique"] is JsonObject technique)
+                technique["targetRir"] = e.Technique!.TargetRir;
             if (item[UserAdjustments.FixedMark] is not JsonArray marks) continue;
             var kept = marks.Select(m => (string)m!).Where(m => !written.Contains(m)).ToArray();
             item.Remove(UserAdjustments.FixedMark);

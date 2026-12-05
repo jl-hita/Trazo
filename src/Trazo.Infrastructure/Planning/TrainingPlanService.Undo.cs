@@ -59,6 +59,8 @@ public sealed partial class TrainingPlanService
             foreach (var pending in touched)
                 pending.PrescriptionJson = LimitationRules.ProtectStored(pending.PrescriptionJson, plan.Limitations, presses);
         }
+        // The pain this workout reported goes with it.
+        db.PainHolds.RemoveRange(await db.PainHolds.Where(h => h.UserId == userId && h.SourceWorkoutLogId == workout.Id).ToListAsync(ct));
         db.PlanAdaptations.RemoveRange(rows);
         db.WorkoutLogs.Remove(workout);
         session.Status = PlannedSessionStatus.Planned;

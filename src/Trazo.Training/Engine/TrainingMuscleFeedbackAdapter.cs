@@ -32,7 +32,7 @@ public static class TrainingMuscleFeedbackAdapter
             {
                 blockedExercises.Add(group.Key);
                 decisions.Add(new(TrainingMuscleFeedbackAction.PauseExercise, null, group.Key,
-                    "Has indicado molestias fuertes en este ejercicio. Se pausa su progresión y debe revisarlo una persona antes de seguir."));
+                    "Has indicado molestias fuertes en este ejercicio. Se pausa su progresión. Si las molestias continúan, sustituye el ejercicio o consulta a un profesional sanitario."));
             }
             else if (recent.Count(item => EqualsValue(item.Discomfort, "mild")) >= 2)
             {

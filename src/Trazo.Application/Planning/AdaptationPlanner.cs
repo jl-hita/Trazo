@@ -38,7 +38,9 @@ public sealed record AdaptationInput(
     IReadOnlyList<TrainingAutoAdaptationRecord> RecentlyApplied,
     DateTimeOffset Now,
     /// <summary><see cref="IncreaseGuard.HeldExercises"/> of the same workouts: also holds what was marked outside a session's sets.</summary>
-    IReadOnlySet<string>? Held = null);
+    IReadOnlySet<string>? Held = null,
+    /// <summary>Pain about a whole session the person has not confirmed as gone, however long ago it was reported.</summary>
+    bool OpenSessionPain = false);
 
 /// <summary>The engine's reading of one exercise after a session. <see cref="NextLoadKg"/> is what the next session should show.</summary>
 public sealed record ExerciseAdvice(
@@ -106,6 +108,10 @@ public static class AdaptationPlanner
         // Pain precedence. Pain is a safety signal, never a performance signal. While a pain report is pending review
         // (general pain declared in the recent session window), nothing may increase automatically: not loads, not
         // repetitions, not sets. Pain on a specific exercise (any of its last three exposures) blocks that exercise.
+        // An open hold counts as a report that is still pending, however long ago it was made.
+        if (input.OpenSessionPain && sessionDecision.Action != TrainingAdaptationAction.PauseAffectedExerciseAndReview)
+            sessionDecision = TrainingAdaptationPolicy.Evaluate([new TrainingSessionFeedback(
+                TrainingSessionOutcome.Completed, PainSignal: TrainingPainSignal.NewOrWorsening)]);
         var painPending = sessionDecision.Action == TrainingAdaptationAction.PauseAffectedExerciseAndReview;
         var painExercises = input.ExerciseHistory
             .GroupBy(e => e.ExerciseId, StringComparer.Ordinal)
@@ -160,7 +166,7 @@ public static class AdaptationPlanner
             if (allowedRestores.Length > 0)
                 TryDecide("restore_volume", allowedRestores, "Se recupera una serie reducida antes, sin superar la dosis original.");
             else
-                notes.Add("No se recupera ninguna serie porque hay dolor pendiente de revisión.");
+                notes.Add("No se recupera ninguna serie porque hay dolor sin resolver.");
         }
 
         // Exercise-level progression.
@@ -216,7 +222,7 @@ public static class AdaptationPlanner
         if (painPending && !ReferenceEquals(result, raw) && result.Action == TrainingExerciseProgressionAction.HoldAndReview)
             result = result with
             {
-                Explanation = "No se incrementa la carga ni las repeticiones porque se ha declarado dolor. La progresión automática queda en pausa hasta revisarlo."
+                Explanation = "No se incrementa la carga ni las repeticiones porque se ha declarado dolor. La progresión automática queda en pausa hasta que confirmes que ya no duele."
             };
         var painNow = HasPain(latest);
         var earlier = history.Count > 1 ? WorkingLoad(history[^2]) : null;

@@ -136,6 +136,7 @@ public static partial class Localizer
     public static string? Translate(string? text, AppLanguage language)
     {
         if (string.IsNullOrWhiteSpace(text)) return text;
+        text = RetiredTexts.Replace(text);
         var direction = language switch
         {
             AppLanguage.Es => ToSpanish,

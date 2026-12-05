@@ -28,6 +28,12 @@ public static class DatabaseInitialization
         await LogSeedDifferencesAsync(scope.ServiceProvider);
         await scope.ServiceProvider.GetRequiredService<ExerciseImageSeeder>().SeedAsync();
 
+        // What pain was already holding back keeps holding until the person says it is gone.
+        var holds = await PainHoldBackfill.RunAsync(db);
+        if (holds > 0)
+            scope.ServiceProvider.GetRequiredService<ILogger<ExerciseSeedReportService>>()
+                .LogWarning("Opened {Holds} pain holds for what pain was already holding back.", holds);
+
         // After the seed, so the catalog says which exercises are presses.
         var repaired = await ShoulderPressRepair.RunAsync(db);
         if (repaired > 0)

@@ -1195,3 +1195,11 @@ are now checked apart, so every press that stays keeps two repetitions in reserv
 protection to what it brings back. Unlike other engine changes, this one reaches blocks already generated: at start-up, pending
 sessions of active plans with a shoulder limitation are repaired. Logged sessions are not touched. A technique the person adds
 to a press is not covered by this change.
+
+## Pain holds
+
+Pain on a set, on an exercise or on a whole session opens a hold (`pain_holds`) that keeps load, repetitions and sets from going
+up until the person confirms it is gone (`POST /api/v1/plans/pain-holds/{id}/resolve`). It never lapses with time or with later
+sessions, and a new report opens it again. Confirming lifts that hold only. Sessions done with a pain since closed are not a basis
+for an increase: a normal session comes first. A strong discomfort keeps its window of three exposures. At start-up, holds are
+opened for what pain was already holding back, and nothing older. The learning between blocks does not read the holds.
