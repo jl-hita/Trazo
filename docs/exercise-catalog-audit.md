@@ -74,3 +74,19 @@ The engine is shared with DietoExpress, so these should be ported together:
 4. Equal-priority isolation (lateral raises, curls, calves) is resolved only by the plan seed. Tiering by evidence, as done above for
    triceps and hamstrings, is the lever; the remaining ties are acceptable because equipment availability decides them.
 5. `requiredEquipment` overrides in code duplicate the seed; fold them into the seed so there is one source.
+
+## Vertical presses (2026-12-05)
+
+Reviewed the eleven `VerticalPush` entries. All count the deltoids whole and the triceps half, and all declare the shoulder.
+One change: `dumbbell-shoulder-press` 75 → 85.
+
+- Free weights and machines show no clear difference in hypertrophy (Haugen et al. 2023, doi:10.1186/s13102-023-00713-4, five
+  hypertrophy studies, abstract only; none specific to shoulder presses). EMG differences between implements say nothing about growth.
+- The catalog already ranks the dumbbell bench press with the barbell and Smith presses (96). 75 put the dumbbell overhead press
+  with secondary options, with no recorded reason.
+- 85 and not 96 is a tier, not a measurement. It does **not** keep the machine as the default: within 20 points the generator
+  rotates by the plan seed, so in hypertrophy and general fitness about half of the gym plans now open with, or only have, the
+  dumbbell press (100 of 200 seeds), beginners included. Anything from 76 to 95 selects the same.
+- 96 was rejected: it replaced the barbell press in strength plans and dropped the second variant in dumbbell plans.
+- The barbell presses stay: their trunk and lower back demand and the rack are a reason not to be a default, and no evidence says
+  more. For a coach to review.
