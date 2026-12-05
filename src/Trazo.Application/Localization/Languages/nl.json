@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Het genoteerde gewicht ligt veel hoger dan het vorige: het geldt pas als referentie als je het herhaalt. Was het een fout, corrigeer die.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "De deloadweek vervalt: in het vorige blok voltooide je het werk zonder vermoeidheid, pijn of ongemak en de prestatie hield stand. De volgende deload blijft staan.",
  "El usuario indicó zonas lesionadas ({0}).": "De gebruiker heeft geblesseerde zones aangegeven ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Oefeningen die ze belasten zijn vervangen in de komende trainingen.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Oefeningen zonder passende vervanging zijn uit de komende trainingen verwijderd.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Komende drukoefeningen gaan naar gematigde herhalingen, met meer herhalingen in reserve.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "In de volgende blokken wordt met de zones rekening gehouden."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Oefeningen die ze belasten zijn vervangen in de komende trainingen.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Oefeningen zonder passende vervanging zijn uit de komende trainingen verwijderd.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Komende drukoefeningen gaan naar gematigde herhalingen, met meer herhalingen in reserve.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "In de volgende blokken wordt met de zones rekening gehouden.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Deze training wacht op controle: er zijn geen oefeningen over. Voeg er een toe of sla hem over.",
+ "Rodilla": "Knie",
+ "Hombro": "Schouder",
+ "Zona lumbar": "Onderrug",
+ "Muñeca": "Pols",
+ "Codo": "Elleboog"
 }

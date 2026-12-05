@@ -105,7 +105,9 @@ public sealed record SessionView(
     // How each superset letter is alternated, for apps that declare the techniques capability.
     IReadOnlyList<Trazo.Training.TrainingSupersetPrescription>? Supersets = null,
     // The user fixed something in this session of a generated plan.
-    bool Customised = false);
+    bool Customised = false,
+    /// <summary>A pending session left without any exercise by the user's limitations: it cannot be logged until it has one.</summary>
+    bool NeedsReview = false);
 
 public sealed record WeekView(
     Guid PlanId, int WeekNumber, DateOnly? WeekStart, DateOnly? WeekEnd, string Timeline, MesocycleView? Mesocycle,

@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Zapisane obciążenie jest dużo większe niż poprzednie: nie będzie punktem odniesienia, dopóki go nie powtórzysz. Jeśli to błąd, popraw go.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Tydzień roztrenowania zostaje pominięty: w poprzednim bloku wykonałeś pracę bez zmęczenia, bólu i dyskomfortu, a wyniki się utrzymały. Następne roztrenowanie zostaje na swoim miejscu.",
  "El usuario indicó zonas lesionadas ({0}).": "Użytkownik zgłosił kontuzjowane obszary ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Ćwiczenia, które je obciążają, zostały zastąpione w nadchodzących treningach.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Ćwiczenia bez odpowiedniego zamiennika usunięto z nadchodzących treningów.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Pozostałe wyciskania przechodzą na umiarkowaną liczbę powtórzeń z większym zapasem.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Obszary te zostaną uwzględnione w kolejnych blokach."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Ćwiczenia, które je obciążają, zostały zastąpione w nadchodzących treningach.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Ćwiczenia bez odpowiedniego zamiennika usunięto z nadchodzących treningów.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Pozostałe wyciskania przechodzą na umiarkowaną liczbę powtórzeń z większym zapasem.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Obszary te zostaną uwzględnione w kolejnych blokach.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Ten trening wymaga przeglądu: nie zostały w nim żadne ćwiczenia. Dodaj jakieś lub go pomiń.",
+ "Rodilla": "Kolano",
+ "Hombro": "Bark",
+ "Zona lumbar": "Odcinek lędźwiowy",
+ "Muñeca": "Nadgarstek",
+ "Codo": "Łokieć"
 }

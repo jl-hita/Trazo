@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "記録された重量が前回よりはるかに大きいため、繰り返されるまで基準にしません。入力ミスなら修正してください。",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "ディロード週を省きます。前のブロックでは疲労・痛み・違和感なく完了し、パフォーマンスも維持されたためです。次のディロードは予定どおりです。",
  "El usuario indicó zonas lesionadas ({0}).": "ユーザーが負傷部位を申告しました（{0}）。",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "その部位に負荷がかかる種目は、今後のセッションで差し替えました。",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "適した代替がない種目は、今後のセッションから外しました。",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "今後のプレス種目は中程度の回数にし、余力の回数を増やします。",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "次のブロック以降もこの部位を考慮します。"
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "その部位に負荷がかかる種目は、今後のセッションで差し替えました。",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "適した代替がない種目は、今後のセッションから外しました。",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "今後のプレス種目は中程度の回数にし、余力の回数を増やします。",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "次のブロック以降もこの部位を考慮します。",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "このセッションは確認が必要です。種目がなくなりました。種目を追加するかスキップしてください。",
+ "Rodilla": "膝",
+ "Hombro": "肩",
+ "Zona lumbar": "腰",
+ "Muñeca": "手首",
+ "Codo": "肘"
 }

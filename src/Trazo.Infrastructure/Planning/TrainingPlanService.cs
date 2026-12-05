@@ -106,6 +106,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     private const int LoadReferenceLogs = 40;
     /// <summary><c>suggestionBasis</c> of an exercise last done too long ago to propose a load (see <see cref="StaleHistory"/>).</summary>
     private const string RecalibrateBasis = "recalibrate";
+    private const string EmptySessionMessage =
+        "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.";
     // A repetition range last trained longer than this before the last session of the exercise keeps no pending load change.
     private const int EarnedLoadRangeAgeDays = 14;
     // After a break longer than this a pending load change is dropped: the new block estimates from the last load lifted.
@@ -1138,11 +1140,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             changes.Add(Modified(session, original, session.PrescriptionJson));
         }
         // The record says what was done, and nothing that was not.
-        var done = new List<string> { $"El usuario indicó zonas lesionadas ({string.Join(", ", areas)})." };
-        if (swapped) done.Add("Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.");
-        if (withdrawn) done.Add("Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.");
-        if (protectedPress) done.Add("Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.");
-        done.Add("Las zonas se tendrán en cuenta en los bloques siguientes.");
+        var done = new List<string> { $"El usuario indicó zonas lesionadas ({string.Join(", ", areas.Select(SpanishArea))})." };
+        if (swapped) done.Add("En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.");
+        if (withdrawn) done.Add("Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.");
+        if (protectedPress) done.Add("Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.");
+        done.Add("Estas zonas se tendrán en cuenta en los bloques siguientes.");
         db.PlanAdaptations.Add(Traced(new PlanAdaptation
         {
             Id = Guid.NewGuid(), PlanId = plan.Id, Kind = LimitationsKind, ExerciseIds = touched.Distinct().ToArray(),
@@ -1895,6 +1897,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 new Dictionary<string, string[]> { ["performedAt"] = ["Es anterior al inicio del plan."] });
 
         var prescribed = PrescriptionJson.Read(session.PrescriptionJson);
+        // A session the limitations left empty is not one that can be done: it is reviewed (or skipped), never completed.
+        if (prescribed.Count == 0)
+            return PlanResult<LogResult>.Fail(PlanFailure.NotAllowed, EmptySessionMessage);
         var errors = new Dictionary<string, string[]>();
         foreach (var set in log.Sets)
         {
@@ -2631,43 +2636,67 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     private async Task LoadLastPerformanceAsync(
         Guid userId, IReadOnlyList<PlannedSession> sessions, bool premium, SessionGuidance guidance, CancellationToken ct)
     {
-        var ranges = new Dictionary<string, (int Min, int Max, decimal? Rir)>(StringComparer.Ordinal);
-        foreach (var e in sessions.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)))
-        {
-            ranges.TryAdd(e.ExerciseId, (e.MinRepetitions, e.MaxRepetitions, e.TargetRepetitionsInReserve));
-        }
-        // The exercise a swapped one replaced: its last performance is a reference for the replacement (see SwapContinuity).
+        // One reading for each way an exercise is prescribed: a heavy day and a volume day are judged on their own work.
+        var wanted = new HashSet<LastKey>();
         foreach (var s in sessions)
             foreach (var e in PrescriptionJson.Read(s.PrescriptionJson))
-                if (PrescriptionJson.SwappedFrom(s.PrescriptionJson, e.ExerciseId) is { } original)
-                    ranges.TryAdd(original, (e.MinRepetitions, e.MaxRepetitions, e.TargetRepetitionsInReserve));
-        var result = guidance.Last;
-        if (ranges.Count == 0) return;
-        var ids = ranges.Keys.ToList();
+            {
+                wanted.Add(LastKey.Of(e.ExerciseId, e));
+                // The exercise a swapped one replaced: its last performance is a reference for the replacement (see SwapContinuity).
+                if (PrescriptionJson.SwappedFrom(s.PrescriptionJson, e.ExerciseId) is { } original) wanted.Add(LastKey.Of(original, e));
+            }
+        if (wanted.Count == 0) return;
+        var ids = wanted.Select(k => k.ExerciseId).Distinct().ToList();
         var rows = await (from set in db.WorkoutSetLogs.AsNoTracking()
                           join log in db.WorkoutLogs.AsNoTracking() on set.WorkoutLogId equals log.Id
                           where log.UserId == userId && ids.Contains(set.ExerciseId) && set.Completed && set.SegmentIndex == 0
-                          select new { set.ExerciseId, log.Id, LoggedAt = log.PerformedAt, log.PerformedOn, set.SetNumber, set.WeightKg, set.Repetitions, set.Rir, set.PainReported })
+                          select new { set.ExerciseId, log.Id, log.PlannedSessionId, LoggedAt = log.PerformedAt, log.PerformedOn, set.SetNumber, set.WeightKg, set.Repetitions, set.Rir, set.PainReported })
             .ToListAsync(ct);
         foreach (var byExercise in rows.Where(r => r.WeightKg is > 0).GroupBy(r => r.ExerciseId))
             guidance.Lifted[byExercise.Key] = byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).First().Max(r => r.WeightKg!.Value);
         // A set done with pain is never what a load is proposed from.
         rows = rows.Where(r => !r.PainReported).ToList();
-        foreach (var byExercise in rows.GroupBy(r => r.ExerciseId))
+
+        // The range each of those workouts was asked for, read from the prescription of the session it was done in.
+        var doneIn = rows.Select(r => r.PlannedSessionId).Distinct().ToList();
+        var asked = new Dictionary<(Guid, string), (int Min, int Max)>();
+        foreach (var session in await db.PlannedSessions.AsNoTracking().Where(s => doneIn.Contains(s.Id))
+                     .Select(s => new { s.Id, s.PrescriptionJson }).ToListAsync(ct))
+            foreach (var e in PrescriptionJson.Read(session.PrescriptionJson))
+                asked[(session.Id, e.ExerciseId)] = (e.MinRepetitions, e.MaxRepetitions);
+
+        foreach (var key in wanted)
         {
-            var latest = byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).First();
+            var all = rows.Where(r => r.ExerciseId == key.ExerciseId).ToList();
+            if (all.Count == 0) continue;
+            var comparable = all.Where(r => asked.TryGetValue((r.PlannedSessionId, r.ExerciseId), out var range)
+                                            && range == (key.Min, key.Max)).ToList();
+            var source = comparable.Count > 0 ? comparable : all;
+            var history = source.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).ToList();
+            var latest = history[0];
             var sets = latest.OrderBy(r => r.SetNumber).ToList();
             var heaviest = sets.Max(r => r.WeightKg);
             decimal? suggested = null;
             string? basis = null;
             int? usedSessions = null;
-            if (heaviest is > 0 && StaleHistory.IsStale(latest.First().LoggedAt, clock.GetUtcNow()))
+            // Without work in this range, a load lifted for fewer repetitions is not one to start from.
+            var heavierRange = comparable.Count == 0 && (asked.TryGetValue((latest.First().PlannedSessionId, key.ExerciseId), out var other)
+                ? other.Min < key.Min
+                : sets.All(r => r.Repetitions < key.Min));
+            if (StaleHistory.IsStale(all.Max(r => r.LoggedAt), clock.GetUtcNow())) guidance.Stale.Add(key.ExerciseId);
+            if (heaviest is > 0 && (StaleHistory.IsStale(latest.First().LoggedAt, clock.GetUtcNow()) || heavierRange))
             {
-                // Too old to say what the user lifts today: what was done is still shown, no load is proposed.
+                // Too old, or too heavy, to say what to lift in this range: what was done is still shown, no load is proposed.
                 basis = RecalibrateBasis;
             }
-            else if (heaviest is > 0 && byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).Skip(1).FirstOrDefault()
-                         ?.Max(r => r.WeightKg) is { } before && LoadJump.IsUnconfirmed(heaviest.Value, before))
+            else if (heaviest is > 0 && comparable.Count == 0)
+            {
+                // Lighter work in another range: it can be repeated, it earns nothing here.
+                suggested = heaviest;
+                basis = "repeat";
+            }
+            else if (heaviest is > 0 && history.Skip(1).FirstOrDefault()?.Max(r => r.WeightKg) is { } before
+                     && LoadJump.IsUnconfirmed(heaviest.Value, before))
             {
                 // Written once and far above the time before: the earlier load is proposed until the new one is repeated.
                 suggested = before;
@@ -2676,27 +2705,25 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             else if (heaviest is > 0)
             {
                 // Proposing a heavier load is automatic progression, a Premium feature; everyone gets the last load to start from.
-                var range = ranges[byExercise.Key];
                 // The same bar as the progression: the latest sessions at this load at the top of the range (three when the reserve
                 // was not written, two when it was), and a step within the progression's own ceiling. A larger step is only given
                 // by the progression itself, which then writes it as the target.
                 var step = TrainingLoadEstimator.IncrementFor(heaviest.Value);
                 var atTop = premium && step <= heaviest.Value * TrainingExerciseProgressionEngine.DefaultMaximumLoadIncreasePercent / 100m && TopOfRangeConfirmed(
-                    byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt)
-                        .Select(g => g.Select(r => (r.WeightKg, r.Repetitions, r.Rir)).ToList()).ToList(),
-                    heaviest.Value, range.Max, range.Rir);
+                    history.Select(g => g.Select(r => (r.WeightKg, r.Repetitions, r.Rir)).ToList()).ToList(),
+                    heaviest.Value, key.Max, key.Rir);
                 suggested = atTop ? heaviest + step : heaviest;
                 basis = atTop ? "increase" : "repeat";
                 // With two or more sessions of the exercise, the load of the new one is estimated from the best of each (weighted towards the
                 // latest) instead of repeating the last one: a bad day does not drag the load down nor a good one push it up. Premium, like every automatic load.
                 if (premium && !atTop)
                 {
-                    var recent = StaleHistory.SinceLastBreak(byExercise.GroupBy(r => r.Id).OrderBy(g => g.First().LoggedAt).ToList(), g => g.First().LoggedAt)
+                    var recent = StaleHistory.SinceLastBreak(history.AsEnumerable().Reverse().ToList(), g => g.First().LoggedAt)
                         .Reverse().Take(LoadEstimationSessions).ToList();
                     if (LoadEstimation.Estimate(
                             recent.Select(g => g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0)
                                 .Select(r => new TrainingExecutedSet("working", r.WeightKg, r.Repetitions, r.Rir, true)).ToList()).ToList(),
-                            range.Min, range.Max, range.Rir, heaviest!.Value) is { } estimate)
+                            key.Min, key.Max, key.Rir, heaviest!.Value) is { } estimate)
                     {
                         suggested = estimate;
                         basis = "estimate";
@@ -2704,11 +2731,16 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                     }
                 }
             }
-            result[byExercise.Key] = new LastPerformanceView(
+            guidance.Last[key] = new LastPerformanceView(
                 sets[0].PerformedOn,
                 sets.Select(r => new LastSetView(r.SetNumber, r.WeightKg, r.Repetitions, r.Rir)).ToList(), suggested, basis, usedSessions);
         }
     }
+
+    private static string SpanishArea(string area) => area switch
+    {
+        "Knee" => "Rodilla", "Shoulder" => "Hombro", "LowerBack" => "Zona lumbar", "Wrist" => "Muñeca", "Elbow" => "Codo", _ => area
+    };
 
     private static bool TopOfRangeConfirmed(
         IReadOnlyList<List<(decimal? WeightKg, int? Repetitions, decimal? Rir)>> latestFirst, decimal load, int maximum, decimal? targetRir)
@@ -3243,10 +3275,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     }
 
     /// <summary>What the user did with the exercise a swapped one replaced, shown only while the replacement has no history of its own.</summary>
-    private static LastPerformanceView? ReplacedReference(PlannedSession session, string exerciseId, IReadOnlyDictionary<string, LastPerformanceView>? last)
+    private static LastPerformanceView? ReplacedReference(
+        PlannedSession session, TrainingExercisePrescription exercise, Dictionary<LastKey, LastPerformanceView>? last)
     {
-        if (last is null || PrescriptionJson.SwappedFrom(session.PrescriptionJson, exerciseId) is not { } original) return null;
-        return SwapContinuity.Reference(last.GetValueOrDefault(original), last.ContainsKey(exerciseId));
+        if (last is null || PrescriptionJson.SwappedFrom(session.PrescriptionJson, exercise.ExerciseId) is not { } original) return null;
+        return SwapContinuity.Reference(last.GetValueOrDefault(LastKey.Of(original, exercise)), last.ContainsKey(LastKey.Of(exercise.ExerciseId, exercise)));
     }
 
     private SessionView ToSessionView(PlannedSession session, WorkoutLog? log, SessionGuidance? guidance = null)
@@ -3255,7 +3288,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // A session already done is shown as it was; one still to be done goes through the guards.
         var shown = PrescriptionJson.Read(session.PrescriptionJson).OrderBy(e => e.Order)
             .Select(e => log is null && guidance is not null ? Guard(session, e, guidance)
-                : (Exercise: e, Last: last?.GetValueOrDefault(e.ExerciseId), Held: false))
+                : (Exercise: e, Last: last?.GetValueOrDefault(LastKey.Of(e.ExerciseId, e)), Held: false))
             .ToList();
         return new(
         session.Id, session.WeekNumber, session.Date, session.Date?.DayOfWeek, TitleOf(session.Title), session.EstimatedDurationMinutes,
@@ -3268,7 +3301,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             guidance?.ShowLast == true ? x.Last : null,
             PrescriptionJson.SupersetGroup(session.PrescriptionJson, e.ExerciseId),
             PrescriptionJson.IsExtra(session.PrescriptionJson, e.ExerciseId),
-            guidance?.ShowLast == true ? ReplacedReference(session, e.ExerciseId, last) : null,
+            guidance?.ShowLast == true ? ReplacedReference(session, e, last) : null,
             client.Techniques ? e.Technique : null,
             LoadModeOf(e.ExerciseId), x.Held); }).ToList(),
         log is null ? null : new LogView(
@@ -3281,6 +3314,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             ? TechniqueRules.WithinSets(PrescriptionJson.Supersets(session.PrescriptionJson),
                 PrescriptionJson.Read(session.PrescriptionJson).Select(e => (PrescriptionJson.SupersetGroup(session.PrescriptionJson, e.ExerciseId), e.Sets)))
             : null,
-        session.PrescriptionJson.Contains(UserAdjustments.FixedMark, StringComparison.Ordinal));
+        session.PrescriptionJson.Contains(UserAdjustments.FixedMark, StringComparison.Ordinal),
+        session.Status == PlannedSessionStatus.Planned && shown.Count == 0);
     }
 }

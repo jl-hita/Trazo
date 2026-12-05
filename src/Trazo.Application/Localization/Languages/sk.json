@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Zapísaná záťaž je oveľa vyššia než predchádzajúca: nepoužije sa ako referencia, kým ju nezopakuješ. Ak to bola chyba, oprav ju.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Odľahčovací týždeň sa vynecháva: v predchádzajúcom bloku si prácu dokončil bez únavy, bolesti a ťažkostí a výkon sa udržal. Ďalšie odľahčenie ostáva na svojom mieste.",
  "El usuario indicó zonas lesionadas ({0}).": "Používateľ uviedol zranené oblasti ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Cviky, ktoré ich zaťažujú, boli v nadchádzajúcich tréningoch nahradené.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Cviky bez vhodnej náhrady boli z nadchádzajúcich tréningov odstránené.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Zostávajúce tlaky prechádzajú na stredný počet opakovaní s väčšou rezervou.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Tieto oblasti sa zohľadnia v ďalších blokoch."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Cviky, ktoré ich zaťažujú, boli v nadchádzajúcich tréningoch nahradené.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Cviky bez vhodnej náhrady boli z nadchádzajúcich tréningov odstránené.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Zostávajúce tlaky prechádzajú na stredný počet opakovaní s väčšou rezervou.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Tieto oblasti sa zohľadnia v ďalších blokoch.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Tento tréning čaká na kontrolu: nezostali v ňom žiadne cviky. Nejaký pridaj alebo ho preskoč.",
+ "Rodilla": "Koleno",
+ "Hombro": "Rameno",
+ "Zona lumbar": "Driek",
+ "Muñeca": "Zápästie",
+ "Codo": "Lakeť"
 }

@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "기록된 중량이 이전보다 훨씬 큽니다. 다시 반복하기 전까지는 기준으로 사용하지 않습니다. 실수라면 수정하세요.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "디로드 주를 건너뜁니다. 이전 블록에서 피로, 통증, 불편감 없이 완료했고 수행 능력이 유지되었기 때문입니다. 다음 디로드는 그대로입니다.",
  "El usuario indicó zonas lesionadas ({0}).": "사용자가 부상 부위를 알렸습니다({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "해당 부위에 부하를 주는 운동은 남은 세션에서 교체했습니다.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "적합한 대체 운동이 없는 운동은 남은 세션에서 제외했습니다.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "남은 프레스 운동은 중간 반복 횟수로 바꾸고 여유 반복을 늘립니다.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "다음 블록에서도 이 부위를 고려합니다."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "해당 부위에 부하를 주는 운동은 남은 세션에서 교체했습니다.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "적합한 대체 운동이 없는 운동은 남은 세션에서 제외했습니다.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "남은 프레스 운동은 중간 반복 횟수로 바꾸고 여유 반복을 늘립니다.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "다음 블록에서도 이 부위를 고려합니다.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "이 세션은 검토가 필요합니다. 남은 운동이 없습니다. 운동을 추가하거나 건너뛰세요.",
+ "Rodilla": "무릎",
+ "Hombro": "어깨",
+ "Zona lumbar": "허리",
+ "Muñeca": "손목",
+ "Codo": "팔꿈치"
 }

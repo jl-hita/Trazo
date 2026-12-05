@@ -68,9 +68,14 @@ public static class LimitationRules
     /// <summary>Whether the limitations ask for the presses to be protected.</summary>
     public static bool ProtectsPresses(IEnumerable<string> limitations) => limitations.Select(Canonical).Contains(Shoulder);
 
-    /// <summary>The presses the shoulder protection applies to.</summary>
+    /// <summary>
+    /// The presses the shoulder protection applies to: horizontal and vertical. An area a catalog exercise declares takes it out
+    /// of the plan (in the shipped catalog, every vertical press, the dips and the lateral and front raises declare the
+    /// shoulder); the presses that stay are kept in a moderate range whatever their direction. Other exercises that move the
+    /// shoulder are governed only by what they declare.
+    /// </summary>
     public static IReadOnlySet<string> PressIds(IEnumerable<TrainingExerciseCandidate> catalog) =>
-        catalog.Where(c => c.MovementPattern == TrainingMovementPattern.HorizontalPush)
+        catalog.Where(c => c.MovementPattern is TrainingMovementPattern.HorizontalPush or TrainingMovementPattern.VerticalPush)
             .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>

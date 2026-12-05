@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Kirjattu paino on paljon edellistä suurempi: sitä ei käytetä vertailuna ennen kuin toistat sen. Jos se oli virhe, korjaa se.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Kevyt viikko jätetään väliin: edellisellä jaksolla teit työn ilman väsymystä, kipua tai vaivoja ja suorituskyky pysyi. Seuraava kevyt viikko pysyy paikallaan.",
  "El usuario indicó zonas lesionadas ({0}).": "Käyttäjä ilmoitti loukkaantuneet alueet ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Niitä kuormittavat liikkeet vaihdettiin tulevissa harjoituksissa.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Liikkeet, joille ei ole sopivaa korvaajaa, poistettiin tulevista harjoituksista.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Tulevissa punnerrusliikkeissä siirrytään kohtuullisiin toistoihin ja useampaan varatoistoon.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Alueet otetaan huomioon seuraavissa jaksoissa."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Niitä kuormittavat liikkeet vaihdettiin tulevissa harjoituksissa.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Liikkeet, joille ei ole sopivaa korvaajaa, poistettiin tulevista harjoituksista.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Tulevissa punnerrusliikkeissä siirrytään kohtuullisiin toistoihin ja useampaan varatoistoon.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Alueet otetaan huomioon seuraavissa jaksoissa.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Tämä harjoitus odottaa tarkistusta: siihen ei jäänyt yhtään liikettä. Lisää liike tai ohita harjoitus.",
+ "Rodilla": "Polvi",
+ "Hombro": "Olkapää",
+ "Zona lumbar": "Alaselkä",
+ "Muñeca": "Ranne",
+ "Codo": "Kyynärpää"
 }

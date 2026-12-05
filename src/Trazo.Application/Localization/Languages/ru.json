@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Записанный вес намного больше прежнего: он не станет ориентиром, пока вы его не повторите. Если это ошибка, исправьте.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Разгрузочная неделя пропускается: в прошлом блоке вы выполнили работу без усталости, боли и дискомфорта, а результаты держались. Следующая разгрузка остаётся на месте.",
  "El usuario indicó zonas lesionadas ({0}).": "Пользователь указал травмированные зоны ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Упражнения, нагружающие их, заменены в предстоящих тренировках.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Упражнения без подходящей замены убраны из предстоящих тренировок.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Предстоящие жимы переведены на умеренное число повторений с большим запасом.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Эти зоны будут учтены в следующих блоках."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Упражнения, нагружающие их, заменены в предстоящих тренировках.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Упражнения без подходящей замены убраны из предстоящих тренировок.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Предстоящие жимы переведены на умеренное число повторений с большим запасом.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Эти зоны будут учтены в следующих блоках.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Эта тренировка требует проверки: в ней не осталось упражнений. Добавь упражнение или пропусти её.",
+ "Rodilla": "Колено",
+ "Hombro": "Плечо",
+ "Zona lumbar": "Поясница",
+ "Muñeca": "Запястье",
+ "Codo": "Локоть"
 }

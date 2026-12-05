@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Den noterade vikten är mycket högre än den förra: den används inte som referens förrän du upprepar den. Var det ett fel, rätta det.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Avlastningsveckan hoppas över: i förra blocket klarade du arbetet utan trötthet, smärta eller obehag och prestationen höll. Nästa avlastning ligger kvar.",
  "El usuario indicó zonas lesionadas ({0}).": "Användaren har angett skadade områden ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Övningar som belastar dem har bytts ut i kommande pass.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Övningar utan en lämplig ersättning har tagits bort från kommande pass.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Kommande pressar går över till måttliga repetitioner, med fler repetitioner i reserv.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Områdena beaktas i nästa block."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Övningar som belastar dem har bytts ut i kommande pass.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Övningar utan en lämplig ersättning har tagits bort från kommande pass.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Kommande pressar går över till måttliga repetitioner, med fler repetitioner i reserv.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Områdena beaktas i nästa block.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Passet väntar på granskning: det har inga övningar kvar. Lägg till en eller hoppa över det.",
+ "Rodilla": "Knä",
+ "Hombro": "Axel",
+ "Zona lumbar": "Ländrygg",
+ "Muñeca": "Handled",
+ "Codo": "Armbåge"
 }

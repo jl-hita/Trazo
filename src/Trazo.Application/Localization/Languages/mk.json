@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Запишаната тежина е многу поголема од претходната: нема да биде референца додека не ја повториш. Ако е грешка, поправи ја.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Неделата за растоварување се прескокнува: во претходниот блок ја заврши работата без замор, болка и непријатност, а изведбата се одржа. Следното растоварување останува на своето место.",
  "El usuario indicó zonas lesionadas ({0}).": "Корисникот пријави повредени области ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Вежбите што ги оптоваруваат се заменети во преостанатите тренинзи.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Оние без соодветна замена се отстранети од преостанатите тренинзи.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Преостанатите потисоци преминуваат на умерен број повторувања, со повеќе повторувања во резерва.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Областите ќе се земат предвид во следните блокови."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Вежбите што ги оптоваруваат се заменети во преостанатите тренинзи.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Оние без соодветна замена се отстранети од преостанатите тренинзи.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Преостанатите потисоци преминуваат на умерен број повторувања, со повеќе повторувања во резерва.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Областите ќе се земат предвид во следните блокови.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Овој тренинг чека преглед: остана без вежби. Додај некоја или прескокни го.",
+ "Rodilla": "Колено",
+ "Hombro": "Рамо",
+ "Zona lumbar": "Долен дел од грбот",
+ "Muñeca": "Рачен зглоб",
+ "Codo": "Лакт"
 }

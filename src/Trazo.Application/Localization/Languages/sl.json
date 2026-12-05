@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Zapisana obremenitev je precej višja od prejšnje: ne bo referenca, dokler je ne ponoviš. Če je napaka, jo popravi.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Razbremenilni teden se izpusti: v prejšnjem bloku si delo opravil brez utrujenosti, bolečin in nelagodja, zmogljivost pa se je ohranila. Naslednja razbremenitev ostane na svojem mestu.",
  "El usuario indicó zonas lesionadas ({0}).": "Uporabnik je navedel poškodovana območja ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Vaje, ki jih obremenjujejo, so v prihodnjih treningih zamenjane.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Vaje brez ustrezne zamenjave so odstranjene iz prihodnjih treningov.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Preostali potiski preidejo na zmerno število ponovitev z več ponovitvami v rezervi.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Ta območja bodo upoštevana v naslednjih blokih."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Vaje, ki jih obremenjujejo, so v prihodnjih treningih zamenjane.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Vaje brez ustrezne zamenjave so odstranjene iz prihodnjih treningov.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Preostali potiski preidejo na zmerno število ponovitev z več ponovitvami v rezervi.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Ta območja bodo upoštevana v naslednjih blokih.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Ta trening čaka na pregled: v njem ni več nobene vaje. Dodaj katero ali ga preskoči.",
+ "Rodilla": "Koleno",
+ "Hombro": "Rama",
+ "Zona lumbar": "Spodnji del hrbta",
+ "Muñeca": "Zapestje",
+ "Codo": "Komolec"
 }

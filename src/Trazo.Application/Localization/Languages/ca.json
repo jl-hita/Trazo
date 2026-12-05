@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "La càrrega anotada és molt més gran que l'anterior: no s'usa com a referència fins que la repeteixis. Si era un error, corregeix-la.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "S'omet la setmana de descàrrega: en el bloc anterior vas completar la feina sense fatiga, dolor ni molèsties i el rendiment va aguantar. La següent descàrrega es manté al seu lloc.",
  "El usuario indicó zonas lesionadas ({0}).": "L'usuari ha indicat zones lesionades ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Els exercicis que les carreguen s'han substituït a les sessions pendents.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Els que no tenen un substitut compatible s'han retirat de les sessions pendents.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Els presses pendents passen a repeticions moderades, amb més repeticions en reserva.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Les zones es tindran en compte als blocs següents."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Els exercicis que les carreguen s'han substituït a les sessions pendents.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Els que no tenen un substitut compatible s'han retirat de les sessions pendents.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Els presses pendents passen a repeticions moderades, amb més repeticions en reserva.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Les zones es tindran en compte als blocs següents.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Aquesta sessió està pendent de revisió: s'ha quedat sense exercicis. Afegeix-ne algun o salta-te-la.",
+ "Rodilla": "Genoll",
+ "Hombro": "Espatlla",
+ "Zona lumbar": "Zona lumbar",
+ "Muñeca": "Canell",
+ "Codo": "Colze"
 }

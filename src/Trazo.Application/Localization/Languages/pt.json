@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "A carga registada é muito superior à anterior: não é usada como referência até a repetires. Se foi um erro, corrige-a.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "A semana de descarga é omitida: no bloco anterior completaste o trabalho sem fadiga, dor nem desconforto e o desempenho aguentou. A descarga seguinte mantém-se no lugar.",
  "El usuario indicó zonas lesionadas ({0}).": "O utilizador indicou zonas lesionadas ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Os exercícios que as sobrecarregam foram substituídos nas sessões pendentes.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Os que não têm um substituto compatível foram retirados das sessões pendentes.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Os presses pendentes passam a repetições moderadas, com mais repetições em reserva.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "As zonas serão tidas em conta nos próximos blocos."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Os exercícios que as sobrecarregam foram substituídos nas sessões pendentes.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Os que não têm um substituto compatível foram retirados das sessões pendentes.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Os presses pendentes passam a repetições moderadas, com mais repetições em reserva.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "As zonas serão tidas em conta nos próximos blocos.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Esta sessão está pendente de revisão: ficou sem exercícios. Adiciona algum ou salta-a.",
+ "Rodilla": "Joelho",
+ "Hombro": "Ombro",
+ "Zona lumbar": "Zona lombar",
+ "Muñeca": "Pulso",
+ "Codo": "Cotovelo"
 }

@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Το βάρος που σημειώθηκε είναι πολύ μεγαλύτερο από το προηγούμενο: δεν χρησιμοποιείται ως αναφορά μέχρι να το επαναλάβεις. Αν ήταν λάθος, διόρθωσέ το.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Η εβδομάδα αποφόρτισης παραλείπεται: στο προηγούμενο μπλοκ ολοκλήρωσες τη δουλειά χωρίς κόπωση, πόνο ή ενοχλήσεις και η απόδοση κράτησε. Η επόμενη αποφόρτιση μένει στη θέση της.",
  "El usuario indicó zonas lesionadas ({0}).": "Ο χρήστης δήλωσε τραυματισμένες περιοχές ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Οι ασκήσεις που τις επιβαρύνουν αντικαταστάθηκαν στις εκκρεμείς προπονήσεις.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Όσες δεν έχουν συμβατό υποκατάστατο αφαιρέθηκαν από τις εκκρεμείς προπονήσεις.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Οι εκκρεμείς πιέσεις περνούν σε μέτριες επαναλήψεις, με περισσότερες επαναλήψεις σε εφεδρεία.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Οι περιοχές θα ληφθούν υπόψη στα επόμενα μπλοκ."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Οι ασκήσεις που τις επιβαρύνουν αντικαταστάθηκαν στις εκκρεμείς προπονήσεις.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Όσες δεν έχουν συμβατό υποκατάστατο αφαιρέθηκαν από τις εκκρεμείς προπονήσεις.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Οι εκκρεμείς πιέσεις περνούν σε μέτριες επαναλήψεις, με περισσότερες επαναλήψεις σε εφεδρεία.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Οι περιοχές θα ληφθούν υπόψη στα επόμενα μπλοκ.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Αυτή η προπόνηση περιμένει έλεγχο: δεν της έμεινε καμία άσκηση. Πρόσθεσε κάποια ή παράλειψέ την.",
+ "Rodilla": "Γόνατο",
+ "Hombro": "Ώμος",
+ "Zona lumbar": "Οσφύς",
+ "Muñeca": "Καρπός",
+ "Codo": "Αγκώνας"
 }

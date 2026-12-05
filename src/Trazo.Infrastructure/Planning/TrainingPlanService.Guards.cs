@@ -11,7 +11,9 @@ public sealed partial class TrainingPlanService
     /// <summary>The last time of each exercise, and what holds an increase or a load back in the sessions being shown.</summary>
     private sealed class SessionGuidance
     {
-        public Dictionary<string, LastPerformanceView> Last { get; } = new(StringComparer.Ordinal);
+        public Dictionary<LastKey, LastPerformanceView> Last { get; } = [];
+        /// <summary>Exercises not done for so long that a target written back then no longer applies.</summary>
+        public HashSet<string> Stale { get; } = new(StringComparer.Ordinal);
         /// <summary>The heaviest load of the latest workout of each exercise, sets with pain included.</summary>
         public Dictionary<string, decimal> Lifted { get; } = new(StringComparer.Ordinal);
         /// <summary>A pain report on a whole session, or a pause or deload of the progression, holds every exercise.</summary>
@@ -19,8 +21,6 @@ public sealed partial class TrainingPlanService
         public IReadOnlySet<string> Held { get; set; } = new HashSet<string>();
         public HashSet<Guid> PlannedDeloadSessions { get; } = [];
         public HashSet<Guid> AdaptationDeloadSessions { get; } = [];
-        /// <summary>The presses a shoulder limitation keeps in a moderate range, per plan.</summary>
-        public Dictionary<Guid, IReadOnlySet<string>> ProtectedPresses { get; } = [];
         /// <summary>Plans written by the user: their loads are shown as written.</summary>
         public HashSet<Guid> ManualPlans { get; } = [];
         /// <summary>
@@ -28,6 +28,13 @@ public sealed partial class TrainingPlanService
         /// need the guards on their targets.
         /// </summary>
         public bool ShowLast { get; set; } = true;
+    }
+
+    /// <summary>An exercise as a session asks for it.</summary>
+    private readonly record struct LastKey(string ExerciseId, int Min, int Max, decimal? Rir)
+    {
+        public static LastKey Of(string exerciseId, TrainingExercisePrescription asked) =>
+            new(exerciseId, asked.MinRepetitions, asked.MaxRepetitions, asked.TargetRepetitionsInReserve);
     }
 
     private async Task<SessionGuidance> GuidanceAsync(
@@ -57,14 +64,8 @@ public sealed partial class TrainingPlanService
         }
 
         var planIds = sessions.Select(s => s.PlanId).Distinct().ToList();
-        var plans = await db.TrainingPlans.AsNoTracking().Where(p => planIds.Contains(p.Id)).Select(p => new { p.Id, p.Limitations, p.Origin }).ToListAsync(ct);
-        guidance.ManualPlans.UnionWith(plans.Where(p => p.Origin == TrainingPlanOrigin.Manual).Select(p => p.Id));
-        if (plans.Any(p => p.Limitations.Length > 0))
-        {
-            var presses = LimitationRules.PressIds((await LoadCandidatesAsync(ct)).Candidates);
-            foreach (var plan in plans.Where(p => LimitationRules.ProtectsPresses(p.Limitations)))
-                guidance.ProtectedPresses[plan.Id] = presses;
-        }
+        guidance.ManualPlans.UnionWith(await db.TrainingPlans.AsNoTracking()
+            .Where(p => planIds.Contains(p.Id) && p.Origin == TrainingPlanOrigin.Manual).Select(p => p.Id).ToListAsync(ct));
 
         await LoadLastPerformanceAsync(userId, sessions, premium, guidance, ct);
         return guidance;
@@ -77,7 +78,7 @@ public sealed partial class TrainingPlanService
     private (TrainingExercisePrescription Exercise, LastPerformanceView? Last, bool Held) Guard(
         PlannedSession session, TrainingExercisePrescription exercise, SessionGuidance guidance)
     {
-        var last = guidance.Last.GetValueOrDefault(exercise.ExerciseId);
+        var last = guidance.Last.GetValueOrDefault(LastKey.Of(exercise.ExerciseId, exercise));
         var held = guidance.AllHeld || guidance.Held.Contains(exercise.ExerciseId);
         var adaptationDeload = guidance.AdaptationDeloadSessions.Contains(session.Id);
         var noIncrease = held || adaptationDeload || guidance.PlannedDeloadSessions.Contains(session.Id);
@@ -85,13 +86,8 @@ public sealed partial class TrainingPlanService
         if (guidance.Lifted.TryGetValue(exercise.ExerciseId, out var lifted) && !(heaviest <= lifted)) heaviest = lifted;
 
         // A target written before a long break is not shown for a session still to be done.
-        if (last?.SuggestionBasis == RecalibrateBasis)
+        if (guidance.Stale.Contains(exercise.ExerciseId))
             exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
-        // A press brought into a moderate range does not start from a load only lifted in a heavier one: it is found again.
-        else if (last is not null && exercise.TargetLoadKg is null
-                 && guidance.ProtectedPresses.GetValueOrDefault(session.PlanId)?.Contains(exercise.ExerciseId) == true
-                 && last.Sets.All(s => s.Repetitions < exercise.MinRepetitions))
-            last = last with { SuggestedLoadKg = null, SuggestionBasis = RecalibrateBasis, BasedOnSessions = null };
 
         if (noIncrease && last?.SuggestedLoadKg > heaviest)
             last = last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null };

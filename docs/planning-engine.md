@@ -439,6 +439,9 @@ a new block): pain on a session among the last five; pain or a strong discomfort
 pause or an automatic deload of the progression in the last seven days; or the session belongs to a deload. A higher target already
 stored is not shown while held (a planned deload block keeps what it was generated with); the stored prescription is not rewritten.
 
+One exercise asked in two ranges gets one reading for each, from the workouts done in that range. Without any, work of a range
+with more repetitions can be repeated and earns nothing; work of a heavier range proposes no load (`recalibrate`).
+
 ## Progress (`GET /api/v1/plans/progress`)
 
 Read-only, built from every completed set the user ever logged (all plans), so it also works with a lapsed Premium and with no plan.
@@ -1168,6 +1171,17 @@ From a review of the expert cases (`docs/expert-review`). Blocks already generat
   intensification blocks too; their target load is not carried into the new range. Read from movement pattern and equipment. With
   only a barbell the press stays, at the lighter range. A precaution, not a diagnosis; both are product choices awaiting a coach.
 - **Limitations declared mid-plan** reach every pending session: ruled-out exercises are replaced, or withdrawn when nothing
-  compatible exists (a session may be left empty), and the shoulder range is applied. The same range holds for later swaps, added
-  exercises and the user's own edits. Logged sessions are not touched.
+  compatible exists, and the shoulder range is applied. The same range holds for later swaps, added exercises and the user's own
+  edits. Logged sessions are not touched. A pending session left without exercises is marked `needsReview`: it can be edited or
+  skipped, and logging it is refused.
+- **Shoulder scope** (`ShoulderScopeTests` pins it against the shipped catalog):
+
+  | Kind | Effect |
+  |---|---|
+  | Vertical presses, dips, lateral and front raises, overhead triceps extensions, dumbbell fly | declare the shoulder: taken out |
+  | Fixed-bar horizontal presses | taken out when another horizontal press can be done |
+  | Any press that stays, horizontal or vertical | 6-10 repetitions at least, 2 in reserve |
+  | Face pull, pull-apart, cable and machine flys and reverse flys, skull crusher, pushdown | no declaration: unchanged |
+
+  The last row is what the catalog declares today; it has not been reviewed by a clinician.
 

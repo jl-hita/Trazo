@@ -683,8 +683,14 @@
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Kaydedilen yük öncekinden çok daha yüksek: tekrarlamadan referans alınmaz. Hataysa düzelt.",
  "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Yük azaltma haftası atlanıyor: önceki blokta işi yorgunluk, ağrı ve rahatsızlık olmadan tamamladın ve performans korundu. Sonraki yük azaltma yerinde kalıyor.",
  "El usuario indicó zonas lesionadas ({0}).": "Kullanıcı sakatlanan bölgeleri bildirdi ({0}).",
- "Los ejercicios que las cargan se sustituyeron en las sesiones pendientes.": "Bu bölgeleri yükleyen egzersizler kalan antrenmanlarda değiştirildi.",
- "Los que no tienen un sustituto compatible se retiraron de las sesiones pendientes.": "Uygun bir alternatifi olmayanlar kalan antrenmanlardan çıkarıldı.",
- "Los presses pendientes pasan a repeticiones moderadas, con más repeticiones en reserva.": "Kalan pres hareketleri orta tekrar aralığına, yedekte daha fazla tekrarla geçiyor.",
- "Las zonas se tendrán en cuenta en los bloques siguientes.": "Bu bölgeler sonraki bloklarda dikkate alınacak."
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Bu bölgeleri yükleyen egzersizler kalan antrenmanlarda değiştirildi.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Uygun bir alternatifi olmayanlar kalan antrenmanlardan çıkarıldı.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Kalan pres hareketleri orta tekrar aralığına, yedekte daha fazla tekrarla geçiyor.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Bu bölgeler sonraki bloklarda dikkate alınacak.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Bu antrenman inceleme bekliyor: içinde egzersiz kalmadı. Bir tane ekle veya atla.",
+ "Rodilla": "Diz",
+ "Hombro": "Omuz",
+ "Zona lumbar": "Bel",
+ "Muñeca": "El bileği",
+ "Codo": "Dirsek"
 }

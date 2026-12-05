@@ -40,13 +40,24 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
 
     /// <summary>A past workout at the top of the range, hung from one of the last sessions of the plan so the week stays pending.</summary>
     private Task<bool> SeedAsync(
-        Started plan, int daysAgo, decimal kg = 60m, bool setPain = false, bool sessionPain = false, string? discomfort = null, int fromEnd = 0) =>
+        Started plan, int daysAgo, decimal kg = 60m, bool setPain = false, bool sessionPain = false, string? discomfort = null, int fromEnd = 0,
+        (int Min, int Max)? range = null) =>
         InDbAsync(async db =>
         {
             var row = await db.TrainingPlans.SingleAsync(p => p.UserId == plan.UserId);
             var session = (await db.PlannedSessions.Where(s => s.PlanId == row.Id).OrderByDescending(s => s.SequenceIndex).ToListAsync()).ElementAt(fromEnd);
             // The history is read against the prescription it was done with.
             session.PrescriptionJson = (await db.PlannedSessions.AsNoTracking().SingleAsync(s => s.Id == plan.SessionId)).PrescriptionJson;
+            var reps = plan.Max;
+            if (range is { } asked)
+            {
+                var root = JsonNode.Parse(session.PrescriptionJson)!.AsObject();
+                var item = root["exercises"]!.AsArray().OfType<JsonObject>().Single(i => (string)i["exerciseId"]! == plan.Exercise);
+                item["minRepetitions"] = asked.Min;
+                item["maxRepetitions"] = asked.Max;
+                session.PrescriptionJson = root.ToJsonString();
+                reps = asked.Max;
+            }
             var at = Now.AddDays(-daysAgo);
             var log = new WorkoutLog
             {
@@ -60,7 +71,7 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
                 log.Sets.Add(new WorkoutSetLog
                 {
                     Id = Guid.NewGuid(), WorkoutLogId = log.Id, ExerciseId = plan.Exercise, SetNumber = set, WeightKg = kg,
-                    Repetitions = plan.Max, Rir = 3m, Completed = true, PainReported = setPain && set == sets
+                    Repetitions = reps, Rir = 3m, Completed = true, PainReported = setPain && set == sets
                 });
             db.WorkoutLogs.Add(log);
             await db.SaveChangesAsync();
@@ -221,6 +232,98 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
         Assert.True(shown.GetProperty("increaseOnHold").GetBoolean());
     }
 
+    // ------------------------------------------------------------------ one exercise, two repetition ranges
+
+    private Task<bool> AskAsync(Started plan, Guid sessionId, int min, int max) =>
+        EditStoredAsync(sessionId, plan.Exercise, i => { i["minRepetitions"] = min; i["maxRepetitions"] = max; i.Remove("targetLoadKg"); });
+
+    [Fact]
+    public async Task WorkOfALighterRangeCanBeRepeatedButEarnsNothingInAHeavierOne()
+    {
+        var plan = await StartAsync();
+        await AskAsync(plan, plan.SessionId, 6, 8);
+        await SeedAsync(plan, 7, fromEnd: 1, range: (10, 12));
+        await SeedAsync(plan, 3, range: (10, 12));
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal("repeat", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+        Assert.Equal(60m, Prefilled(shown));
+    }
+
+    [Fact]
+    public async Task ALoadOfAHeavierRangeIsNotProposedForALighterOne()
+    {
+        var plan = await StartAsync();
+        await AskAsync(plan, plan.SessionId, 10, 12);
+        await SeedAsync(plan, 7, fromEnd: 1, range: (3, 6));
+        await SeedAsync(plan, 3, range: (3, 6));
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal("recalibrate", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+        Assert.Null(Prefilled(shown));
+    }
+
+    [Fact]
+    public async Task EachRangeIsReadFromItsOwnWork()
+    {
+        var plan = await StartAsync();
+        await AskAsync(plan, plan.SessionId, 10, 12);
+        await SeedAsync(plan, 10, fromEnd: 1, range: (10, 12));
+        await SeedAsync(plan, 7, range: (10, 12));
+        // The latest work, heavier and in another range, does not decide the volume day.
+        await SeedAsync(plan, 3, kg: 80m, fromEnd: 2, range: (6, 8));
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal("increase", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+        Assert.True(Prefilled(shown) is > 60m and < 70m, $"{Prefilled(shown)} kg");
+    }
+
+    // ------------------------------------------------------------------ a session left without exercises
+
+    [Fact]
+    public async Task ASessionTheLimitationsLeaveEmptyIsMarkedAndCannotBeCompletedUntilItHasExercises()
+    {
+        var (user, client, week) = await StartPlanAsync(profile: Strength());
+        var sessionId = week.GetProperty("sessions")[0].GetProperty("id").GetGuid();
+        await InDbAsync(async db =>
+        {
+            var session = await db.PlannedSessions.SingleAsync(s => s.Id == sessionId);
+            // With only a barbell nothing can take the place of an overhead press.
+            (await db.TrainingPlans.SingleAsync(p => p.UserId == user.Id)).AvailableEquipment = ["barbell"];
+            var press = PlanTestCatalog.Candidates().Single(c => c.ExerciseId == "ohp");
+            session.PrescriptionJson = PrescriptionJson.Serialize(
+                [PrescriptionJson.Read(session.PrescriptionJson)[0] with
+                    { ExerciseId = press.ExerciseId, Order = 1, PrimaryMuscleGroups = press.PrimaryMuscleGroups, SecondaryMuscleGroups = press.SecondaryMuscleGroups }]);
+            await db.SaveChangesAsync();
+            return true;
+        });
+        async Task<JsonElement> SessionAsync() => (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week")))
+            .GetProperty("sessions").EnumerateArray().Single(s => s.GetProperty("id").GetGuid() == sessionId);
+
+        (await client.PutAsJsonAsync("/api/v1/plans/current/limitations", new { limitations = new[] { "Shoulder" } })).EnsureSuccessStatusCode();
+
+        var empty = await SessionAsync();
+        Assert.Equal(0, empty.GetProperty("exercises").GetArrayLength());
+        Assert.True(empty.GetProperty("needsReview").GetBoolean());
+        var url = $"/api/v1/plans/current/sessions/{sessionId}";
+        foreach (var outcome in new[] { "Completed", "Partial", "NotCompleted" })
+        {
+            var refused = await client.PostAsJsonAsync(url + "/log", new { outcome, nonCompletionReason = "Other", sets = Array.Empty<object>() });
+            Assert.False(refused.IsSuccessStatusCode, await refused.Content.ReadAsStringAsync());
+        }
+        Assert.Equal("Planned", (await SessionAsync()).GetProperty("status").GetString());
+
+        var added = await client.PostAsJsonAsync(url + "/exercises", new { exerciseId = "leg-curl", sets = 3 });
+        Assert.True(added.StatusCode == HttpStatusCode.OK, await added.Content.ReadAsStringAsync());
+        var fixedSession = await SessionAsync();
+        Assert.False(fixedSession.GetProperty("needsReview").GetBoolean());
+        var logged = await client.PostAsJsonAsync(url + "/log", new { outcome = "Completed", sets = CompleteSets(fixedSession) });
+        Assert.True(logged.StatusCode == HttpStatusCode.OK, await logged.Content.ReadAsStringAsync());
+    }
+
     // ------------------------------------------------------------------ strong discomfort in the adaptation
 
     private static async Task<JsonElement> LogAsync(Started plan, string? discomfort)
@@ -330,6 +433,7 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
 
         var record = await InDbAsync(db => db.PlanAdaptations.AsNoTracking().Where(a => a.Kind.Contains("limitation")).SingleAsync());
         Assert.Contains("se retiraron", record.Explanation);
+        Assert.Contains("(Hombro)", record.Explanation);
         Assert.NotNull(record.ChangesJson);
         NewTextsInBothLanguagesTests.AssertEnglish(record.Explanation, "limitations");
     }
