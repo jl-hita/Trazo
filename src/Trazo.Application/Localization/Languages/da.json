@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Den automatiske progression er på pause, indtil du bekræfter, at det ikke længere gør ondt.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Intet sæt gives tilbage, fordi der er uafklaret smerte.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Intet sæt tilføjes ud fra muskelfeedback, fordi der er uafklaret smerte.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Der var smerte sidst, og du har bekræftet, at den er væk: den træning tæller ikke til mere belastning. Registrér først en normal træning."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Der var smerte sidst, og du har bekræftet, at den er væk: den træning tæller ikke til mere belastning. Registrér først en normal træning.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Mængden for {0} holdes ({1} sæt om ugen): der er en smerte, du ikke har bekræftet er væk, og det ekstra sæt ville belaste den."
 }

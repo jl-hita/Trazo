@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "يبقى التدرج التلقائي متوقفًا حتى تؤكد أن الألم زال.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "لا تُستعاد أي مجموعة لوجود ألم لم يُحسم بعد.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "لا تُضاف أي مجموعة بناءً على ملاحظاتك العضلية لوجود ألم لم يُحسم بعد.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "كان هناك ألم في المرة الأخيرة وقد أكدت أنه زال: تلك الحصة لا تُحتسب لزيادة الحمل. سجّل حصة عادية أولًا."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "كان هناك ألم في المرة الأخيرة وقد أكدت أنه زال: تلك الحصة لا تُحتسب لزيادة الحمل. سجّل حصة عادية أولًا.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "يبقى حجم {0} كما هو ({1} مجموعات أسبوعيًا): هناك ألم لم تؤكد زواله، والمجموعة الإضافية ستُحمِّله."
 }

@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Automatická progresia zostáva pozastavená, kým nepotvrdíš, že už to nebolí.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Žiadna séria sa nevracia, pretože bolesť ešte nie je vyriešená.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Na základe spätnej väzby o svaloch sa žiadna séria nepridáva, pretože bolesť ešte nie je vyriešená.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Naposledy tu bola bolesť a potvrdil(a) si, že odznela: ten tréning sa na zvýšenie záťaže nepočíta. Najprv zapíš normálny tréning."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Naposledy tu bola bolesť a potvrdil(a) si, že odznela: ten tréning sa na zvýšenie záťaže nepočíta. Najprv zapíš normálny tréning.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Objem pre {0} zostáva ({1} sérií týždenne): je tu bolesť, pri ktorej si nepotvrdil(a), že odznela, a séria navyše by ju zaťažila."
 }

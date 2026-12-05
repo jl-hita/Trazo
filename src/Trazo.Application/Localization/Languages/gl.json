@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "A progresión automática queda en pausa ata que confirmes que xa non doe.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Non se recupera ningunha serie porque hai dor sen resolver.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Non se engade ningunha serie polos comentarios musculares porque hai dor sen resolver.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "A última vez houbo dor e xa confirmaches que pasou: esa sesión non conta para subir a carga. Rexistra antes unha sesión normal."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "A última vez houbo dor e xa confirmaches que pasou: esa sesión non conta para subir a carga. Rexistra antes unha sesión normal.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Mantense o volume de {0} ({1} series semanais): hai unha dor que non confirmaches como resolta e a serie de máis cargaríaa."
 }

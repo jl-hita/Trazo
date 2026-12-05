@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Η αυτόματη πρόοδος μένει σε παύση μέχρι να επιβεβαιώσεις ότι δεν πονάει πια.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Δεν επανέρχεται κανένα σετ επειδή υπάρχει πόνος που δεν έχει λυθεί.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Δεν προστίθεται σετ από τα σχόλια για τους μύες επειδή υπάρχει πόνος που δεν έχει λυθεί.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Την τελευταία φορά υπήρχε πόνος και επιβεβαίωσες ότι πέρασε: εκείνη η προπόνηση δεν μετράει για αύξηση φορτίου. Κατάγραψε πρώτα μια κανονική προπόνηση."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Την τελευταία φορά υπήρχε πόνος και επιβεβαίωσες ότι πέρασε: εκείνη η προπόνηση δεν μετράει για αύξηση φορτίου. Κατάγραψε πρώτα μια κανονική προπόνηση.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Ο όγκος για {0} μένει ίδιος ({1} σετ την εβδομάδα): υπάρχει πόνος που δεν έχεις επιβεβαιώσει ότι πέρασε και το επιπλέον σετ θα τον επιβάρυνε."
 }

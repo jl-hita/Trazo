@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Aurrerapen automatikoa geldituta dago jada minik ematen ez duela baieztatu arte.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Ez da serierik berreskuratzen, konpondu gabeko mina dagoelako.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Ez da serierik gehitzen muskuluei buruzko erantzunengatik, konpondu gabeko mina dagoelako.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Azken aldian mina egon zen eta desagertu dela baieztatu duzu: saio hori ez da kontuan hartzen karga igotzeko. Erregistratu lehenik saio normal bat."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Azken aldian mina egon zen eta desagertu dela baieztatu duzu: saio hori ez da kontuan hartzen karga igotzeko. Erregistratu lehenik saio normal bat.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "{0} taldearen bolumena mantentzen da ({1} serie astean): desagertu dela baieztatu ez duzun min bat dago, eta serie gehigarriak kargatu egingo luke."
 }

@@ -1202,4 +1202,5 @@ Pain on a set, on an exercise or on a whole session opens a hold (`pain_holds`) 
 up until the person confirms it is gone (`POST /api/v1/plans/pain-holds/{id}/resolve`). It never lapses with time or with later
 sessions, and a new report opens it again. Confirming lifts that hold only. Sessions done with a pain since closed are not a basis
 for an increase: a normal session comes first. A strong discomfort keeps its window of three exposures. At start-up, holds are
-opened for what pain was already holding back, and nothing older. The learning between blocks does not read the holds.
+opened for what pain was already holding back, and nothing older. The learning between blocks adds no set, and gives none back, while a session pain is held; with pain on an exercise it
+only drops a raise that would give that exercise more sets.

@@ -307,6 +307,8 @@ internal static class EnglishCatalog
          "One weekly set of {0} is added (from {1} to {2}) as a trial: in the last two blocks performance did not rise, you completed the work with no fatigue or discomfort and answered that it felt low."),
         ("{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.",
          "{0}: the aerobic activity {1} ago may have loaded your legs; better wait about {2} more."),
+        ("Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.",
+         "{0} volume stays the same ({1} sets a week): there is a pain you have not confirmed as gone and the extra set would load it."),
         ("Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.",
          "The volume of {0} stays ({1} weekly sets): one more set was due as a trial, but it does not fit the time or limits of your sessions."),
         ("La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.",

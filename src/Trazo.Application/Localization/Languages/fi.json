@@ -700,5 +700,6 @@
  "La progresión automática queda en pausa hasta que confirmes que ya no duele.": "Automaattinen eteneminen on tauolla, kunnes vahvistat, ettei enää satu.",
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Sarjaa ei palauteta, koska kipu on vielä selvittämättä.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Lihaspalautteen perusteella ei lisätä sarjaa, koska kipu on vielä selvittämättä.",
- "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Viime kerralla oli kipua, ja olet vahvistanut sen menneen ohi: sitä harjoitusta ei lasketa kuorman lisäämiseen. Kirjaa ensin tavallinen harjoitus."
+ "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Viime kerralla oli kipua, ja olet vahvistanut sen menneen ohi: sitä harjoitusta ei lasketa kuorman lisäämiseen. Kirjaa ensin tavallinen harjoitus.",
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Lihasryhmän {0} määrä pysyy ({1} sarjaa viikossa): on kipu, jota et ole vahvistanut ohi menneeksi, ja lisäsarja kuormittaisi sitä."
 }
