@@ -68,6 +68,14 @@ with the coefficients of the *before* snapshot; `nominalSets.*` with each side's
 `time.sensitivityOverLimit` is an assumption (second side of unilateral work, 1.5 minutes per approach set beyond two), not a
 measurement of real sessions.
 
+## Reading the technical indicators
+
+- In editing routes they describe what the pure function leaves, which is not always a fault: an exercise the user adds may go
+  over the declared time, and withdrawing a vetoed exercise may leave a session empty on purpose.
+- The first baseline (engine 0.28.0) already shows a violation in generated plans: with a shoulder limitation, some presses reach
+  one repetition in reserve in the peak week (`technical.pressNotProtected`). The small test does not include such a profile; the
+  engine is not changed here.
+
 ## Always run in CI
 
 The sample definition, determinism, the technical limits on a few cases, and that the comparer reports a provoked harm, a provoked
