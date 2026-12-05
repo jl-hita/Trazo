@@ -8,6 +8,8 @@ public static class TrainingProgramVolumeAllocator
 {
     // All constants below are internal product limits (not guideline figures).
     private const int MinimumSetsPerExercise = 1;
+    // Beyond this many sets an exercise only grows when no other of its rank can take the set.
+    private const int SetsBeforeStacking = 4;
     private const int MaximumSetsPerExercise = 5;
     private const int MaximumSetsPerExerciseForStrength = 3;
     // The first lift of a strength session is its main lift: it may reach five sets (3-5 is the usual strength dose
@@ -137,12 +139,20 @@ public static class TrainingProgramVolumeAllocator
                         // lifts; an accessory only receives extra sets when no compound can still take one
                         // (per-exercise limit, a muscle at its ceiling or session time).
                         var rank = AllocationRank(exercise, goal, accessoryExerciseIds);
-                        var candidate = new AllocationCandidate(sessionIndex, exerciseIndex, score, localPrimaryVolume, rank);
+                        // Before an exercise takes a fifth set, one of the same rank with fewer goes first, as long as its own muscles
+                        // are still under their weekly target: the dose is spread without giving a muscle what it does not lack.
+                        // Strength keeps its order, where the main lift takes the volume first.
+                        var spread = goal != TrainingGoal.Strength && exercise.Sets < SetsBeforeStacking &&
+                                     exercise.PrimaryMuscleGroups.All(muscle => !applicableTargets.TryGetValue(muscle, out var wanted) ||
+                                         primaryVolume.GetValueOrDefault(muscle) + step <= wanted)
+                            ? 1 : 0;
+                        var candidate = new AllocationCandidate(sessionIndex, exerciseIndex, score, localPrimaryVolume, rank, spread);
                         if (best is null ||
                             candidate.Rank > best.Rank ||
                             (candidate.Rank == best.Rank &&
-                             (candidate.Score > best.Score ||
-                              (candidate.Score == best.Score && candidate.LocalPrimaryVolume < best.LocalPrimaryVolume))))
+                             (candidate.Spread > best.Spread || (candidate.Spread == best.Spread &&
+                              (candidate.Score > best.Score ||
+                               (candidate.Score == best.Score && candidate.LocalPrimaryVolume < best.LocalPrimaryVolume))))))
                             best = candidate;
                     }
                 }
@@ -625,7 +635,7 @@ public static class TrainingProgramVolumeAllocator
     }
 
     private sealed record AllocationCandidate(
-        int SessionIndex, int ExerciseIndex, decimal Score, decimal LocalPrimaryVolume, int Rank);
+        int SessionIndex, int ExerciseIndex, decimal Score, decimal LocalPrimaryVolume, int Rank, int Spread);
 }
 
 /// <summary>

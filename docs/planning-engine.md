@@ -1185,3 +1185,25 @@ From a review of the expert cases (`docs/expert-review`). Blocks already generat
 
   The last row is what the catalog declares today; it has not been reviewed by a clinician.
 
+## Engine 0.29.0: sets spread before they stack
+
+Hypertrophy and general fitness: before an exercise takes a fifth set, one of the same rank with fewer goes first, as long as
+its own primary muscles are still under their weekly target. The weekly targets, ceilings and the order compound before accessory are unchanged. Blocks already
+generated do not change.
+
+Measured on 360 hypertrophy profiles (intermediate and advanced, 2-4 days, 40-90 minutes, full gym and dumbbells-bench-bar,
+three seeds), week 3:
+
+| | 0.28.0 | 0.29.0 |
+|---|---|---|
+| Exercises with five sets | 37 % | 30 % |
+| Plans with 10 or more weekly sets of one exercise | 52 | 50 |
+| Major muscle under 4 weekly sets (count) | 10 | 0 |
+| Major muscle under 10 with 3+ days and 60+ minutes (count) | 33 | 36 |
+
+The last row is the cost: a few muscles end a little under ten sets. The same exercise twice a week is mostly a catalog matter,
+not an allocation one: the machine shoulder press is curated at 96 and the next vertical press at 75, one point outside the
+window within which the week varies exercises. Not solved either:
+with two days many plans train hamstrings once (no hinge in the second full-body session and one accessory slot), and with
+dumbbells the catalog holds one hamstring exercise.
+
