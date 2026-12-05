@@ -681,5 +681,16 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: den aerobe aktiviteten for {1} siden kan ha belastet beina; vent helst omtrent {2} til.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Mengden for {0} beholdes ({1} sett i uken): et ekstra sett skulle prøves, men det får ikke plass innenfor tiden eller grensene for øktene dine.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Den noterte vekten er langt høyere enn forrige: den brukes ikke som referanse før du gjentar den. Var det en feil, så rett den.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Avlastningsuken hoppes over: i forrige blokk fullførte du arbeidet uten tretthet, smerte eller ubehag, og prestasjonen holdt seg. Neste avlastning ligger der den lå."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Avlastningsuken hoppes over: i forrige blokk fullførte du arbeidet uten tretthet, smerte eller ubehag, og prestasjonen holdt seg. Neste avlastning ligger der den lå.",
+ "El usuario indicó zonas lesionadas ({0}).": "Brukeren har oppgitt skadde områder ({0}).",
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Øvelser som belaster dem, er byttet ut i de kommende øktene.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Øvelser uten en passende erstatning er fjernet fra de kommende øktene.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Kommende press går over til moderate repetisjoner, med flere repetisjoner i reserve.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Områdene tas med i vurderingen i de neste blokkene.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Denne økten venter på gjennomgang: den har ingen øvelser igjen. Legg til en, eller hopp over den.",
+ "Rodilla": "Kne",
+ "Hombro": "Skulder",
+ "Zona lumbar": "Korsrygg",
+ "Muñeca": "Håndledd",
+ "Codo": "Albue"
 }

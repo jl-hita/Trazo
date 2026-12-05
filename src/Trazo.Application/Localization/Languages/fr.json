@@ -681,5 +681,16 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0} : l'activité aérobie d'il y a {1} a pu solliciter les jambes ; mieux vaut attendre encore environ {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Le volume reste le même pour {0} ({1} séries par semaine) : une série de plus devait être essayée, mais elle ne tient pas dans la durée ou les limites de tes séances.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "La charge notée est bien supérieure à la précédente : elle ne sert pas de référence tant que tu ne la répètes pas. Si c'était une erreur, corrige-la.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "La semaine de décharge est supprimée : au bloc précédent tu as fait le travail sans fatigue, douleur ni gêne et la performance a tenu. La décharge suivante reste à sa place."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "La semaine de décharge est supprimée : au bloc précédent tu as fait le travail sans fatigue, douleur ni gêne et la performance a tenu. La décharge suivante reste à sa place.",
+ "El usuario indicó zonas lesionadas ({0}).": "L'utilisateur a indiqué des zones blessées ({0}).",
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Les exercices qui les sollicitent ont été remplacés dans les séances à venir.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Ceux sans remplaçant compatible ont été retirés des séances à venir.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Les développés à venir passent à des répétitions modérées, avec plus de répétitions en réserve.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Ces zones seront prises en compte dans les prochains blocs.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Cette séance est à revoir : elle n'a plus aucun exercice. Ajoutes-en un ou passe-la.",
+ "Rodilla": "Genou",
+ "Hombro": "Épaule",
+ "Zona lumbar": "Bas du dos",
+ "Muñeca": "Poignet",
+ "Codo": "Coude"
 }

@@ -681,5 +681,16 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: l'attività aerobica di {1} fa può aver affaticato le gambe; meglio aspettare circa altre {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Il volume di {0} resta invariato ({1} serie a settimana): era il momento di provare una serie in più, ma non sta nel tempo o nei limiti delle tue sessioni.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Il carico annotato è molto più alto del precedente: non viene usato come riferimento finché non lo ripeti. Se era un errore, correggilo.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "La settimana di scarico viene saltata: nel blocco precedente hai completato il lavoro senza affaticamento, dolore o fastidi e la prestazione ha tenuto. Il prossimo scarico resta dov'era."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "La settimana di scarico viene saltata: nel blocco precedente hai completato il lavoro senza affaticamento, dolore o fastidi e la prestazione ha tenuto. Il prossimo scarico resta dov'era.",
+ "El usuario indicó zonas lesionadas ({0}).": "L'utente ha indicato zone infortunate ({0}).",
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Gli esercizi che le sollecitano sono stati sostituiti nelle sessioni in programma.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Quelli senza un sostituto compatibile sono stati rimossi dalle sessioni in programma.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Le distensioni in programma passano a ripetizioni moderate, con più ripetizioni di riserva.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Le zone saranno considerate nei blocchi successivi.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Questa sessione è da rivedere: non ha più esercizi. Aggiungine uno o saltala.",
+ "Rodilla": "Ginocchio",
+ "Hombro": "Spalla",
+ "Zona lumbar": "Zona lombare",
+ "Muñeca": "Polso",
+ "Codo": "Gomito"
 }

@@ -681,5 +681,16 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: de duuractiviteit van {1} geleden kan je benen belast hebben; wacht liever nog ongeveer {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Het volume voor {0} blijft gelijk ({1} sets per week): een extra set was aan de beurt, maar die past niet in de tijd of grenzen van je trainingen.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Het genoteerde gewicht ligt veel hoger dan het vorige: het geldt pas als referentie als je het herhaalt. Was het een fout, corrigeer die.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "De deloadweek vervalt: in het vorige blok voltooide je het werk zonder vermoeidheid, pijn of ongemak en de prestatie hield stand. De volgende deload blijft staan."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "De deloadweek vervalt: in het vorige blok voltooide je het werk zonder vermoeidheid, pijn of ongemak en de prestatie hield stand. De volgende deload blijft staan.",
+ "El usuario indicó zonas lesionadas ({0}).": "De gebruiker heeft geblesseerde zones aangegeven ({0}).",
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Oefeningen die ze belasten zijn vervangen in de komende trainingen.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Oefeningen zonder passende vervanging zijn uit de komende trainingen verwijderd.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Komende drukoefeningen gaan naar gematigde herhalingen, met meer herhalingen in reserve.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "In de volgende blokken wordt met de zones rekening gehouden.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Deze training wacht op controle: er zijn geen oefeningen over. Voeg er een toe of sla hem over.",
+ "Rodilla": "Knie",
+ "Hombro": "Schouder",
+ "Zona lumbar": "Onderrug",
+ "Muñeca": "Pols",
+ "Codo": "Elleboog"
 }

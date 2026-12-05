@@ -681,5 +681,16 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: Die Ausdaueraktivität vor {1} kann die Beine belastet haben; warte besser noch etwa {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Das Volumen für {0} bleibt ({1} Sätze pro Woche): Ein zusätzlicher Satz wäre dran gewesen, passt aber nicht in Zeit oder Grenzen deiner Einheiten.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Das notierte Gewicht liegt weit über dem vorherigen: Es dient erst als Referenz, wenn du es wiederholst. War es ein Fehler, korrigiere es.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Die Entlastungswoche entfällt: Im letzten Block hast du alles ohne Ermüdung, Schmerzen oder Beschwerden geschafft und die Leistung hielt. Die nächste Entlastung bleibt, wo sie war."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Die Entlastungswoche entfällt: Im letzten Block hast du alles ohne Ermüdung, Schmerzen oder Beschwerden geschafft und die Leistung hielt. Die nächste Entlastung bleibt, wo sie war.",
+ "El usuario indicó zonas lesionadas ({0}).": "Der Nutzer hat verletzte Bereiche angegeben ({0}).",
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Übungen, die sie belasten, wurden in den ausstehenden Einheiten ersetzt.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Übungen ohne passenden Ersatz wurden aus den ausstehenden Einheiten entfernt.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Ausstehende Drückübungen wechseln zu moderaten Wiederholungen mit mehr Wiederholungen in Reserve.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Die Bereiche werden in den nächsten Blöcken berücksichtigt.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Diese Einheit muss überprüft werden: Sie hat keine Übungen mehr. Füge eine hinzu oder überspringe sie.",
+ "Rodilla": "Knie",
+ "Hombro": "Schulter",
+ "Zona lumbar": "Unterer Rücken",
+ "Muñeca": "Handgelenk",
+ "Codo": "Ellbogen"
 }

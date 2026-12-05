@@ -681,5 +681,16 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: aerobní aktivita před {1} mohla zatížit nohy; je lepší počkat ještě asi {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Objem pro {0} zůstává ({1} sérií týdně): měla se vyzkoušet série navíc, ale nevejde se do času nebo limitů tvých tréninků.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Zapsaná zátěž je mnohem vyšší než předchozí: nepoužije se jako reference, dokud ji nezopakuješ. Pokud šlo o chybu, oprav ji.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Odlehčovací týden se vynechává: v předchozím bloku jsi práci dokončil bez únavy, bolesti a potíží a výkon se udržel. Další odlehčení zůstává na svém místě."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Odlehčovací týden se vynechává: v předchozím bloku jsi práci dokončil bez únavy, bolesti a potíží a výkon se udržel. Další odlehčení zůstává na svém místě.",
+ "El usuario indicó zonas lesionadas ({0}).": "Uživatel uvedl zraněné oblasti ({0}).",
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Cviky, které je zatěžují, byly v nadcházejících trénincích nahrazeny.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "Cviky bez vhodné náhrady byly z nadcházejících tréninků odstraněny.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Zbývající tlaky přecházejí na střední počet opakování s větší rezervou.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Tyto oblasti budou zohledněny v dalších blocích.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Tento trénink čeká na kontrolu: nezbyly v něm žádné cviky. Nějaký přidej, nebo ho přeskoč.",
+ "Rodilla": "Koleno",
+ "Hombro": "Rameno",
+ "Zona lumbar": "Bedra",
+ "Muñeca": "Zápěstí",
+ "Codo": "Loket"
 }

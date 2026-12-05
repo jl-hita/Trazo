@@ -74,7 +74,11 @@ public sealed record ExerciseView(
     // Only for apps that declare the techniques capability; null means straight sets.
     Trazo.Training.TrainingTechniquePrescription? Technique = null,
     // What the weight of a set means: External, Bodyweight, BodyweightLoadable or Assisted. An app that does not know it keeps asking for a weight.
-    string LoadMode = "External");
+    string LoadMode = "External",
+    /// <summary>
+    /// Pain, a strong discomfort, a pause or a deload: neither the plan nor the app may propose more load than was last lifted.
+    /// </summary>
+    bool IncreaseOnHold = false);
 
 /// <summary>One set of the last time the user did an exercise.</summary>
 public sealed record LastSetView(int SetNumber, decimal? WeightKg, int? Repetitions, decimal? Rir);
@@ -101,7 +105,9 @@ public sealed record SessionView(
     // How each superset letter is alternated, for apps that declare the techniques capability.
     IReadOnlyList<Trazo.Training.TrainingSupersetPrescription>? Supersets = null,
     // The user fixed something in this session of a generated plan.
-    bool Customised = false);
+    bool Customised = false,
+    /// <summary>A pending session left without any exercise by the user's limitations: it cannot be logged until it has one.</summary>
+    bool NeedsReview = false);
 
 public sealed record WeekView(
     Guid PlanId, int WeekNumber, DateOnly? WeekStart, DateOnly? WeekEnd, string Timeline, MesocycleView? Mesocycle,

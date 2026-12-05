@@ -430,7 +430,17 @@ to about 30 before moving on, the chain of variations (`progressesTo`), timed ex
 Each exercise of `GET /plans/current/week` carries `lastPerformance` (null when the user never logged it): the date and the completed,
 pain-free sets of the latest session with that exercise in any of the user's plans, plus `suggestedLoadKg` and `suggestionBasis`.
 The load repeats the heaviest weight of that day (`repeat`) or adds one increment, 1 kg below 20 kg and 2.5 kg above, when every
-set at that weight reached the top of the repetition range (`increase`). `targetLoadKg` from the engine, when present, wins on the client.
+set at that weight reached the top of the repetition range in the latest sessions and that step is within the progression's 5 %
+ceiling (`increase`).
+
+A session still to be done carries one figure: with a `targetLoadKg`, `suggestedLoadKg` is null. `increaseOnHold` is true, and neither
+figure exceeds the last load lifted, while any of these holds (`IncreaseGuard`, shared with the adaptation and the load references of
+a new block): pain on a session among the last five; pain or a strong discomfort among the last three exposures of the exercise; a
+pause or an automatic deload of the progression in the last seven days; or the session belongs to a deload. A higher target already
+stored is not shown while held (a planned deload block keeps what it was generated with); the stored prescription is not rewritten.
+
+One exercise asked in two ranges gets one reading for each, from the workouts done in that range. Without any, work of a range
+with more repetitions can be repeated and earns nothing; work of a heavier range proposes no load (`recalibrate`).
 
 ## Progress (`GET /api/v1/plans/progress`)
 
@@ -483,7 +493,8 @@ of that muscle on those days stops the increase. A person with the health consen
 stored, so its absence does not stop the increase. Each change stays for the rest of the block (never in a deload, whose answers are not volume
 evidence either), has a 14-day cooldown per exercise (an added set, also per muscle) and is audited as `muscle_add_set` / `muscle_reduce_set`.
 A set the answers took away is not given back by the fatigue rule in that block. The next block starts from its own prescription.
-Discomfort is never automated: mild repeated or strong discomfort only adds a note (swap or review suggestion) to the adaptation report.
+Discomfort never changes an exercise or its sets by itself: mild repeated or strong discomfort adds a note (swap or review
+suggestion) to the adaptation report. A strong one also stops every automatic increase of that exercise (load, repetitions, sets).
 
 ### Questions about each muscle (engine 0.17.0)
 
@@ -1159,4 +1170,18 @@ From a review of the expert cases (`docs/expert-review`). Blocks already generat
   done with the equipment, and no horizontal press is prescribed under 6-10 repetitions at 2 in reserve, in strength and
   intensification blocks too; their target load is not carried into the new range. Read from movement pattern and equipment. With
   only a barbell the press stays, at the lighter range. A precaution, not a diagnosis; both are product choices awaiting a coach.
+- **Limitations declared mid-plan** reach every pending session: ruled-out exercises are replaced, or withdrawn when nothing
+  compatible exists, and the shoulder range is applied. The same range holds for later swaps, added exercises and the user's own
+  edits. Logged sessions are not touched. A pending session left without exercises is marked `needsReview`: it can be edited or
+  skipped, and logging it is refused.
+- **Shoulder scope** (`ShoulderScopeTests` pins it against the shipped catalog):
+
+  | Kind | Effect |
+  |---|---|
+  | Vertical presses, dips, lateral and front raises, overhead triceps extensions, dumbbell fly | declare the shoulder: taken out |
+  | Fixed-bar horizontal presses | taken out when another horizontal press can be done |
+  | Any press that stays, horizontal or vertical | 6-10 repetitions at least, 2 in reserve |
+  | Face pull, pull-apart, cable and machine flys and reverse flys, skull crusher, pushdown | no declaration: unchanged |
+
+  The last row is what the catalog declares today; it has not been reviewed by a clinician.
 

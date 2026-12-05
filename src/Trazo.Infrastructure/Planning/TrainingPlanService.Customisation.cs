@@ -54,7 +54,7 @@ public sealed partial class TrainingPlanService
             return PlanResult<SessionView>.Fail(PlanFailure.InvalidRequest, errors.Values.First()[0], errors);
 
         var change = UserAdjustments.Between(session.PrescriptionJson, wanted);
-        if (change.IsEmpty) return PlanResult<SessionView>.Ok(ToSessionView(session, null));
+        if (change.IsEmpty) return PlanResult<SessionView>.Ok(await PendingViewAsync(session, userId, ct));
 
         var now = clock.GetUtcNow();
         var targets = new List<PlannedSession> { session };
@@ -87,9 +87,9 @@ public sealed partial class TrainingPlanService
         {
             // The session being edited takes the change as asked; the later ones keep their easier weeks easy.
             var light = target.Id != session.Id && weeks.TryGetValue(target.MesocycleId, out var block) && IsLight(block, target);
-            Apply(target, layer, candidates, excluded, light, now, changes);
+            Apply(plan, target, layer, candidates, excluded, light, now, changes);
         }
-        if (changes.Count == 0) return PlanResult<SessionView>.Ok(ToSessionView(session, null));
+        if (changes.Count == 0) return PlanResult<SessionView>.Ok(await PendingViewAsync(session, userId, ct));
         db.PlanAdaptations.Add(Traced(new PlanAdaptation
         {
             Id = Guid.NewGuid(), PlanId = plan.Id, Kind = EditKind,
@@ -98,7 +98,7 @@ public sealed partial class TrainingPlanService
             Explanation = fromNowOn ? "El usuario editó esta sesión y sus próximas repeticiones." : "El usuario editó esta sesión."
         }, PrescriptionSources.User, changes));
         if (!await SaveUnlessConflictAsync(ct)) return PlanResult<SessionView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
-        return PlanResult<SessionView>.Ok(ToSessionView(session, null));
+        return PlanResult<SessionView>.Ok(await PendingViewAsync(session, userId, ct));
     }
 
     public async Task<PlanResult<PlanView>> UpdateSessionMinutesAsync(Guid userId, int minutes, CancellationToken ct)
@@ -156,17 +156,18 @@ public sealed partial class TrainingPlanService
         block.IsDeload || block.PhaseType == PreparationPhase.PhaseType || PrescriptionJson.IsAdaptationDeload(session.PrescriptionJson);
 
     private static void Apply(
-        PlannedSession session, SessionAdjustment adjustment, IReadOnlyCollection<TrainingExerciseCandidate> candidates,
+        TrainingPlan plan, PlannedSession session, SessionAdjustment adjustment, IReadOnlyCollection<TrainingExerciseCandidate> candidates,
         IReadOnlySet<string> excluded, bool light, DateTimeOffset now, List<SessionChange> changes)
     {
         var adjusted = UserAdjustments.Apply(session.PrescriptionJson, adjustment, candidates, excluded, light);
-        if (adjusted.Json == session.PrescriptionJson) return;
+        var safe = LimitationRules.ProtectStored(adjusted.Json, plan.Limitations, LimitationRules.PressIds(candidates));
+        if (safe == session.PrescriptionJson) return;
         var before = session.PrescriptionJson;
-        session.PrescriptionJson = adjusted.Json;
+        session.PrescriptionJson = safe;
         session.EstimatedDurationMinutes = Math.Clamp(
             session.EstimatedDurationMinutes + (int)Math.Round(adjusted.ExtraSeconds / 60.0), 10, 240);
         session.UpdatedAt = now;
-        changes.Add(Modified(session, before, adjusted.Json));
+        changes.Add(Modified(session, before, safe));
     }
 
     /// <summary>
@@ -188,7 +189,7 @@ public sealed partial class TrainingPlanService
             if (stored.FirstOrDefault(a => a.SessionTitle == session.Title) is not { } own) continue;
             var adjustment = UserAdjustments.Read(own.AdjustmentJson);
             var count = changes.Count;
-            Apply(session, adjustment, candidates, excluded, IsLight(block, session), now, changes);
+            Apply(plan, session, adjustment, candidates, excluded, IsLight(block, session), now, changes);
             if (changes.Count > count) exercises.UnionWith(adjustment.Removed.Concat(adjustment.Pins.Select(p => p.ExerciseId)));
         }
         if (changes.Count == 0) return;

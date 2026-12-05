@@ -681,5 +681,16 @@
  "{0}: la actividad aeróbica de hace {1} puede haber cargado las piernas; conviene esperar unas {2} más.": "{0}: aerobna aktivnost od prije {1} možda je opteretila noge; bolje pričekati još oko {2}.",
  "Se mantiene el volumen de {0} ({1} series semanales): tocaba probar una serie más, pero no cabe en el tiempo o los límites de tus sesiones.": "Volumen za {0} ostaje ({1} serija tjedno): trebalo je probati seriju više, ali ne stane u vrijeme ili granice tvojih treninga.",
  "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.": "Upisano opterećenje mnogo je veće od prethodnog: neće biti referenca dok ga ne ponoviš. Ako je pogreška, ispravi ga.",
- "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Tjedan rasterećenja se preskače: u prethodnom bloku odradio si posao bez umora, boli i nelagode, a izvedba se održala. Sljedeće rasterećenje ostaje gdje je bilo."
+ "Se omite la semana de descarga: en el bloque anterior completaste el trabajo sin fatiga, dolor ni molestias y el rendimiento aguantó. La siguiente descarga sigue en su sitio.": "Tjedan rasterećenja se preskače: u prethodnom bloku odradio si posao bez umora, boli i nelagode, a izvedba se održala. Sljedeće rasterećenje ostaje gdje je bilo.",
+ "El usuario indicó zonas lesionadas ({0}).": "Korisnik je prijavio ozlijeđena područja ({0}).",
+ "En las sesiones pendientes se sustituyeron ejercicios que cargan esas zonas.": "Vježbe koje ih opterećuju zamijenjene su u preostalim treninzima.",
+ "Los ejercicios sin un sustituto compatible se retiraron de las sesiones pendientes.": "One bez odgovarajuće zamjene uklonjene su iz preostalih treninga.",
+ "Los press de las sesiones pendientes pasan a un mínimo de repeticiones más alto, con más repeticiones en reserva.": "Preostali potisci prelaze na umjeren broj ponavljanja, s više ponavljanja u rezervi.",
+ "Estas zonas se tendrán en cuenta en los bloques siguientes.": "Ta područja uzet će se u obzir u sljedećim blokovima.",
+ "Esta sesión está pendiente de revisión: se ha quedado sin ejercicios. Añade alguno o sáltala.": "Ovaj trening čeka pregled: ostao je bez vježbi. Dodaj neku ili ga preskoči.",
+ "Rodilla": "Koljeno",
+ "Hombro": "Rame",
+ "Zona lumbar": "Donji dio leđa",
+ "Muñeca": "Ručni zglob",
+ "Codo": "Lakat"
 }

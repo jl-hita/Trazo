@@ -58,6 +58,10 @@ public sealed class FlexibleRegistrationTests() : PlansApiBase(enforced: false)
         return client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log", body);
     }
 
+    /// <summary>The exercises of a session without the flag that only speaks about a session still to be done.</summary>
+    private static string Prescribed(JsonElement session) =>
+        session.GetProperty("exercises").ToString().Replace(",\"increaseOnHold\":true", "").Replace(",\"increaseOnHold\":false", "");
+
     private async Task<List<PlanAdaptation>> AuditAsync()
     {
         using var scope = _factory.Services.CreateScope();
@@ -259,14 +263,14 @@ public sealed class FlexibleRegistrationTests() : PlansApiBase(enforced: false)
         var snapshots = new Dictionary<int, string>();
         foreach (var i in new[] { 0, 2, 3, 4 })
         {
-            snapshots[i] = (await BlockSessionsAsync(client))[i].GetProperty("exercises").ToString(); // what was prescribed when it was done
+            snapshots[i] = Prescribed((await BlockSessionsAsync(client))[i]); // what was prescribed when it was done
             Assert.Equal(HttpStatusCode.OK, (await LogAsync(client, sessions[i], Now.AddDays(-6 + i), stressed: i > 0)).StatusCode);
         }
 
         var after = await BlockSessionsAsync(client);
         // Executed sessions keep exactly what was prescribed when they were done: no later adaptation rewrites them.
         foreach (var (i, exercises) in snapshots)
-            Assert.Equal(exercises, after[i].GetProperty("exercises").ToString());
+            Assert.Equal(exercises, Prescribed(after[i]));
         Assert.Contains(await AuditAsync(), a => a.Kind == "deload");
         // The forgotten session lies BEFORE the furthest point of the program: the deload does not reach it.
         Assert.DoesNotContain(after[1].GetProperty("exercises").EnumerateArray(), e => e.GetProperty("progressionRule").GetString() == "None");

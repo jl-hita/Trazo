@@ -7,7 +7,7 @@ namespace Trazo.Training;
 public static class TrainingExerciseProgressionEngine
 {
     private const int RequiredConsecutiveTopRangeExposures = 2;
-    private const decimal DefaultMaximumLoadIncreasePercent = 5m;
+    public const decimal DefaultMaximumLoadIncreasePercent = 5m;
     // Without the reserve written down, effort is unknown: one more session at the top is asked for instead.
     private const int RequiredTopRangeExposuresWithoutReserve = 3;
     private const int ClearlyAboveRangeRepetitions = 2;
