@@ -13,7 +13,7 @@ public static class HealthData
     public static bool IsCarriedBy(ParsedLog log) =>
         log.Pain || Is(log.NonCompletionReason, Illness)
         || log.Sets.Any(s => s.Pain || Is(s.SkippedReason, Pain) || Is(s.SkippedReason, Illness))
-        || log.ExerciseFeedback?.Values.Any(f => f.Discomfort is { } d && !Is(d, "none")) == true;
+        || log.ExerciseFeedback?.Values.Any(f => f.Pain || (f.Discomfort is { } d && !Is(d, "none"))) == true;
 
     /// <summary>The same log with nothing about health: the marks are cleared and the reasons become "other".</summary>
     public static ParsedLog Withhold(ParsedLog log) => log with
@@ -26,7 +26,7 @@ public static class HealthData
             SkippedReason = Is(s.SkippedReason, Pain) || Is(s.SkippedReason, Illness) ? "other" : s.SkippedReason
         }).ToList(),
         ExerciseFeedback = log.ExerciseFeedback?
-            .Select(p => (p.Key, Answer: p.Value with { Discomfort = null }))
+            .Select(p => (p.Key, Answer: p.Value with { Discomfort = null, Pain = false }))
             .Where(p => p.Answer.Stimulus is not null || p.Answer.PreFatigue is not null)
             .ToDictionary(p => p.Key, p => p.Answer, StringComparer.Ordinal)
     };

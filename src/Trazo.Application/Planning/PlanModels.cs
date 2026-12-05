@@ -96,7 +96,9 @@ public sealed record LoggedSetView(string ExerciseId, int SetNumber, decimal? We
 
 public sealed record LogView(
     Guid Id, DateTimeOffset LoggedAt, string Outcome, string NonCompletionReason, string Recovery, decimal? SessionRpe,
-    bool PainReported, string? Notes, IReadOnlyList<LoggedSetView> Sets, DateTimeOffset? PerformedAt = null, DateOnly? PerformedOn = null);
+    bool PainReported, string? Notes, IReadOnlyList<LoggedSetView> Sets, DateTimeOffset? PerformedAt = null, DateOnly? PerformedOn = null,
+    // What was answered about each exercise, so a workout taken back to be corrected keeps it.
+    IReadOnlyDictionary<string, ExerciseFeedbackInput>? ExerciseFeedback = null);
 
 /// <summary><c>Date</c> is the planned date; <c>SequenceIndex</c> is the position of the session in the program (it never changes).</summary>
 public sealed record SessionView(
@@ -303,7 +305,11 @@ public sealed record LogSessionRequest(
 public sealed record MuscleFeedbackInput(string? Recovery, string? Workload);
 
 /// <summary>The three post-exercise questions: stimulus low|adequate|high, discomfort none|mild|strong, pre-fatigue recovered|loaded.</summary>
-public sealed record ExerciseFeedbackInput(string? Stimulus, string? Discomfort, string? PreFatigue);
+/// <summary>
+/// The answers about one exercise. <c>Pain</c> says it hurt; the app sends it for an exercise that is no longer in the session
+/// (swapped during the workout), whose sets cannot carry the flag.
+/// </summary>
+public sealed record ExerciseFeedbackInput(string? Stimulus, string? Discomfort, string? PreFatigue, bool Pain = false);
 
 /// <summary>An exercise the user adds to one session. Sets, repetitions, RIR and rest are optional and default to a moderate dose.</summary>
 public sealed record AddExerciseRequest(string? ExerciseId, int? Sets, int? MinRepetitions, int? MaxRepetitions, decimal? TargetRir, int? RestSeconds);
