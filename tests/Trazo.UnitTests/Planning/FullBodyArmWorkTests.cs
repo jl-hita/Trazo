@@ -31,7 +31,7 @@ public sealed class FullBodyArmWorkTests
         Assert.True(generation.Succeeded, string.Join("; ", generation.Errors));
         var byId = catalog.ToDictionary(c => c.ExerciseId, StringComparer.OrdinalIgnoreCase);
         return generation.Sessions.Where(s => s.WeekNumber == 3)
-            .SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson).Select(e => (byId[e.ExerciseId], e.Sets, s.EstimatedDurationMinutes)))
+            .SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson).Select(e => (byId[e.ExerciseId], e.Sets, s.PlanningMinutes)))
             .ToArray();
     }
 

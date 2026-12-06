@@ -61,7 +61,7 @@ public sealed class GenerationScorecardTests(ITestOutputHelper output)
     }
 
     private static List<Week> Weeks(MesocycleGeneration block) => block.Sessions.GroupBy(s => s.WeekNumber).OrderBy(g => g.Key)
-        .Select(g => new Week(g.Select(s => (s.Title, s.EstimatedDurationMinutes,
+        .Select(g => new Week(g.Select(s => (s.Title, s.PlanningMinutes,
             (IReadOnlyList<TrainingExercisePrescription>)PrescriptionJson.Read(s.PrescriptionJson).OrderBy(e => e.Order).ToList())).ToList()))
         .ToList();
 

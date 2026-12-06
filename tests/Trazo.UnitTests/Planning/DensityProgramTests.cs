@@ -443,7 +443,7 @@ public sealed class DensityProgramApiTests() : PlansApiBase(enforced: false)
         var sheetResponse = await client.PostAsJsonAsync("/api/v1/plans/programs/advanced-density-3/sheet", new { maxSessionMinutes = 30 });
         Assert.True(sheetResponse.IsSuccessStatusCode, await sheetResponse.Content.ReadAsStringAsync());
         var sheet = await JsonAsync(sheetResponse);
-        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 28, 30);
+        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 28, 30 + DisplayedExcess.LargestMinutes);
 
         var intermediate = await client.PostAsJsonAsync("/api/v1/plans/programs/advanced-density-3", new { experience = "Intermediate" });
         Assert.Equal(HttpStatusCode.BadRequest, intermediate.StatusCode);

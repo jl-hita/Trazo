@@ -94,7 +94,7 @@ public sealed class DecisionScenarioTests
 
     [Fact]
     public void NoSessionIsLongerThanTheTimeOffered() =>
-        None(Planned.Where(s => s.Result.Sessions.Any(x => x.EstimatedDurationMinutes > s.Minutes)).Select(s => s.Name));
+        None(Planned.Where(s => s.Result.Sessions.Any(x => x.PlanningMinutes > s.Minutes)).Select(s => s.Name));
 
     [Fact]
     public void NoMuscleGoesOverTwentyWeeklySets_ExceptTheGlutesOfStrengthWithNoHeavyLegLift()

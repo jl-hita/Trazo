@@ -4,6 +4,16 @@ using Xunit;
 
 namespace Trazo.UnitTests.Planning;
 
+/// <summary>
+/// What the displayed duration can exceed the declared maximum by until the allocation limits with the same model (phase 5, decision D-P02):
+/// the largest excess measured over the 770 profiles and 5 seeds of the engine baseline. Tests of what a program or a plan SHOWS use it;
+/// tests of what the engine DECIDES read <c>PlanningMinutes</c> and need no margin.
+/// </summary>
+internal static class DisplayedExcess
+{
+    public const int LargestMinutes = 16;
+}
+
 /// <summary>PR 1c: the duration the person is told counts the approach sets that are prescribed and the second side of one-sided work.</summary>
 public sealed class DisplayedDurationTests
 {

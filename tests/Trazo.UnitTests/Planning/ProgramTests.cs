@@ -257,7 +257,8 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
 
         var longest = sheet.GetProperty("longestSessionMinutes").GetInt32();
         Assert.InRange(sheet.GetProperty("shortestSessionMinutes").GetInt32(), 1, longest);
-        Assert.InRange(longest, 1, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        // What the sheet shows can exceed the program's minutes by the displayed excess until the allocation limits with that duration (D-P02).
+        Assert.InRange(longest, 1, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32() + DisplayedExcess.LargestMinutes);
         var untrained = sheet.GetProperty("untrainedMuscles").EnumerateArray().Select(m => m.GetString()).ToList();
         var trained = sheet.GetProperty("weeklySets").EnumerateArray().Select(m => m.GetProperty("muscle").GetString()).ToList();
         Assert.Empty(untrained.Intersect(trained));
@@ -274,7 +275,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
         var sheet = await JsonAsync(sheetResponse);
         Assert.Equal(45, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
         Assert.Equal(35, sheet.GetProperty("program").GetProperty("minimumSessionMinutes").GetInt32());
-        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 45);
+        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 45 + DisplayedExcess.LargestMinutes);
 
         var created = await client.PostAsJsonAsync("/api/v1/plans/programs/low-volume-2", new { });
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);

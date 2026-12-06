@@ -57,7 +57,7 @@ public sealed class ScenarioBatteryTests(ITestOutputHelper output)
         var generation = MesocycleGenerator.Generate(profile, 7, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates());
         Assert.True(generation.Succeeded, string.Join("; ", generation.Errors));
         return generation.Sessions
-            .Select(s => new Session(s.WeekNumber, s.EstimatedDurationMinutes, PrescriptionJson.Read(s.PrescriptionJson).ToList())).ToList();
+            .Select(s => new Session(s.WeekNumber, s.PlanningMinutes, PrescriptionJson.Read(s.PrescriptionJson).ToList())).ToList();
     }
 
     private static decimal Contribution(TrainingExercisePrescription e, TrainingMuscleGroup muscle) =>
