@@ -44,6 +44,7 @@ public static class AccountData
         [typeof(Trazo.Domain.Support.FeedbackEntry)] = nameof(AccountExport.Feedback),
         [typeof(Trazo.Domain.Energy.BodyProfile)] = nameof(AccountExport.BodyData),
         [typeof(Trazo.Domain.Energy.CardioActivity)] = nameof(AccountExport.Activities),
+        [typeof(Trazo.Domain.Planning.PainHold)] = nameof(AccountExport.PainHolds),
         [typeof(Trazo.Domain.Growth.PremiumGrant)] = nameof(AccountExport.PremiumGrants),
         [typeof(Trazo.Domain.Growth.GrowthEvent)] = nameof(AccountExport.ProductEvents),
         [typeof(Trazo.Domain.Growth.ReferralCode)] = nameof(AccountExport.Referrals),
@@ -60,7 +61,7 @@ public static class AccountData
         typeof(WorkoutLog), typeof(WorkoutSetLog), typeof(PlanAdaptation), typeof(PlanReviewRequest), typeof(PlanReviewMessage),
         typeof(MuscleWeekObservation), typeof(LongitudinalDecision), typeof(FrequencyProposal), typeof(PlanSessionAdjustment),
         typeof(Trazo.Domain.Push.DeviceToken), typeof(Trazo.Domain.Support.FeedbackEntry),
-        typeof(Trazo.Domain.Energy.BodyProfile), typeof(Trazo.Domain.Energy.CardioActivity),
+        typeof(Trazo.Domain.Energy.BodyProfile), typeof(Trazo.Domain.Energy.CardioActivity), typeof(Trazo.Domain.Planning.PainHold),
         // The Premium-time ledger is deleted; funnel events are anonymised (their user id is cleared, the rest holds no personal data).
         typeof(Trazo.Domain.Growth.PremiumGrant), typeof(Trazo.Domain.Growth.GrowthEvent),
         typeof(Trazo.Domain.Growth.ReferralCode), typeof(Trazo.Domain.Growth.ReferralRelationship),
@@ -259,6 +260,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         rows += await StepAsync(db.PlanReviewRequests.Where(r => r.UserId == userId), ct);
         rows += await StepAsync(db.WorkoutSetLogs.Where(s => db.WorkoutLogs.Any(l => l.Id == s.WorkoutLogId && l.UserId == userId)), ct);
         rows += await StepAsync(db.WorkoutLogs.Where(l => l.UserId == userId), ct);
+        rows += await StepAsync(db.PainHolds.Where(h => h.UserId == userId), ct);
         rows += await StepAsync(db.FrequencyProposals.Where(p => p.UserId == userId), ct);
         rows += await StepAsync(db.LongitudinalDecisions.Where(d => d.UserId == userId), ct);
         rows += await StepAsync(db.MuscleWeekObservations.Where(o => o.UserId == userId), ct);
@@ -390,6 +392,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         var invited = invitations.FirstOrDefault(r => r.ReferredUserId == userId);
 
         var body = await db.BodyProfiles.AsNoTracking().FirstOrDefaultAsync(b => b.UserId == userId, ct);
+        var painHolds = (await db.PainHolds.AsNoTracking().Where(h => h.UserId == userId).ToListAsync(ct)).OrderBy(h => h.OpenedAt).ToList();
         var activities = (await db.CardioActivities.AsNoTracking().Where(a => a.UserId == userId).ToListAsync(ct)).OrderBy(a => a.Date).ToList();
 
         return new AccountExport(
@@ -450,7 +453,8 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
             Campaign: attribution.Select(a => new ExportCampaign(campaigns.GetValueOrDefault(a.CampaignId), a.Source, a.AttributedAt)).ToList(),
             Waitlist: waitlist.Select(w => new ExportWaitlist(w.Language, w.CreatedAt, w.ConsentAt, w.ConfirmedAt, w.InvitedAt)).ToList(),
             BodyData: body is null ? null : new ExportBodyData(body.WeightKg, body.HeightCm, body.Sex, body.BirthYear, body.UpdatedAt),
-            Activities: activities.Select(a => new ExportActivity(a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType)).ToList());
+            Activities: activities.Select(a => new ExportActivity(a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType)).ToList(),
+            PainHolds: painHolds.Select(h => new ExportPainHold(h.ExerciseId, h.OpenedAt, h.ResolvedAt)).ToList());
     }
 
     private static JsonElement ParseJson(string json)
@@ -462,6 +466,9 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
 
 // The export contains the user's own data only. It never contains password hashes, the authenticator key, recovery codes,
 // refresh or action tokens, or Google Play purchase tokens.
+/// <summary>A pain hold: what it was about (null for a whole session), when it started and when the person closed it.</summary>
+public sealed record ExportPainHold(string? ExerciseId, DateTimeOffset OpenedAt, DateTimeOffset? ResolvedAt);
+
 public sealed record AccountExport(
     DateTimeOffset GeneratedAt, string Version, ExportAccount Account, IReadOnlyList<ExportPlan> Plans,
     IReadOnlyList<ExportWorkoutLog> WorkoutLogs, IReadOnlyList<ExportAdaptation> Adaptations,
@@ -480,7 +487,8 @@ public sealed record AccountExport(
     IReadOnlyList<ExportCampaign>? Campaign = null,
     IReadOnlyList<ExportWaitlist>? Waitlist = null,
     ExportBodyData? BodyData = null,
-    IReadOnlyList<ExportActivity>? Activities = null);
+    IReadOnlyList<ExportActivity>? Activities = null,
+    IReadOnlyList<ExportPainHold>? PainHolds = null);
 
 public sealed record ExportBodyData(decimal WeightKg, int? HeightCm, string? Sex, int? BirthYear, DateTimeOffset UpdatedAt);
 public sealed record ExportActivity(DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType = null);

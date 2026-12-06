@@ -1188,3 +1188,19 @@ From a review of the expert cases (`docs/expert-review`). Blocks already generat
 
   The last row is what the catalog declares today; it has not been reviewed by a clinician.
 
+## Engine 0.28.1: shoulder reserve in the peak week
+
+A press whose range was already moderate kept the reserve of the block ramp, one repetition in the last week. Range and reserve
+are now checked apart, so every press that stays keeps two repetitions in reserve in every week. Undoing a workout applies the
+protection to what it brings back. Unlike other engine changes, this one reaches blocks already generated: at start-up, pending
+sessions of active plans with a shoulder limitation are repaired. Logged sessions are not touched. A technique the person adds
+to a press is not covered by this change.
+
+## Pain holds
+
+Pain on a set, on an exercise or on a whole session opens a hold (`pain_holds`) that keeps load, repetitions and sets from going
+up until the person confirms it is gone (`POST /api/v1/plans/pain-holds/{id}/resolve`). It never lapses with time or with later
+sessions, and a new report opens it again. Confirming lifts that hold only. Sessions done with a pain since closed are not a basis
+for an increase: a normal session comes first. A strong discomfort keeps its window of three exposures. At start-up, holds are
+opened for what pain was already holding back, and nothing older. The learning between blocks adds no set, and gives none back, while a session pain is held; with pain on an exercise it
+only drops a raise that would give that exercise more sets.

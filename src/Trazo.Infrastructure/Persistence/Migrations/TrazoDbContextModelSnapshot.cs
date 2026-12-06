@@ -234,6 +234,19 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.ToTable("cardio_activities");
         });
 
+        modelBuilder.Entity("Trazo.Domain.Planning.PainHold", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.Property<string>("ExerciseId").HasMaxLength(100).HasColumnType("character varying(100)");
+            b.Property<DateTimeOffset>("OpenedAt").HasColumnType("timestamp with time zone");
+            b.Property<Guid?>("SourceWorkoutLogId").HasColumnType("uuid");
+            b.Property<DateTimeOffset?>("ResolvedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("Id");
+            b.HasIndex("UserId", "ResolvedAt");
+            b.ToTable("pain_holds");
+        });
+
         modelBuilder.Entity("Trazo.Domain.Support.FeedbackEntry", b =>
         {
             b.Property<Guid>("Id").HasColumnType("uuid");
