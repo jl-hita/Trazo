@@ -24,12 +24,12 @@ public readonly record struct ClosedSession(string Json, int Minutes);
 /// </summary>
 public static class SessionClosure
 {
-    /// <param name="demanding">The ids of the demanding lifts of the catalog (<see cref="TrainingApproachSets.DemandingIds"/>); null when not known, which gives them no approach sets of their own.</param>
-    public static ClosedSession Close(string prescriptionJson, SessionModel model, IReadOnlySet<string>? demanding = null)
+    /// <param name="facts">What the catalog says of the exercises (<see cref="ExerciseFacts.From"/>); null when not known: no demanding lift is recognised and no exercise is counted twice.</param>
+    public static ClosedSession Close(string prescriptionJson, SessionModel model, ExerciseFacts? facts = null)
     {
         // A routine the user wrote has the approach sets the user gave it (none, unless a swap added them): only a generated plan is re-ruled.
-        var json = model == SessionModel.Generated ? WithApproachSets(prescriptionJson, demanding) : prescriptionJson;
-        return new(json, Minutes(json, model));
+        var json = model == SessionModel.Generated ? WithApproachSets(prescriptionJson, facts) : prescriptionJson;
+        return new(json, Minutes(json, model, facts));
     }
 
     /// <summary>The model of a plan; the user's own routine counts only when the plan was written by hand.</summary>
@@ -37,16 +37,16 @@ public static class SessionClosure
         plan.Origin == Trazo.Domain.Planning.TrainingPlanOrigin.Manual ? SessionModel.Manual : SessionModel.Generated;
 
     /// <summary>The prescription with the approach sets the single rule gives it; the same text when nothing changes.</summary>
-    public static string WithApproachSets(string prescriptionJson, IReadOnlySet<string>? demanding = null)
+    public static string WithApproachSets(string prescriptionJson, ExerciseFacts? facts = null)
     {
         if (JsonNode.Parse(prescriptionJson) is not JsonObject root || root["exercises"] is not JsonArray array) return prescriptionJson;
-        return TrainingAdaptationPrescriptionAdjuster.RefreshApproachSets(array.OfType<JsonObject>().ToList(), demanding)
+        return TrainingAdaptationPrescriptionAdjuster.RefreshApproachSets(array.OfType<JsonObject>().ToList(), facts?.Demanding)
             ? root.ToJsonString(new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))
             : prescriptionJson;
     }
 
     /// <summary>The minutes of the session as it is stored.</summary>
-    public static int Minutes(string prescriptionJson, SessionModel model)
+    public static int Minutes(string prescriptionJson, SessionModel model, ExerciseFacts? facts = null)
     {
         var exercises = PrescriptionJson.Read(prescriptionJson);
         var supersets = PrescriptionJson.Supersets(prescriptionJson);
@@ -55,14 +55,34 @@ public static class SessionClosure
         return model == SessionModel.Manual
             ? Math.Clamp(5 + (int)Math.Ceiling(TechniqueRules.SessionSeconds(
                 exercises.Select(e => (groups.GetValueOrDefault(e.ExerciseId), e.Sets, e.RestSeconds, e.Technique)).ToList(), supersets) / 60.0), 10, 240)
-            : Math.Max(1, (int)Math.Ceiling(GeneratedSeconds(exercises, groups, supersets) / 60m));
+            : Math.Max(1, (int)Math.Ceiling(DisplayedSeconds(exercises, groups, supersets, facts?.Unilateral) / 60m));
+    }
+
+    /// <summary>
+    /// The duration the person is told: the engine's model plus what it leaves out. The approach sets count by what each exercise really
+    /// prescribes (the fixed allowance of the session covers two; each one beyond takes <see cref="TrainingWarmupRamp.SecondsPerExtraSet"/>
+    /// seconds, which replaces the extra time the model gave the ramp of a heavy lift on its own) and an exercise done one side at a time
+    /// takes its work twice. It only informs: the decisions of the engine (allocation, techniques, reorganisation of the days) keep the
+    /// engine's own model (<see cref="GeneratedSeconds"/>) until the allocation is changed to use this one (phase 5). Provisional (D-P02).
+    /// </summary>
+    public static decimal DisplayedSeconds(
+        IReadOnlyList<TrainingExercisePrescription> exercises, IReadOnlyDictionary<string, string> groups,
+        IReadOnlyList<TrainingSupersetPrescription> supersets, IReadOnlySet<string>? unilateral)
+    {
+        var seconds = GeneratedSeconds(exercises, groups, supersets);
+        seconds -= exercises.Sum(e => TrainingWarmupRamp.ExtraSeconds(e.MaxRepetitions, e.RestSeconds));
+        seconds += Math.Max(0, exercises.Sum(e => e.WarmupSets ?? 0) - TrainingWarmupRamp.AllowedSets) * TrainingWarmupRamp.SecondsPerExtraSet;
+        if (unilateral is not null)
+            seconds += exercises.Where(e => unilateral.Contains(e.ExerciseId))
+                .Sum(e => e.Sets * (e.MinRepetitions + e.MaxRepetitions) / 2m * TrainingProgramVolumeAllocator.SecondsPerRepEstimate);
+        return seconds;
     }
 
     /// <summary>
     /// The seconds the engine's model gives a session: the generator's estimate, what the techniques add and the rests of the rounds of
-    /// a superset. The generator, the technique planner and every closure use this one.
+    /// a superset. The generator and the technique planner decide with this one.
     /// </summary>
-    internal static decimal GeneratedSeconds(
+    public static decimal GeneratedSeconds(
         IReadOnlyList<TrainingExercisePrescription> exercises, IReadOnlyDictionary<string, string> groups,
         IReadOnlyList<TrainingSupersetPrescription> supersets)
     {

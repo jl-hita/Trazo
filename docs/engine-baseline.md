@@ -71,8 +71,8 @@ with the coefficients of the *before* snapshot; `nominalSets.*` with each side's
 
 | Prefix | Meaning | Reading |
 |---|---|---|
-| `technical.` | generation failed, empty or invalid session, repeated or unknown exercise, material, limitation, press protection, stored time over the declared one | lower is better; the small always-run test blocks on them for generated plans |
-| `defect.` | known defects of the current engine: model time over the limit, outdated stored duration, percentage ramp on more than six repetitions, heavy squat or hinge without approach sets | lower is better, never blocking |
+| `technical.` | generation failed, empty or invalid session, repeated or unknown exercise, material, limitation, press protection, the engine's own time estimate over the declared one | lower is better; the small always-run test blocks on them for generated plans |
+| `defect.` | known defects of the current engine: model time over the limit, the displayed time over the limit, outdated stored duration, percentage ramp on more than six repetitions, heavy squat or hinge without approach sets | lower is better, never blocking |
 | `presence.`, `priority.` | a muscle, knee flexion or lateral delt work is present; sets an emphasis adds over the same profile without it | higher is better, never blocking |
 | everything else | volume, exposures, patterns, openers, order, concentration, time use, approach sets | no better or worse |
 
@@ -87,6 +87,23 @@ measurement of real sessions.
   presses reach one repetition in reserve in the peak week (`technical.pressNotProtected`). That describes engine 0.28.0 only: the
   fix came later (engine 0.28.1, #333), so a snapshot of the current engine is expected to differ from the baseline there. The small
   test does not include such a profile; the engine is not changed here.
+
+## Two durations
+
+The engine decides with one estimate of a session (work, rest, transitions, the ramp of a heavy lift, techniques and supersets) and the
+person is told another: the same one plus the approach sets that are really prescribed (the first two are covered by the fixed allowance
+of the session, each one beyond takes 90 s) and the second side of the exercises that are done one side at a time. The second one is
+what is stored (`SessionClosure`); the first one still limits the allocation, the techniques and the reorganisation of the days, until
+the allocation is changed to use the second (phase 5). So:
+
+- `technical.overDeclaredTime` (blocking) judges the engine's own estimate: the plan the engine builds must fit.
+- `defect.displayedOverDeclaredTime` (informative) counts the sessions whose displayed duration is over the declared maximum. It is
+  expected to be above zero until phase 5, and it is the number to watch when the duration limits the allocation.
+- `defect.storedDurationOutdated` compares the stored minutes with the displayed estimate worked out again from the stored routine,
+  independently of the closure. Snapshots taken before the two durations were separated (engine 0.31.0) read as outdated on it where
+  they had approach sets beyond two or one-sided exercises, because they did not count them.
+
+The approach sets and the displayed duration are provisional conventions (decisions D-P01 and D-P02), not figures from a guideline.
 
 ## Always run in CI
 

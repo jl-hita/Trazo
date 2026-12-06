@@ -163,7 +163,7 @@ public sealed partial class TrainingPlanService
         var safe = LimitationRules.ProtectStored(adjusted.Json, plan.Limitations, LimitationRules.PressIds(candidates));
         if (safe == session.PrescriptionJson) return;
         var before = session.PrescriptionJson;
-        var closed = Closed(plan, safe, TrainingApproachSets.DemandingIds(candidates));
+        var closed = Closed(plan, safe, ExerciseFacts.From(candidates));
         Store(session, closed);
         session.UpdatedAt = now;
         changes.Add(Modified(session, before, closed.Json));

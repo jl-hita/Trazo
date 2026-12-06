@@ -18,7 +18,7 @@ internal static class BaselineRoutes
         var generation = MesocycleGenerator.Generate(
             BaselineMatrix.PlanProfileOf(profile), seed, BaselineMatrix.SlotOf("accumulation").Slot, catalog);
         if (!generation.Succeeded) yield break;
-        var demanding = TrainingApproachSets.DemandingIds(catalog);
+        var facts = ExerciseFacts.From(catalog);
         var week = generation.Sessions.Where(s => s.WeekNumber == 1).ToList();
 
         BaselineRun Run(string route, Func<GeneratedSession, (string Json, int ExtraSeconds)> change)
@@ -26,7 +26,7 @@ internal static class BaselineRoutes
             var sessions = week.Select((session, index) =>
             {
                 var (json, _) = change(session);
-                var closed = SessionClosure.Close(json, SessionModel.Generated, demanding);
+                var closed = SessionClosure.Close(json, SessionModel.Generated, facts);
                 return BaselineSnapshot.SessionOf(1, index + 1, session.Title, closed.Minutes, closed.Json);
             }).ToList();
             return new($"route:{route}#{profile.Id}#accumulation#{seed}", "route:" + route, profile.Id, "accumulation", seed, true, [], [], sessions);

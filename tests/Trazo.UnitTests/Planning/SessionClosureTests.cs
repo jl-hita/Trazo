@@ -27,8 +27,6 @@ public sealed class SessionClosureTests : PlansApiBase
 
     private SessionClosureTests(AdjustableClock clock) : base(enforced: false, clock: clock) => _clock = clock;
 
-    private static readonly IReadOnlySet<string> Demanding = TrainingApproachSets.DemandingIds(PlanTestCatalog.Candidates());
-
     private static string Url(Guid session, string tail = "") => $"/api/v1/plans/current/sessions/{session}{tail}";
 
     private async Task<HttpClient> StartAsync(string email, bool premium = true, object? profile = null)
@@ -55,11 +53,12 @@ public sealed class SessionClosureTests : PlansApiBase
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
         var plans = await db.TrainingPlans.AsNoTracking().ToDictionaryAsync(p => p.Id);
+        var facts = ExerciseFacts.From(ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates);
         var pending = await db.PlannedSessions.AsNoTracking().Where(s => s.Status == PlannedSessionStatus.Planned).ToListAsync();
         Assert.NotEmpty(pending);
         foreach (var session in pending)
         {
-            var closed = SessionClosure.Close(session.PrescriptionJson, SessionClosure.ModelOf(plans[session.PlanId]), Demanding);
+            var closed = SessionClosure.Close(session.PrescriptionJson, SessionClosure.ModelOf(plans[session.PlanId]), facts);
             Assert.True(closed.Minutes == session.EstimatedDurationMinutes,
                 $"{route}: week {session.WeekNumber} {session.Title} shows {session.EstimatedDurationMinutes} min, its prescription says {closed.Minutes}");
             Assert.True(closed.Json == session.PrescriptionJson, $"{route}: week {session.WeekNumber} {session.Title} has approach sets the rule does not give");
@@ -71,6 +70,30 @@ public sealed class SessionClosureTests : PlansApiBase
         {
             exerciseId = e.GetProperty("exerciseId").GetString(), setNumber = n, weightKg = 60m, repetitions, rir, completed = true
         })).ToArray();
+
+    [Fact]
+    public async Task AOneSidedExerciseIsToldAsTwiceTheWork_ButOnlyInTheMinutesTheEngineStillDecidesWithItsOwnModel()
+    {
+        // One-sided work is a fact of the catalog: marking an exercise as such and closing again changes the minutes shown, nothing else.
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            foreach (var item in await db.ExerciseCatalog.Where(e => e.Id == "lunge" || e.Id == "step-up").ToListAsync()) item.IsUnilateral = true;
+            await db.SaveChangesAsync();
+        }
+        var client = await StartAsync("closure-unilateral@example.com");
+        var sessions = await StoredAsync();
+        var withOneSided = sessions.Where(s => PrescriptionJson.Read(s.PrescriptionJson).Any(e => e.ExerciseId is "lunge" or "step-up")).ToList();
+        Assert.NotEmpty(withOneSided);
+        await AssertClosedAsync("generation with one-sided exercises");
+        using var check = _factory.Services.CreateScope();
+        var catalog = ExerciseCandidateMapper.Map(await check.ServiceProvider.GetRequiredService<TrazoDbContext>().ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates;
+        Assert.All(withOneSided, s =>
+            Assert.True(s.EstimatedDurationMinutes > SessionClosure.Minutes(s.PrescriptionJson, SessionModel.Generated),
+                $"{s.Title}: the second side is not in the minutes"));
+        Assert.NotNull(client);
+        Assert.Contains(catalog, c => c.IsUnilateral);
+    }
 
     [Fact]
     public async Task AGeneratedPlanIsClosedInEveryWeekAndPhase()
@@ -114,7 +137,7 @@ public sealed class SessionClosureTests : PlansApiBase
     [Fact]
     public async Task ADemandingLiftAddedToASessionGetsItsOwnApproachSets()
     {
-        var client = await StartAsync("closure-demanding@example.com");
+        var client = await StartAsync("closure-facts@example.com");
         var week = await WeekAsync(client);
         // A session that does not have the deadlift yet.
         var target = week.First(s => s.GetProperty("exercises").EnumerateArray().All(e => e.GetProperty("exerciseId").GetString() != "deadlift"));
@@ -278,7 +301,7 @@ public sealed class SessionClosureTests : PlansApiBase
     public void ClosingASessionTheEngineJustGeneratedChangesNothing_InEveryPhase()
     {
         var catalog = RealCatalog.Candidates().ToList();
-        var demanding = TrainingApproachSets.DemandingIds(catalog);
+        var facts = ExerciseFacts.From(catalog);
         var checkedSessions = 0;
         foreach (var profile in BaselineMatrix.Profiles.Where(p => p.Id is "C01" or "C03" or "C06" or "C08"))
             foreach (var phase in new[] { "accumulation", "intensification", "preparation", "deload" })
@@ -287,10 +310,10 @@ public sealed class SessionClosureTests : PlansApiBase
                 Assert.True(generation.Succeeded);
                 foreach (var session in generation.Sessions)
                 {
-                    var closed = SessionClosure.Close(session.PrescriptionJson, SessionModel.Generated, demanding);
+                    var closed = SessionClosure.Close(session.PrescriptionJson, SessionModel.Generated, facts);
                     Assert.Equal(session.PrescriptionJson, closed.Json);
                     Assert.Equal(session.EstimatedDurationMinutes, closed.Minutes);
-                    Assert.Equal(closed, SessionClosure.Close(closed.Json, SessionModel.Generated, demanding));
+                    Assert.Equal(closed, SessionClosure.Close(closed.Json, SessionModel.Generated, facts));
                     checkedSessions++;
                 }
             }
@@ -321,13 +344,13 @@ public sealed class SessionClosureTests : PlansApiBase
         var exercises = PrescriptionJson.Read(session.PrescriptionJson).OrderBy(e => e.Order).ToList();
         var withoutFirst = LimitationRules.Withdraw(session.PrescriptionJson, exercises[0].ExerciseId, catalog);
 
-        var closed = SessionClosure.Close(withoutFirst.Json, SessionModel.Generated, TrainingApproachSets.DemandingIds(catalog));
+        var closed = SessionClosure.Close(withoutFirst.Json, SessionModel.Generated, ExerciseFacts.From(catalog));
         var now = PrescriptionJson.Read(closed.Json).OrderBy(e => e.Order).ToList();
         Assert.Equal(exercises.Count - 1, now.Count);
         // The same rule as the generator: the first exercise that is not core only gets two sets of approach, unless it is a heavy lift.
-        var heavy = TrainingApproachSets.DemandingIds(catalog);
+        var heavy = ExerciseFacts.From(catalog);
         var rule = TrainingApproachSets.For(now.Select(e => new ApproachSetInput(
-            e.PrimaryMuscleGroups.Select(m => m.ToString()).ToArray(), e.MaxRepetitions, e.RestSeconds, heavy.Contains(e.ExerciseId))).ToArray());
+            e.PrimaryMuscleGroups.Select(m => m.ToString()).ToArray(), e.MaxRepetitions, e.RestSeconds, heavy.Demanding.Contains(e.ExerciseId))).ToArray());
         Assert.Equal(rule.Select(r => r?.Sets), now.Select(e => e.WarmupSets));
         Assert.Equal(SessionClosure.Minutes(closed.Json, SessionModel.Generated), closed.Minutes);
     }
@@ -344,7 +367,7 @@ public sealed class SessionClosureTests : PlansApiBase
                 // Taking every approach set away from the stored text and closing it again gives back what the generator wrote.
                 var stripped = JsonNodeWithoutApproachSets(session.PrescriptionJson);
                 // The same prescription; only the place of the two approach properties in the text may differ.
-                Assert.Equal(Canonical(session.PrescriptionJson), Canonical(SessionClosure.WithApproachSets(stripped, TrainingApproachSets.DemandingIds(catalog))));
+                Assert.Equal(Canonical(session.PrescriptionJson), Canonical(SessionClosure.WithApproachSets(stripped, ExerciseFacts.From(catalog))));
             }
         }
     }

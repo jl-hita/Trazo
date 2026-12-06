@@ -37,6 +37,21 @@ internal static class BaselineMetrics
         return run.Sessions.Where(s => s.Week == week);
     }
 
+    /// <summary>
+    /// The duration the person should be told, worked out again from the stored routine: the engine's model, without the extra time it
+    /// gave a heavy lift's ramp, plus the approach sets beyond the two the session allows for (90 s each) and the second side of the
+    /// one-sided exercises. Written apart from the closure on purpose, so a route that skips the closure shows up.
+    /// </summary>
+    private static decimal DisplayedMinutes(BaselineSession session, IReadOnlyDictionary<string, BaselineCatalogEntry> catalog)
+    {
+        var seconds = session.ModelMinutes * 60m;
+        seconds -= session.Exercises.Sum(e => TrainingWarmupRamp.ExtraSeconds(e.Max, e.Rest));
+        seconds += Math.Max(0, session.Exercises.Sum(e => e.Warmup) - 2) * 90m;
+        seconds += session.Exercises.Where(e => catalog.TryGetValue(e.Id, out var c) && c.Unilateral)
+            .Sum(e => e.Sets * (e.Min + e.Max) / 2m * 2.5m);
+        return seconds / 60m;
+    }
+
     private static decimal Volume(
         IEnumerable<BaselineExercise> exercises, string muscle, IReadOnlyDictionary<string, BaselineCatalogEntry> catalog) =>
         exercises.Sum(e => catalog.TryGetValue(e.Id, out var entry) ? e.Sets * entry.Contributions.GetValueOrDefault(muscle) : 0m);
@@ -64,7 +79,8 @@ internal static class BaselineMetrics
             || x.Exercise.Rest < 0 || x.Exercise.Rir < 0);
         result[Technical + "repeatedExercise"] = run.Sessions.Count(s => s.Exercises.Select(e => e.Id).Distinct().Count() != s.Exercises.Count);
         result[Technical + "unknownExercise"] = all.Count(x => !catalog.ContainsKey(x.Exercise.Id));
-        result[Technical + "overDeclaredTime"] = run.Sessions.Count(s => s.Minutes > profile.Minutes);
+        // The limit is judged on what the engine decided with. What the person is told can be longer (see defect.displayedOverDeclaredTime).
+        result[Technical + "overDeclaredTime"] = run.Sessions.Count(s => s.ModelMinutes > profile.Minutes);
         // The routes add what the user asks for, so material and exclusions are only judged for what the engine chose.
         if (!run.Kind.StartsWith("route:", StringComparison.Ordinal))
         {
@@ -78,7 +94,9 @@ internal static class BaselineMetrics
 
         // Known defects of today's engine (see the incident register): reported, never blocking.
         result["defect.modelOverDeclaredTime"] = run.Sessions.Count(s => s.ModelMinutes > profile.Minutes);
-        result["defect.storedDurationOutdated"] = run.Sessions.Count(s => Math.Abs(Math.Ceiling(s.ModelMinutes) - s.Minutes) > 1);
+        // What is stored is what the person is told: the engine's model plus the approach sets and the second side of one-sided exercises.
+        result["defect.displayedOverDeclaredTime"] = run.Sessions.Count(s => s.Minutes > profile.Minutes);
+        result["defect.storedDurationOutdated"] = run.Sessions.Count(s => Math.Abs(Math.Ceiling(DisplayedMinutes(s, catalog)) - s.Minutes) > 1);
         result["defect.rampTextOnMoreThanSixReps"] = all.Count(x => x.Exercise.Ramp && x.Exercise.Max > 6);
         result["defect.heavyLowerWithoutApproach"] = all.Count(x => x.Exercise.Warmup == 0 && catalog.TryGetValue(x.Exercise.Id, out var c)
             && c.Pattern is "Squat" or "Hinge" && c.Equipment.Any(HeavyImplements.Contains));

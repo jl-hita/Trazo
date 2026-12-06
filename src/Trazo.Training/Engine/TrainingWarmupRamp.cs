@@ -13,8 +13,8 @@ public static class TrainingWarmupRamp
     // Beginners rest 180 s on their main lift and do heavier work further from failure: one step fewer.
     private const int LongRampMinimumRestSeconds = 240;
     // The fixed warm-up allowance of the session estimate already covers two approach sets.
-    private const int AllowedSets = 2;
-    private const int SecondsPerExtraSet = 90;
+    public const int AllowedSets = 2;
+    public const int SecondsPerExtraSet = 90;
 
     /// <summary>Only the main lifts of strength plans are prescribed this low with this much rest.</summary>
     public static bool Applies(int maxRepetitions, int restSeconds) =>

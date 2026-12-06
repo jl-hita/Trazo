@@ -21,7 +21,7 @@ public static class TrainingProgramVolumeAllocator
     private const decimal AbsoluteWeeklySetCeiling = 20m;
     // Duration model: reps x 2.5 s + rest between sets + 45 s transition per exercise + 5 min
     // session overhead (warm-up). It decides how many extra sets fit in a session.
-    private const decimal SecondsPerRepEstimate = 2.5m;
+    public const decimal SecondsPerRepEstimate = 2.5m;
     private const int TransitionSecondsPerExercise = 45;
     private const int SessionOverheadMinutes = 5;
     // Non-hypertrophy default targets shrink linearly when weekly time is below 180 min, never
