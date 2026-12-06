@@ -304,6 +304,13 @@ applied, or the pain warning).
 Applied by `AdaptationPlanner` (decisions) and `TrainingPlanService` (writes), over the engine's classes. All thresholds are
 the engine's internal product values, not clinical figures.
 
+**Manual plans are never written by the engine.** Everything below describes a plan of origin `Generated`. For a plan of origin
+`Manual` (Free or Premium alike) `TrainingPlanService.AdaptAsync` runs the same pure reading (`AdaptationPlanner.Evaluate`) and returns
+it as advice, but returns before any write: no target load, sets, reserve, deload or restore is stored, no record of the engine is
+added to `PlanAdaptation`, and the first session after a long absence is not lightened. The origin decides, never the subscription.
+Read-only load proposals (`lastPerformance`) and the recommendations are unaffected. Accepting a recommendation is a different, explicit
+action of the user and is not part of this rule.
+
 | Signal | Reading | What happens |
 |---|---|---|
 | Reps inside the range, effort as planned | `AddRepetitions` | Next load stays; suggestion of +1 rep per set |

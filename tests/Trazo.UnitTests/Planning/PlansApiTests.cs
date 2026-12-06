@@ -174,6 +174,20 @@ public abstract class PlansApiBase : IDisposable
         try { Directory.Delete(_keys, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
 
+    /// <summary>
+    /// Turns the manual plans of the test into plans the engine generated, keeping their prescription exactly as it was written. Some tests
+    /// need a split they can control to the exercise (which session holds which lift, how many sets); a manual plan gives it, but the engine
+    /// never adapts a plan the user wrote, so the plan under test must be a generated one.
+    /// </summary>
+    protected async Task MakeGeneratedAsync()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+        foreach (var plan in await db.TrainingPlans.Where(p => p.Origin == TrainingPlanOrigin.Manual).ToListAsync())
+            plan.Origin = TrainingPlanOrigin.Generated;
+        await db.SaveChangesAsync();
+    }
+
     protected async Task<TrazoUser> AddUserAsync(string email, string role = "user", bool subscribed = false, bool healthConsent = true)
     {
         using var scope = _factory.Services.CreateScope();
@@ -1047,6 +1061,7 @@ public sealed class PlansSubscriptionTests() : PlansApiBase(enforced: true)
             new { day = "Tuesday", title = "B", exercises = new object[] { new { exerciseId = "bench-press", sets = 3 } } }
         };
         Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", ManualPlan(days))).StatusCode);
+        await MakeGeneratedAsync(); // the muscle answers adapt a plan the engine generated, never one the user wrote
         var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
         JsonElement report = default;
         foreach (var session in week.GetProperty("sessions").EnumerateArray().Take(2))
@@ -1082,6 +1097,7 @@ public sealed class PlansSubscriptionTests() : PlansApiBase(enforced: true)
             new { day = "Wednesday", title = "C", exercises = new object[] { new { exerciseId = "bench-press", sets = 3 } } }
         };
         Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", ManualPlan(days))).StatusCode);
+        await MakeGeneratedAsync(); // the muscle answers adapt a plan the engine generated, never one the user wrote
         var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
         var reports = new List<JsonElement>();
         foreach (var (session, index) in week.GetProperty("sessions").EnumerateArray().Take(3).Select((x, i) => (x, i)))
@@ -1146,7 +1162,7 @@ public sealed class PlansSubscriptionTests() : PlansApiBase(enforced: true)
     }
 
     [Fact]
-    public async Task PremiumAdaptsManualPlans_AndKeepsTheStructureTheUserWrote()
+    public async Task PremiumReadsManualPlans_ButTheEngineNeverWritesThem()
     {
         var client = ClientFor(await AddUserAsync("premium-manual@example.com", subscribed: true));
         Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", ManualPlan())).StatusCode);
@@ -1158,7 +1174,8 @@ public sealed class PlansSubscriptionTests() : PlansApiBase(enforced: true)
 
         var adaptation = logged.GetProperty("adaptation");
         Assert.False(adaptation.GetProperty("locked").GetBoolean());
-        Assert.True(adaptation.GetProperty("exercises").GetArrayLength() > 0);
+        Assert.True(adaptation.GetProperty("exercises").GetArrayLength() > 0); // the analysis is given
+        Assert.Empty(adaptation.GetProperty("applied").EnumerateArray());      // and nothing is applied to the plan
         var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
         Assert.Equal(2, week.GetProperty("sessions").GetArrayLength());
         Assert.Equal("Manual", (await JsonAsync(await client.GetAsync("/api/v1/plans/current"))).GetProperty("origin").GetString());

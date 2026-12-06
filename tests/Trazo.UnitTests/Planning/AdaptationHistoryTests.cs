@@ -29,6 +29,7 @@ public sealed class AdaptationHistoryTests() : PlansApiBase(enforced: true)
         var client = ClientFor(await AddUserAsync(email, subscribed: premium));
         if (language is not null) client.DefaultRequestHeaders.AcceptLanguage.ParseAdd(language);
         Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", Manual())).StatusCode);
+        if (premium) await MakeGeneratedAsync(); // the plan under test is one the engine adapts
         return client;
     }
 
@@ -213,6 +214,7 @@ public sealed class AdaptationHistoryTests() : PlansApiBase(enforced: true)
 
         Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsync("/api/v1/plans/current/archive", null)).StatusCode);
         Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", Manual())).StatusCode);
+        await MakeGeneratedAsync();
         Assert.Empty((await AdaptationsAsync(client)).GetProperty("entries").EnumerateArray());
     }
 

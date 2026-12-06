@@ -391,6 +391,7 @@ public sealed class AsynchronousSplitApiTests() : PlansApiBase(enforced: true)
     public async Task TheReactiveDeloadStillWorks_AndItsWindowIsTheNextRotationOfSessions()
     {
         var client = await StartManualAsync("seq-adapt@example.com", premium: true);
+        await MakeGeneratedAsync(); // the reactive deload belongs to a plan the engine generated; a manual one is never adapted
         var sessions = await BlockAsync(client); // three routines per cycle
         JsonElement last = default;
         for (var i = 0; i < 3; i++)

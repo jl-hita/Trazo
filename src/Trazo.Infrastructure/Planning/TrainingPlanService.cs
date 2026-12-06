@@ -102,7 +102,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         "si notas dolor, detén el ejercicio y consulta a un especialista.";
 
     public const string ManualDisclaimer =
-        "Plan creado por ti. Con Premium, TRAZO adapta cargas, series y descansos según cómo te va. " +
+        "Plan creado por ti. TRAZO no modifica este plan por su cuenta: tú decides las cargas, las series y los descansos. " +
         "No es consejo médico: si notas dolor, detén el ejercicio y consulta a un especialista.";
 
     private const int FutureToleranceMinutes = 5;
@@ -868,7 +868,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         TrainingPlan plan, IReadOnlyList<PlannedSession> pending, bool premium, AdjustmentAdvice advice, DateTimeOffset? lastTrained, int? days, CancellationToken ct)
     {
         if (lastTrained is not { } at || days is not { } away || advice.EaseBackSessions == 0) return null;
-        var applied = premium && await EaseBackInAsync(plan, pending, advice.EaseBackSessions, at, ct);
+        // The advice to ease back in is told to everyone; only a plan the engine generated is lightened by itself (a manual plan never is).
+        var applied = premium && plan.Origin == TrainingPlanOrigin.Generated && await EaseBackInAsync(plan, pending, advice.EaseBackSessions, at, ct);
         return new ReentryView(away, T(applied
             ? $"Llevas {away} días sin entrenar. Hemos aligerado esta sesión (una serie menos y una repetición más en reserva) para que vuelvas con buen pie; tu plan sigue donde lo dejaste."
             : $"Llevas {away} días sin entrenar. Tu plan sigue donde lo dejaste: empieza con cargas algo más ligeras y una serie menos en la primera sesión."), applied);
@@ -2095,6 +2096,14 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var outcome = AdaptationPlanner.Evaluate(new AdaptationInput(
             exposures, sessionRecords, prescribed.Select(e => e.ExerciseId).ToArray(), recent, evidenceNow,
             IncreaseGuard.HeldExercises(logs.AsEnumerable().Reverse(), pain), pain.SessionOpen));
+
+        // A plan the user wrote is never changed by the engine, whatever the subscription: its origin decides, not the plan the person has.
+        // The reading above is pure and stays (it is the analysis the person is shown); nothing below it may write. Every automatic write of
+        // this method comes after this line, so this is the only place that guards them.
+        if (plan.Origin == TrainingPlanOrigin.Manual)
+            return Localized(new AdaptationReport(
+                outcome.Exercises.Select(a => new ExerciseAdviceView(a.ExerciseId, a.Action, a.Explanation, a.NextLoadKg, a.SuggestedRepetitions)).ToList(),
+                outcome.SessionAction, outcome.SessionExplanation, [], outcome.Notes.ToList()));
 
         // Sessions that can still change: pending ones AFTER the furthest point of the program already resolved. This is the
         // program order (SequenceIndex), not the planned date: forgotten sessions of the past never use up an adaptation, and

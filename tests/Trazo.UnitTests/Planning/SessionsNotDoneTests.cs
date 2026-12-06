@@ -31,6 +31,7 @@ public sealed class SessionsNotDoneTests() : PlansApiBase(enforced: true)
         var client = ClientFor(await AddUserAsync(email, subscribed: premium));
         var created = await client.PostAsJsonAsync("/api/v1/plans/manual", ManualSequence());
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        if (premium) await MakeGeneratedAsync(); // the plan under test is one the engine adapts
         return client;
     }
 
