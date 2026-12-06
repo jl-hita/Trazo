@@ -24,10 +24,11 @@ public readonly record struct ClosedSession(string Json, int Minutes);
 /// </summary>
 public static class SessionClosure
 {
-    public static ClosedSession Close(string prescriptionJson, SessionModel model)
+    /// <param name="demanding">The ids of the demanding lifts of the catalog (<see cref="TrainingApproachSets.DemandingIds"/>); null when not known, which gives them no approach sets of their own.</param>
+    public static ClosedSession Close(string prescriptionJson, SessionModel model, IReadOnlySet<string>? demanding = null)
     {
         // A routine the user wrote has the approach sets the user gave it (none, unless a swap added them): only a generated plan is re-ruled.
-        var json = model == SessionModel.Generated ? WithApproachSets(prescriptionJson) : prescriptionJson;
+        var json = model == SessionModel.Generated ? WithApproachSets(prescriptionJson, demanding) : prescriptionJson;
         return new(json, Minutes(json, model));
     }
 
@@ -36,10 +37,10 @@ public static class SessionClosure
         plan.Origin == Trazo.Domain.Planning.TrainingPlanOrigin.Manual ? SessionModel.Manual : SessionModel.Generated;
 
     /// <summary>The prescription with the approach sets the single rule gives it; the same text when nothing changes.</summary>
-    public static string WithApproachSets(string prescriptionJson)
+    public static string WithApproachSets(string prescriptionJson, IReadOnlySet<string>? demanding = null)
     {
         if (JsonNode.Parse(prescriptionJson) is not JsonObject root || root["exercises"] is not JsonArray array) return prescriptionJson;
-        return TrainingAdaptationPrescriptionAdjuster.RefreshApproachSets(array.OfType<JsonObject>().ToList())
+        return TrainingAdaptationPrescriptionAdjuster.RefreshApproachSets(array.OfType<JsonObject>().ToList(), demanding)
             ? root.ToJsonString(new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))
             : prescriptionJson;
     }

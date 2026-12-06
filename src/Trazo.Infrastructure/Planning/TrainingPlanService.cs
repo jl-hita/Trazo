@@ -464,8 +464,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// The one closure of a pending session (see <see cref="SessionClosure"/>): whatever changed its prescription, the approach sets follow
     /// the rule and the minutes follow the model of this plan. Every operation that rewrites a pending session ends here.
     /// </summary>
-    private static ClosedSession Closed(TrainingPlan plan, string prescriptionJson) =>
-        SessionClosure.Close(prescriptionJson, SessionClosure.ModelOf(plan));
+    private static ClosedSession Closed(TrainingPlan plan, string prescriptionJson, IReadOnlySet<string> demanding) =>
+        SessionClosure.Close(prescriptionJson, SessionClosure.ModelOf(plan), demanding);
+
+    /// <summary>The demanding lifts of the catalog, which want approach sets of their own (see <see cref="TrainingApproachSets.IsDemanding"/>).</summary>
+    private async Task<IReadOnlySet<string>> DemandingAsync(CancellationToken ct) =>
+        TrainingApproachSets.DemandingIds((await LoadCandidatesAsync(ct)).Candidates);
 
     private static void Store(PlannedSession session, ClosedSession closed)
     {
@@ -928,6 +932,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var changedSessions = 0;
         var exerciseIds = new HashSet<string>(StringComparer.Ordinal);
         var easedChanges = new List<SessionChange>();
+        var demanding = await DemandingAsync(ct);
         foreach (var target in targets)
         {
             if (PrescriptionJson.EasedBackFor(target.PrescriptionJson) == absence) continue;
@@ -944,7 +949,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             if (TrainingAdaptationPrescriptionAdjuster.TryRaiseReserve(json, out var reserve, out _)) { json = reserve; changed = true; }
             if (!changed) continue;
             var easedFrom = session.PrescriptionJson;
-            Store(session, Closed(plan, PrescriptionJson.MarkEasedBack(json, absence)));
+            Store(session, Closed(plan, PrescriptionJson.MarkEasedBack(json, absence), demanding));
             session.UpdatedAt = clock.GetUtcNow();
             easedChanges.Add(Modified(session, easedFrom, session.PrescriptionJson));
             changedSessions++;
@@ -1109,6 +1114,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var ruledOut = LimitationRules.ExcludedExerciseIds(plan.Limitations, candidates, plan.AvailableEquipment, plan.ExcludedExerciseIds).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var presses = LimitationRules.PressIds(candidates);
+        var demanding = TrainingApproachSets.DemandingIds(candidates);
         var pending = ruledOut.Count == 0 && !LimitationRules.ProtectsPresses(areas) ? [] : await db.PlannedSessions
             .Where(s => s.PlanId == plan.Id && s.Status == PlannedSessionStatus.Planned).OrderBy(s => s.SequenceIndex).ToListAsync(ct);
         var changes = new List<SessionChange>();
@@ -1149,7 +1155,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 protectedPress = true;
             }
             if (session.PrescriptionJson == original) continue;
-            Store(session, Closed(plan, session.PrescriptionJson));
+            Store(session, Closed(plan, session.PrescriptionJson, demanding));
             session.UpdatedAt = now;
             changes.Add(Modified(session, original, session.PrescriptionJson));
         }
@@ -2017,6 +2023,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         DateTimeOffset now, CancellationToken ct)
     {
         await EnsureLoadModesAsync(ct);
+        var demanding = await DemandingAsync(ct);
         var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == plan.Id).ToDictionaryAsync(m => m.Id, ct);
         var pastLogs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets)
             .Where(l => l.PlanId == plan.Id && l.Id != workout.Id).OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt)
@@ -2145,7 +2152,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                     if (held.Count > 0 && System.Text.Json.Nodes.JsonNode.DeepEquals(
                             System.Text.Json.Nodes.JsonNode.Parse(json), System.Text.Json.Nodes.JsonNode.Parse(future.PrescriptionJson))) continue;
                 }
-                var closed = Closed(plan, json);
+                var closed = Closed(plan, json, demanding);
                 changes.Add(Modified(future, future.PrescriptionJson, closed.Json));
                 Store(future, closed);
                 future.UpdatedAt = now;
@@ -2203,7 +2210,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             || recent.Any(r => r.Kind == TrainingAutoAdaptationKind.Deload
                 && evidenceNow - r.AppliedAt < TimeSpan.FromDays(TrainingAutoAdaptationPolicy.DeloadWindowDays));
         var feedback = isHead
-            ? await MuscleFeedbackAsync(plan, logged, workout, upcoming, mesocycles, exposures, now, evidenceNow, outcome, alreadyCut, deloadRunning, ct)
+            ? await MuscleFeedbackAsync(plan, logged, workout, upcoming, mesocycles, exposures, now, evidenceNow, outcome, alreadyCut, deloadRunning, demanding, ct)
             : ([], []);
         applied.AddRange(feedback.Applied);
 
@@ -2246,7 +2253,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         TrainingPlan plan, PlannedSession logged, WorkoutLog workout, List<PlannedSession> upcoming,
         IReadOnlyDictionary<Guid, TrainingMesocycle> mesocycles, IReadOnlyList<ExerciseExposureRecord> exposures,
         DateTimeOffset now, DateTimeOffset evidenceNow, AdaptationOutcome pain, IReadOnlySet<string> alreadyCut, bool deloadRunning,
-        CancellationToken ct)
+        IReadOnlySet<string> demanding, CancellationToken ct)
     {
         var applied = new List<AppliedAdaptationView>();
         var notes = new List<string>();
@@ -2365,7 +2372,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                         if (!notes.Contains(FixedKeptNote)) notes.Add(FixedKeptNote);
                         continue;
                     }
-                    var closed = Closed(plan, updated);
+                    var closed = Closed(plan, updated, demanding);
                     changes.Add(Modified(future, future.PrescriptionJson, closed.Json));
                     Store(future, closed);
                     future.UpdatedAt = now;
@@ -2481,11 +2488,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var primarySwapped = false;
         var swaps = new List<SessionChange>();
         var presses = LimitationRules.PressIds(context.Candidates!);
+        var demanding = TrainingApproachSets.DemandingIds(context.Candidates!);
         foreach (var target in targets)
         {
             if (!TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(target.PrescriptionJson, exerciseId, candidate, out var updated, out _,
                     FitsRepetitions(context.Plan!))) continue;
-            var closed = Closed(context.Plan!, LimitationRules.ProtectStored(updated, context.Plan!.Limitations, presses));
+            var closed = Closed(context.Plan!, LimitationRules.ProtectStored(updated, context.Plan!.Limitations, presses), demanding);
             swaps.Add(Modified(target, target.PrescriptionJson, closed.Json));
             Store(target, closed);
             target.UpdatedAt = now;
@@ -2563,7 +2571,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                     EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions);
         var beforeAdd = session.PrescriptionJson;
         Store(session, Closed(plan, LimitationRules.ProtectStored(
-            PrescriptionJson.AppendExtra(session.PrescriptionJson, exercise), plan.Limitations, LimitationRules.PressIds(candidates))));
+            PrescriptionJson.AppendExtra(session.PrescriptionJson, exercise), plan.Limitations, LimitationRules.PressIds(candidates)),
+            TrainingApproachSets.DemandingIds(candidates)));
         session.UpdatedAt = clock.GetUtcNow();
         db.PlanAdaptations.Add(Traced(new PlanAdaptation
         {

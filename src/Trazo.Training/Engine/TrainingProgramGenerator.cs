@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.29.0";
+    public const string EngineVersion = "0.30.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -317,7 +317,7 @@ public static class TrainingProgramGenerator
                 session.Exercises, catalog, request.MuscleVolumeTargets)
         })).ToArray();
         var sessionsWithWarmups = ApplyLoadReferences(
-            AddWarmupGuidance(orderedAllocatedSessions), request.LoadReferences, useEarnedLoads: !request.IsDeload);
+            AddWarmupGuidance(orderedAllocatedSessions, TrainingApproachSets.DemandingIds(catalog)), request.LoadReferences, useEarnedLoads: !request.IsDeload);
         var prescribedSessions = request.IsDeload
             ? ApplyConservativeDeload(sessionsWithWarmups)
             : request.Goal is TrainingGoal.Hypertrophy or TrainingGoal.Strength
@@ -616,15 +616,16 @@ public static class TrainingProgramGenerator
     /// This is an internal product convention, not a figure taken from a guideline.
     /// </summary>
     public static IReadOnlyList<TrainingSessionPrescription> AddWarmupGuidanceForTesting(
-        IReadOnlyList<TrainingSessionPrescription> sessions) => AddWarmupGuidance(sessions);
+        IReadOnlyList<TrainingSessionPrescription> sessions, IReadOnlySet<string>? demanding = null) => AddWarmupGuidance(sessions, demanding);
 
     private static IReadOnlyList<TrainingSessionPrescription> AddWarmupGuidance(
-        IReadOnlyList<TrainingSessionPrescription> sessions) =>
+        IReadOnlyList<TrainingSessionPrescription> sessions, IReadOnlySet<string>? demanding) =>
         sessions.Select(session =>
         {
             var ordered = session.Exercises.OrderBy(exercise => exercise.Order).ToArray();
             var approach = TrainingApproachSets.For(ordered.Select(exercise => new ApproachSetInput(
-                exercise.PrimaryMuscleGroups.Select(muscle => muscle.ToString()).ToArray(), exercise.MaxRepetitions, exercise.RestSeconds)).ToArray());
+                exercise.PrimaryMuscleGroups.Select(muscle => muscle.ToString()).ToArray(), exercise.MaxRepetitions, exercise.RestSeconds,
+                demanding?.Contains(exercise.ExerciseId) ?? false)).ToArray());
             var exercises = ordered.Select((exercise, index) => approach[index] is { } set
                 ? exercise with { WarmupSets = set.Sets, WarmupNote = set.Note }
                 : exercise).ToArray();
