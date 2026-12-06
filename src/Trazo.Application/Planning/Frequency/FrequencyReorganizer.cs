@@ -166,7 +166,7 @@ public static class FrequencyReorganizer
         var (sessions, longest, volumes) = Week(g);
         var sessionWeeks = g.Sessions.Select(s => s.WeekNumber).Distinct().OrderBy(w => w).ToList();
         var typical = sessionWeeks.Count == 0 ? [] : g.Sessions.Where(s => s.WeekNumber == sessionWeeks[Math.Min(1, sessionWeeks.Count - 1)]).ToList();
-        return (sessions, longest, volumes, typical.Count == 0 ? 0 : (int)Math.Round(typical.Average(s => s.EstimatedDurationMinutes)));
+        return (sessions, longest, volumes, typical.Count == 0 ? 0 : (int)Math.Round(typical.Average(s => s.PlanningMinutes)));
     }
 
     /// <summary>The same block generated for the current and for the proposed days, read one week in; null when the proposed one cannot be generated.</summary>
@@ -200,7 +200,7 @@ public static class FrequencyReorganizer
         var qualityWeeks = g.Quality.WeeklyMuscleVolumes.OrderBy(w => w.WeekNumber).ToList();
         foreach (var m in qualityWeeks[Math.Min(1, qualityWeeks.Count - 1)].Muscles)
             volumes[m.MuscleGroup] = (m.EstimatedEffectiveSets, m.PrimaryFrequencySessions);
-        return (sessions.Count, sessions.Count == 0 ? 0 : sessions.Max(s => s.EstimatedDurationMinutes), volumes);
+        return (sessions.Count, sessions.Count == 0 ? 0 : sessions.Max(s => s.PlanningMinutes), volumes);
     }
 
     public static string DaysEs(IEnumerable<DayOfWeek> days) =>

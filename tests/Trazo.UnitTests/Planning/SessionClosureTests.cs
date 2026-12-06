@@ -280,6 +280,20 @@ public sealed class SessionClosureTests : PlansApiBase
     }
 
     [Fact]
+    public void ADecisionAboutTimeKeepsReadingTheMinutesTheEngineAllocatedWith_NotTheDisplayedOnes()
+    {
+        // The reorganisation of the days sizes the new plan from the generated week; it must not start sizing it from the lighter weeks
+        // the closure now tells the person about.
+        var catalog = RealCatalog.Candidates().ToList();
+        var profile = BaselineMatrix.Profiles.Single(p => p.Id == "C03");
+        var deload = MesocycleGenerator.Generate(BaselineMatrix.PlanProfileOf(profile), 7, BaselineMatrix.SlotOf("deload").Slot, catalog);
+        Assert.All(deload.Sessions, s => Assert.True(s.PlanningMinutes > 0));
+        Assert.Contains(deload.Sessions, s => s.EstimatedDurationMinutes < s.PlanningMinutes);
+        var accumulation = MesocycleGenerator.Generate(BaselineMatrix.PlanProfileOf(profile), 7, BaselineMatrix.SlotOf("accumulation").Slot, catalog);
+        Assert.All(accumulation.Sessions, s => Assert.True(s.PlanningMinutes > 0));
+    }
+
+    [Fact]
     public void WhenTheFirstExerciseLeavesTheNextOneBecomesTheFirstAndGetsTwoApproachSets()
     {
         var catalog = RealCatalog.Candidates().ToList();
