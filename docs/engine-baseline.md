@@ -23,7 +23,13 @@ not the current engine; every snapshot records its own engine version and commit
 Every profile and seed is generated as accumulation, intensification (last block, so week 4 is the final taper), preparation and
 deload. The **subset** (C01-C08 and the 50 intermediate 60 minute base profiles) is also generated in sequence mode and put
 through the pure editing functions: swap of the first and of the last exercise, shoulder, knee and lower back limitations
-declared mid-plan, removing an exercise and adding a set, and adding an exercise.
+declared mid-plan, removing an exercise and adding a set, adding an exercise, and the automatic adaptations of a pending session
+(fewer sets, sets given back, a lighter session, more reserve, one set more). The routes keep the stored minutes the way the
+service does, so `defect.storedDurationOutdated` shows where an operation leaves the duration out of date.
+
+The adaptation routes were added after the first snapshot (engine 0.28.0 does not have them). Comparing an older snapshot with a
+newer one lists those runs as "only after" and leaves every other comparison as it was; the matrix itself (770 profiles, seeds and
+phases) is unchanged.
 
 Not covered: routes that need the service and a database, dense and prebuilt programs, techniques, load history, successive
 blocks and runtime adaptation.
