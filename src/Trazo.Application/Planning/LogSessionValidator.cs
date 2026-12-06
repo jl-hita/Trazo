@@ -74,6 +74,18 @@ public static class LogSessionValidator
         if (sets.Any(s => s.Segment > 0 && !seen.Contains((s.ExerciseId, s.SetNumber, 0))))
             Fail("sets", "Cada segmento necesita su serie principal.");
 
+        // The result and the sets must not contradict each other. Only what cannot be true is refused: a session with nothing done is not
+        // completed or partial, and one with something done is not "not completed". How much was done is the person's to say (a completed
+        // session may still carry a set that was left out); the server does not second-guess it.
+        if (!errors.ContainsKey("outcome"))
+        {
+            var done = sets.Count(s => s.Segment == 0 && s.Completed);
+            if (outcome == WorkoutOutcome.NotCompleted && done > 0)
+                Fail("outcome", "Una sesión con series hechas no es NotCompleted: usa Partial o Completed.");
+            else if (outcome != WorkoutOutcome.NotCompleted && done == 0)
+                Fail("outcome", "Una sesión sin ninguna serie hecha es NotCompleted, no Completed ni Partial.");
+        }
+
         var feedback = new Dictionary<string, ExerciseFeedbackInput>(StringComparer.Ordinal);
         if ((request.ExerciseFeedback?.Count ?? 0) > MaximumFeedbackExercises) Fail("exerciseFeedback", $"Se admiten respuestas de como máximo {MaximumFeedbackExercises} ejercicios.");
         foreach (var (rawId, answer) in (request.ExerciseFeedback ?? []).Take(MaximumFeedbackExercises))

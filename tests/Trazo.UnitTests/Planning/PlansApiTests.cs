@@ -539,9 +539,9 @@ public sealed class PlansApiTests() : PlansApiBase(enforced: false)
 
         var other = ClientFor(await AddUserAsync("eve@example.com"));
         // Eve has no plan: every route answers 404, and with a plan of her own the foreign id is still unknown.
-        Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsJsonAsync($"/api/v1/plans/current/sessions/{sessionId}/log", new { outcome = "Completed" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsJsonAsync($"/api/v1/plans/current/sessions/{sessionId}/log", new { outcome = "NotCompleted" })).StatusCode);
         Assert.Equal(HttpStatusCode.Created, (await other.PostAsJsonAsync("/api/v1/plans", Profile())).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsJsonAsync($"/api/v1/plans/current/sessions/{sessionId}/log", new { outcome = "Completed" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsJsonAsync($"/api/v1/plans/current/sessions/{sessionId}/log", new { outcome = "NotCompleted" })).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/api/v1/plans/current/sessions/{sessionId}/exercises/{exerciseId}/alternatives")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsJsonAsync(
             $"/api/v1/plans/current/sessions/{sessionId}/exercises/{exerciseId}/swap", new { replacementExerciseId = "push-up" })).StatusCode);
@@ -622,7 +622,7 @@ public sealed class PlansApiTests() : PlansApiBase(enforced: false)
         Assert.Equal(1, history.GetArrayLength());
         Assert.Equal(session.GetProperty("id").GetString(), history[0].GetProperty("sessionId").GetString());
 
-        var again = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log", new { outcome = "Completed" });
+        var again = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log", new { outcome = "NotCompleted" });
         Assert.Equal(HttpStatusCode.Conflict, again.StatusCode);
     }
 
@@ -733,7 +733,7 @@ public sealed class PlansApiTests() : PlansApiBase(enforced: false)
         Assert.Equal("invalid_log", (await JsonAsync(foreign)).GetProperty("title").GetString());
 
         Assert.Equal(HttpStatusCode.NotFound, (await client.PostAsJsonAsync(
-            $"/api/v1/plans/current/sessions/{Guid.NewGuid()}/log", new { outcome = "Completed" })).StatusCode);
+            $"/api/v1/plans/current/sessions/{Guid.NewGuid()}/log", new { outcome = "NotCompleted" })).StatusCode);
         using var scope = _factory.Services.CreateScope();
         Assert.Equal(0, await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().WorkoutLogs.CountAsync());
     }

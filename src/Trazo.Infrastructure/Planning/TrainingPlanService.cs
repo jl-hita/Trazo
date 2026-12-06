@@ -1502,12 +1502,16 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var session = await db.PlannedSessions.FirstOrDefaultAsync(s => s.Id == sessionId && s.PlanId == plan.Id, ct);
         if (session is null) return PlanResult<SkipResult>.Fail(PlanFailure.SessionNotFound, "La sesión no existe.");
         if (await IsLockedAsync(plan, ct)) return PlanResult<SkipResult>.Fail(PlanFailure.PremiumRequired, LockedMessage);
-        if (session.Status != PlannedSessionStatus.Planned)
-            return PlanResult<SkipResult>.Fail(PlanFailure.AlreadyLogged, "Esta sesión ya está resuelta.");
-
         var canonical = string.IsNullOrWhiteSpace(reason)
             ? "Other"
             : LogSessionValidator.Reasons.FirstOrDefault(r => r != "None" && string.Equals(r, reason.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (session.Status != PlannedSessionStatus.Planned)
+        {
+            // The same skip again (the client lost the answer) is not an error: the session is as it was asked to be left.
+            if (canonical is not null && session.Status == PlannedSessionStatus.Skipped && await ReplaySkipAsync(session, canonical, ct) is { } replay)
+                return PlanResult<SkipResult>.Ok(replay);
+            return PlanResult<SkipResult>.Fail(PlanFailure.AlreadyLogged, "Esta sesión ya está resuelta.");
+        }
         if (canonical is null)
             return PlanResult<SkipResult>.Fail(PlanFailure.InvalidRequest, "El motivo no es válido.",
                 new Dictionary<string, string[]> { ["reason"] = ["Usa Time, Fatigue, Equipment, Motivation, Illness u Other."] });
@@ -1549,18 +1553,31 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         }
         catch (DbUpdateException ex)
         {
-            // Two identical requests at once: the second one finds the session already resolved.
+            // Two identical requests at once: the second one finds the session already resolved, by the same skip or by something else.
             db.ChangeTracker.Clear();
             if (ex is DbUpdateConcurrencyException
                 && await db.PlannedSessions.AsNoTracking().AnyAsync(s => s.Id == sessionId && s.Status == PlannedSessionStatus.Planned, ct))
                 // Still pending: what changed under us was a prescription or a date, not this same request. Say so instead of claiming it was resolved.
                 return PlanResult<SkipResult>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
+            var stored = await db.PlannedSessions.AsNoTracking().FirstOrDefaultAsync(s => s.Id == sessionId, ct);
+            if (stored?.Status == PlannedSessionStatus.Skipped && await ReplaySkipAsync(stored, canonical, ct) is { } replay)
+                return PlanResult<SkipResult>.Ok(replay);
             return PlanResult<SkipResult>.Fail(PlanFailure.AlreadyLogged, "Esta sesión ya está resuelta.");
         }
-        var message = physical
-            ? T("Sesión omitida. El plan sigue con la siguiente y tiene en cuenta cómo te encuentras.")
-            : T("Sesión omitida. El plan sigue con la siguiente; no se ha cambiado nada más.");
-        return PlanResult<SkipResult>.Ok(new SkipResult(ToSessionView(session, workout), adapted, message));
+        return PlanResult<SkipResult>.Ok(new SkipResult(ToSessionView(session, workout), adapted, SkipMessage(physical)));
+    }
+
+    private string SkipMessage(bool physical) => physical
+        ? T("Sesión omitida. El plan sigue con la siguiente y tiene en cuenta cómo te encuentras.")
+        : T("Sesión omitida. El plan sigue con la siguiente; no se ha cambiado nada más.");
+
+    /// <summary>The result of a skip that is already stored, when it is the same one (same reason, no sets); null when the session was resolved otherwise.</summary>
+    private async Task<SkipResult?> ReplaySkipAsync(PlannedSession session, string canonical, CancellationToken ct)
+    {
+        var log = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).FirstOrDefaultAsync(l => l.PlannedSessionId == session.Id, ct);
+        if (log is null || log.Outcome != WorkoutOutcome.NotCompleted || log.Sets.Count > 0 || log.NonCompletionReason != canonical) return null;
+        var adapted = await db.PlanAdaptations.AsNoTracking().AnyAsync(a => a.WorkoutLogId == log.Id && a.Kind != SkipKind, ct);
+        return new SkipResult(ToSessionView(session, log), adapted, SkipMessage(PhysicalSkipReasons.Contains(canonical)));
     }
 
     /// <summary>The user's recent workouts (any plan) as the recovery advisor needs them: sets done per exercise and how it felt.</summary>
@@ -1920,9 +1937,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             PerformedAt = performedAt, PerformedOn = performedOn, TimeZoneId = zone.Id, ClientRequestId = log.ClientRequestId,
             Outcome = log.Outcome, NonCompletionReason = log.NonCompletionReason, Recovery = log.Recovery,
             SessionRpe = log.SessionRpe, PainReported = log.Pain, Notes = log.Notes,
-            ExerciseFeedbackJson = log.ExerciseFeedback is { Count: > 0 }
-                ? System.Text.Json.JsonSerializer.Serialize(log.ExerciseFeedback.Select(p => new { exerciseId = p.Key, p.Value.Stimulus, p.Value.Discomfort, p.Value.PreFatigue, Pain = p.Value.Pain ? true : (bool?)null }), new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web) { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull })
-                : null,
+            ExerciseFeedbackJson = ExerciseFeedbackText(log),
             MuscleFeedbackJson = MuscleAnswers.Serialize(log.MuscleFeedback)
         };
         foreach (var set in log.Sets)
@@ -1971,9 +1986,17 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, workout), report));
     }
 
+    /// <summary>How the answers about each exercise are stored; the replay compares what was sent with this same text.</summary>
+    private static string? ExerciseFeedbackText(ParsedLog log) => log.ExerciseFeedback is { Count: > 0 }
+        ? System.Text.Json.JsonSerializer.Serialize(log.ExerciseFeedback.Select(p => new { exerciseId = p.Key, p.Value.Stimulus, p.Value.Discomfort, p.Value.PreFatigue, Pain = p.Value.Pain ? true : (bool?)null }), new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web) { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull })
+        : null;
+
     private async Task<PlanResult<LogResult>> ReplayOrConflictAsync(PlannedSession session, WorkoutLog existing, ParsedLog sent, CancellationToken ct)
     {
         var sameRequest = sent.ClientRequestId is { } key && existing.ClientRequestId == key;
+        // The same identifier with another content is not a retry: the server does not pick which of the two the person meant.
+        if (sameRequest && !SameLog(existing, sent))
+            return PlanResult<LogResult>.Fail(PlanFailure.RequestIdReused, "Ese identificador de petición ya se usó para un registro con otro contenido.");
         if (!sameRequest && !SameLog(existing, sent))
             return PlanResult<LogResult>.Fail(PlanFailure.AlreadyLogged, "Esta sesión ya está registrada.");
         var applied = (await db.PlanAdaptations.AsNoTracking().Where(a => a.WorkoutLogId == existing.Id && a.Kind != ReviewKind && a.Kind != LoadCarryKind).OrderBy(a => a.AppliedAt).ToListAsync(ct))
@@ -1987,6 +2010,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     {
         if (stored.Outcome != sent.Outcome || stored.NonCompletionReason != sent.NonCompletionReason || stored.Recovery != sent.Recovery
             || stored.SessionRpe != sent.SessionRpe || stored.PainReported != sent.Pain || (stored.Notes ?? "") != (sent.Notes ?? "")
+            || stored.ExerciseFeedbackJson != ExerciseFeedbackText(sent) || stored.MuscleFeedbackJson != MuscleAnswers.Serialize(sent.MuscleFeedback)
             || stored.Sets.Count != sent.Sets.Count)
             return false;
         return sent.Sets.All(set => stored.Sets.Any(s =>

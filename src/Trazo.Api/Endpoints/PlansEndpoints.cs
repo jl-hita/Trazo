@@ -542,6 +542,7 @@ public static class PlansEndpoints
             PlanFailure.PremiumRequired => Problem(StatusCodes.Status402PaymentRequired, result.Message!, "premium_required"),
             PlanFailure.ActivePlanExists => Problem(StatusCodes.Status409Conflict, result.Message!, "active_plan_exists"),
             PlanFailure.AlreadyLogged => Problem(StatusCodes.Status409Conflict, result.Message!, "session_already_logged"),
+            PlanFailure.RequestIdReused => Problem(StatusCodes.Status409Conflict, result.Message!, "request_id_reused"),
             PlanFailure.UndoNotAllowed => Problem(StatusCodes.Status409Conflict, result.Message!, "log_not_undoable"),
             PlanFailure.SessionOutOfWindow => Problem(StatusCodes.Status409Conflict, result.Message!, "session_out_of_window"),
             PlanFailure.ConcurrentModification => Problem(StatusCodes.Status409Conflict, result.Message!, ConcurrentModificationCode),
