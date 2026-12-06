@@ -428,7 +428,7 @@ public sealed class EngineCoachingQualityTests
         Assert.True(block.Succeeded, string.Join("; ", block.Errors));
 
         var week = block.Sessions.Where(session => session.WeekNumber == 3).ToList();
-        Assert.All(week, session => Assert.True(session.EstimatedDurationMinutes <= minutes, $"{session.Title}: {session.EstimatedDurationMinutes} min"));
+        Assert.All(week, session => Assert.True(session.PlanningMinutes <= minutes, $"{session.Title}: {session.PlanningMinutes} min"));
         // On average about half of the time offered (it used to be a third for these profiles), never past it.
         var average = week.Average(session => session.EstimatedDurationMinutes);
         Assert.True(average >= minutes * share, $"sessions average {average:0} of {minutes} min");
@@ -458,6 +458,6 @@ public sealed class EngineCoachingQualityTests
         var block = Block(PlanTestCatalog.Profile(goal, experience, days, FullGym, minutes: 35));
 
         Assert.True(block.Succeeded, string.Join("; ", block.Errors));
-        Assert.All(block.Sessions, session => Assert.InRange(session.EstimatedDurationMinutes, 1, 35));
+        Assert.All(block.Sessions, session => Assert.InRange(session.PlanningMinutes, 1, 35));
     }
 }

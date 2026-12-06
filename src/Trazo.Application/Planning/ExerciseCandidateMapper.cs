@@ -58,6 +58,7 @@ public static class ExerciseCandidateMapper
                 LimitationAreas: item.LimitationAreas.ToList(),
                 AllowedTechniques: ParseAll<TrainingTechniqueType>(item.AllowedTechniques),
                 MuscleContributions: TrainingStimulus.Parse(item.MuscleContributions),
+                IsUnilateral: item.IsUnilateral,
                 HypertrophyPreferredRepRange: Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions),
                 HypertrophyAllowedRepRange: Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions)));
         }

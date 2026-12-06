@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.30.0";
+    public const string EngineVersion = "0.31.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -1509,7 +1509,9 @@ public sealed record TrainingExerciseCandidate(
     // Where the hypertrophy prescriptions of this exercise start, and the wider range they stay in. Programming preferences, not
     // demonstrated optima. Null (older or custom exercises) falls back to the ranges the engine used before the catalog had them.
     TrainingRepetitionRange? HypertrophyPreferredRepRange = null,
-    TrainingRepetitionRange? HypertrophyAllowedRepRange = null);
+    TrainingRepetitionRange? HypertrophyAllowedRepRange = null,
+    // Done one side at a time: the sets of the exercise are done twice (once per side).
+    bool IsUnilateral = false);
 
 /// <summary>A part of a muscle group that an exercise trains and that the plan reserves direct work for.</summary>
 public enum TrainingExerciseEmphasis

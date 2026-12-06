@@ -63,8 +63,8 @@ public sealed partial class TrainingPlanService
         // What was taken back is closed again, so the minutes and the approach sets read what the prescription now says.
         if (touched.Count > 0)
         {
-            var demanding = await DemandingAsync(ct);
-            foreach (var pending in touched) Store(pending, Closed(plan, pending.PrescriptionJson, demanding));
+            var facts = await FactsAsync(ct);
+            foreach (var pending in touched) Store(pending, Closed(plan, pending.PrescriptionJson, facts));
         }
         db.PainHolds.RemoveRange(await db.PainHolds.Where(h => h.UserId == userId && h.SourceWorkoutLogId == workout.Id).ToListAsync(ct));
         db.PlanAdaptations.RemoveRange(rows);

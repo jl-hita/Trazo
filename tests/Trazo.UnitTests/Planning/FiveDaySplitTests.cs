@@ -39,7 +39,7 @@ public sealed class FiveDaySplitTests(ITestOutputHelper output)
         {
             var sessions = week.ToList();
             Assert.Equal(["Tren superior A", "Tren inferior A", "Empuje", "Pierna", "Tracción"], sessions.Select(s => s.Title));
-            Assert.All(sessions, s => Assert.True(s.EstimatedDurationMinutes <= minutes, $"{s.Title}: {s.EstimatedDurationMinutes}"));
+            Assert.All(sessions, s => Assert.True(s.PlanningMinutes <= minutes, $"{s.Title}: {s.PlanningMinutes}"));
             foreach (var muscle in Major)
             {
                 var exposures = sessions.Count(s => Exercises(s).Any(e => e.StimulatedMuscles().Contains(muscle)));
@@ -87,6 +87,6 @@ public sealed class FiveDaySplitTests(ITestOutputHelper output)
         // Upper and lower always alternate, across the periods too.
         Assert.All(generation.Sessions.Zip(generation.Sessions.Skip(1)),
             pair => Assert.NotEqual(pair.First.Title.Contains("superior"), pair.Second.Title.Contains("superior")));
-        Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= 75));
+        Assert.All(generation.Sessions, s => Assert.True(s.PlanningMinutes <= 75));
     }
 }

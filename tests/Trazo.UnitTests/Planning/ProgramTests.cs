@@ -42,7 +42,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
             // The third week: the first two are introductory and one set short.
             var week = generation.Sessions.Where(s => s.WeekNumber == 3).ToList();
             Assert.Equal(recipe.SessionsPerWeek, week.Count);
-            Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= recipe.SessionMinutes, $"{recipe.Id}: {s.EstimatedDurationMinutes}"));
+            Assert.All(generation.Sessions, s => Assert.True(s.PlanningMinutes <= recipe.SessionMinutes, $"{recipe.Id}: {s.PlanningMinutes}"));
             var sets = TrainingStimulus.Volume(week.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)));
             output.WriteLine($"{recipe.Id}: {string.Join(", ", sets.OrderByDescending(s => s.Value).Select(s => $"{s.Key} {s.Value}"))}");
             var minimumEffectiveSets = recipe.Id == "low-volume-2" ? 2m : 4m;
@@ -62,7 +62,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var generation = Generate(recipe, equipment);
         Assert.True(generation.Succeeded, $"{id} [{equipmentCsv}]: {string.Join(" | ", generation.Errors)}");
         Assert.Equal(recipe.SessionsPerWeek, generation.Sessions.Count(s => s.WeekNumber == 3));
-        Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= recipe.SessionMinutes,
+        Assert.All(generation.Sessions, s => Assert.True(s.PlanningMinutes <= recipe.SessionMinutes,
             $"{id}: {s.EstimatedDurationMinutes} minutes with {equipmentCsv}"));
     }
 
@@ -150,7 +150,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var generation = Generate(recipe, Gym);
         Assert.True(generation.Succeeded, string.Join(" | ", generation.Errors));
         Assert.Equal(2, generation.Sessions.Count(s => s.WeekNumber == 3));
-        Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= 45));
+        Assert.All(generation.Sessions, s => Assert.True(s.PlanningMinutes <= 45));
     }
 
     [Theory]
@@ -257,7 +257,8 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
 
         var longest = sheet.GetProperty("longestSessionMinutes").GetInt32();
         Assert.InRange(sheet.GetProperty("shortestSessionMinutes").GetInt32(), 1, longest);
-        Assert.InRange(longest, 1, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
+        // What the sheet shows can exceed the program's minutes by the displayed excess until the allocation limits with that duration (D-P02).
+        Assert.InRange(longest, 1, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32() + DisplayedExcess.LargestMinutes);
         var untrained = sheet.GetProperty("untrainedMuscles").EnumerateArray().Select(m => m.GetString()).ToList();
         var trained = sheet.GetProperty("weeklySets").EnumerateArray().Select(m => m.GetProperty("muscle").GetString()).ToList();
         Assert.Empty(untrained.Intersect(trained));
@@ -274,7 +275,7 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
         var sheet = await JsonAsync(sheetResponse);
         Assert.Equal(45, sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32());
         Assert.Equal(35, sheet.GetProperty("program").GetProperty("minimumSessionMinutes").GetInt32());
-        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 45);
+        Assert.InRange(sheet.GetProperty("sampleSession").GetProperty("estimatedDurationMinutes").GetInt32(), 1, 45 + DisplayedExcess.LargestMinutes);
 
         var created = await client.PostAsJsonAsync("/api/v1/plans/programs/low-volume-2", new { });
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);

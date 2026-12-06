@@ -222,7 +222,7 @@ public sealed class FrequencyReorganizationTests
         var block = s.Generate(false, next.LearnedTargets);
         Assert.Equal(12, block.Sessions.Count); // 3 days x 4 weeks: the skipped sessions are not added on top
         Assert.All(block.Sessions.GroupBy(x => x.WeekNumber), g => Assert.Equal(3, g.Count()));
-        Assert.All(block.Sessions, x => Assert.True(x.EstimatedDurationMinutes <= s.Profile.MaxSessionMinutes));
+        Assert.All(block.Sessions, x => Assert.True(x.PlanningMinutes <= s.Profile.MaxSessionMinutes));
         var oldVolume = PlanSimulator.VolumeOfWeek(oldBlock);
         var newVolume = PlanSimulator.VolumeOfWeek(block);
         Assert.True(Total(newVolume) <= Total(oldVolume), $"total {Total(oldVolume)} -> {Total(newVolume)}");
