@@ -100,7 +100,7 @@ public sealed class SessionsNotDoneTests() : PlansApiBase(enforced: true)
         Assert.Equal(after.Count, after.Select(s => s.GetProperty("sequenceIndex").GetInt32()).Distinct().Count()); // no duplicates
         Assert.Equal(Enumerable.Range(1, after.Count), after.Select(s => s.GetProperty("sequenceIndex").GetInt32()));   // no gaps
         Assert.Equal(before.Select(s => s.GetProperty("exercises").GetRawText()), after.Select(s => s.GetProperty("exercises").GetRawText())); // prescription untouched
-        Assert.Empty(await AuditAsync());
+        Assert.Empty((await AuditAsync()).Where(a => a.Kind != "review")); // a reading of the session is not a change
     }
 
     // ------------------------------------------------------------------ omitting
@@ -235,7 +235,7 @@ public sealed class SessionsNotDoneTests() : PlansApiBase(enforced: true)
         Assert.False(next.GetProperty("reentry").GetProperty("applied").GetBoolean());
         Assert.Equal(2, next.GetProperty("adjustment").GetProperty("easeBackSessions").GetInt32());
         Assert.Equal(original, (await BlockAsync(client)).Select(s => s.GetProperty("exercises").GetRawText()).ToList());
-        Assert.Empty(await AuditAsync());
+        Assert.Empty((await AuditAsync()).Where(a => a.Kind != "review")); // a reading of the session is not a change
     }
 
     [Fact]

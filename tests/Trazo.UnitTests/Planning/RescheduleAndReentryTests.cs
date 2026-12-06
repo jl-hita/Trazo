@@ -246,7 +246,7 @@ public sealed class RescheduleAndReentryTests() : PlansApiBase(enforced: true)
         Assert.False(next.GetProperty("reentry").GetProperty("applied").GetBoolean());
         Assert.Contains("30 días", next.GetProperty("reentry").GetProperty("message").GetString());
         Assert.Equal(4, next.GetProperty("session").GetProperty("exercises")[0].GetProperty("sets").GetInt32());
-        Assert.Empty(await AuditAsync());
+        Assert.Empty((await AuditAsync()).Where(a => a.Kind != "review")); // a reading of the session is not a change
     }
 
     [Fact]

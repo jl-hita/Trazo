@@ -340,8 +340,8 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
 
         var history = await JsonAsync(await client.GetAsync("/api/v1/plans/current/adaptations"));
         Assert.Equal(premium, history.GetProperty("automatic").GetBoolean());
-        // Without Premium the engine does not read the workouts (the log says so): there is nothing to record as reviewed.
-        var reviewed = premium ? 2 : 0;
+        // The description of each session is for everyone, so both are told the session was read and neither is told it was changed.
+        var reviewed = 2;
         Assert.Equal(reviewed, history.GetProperty("reviews").GetInt32());
         Assert.Equal(0, history.GetProperty("changes").GetInt32());
         Assert.Equal(0, history.GetProperty("sessionsAdjusted").GetInt32());
@@ -372,6 +372,91 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         var message = skipped.GetProperty("message").GetString()!;
         Assert.Contains("no se modifica automáticamente", message);
         Assert.DoesNotContain("tiene en cuenta", message);
+    }
+
+
+    // ------------------------------------------------------------------ manual plans: what Free and Premium are given
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AManualWorkoutIsDescribedForEveryone_AndTheRecommendationsAreOnlyPremium(bool premium)
+    {
+        var (_, client, planId) = await StartAsync($"manual-describe-{premium}@example.com", Kind.Manual, premium, benchOnly: true);
+        var sessions = await SessionsAsync(client);
+        var before = await PendingAsync(planId);
+
+        Assert.Equal(HttpStatusCode.OK, (await LogAtTopAsync(client, sessions[0], Now.AddHours(-6))).StatusCode);
+        var logged = await LogAtTopAsync(client, sessions[1], Now.AddHours(-5));
+        Assert.Equal(HttpStatusCode.OK, logged.StatusCode);
+        var body = await JsonAsync(logged);
+        var report = body.GetProperty("adaptation");
+
+        // Everyone: the session is read and told, the workout is in the result, nothing is applied.
+        Assert.NotEqual("none", report.GetProperty("sessionAction").GetString());
+        Assert.False(string.IsNullOrWhiteSpace(report.GetProperty("sessionExplanation").GetString()));
+        Assert.Empty(report.GetProperty("applied").EnumerateArray());
+        Assert.Equal("Completed", body.GetProperty("session").GetProperty("status").GetString());
+        var exercises = report.GetProperty("exercises").EnumerateArray().ToList();
+        if (premium)
+        {
+            Assert.False(report.GetProperty("locked").GetBoolean());
+            Assert.NotEmpty(exercises); // the advice on each exercise
+        }
+        else
+        {
+            Assert.True(report.GetProperty("locked").GetBoolean()); // the app says what Premium adds
+            // No recommendation of progression: no load and no repetitions proposed, and only protections (holds) can be listed.
+            Assert.All(exercises, e =>
+            {
+                Assert.Equal("HoldAndReview", e.GetProperty("action").GetString());
+                Assert.Equal(JsonValueKind.Null, e.GetProperty("nextLoadKg").ValueKind);
+            });
+        }
+
+        // History and statistics are open to both; the review is recorded and is not counted as a change.
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/v1/plans/progress")).StatusCode);
+        var history = await JsonAsync(await client.GetAsync("/api/v1/plans/current/adaptations"));
+        Assert.Equal(2, history.GetProperty("reviews").GetInt32());
+        Assert.Equal(0, history.GetProperty("changes").GetInt32());
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/v1/plans/current/history")).StatusCode);
+        // Advanced recommendations are Premium.
+        var recommendations = await JsonAsync(await client.GetAsync("/api/v1/plans/current/recommendations"));
+        Assert.Equal(!premium, recommendations.GetProperty("locked").GetBoolean());
+
+        // Nothing was written into the plan and nothing says that the engine applied something.
+        foreach (var (id, json) in (await PendingAsync(planId)).Where(s => before.ContainsKey(s.Key))) Assert.Equal(before[id], json);
+        Assert.All(await AdaptationKindsAsync(planId), kind => Assert.Equal("review", kind));
+    }
+
+    [Fact]
+    public async Task AFreeManualWorkoutWithPainKeepsTheProtection_AndIsToldNoLoadToRaise()
+    {
+        var (_, client, planId) = await StartAsync("manual-free-pain@example.com", Kind.Manual, premium: false, benchOnly: true);
+        var sessions = await SessionsAsync(client);
+        Assert.Equal(HttpStatusCode.OK, (await LogAtTopAsync(client, sessions[0], Now.AddHours(-6))).StatusCode);
+        var before = await PendingAsync(planId);
+        var painful = await LogAtTopAsync(client, sessions[1], Now.AddHours(-5), pain: true);
+        Assert.Equal(HttpStatusCode.OK, painful.StatusCode);
+        var report = (await JsonAsync(painful)).GetProperty("adaptation");
+        var advice = report.GetProperty("exercises").EnumerateArray().Single(e => e.GetProperty("exerciseId").GetString() == "bench-press");
+        Assert.Equal("HoldAndReview", advice.GetProperty("action").GetString());
+        Assert.Equal(JsonValueKind.Null, advice.GetProperty("nextLoadKg").ValueKind);
+        using (var scope = _factory.Services.CreateScope())
+            Assert.NotEmpty(await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().PainHolds.AsNoTracking().ToListAsync());
+        foreach (var (id, json) in (await PendingAsync(planId)).Where(s => before.ContainsKey(s.Key))) Assert.Equal(before[id], json);
+    }
+
+    [Fact]
+    public async Task TheLockedMessageIsTheSameWhereverItIsShown_AndDoesNotPromiseAutomaticChanges()
+    {
+        Assert.DoesNotContain("adaptación automática", Trazo.Infrastructure.Planning.TrainingPlanService.AdaptationLockedMessage);
+        Assert.Contains("bajo tu control", Trazo.Infrastructure.Planning.TrainingPlanService.AdaptationLockedMessage);
+        // and it reads in every language of the app, not left in Spanish
+        foreach (var language in Enum.GetValues<Trazo.Application.Localization.AppLanguage>().Where(l => l != Trazo.Application.Localization.AppLanguage.Es))
+            Assert.NotEqual(Trazo.Infrastructure.Planning.TrainingPlanService.AdaptationLockedMessage,
+                Trazo.Application.Localization.Localizer.Translate(Trazo.Infrastructure.Planning.TrainingPlanService.AdaptationLockedMessage, language));
+        await Task.CompletedTask;
     }
 
     // ------------------------------------------------------------------ generated plans: nothing changes

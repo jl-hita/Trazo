@@ -95,7 +95,12 @@ public interface ITrainingPlanService
 public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILogger<TrainingPlanService>? logger = null) : ITrainingPlanService
 {
     public const string LockedMessage = "Este plan se generó automáticamente: para usarlo necesitas Premium.";
-    public const string AdaptationLockedMessage = "La adaptación automática es una función Premium.";
+    /// <summary>
+    /// What a person without Premium is told about the help she does not have. No plan the user wrote is changed by the engine, so it
+    /// says what Premium adds (advanced recommendations) and that they are only applied when accepted. The app shows the same words.
+    /// </summary>
+    public const string AdaptationLockedMessage =
+        "Tu plan manual sigue bajo tu control. Premium ofrece recomendaciones avanzadas, que solo se aplican si tú las aceptas.";
 
     public const string Disclaimer =
         "Plan generado automáticamente a partir de tu perfil. No es consejo médico ni sustituye a un profesional: " +
@@ -1982,7 +1987,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // Automatic adaptation is a Premium feature: without access the session is still recorded, but nothing is adapted.
         // Nothing is adapted from a log whose pain or illness was left out: the engine would read it as a clean one.
         var report = !await subscriptions.HasPremiumAsync(userId, ct)
-            ? new AdaptationReport([], "none", AdaptationLockedMessage, [], healthWithheld ? [HealthWithheldMessage] : [], Locked: true)
+            ? !healthWithheld && plan.Origin == TrainingPlanOrigin.Manual
+                // The description of what happened is for everyone; the recommendations on top of it are Premium (they stay withheld,
+                // and the engine writes nothing in a plan the user wrote, so this only reads).
+                ? DescriptiveOnly(await AdaptAsync(plan, session, workout, prescribed, now, ct))
+                : new AdaptationReport([], "none", AdaptationLockedMessage, [], healthWithheld ? [HealthWithheldMessage] : [], Locked: true)
             : healthWithheld
                 ? new AdaptationReport([], "none", HealthWithheldMessage, [], [HealthWithheldMessage])
                 : await AdaptAsync(plan, session, workout, prescribed, now, ct);
@@ -2007,6 +2016,19 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         await TryRefreshFrequencyProposalAsync(userId, ct);
         return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, workout), report));
     }
+
+    /// <summary>
+    /// The reading of a session without the recommendations of Premium: what the session was and the notes (pain, pauses). Of the
+    /// exercise advice only a hold stays (it is a protection, not a step forward), with no load or repetitions proposed. Locked stays
+    /// true so that the app tells what Premium adds.
+    /// </summary>
+    private static AdaptationReport DescriptiveOnly(AdaptationReport full) => full with
+    {
+        Exercises = full.Exercises.Where(e => e.Action == nameof(TrainingExerciseProgressionAction.HoldAndReview))
+            .Select(e => e with { NextLoadKg = null, SuggestedRepetitions = null }).ToList(),
+        Applied = [],
+        Locked = true
+    };
 
     /// <summary>How the answers about each exercise are stored; the replay compares what was sent with this same text.</summary>
     private static string? ExerciseFeedbackText(ParsedLog log) => log.ExerciseFeedback is { Count: > 0 }
