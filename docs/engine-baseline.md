@@ -6,6 +6,9 @@ measuring instrument: **its indicators are not targets, thresholds or acceptance
 
 Code: `tests/Trazo.UnitTests/Planning/Baseline/`.
 
+The reference snapshot kept with the project documents was taken with **engine 0.28.0** (commit cd989d4). It describes that version,
+not the current engine; every snapshot records its own engine version and commit in `manifest.json`.
+
 ## Sample (matrix version 1)
 
 770 synthetic profiles, seeds 1, 2, 3, 7 and 42, on the seed catalog.
@@ -72,9 +75,10 @@ measurement of real sessions.
 
 - In editing routes they describe what the pure function leaves, which is not always a fault: an exercise the user adds may go
   over the declared time, and withdrawing a vetoed exercise may leave a session empty on purpose.
-- The first baseline (engine 0.28.0) already shows a violation in generated plans: with a shoulder limitation, some presses reach
-  one repetition in reserve in the peak week (`technical.pressNotProtected`). The small test does not include such a profile; the
-  engine is not changed here.
+- The first baseline (engine 0.28.0, commit cd989d4) shows a violation in the plans it generated: with a shoulder limitation, some
+  presses reach one repetition in reserve in the peak week (`technical.pressNotProtected`). That describes engine 0.28.0 only: the
+  fix came later (engine 0.28.1, #333), so a snapshot of the current engine is expected to differ from the baseline there. The small
+  test does not include such a profile; the engine is not changed here.
 
 ## Always run in CI
 
