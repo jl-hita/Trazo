@@ -11,7 +11,9 @@ namespace Trazo.UnitTests.Planning;
 /// complete prescription) plus the quality warnings is summarised into one hash per case, kept in <c>Golden/classical-plans.txt</c>.
 /// Refactoring the engine must not change a classical plan by accident: when a difference is intended, regenerate the file with
 /// <c>TRAZO_UPDATE_GOLDEN=1</c> and review the diff in the pull request. When a hash differs, the full text of the case is written next
-/// to the golden file (<c>*.actual.txt</c>) so the difference can be read.
+/// to the golden file (<c>*.actual.txt</c>) so the difference can be read. The file records the engine version it was taken with, and a
+/// regeneration that changes any plan under the same version is refused: a change in what the engine generates raises
+/// <see cref="TrainingProgramGenerator.EngineVersion"/> (docs/engine-versioning.md).
 /// </summary>
 public sealed class ClassicalPlanGoldenTests
 {
@@ -75,11 +77,17 @@ public sealed class ClassicalPlanGoldenTests
         var path = ResolveGoldenPath();
         if (Environment.GetEnvironmentVariable("TRAZO_UPDATE_GOLDEN") == "1")
         {
-            File.WriteAllLines(path, current.Select(c => $"{c.Name} => {c.Hash}"));
+            var recorded = File.Exists(path) ? Read(path) : (Version: (string?)null, Hashes: new Dictionary<string, string>());
+            var next = current.ToDictionary(c => c.Name, c => c.Hash);
+            var refusal = GoldenUpdateRule.Refusal(recorded.Version, recorded.Hashes, next, TrainingProgramGenerator.EngineVersion);
+            if (refusal is not null) throw new InvalidOperationException(refusal);
+            File.WriteAllLines(path, [$"{HeaderPrefix}{TrainingProgramGenerator.EngineVersion}", .. current.Select(c => $"{c.Name} => {c.Hash}")]);
             return;
         }
 
-        var golden = File.ReadAllLines(path).Select(line => line.Split(" => ")).ToDictionary(p => p[0], p => p[1]);
+        var (version, golden) = Read(path);
+        Assert.True(version == TrainingProgramGenerator.EngineVersion,
+            $"The golden was taken with engine {version ?? "(unknown)"} and the engine is {TrainingProgramGenerator.EngineVersion}: regenerate it with TRAZO_UPDATE_GOLDEN=1.");
         Assert.Equal(golden.Count, current.Count);
         var different = current.Where(c => !golden.TryGetValue(c.Name, out var hash) || hash != c.Hash).ToList();
         if (different.Count > 0)
@@ -87,10 +95,33 @@ public sealed class ClassicalPlanGoldenTests
         Assert.True(different.Count == 0, $"{different.Count} classical plans changed, first: {different.FirstOrDefault().Name}");
     }
 
+    private const string HeaderPrefix = "# engine ";
+
+    private static (string? Version, Dictionary<string, string> Hashes) Read(string path)
+    {
+        var lines = File.ReadAllLines(path);
+        var version = lines.FirstOrDefault(l => l.StartsWith(HeaderPrefix, StringComparison.Ordinal))?[HeaderPrefix.Length..].Trim();
+        return (version, lines.Where(l => !l.StartsWith('#') && l.Length > 0).Select(l => l.Split(" => ")).ToDictionary(p => p[0], p => p[1]));
+    }
+
     private static string ResolveGoldenPath()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
         while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Trazo.UnitTests.csproj"))) directory = directory.Parent;
         return Path.Combine(directory!.FullName, "Planning", "Golden", "classical-plans.txt");
+    }
+}
+
+/// <summary>When the golden of the classical plans may be rewritten: a change in any plan needs a new engine version (INC-031).</summary>
+internal static class GoldenUpdateRule
+{
+    /// <summary>The reason the update is refused, or null when it may go ahead.</summary>
+    public static string? Refusal(
+        string? recordedVersion, IReadOnlyDictionary<string, string> recorded, IReadOnlyDictionary<string, string> next, string engineVersion)
+    {
+        var changed = recorded.Count != next.Count || next.Any(p => !recorded.TryGetValue(p.Key, out var hash) || hash != p.Value);
+        return changed && recorded.Count > 0 && recordedVersion == engineVersion
+            ? $"The classical plans changed and the engine version is still {engineVersion}: raise EngineVersion before regenerating the golden (docs/engine-versioning.md)."
+            : null;
     }
 }

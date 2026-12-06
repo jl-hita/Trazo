@@ -1,0 +1,38 @@
+# Engine versioning
+
+`TrainingProgramGenerator.EngineVersion` says which engine produced a plan. Every generated block stores it (`mesocycle.EngineVersion`), the
+research samples and the intelligence summary group by it, and the engine baseline records it in each snapshot. It exists so that two plans can
+be compared knowing whether the engine was the same. This page is the policy (incident INC-031); it describes what the project has done so far
+and the rule to follow from now on.
+
+## When it changes
+
+| Change | Version |
+|---|---|
+| What the generator emits changes: exercises, sets, repetitions, reserve, rest, loads, approach sets, techniques, supersets, order | **minor** (`0.31.0` → `0.32.0`) |
+| What is stored or shown about a session changes: the minutes (either duration model), the closure of a session, the notes the engine writes | minor |
+| A rule that rewrites pending sessions or the next block changes: automatic adaptations, the guards that stop an increase, the learning between blocks, protections for limitations or pain | minor |
+| The catalog fields the engine reads change (pattern, equipment, muscle contributions, repetition ranges, techniques, one-sided, reviewed) | minor |
+| An existing rule is corrected so that the output changes **only where the rule was being broken** (the shoulder reserve of `0.28.1`) | **patch** (`0.31.0` → `0.31.1`) |
+| Code, tests, documentation, translations, API contract or validations that do not change what is generated, stored or rewritten | none |
+
+A major version is reserved for a change that needs the stored plans to be migrated.
+
+## How it is enforced
+
+- The golden of the classical plans (`tests/Trazo.UnitTests/Planning/Golden/classical-plans.txt`) records the engine version it was taken with.
+  Regenerating it with `TRAZO_UPDATE_GOLDEN=1` is **refused** when any plan changed and the version is still the recorded one, and the
+  comparison fails when the version of the file and the engine differ. A change in what the generator emits therefore cannot get in
+  without a new version.
+- The golden only sees generation. The other rows of the table (adaptation, guards, learning between blocks, closure) are not covered by it:
+  a pull request that changes them says so in its description and raises the version; the review checks it.
+- The engine baseline (`docs/engine-baseline.md`) takes a snapshot per version, so the effect of each bump can be read against the previous one.
+
+## History
+
+The version was raised in about thirty commits since `0.10.0`, always as `minor` except for the `0.14.x` series, `0.11.1` and `0.28.1`
+(patches that corrected a rule). Two behavioural changes went in without a bump before this page existed: the guard that stops
+increases while a pain pause is open (Trazo#333) and the learning between blocks that reads the pauses (Trazo#334); both
+changed what later blocks and adaptations produce under the version `0.28.1`. Plans generated before and after them carry the same version. They are
+not renumbered (it would rewrite the history of stored plans); the later versions (`0.29.0` to `0.31.0`) make the difference unambiguous from the
+moment of Phase 1 on.
