@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.28.1";
+    public const string EngineVersion = "0.29.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -622,30 +622,12 @@ public static class TrainingProgramGenerator
         IReadOnlyList<TrainingSessionPrescription> sessions) =>
         sessions.Select(session =>
         {
-            var warmed = new HashSet<TrainingMuscleGroup>();
-            var isFirst = true;
-            var exercises = session.Exercises.OrderBy(exercise => exercise.Order).Select(exercise =>
-            {
-                var coreOnly = exercise.PrimaryMuscleGroups.All(muscle =>
-                    muscle is TrainingMuscleGroup.Abdominals or TrainingMuscleGroup.Obliques);
-                var cold = exercise.PrimaryMuscleGroups.Where(muscle => !warmed.Contains(muscle)).ToArray();
-                warmed.UnionWith(exercise.PrimaryMuscleGroups);
-                if (coreOnly) return exercise;
-                if (TrainingWarmupRamp.Applies(exercise.MaxRepetitions, exercise.RestSeconds))
-                {
-                    isFirst = false;
-                    var ramp = TrainingWarmupRamp.For(exercise.RestSeconds);
-                    return exercise with { WarmupSets = ramp.Sets, WarmupNote = ramp.Note };
-                }
-                if (cold.Length == 0) return exercise;
-                var sets = isFirst ? 2 : 1;
-                isFirst = false;
-                return exercise with
-                {
-                    WarmupSets = sets,
-                    WarmupNote = $"Haz {sets} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar {string.Join(", ", cold.Select(TrainingMuscleNames.InText))}. No cuentan como series de trabajo."
-                };
-            }).ToArray();
+            var ordered = session.Exercises.OrderBy(exercise => exercise.Order).ToArray();
+            var approach = TrainingApproachSets.For(ordered.Select(exercise => new ApproachSetInput(
+                exercise.PrimaryMuscleGroups.Select(muscle => muscle.ToString()).ToArray(), exercise.MaxRepetitions, exercise.RestSeconds)).ToArray());
+            var exercises = ordered.Select((exercise, index) => approach[index] is { } set
+                ? exercise with { WarmupSets = set.Sets, WarmupNote = set.Note }
+                : exercise).ToArray();
             return session with { Exercises = exercises };
         }).ToArray();
 

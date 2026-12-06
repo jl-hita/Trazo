@@ -163,11 +163,10 @@ public sealed partial class TrainingPlanService
         var safe = LimitationRules.ProtectStored(adjusted.Json, plan.Limitations, LimitationRules.PressIds(candidates));
         if (safe == session.PrescriptionJson) return;
         var before = session.PrescriptionJson;
-        session.PrescriptionJson = safe;
-        session.EstimatedDurationMinutes = Math.Clamp(
-            session.EstimatedDurationMinutes + (int)Math.Round(adjusted.ExtraSeconds / 60.0), 10, 240);
+        var closed = Closed(plan, safe);
+        Store(session, closed);
         session.UpdatedAt = now;
-        changes.Add(Modified(session, before, safe));
+        changes.Add(Modified(session, before, closed.Json));
     }
 
     /// <summary>

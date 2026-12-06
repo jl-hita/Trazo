@@ -128,10 +128,12 @@ public static class MesocycleGenerator
         {
             var week = slot.StartWeek + session.WeekNumber - 1;
             var final = planned[index];
+            // The engine estimated each session once, at the volume of the peak of the block; what is stored is closed with the one model,
+            // week by week, on what is really prescribed (phases, protections and techniques included).
+            var closed = SessionClosure.Close(PrescriptionJson.Serialize(final.Exercises, final.SupersetGroups, final.Supersets), SessionModel.Generated);
             return new GeneratedSession(
                 week, sequence ? null : PlanSchedule.DateFor(profile.StartDate, week, session.Day), sequence ? null : session.Day,
-                session.Title, final.EstimatedDurationMinutes,
-                PrescriptionJson.Serialize(final.Exercises, final.SupersetGroups, final.Supersets));
+                session.Title, closed.Minutes, closed.Json);
         });
         var sessions = (sequence
                 ? generated

@@ -16,9 +16,11 @@ public static class ShoulderPressRepair
     public static async Task<int> RunAsync(TrazoDbContext db)
     {
         // The limitation list is filtered in memory: not every provider can search inside it.
-        var plans = (await db.TrainingPlans.AsNoTracking().Where(p => p.Status == TrainingPlanStatus.Active)
-                .Select(p => new { p.Id, p.Limitations }).ToListAsync())
-            .Where(p => LimitationRules.ProtectsPresses(p.Limitations)).ToDictionary(p => p.Id, p => p.Limitations);
+        var limits = (await db.TrainingPlans.AsNoTracking().Where(p => p.Status == TrainingPlanStatus.Active)
+                .Select(p => new { p.Id, p.Limitations, p.Origin }).ToListAsync())
+            .Where(p => LimitationRules.ProtectsPresses(p.Limitations)).ToList();
+        var models = limits.ToDictionary(p => p.Id, p => p.Origin == TrainingPlanOrigin.Manual ? SessionModel.Manual : SessionModel.Generated);
+        var plans = limits.ToDictionary(p => p.Id, p => p.Limitations);
         if (plans.Count == 0) return 0;
 
         // Also hidden exercises: a session stored earlier may still hold one.
@@ -38,7 +40,9 @@ public static class ShoulderPressRepair
                 var session = await db.PlannedSessions.FirstAsync(s => s.Id == id);
                 var safe = LimitationRules.ProtectStored(session.PrescriptionJson, plans[session.PlanId], presses);
                 if (safe == session.PrescriptionJson || session.Status != PlannedSessionStatus.Planned) break;
-                session.PrescriptionJson = safe;
+                var closed = SessionClosure.Close(safe, models[session.PlanId]);
+                session.PrescriptionJson = closed.Json;
+                session.EstimatedDurationMinutes = closed.Minutes;
                 session.UpdatedAt = DateTimeOffset.UtcNow;
                 try
                 {
