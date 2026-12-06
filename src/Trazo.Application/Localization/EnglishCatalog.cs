@@ -417,6 +417,8 @@ internal static class EnglishCatalog
          "Session skipped."),
         ("El plan sigue con la siguiente y tiene en cuenta cómo te encuentras.",
          "The plan goes on with the next one and takes into account how you feel."),
+        ("El motivo queda registrado, pero este plan manual no se modifica automáticamente.",
+         "The reason is recorded, but this manual plan is not modified automatically."),
         ("El plan sigue con la siguiente; no se ha cambiado nada más.",
          "The plan goes on with the next one; nothing else was changed."),
         ("Esta sesión ya está resuelta.",

@@ -307,8 +307,11 @@ the engine's internal product values, not clinical figures.
 **Manual plans are never written by the engine.** Everything below describes a plan of origin `Generated`. For a plan of origin
 `Manual` (Free or Premium alike) `TrainingPlanService.AdaptAsync` runs the same pure reading (`AdaptationPlanner.Evaluate`) and returns
 it as advice, but returns before any write: no target load, sets, reserve, deload or restore is stored, no record of the engine is
-added to `PlanAdaptation`, and the first session after a long absence is not lightened. The origin decides, never the subscription.
-Read-only load proposals (`lastPerformance`) and the recommendations are unaffected. Accepting a recommendation is a different, explicit
+added to `PlanAdaptation` except a `review` (the session was read and nothing changed: not a change, no trace, no source; Premium only, as
+before), and the first session after a long absence is not lightened. The origin decides, never the subscription.
+Read-only load proposals (`lastPerformance`) and the recommendations are unaffected. The seven-day pause of the progression (and a
+proposed deload) has no row in such a plan: `AdaptationPlanner.ReadPauses` derives it from the logged sessions with the same session-level policy, and the
+proposals (`GuidanceAsync`, `AdaptAsync` advice, `EarnedLoadsAsync`) respect it. Nothing is stored; pain protections are untouched. Accepting a recommendation is a different, explicit
 action of the user and is not part of this rule.
 
 | Signal | Reading | What happens |

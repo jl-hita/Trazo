@@ -53,7 +53,9 @@ public sealed partial class TrainingPlanService
         var paused = (await db.PlanAdaptations.AsNoTracking()
                 .Where(a => (a.Kind == hold || a.Kind == deload) && db.TrainingPlans.Any(p => p.Id == a.PlanId && p.UserId == userId))
                 .Select(a => new { a.EvidenceAt, a.AppliedAt }).ToListAsync(ct))
-            .Any(a => (a.EvidenceAt ?? a.AppliedAt) > since);
+            .Any(a => (a.EvidenceAt ?? a.AppliedAt) > since)
+            // A plan the user wrote has no row for it: the same pause is read from its workouts.
+            || (await ManualPlanPausesAsync(userId, logs, pain, ct)).Any(at => at > since);
         guidance.AllHeld = paused || IncreaseGuard.SessionPain(logs, pain);
 
         var blocks = sessions.Select(s => s.MesocycleId).Distinct().ToList();

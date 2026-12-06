@@ -94,10 +94,11 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
             }).ToArray()
         });
 
-    private static Task<HttpResponseMessage> LogAtTopAsync(HttpClient client, JsonElement session, DateTimeOffset at, decimal kg = 60m, int reps = 10, bool pain = false) =>
+    private static Task<HttpResponseMessage> LogAtTopAsync(
+        HttpClient client, JsonElement session, DateTimeOffset at, decimal kg = 60m, int reps = 10, bool pain = false, decimal? rpe = null) =>
         client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log", new
         {
-            outcome = "Completed", performedAt = at,
+            outcome = "Completed", performedAt = at, sessionRpe = rpe,
             sets = session.GetProperty("exercises").EnumerateArray().SelectMany(e => Enumerable.Range(1, e.GetProperty("sets").GetInt32()).Select(n => new
             {
                 exerciseId = e.GetProperty("exerciseId").GetString(), setNumber = n, weightKg = kg, repetitions = reps, rir = 2, completed = true,
@@ -157,7 +158,8 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         foreach (var (id, json) in before.Where(s => after.ContainsKey(s.Key)))
             Assert.Equal(json, after[id]); // not one pending session changed: no load, sets, reserve, deload
         Assert.Equal(3, before.Count - after.Count);
-        Assert.Empty(await AdaptationKindsAsync(planId)); // and the engine wrote no record of having applied anything
+        // and the engine recorded no change: all that is kept is that each session was read
+        Assert.All(await AdaptationKindsAsync(planId), kind => Assert.Equal("review", kind));
         Assert.Equal(3, await WorkoutLogsAsync(planId));
     }
 
@@ -180,7 +182,7 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
 
         var after = await PendingAsync(planId);
         foreach (var (id, json) in after) Assert.Equal(before[id], json);
-        Assert.All(await AdaptationKindsAsync(planId), kind => Assert.Equal("skip", kind)); // only the record of the skip itself
+        Assert.All(await AdaptationKindsAsync(planId), kind => Assert.Contains(kind, new[] { "skip", "review" })); // the skip itself and, at most, a reading of it
     }
 
     [Fact]
@@ -255,6 +257,121 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         var bench = next.GetProperty("session").GetProperty("exercises").EnumerateArray().First(e => e.GetProperty("exerciseId").GetString() == "bench-press");
         var suggested = bench.GetProperty("lastPerformance").GetProperty("suggestedLoadKg");
         Assert.True(suggested.ValueKind == JsonValueKind.Null || suggested.GetDecimal() <= 60m); // never above what was lifted
+    }
+
+
+    // ------------------------------------------------------------------ manual plans: the pause of the progression and the history
+
+    private static JsonElement Bench(JsonElement next) =>
+        next.GetProperty("session").GetProperty("exercises").EnumerateArray().First(e => e.GetProperty("exerciseId").GetString() == "bench-press");
+
+    private async Task MoveLogAsync(Guid planId, int index, TimeSpan back)
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+        var log = (await db.WorkoutLogs.Where(l => l.PlanId == planId).ToListAsync()).OrderBy(l => l.PerformedAt).ElementAt(index);
+        log.PerformedAt -= back;
+        log.PerformedOn = DateOnly.FromDateTime(log.PerformedAt.UtcDateTime);
+        await db.SaveChangesAsync();
+    }
+
+    /// <summary>
+    /// A very hard session (effort 9) pauses the progression for seven days. In a manual plan no row records it: it is read from the
+    /// workouts, so the proposal stays on the last load, nothing is written and nothing claims an adaptation was applied.
+    /// </summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AStressSessionPausesTheLoadProposalsOfAManualPlanForSevenDays_ThenTheyCanRiseAgain(bool premium)
+    {
+        var (_, client, planId) = await StartAsync($"manual-hold-{premium}@example.com", Kind.Manual, premium, benchOnly: true);
+        var sessions = await SessionsAsync(client);
+        var before = await PendingAsync(planId);
+
+        var hard = await LogAtTopAsync(client, sessions[0], Now.AddHours(-6), rpe: 9);
+        Assert.Equal(HttpStatusCode.OK, hard.StatusCode);
+        Assert.Empty((await JsonAsync(hard)).GetProperty("adaptation").GetProperty("applied").EnumerateArray());
+        var normal = await LogAtTopAsync(client, sessions[1], Now.AddHours(-5));
+        Assert.Equal(HttpStatusCode.OK, normal.StatusCode);
+        if (premium)
+        {
+            var advice = (await JsonAsync(normal)).GetProperty("adaptation").GetProperty("exercises").EnumerateArray()
+                .First(e => e.GetProperty("exerciseId").GetString() == "bench-press");
+            Assert.NotEqual("IncreaseLoad", advice.GetProperty("action").GetString()); // the pause is still running
+        }
+
+        // What the app shows: the last load, never a step above it, whatever the subscription.
+        var paused = Bench(await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"))).GetProperty("lastPerformance");
+        Assert.Equal(60m, paused.GetProperty("suggestedLoadKg").GetDecimal());
+        Assert.Equal("repeat", paused.GetProperty("suggestionBasis").GetString());
+
+        // Nothing was written: no prescription changed and no row says that the engine paused or changed anything.
+        foreach (var (id, json) in (await PendingAsync(planId)).Where(s => before.ContainsKey(s.Key))) Assert.Equal(before[id], json);
+        Assert.All(await AdaptationKindsAsync(planId), kind => Assert.Equal("review", kind));
+
+        // Eight days after the hard session the pause is over: Premium proposes the step again, the others keep the last load.
+        await MoveLogAsync(planId, 0, TimeSpan.FromDays(8));
+        var later = Bench(await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"))).GetProperty("lastPerformance");
+        Assert.Equal(premium ? "increase" : "repeat", later.GetProperty("suggestionBasis").GetString());
+        Assert.Equal(premium ? 62.5m : 60m, later.GetProperty("suggestedLoadKg").GetDecimal());
+    }
+
+    [Fact]
+    public async Task APauseDoesNotSpreadToAGeneratedPlan_AndAGeneratedPlanKeepsItsOwnRow()
+    {
+        var (_, client, planId) = await StartAsync("generated-hold@example.com", Kind.Generated, premium: true);
+        var sessions = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions").EnumerateArray().ToList();
+        Assert.Equal(HttpStatusCode.OK, (await LogStressedAsync(client, sessions[0], Now.AddHours(-6))).StatusCode);
+        // The rows of a generated plan are the engine's own record, as before: a pause is written there.
+        var kinds = await AdaptationKindsAsync(planId);
+        Assert.Contains(kinds, kind => kind is "hold_progression" or "deload" or "reduction_sets" or "raise_reserve");
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task TheHistoryOfAManualPlanListsTheReviewedSessions_WithoutCountingThemAsChanges(bool premium)
+    {
+        var (_, client, planId) = await StartAsync($"manual-history-{premium}@example.com", Kind.Manual, premium, benchOnly: true);
+        var sessions = await SessionsAsync(client);
+        var before = await PendingAsync(planId);
+        Assert.Equal(HttpStatusCode.OK, (await LogAtTopAsync(client, sessions[0], Now.AddHours(-6))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await LogAtTopAsync(client, sessions[1], Now.AddHours(-5))).StatusCode);
+
+        var history = await JsonAsync(await client.GetAsync("/api/v1/plans/current/adaptations"));
+        Assert.Equal(premium, history.GetProperty("automatic").GetBoolean());
+        // Without Premium the engine does not read the workouts (the log says so): there is nothing to record as reviewed.
+        var reviewed = premium ? 2 : 0;
+        Assert.Equal(reviewed, history.GetProperty("reviews").GetInt32());
+        Assert.Equal(0, history.GetProperty("changes").GetInt32());
+        Assert.Equal(0, history.GetProperty("sessionsAdjusted").GetInt32());
+        var entries = history.GetProperty("entries").EnumerateArray().ToList();
+        Assert.Equal(reviewed, entries.Count);
+        Assert.All(entries, entry =>
+        {
+            Assert.Equal("review", entry.GetProperty("kind").GetString());
+            Assert.False(entry.GetProperty("changed").GetBoolean()); // read, not modified
+            Assert.Equal(0, entry.GetProperty("sessionsChanged").GetInt32());
+            Assert.Empty(entry.GetProperty("exercises").EnumerateArray());
+        });
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var rows = await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().PlanAdaptations.AsNoTracking().Where(a => a.PlanId == planId).ToListAsync();
+            Assert.All(rows, row => { Assert.Null(row.Source); Assert.Null(row.ChangesJson); }); // no change of prescription is attributed to the engine
+        }
+        foreach (var (id, json) in (await PendingAsync(planId)).Where(s => before.ContainsKey(s.Key))) Assert.Equal(before[id], json);
+    }
+
+    [Fact]
+    public async Task AManualPhysicalSkipSaysThatTheReasonIsKeptAndThePlanIsNotModified()
+    {
+        var (_, client, _) = await StartAsync("manual-skip-text@example.com", Kind.Manual, premium: true);
+        var sessions = await SessionsAsync(client);
+        var skipped = await JsonAsync(await client.PostAsJsonAsync(
+            $"/api/v1/plans/current/sessions/{sessions[0].GetProperty("id").GetString()}/skip", new { reason = "Fatigue" }));
+        var message = skipped.GetProperty("message").GetString()!;
+        Assert.Contains("no se modifica automáticamente", message);
+        Assert.DoesNotContain("tiene en cuenta", message);
     }
 
     // ------------------------------------------------------------------ generated plans: nothing changes
