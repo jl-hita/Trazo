@@ -5,9 +5,10 @@ namespace Trazo.UnitTests.Planning.Baseline;
 
 /// <summary>
 /// The pure functions that change a stored session, applied to the first week of an accumulation block: exercise swap, shoulder,
-/// knee and lower back limitations declared mid-plan, and the user's own adjustments. The service orchestration around them
-/// (which needs a database) is not measured here. Stored minutes follow what the service does: they only move by the extra
-/// seconds an operation reports.
+/// knee and lower back limitations declared mid-plan, the user's own adjustments and the automatic adaptations that change a
+/// pending session (fewer sets, sets given back, a lighter session, more reserve, one set more). The service orchestration around
+/// them (which needs a database) is not measured here. Stored minutes follow what the service does: they only move by the extra
+/// seconds an operation reports, and the adaptations report none.
 /// </summary>
 internal static class BaselineRoutes
 {
@@ -59,6 +60,9 @@ internal static class BaselineRoutes
             return (adjusted.Json, adjusted.ExtraSeconds);
         });
 
+        foreach (var (route, change) in Adaptations())
+            yield return Run(route, s => (change(s), 0));
+
         yield return Run("adjust-add", s =>
         {
             var used = PrescriptionJson.Read(s.PrescriptionJson).Select(e => e.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -69,6 +73,35 @@ internal static class BaselineRoutes
             var adjusted = UserAdjustments.Apply(s.PrescriptionJson,
                 new SessionAdjustment([], [new ExercisePin(added.ExerciseId, Added: true, Sets: 3)]), catalog, new HashSet<string>());
             return (adjusted.Json, adjusted.ExtraSeconds);
+        });
+    }
+
+    /// <summary>
+    /// The automatic adaptations of a pending session, as the pure functions leave it. The service stores the result and keeps the
+    /// minutes the session had (no extra seconds), which is what is measured.
+    /// </summary>
+    private static IEnumerable<(string Route, Func<GeneratedSession, string> Change)> Adaptations()
+    {
+        static IReadOnlySet<string> FirstTwo(string json) => PrescriptionJson.Read(json).OrderBy(e => e.Order)
+            .Take(2).Select(e => e.ExerciseId).ToHashSet(StringComparer.Ordinal);
+
+        static string Reduce(string json) =>
+            TrainingAdaptationPrescriptionAdjuster.TryReduceSets(json, FirstTwo(json), out var reduced, out _) ? reduced : json;
+
+        yield return ("adapt-reduce-sets", s => Reduce(s.PrescriptionJson));
+        yield return ("adapt-restore-sets", s =>
+        {
+            var reduced = Reduce(s.PrescriptionJson);
+            return TrainingAdaptationPrescriptionAdjuster.TryRestoreSets(reduced, FirstTwo(reduced), out var restored, out _, out _) ? restored : reduced;
+        });
+        yield return ("adapt-deload", s =>
+            TrainingAdaptationPrescriptionAdjuster.TryApplyDeload(s.PrescriptionJson, out var light, out _) ? light : s.PrescriptionJson);
+        yield return ("adapt-raise-reserve", s =>
+            TrainingAdaptationPrescriptionAdjuster.TryRaiseReserve(s.PrescriptionJson, out var more, out _) ? more : s.PrescriptionJson);
+        yield return ("adapt-add-set", s =>
+        {
+            var first = PrescriptionJson.Read(s.PrescriptionJson).OrderBy(e => e.Order).First();
+            return TrainingAdaptationPrescriptionAdjuster.TryAdjustSets(s.PrescriptionJson, first.ExerciseId, 1, out var plusOne, out _) ? plusOne : s.PrescriptionJson;
         });
     }
 

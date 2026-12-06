@@ -51,6 +51,65 @@ public sealed class EngineBaselineTests(ITestOutputHelper output)
         Assert.True(violations.Count == 0, string.Join('\n', violations));
     }
 
+    private static readonly string[] AdaptationRoutes =
+        ["adapt-reduce-sets", "adapt-restore-sets", "adapt-deload", "adapt-raise-reserve", "adapt-add-set"];
+
+    private static int TotalSets(BaselineRun run) => run.Sessions.Sum(s => s.Exercises.Sum(e => e.Sets));
+
+    private static decimal TotalReserve(BaselineRun run) => run.Sessions.Sum(s => s.Exercises.Sum(e => e.Rir ?? 0m));
+
+    [Fact]
+    public void TheAdaptationRoutesAreInTheSampleAndEachMovesThePrescriptionAsItsName()
+    {
+        var snapshot = Smoke();
+        foreach (var route in AdaptationRoutes)
+            Assert.Equal(SmokeProfiles().Count * 2, snapshot.Runs.Count(r => r.Kind == "route:" + route));
+
+        // Each adaptation is compared with the plan it starts from: the first week of the accumulation block of the same profile and seed.
+        var moved = AdaptationRoutes.ToDictionary(route => route, _ => 0);
+        foreach (var plan in snapshot.Runs.Where(r => r.Kind == "plan" && r.Phase == "accumulation" && BaselineMatrix.Subset.Any(p => p.Id == r.Profile)))
+        {
+            var week = plan with { Sessions = plan.Sessions.Where(s => s.Week == 1).ToList() };
+            BaselineRun Route(string name) => snapshot.Runs.Single(r => r.Kind == "route:" + name && r.Profile == plan.Profile && r.Seed == plan.Seed);
+
+            var reduced = Route("adapt-reduce-sets");
+            Assert.True(TotalSets(reduced) <= TotalSets(week), plan.Key);
+            Assert.Equal(week.Sessions.Count, reduced.Sessions.Count);
+            if (TotalSets(reduced) < TotalSets(week)) moved["adapt-reduce-sets"]++;
+
+            // Giving back what was taken away returns the dose the plan had.
+            Assert.Equal(TotalSets(week), TotalSets(Route("adapt-restore-sets")));
+
+            var light = Route("adapt-deload");
+            Assert.True(TotalSets(light) < TotalSets(week), plan.Key);
+            Assert.True(TotalReserve(light) > TotalReserve(week), plan.Key);
+            moved["adapt-deload"]++;
+
+            var reserve = Route("adapt-raise-reserve");
+            Assert.Equal(TotalSets(week), TotalSets(reserve));
+            Assert.True(TotalReserve(reserve) >= TotalReserve(week), plan.Key);
+            if (TotalReserve(reserve) > TotalReserve(week)) moved["adapt-raise-reserve"]++;
+
+            var more = Route("adapt-add-set");
+            Assert.True(TotalSets(more) >= TotalSets(week), plan.Key);
+            if (TotalSets(more) > TotalSets(week)) moved["adapt-add-set"]++;
+        }
+        // A route that never changed anything would measure nothing.
+        Assert.All(moved.Where(m => m.Key != "adapt-restore-sets"), m => Assert.True(m.Value > 0, m.Key));
+    }
+
+    [Fact]
+    public void ASnapshotTakenBeforeTheAdaptationRoutesStillComparesAndReportsThemAsOnlyAfter()
+    {
+        var after = Smoke();
+        var before = after with { Runs = after.Runs.Where(r => !AdaptationRoutes.Any(route => r.Kind == "route:" + route)).ToList() };
+        var comparison = BaselineComparer.Compare(before, after);
+        Assert.Empty(comparison.OnlyBefore);
+        Assert.Equal(after.Runs.Count - before.Runs.Count, comparison.OnlyAfter.Count);
+        Assert.Empty(comparison.Changes);
+        Assert.All(comparison.Profiles, p => Assert.Equal(BaselineComparison.Same, p.Verdict));
+    }
+
     [Fact]
     public void TheComparerSaysNothingChangedWhenNothingDid()
     {
