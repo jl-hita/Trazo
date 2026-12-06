@@ -104,24 +104,8 @@ public static class TechniquePlanner
 
         private decimal MaximumSeconds => profile.MaxSessionMinutes * 60m;
 
-        private static decimal Seconds(TechniqueSession session)
-        {
-            var seconds = TrainingProgramVolumeAllocator.EstimateDurationSeconds(
-                new TrainingSessionPrescription(1, DayOfWeek.Monday, "-", 1, session.Exercises));
-            foreach (var exercise in session.Exercises)
-                seconds += TechniqueRules.ExtraSeconds(exercise.Technique, exercise.Sets);
-            // In a superset the rests are those of the round, not those between the sets of each exercise.
-            foreach (var superset in session.Supersets)
-            {
-                var members = session.Exercises
-                    .Where(e => session.SupersetGroups.TryGetValue(e.ExerciseId, out var g) && g == superset.Group).ToList();
-                if (members.Count == 0) continue;
-                seconds -= members.Sum(e => Math.Max(0, e.Sets - 1) * e.RestSeconds);
-                var rounds = Math.Min(superset.Rounds, members.Max(m => m.Sets));
-                seconds += rounds * ((members.Count - 1) * superset.RestBetweenSeconds + superset.RestAfterRoundSeconds);
-            }
-            return seconds;
-        }
+        private static decimal Seconds(TechniqueSession session) =>
+            SessionClosure.GeneratedSeconds(session.Exercises, session.SupersetGroups, session.Supersets);
 
         private static TechniqueSession WithDuration(TechniqueSession session) =>
             session with { EstimatedDurationMinutes = (int)Math.Ceiling(Seconds(session) / 60m) };

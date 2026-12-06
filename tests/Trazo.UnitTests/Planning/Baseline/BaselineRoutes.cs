@@ -7,8 +7,9 @@ namespace Trazo.UnitTests.Planning.Baseline;
 /// The pure functions that change a stored session, applied to the first week of an accumulation block: exercise swap, shoulder,
 /// knee and lower back limitations declared mid-plan, the user's own adjustments and the automatic adaptations that change a
 /// pending session (fewer sets, sets given back, a lighter session, more reserve, one set more). The service orchestration around
-/// them (which needs a database) is not measured here. Stored minutes follow what the service does: they only move by the extra
-/// seconds an operation reports, and the adaptations report none.
+/// them (which needs a database) is not measured here. As the service does, every route ends with the single closure of the
+/// session (<see cref="SessionClosure"/>): the approach sets follow the one rule and the stored minutes the one model. The
+/// extra seconds some operations still report are not used.
 /// </summary>
 internal static class BaselineRoutes
 {
@@ -23,9 +24,9 @@ internal static class BaselineRoutes
         {
             var sessions = week.Select((session, index) =>
             {
-                var (json, extra) = change(session);
-                return BaselineSnapshot.SessionOf(1, index + 1, session.Title,
-                    session.EstimatedDurationMinutes + (int)Math.Round(extra / 60.0), json);
+                var (json, _) = change(session);
+                var closed = SessionClosure.Close(json, SessionModel.Generated);
+                return BaselineSnapshot.SessionOf(1, index + 1, session.Title, closed.Minutes, closed.Json);
             }).ToList();
             return new($"route:{route}#{profile.Id}#accumulation#{seed}", "route:" + route, profile.Id, "accumulation", seed, true, [], [], sessions);
         }
@@ -77,8 +78,7 @@ internal static class BaselineRoutes
     }
 
     /// <summary>
-    /// The automatic adaptations of a pending session, as the pure functions leave it. The service stores the result and keeps the
-    /// minutes the session had (no extra seconds), which is what is measured.
+    /// The automatic adaptations of a pending session, as the pure functions leave it; the service then closes the session.
     /// </summary>
     private static IEnumerable<(string Route, Func<GeneratedSession, string> Change)> Adaptations()
     {

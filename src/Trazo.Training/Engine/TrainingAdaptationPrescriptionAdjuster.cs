@@ -226,36 +226,36 @@ public static class TrainingAdaptationPrescriptionAdjuster
     /// primary muscles are not warm yet gets them (2 sets the first time, 1 after), unless it only works the core. Run after an exercise
     /// is swapped so the replacement keeps its warm-up and the following exercises stay consistent.
     /// </summary>
-    private static void RefreshWarmups(IReadOnlyCollection<JsonObject> exercises)
+    private static void RefreshWarmups(IReadOnlyCollection<JsonObject> exercises) => RefreshApproachSets(exercises);
+
+    /// <summary>
+    /// Writes the approach sets the single rule (<see cref="TrainingApproachSets"/>) gives to the exercises of a stored session, in
+    /// their order, and clears the ones it gives none. Returns true when something was written or removed.
+    /// </summary>
+    public static bool RefreshApproachSets(IReadOnlyCollection<JsonObject> exercises)
     {
-        var warmed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var isFirst = true;
-        foreach (var item in exercises.OrderBy(e => ReadInt(e, "order", 0)))
+        var ordered = exercises.OrderBy(e => ReadInt(e, "order", 0)).ToArray();
+        var approach = TrainingApproachSets.For(ordered.Select(item => new ApproachSetInput(
+            item["primaryMuscleGroups"] is JsonArray array
+                ? array.Select(node => node?.ToString() ?? string.Empty).Where(name => name.Length > 0).ToArray()
+                : [],
+            ReadInt(item, "maxRepetitions", int.MaxValue), ReadInt(item, "restSeconds", 0))).ToArray());
+        var changed = false;
+        for (var index = 0; index < ordered.Length; index++)
         {
+            var item = ordered[index];
+            var sets = approach[index];
+            var storedSets = item["warmupSets"] is JsonValue s && s.TryGetValue<int>(out var n) ? (int?)n : null;
+            var storedNote = item["warmupNote"] is JsonValue t && t.TryGetValue<string>(out var text) ? text : null;
+            if (storedSets == sets?.Sets && storedNote == sets?.Note) continue;
+            changed = true;
             item.Remove("warmupSets");
             item.Remove("warmupNote");
-            var muscles = item["primaryMuscleGroups"] is JsonArray array
-                ? array.Select(node => node?.ToString() ?? string.Empty).Where(name => name.Length > 0).ToArray()
-                : [];
-            var coreOnly = muscles.All(name => name is "Abdominals" or "Obliques");
-            var cold = muscles.Where(name => !warmed.Contains(name)).ToArray();
-            warmed.UnionWith(muscles);
-            if (coreOnly) continue;
-            var rest = ReadInt(item, "restSeconds", 0);
-            if (TrainingWarmupRamp.Applies(ReadInt(item, "maxRepetitions", int.MaxValue), rest))
-            {
-                isFirst = false;
-                var ramp = TrainingWarmupRamp.For(rest);
-                item["warmupSets"] = ramp.Sets;
-                item["warmupNote"] = ramp.Note;
-                continue;
-            }
-            if (cold.Length == 0) continue;
-            var sets = isFirst ? 2 : 1;
-            isFirst = false;
-            item["warmupSets"] = sets;
-            item["warmupNote"] = $"Haz {sets} serie(s) de aproximación muy fáciles y lejos del fallo antes de las series de trabajo, para preparar {string.Join(", ", cold.Select(TrainingMuscleNames.InText))}. No cuentan como series de trabajo.";
+            if (sets is null) continue;
+            item["warmupSets"] = sets.Sets;
+            item["warmupNote"] = sets.Note;
         }
+        return changed;
     }
 
     /// <summary>

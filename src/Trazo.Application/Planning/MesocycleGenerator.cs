@@ -6,8 +6,11 @@ namespace Trazo.Application.Planning;
 /// One generated session in program order. <c>WeekNumber</c> is the plan period number (a calendar week in calendar mode, a
 /// sequence period in sequence mode); <c>Date</c> and <c>Day</c> are populated only for calendar plans.
 /// </summary>
+/// <param name="EstimatedDurationMinutes">What is stored and shown: the single closure of the session (<see cref="SessionClosure"/>).</param>
+/// <param name="PlanningMinutes">The engine's own estimate at allocation (the volume of the peak of the block), which is what the decisions of
+/// the engine about time were made with; code that decides, such as the reorganisation of the days, reads this one and not the displayed one.</param>
 public sealed record GeneratedSession(
-    int WeekNumber, DateOnly? Date, DayOfWeek? Day, string Title, int EstimatedDurationMinutes, string PrescriptionJson);
+    int WeekNumber, DateOnly? Date, DayOfWeek? Day, string Title, int EstimatedDurationMinutes, string PrescriptionJson, int PlanningMinutes = 0);
 
 /// <summary>
 /// Result of generating one block. A successful result contains the ordered sessions and the engine's non-blocking quality report;
@@ -128,10 +131,12 @@ public static class MesocycleGenerator
         {
             var week = slot.StartWeek + session.WeekNumber - 1;
             var final = planned[index];
+            // The engine estimated each session once, at the volume of the peak of the block; what is stored is closed with the one model,
+            // week by week, on what is really prescribed (phases, protections and techniques included).
+            var closed = SessionClosure.Close(PrescriptionJson.Serialize(final.Exercises, final.SupersetGroups, final.Supersets), SessionModel.Generated);
             return new GeneratedSession(
                 week, sequence ? null : PlanSchedule.DateFor(profile.StartDate, week, session.Day), sequence ? null : session.Day,
-                session.Title, final.EstimatedDurationMinutes,
-                PrescriptionJson.Serialize(final.Exercises, final.SupersetGroups, final.Supersets));
+                session.Title, closed.Minutes, closed.Json, final.EstimatedDurationMinutes);
         });
         var sessions = (sequence
                 ? generated

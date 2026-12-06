@@ -24,8 +24,10 @@ Every profile and seed is generated as accumulation, intensification (last block
 deload. The **subset** (C01-C08 and the 50 intermediate 60 minute base profiles) is also generated in sequence mode and put
 through the pure editing functions: swap of the first and of the last exercise, shoulder, knee and lower back limitations
 declared mid-plan, removing an exercise and adding a set, adding an exercise, and the automatic adaptations of a pending session
-(fewer sets, sets given back, a lighter session, more reserve, one set more). The routes keep the stored minutes the way the
-service does, so `defect.storedDurationOutdated` shows where an operation leaves the duration out of date.
+(fewer sets, sets given back, a lighter session, more reserve, one set more). Like the service, every route ends with the single
+closure of the session (`SessionClosure`: approach sets by one rule, stored minutes by one model), so `defect.storedDurationOutdated`
+stays at zero on all of them; a route that skipped the closure would show up there. The indicator itself is computed apart, with the
+generator's own model, so it does not just repeat the closure.
 
 The adaptation routes were added after the first snapshot (engine 0.28.0 does not have them). Comparing an older snapshot with a
 newer one lists those runs as "only after" and leaves every other comparison as it was; the matrix itself (770 profiles, seeds and
