@@ -281,7 +281,7 @@ public sealed class FlexibleRegistrationTests() : PlansApiBase(enforced: false)
     // ------------------------------------------------------------------ retries, duplicates and concurrency
 
     [Fact]
-    public async Task ARetryWithTheSameRequestKeyReturnsTheSavedResult_EvenIfTheBodyChanged()
+    public async Task ARetryWithTheSameRequestKeyReturnsTheSavedResult_AndAChangedBodyWithThatKeyIsRefused()
     {
         var (client, sessions) = await StartAsync();
         var key = Guid.NewGuid();
@@ -291,8 +291,10 @@ public sealed class FlexibleRegistrationTests() : PlansApiBase(enforced: false)
 
         var retry = await LogAsync(client, sessions[0], Now.AddDays(-2), key);
         Assert.True((await JsonAsync(retry)).GetProperty("replayed").GetBoolean());
-        var changed = await LogAsync(client, sessions[0], Now.AddDays(-1), key, stressed: true); // same key = same request
-        Assert.True((await JsonAsync(changed)).GetProperty("replayed").GetBoolean());
+        // The same key with another content is not a retry (phase 1): the server does not guess which of the two the person meant.
+        var changed = await LogAsync(client, sessions[0], Now.AddDays(-1), key, stressed: true);
+        Assert.Equal(HttpStatusCode.Conflict, changed.StatusCode);
+        Assert.Equal("request_id_reused", (await JsonAsync(changed)).GetProperty("title").GetString());
 
         var otherSession = await LogAsync(client, sessions[1], Now.AddDays(-1), key); // the key belongs to another session
         Assert.Equal(HttpStatusCode.BadRequest, otherSession.StatusCode);

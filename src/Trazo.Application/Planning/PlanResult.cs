@@ -9,6 +9,8 @@ public enum PlanFailure
     /// <summary>Only the current week (and the one before, to log a late session) can be used.</summary>
     SessionOutOfWindow,
     AlreadyLogged,
+    /// <summary>The identifier of the request was already used for a log with different content: the server does not guess which one is meant.</summary>
+    RequestIdReused,
     InvalidRequest,
     GenerationFailed,
     ExerciseNotInSession,

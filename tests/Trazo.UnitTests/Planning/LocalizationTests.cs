@@ -197,8 +197,8 @@ public sealed class LocalizedApiTests() : PlansApiBase(enforced: true)
         var english = English(ClientFor(user));
 
         var missing = $"/api/v1/plans/current/sessions/{Guid.NewGuid()}/log";
-        Assert.Equal("No tienes un plan activo.", (await JsonAsync(await spanish.PostAsJsonAsync(missing, new { outcome = "Completed", sets = Array.Empty<object>() }))).GetProperty("detail").GetString());
-        Assert.Equal("You do not have an active plan.", (await JsonAsync(await english.PostAsJsonAsync(missing, new { outcome = "Completed", sets = Array.Empty<object>() }))).GetProperty("detail").GetString());
+        Assert.Equal("No tienes un plan activo.", (await JsonAsync(await spanish.PostAsJsonAsync(missing, new { outcome = "NotCompleted", sets = Array.Empty<object>() }))).GetProperty("detail").GetString());
+        Assert.Equal("You do not have an active plan.", (await JsonAsync(await english.PostAsJsonAsync(missing, new { outcome = "NotCompleted", sets = Array.Empty<object>() }))).GetProperty("detail").GetString());
 
         var invalid = new { goal = "Nope", experience = "Intermediate", trainingDays = new[] { "Monday", "Friday" } };
         var es = await JsonAsync(await spanish.PostAsJsonAsync("/api/v1/plans", invalid));
@@ -217,7 +217,7 @@ public sealed class LocalizedApiTests() : PlansApiBase(enforced: true)
         Assert.Equal("You already have an active plan. Archive it before creating another one.", again.GetProperty("detail").GetString());
 
         var sessions = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/block"))).GetProperty("weeks")[0].GetProperty("sessions");
-        var body = new { outcome = "Completed", sets = Array.Empty<object>(), performedAt = Now.AddHours(2) };
+        var body = new { outcome = "NotCompleted", sets = Array.Empty<object>(), performedAt = Now.AddHours(2) };
         var future = await JsonAsync(await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{sessions[0].GetProperty("id").GetString()}/log", body));
         Assert.Equal("The workout date cannot be in the future.", future.GetProperty("detail").GetString());
         AssertNoSpanish(future);
