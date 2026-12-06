@@ -27,6 +27,7 @@ public static class ShoulderPressRepair
         string[] patterns = [nameof(TrainingMovementPattern.HorizontalPush), nameof(TrainingMovementPattern.VerticalPush)];
         var presses = (await db.ExerciseCatalog.AsNoTracking().Where(x => patterns.Contains(x.MovementPattern)).Select(x => x.Id).ToListAsync())
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var demanding = TrainingApproachSets.DemandingIds(ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates);
         var ids = plans.Keys.ToList();
         var sessions = await db.PlannedSessions.Where(s => ids.Contains(s.PlanId) && s.Status == PlannedSessionStatus.Planned).ToListAsync();
         var wrong = sessions.Where(s => LimitationRules.ProtectStored(s.PrescriptionJson, plans[s.PlanId], presses) != s.PrescriptionJson)
@@ -40,7 +41,7 @@ public static class ShoulderPressRepair
                 var session = await db.PlannedSessions.FirstAsync(s => s.Id == id);
                 var safe = LimitationRules.ProtectStored(session.PrescriptionJson, plans[session.PlanId], presses);
                 if (safe == session.PrescriptionJson || session.Status != PlannedSessionStatus.Planned) break;
-                var closed = SessionClosure.Close(safe, models[session.PlanId]);
+                var closed = SessionClosure.Close(safe, models[session.PlanId], demanding);
                 session.PrescriptionJson = closed.Json;
                 session.EstimatedDurationMinutes = closed.Minutes;
                 session.UpdatedAt = DateTimeOffset.UtcNow;

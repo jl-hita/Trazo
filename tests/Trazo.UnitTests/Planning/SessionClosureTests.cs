@@ -27,6 +27,8 @@ public sealed class SessionClosureTests : PlansApiBase
 
     private SessionClosureTests(AdjustableClock clock) : base(enforced: false, clock: clock) => _clock = clock;
 
+    private static readonly IReadOnlySet<string> Demanding = TrainingApproachSets.DemandingIds(PlanTestCatalog.Candidates());
+
     private static string Url(Guid session, string tail = "") => $"/api/v1/plans/current/sessions/{session}{tail}";
 
     private async Task<HttpClient> StartAsync(string email, bool premium = true, object? profile = null)
@@ -57,7 +59,7 @@ public sealed class SessionClosureTests : PlansApiBase
         Assert.NotEmpty(pending);
         foreach (var session in pending)
         {
-            var closed = SessionClosure.Close(session.PrescriptionJson, SessionClosure.ModelOf(plans[session.PlanId]));
+            var closed = SessionClosure.Close(session.PrescriptionJson, SessionClosure.ModelOf(plans[session.PlanId]), Demanding);
             Assert.True(closed.Minutes == session.EstimatedDurationMinutes,
                 $"{route}: week {session.WeekNumber} {session.Title} shows {session.EstimatedDurationMinutes} min, its prescription says {closed.Minutes}");
             Assert.True(closed.Json == session.PrescriptionJson, $"{route}: week {session.WeekNumber} {session.Title} has approach sets the rule does not give");
@@ -107,6 +109,21 @@ public sealed class SessionClosureTests : PlansApiBase
         Assert.True(added.IsSuccessStatusCode, await added.Content.ReadAsStringAsync());
         await AssertClosedAsync("add exercise");
         Assert.True((await StoredAsync()).Single(s => s.Id == week[1].GetProperty("id").GetGuid()).EstimatedDurationMinutes > before);
+    }
+
+    [Fact]
+    public async Task ADemandingLiftAddedToASessionGetsItsOwnApproachSets()
+    {
+        var client = await StartAsync("closure-demanding@example.com");
+        var week = await WeekAsync(client);
+        // A session that does not have the deadlift yet.
+        var target = week.First(s => s.GetProperty("exercises").EnumerateArray().All(e => e.GetProperty("exerciseId").GetString() != "deadlift"));
+        var added = await client.PostAsJsonAsync(Url(target.GetProperty("id").GetGuid(), "/exercises"), new { exerciseId = "deadlift", sets = 3 });
+        Assert.True(added.IsSuccessStatusCode, await added.Content.ReadAsStringAsync());
+        var stored = (await StoredAsync()).Single(s => s.Id == target.GetProperty("id").GetGuid());
+        var deadlift = PrescriptionJson.Read(stored.PrescriptionJson).Single(e => e.ExerciseId == "deadlift");
+        Assert.True(deadlift.WarmupSets >= 1, "a barbell hinge gets approach sets even when its muscles are warm");
+        await AssertClosedAsync("added demanding lift");
     }
 
     [Theory]
@@ -261,6 +278,7 @@ public sealed class SessionClosureTests : PlansApiBase
     public void ClosingASessionTheEngineJustGeneratedChangesNothing_InEveryPhase()
     {
         var catalog = RealCatalog.Candidates().ToList();
+        var demanding = TrainingApproachSets.DemandingIds(catalog);
         var checkedSessions = 0;
         foreach (var profile in BaselineMatrix.Profiles.Where(p => p.Id is "C01" or "C03" or "C06" or "C08"))
             foreach (var phase in new[] { "accumulation", "intensification", "preparation", "deload" })
@@ -269,10 +287,10 @@ public sealed class SessionClosureTests : PlansApiBase
                 Assert.True(generation.Succeeded);
                 foreach (var session in generation.Sessions)
                 {
-                    var closed = SessionClosure.Close(session.PrescriptionJson, SessionModel.Generated);
+                    var closed = SessionClosure.Close(session.PrescriptionJson, SessionModel.Generated, demanding);
                     Assert.Equal(session.PrescriptionJson, closed.Json);
                     Assert.Equal(session.EstimatedDurationMinutes, closed.Minutes);
-                    Assert.Equal(closed, SessionClosure.Close(closed.Json, SessionModel.Generated));
+                    Assert.Equal(closed, SessionClosure.Close(closed.Json, SessionModel.Generated, demanding));
                     checkedSessions++;
                 }
             }
@@ -289,12 +307,13 @@ public sealed class SessionClosureTests : PlansApiBase
         var exercises = PrescriptionJson.Read(session.PrescriptionJson).OrderBy(e => e.Order).ToList();
         var withoutFirst = LimitationRules.Withdraw(session.PrescriptionJson, exercises[0].ExerciseId, catalog);
 
-        var closed = SessionClosure.Close(withoutFirst.Json, SessionModel.Generated);
+        var closed = SessionClosure.Close(withoutFirst.Json, SessionModel.Generated, TrainingApproachSets.DemandingIds(catalog));
         var now = PrescriptionJson.Read(closed.Json).OrderBy(e => e.Order).ToList();
         Assert.Equal(exercises.Count - 1, now.Count);
         // The same rule as the generator: the first exercise that is not core only gets two sets of approach, unless it is a heavy lift.
+        var heavy = TrainingApproachSets.DemandingIds(catalog);
         var rule = TrainingApproachSets.For(now.Select(e => new ApproachSetInput(
-            e.PrimaryMuscleGroups.Select(m => m.ToString()).ToArray(), e.MaxRepetitions, e.RestSeconds)).ToArray());
+            e.PrimaryMuscleGroups.Select(m => m.ToString()).ToArray(), e.MaxRepetitions, e.RestSeconds, heavy.Contains(e.ExerciseId))).ToArray());
         Assert.Equal(rule.Select(r => r?.Sets), now.Select(e => e.WarmupSets));
         Assert.Equal(SessionClosure.Minutes(closed.Json, SessionModel.Generated), closed.Minutes);
     }
@@ -311,7 +330,7 @@ public sealed class SessionClosureTests : PlansApiBase
                 // Taking every approach set away from the stored text and closing it again gives back what the generator wrote.
                 var stripped = JsonNodeWithoutApproachSets(session.PrescriptionJson);
                 // The same prescription; only the place of the two approach properties in the text may differ.
-                Assert.Equal(Canonical(session.PrescriptionJson), Canonical(SessionClosure.WithApproachSets(stripped)));
+                Assert.Equal(Canonical(session.PrescriptionJson), Canonical(SessionClosure.WithApproachSets(stripped, TrainingApproachSets.DemandingIds(catalog))));
             }
         }
     }

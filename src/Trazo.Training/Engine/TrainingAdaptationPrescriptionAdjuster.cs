@@ -226,20 +226,21 @@ public static class TrainingAdaptationPrescriptionAdjuster
     /// primary muscles are not warm yet gets them (2 sets the first time, 1 after), unless it only works the core. Run after an exercise
     /// is swapped so the replacement keeps its warm-up and the following exercises stay consistent.
     /// </summary>
-    private static void RefreshWarmups(IReadOnlyCollection<JsonObject> exercises) => RefreshApproachSets(exercises);
+    private static void RefreshWarmups(IReadOnlyCollection<JsonObject> exercises) => RefreshApproachSets(exercises, null);
 
     /// <summary>
     /// Writes the approach sets the single rule (<see cref="TrainingApproachSets"/>) gives to the exercises of a stored session, in
     /// their order, and clears the ones it gives none. Returns true when something was written or removed.
     /// </summary>
-    public static bool RefreshApproachSets(IReadOnlyCollection<JsonObject> exercises)
+    public static bool RefreshApproachSets(IReadOnlyCollection<JsonObject> exercises, IReadOnlySet<string>? demanding)
     {
         var ordered = exercises.OrderBy(e => ReadInt(e, "order", 0)).ToArray();
         var approach = TrainingApproachSets.For(ordered.Select(item => new ApproachSetInput(
             item["primaryMuscleGroups"] is JsonArray array
                 ? array.Select(node => node?.ToString() ?? string.Empty).Where(name => name.Length > 0).ToArray()
                 : [],
-            ReadInt(item, "maxRepetitions", int.MaxValue), ReadInt(item, "restSeconds", 0))).ToArray());
+            ReadInt(item, "maxRepetitions", int.MaxValue), ReadInt(item, "restSeconds", 0),
+            item["exerciseId"] is JsonValue id && id.TryGetValue<string>(out var exerciseId) && (demanding?.Contains(exerciseId) ?? false))).ToArray());
         var changed = false;
         for (var index = 0; index < ordered.Length; index++)
         {

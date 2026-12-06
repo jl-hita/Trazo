@@ -111,6 +111,17 @@ public sealed class EngineBaselineTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void NoGeneratedPlanLeavesAHeavyLowerBodyLiftWithoutApproachSets()
+    {
+        var snapshot = Smoke();
+        var profiles = snapshot.Profiles.ToDictionary(p => p.Id);
+        var withoutApproach = snapshot.Runs.Where(r => r.Kind is "plan" or "sequence" or "route:adjust-add" or "route:swap-first" or "route:swap-last")
+            .Where(r => BaselineMetrics.Of(r, profiles[r.Profile], snapshot.Catalog, snapshot.Catalog)["defect.heavyLowerWithoutApproach"] > 0)
+            .Select(r => r.Key).ToList();
+        Assert.True(withoutApproach.Count == 0, string.Join((char)10, withoutApproach));
+    }
+
+    [Fact]
     public void TheComparerSaysNothingChangedWhenNothingDid()
     {
         var comparison = BaselineComparer.Compare(Smoke(), Smoke());
@@ -121,23 +132,21 @@ public sealed class EngineBaselineTests(ITestOutputHelper output)
     [Fact]
     public void AProvokedHarmIsReportedAndAnImprovementElsewhereDoesNotHideIt()
     {
-        var before = Smoke();
-        // One profile loses its approach sets on heavy lower body lifts; another loses a defect it had.
-        var after = before with
+        // Since the approach sets follow one rule no profile has the defect, so it is provoked on both sides: C05 has it before and
+        // not after (an improvement); C08 does not have it before and loses its approach sets on heavy lower body lifts after (a harm).
+        var clean = Smoke();
+        static BaselineSnapshot Without(BaselineSnapshot snapshot, string profile) => snapshot with
         {
-            Runs = before.Runs.Select(run => run.Kind != "plan" || run.Phase != "accumulation" ? run : run with
+            Runs = snapshot.Runs.Select(run => run.Kind != "plan" || run.Phase != "accumulation" || run.Profile != profile ? run : run with
             {
                 Sessions = run.Sessions.Select(s => s with
                 {
-                    Exercises = s.Exercises.Select(e => run.Profile switch
-                    {
-                        "C08" => e with { Warmup = 0, Ramp = false },
-                        "C05" when e.Warmup == 0 => e with { Warmup = 1 },
-                        _ => e
-                    }).ToList()
+                    Exercises = s.Exercises.Select(e => e with { Warmup = 0, Ramp = false }).ToList()
                 }).ToList()
             }).ToList()
         };
+        var before = Without(clean, "C05");
+        var after = Without(clean, "C08");
 
         var comparison = BaselineComparer.Compare(before, after);
         const string metric = "defect.heavyLowerWithoutApproach";
