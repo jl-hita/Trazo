@@ -21,6 +21,16 @@ namespace Trazo.UnitTests.Planning;
 /// </summary>
 public abstract class ProgramStrategyScenarios : PlansApiBase
 {
+    /// <summary>The minutes the engine decided with for a stored session: what has to fit the declared maximum. The stored ones are the displayed ones, which can be longer (decision D-P02).</summary>
+    private static int EngineMinutes(Trazo.Domain.Planning.PlannedSession session)
+    {
+        var exercises = Trazo.Application.Planning.PrescriptionJson.Read(session.PrescriptionJson);
+        var groups = exercises.Select(e => (e.ExerciseId, Group: Trazo.Application.Planning.PrescriptionJson.SupersetGroup(session.PrescriptionJson, e.ExerciseId)))
+            .Where(x => x.Group is not null).ToDictionary(x => x.ExerciseId, x => x.Group!);
+        return (int)Math.Ceiling(Trazo.Application.Planning.SessionClosure.GeneratedSeconds(
+            exercises, groups, Trazo.Application.Planning.PrescriptionJson.Supersets(session.PrescriptionJson)) / 60m);
+    }
+
     private const string Density = "advanced-density-3";
     /// <summary>A program retired from the library: the plans started from it keep their 25-minute rule.</summary>
     private const string Express = "express-hypertrophy-3";
@@ -126,7 +136,7 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
             Assert.Equal(3 * block.Weeks, block.Sessions.Count);
             Assert.All(block.Sessions, s =>
             {
-                Assert.InRange(s.EstimatedDurationMinutes, 1, 35);
+                Assert.InRange(EngineMinutes(s), 1, 35);
                 Assert.NotEmpty(PrescriptionJson.Supersets(s.PrescriptionJson));
             });
         });
@@ -189,7 +199,7 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
         Assert.All(blocks.Skip(1), block =>
         {
             AssertGeneratedAs(block, Express, 25);
-            Assert.All(block.Sessions, s => Assert.InRange(s.EstimatedDurationMinutes, 1, 25));
+            Assert.All(block.Sessions, s => Assert.InRange(EngineMinutes(s), 1, 25));
         });
     }
 
@@ -225,7 +235,7 @@ public abstract class ProgramStrategyScenarios : PlansApiBase
         var last = (await BlocksAsync()).Last();
         Assert.True(last.Sequence > 1);
         AssertGeneratedAs(last, Density, 30);
-        Assert.All(last.Sessions, s => Assert.InRange(s.EstimatedDurationMinutes, 1, 30));
+        Assert.All(last.Sessions, s => Assert.InRange(EngineMinutes(s), 1, 30));
     }
 
     [ScenarioFact]

@@ -143,7 +143,7 @@ public sealed class DensityProgramTests
                 .Where(e => ById[e.ExerciseId].MovementPattern != TrainingMovementPattern.Accessory)
                 .Select(e => e.ExerciseId).Order(StringComparer.Ordinal).ToArray();
             Assert.Equal(plainCompounds, denseCompounds);
-            Assert.InRange(denseSession.EstimatedDurationMinutes, 1, 45);
+            Assert.InRange(denseSession.PlanningMinutes, 1, 45);
         }
         Assert.Contains(dense.Sessions, s => PrescriptionJson.Supersets(s.PrescriptionJson).Count > 0);
     }
@@ -256,7 +256,7 @@ public sealed class DensityProgramTests
         Assert.All(held.Sessions, s =>
         {
             Assert.Empty(PrescriptionJson.Supersets(s.PrescriptionJson));
-            Assert.InRange(s.EstimatedDurationMinutes, 1, profile.MaxSessionMinutes);
+            Assert.InRange(s.PlanningMinutes, 1, profile.MaxSessionMinutes);
         });
     }
 
@@ -298,7 +298,7 @@ public sealed class DensityProgramTests
             var minutes = s.Profile.MaxSessionMinutes;
             // The first two weeks of a first block are one set short; the others use the time offered.
             var floor = s.Session.WeekNumber >= 3 ? minutes - 1 : 25;
-            Assert.True(s.Session.EstimatedDurationMinutes >= floor && s.Session.EstimatedDurationMinutes <= minutes,
+            Assert.True(s.Session.PlanningMinutes >= floor && s.Session.PlanningMinutes <= minutes,
                 $"{s.Context}, week {s.Session.WeekNumber}: {s.Session.EstimatedDurationMinutes} min");
         });
     }
@@ -316,7 +316,7 @@ public sealed class DensityProgramTests
             var seconds = TrainingProgramVolumeAllocator.EstimateDurationSeconds(
                     new TrainingSessionPrescription(1, DayOfWeek.Monday, "-", 1, s.Exercises, pairs))
                 + s.Exercises.Sum(e => TechniqueRules.ExtraSeconds(e.Technique, e.Sets));
-            Assert.Equal((int)Math.Ceiling(seconds / 60m), s.Session.EstimatedDurationMinutes);
+            Assert.Equal((int)Math.Ceiling(seconds / 60m), s.Session.PlanningMinutes);
         });
     }
 
@@ -382,7 +382,7 @@ public sealed class DensityProgramTests
         Assert.All(deload.Sessions, s =>
         {
             Assert.All(PrescriptionJson.Read(s.PrescriptionJson), e => Assert.Null(e.Technique));
-            Assert.True(s.EstimatedDurationMinutes < 30, $"{s.EstimatedDurationMinutes}");
+            Assert.True(s.PlanningMinutes < 30, $"{s.PlanningMinutes}");
         });
         int WeekSets(MesocycleGeneration g) => g.Sessions.Where(s => s.WeekNumber == g.Sessions.Max(x => x.WeekNumber))
             .Sum(s => PrescriptionJson.Read(s.PrescriptionJson).Sum(e => e.Sets));
@@ -399,7 +399,7 @@ public sealed class DensityProgramTests
         Assert.True(generation.Succeeded, string.Join(" | ", generation.Errors));
         Assert.All(generation.Sessions, s =>
         {
-            Assert.InRange(s.EstimatedDurationMinutes, 1, 35);
+            Assert.InRange(s.PlanningMinutes, 1, 35);
             Assert.NotEmpty(PrescriptionJson.Supersets(s.PrescriptionJson));
         });
         var chest = TrainingStimulus.Volume(generation.Sessions.Where(s => s.WeekNumber == 3)

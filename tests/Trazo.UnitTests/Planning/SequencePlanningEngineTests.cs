@@ -216,7 +216,7 @@ public sealed class SequencePlanningEngineTests
         foreach (var session in result.Sessions)
         {
             var exercises = PrescriptionJson.Read(session.PrescriptionJson);
-            Assert.InRange(session.EstimatedDurationMinutes, 1, 75);
+            Assert.InRange(session.PlanningMinutes, 1, 75);
             Assert.Equal(exercises.Count, exercises.Select(e => e.ExerciseId).Distinct().Count());
             foreach (var exercise in exercises)
             {

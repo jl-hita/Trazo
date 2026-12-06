@@ -111,7 +111,7 @@ public sealed class TechniquePlannerTests(ITestOutputHelper output)
                 var added = exercises.Sum(e => e.Sets) - before.Sum(e => e.Sets);
                 Assert.Equal(rounds.Count, added);
                 // A session the engine already planned inside the time stays inside it.
-                Assert.True(session.EstimatedDurationMinutes <= minutes || plain.Sessions[i].EstimatedDurationMinutes > minutes,
+                Assert.True(session.PlanningMinutes <= minutes || plain.Sessions[i].PlanningMinutes > minutes,
                     $"{session.EstimatedDurationMinutes} > {minutes}");
                 Assert.True(with.Count <= TechniquePlanner.MaximumTechniquesPerSession);
                 foreach (var exercise in with)

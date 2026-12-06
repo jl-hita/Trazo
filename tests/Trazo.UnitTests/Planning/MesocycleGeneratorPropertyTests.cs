@@ -60,7 +60,7 @@ public sealed class MesocycleGeneratorPropertyTests
         {
             var exercises = PrescriptionJson.Read(session.PrescriptionJson);
             Assert.InRange(exercises.Count, 1, 20);
-            Assert.True(session.EstimatedDurationMinutes <= 75, $"{session.Title} takes {session.EstimatedDurationMinutes} min");
+            Assert.True(session.PlanningMinutes <= 75, $"{session.Title} takes {session.PlanningMinutes} min");
             Assert.Equal(exercises.Count, exercises.Select(e => e.ExerciseId).Distinct().Count()); // no duplicates in a session
             Assert.Equal(exercises.Count, exercises.Select(e => e.Order).Distinct().Count());
             foreach (var exercise in exercises)

@@ -42,7 +42,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
             // The third week: the first two are introductory and one set short.
             var week = generation.Sessions.Where(s => s.WeekNumber == 3).ToList();
             Assert.Equal(recipe.SessionsPerWeek, week.Count);
-            Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= recipe.SessionMinutes, $"{recipe.Id}: {s.EstimatedDurationMinutes}"));
+            Assert.All(generation.Sessions, s => Assert.True(s.PlanningMinutes <= recipe.SessionMinutes, $"{recipe.Id}: {s.PlanningMinutes}"));
             var sets = TrainingStimulus.Volume(week.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)));
             output.WriteLine($"{recipe.Id}: {string.Join(", ", sets.OrderByDescending(s => s.Value).Select(s => $"{s.Key} {s.Value}"))}");
             var minimumEffectiveSets = recipe.Id == "low-volume-2" ? 2m : 4m;
@@ -62,7 +62,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var generation = Generate(recipe, equipment);
         Assert.True(generation.Succeeded, $"{id} [{equipmentCsv}]: {string.Join(" | ", generation.Errors)}");
         Assert.Equal(recipe.SessionsPerWeek, generation.Sessions.Count(s => s.WeekNumber == 3));
-        Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= recipe.SessionMinutes,
+        Assert.All(generation.Sessions, s => Assert.True(s.PlanningMinutes <= recipe.SessionMinutes,
             $"{id}: {s.EstimatedDurationMinutes} minutes with {equipmentCsv}"));
     }
 
@@ -150,7 +150,7 @@ public sealed class ProgramLibraryTests(ITestOutputHelper output)
         var generation = Generate(recipe, Gym);
         Assert.True(generation.Succeeded, string.Join(" | ", generation.Errors));
         Assert.Equal(2, generation.Sessions.Count(s => s.WeekNumber == 3));
-        Assert.All(generation.Sessions, s => Assert.True(s.EstimatedDurationMinutes <= 45));
+        Assert.All(generation.Sessions, s => Assert.True(s.PlanningMinutes <= 45));
     }
 
     [Theory]
