@@ -111,7 +111,11 @@ public sealed record SessionView(
     // The user fixed something in this session of a generated plan.
     bool Customised = false,
     /// <summary>A pending session left without any exercise by the user's limitations: it cannot be logged until it has one.</summary>
-    bool NeedsReview = false);
+    bool NeedsReview = false,
+    /// <summary>A session still to be done of a plan the user wrote: what they answer or lift never changes it.</summary>
+    bool Manual = false,
+    /// <summary>A manual plan without Premium: the app gives no advice of its own on what load to use either.</summary>
+    bool AdviceWithheld = false);
 
 public sealed record WeekView(
     Guid PlanId, int WeekNumber, DateOnly? WeekStart, DateOnly? WeekEnd, string Timeline, MesocycleView? Mesocycle,

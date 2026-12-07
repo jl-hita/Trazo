@@ -3533,6 +3533,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 PrescriptionJson.Read(session.PrescriptionJson).Select(e => (PrescriptionJson.SupersetGroup(session.PrescriptionJson, e.ExerciseId), e.Sets)))
             : null,
         session.PrescriptionJson.Contains(UserAdjustments.FixedMark, StringComparison.Ordinal),
-        session.Status == PlannedSessionStatus.Planned && shown.Count == 0);
+        session.Status == PlannedSessionStatus.Planned && shown.Count == 0,
+        guidance?.ManualPlans.Contains(session.PlanId) == true,
+        guidance is { Premium: false } && guidance.ManualPlans.Contains(session.PlanId));
     }
 }

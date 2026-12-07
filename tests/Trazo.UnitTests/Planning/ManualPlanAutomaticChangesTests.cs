@@ -613,6 +613,24 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         else Assert.Equal(entry.GetProperty("summary").GetString(), told); // what was done, nothing about what to do
     }
 
+    /// <summary>The app proposes loads of its own during a workout: the session tells it when it must not.</summary>
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public async Task ASessionSaysWhetherItIsManualAndWhetherAdviceIsWithheld(bool premium, bool manual)
+    {
+        var (_, client, _) = await StartAsync($"session-flags-{premium}-{manual}@example.com", manual ? Kind.Manual : Kind.Generated, premium);
+        var next = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"))).GetProperty("session");
+        var week = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions")[0];
+        var one = await JsonAsync(await client.GetAsync($"/api/v1/plans/sessions/{next.GetProperty("id").GetString()}"));
+        foreach (var session in new[] { next, week, one })
+        {
+            Assert.Equal(manual, session.GetProperty("manual").GetBoolean());
+            Assert.Equal(manual && !premium, session.GetProperty("adviceWithheld").GetBoolean());
+        }
+    }
+
     // ------------------------------------------------------------------ generated plans: nothing changes
 
     [Theory]
