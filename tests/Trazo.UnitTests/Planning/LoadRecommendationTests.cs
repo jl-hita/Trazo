@@ -717,11 +717,11 @@ public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecomm
     }
 
     /// <summary>A load the engine wrote into a manual plan before it stopped doing so, with its reason.</summary>
-    private Task WriteOldAdviceAsync(Guid session) => InDbAsync(async db =>
+    private Task WriteOldAdviceAsync(Guid session, decimal kg = 61m) => InDbAsync(async db =>
     {
         var row = await db.PlannedSessions.SingleAsync(s => s.Id == session);
         Assert.True(Trazo.Training.TrainingAdaptationPrescriptionAdjuster.TrySetLoad(
-            row.PrescriptionJson, Bench, 61m, "Según tu último registro: sube la carga.", out var updated, out _));
+            row.PrescriptionJson, Bench, kg, "Según tu último registro: sube la carga.", out var updated, out _));
         row.PrescriptionJson = updated;
         return await db.SaveChangesAsync();
     });
@@ -898,6 +898,138 @@ public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecomm
         Clock.Advance(TimeSpan.FromDays(8));
 
         Assert.Equal(Kg(seen, "proposedKg"), await ShownTargetAsync(ClientFor(account.User), account.Sessions[2]));
+    }
+
+    // ------------------------------------------------------------------ an accepted load belongs to its session only
+
+    /// <summary>Five sessions of the same press in the first week or cycle, so the week shows the others beside the accepted one.</summary>
+    private async Task<Account> StartFiveAsync(string? mode, decimal lifted = 60m)
+    {
+        var user = await AddUserAsync("five@example.com", subscribed: true);
+        var client = ClientFor(user);
+        var created = await client.PostAsJsonAsync("/api/v1/plans/manual", new
+        {
+            name = "Cinco", totalWeeks = 6, schedulingMode = mode,
+            days = new[] { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" }.Select(day => new
+            {
+                day = mode == "Sequence" ? null : day, title = day,
+                exercises = new[] { new { exerciseId = Bench, sets = 4, minRepetitions = 6, maxRepetitions = 10, targetRir = 2 } }
+            }).ToArray()
+        });
+        Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        var planId = (await JsonAsync(await client.GetAsync("/api/v1/plans/current"))).GetProperty("id").GetGuid();
+        var account = new Account(user, client, planId, await InDbAsync(db => db.PlannedSessions.AsNoTracking()
+            .Where(s => s.PlanId == planId).OrderBy(s => s.SequenceIndex).Select(s => s.Id).ToListAsync()));
+        await LogAsync(client, account.Sessions[0], kg: lifted);
+        await LogAsync(client, account.Sessions[1], kg: lifted);
+        return account;
+    }
+
+    /// <summary>What the card of each session of the week says: its written target and the load it proposes.</summary>
+    private static async Task<Dictionary<Guid, (decimal? Target, decimal? Proposed, string? Basis)>> CardsAsync(HttpClient client)
+    {
+        static decimal? Number(JsonElement element, string name) =>
+            element.GetProperty(name) is { ValueKind: JsonValueKind.Number } value ? value.GetDecimal() : null;
+        var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
+        return week.GetProperty("sessions").EnumerateArray().ToDictionary(s => s.GetProperty("id").GetGuid(), s =>
+        {
+            var exercise = s.GetProperty("exercises")[0];
+            var last = exercise.GetProperty("lastPerformance");
+            return last.ValueKind == JsonValueKind.Object
+                ? (Number(exercise, "targetLoadKg"), Number(last, "suggestedLoadKg"), last.GetProperty("suggestionBasis").GetString())
+                : (Number(exercise, "targetLoadKg"), (decimal?)null, (string?)null);
+        });
+    }
+
+    [ScenarioTheory]
+    [InlineData(null, null)]
+    [InlineData(null, 63.0)]
+    [InlineData(null, 61.0)]
+    [InlineData("Sequence", null)]
+    [InlineData("Sequence", 63.0)]
+    public async Task UntilTheAcceptedSessionIsDone_TheOthersKeepTheLoadReallyLifted(string? mode, double? edited)
+    {
+        var account = await StartFiveAsync(mode);
+        var seen = await TheOneAsync(account);
+        var accepted = edited is { } value ? (decimal)value : Kg(seen, "proposedKg");
+        var stored = await StoredAsync(account.PlanId);
+
+        Assert.True((await AcceptAsync(account.Client, seen, kg: accepted)).IsSuccessStatusCode);
+
+        var cards = await CardsAsync(account.Client);
+        Assert.Equal((accepted, null, null), cards[account.Sessions[2]]);
+        foreach (var other in account.Sessions.Skip(3).Take(2))
+        {
+            Assert.Equal((null, 60m, "repeat"), cards[other]);
+            Assert.Equal(stored[other], (await StoredAsync(account.PlanId))[other]); // and nothing was written in it
+        }
+        foreach (var done in account.Sessions.Take(2))
+            Assert.Equal(60m, cards[done].Proposed);
+
+        // Really lifted now: from here on it is the reference.
+        await LogAsync(account.Client, account.Sessions[2], kg: accepted, reps: 8);
+        var after = await CardsAsync(account.Client);
+        Assert.Equal((null, accepted, "repeat"), after[account.Sessions[3]]);
+    }
+
+    [ScenarioFact]
+    public async Task AnAcceptedLoadThatIsHiddenIsNotProposedByItsOwnCardEither()
+    {
+        var account = await StartFiveAsync(null);
+        Assert.True((await AcceptAsync(account.Client, await TheOneAsync(account))).IsSuccessStatusCode);
+        await InDbAsync(async db =>
+        {
+            db.PlanAdaptations.Add(new PlanAdaptation
+            {
+                Id = Guid.NewGuid(), PlanId = account.PlanId, Kind = "hold_progression", Explanation = "Pausa.",
+                AppliedAt = Clock.GetUtcNow(), EvidenceAt = Clock.GetUtcNow()
+            });
+            return await db.SaveChangesAsync();
+        });
+
+        var cards = await CardsAsync(account.Client);
+
+        foreach (var pending in account.Sessions.Skip(2).Take(3))
+            Assert.Equal((null, 60m, "repeat"), cards[pending]);
+    }
+
+    [ScenarioFact]
+    public async Task WithAssistanceTheOtherSessionsKeepTheHelpReallyUsed()
+    {
+        await SetLoadModeAsync("Assisted");
+        var account = await StartFiveAsync(null, lifted: 30m);
+        var seen = await TheOneAsync(account);
+
+        Assert.True((await AcceptAsync(account.Client, seen)).IsSuccessStatusCode);
+
+        var cards = await CardsAsync(account.Client);
+        Assert.Equal(Kg(seen, "proposedKg"), cards[account.Sessions[2]].Target);
+        Assert.Equal((null, 30m, "repeat"), cards[account.Sessions[3]]);
+    }
+
+    // ------------------------------------------------------------------ weights of the history in the language of the request
+
+    [ScenarioTheory]
+    [InlineData("es", "61,25", "57,5", "62,5")]
+    [InlineData("de", "61,25", "57,5", "62,5")]
+    [InlineData("en", "61.25", "57.5", "62.5")]
+    public async Task TheHistoryWritesWeightsAsTheLanguageDoes(string language, string saved, string previous, string proposed)
+    {
+        var account = await StartFiveAsync(null);
+        await WriteOldAdviceAsync(account.Sessions[2], 57.5m);
+        var seen = await TheOneAsync(account);
+        Assert.Equal(62.5m, Kg(seen, "proposedKg"));
+        Assert.True((await AcceptAsync(account.Client, seen, kg: 61.25m)).IsSuccessStatusCode);
+        var client = ClientFor(account.User);
+        client.DefaultRequestHeaders.AcceptLanguage.ParseAdd(language);
+
+        var history = await JsonAsync(await client.GetAsync("/api/v1/plans/current/adaptations"));
+        var entry = history.GetProperty("entries").EnumerateArray().Single(e => e.GetProperty("kind").GetString() == "user_accepted_load");
+
+        var summary = entry.GetProperty("summary").GetString()!;
+        Assert.Contains($"{saved} kg", summary);
+        Assert.Contains($"{previous} kg", summary);
+        Assert.Contains($"{proposed} kg", entry.GetProperty("explanation").GetString());
     }
 }
 

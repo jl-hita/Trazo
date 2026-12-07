@@ -161,8 +161,12 @@ public sealed partial class TrainingPlanService
             return last.SuggestionBasis is "increase" or "estimate"
                 ? last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null }
                 : last;
+        // A change of load that is not offered here (already answered, or the next session holds its own accepted load) has not been
+        // lifted by anyone: only what was really done may be called a repetition.
+        var changes = reading.Action is nameof(TrainingExerciseProgressionAction.IncreaseLoad)
+            or nameof(TrainingExerciseProgressionAction.ReduceLoad);
         var (load, basis) = reading.Offered ? (reading.NextKg, reading.Change!)
-            : reading.Change is not null ? (reading.LastUsedKg, "repeat") // answered already: not insisted on
+            : changes ? (reading.RepeatKg, "repeat")
             : (reading.NextKg, "repeat");
         return last with { SuggestedLoadKg = load, SuggestionBasis = load is null ? null : basis, BasedOnSessions = null };
     }

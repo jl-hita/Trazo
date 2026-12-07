@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
+using Trazo.Application.Localization;
 using Trazo.Application.Planning;
 using Trazo.Domain.Planning;
 using Trazo.Infrastructure.Persistence;
@@ -49,6 +50,8 @@ public sealed partial class TrainingPlanService
     {
         public bool Offered => Change is not null && !Decided;
         public decimal? LimitKg => IncreaseBlocked ? SafeKg : null;
+        /// <summary>The load really used the latest time, never harder than the limit while something holds progression back.</summary>
+        public decimal? RepeatKg => IncreaseBlocked && Harder(Mode, LastUsedKg, SafeKg) ? SafeKg : LastUsedKg;
         public string Id => Hash($"{Key}|{Session.Id:N}|{Session.Version}|{Invariant(Asked.TargetLoadKg)}");
     }
 
@@ -403,9 +406,9 @@ public sealed partial class TrainingPlanService
     private string AcceptedSummary(PlanAdaptation row, string names)
     {
         var stored = Recommendation(row.ChangesJson);
-        var saved = Invariant((decimal?)stored?["acceptedKg"]);
+        var saved = Weight((decimal?)stored?["acceptedKg"]);
         return (decimal?)stored?["previousKg"] is { } previous
-            ? string.Format(T("Guardaste {1} kg en {0} (antes: {2} kg)."), names, saved, Invariant(previous))
+            ? string.Format(T("Guardaste {1} kg en {0} (antes: {2} kg)."), names, saved, Weight(previous))
             : string.Format(T("Guardaste {1} kg en {0} (antes no había carga fijada)."), names, saved);
     }
 
@@ -423,6 +426,9 @@ public sealed partial class TrainingPlanService
         try { return (JsonNode.Parse(changesJson) as JsonObject)?["recommendation"] as JsonObject; }
         catch (JsonException) { return null; }
     }
+
+    /// <summary>A weight as the language of the request writes it. <see cref="Invariant"/> is for what is stored and compared.</summary>
+    private string Weight(decimal? value) => value?.ToString("0.##", CultureInfo.GetCultureInfo(Lang.Code())) ?? "-";
 
     private static string Invariant(decimal? value) => value?.ToString("0.##", CultureInfo.InvariantCulture) ?? "-";
 
