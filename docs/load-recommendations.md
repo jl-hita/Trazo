@@ -14,6 +14,11 @@ was already answered. Nothing that progresses (more load, or less assistance) is
 discomfort, a pause or a deload, or while the health data that would tell about pain are missing (no consent, or workouts registered
 before it).
 
+## Without Premium
+
+No answer about a manual plan carries a proposal, for a pending session or a done one: no suggested or next load, no suggested
+repetitions, and no load reason written by the engine in older plans. What was done, the history and the safety warnings stay.
+
 ## API
 
 - `GET /api/v1/plans/current/load-recommendations` — `{ locked, items[] }`.
@@ -36,5 +41,10 @@ hold one advisory lock per user (`UserWriteLock`, PostgreSQL) until they commit.
 ## An accepted load afterwards
 
 It is **hidden, never deleted**, while it asks for more than what was last fine and something holds progression back, pain was told
-since with nothing clean after it, or the health data are missing; and when later workouts call for a lower load. Saving the plan editor
+since with nothing clean after it, or the health data are missing; and when later workouts call for something easier. It is shown again
+once that no longer holds.
+
+Easier means a lower load or, with assistance, more help. The progression never proposes more help, so it is read apart: the repetition
+range missed time after time with the same help (the rule that takes weight off a moved load), or a later workout done with more help
+than the one before. Saving the plan editor
 keeps it for the same place, exercise and repetition range.
