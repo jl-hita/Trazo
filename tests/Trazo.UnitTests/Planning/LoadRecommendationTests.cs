@@ -657,6 +657,41 @@ public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecomm
         var entry = history.GetProperty("entries").EnumerateArray().Single(e => e.GetProperty("kind").GetString() == "user_accepted_load");
         Assert.DoesNotContain("propuso", entry.GetProperty("explanation").GetString());
     }
+
+    [ScenarioFact]
+    public async Task WhileProgressionIsHeld_ALowerLoadIsOffered_AndAValueAboveWhatWasFineIsRefused()
+    {
+        // Without the health consent nothing may go up; the progression can still call for less.
+        var account = await StartAsync(healthConsent: false);
+        await LogAsync(account.Client, account.Sessions[0], kg: 60m, reps: 3);
+        await LogAsync(account.Client, account.Sessions[1], kg: 60m, reps: 3);
+        var seen = await TheOneAsync(account);
+        Assert.Equal("decrease", seen.GetProperty("action").GetString());
+        Assert.Equal(60m, Kg(seen, "limitKg"));
+        var before = await StoredAsync(account.PlanId);
+
+        await AssertProblemAsync(await AcceptAsync(account.Client, seen, kg: 62.5m), HttpStatusCode.BadRequest, "invalid_request");
+        Assert.Equal(before, await StoredAsync(account.PlanId));
+
+        Assert.True((await AcceptAsync(account.Client, seen)).IsSuccessStatusCode);
+        Assert.Equal(Kg(seen, "proposedKg"), await ShownTargetAsync(account.Client, account.Sessions[2]));
+    }
+
+    [ScenarioFact]
+    public async Task SwappingTheExerciseOfTheSessionDropsTheAcceptedLoad()
+    {
+        var account = await StartAsync();
+        await EarnAnIncreaseAsync(account);
+        Assert.True((await AcceptAsync(account.Client, await TheOneAsync(account))).IsSuccessStatusCode);
+        var url = $"/api/v1/plans/current/sessions/{account.Sessions[2]}/exercises/{Bench}";
+        var options = (await JsonAsync(await account.Client.GetAsync($"{url}/alternatives"))).GetProperty("alternatives");
+        var replacement = options[0].GetProperty("exerciseId").GetString();
+
+        var swapped = await account.Client.PostAsJsonAsync($"{url}/swap", new { replacementExerciseId = replacement });
+
+        Assert.True(swapped.IsSuccessStatusCode, await swapped.Content.ReadAsStringAsync());
+        Assert.Null(await ShownTargetAsync(account.Client, account.Sessions[2]));
+    }
 }
 
 public sealed class LoadRecommendationTests() : LoadRecommendationScenarios(null);
