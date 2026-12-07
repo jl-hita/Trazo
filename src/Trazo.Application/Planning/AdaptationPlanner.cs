@@ -58,7 +58,9 @@ public sealed record AdaptationOutcome(
     IReadOnlyList<AutoAction> Actions,
     IReadOnlyList<string> Notes,
     bool PainReviewPending = false,
-    IReadOnlyCollection<string>? PainExerciseIds = null)
+    IReadOnlyCollection<string>? PainExerciseIds = null,
+    /// <summary>The progression is paused for every exercise (a hold of these days, or pain not yet reviewed).</summary>
+    bool ProgressionHeld = false)
 {
     /// <summary>Exercises whose recent exposures carry a pain signal; empty when none.</summary>
     public IReadOnlyCollection<string> PainExercises => PainExerciseIds ?? [];
@@ -185,7 +187,18 @@ public static class AdaptationPlanner
             advice.Add(AdviseExercise(history, holdActive || input.Held?.Contains(exerciseId) == true, painPending));
         }
 
-        return new AdaptationOutcome(advice, sessionDecision.Action.ToString(), sessionDecision.Explanation, actions, notes, painPending, painExercises);
+        return new AdaptationOutcome(advice, sessionDecision.Action.ToString(), sessionDecision.Explanation, actions, notes, painPending, painExercises, holdActive);
+    }
+
+    /// <summary>
+    /// The progression of one exercise from its history (oldest first, ending in the exposure that decides it), with the pauses the
+    /// caller read: the same reading <see cref="Evaluate"/> makes of each exercise.
+    /// </summary>
+    public static ExerciseAdvice Advise(IReadOnlyList<ExerciseExposureRecord> history, bool holdActive, bool painPending)
+    {
+        ArgumentNullException.ThrowIfNull(history);
+        if (history.Count == 0) throw new ArgumentException("The history is empty.", nameof(history));
+        return AdviseExercise(history, holdActive, painPending);
     }
 
     /// <summary>

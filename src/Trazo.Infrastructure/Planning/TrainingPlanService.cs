@@ -2075,52 +2075,14 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     {
         await EnsureLoadModesAsync(ct);
         var facts = await FactsAsync(ct);
-        var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == plan.Id).ToDictionaryAsync(m => m.Id, ct);
-        var pastLogs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets)
-            .Where(l => l.PlanId == plan.Id && l.Id != workout.Id).OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt)
-            .Take(RecentLogsForHistory).ToListAsync(ct);
-        // The chronology of the evidence is when the workouts HAPPENED, not when they were registered.
-        var logs = pastLogs.Append(workout).OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt).ToList();
-        var evidenceNow = logs[^1].PerformedAt;
+        var evidence = await ReadEvidenceAsync(plan, workout, logged, ct);
+        var (mesocycles, logs, sessions, pain, exposures, recent, evidenceNow) =
+            (evidence.Mesocycles, evidence.Logs, evidence.Sessions, evidence.Pain, evidence.Exposures, evidence.Recent, evidence.At);
         // A late log (older than a workout already saved) enters the history but must not change the plan: the plan was
         // already adapted with newer data, and applying an older reading on top would contradict it.
         var isHead = workout.PerformedAt >= evidenceNow;
-        var sessionIds = logs.Select(l => l.PlannedSessionId).ToList();
-        var sessions = await db.PlannedSessions.AsNoTracking().Where(s => sessionIds.Contains(s.Id)).ToDictionaryAsync(s => s.Id, ct);
-        sessions[logged.Id] = logged;
-        var pain = await PainStateAsync(plan.UserId, ct);
 
-        var exposures = new List<ExerciseExposureRecord>();
-        var sessionRecords = new List<SessionRecord>();
-        var sessionRecordLogs = new List<Guid>();
-        foreach (var log in logs)
-        {
-            if (!sessions.TryGetValue(log.PlannedSessionId, out var session)) continue;
-            var exercises = PrescriptionJson.Read(session.PrescriptionJson);
-            var original = PrescriptionJson.OriginalSets(session.PrescriptionJson);
-            var eligible = !(mesocycles.TryGetValue(session.MesocycleId, out var meso) && meso.IsDeload)
-                           && !PrescriptionJson.IsAdaptationDeload(session.PrescriptionJson);
-            var answers = MuscleAnswers.Read(log.MuscleFeedbackJson);
-            foreach (var exercise in exercises)
-                exposures.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain));
-            sessionRecords.Add(SessionRecordOf(log, exercises, answers, pain));
-            sessionRecordLogs.Add(log.Id);
-        }
-
-        // Cooldowns run on the timeline of the evidence (EvidenceAt), so a late registration cannot start or skip one.
-        var recent = (await EngineVisible(db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == plan.Id)).ToListAsync(ct))
-            .Where(a => (a.EvidenceAt ?? a.AppliedAt) > evidenceNow.AddDays(-30))
-            .Where(a => !a.Kind.StartsWith(MuscleKindPrefix, StringComparison.Ordinal))
-            .Select(a => new TrainingAutoAdaptationRecord(KindOf(a.Kind), a.EvidenceAt ?? a.AppliedAt)).ToList();
-        // The engine writes nothing in a plan the user wrote, so no row records the pause of the progression its sessions called for:
-        // it is read from the sessions logged before this one (pure, nothing stored), and the load advice below still respects it.
-        if (plan.Origin == TrainingPlanOrigin.Manual)
-            recent.AddRange(AdaptationPlanner.ReadPauses(sessionRecords.Where((_, i) => sessionRecordLogs[i] != workout.Id).ToList())
-                .Where(p => p.AppliedAt > evidenceNow.AddDays(-30)));
-
-        var outcome = AdaptationPlanner.Evaluate(new AdaptationInput(
-            exposures, sessionRecords, prescribed.Select(e => e.ExerciseId).ToArray(), recent, evidenceNow,
-            IncreaseGuard.HeldExercises(logs.AsEnumerable().Reverse(), pain), pain.SessionOpen));
+        var outcome = Evaluate(evidence, prescribed.Select(e => e.ExerciseId).ToArray());
 
         // A plan the user wrote is never changed by the engine, whatever the subscription: its origin decides, not the plan the person has.
         // The reading above is pure and stays (it is the analysis the person is shown); nothing below it may write. Every automatic write of
