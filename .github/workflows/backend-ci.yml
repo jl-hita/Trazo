@@ -15,6 +15,8 @@ on:
       - ".github/workflows/deploy.yml"
   # No path filter: these checks are required on main, so every pull request must report them.
   pull_request:
+  # Recovery path for a push event that GitHub failed to enqueue. Dispatch on main to replay the full CI.
+  workflow_dispatch:
 
 # Cancel superseded CI runs for the same PR or branch; keep unrelated work independent.
 concurrency:
