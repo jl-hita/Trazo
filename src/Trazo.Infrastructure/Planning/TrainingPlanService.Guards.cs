@@ -60,14 +60,13 @@ public sealed partial class TrainingPlanService
         }
 
         var planIds = sessions.Select(s => s.PlanId).Distinct().ToList();
-        guidance.ManualPlans.UnionWith(await db.TrainingPlans.AsNoTracking()
-            .Where(p => planIds.Contains(p.Id) && p.Origin == TrainingPlanOrigin.Manual).Select(p => p.Id).ToListAsync(ct));
+        var manualPlans = await db.TrainingPlans.AsNoTracking()
+            .Where(p => planIds.Contains(p.Id) && p.Origin == TrainingPlanOrigin.Manual).ToListAsync(ct);
+        guidance.ManualPlans.UnionWith(manualPlans.Select(p => p.Id));
 
         await LoadLastPerformanceAsync(userId, sessions, premium, guidance, ct);
         // The reading of the user's own active plan: what a Premium card proposes, and what an accepted load is checked against.
-        if (guidance.ManualPlans.Count > 0
-            && await db.TrainingPlans.AsNoTracking().FirstOrDefaultAsync(
-                p => guidance.ManualPlans.Contains(p.Id) && p.Status == TrainingPlanStatus.Active, ct) is { } active
+        if (manualPlans.FirstOrDefault(p => p.Status == TrainingPlanStatus.Active) is { } active
             && (premium || sessions.Any(s => PrescriptionJson.Read(s.PrescriptionJson).Any(e => AcceptedLoad.Read(s.PrescriptionJson, e.ExerciseId) is not null))))
         {
             guidance.ReadPlan = active.Id;

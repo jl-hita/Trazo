@@ -132,13 +132,13 @@ public sealed partial class TrainingPlanService
     private async Task<Dictionary<RangeKey, LoadReading>> LoadReadingsAsync(TrainingPlan plan, Protections protections, CancellationToken ct)
     {
         var result = new Dictionary<RangeKey, LoadReading>();
-        var latest = (await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.PlanId == plan.Id).ToListAsync(ct))
-            .OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt).FirstOrDefault();
+        var latest = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.PlanId == plan.Id)
+            .OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt).FirstOrDefaultAsync(ct);
         if (latest is null) return result;
         var sessions = await db.PlannedSessions.AsNoTracking().Where(s => s.PlanId == plan.Id).OrderBy(s => s.SequenceIndex).ToListAsync(ct);
         var headSession = sessions.FirstOrDefault(s => s.Id == latest.PlannedSessionId);
         if (headSession is null) return result;
-        var evidence = await ReadEvidenceAsync(plan, latest, headSession, ct);
+        var evidence = await ReadEvidenceAsync(plan, latest, headSession, ct, sessions, protections.Pain);
         var outcome = Evaluate(evidence, []);
         var planHeld = IncreaseGuard.HeldExercises(evidence.Logs.AsEnumerable().Reverse(), evidence.Pain);
         var dismissed = (await db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == plan.Id && a.Kind == DismissedLoadKind).ToListAsync(ct))

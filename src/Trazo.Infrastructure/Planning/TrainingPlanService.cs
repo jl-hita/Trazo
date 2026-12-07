@@ -700,7 +700,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         }).ToList();
     }
 
-    public async Task<WeekView?> GetCurrentWeekAsync(Guid userId, CancellationToken ct)
+    public Task<WeekView?> GetCurrentWeekAsync(Guid userId, CancellationToken ct) => CurrentWeekAsync(userId, describe: true, ct);
+
+    /// <param name="userId">Whose week.</param>
+    /// <param name="describe">False when only the state of the plan is wanted: the block is still generated, the sessions are left out.</param>
+    /// <param name="ct">Cancellation.</param>
+    private async Task<WeekView?> CurrentWeekAsync(Guid userId, bool describe, CancellationToken ct)
     {
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
@@ -714,7 +719,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             return new WeekView(plan.Id, position.Week, WeekStartOf(plan, position.Week), WeekEndOf(plan, position.Week),
                 nameof(PlanTimeline.Finished), null, [], await IsLockedAsync(plan, ct));
         }
-        return await BuildWeekAsync(plan, position, ct);
+        return await BuildWeekAsync(plan, position, ct, describe);
     }
 
     // ---------------------------------------------------------------- where the plan is, in either mode
@@ -784,7 +789,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     public async Task<NextSessionView?> GetNextAsync(Guid userId, CancellationToken ct)
     {
         // Reading the current week generates the block when it is first needed, so the next session always exists once this returns.
-        var current = await GetCurrentWeekAsync(userId, ct);
+        var current = await CurrentWeekAsync(userId, describe: false, ct);
         if (current is null) return null;
         var plan = await ActivePlanAsync(userId, ct);
         if (plan is null || current.Locked)
@@ -2744,7 +2749,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return plan;
     }
 
-    private async Task<WeekView> BuildWeekAsync(TrainingPlan plan, PlanPosition position, CancellationToken ct)
+    private async Task<WeekView> BuildWeekAsync(TrainingPlan plan, PlanPosition position, CancellationToken ct, bool describe = true)
     {
         var slots = SlotsOf(plan);
         var slot = slots.First(s => s.Contains(position.Week));
@@ -2761,6 +2766,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 return new WeekView(plan.Id, position.Week, WeekStartOf(plan, position.Week), WeekEndOf(plan, position.Week),
                     "GenerationFailed", null, []);
         }
+
+        if (!describe)
+            return new WeekView(plan.Id, position.Week, WeekStartOf(plan, position.Week), WeekEndOf(plan, position.Week),
+                position.State.ToString(), null, [], locked);
 
         var sessions = await db.PlannedSessions.AsNoTracking()
             .Where(s => s.PlanId == plan.Id && s.WeekNumber == position.Week).OrderBy(s => s.SequenceIndex).ToListAsync(ct);

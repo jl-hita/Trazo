@@ -19,7 +19,12 @@ public sealed partial class TrainingPlanService
     /// <param name="plan">The plan whose history is read.</param>
     /// <param name="head">The workout being read: the one just logged (saved or not), or the latest stored one.</param>
     /// <param name="headSession">The session <paramref name="head"/> was done in, as it is now.</param>
-    private async Task<Evidence> ReadEvidenceAsync(TrainingPlan plan, WorkoutLog head, PlannedSession headSession, CancellationToken ct)
+    /// <param name="ct">Cancellation.</param>
+    /// <param name="planSessions">The sessions of the plan when the caller already read them all.</param>
+    /// <param name="painState">The pain holds when the caller already read them.</param>
+    private async Task<Evidence> ReadEvidenceAsync(
+        TrainingPlan plan, WorkoutLog head, PlannedSession headSession, CancellationToken ct,
+        IReadOnlyCollection<PlannedSession>? planSessions = null, PainState? painState = null)
     {
         var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == plan.Id).ToDictionaryAsync(m => m.Id, ct);
         var pastLogs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets)
@@ -29,9 +34,11 @@ public sealed partial class TrainingPlanService
         var logs = pastLogs.Append(head).OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt).ToList();
         var evidenceNow = logs[^1].PerformedAt;
         var sessionIds = logs.Select(l => l.PlannedSessionId).ToList();
-        var sessions = await db.PlannedSessions.AsNoTracking().Where(s => sessionIds.Contains(s.Id)).ToDictionaryAsync(s => s.Id, ct);
+        var sessions = planSessions is null
+            ? await db.PlannedSessions.AsNoTracking().Where(s => sessionIds.Contains(s.Id)).ToDictionaryAsync(s => s.Id, ct)
+            : planSessions.ToDictionary(s => s.Id);
         sessions[headSession.Id] = headSession;
-        var pain = await PainStateAsync(plan.UserId, ct);
+        var pain = painState ?? await PainStateAsync(plan.UserId, ct);
 
         var exposures = new List<ExerciseExposureRecord>();
         var sessionRecords = new List<SessionRecord>();
