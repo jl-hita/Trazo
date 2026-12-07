@@ -90,7 +90,9 @@ public sealed record LastSetView(int SetNumber, decimal? WeightKg, int? Repetiti
 /// <summary>
 /// <c>SuggestionBasis</c> is <c>repeat</c>, <c>increase</c> or <c>estimate</c> (Premium: from the estimated maximum of the last <c>BasedOnSessions</c> sessions of the exercise).
 /// </summary>
-public sealed record LastPerformanceView(DateOnly Date, IReadOnlyList<LastSetView> Sets, decimal? SuggestedLoadKg, string? SuggestionBasis, int? BasedOnSessions = null);
+public sealed record LastPerformanceView(DateOnly Date, IReadOnlyList<LastSetView> Sets, decimal? SuggestedLoadKg, string? SuggestionBasis, int? BasedOnSessions = null,
+    /// <summary>Only what was done is given: the account has no recommendations for this plan, so the app proposes and prefills nothing.</summary>
+    bool AdviceWithheld = false);
 
 public sealed record LoggedSetView(string ExerciseId, int SetNumber, decimal? WeightKg, int? Repetitions, decimal? Rir, bool Completed, string? SkippedReason, bool Pain, int Segment = 0);
 
@@ -155,7 +157,9 @@ public sealed record ExerciseAdviceView(string ExerciseId, string Action, string
 
 public sealed record AdaptationReport(
     IReadOnlyList<ExerciseAdviceView> Exercises, string SessionAction, string SessionExplanation,
-    IReadOnlyList<AppliedAdaptationView> Applied, IReadOnlyList<string> Notes, bool Locked = false);
+    IReadOnlyList<AppliedAdaptationView> Applied, IReadOnlyList<string> Notes, bool Locked = false,
+    /// <summary>The plan is the user's own: nothing in this report was or will be written into it.</summary>
+    bool Manual = false);
 
 /// <summary><c>Replayed</c> is true when the session had already been logged with exactly the same data: the saved result is returned again.</summary>
 public sealed record LogResult(SessionView Session, AdaptationReport Adaptation, bool Replayed = false);

@@ -215,7 +215,7 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task ReadOnlyLoadProposalsKeepWorkingInAManualPlan_WithoutWritingTheTarget(bool premium)
+    public async Task LoadProposalsOfAManualPlanArePremium_AndNeverWriteTheTarget(bool premium)
     {
         var (_, client, planId) = await StartAsync($"manual-proposal-{premium}@example.com", Kind.Manual, premium, benchOnly: true);
         var sessions = await SessionsAsync(client);
@@ -228,8 +228,14 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         var bench = next.GetProperty("session").GetProperty("exercises").EnumerateArray().First(e => e.GetProperty("exerciseId").GetString() == "bench-press");
         Assert.Equal(JsonValueKind.Null, bench.GetProperty("targetLoadKg").ValueKind); // nothing was written into the plan
         var last = bench.GetProperty("lastPerformance");
-        Assert.Equal(60m, last.GetProperty("suggestedLoadKg").GetDecimal() - (premium ? 2.5m : 0m)); // Premium proposes the step; everyone gets the last load
-        Assert.Equal(premium ? "increase" : "repeat", last.GetProperty("suggestionBasis").GetString());
+        if (premium)
+        {
+            Assert.Equal(62.5m, last.GetProperty("suggestedLoadKg").GetDecimal());
+            Assert.Equal("increase", last.GetProperty("suggestionBasis").GetString());
+        }
+        else AssertNothingProposed(last); // not even repeating the last load
+        Assert.Equal(!premium, last.GetProperty("adviceWithheld").GetBoolean());
+        Assert.NotEmpty(last.GetProperty("sets").EnumerateArray()); // what was done is told to everyone
         var after = await PendingAsync(planId);
         foreach (var (id, json) in after) Assert.Equal(before[id], json); // the proposal is read, never written into the plan
     }
@@ -302,18 +308,26 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
 
         // What the app shows: the last load, never a step above it, whatever the subscription.
         var paused = Bench(await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"))).GetProperty("lastPerformance");
-        Assert.Equal(60m, paused.GetProperty("suggestedLoadKg").GetDecimal());
-        Assert.Equal("repeat", paused.GetProperty("suggestionBasis").GetString());
+        if (premium)
+        {
+            Assert.Equal(60m, paused.GetProperty("suggestedLoadKg").GetDecimal());
+            Assert.Equal("repeat", paused.GetProperty("suggestionBasis").GetString());
+        }
+        else AssertNothingProposed(paused);
 
         // Nothing was written: no prescription changed and no row says that the engine paused or changed anything.
         foreach (var (id, json) in (await PendingAsync(planId)).Where(s => before.ContainsKey(s.Key))) Assert.Equal(before[id], json);
         Assert.All(await AdaptationKindsAsync(planId), kind => Assert.Equal("review", kind));
 
-        // Eight days after the hard session the pause is over: Premium proposes the step again, the others keep the last load.
+        // Eight days after the hard session the pause is over: Premium proposes the step again, the others still get no proposal.
         await MoveLogAsync(planId, 0, TimeSpan.FromDays(8));
         var later = Bench(await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"))).GetProperty("lastPerformance");
-        Assert.Equal(premium ? "increase" : "repeat", later.GetProperty("suggestionBasis").GetString());
-        Assert.Equal(premium ? 62.5m : 60m, later.GetProperty("suggestedLoadKg").GetDecimal());
+        if (premium)
+        {
+            Assert.Equal("increase", later.GetProperty("suggestionBasis").GetString());
+            Assert.Equal(62.5m, later.GetProperty("suggestedLoadKg").GetDecimal());
+        }
+        else AssertNothingProposed(later);
     }
 
     [Fact]
@@ -339,7 +353,7 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         Assert.Equal(HttpStatusCode.OK, (await LogAtTopAsync(client, sessions[1], Now.AddHours(-5))).StatusCode);
 
         var history = await JsonAsync(await client.GetAsync("/api/v1/plans/current/adaptations"));
-        Assert.Equal(premium, history.GetProperty("automatic").GetBoolean());
+        Assert.False(history.GetProperty("automatic").GetBoolean()); // nobody's manual plan is adapted by itself
         // The description of each session is for everyone, so both are told the session was read and neither is told it was changed.
         var reviewed = 2;
         Assert.Equal(reviewed, history.GetProperty("reviews").GetInt32());
@@ -406,12 +420,11 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         else
         {
             Assert.True(report.GetProperty("locked").GetBoolean()); // the app says what Premium adds
-            // No recommendation of progression: no load and no repetitions proposed, and only protections (holds) can be listed.
-            Assert.All(exercises, e =>
-            {
-                Assert.Equal("HoldAndReview", e.GetProperty("action").GetString());
-                Assert.Equal(JsonValueKind.Null, e.GetProperty("nextLoadKg").ValueKind);
-            });
+            // No advice on any exercise when there was no pain, and the reading says what happened, not what to do.
+            Assert.Empty(exercises);
+            Assert.Equal("Described", report.GetProperty("sessionAction").GetString());
+            Assert.Equal("Sesión registrada.", report.GetProperty("sessionExplanation").GetString());
+            Assert.Empty(report.GetProperty("notes").EnumerateArray());
         }
 
         // History and statistics are open to both; the review is recorded and is not counted as a change.
@@ -423,6 +436,7 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         // Advanced recommendations are Premium.
         var recommendations = await JsonAsync(await client.GetAsync("/api/v1/plans/current/recommendations"));
         Assert.Equal(!premium, recommendations.GetProperty("locked").GetBoolean());
+        if (!premium) Assert.Empty(recommendations.GetProperty("items").EnumerateArray());
 
         // Nothing was written into the plan and nothing says that the engine applied something.
         foreach (var (id, json) in (await PendingAsync(planId)).Where(s => before.ContainsKey(s.Key))) Assert.Equal(before[id], json);
@@ -442,9 +456,28 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         var advice = report.GetProperty("exercises").EnumerateArray().Single(e => e.GetProperty("exerciseId").GetString() == "bench-press");
         Assert.Equal("HoldAndReview", advice.GetProperty("action").GetString());
         Assert.Equal(JsonValueKind.Null, advice.GetProperty("nextLoadKg").ValueKind);
+        Assert.Equal(JsonValueKind.Null, advice.GetProperty("suggestedRepetitions").ValueKind);
+        Assert.StartsWith("Hay una señal de dolor.", advice.GetProperty("explanation").GetString());
         using (var scope = _factory.Services.CreateScope())
             Assert.NotEmpty(await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().PainHolds.AsNoTracking().ToListAsync());
         foreach (var (id, json) in (await PendingAsync(planId)).Where(s => before.ContainsKey(s.Key))) Assert.Equal(before[id], json);
+    }
+
+    [Fact]
+    public async Task AFreeManualSessionWithPainOnTheWholeSessionKeepsTheSafetyWarning()
+    {
+        var (_, client, _) = await StartAsync("manual-free-session-pain@example.com", Kind.Manual, premium: false, benchOnly: true);
+        var session = (await SessionsAsync(client))[0];
+        var logged = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log", new
+        {
+            outcome = "Completed", performedAt = Now.AddHours(-5), painReported = true,
+            sets = new[] { new { exerciseId = "bench-press", setNumber = 1, weightKg = 60m, repetitions = 8, rir = 2, completed = true } }
+        });
+        Assert.Equal(HttpStatusCode.OK, logged.StatusCode);
+        var report = (await JsonAsync(logged)).GetProperty("adaptation");
+        Assert.Equal("PauseAffectedExerciseAndReview", report.GetProperty("sessionAction").GetString());
+        Assert.Contains("solicita valoración profesional", report.GetProperty("sessionExplanation").GetString());
+        Assert.All(report.GetProperty("exercises").EnumerateArray(), e => Assert.Equal(JsonValueKind.Null, e.GetProperty("nextLoadKg").ValueKind));
     }
 
     [Fact]
@@ -457,6 +490,127 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
             Assert.NotEqual(Trazo.Infrastructure.Planning.TrainingPlanService.AdaptationLockedMessage,
                 Trazo.Application.Localization.Localizer.Translate(Trazo.Infrastructure.Planning.TrainingPlanService.AdaptationLockedMessage, language));
         await Task.CompletedTask;
+    }
+
+    [Fact]
+    public void TheDescriptiveTextsOfFreeAreTranslatedInEveryLanguage()
+    {
+        string[] texts =
+        [
+            "Sesión registrada.", "Has omitido varias de tus últimas sesiones.", "Entrenas unas {0} veces por semana y el plan está hecho para {1}.",
+            "Llevas 60 días sin entrenar.", "Tienes {0} sesiones atrasadas.", "Se completó menos del 80 % de las series planificadas.",
+            "La recuperación insuficiente se repite.", "El esfuerzo registrado fue muy alto."
+        ];
+        foreach (var language in Enum.GetValues<Trazo.Application.Localization.AppLanguage>().Where(l => l != Trazo.Application.Localization.AppLanguage.Es))
+            Assert.All(texts, text => Assert.NotEqual(text, Trazo.Application.Localization.Localizer.Translate(text, language)));
+    }
+
+    /// <summary>Words that tell the person what to do with the next session. A reading without Premium holds none of them.</summary>
+    private static readonly string[] Prescriptive =
+    [
+        "Mantén", "Repite", "Sube ", "Aumenta", "Reduce", "Valora", "Revisa", "No aumentes", "No progreses", "más ligeras", "una serie menos",
+        "descarga", "crea un plan", "Crear uno", "vigila", "omítela", "Hazlas"
+    ];
+
+    private static void AssertNothingProposed(JsonElement last)
+    {
+        Assert.Equal(JsonValueKind.Null, last.GetProperty("suggestedLoadKg").ValueKind);
+        Assert.Equal(JsonValueKind.Null, last.GetProperty("suggestionBasis").ValueKind);
+        Assert.True(last.GetProperty("adviceWithheld").GetBoolean());
+    }
+
+    private static void AssertPrescribesNothing(string text) =>
+        Assert.All(Prescriptive, word => Assert.DoesNotContain(word, text, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Hard sessions that make the engine want a deload or a reduction: Premium is told so, the others only what happened.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task HardSessionsOfAManualPlanAreRecommendedOnlyWithPremium_AlsoInTheHistory(bool premium)
+    {
+        var (_, client, planId) = await StartAsync($"manual-stress-{premium}@example.com", Kind.Manual, premium);
+        var sessions = await SessionsAsync(client);
+        var before = await PendingAsync(planId);
+        var told = new List<string>();
+        for (var i = 0; i < 3; i++)
+        {
+            var report = (await JsonAsync(await LogStressedAsync(client, sessions[i], Now.AddHours(-8 + i)))).GetProperty("adaptation");
+            told.Add(report.GetProperty("sessionExplanation").GetString()!);
+            told.AddRange(report.GetProperty("notes").EnumerateArray().Select(n => n.GetString()!));
+            told.AddRange(report.GetProperty("exercises").EnumerateArray().Select(e => e.GetProperty("explanation").GetString()!));
+        }
+        var history = await JsonAsync(await client.GetAsync("/api/v1/plans/current/adaptations"));
+        foreach (var entry in history.GetProperty("entries").EnumerateArray())
+        {
+            told.Add(entry.GetProperty("summary").GetString()!);
+            told.Add(entry.GetProperty("explanation").GetString()!);
+        }
+        var next = await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"));
+        told.Add(next.GetProperty("adjustment").GetProperty("message").GetString()!);
+
+        if (premium) Assert.Contains(told, text => Prescriptive.Any(word => text.Contains(word, StringComparison.OrdinalIgnoreCase)));
+        else
+        {
+            Assert.All(told, AssertPrescribesNothing);
+            Assert.Contains(told, text => text.Contains("Se completó menos del 80", StringComparison.Ordinal) || text.Contains("señales de estrés", StringComparison.Ordinal));
+            foreach (var exercise in next.GetProperty("session").GetProperty("exercises").EnumerateArray())
+                if (exercise.GetProperty("lastPerformance") is { ValueKind: JsonValueKind.Object } last)
+                    Assert.Equal(JsonValueKind.Null, last.GetProperty("suggestedLoadKg").ValueKind);
+        }
+        foreach (var (id, json) in (await PendingAsync(planId)).Where(s => before.ContainsKey(s.Key))) Assert.Equal(before[id], json);
+    }
+
+    [Theory]
+    [InlineData(false, 30)]
+    [InlineData(true, 30)]
+    [InlineData(false, 100)]
+    [InlineData(true, 100)]
+    public async Task AfterABreakAManualPlanIsToldHowToComeBackOnlyWithPremium_AndNeverThatItWasLightened(bool premium, int days)
+    {
+        var (_, client, planId) = await StartAsync($"manual-back-{premium}-{days}@example.com", Kind.Manual, premium, "Sequence");
+        var sessions = await SessionsAsync(client);
+        Assert.Equal(HttpStatusCode.OK, (await LogAtTopAsync(client, sessions[0], Now.AddHours(-1))).StatusCode);
+        await MoveLogAsync(planId, 0, TimeSpan.FromDays(days));
+
+        var next = await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"));
+        var reentry = next.GetProperty("reentry");
+        var adjustment = next.GetProperty("adjustment");
+        var texts = new[] { reentry.GetProperty("message").GetString()!, adjustment.GetProperty("message").GetString()! };
+        Assert.False(reentry.GetProperty("applied").GetBoolean());
+        Assert.All(texts, text => Assert.DoesNotContain("sale más ligera", text)); // nothing is lightened by itself
+        Assert.All(texts, text => Assert.DoesNotContain("salen más ligeras", text));
+        if (premium) Assert.Contains("cargas algo más ligeras", texts[0]);
+        else
+        {
+            Assert.All(texts, AssertPrescribesNothing);
+            Assert.Equal("Continue", adjustment.GetProperty("strategy").GetString());
+            Assert.Equal(0, adjustment.GetProperty("easeBackSessions").GetInt32());
+        }
+    }
+
+    /// <summary>Plans written by the user that the engine changed before it stopped doing so keep those rows in the history.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task OldEngineRowsOfAManualPlanTellOnlyTheFactWithoutPremium(bool premium)
+    {
+        var (_, client, planId) = await StartAsync($"manual-old-rows-{premium}@example.com", Kind.Manual, premium);
+        const string advice = "Descarga conservadora de las próximas sesiones: mitad de series y 2 repeticiones más en reserva.";
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            db.PlanAdaptations.Add(new PlanAdaptation
+            {
+                Id = Guid.NewGuid(), PlanId = planId, Kind = "deload", ExerciseIds = [], SessionsChanged = 2, Explanation = advice,
+                AppliedAt = Now.AddDays(-2), EvidenceAt = Now.AddDays(-2)
+            });
+            await db.SaveChangesAsync();
+        }
+        var entry = Assert.Single((await JsonAsync(await client.GetAsync("/api/v1/plans/current/adaptations?scope=plan")))
+            .GetProperty("entries").EnumerateArray().ToList());
+        var told = entry.GetProperty("explanation").GetString();
+        if (premium) Assert.Equal(advice, told);
+        else Assert.Equal(entry.GetProperty("summary").GetString(), told); // what was done, nothing about what to do
     }
 
     // ------------------------------------------------------------------ generated plans: nothing changes

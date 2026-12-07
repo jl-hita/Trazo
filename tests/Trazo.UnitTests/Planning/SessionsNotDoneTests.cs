@@ -169,10 +169,15 @@ public sealed class SessionsNotDoneTests() : PlansApiBase(enforced: true)
         Assert.Equal("Skipped", (await JsonAsync(ok)).GetProperty("session").GetProperty("status").GetString());
     }
 
-    [Fact]
-    public async Task RepeatedOmissionsSuggestRebuilding_ButOneOffsDoNot()
+    [Theory]
+    [InlineData(false, false)] // a plan the user wrote, without Premium
+    [InlineData(true, false)]  // a plan the user wrote, with Premium
+    [InlineData(true, true)]   // a generated plan
+    public async Task RepeatedOmissionsSuggestRebuildingOnlyWithPremium_ButOneOffsDoNot(bool premium, bool generated)
     {
-        var client = await StartAsync("skip-pattern@example.com", premium: false);
+        var client = ClientFor(await AddUserAsync($"skip-pattern-{premium}-{generated}@example.com", subscribed: premium));
+        Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", ManualSequence())).StatusCode);
+        if (generated) await MakeGeneratedAsync();
         var sessions = await BlockAsync(client);
         Assert.Equal(HttpStatusCode.OK, (await LogAsync(client, sessions[0])).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await SkipAsync(client, sessions[1], "Time")).StatusCode);
@@ -181,9 +186,15 @@ public sealed class SessionsNotDoneTests() : PlansApiBase(enforced: true)
         Assert.Equal(HttpStatusCode.OK, (await SkipAsync(client, sessions[2], "Time")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await SkipAsync(client, sessions[3], "Motivation")).StatusCode);
         var adjustment = (await NextAsync(client)).GetProperty("adjustment");
-        Assert.Equal("Rebuild", adjustment.GetProperty("strategy").GetString());
+        // The omissions are detected for everyone. Suggesting another plan is a recommendation: without Premium they are only told.
+        Assert.Equal(premium ? "Rebuild" : "Continue", adjustment.GetProperty("strategy").GetString());
         Assert.Equal("RepeatedSkips", adjustment.GetProperty("reason").GetString());
         Assert.True(adjustment.GetProperty("canSkip").GetBoolean());
+        var message = adjustment.GetProperty("message").GetString()!;
+        if (premium) Assert.Contains("crear uno nuevo", message);
+        else Assert.Equal("Has omitido varias de tus últimas sesiones.", message);
+        // Omitting stays a deliberate act that is kept in the history and is not training.
+        Assert.Equal(3, (await AuditAsync()).Count(a => a.Kind == "skip"));
     }
 
     // ------------------------------------------------------------------ the longer the absence, the gentler the return
@@ -223,7 +234,7 @@ public sealed class SessionsNotDoneTests() : PlansApiBase(enforced: true)
     }
 
     [Fact]
-    public async Task WithoutPremiumTheReturnIsOnlyAdvisedNeverRewritten()
+    public async Task WithoutPremiumTheReturnIsOnlyDescribedNeverRewritten()
     {
         var client = await StartAsync("ease-free@example.com", premium: false);
         var sessions = await BlockAsync(client);
@@ -233,8 +244,13 @@ public sealed class SessionsNotDoneTests() : PlansApiBase(enforced: true)
 
         var next = await NextAsync(client);
         Assert.False(next.GetProperty("reentry").GetProperty("applied").GetBoolean());
-        Assert.Equal(2, next.GetProperty("adjustment").GetProperty("easeBackSessions").GetInt32());
-        Assert.Equal(original, (await BlockAsync(client)).Select(s => s.GetProperty("exercises").GetRawText()).ToList());
+        // The break is detected and told; coming back lighter is a recommendation and is not given.
+        Assert.Equal("AbsenceLong", next.GetProperty("adjustment").GetProperty("reason").GetString());
+        Assert.Equal(0, next.GetProperty("adjustment").GetProperty("easeBackSessions").GetInt32());
+        Assert.Equal("Llevas 60 días sin entrenar.", next.GetProperty("adjustment").GetProperty("message").GetString());
+        Assert.Equal("Llevas 60 días sin entrenar.", next.GetProperty("reentry").GetProperty("message").GetString());
+        Assert.NotEqual(JsonValueKind.Null, next.GetProperty("session").ValueKind); // the next session is still there to be done or omitted
+        Assert.Equal(original,(await BlockAsync(client)).Select(s => s.GetProperty("exercises").GetRawText()).ToList());
         Assert.Empty((await AuditAsync()).Where(a => a.Kind != "review")); // a reading of the session is not a change
     }
 
