@@ -9,6 +9,9 @@ One reading for each exercise and repetition range, for the **next pending sessi
 the session card and the list below all come from it (`TrainingPlanService.LoadReadingsAsync`), using the progression of
 `AdaptationPlanner` unchanged.
 
+The proposal belongs to the next session only. Once it was answered, or that session holds a load the user accepted, the cards of the
+other sessions repeat the load **really lifted** the latest time, until a workout changes it.
+
 Only changes of load are offered. Nothing is offered when the exercise moves no load, the last exposure is stale, or the same proposal
 was already answered. Nothing that progresses (more load, or less assistance) is offered while there is a pain hold, a strong
 discomfort, a pause or a deload, or while the health data that would tell about pain are missing (no consent, or workouts registered

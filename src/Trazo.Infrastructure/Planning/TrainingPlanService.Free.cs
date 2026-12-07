@@ -54,7 +54,7 @@ public sealed partial class TrainingPlanService
     private string ExplanationOf(PlanAdaptation row, string summary, bool manual, bool premium)
     {
         if (row.Kind == AcceptedLoadKind && (!manual || premium))
-            return string.Format(T("TRAZO propuso {0} kg."), Invariant((decimal?)Recommendation(row.ChangesJson)?["proposedKg"]));
+            return string.Format(T("TRAZO propuso {0} kg."), Weight((decimal?)Recommendation(row.ChangesJson)?["proposedKg"]));
         if (!manual || premium) return Tn(row.Explanation) ?? row.Explanation;
         if (row.Kind == ReviewKind)
         {
