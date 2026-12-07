@@ -49,7 +49,7 @@ public sealed partial class TrainingPlanService
     /// The person says this pain is gone. It closes that hold and nothing else: another pain, a strong discomfort, a deload or a
     /// pause of the progression stay as they are. Closing it again is harmless. False when the hold is not theirs.
     /// </summary>
-    public async Task<bool> ResolvePainHoldAsync(Guid userId, Guid holdId, CancellationToken ct)
+    private async Task<bool> ResolvePainHoldUnderLockAsync(Guid userId, Guid holdId, CancellationToken ct)
     {
         var hold = await db.PainHolds.AsNoTracking().FirstOrDefaultAsync(h => h.Id == holdId && h.UserId == userId, ct);
         if (hold is null) return false;

@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Non si recupera nessuna serie perché c'è un dolore non risolto.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Non si aggiunge nessuna serie in base al feedback muscolare perché c'è un dolore non risolto.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "L'ultima volta c'era dolore e hai confermato che è passato: quella sessione non conta per aumentare il carico. Registra prima una sessione normale.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Il volume di {0} resta invariato ({1} serie a settimana): c'è un dolore che non hai confermato come risolto e la serie in più lo caricherebbe."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Il volume di {0} resta invariato ({1} serie a settimana): c'è un dolore che non hai confermato come risolto e la serie in più lo caricherebbe.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Non si propone di aumentare il carico finché c'è una pausa o un segnale di dolore non risolto.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Non si propone di aumentare il carico: senza i tuoi dati sanitari non si può sapere se c'è stato dolore.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Questo consiglio è cambiato da quando l'hai visto. Non è stato modificato nulla.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "I consigli si possono accettare solo nei programmi che hai creato tu.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "Il carico deve essere tra 0 e 1000 kg, con al massimo due decimali.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Per ora non si può superare l'ultimo carico sollevato senza fastidi.",
+ "Esa ya es la carga de tu plan.": "Questo è già il carico del tuo programma.",
+ "Ese identificador de petición ya se usó para otra operación.": "Questo identificativo di richiesta è già stato usato per un'altra operazione.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Carico che hai accettato da un consiglio di TRAZO.",
+ "TRAZO propuso {0} kg.": "TRAZO ha proposto {0} kg.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Hai salvato {1} kg in {0} (prima: {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Hai salvato {1} kg in {0} (prima non c'era un carico fissato)."
 }

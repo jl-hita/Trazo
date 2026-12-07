@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Nijedna serija se ne vraća jer postoji neriješena bol.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Nijedna serija se ne dodaje na temelju povratnih informacija o mišićima jer postoji neriješena bol.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Prošli put bilo je boli i potvrdio si da je prošla: taj trening ne računa se za povećanje opterećenja. Najprije zabilježi normalan trening.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Volumen za {0} ostaje isti ({1} serija tjedno): postoji bol za koju nisi potvrdio da je prošla i dodatna serija bi je opteretila."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Volumen za {0} ostaje isti ({1} serija tjedno): postoji bol za koju nisi potvrdio da je prošla i dodatna serija bi je opteretila.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Ne predlaže se povećanje opterećenja dok postoji pauza ili neriješen signal boli.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Ne predlaže se povećanje opterećenja: bez tvojih zdravstvenih podataka ne može se znati je li bilo boli.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Ova se preporuka promijenila otkako si je vidio. Ništa nije izmijenjeno.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "Preporuke se mogu prihvatiti samo u planovima koje si sam izradio.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "Opterećenje mora biti između 0 i 1000 kg, s najviše dvije decimale.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Trenutačno se ne može prijeći zadnje opterećenje podignuto bez nelagode.",
+ "Esa ya es la carga de tu plan.": "To je već opterećenje u tvom planu.",
+ "Ese identificador de petición ya se usó para otra operación.": "Taj identifikator zahtjeva već je iskorišten za drugu radnju.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Opterećenje koje si prihvatio iz preporuke aplikacije TRAZO.",
+ "TRAZO propuso {0} kg.": "TRAZO je predložio {0} kg.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Spremio si {1} kg za {0} (prije: {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Spremio si {1} kg za {0} (prije nije bilo zadanog opterećenja)."
 }

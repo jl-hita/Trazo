@@ -15,7 +15,7 @@ public sealed partial class TrainingPlanService
     /// session is taken back while that session still reads as the change left it; one rewritten since keeps what it has.
     /// The audit rows of the log go with it, so their cooldowns do not outlive the evidence.
     /// </summary>
-    public async Task<PlanResult<SessionView>> UndoLogAsync(Guid userId, Guid sessionId, CancellationToken ct)
+    private async Task<PlanResult<SessionView>> UndoLogUnderLockAsync(Guid userId, Guid sessionId, CancellationToken ct)
     {
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
@@ -80,7 +80,6 @@ public sealed partial class TrainingPlanService
             db.ChangeTracker.Clear();
             return PlanResult<SessionView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
         }
-        await TryRefreshFrequencyProposalAsync(userId, ct);
         return await GetSessionAsync(userId, sessionId, ct);
     }
 

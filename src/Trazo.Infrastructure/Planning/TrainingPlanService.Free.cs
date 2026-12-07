@@ -52,6 +52,8 @@ public sealed partial class TrainingPlanService
     /// <summary>What a row of the history says. <paramref name="summary"/> states the fact, with no advice.</summary>
     private string ExplanationOf(PlanAdaptation row, string summary, bool manual, bool premium)
     {
+        if (row.Kind == AcceptedLoadKind && (!manual || premium))
+            return string.Format(T("TRAZO propuso {0} kg."), Invariant((decimal?)Recommendation(row.ChangesJson)?["proposedKg"]));
         if (!manual || premium) return Tn(row.Explanation) ?? row.Explanation;
         if (row.Kind == ReviewKind)
         {
@@ -64,7 +66,7 @@ public sealed partial class TrainingPlanService
 
     private static readonly HashSet<string> EngineAdviceKinds = new(StringComparer.Ordinal)
     {
-        "reduction_sets", "muscle_reduce_set", "muscle_add_set", "restore_sets", "raise_reserve", "deload", "hold_progression", LoadUpdateKind, ReentryKind
+        "reduction_sets", "muscle_reduce_set", "muscle_add_set", "restore_sets", "raise_reserve", "deload", "hold_progression", LoadUpdateKind, ReentryKind, AcceptedLoadKind
     };
 
     private AdjustmentView DescriptiveAdjustment(AdjustmentAdvice advice, int? days, int weeksBehind, int overdue)

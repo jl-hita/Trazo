@@ -15,6 +15,8 @@ public enum PlanFailure
     GenerationFailed,
     ExerciseNotInSession,
     NotAllowed,
+    /// <summary>The load recommendation answered is no longer the one the data give: nothing was changed.</summary>
+    RecommendationOutdated,
     /// <summary>The plan was generated automatically and the account has no Premium access.</summary>
     PremiumRequired,
     /// <summary>A session was changed by another request after this one read it; nothing of this request was stored.</summary>

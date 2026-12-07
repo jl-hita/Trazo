@@ -24,6 +24,10 @@ public sealed partial class TrainingPlanService
         /// <summary>Plans written by the user: their loads are shown as written.</summary>
         public HashSet<Guid> ManualPlans { get; } = [];
         public bool Premium { get; init; }
+        public Protections Protections { get; set; } = null!;
+        /// <summary>The active manual plan <see cref="Readings"/> belong to.</summary>
+        public Guid? ReadPlan { get; set; }
+        public Dictionary<RangeKey, LoadReading> Readings { get; set; } = [];
         /// <summary>
         /// Whether the view says what was done the last time. The week and the next session do; the block and a single session only
         /// need the guards on their targets.
@@ -42,22 +46,10 @@ public sealed partial class TrainingPlanService
         Guid userId, IReadOnlyList<PlannedSession> sessions, bool premium, CancellationToken ct)
     {
         var guidance = new SessionGuidance { Premium = premium };
-        var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.UserId == userId)
-            .OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt).Take(LoadReferenceLogs).ToListAsync(ct);
-        var pain = await PainStateAsync(userId, ct);
-        guidance.Held = IncreaseGuard.HeldExercises(logs, pain);
-
-        var hold = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.HoldProgression);
-        var deload = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.Deload);
-        var since = clock.GetUtcNow().AddDays(-AdaptationPlanner.ProgressionHoldDays);
-        // Compared in memory: SQLite cannot filter by a DateTimeOffset, and these rows are few.
-        var paused = (await db.PlanAdaptations.AsNoTracking()
-                .Where(a => (a.Kind == hold || a.Kind == deload) && db.TrainingPlans.Any(p => p.Id == a.PlanId && p.UserId == userId))
-                .Select(a => new { a.EvidenceAt, a.AppliedAt }).ToListAsync(ct))
-            .Any(a => (a.EvidenceAt ?? a.AppliedAt) > since)
-            // A plan the user wrote has no row for it: the same pause is read from its workouts.
-            || (await ManualPlanPausesAsync(userId, logs, pain, ct)).Any(at => at > since);
-        guidance.AllHeld = paused || IncreaseGuard.SessionPain(logs, pain);
+        var protections = await ProtectionsAsync(userId, ct);
+        guidance.Protections = protections;
+        guidance.Held = protections.Held;
+        guidance.AllHeld = protections.AllHeld;
 
         var blocks = sessions.Select(s => s.MesocycleId).Distinct().ToList();
         var deloadBlocks = (await db.TrainingMesocycles.AsNoTracking().Where(m => m.IsDeload && blocks.Contains(m.Id)).Select(m => m.Id).ToListAsync(ct)).ToHashSet();
@@ -72,6 +64,15 @@ public sealed partial class TrainingPlanService
             .Where(p => planIds.Contains(p.Id) && p.Origin == TrainingPlanOrigin.Manual).Select(p => p.Id).ToListAsync(ct));
 
         await LoadLastPerformanceAsync(userId, sessions, premium, guidance, ct);
+        // The reading of the user's own active plan: what a Premium card proposes, and what an accepted load is checked against.
+        if (guidance.ManualPlans.Count > 0
+            && await db.TrainingPlans.AsNoTracking().FirstOrDefaultAsync(
+                p => guidance.ManualPlans.Contains(p.Id) && p.Status == TrainingPlanStatus.Active, ct) is { } active
+            && (premium || sessions.Any(s => PrescriptionJson.Read(s.PrescriptionJson).Any(e => AcceptedLoad.Read(s.PrescriptionJson, e.ExerciseId) is not null))))
+        {
+            guidance.ReadPlan = active.Id;
+            guidance.Readings = await LoadReadingsAsync(active, protections, ct);
+        }
         return guidance;
     }
 
@@ -93,6 +94,19 @@ public sealed partial class TrainingPlanService
         if (guidance.Stale.Contains(exercise.ExerciseId))
             exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
 
+        var reading = guidance.ReadPlan == session.PlanId
+            ? guidance.Readings.GetValueOrDefault(new RangeKey(exercise.ExerciseId, exercise.MinRepetitions, exercise.MaxRepetitions))
+            : null;
+        // A load accepted from a recommendation is hidden, never deleted, while it is not safe to ask for it.
+        if (exercise.TargetLoadKg is { } target && AcceptedLoad.Read(session.PrescriptionJson, exercise.ExerciseId) is { } accepted
+            && Unsafe(exercise.ExerciseId, TrainingLoadModes.Parse(LoadModeOf(exercise.ExerciseId)), target, accepted, noIncrease,
+                guidance.Protections, reading))
+            exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
+
+        // In a plan the user wrote the proposal of a card is the progression's own reading, the one that can be accepted.
+        if (last is not null && guidance.Premium && guidance.ManualPlans.Contains(session.PlanId) && last.SuggestionBasis != RecalibrateBasis)
+            last = FromReading(last, reading, heaviest);
+
         if (noIncrease && last?.SuggestedLoadKg > heaviest)
             last = last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null };
         // A load already written above the last one is not asked for while it is held. A planned deload block keeps what it was
@@ -111,6 +125,34 @@ public sealed partial class TrainingPlanService
                 SuggestionBasis = last.SuggestionBasis == RecalibrateBasis ? RecalibrateBasis : null
             };
         return (exercise, last, noIncrease);
+    }
+
+    private static LastPerformanceView FromReading(LastPerformanceView last, LoadReading? reading, decimal? heaviest)
+    {
+        // Without a reading in this plan (history of an earlier one) only repeating is said: no second calculation of progression.
+        if (reading is null)
+            return last.SuggestionBasis is "increase" or "estimate"
+                ? last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null }
+                : last;
+        var (load, basis) = reading.Offered ? (reading.NextKg, reading.Change!)
+            : reading.Change is not null ? (reading.LastUsedKg, "repeat") // answered already: not insisted on
+            : (reading.NextKg, "repeat");
+        return last with { SuggestedLoadKg = load, SuggestionBasis = load is null ? null : basis, BasedOnSessions = null };
+    }
+
+    /// <summary>
+    /// Whether an accepted load may not be asked for now: something holds increases, pain was told since with nothing clean after it,
+    /// the health data that would tell are missing, or what was done since calls for less.
+    /// </summary>
+    private static bool Unsafe(
+        string exerciseId, TrainingLoadMode mode, decimal target, AcceptedLoadMark accepted, bool noIncrease, Protections protections,
+        LoadReading? reading)
+    {
+        var safe = protections.SafeLoad(exerciseId, mode);
+        var exceeds = safe is null || Harder(mode, target, safe);
+        if (exceeds && (noIncrease || protections.HealthUnknown(exerciseId) || protections.PainSince(exerciseId, accepted.At))) return true;
+        return mode != TrainingLoadMode.Assisted && reading is not null && reading.SourceLoggedAt > accepted.At
+               && reading.Action == nameof(TrainingExerciseProgressionAction.ReduceLoad) && reading.NextKg < target;
     }
 
     private async Task<SessionView> PendingViewAsync(PlannedSession session, Guid userId, CancellationToken ct)

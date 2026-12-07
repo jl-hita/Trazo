@@ -128,6 +128,17 @@ public static class PlansEndpoints
             .WithSummary("Goes back to the days before the last accepted reorganisation, from the next block. Nothing is deleted.")
             .Produces<FrequencyOverviewView>().ProducesProblem(StatusCodes.Status402PaymentRequired)
             .ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status409Conflict);
+        group.MapGet("/current/load-recommendations", LoadRecommendationsAsync).WithName("GetLoadRecommendations")
+            .WithSummary("Changes of load the progression proposes for the next pending sessions of a plan the user wrote. Nothing changes until one is accepted. Locked without Premium.")
+            .Produces<LoadRecommendationsView>().ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapPost("/current/load-recommendations/{recommendationId}/accept", AcceptLoadAsync).WithName("AcceptLoadRecommendation")
+            .WithSummary("Writes the accepted (or edited) load into that pending session only. 409 recommendation_outdated when the data changed. Repeating the same clientRequestId returns the first result (Premium).")
+            .Produces<LoadAcceptedView>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status402PaymentRequired)
+            .ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status409Conflict);
+        group.MapPost("/current/load-recommendations/{recommendationId}/dismiss", DismissLoadAsync).WithName("DismissLoadRecommendation")
+            .WithSummary("Not now: the recommendation is not offered again until the data behind it change (Premium).")
+            .Produces(StatusCodes.Status204NoContent).ProducesValidationProblem().ProducesProblem(StatusCodes.Status402PaymentRequired)
+            .ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status409Conflict);
         group.MapGet("/current/load", GetLoadAsync).WithName("GetPlanLoad")
             .WithSummary("Weekly volume (sets) of every week of the plan: planned (only for the blocks already generated) against completed (weeks already reached).")
             .Produces<PlanLoadView>().ProducesProblem(StatusCodes.Status404NotFound);
@@ -476,6 +487,42 @@ public static class PlansEndpoints
         return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
     }
 
+    private static async Task<IResult> LoadRecommendationsAsync(ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        return await plans.GetLoadRecommendationsAsync(userId, ct) is { } view
+            ? Results.Ok(view)
+            : Problem(StatusCodes.Status404NotFound, "No tienes un plan activo.", "no_active_plan");
+    }
+
+    private static async Task<IResult> AcceptLoadAsync(
+        string recommendationId, AcceptLoadRequest request, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        var exercise = request.ExerciseId?.Trim().ToLowerInvariant();
+        var errors = new Dictionary<string, string[]>();
+        if (request.ClientRequestId is not { } key || key == Guid.Empty) errors["clientRequestId"] = ["Es obligatorio."];
+        if (request.SessionId is null) errors["sessionId"] = ["Es obligatorio."];
+        if (string.IsNullOrEmpty(exercise) || exercise.Length > 100) errors["exerciseId"] = ["Es obligatorio."];
+        if (request.LoadKg is null) errors["loadKg"] = ["Es obligatorio."];
+        if (recommendationId.Length > 64) errors["recommendationId"] = ["No es válido."];
+        if (errors.Count > 0) return Results.ValidationProblem(errors);
+        var result = await plans.AcceptLoadRecommendationAsync(
+            userId, recommendationId, request.ClientRequestId!.Value, request.SessionId!.Value, exercise!, request.LoadKg!.Value, ct);
+        return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
+
+    private static async Task<IResult> DismissLoadAsync(
+        string recommendationId, DismissLoadRequest request, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        var exercise = request.ExerciseId?.Trim().ToLowerInvariant();
+        if (request.SessionId is not { } sessionId || string.IsNullOrEmpty(exercise) || exercise.Length > 100 || recommendationId.Length > 64)
+            return Results.ValidationProblem(new Dictionary<string, string[]> { ["sessionId"] = ["La sesión y el ejercicio son obligatorios."] });
+        var result = await plans.DismissLoadRecommendationAsync(userId, recommendationId, sessionId, exercise, ct);
+        return result.Succeeded ? Results.NoContent() : Failure(result);
+    }
+
     private static async Task<IResult> UndoLogAsync(
         Guid sessionId, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
     {
@@ -543,6 +590,7 @@ public static class PlansEndpoints
             PlanFailure.ActivePlanExists => Problem(StatusCodes.Status409Conflict, result.Message!, "active_plan_exists"),
             PlanFailure.AlreadyLogged => Problem(StatusCodes.Status409Conflict, result.Message!, "session_already_logged"),
             PlanFailure.RequestIdReused => Problem(StatusCodes.Status409Conflict, result.Message!, "request_id_reused"),
+            PlanFailure.RecommendationOutdated => Problem(StatusCodes.Status409Conflict, result.Message!, "recommendation_outdated"),
             PlanFailure.UndoNotAllowed => Problem(StatusCodes.Status409Conflict, result.Message!, "log_not_undoable"),
             PlanFailure.SessionOutOfWindow => Problem(StatusCodes.Status409Conflict, result.Message!, "session_out_of_window"),
             PlanFailure.ConcurrentModification => Problem(StatusCodes.Status409Conflict, result.Message!, ConcurrentModificationCode),

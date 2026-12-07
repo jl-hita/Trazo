@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Es wird kein Satz zurückgegeben, weil noch Schmerzen offen sind.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Aus dem Muskelfeedback wird kein Satz hinzugefügt, weil noch Schmerzen offen sind.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Beim letzten Mal gab es Schmerzen, und du hast bestätigt, dass sie weg sind: Diese Einheit zählt nicht für mehr Gewicht. Trage zuerst eine normale Einheit ein.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Das Volumen für {0} bleibt ({1} Sätze pro Woche): Es gibt einen Schmerz, den du nicht als behoben bestätigt hast, und der zusätzliche Satz würde ihn belasten."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Das Volumen für {0} bleibt ({1} Sätze pro Woche): Es gibt einen Schmerz, den du nicht als behoben bestätigt hast, und der zusätzliche Satz würde ihn belasten.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Solange eine Pause oder ein ungeklärtes Schmerzsignal besteht, wird keine höhere Last vorgeschlagen.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Es wird keine höhere Last vorgeschlagen: Ohne deine Gesundheitsdaten lässt sich nicht erkennen, ob es wehgetan hat.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Diese Empfehlung hat sich geändert, seit du sie gesehen hast. Nichts wurde geändert.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "Empfehlungen lassen sich nur in selbst erstellten Plänen annehmen.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "Die Last muss zwischen 0 und 1000 kg liegen, mit höchstens zwei Nachkommastellen.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Derzeit kann nicht über die letzte beschwerdefreie Last gesteigert werden.",
+ "Esa ya es la carga de tu plan.": "Diese Last steht bereits in deinem Plan.",
+ "Ese identificador de petición ya se usó para otra operación.": "Diese Anfrage-ID wurde bereits für einen anderen Vorgang verwendet.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Last, die du aus einer Empfehlung von TRAZO übernommen hast.",
+ "TRAZO propuso {0} kg.": "TRAZO hat {0} kg vorgeschlagen.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Du hast {1} kg bei {0} gespeichert (vorher: {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Du hast {1} kg bei {0} gespeichert (vorher war keine Last festgelegt)."
 }
