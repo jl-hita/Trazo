@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Trazo.Application.Planning;
 using Trazo.Domain.Planning;
 using Trazo.Training;
@@ -68,6 +69,17 @@ public sealed partial class TrainingPlanService
     {
         "reduction_sets", "muscle_reduce_set", "muscle_add_set", "restore_sets", "raise_reserve", "deload", "hold_progression", LoadUpdateKind, ReentryKind, AcceptedLoadKind
     };
+
+    /// <summary>
+    /// Why a load is written. In a plan the user wrote a basis of the engine is advice (older plans have them), so without Premium only
+    /// the one of a load they accepted themselves is said.
+    /// </summary>
+    private string? ShownBasis(string? basis, bool withheld) => withheld && basis != AcceptedLoad.Basis ? null : Tn(basis);
+
+    /// <summary>Whether this account is given no advice about the sessions of that plan: a manual one without Premium.</summary>
+    private async Task<bool> WithholdsAdviceAsync(Guid planId, Guid userId, CancellationToken ct) =>
+        await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.Id == planId && p.Origin == TrainingPlanOrigin.Manual, ct)
+        && !await subscriptions.HasPremiumAsync(userId, ct);
 
     private AdjustmentView DescriptiveAdjustment(AdjustmentAdvice advice, int? days, int weeksBehind, int overdue)
     {

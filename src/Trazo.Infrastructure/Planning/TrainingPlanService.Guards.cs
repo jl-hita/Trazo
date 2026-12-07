@@ -94,18 +94,14 @@ public sealed partial class TrainingPlanService
         if (guidance.Stale.Contains(exercise.ExerciseId))
             exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
 
-        var reading = guidance.ReadPlan == session.PlanId
-            ? guidance.Readings.GetValueOrDefault(new RangeKey(exercise.ExerciseId, exercise.MinRepetitions, exercise.MaxRepetitions))
-            : null;
+        var reading = ReadingFor(session, exercise, guidance);
         // A load accepted from a recommendation is hidden, never deleted, while it is not safe to ask for it.
         if (exercise.TargetLoadKg is { } target && AcceptedLoad.Read(session.PrescriptionJson, exercise.ExerciseId) is { } accepted
             && Unsafe(exercise.ExerciseId, TrainingLoadModes.Parse(LoadModeOf(exercise.ExerciseId)), target, accepted, noIncrease,
                 guidance.Protections, reading))
             exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
 
-        // In a plan the user wrote the proposal of a card is the progression's own reading, the one that can be accepted.
-        if (last is not null && guidance.Premium && guidance.ManualPlans.Contains(session.PlanId) && last.SuggestionBasis != RecalibrateBasis)
-            last = FromReading(last, reading, heaviest);
+        last = SameReading(session, last, guidance, reading, heaviest);
 
         if (noIncrease && last?.SuggestedLoadKg > heaviest)
             last = last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null };
@@ -116,16 +112,48 @@ public sealed partial class TrainingPlanService
 
         if (exercise.TargetLoadKg is not null && last is not null)
             last = last with { SuggestedLoadKg = null, SuggestionBasis = null, BasedOnSessions = null };
-        // In a plan the user wrote, any proposal for the next session (repeating the load too) is Premium: only what was done is
-        // given. "recalibrate" stays after a long break, so that no app puts an old load in the fields.
-        if (last is not null && !guidance.Premium && guidance.ManualPlans.Contains(session.PlanId))
-            last = last with
-            {
-                SuggestedLoadKg = null, BasedOnSessions = null, AdviceWithheld = true,
-                SuggestionBasis = last.SuggestionBasis == RecalibrateBasis ? RecalibrateBasis : null
-            };
+        if (last is not null && Withholds(session, guidance)) last = Withheld(last);
         return (exercise, last, noIncrease);
     }
+
+    /// <summary>
+    /// What goes with an exercise of a session already done. A generated plan keeps it as it was; in a plan the user wrote it follows
+    /// the same rule as a pending one, so a done session is not a way round it.
+    /// </summary>
+    private (TrainingExercisePrescription Exercise, LastPerformanceView? Last, bool Held) Done(
+        PlannedSession session, TrainingExercisePrescription exercise, SessionGuidance? guidance)
+    {
+        var last = guidance?.Last.GetValueOrDefault(LastKey.Of(exercise.ExerciseId, exercise));
+        if (guidance is null || last is null || !guidance.ManualPlans.Contains(session.PlanId)) return (exercise, last, false);
+        var heaviest = last.Sets.Max(s => s.WeightKg);
+        last = SameReading(session, last, guidance, ReadingFor(session, exercise, guidance), heaviest)!;
+        return (exercise, Withholds(session, guidance) ? Withheld(last) : last, false);
+    }
+
+    private static bool Withholds(PlannedSession session, SessionGuidance guidance) =>
+        !guidance.Premium && guidance.ManualPlans.Contains(session.PlanId);
+
+    /// <summary>
+    /// In a plan the user wrote, any proposal for the next session (repeating the load too) is Premium: only what was done is given.
+    /// "recalibrate" stays after a long break, so that no app puts an old load in the fields.
+    /// </summary>
+    private static LastPerformanceView Withheld(LastPerformanceView last) => last with
+    {
+        SuggestedLoadKg = null, BasedOnSessions = null, AdviceWithheld = true,
+        SuggestionBasis = last.SuggestionBasis is RecalibrateBasis or SwapContinuity.ReferenceBasis ? last.SuggestionBasis : null
+    };
+
+    private static LoadReading? ReadingFor(PlannedSession session, TrainingExercisePrescription exercise, SessionGuidance guidance) =>
+        guidance.ReadPlan == session.PlanId
+            ? guidance.Readings.GetValueOrDefault(new RangeKey(exercise.ExerciseId, exercise.MinRepetitions, exercise.MaxRepetitions))
+            : null;
+
+    /// <summary>In a plan the user wrote the proposal of a card is the progression's own reading, the one that can be accepted.</summary>
+    private static LastPerformanceView? SameReading(
+        PlannedSession session, LastPerformanceView? last, SessionGuidance guidance, LoadReading? reading, decimal? heaviest) =>
+        last is not null && guidance.Premium && guidance.ManualPlans.Contains(session.PlanId) && last.SuggestionBasis != RecalibrateBasis
+            ? FromReading(last, reading, heaviest)
+            : last;
 
     private static LastPerformanceView FromReading(LastPerformanceView last, LoadReading? reading, decimal? heaviest)
     {
@@ -151,8 +179,11 @@ public sealed partial class TrainingPlanService
         var safe = protections.SafeLoad(exerciseId, mode);
         var exceeds = safe is null || Harder(mode, target, safe);
         if (exceeds && (noIncrease || protections.HealthUnknown(exerciseId) || protections.PainSince(exerciseId, accepted.At))) return true;
-        return mode != TrainingLoadMode.Assisted && reading is not null && reading.SourceLoggedAt > accepted.At
-               && reading.Action == nameof(TrainingExerciseProgressionAction.ReduceLoad) && reading.NextKg < target;
+        if (reading is null || reading.SourceLoggedAt <= accepted.At) return false;
+        // Something easier is called for: less weight or, with assistance, more help than the value accepted gives.
+        return mode == TrainingLoadMode.Assisted
+            ? target <= reading.HelpFoundTooLittle
+            : reading.Action == nameof(TrainingExerciseProgressionAction.ReduceLoad) && reading.NextKg < target;
     }
 
     private async Task<SessionView> PendingViewAsync(PlannedSession session, Guid userId, CancellationToken ct)

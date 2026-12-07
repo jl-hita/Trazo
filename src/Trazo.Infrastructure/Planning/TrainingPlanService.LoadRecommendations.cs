@@ -44,7 +44,8 @@ public sealed partial class TrainingPlanService
     private sealed record LoadReading(
         PlannedSession Session, TrainingExercisePrescription Asked, TrainingLoadMode Mode, string Action, string Explanation, decimal? NextKg,
         IReadOnlyList<int>? Repetitions, decimal? LastUsedKg, decimal? SafeKg, bool IncreaseBlocked, string? Change, string Key,
-        Guid SourceLogId, DateTimeOffset SourceAt, DateTimeOffset SourceLoggedAt, DateOnly SourceDate, bool Decided)
+        Guid SourceLogId, DateTimeOffset SourceAt, DateTimeOffset SourceLoggedAt, DateOnly SourceDate, bool Decided,
+        decimal? HelpFoundTooLittle = null)
     {
         public bool Offered => Change is not null && !Decided;
         public decimal? LimitKg => IncreaseBlocked ? SafeKg : null;
@@ -200,9 +201,29 @@ public sealed partial class TrainingPlanService
                 var basis = Hash($"{plan.Id:N}|{asked.ExerciseId}|{asked.MinRepetitions}|{asked.MaxRepetitions}|{source.Id:N}|{change}|{Invariant(next)}");
                 var decided = dismissed.Contains(basis) || AcceptedLoad.Read(session.PrescriptionJson, asked.ExerciseId)?.Key == basis;
                 result[key] = new(session, asked, mode, action, explanation, next, repetitions, lastUsed, safe, blocked, change, basis,
-                    source.Id, exposure.At, source.LoggedAt, source.PerformedOn, decided);
+                    source.Id, exposure.At, source.LoggedAt, source.PerformedOn, decided,
+                    mode == TrainingLoadMode.Assisted ? HelpFoundTooLittle(history, asked) : null);
             }
         return result;
+    }
+
+    /// <summary>
+    /// With assistance the progression never proposes more help, so what says it is needed is read apart: the help the repetition range
+    /// was missed with time after time (the same rule that takes weight off a load that is moved), or the help of the time before when
+    /// the latest one needed more. Null when neither happened.
+    /// </summary>
+    private static decimal? HelpFoundTooLittle(IReadOnlyList<ExerciseExposureRecord> history, TrainingExercisePrescription asked)
+    {
+        var done = history.Where(e => e.MinRepetitions == asked.MinRepetitions && e.MaxRepetitions == asked.MaxRepetitions
+                                      && e.Sets.Any(s => s.Completed && s.WeightKg is > 0)).ToList();
+        if (done.Count == 0) return null;
+        static decimal? Help(ExerciseExposureRecord e) => TrainingExerciseProgressionEngine.MainLoad(e.Sets.Select(s =>
+            new TrainingExecutedSet("working", s.WeightKg, s.Repetitions, s.Rir, s.Completed, s.SkippedReason)));
+        var missed = AdaptationPlanner.Advise(
+            history.Select(e => e with { LoadMode = TrainingLoadMode.External }).ToList(), holdActive: false, painPending: false)
+            .Action == nameof(TrainingExerciseProgressionAction.ReduceLoad);
+        if (missed) return Help(done[^1]);
+        return done.Count > 1 && Help(done[^1]) > Help(done[^2]) ? Help(done[^2]) : null;
     }
 
     public async Task<LoadRecommendationsView?> GetLoadRecommendationsAsync(Guid userId, CancellationToken ct)

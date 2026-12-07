@@ -692,6 +692,213 @@ public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecomm
         Assert.True(swapped.IsSuccessStatusCode, await swapped.Content.ReadAsStringAsync());
         Assert.Null(await ShownTargetAsync(account.Client, account.Sessions[2]));
     }
+
+    // ------------------------------------------------------------------ what the answers carry, with and without Premium
+
+    /// <summary>Anything in an answer that says what to do next: a proposed load or repetitions, or a basis that is advice.</summary>
+    private static List<string> Proposals(JsonElement element, string path = "")
+    {
+        var found = new List<string>();
+        if (element.ValueKind == JsonValueKind.Array)
+            foreach (var (item, index) in element.EnumerateArray().Select((x, i) => (x, i)))
+                found.AddRange(Proposals(item, $"{path}[{index}]"));
+        if (element.ValueKind != JsonValueKind.Object) return found;
+        foreach (var property in element.EnumerateObject())
+        {
+            var at = $"{path}.{property.Name}";
+            var value = property.Value;
+            if (value.ValueKind != JsonValueKind.Null && property.Name is "suggestedLoadKg" or "nextLoadKg" or "suggestedRepetitions"
+                || property.Name == "suggestionBasis" && value.ValueKind == JsonValueKind.String && value.GetString() is not ("recalibrate" or "reference")
+                || property.Name == "loadBasis" && value.ValueKind == JsonValueKind.String && !value.GetString()!.StartsWith("Carga que aceptaste"))
+                found.Add($"{at}={value}");
+            else found.AddRange(Proposals(value, at));
+        }
+        return found;
+    }
+
+    /// <summary>A load the engine wrote into a manual plan before it stopped doing so, with its reason.</summary>
+    private Task WriteOldAdviceAsync(Guid session) => InDbAsync(async db =>
+    {
+        var row = await db.PlannedSessions.SingleAsync(s => s.Id == session);
+        Assert.True(Trazo.Training.TrainingAdaptationPrescriptionAdjuster.TrySetLoad(
+            row.PrescriptionJson, Bench, 61m, "Según tu último registro: sube la carga.", out var updated, out _));
+        row.PrescriptionJson = updated;
+        return await db.SaveChangesAsync();
+    });
+
+    private async Task<Dictionary<string, JsonElement>> EveryReadAsync(Account account)
+    {
+        var answers = new Dictionary<string, JsonElement>();
+        foreach (var url in new[]
+                 {
+                     "/api/v1/plans/current/week", "/api/v1/plans/current/block", "/api/v1/plans/current/next",
+                     $"/api/v1/plans/sessions/{account.Sessions[0]}", $"/api/v1/plans/sessions/{account.Sessions[1]}",
+                     $"/api/v1/plans/sessions/{account.Sessions[2]}", "/api/v1/plans/current/adaptations",
+                     "/api/v1/plans/current/load-recommendations", "/api/v1/plans/current/recommendations", "/api/v1/plans/current/history"
+                 })
+        {
+            var response = await account.Client.GetAsync(url);
+            Assert.True(response.IsSuccessStatusCode, $"{url}: {await response.Content.ReadAsStringAsync()}");
+            answers[url] = await JsonAsync(response);
+        }
+        return answers;
+    }
+
+    private object LogBody(Guid requestId) => new
+    {
+        clientRequestId = requestId, outcome = "Completed", performedAt = Clock.GetUtcNow(),
+        sets = Enumerable.Range(1, 4).Select(n => new { exerciseId = Bench, setNumber = n, weightKg = 60m, repetitions = 10, rir = 2, completed = true }).ToArray()
+    };
+
+    [ScenarioTheory]
+    [InlineData(null)]
+    [InlineData("Sequence")]
+    public async Task WithoutPremiumNoAnswerCarriesAProposal_PendingOrDone(string? mode)
+    {
+        var account = await StartAsync(mode: mode);
+        await EarnAnIncreaseAsync(account);
+        await WriteOldAdviceAsync(account.Sessions[0]); // done
+        await WriteOldAdviceAsync(account.Sessions[2]); // pending
+
+        // With Premium they are there, for a done session as for a pending one.
+        var premium = await EveryReadAsync(account);
+        var week = premium["/api/v1/plans/current/week"].GetProperty("sessions");
+        Assert.NotEmpty(Proposals(week[0]));
+        Assert.NotEmpty(Proposals(premium[$"/api/v1/plans/sessions/{account.Sessions[0]}"]));
+        Assert.NotEmpty(premium["/api/v1/plans/current/load-recommendations"].GetProperty("items").EnumerateArray());
+
+        await ExpireAsync(account.User.Id);
+        foreach (var (url, answer) in await EveryReadAsync(account))
+            Assert.True(Proposals(answer).Count == 0, $"{url}: {string.Join(", ", Proposals(answer))}");
+
+        // What a write answers with is held to the same: the workout, its retry, a skip and its retry.
+        var request = Guid.NewGuid();
+        Clock.Advance(TimeSpan.FromMinutes(5));
+        var body = LogBody(request);
+        var skip = new { reason = "Time" };
+        foreach (var url in new[] { "log", "log", "skip", "skip" })
+        {
+            var session = url == "log" ? account.Sessions[2] : account.Sessions[3];
+            var response = await account.Client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session}/{url}", url == "log" ? body : skip);
+            Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync());
+            var answer = await JsonAsync(response);
+            Assert.True(Proposals(answer).Count == 0, $"{url}: {string.Join(", ", Proposals(answer))}");
+        }
+        // What was done is still told.
+        var done = await JsonAsync(await account.Client.GetAsync($"/api/v1/plans/sessions/{account.Sessions[0]}"));
+        Assert.Equal(4, done.GetProperty("log").GetProperty("sets").GetArrayLength());
+        Assert.True(done.GetProperty("adviceWithheld").GetBoolean());
+    }
+
+    [ScenarioFact]
+    public async Task AGeneratedPlanWithPremiumKeepsItsProposals_AlsoOnDoneSessions()
+    {
+        var user = await AddUserAsync("gen2@example.com", subscribed: true);
+        var client = ClientFor(user);
+        Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans", Profile())).StatusCode);
+        var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
+        var first = week.GetProperty("sessions")[0];
+        Clock.Advance(TimeSpan.FromMinutes(5));
+        var logged = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{first.GetProperty("id").GetGuid()}/log",
+            new { outcome = "Completed", performedAt = Clock.GetUtcNow(), sets = CompleteSets(first) });
+        Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync());
+
+        var done = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions")[0];
+
+        Assert.Contains(Proposals(done), p => p.Contains("suggestedLoadKg"));
+        Assert.False(done.GetProperty("adviceWithheld").GetBoolean());
+    }
+
+    // ------------------------------------------------------------------ with assistance, in both directions
+
+    private async Task<(Account Account, decimal Accepted)> AcceptLessHelpAsync()
+    {
+        await SetLoadModeAsync("Assisted");
+        var account = await StartAsync();
+        await LogAsync(account.Client, account.Sessions[0], kg: 30m);
+        await LogAsync(account.Client, account.Sessions[1], kg: 30m);
+        var seen = await TheOneAsync(account);
+        Assert.Equal("decrease", seen.GetProperty("action").GetString()); // less help is progress
+        Assert.True((await AcceptAsync(account.Client, seen)).IsSuccessStatusCode);
+        Assert.Equal(Kg(seen, "proposedKg"), await ShownTargetAsync(account.Client, account.Sessions[2]));
+        return (account, Kg(seen, "proposedKg"));
+    }
+
+    private async Task AssertHiddenButKeptAsync(Account account)
+    {
+        Assert.Null(await ShownTargetAsync(account.Client, account.Sessions[2]));
+        Assert.Contains("acceptedLoad", (await StoredAsync(account.PlanId))[account.Sessions[2]].Json);
+    }
+
+    [ScenarioFact]
+    public async Task MissingTheRangeTimeAfterTimeAsksForMoreHelp_AndALaterGoodTimeBringsTheLoadBack()
+    {
+        var (account, accepted) = await AcceptLessHelpAsync();
+
+        await LogAsync(account.Client, account.Sessions[3], kg: 30m, reps: 3);
+        await LogAsync(account.Client, account.Sessions[4], kg: 30m, reps: 3);
+        await AssertHiddenButKeptAsync(account);
+
+        await LogAsync(account.Client, account.Sessions[5], kg: 30m);
+        Assert.Equal(accepted, await ShownTargetAsync(account.Client, account.Sessions[2]));
+    }
+
+    [ScenarioFact]
+    public async Task NeedingMoreHelpThanTheTimeBeforeHidesTheLoad_UntilTheHelpComesDownAgain()
+    {
+        var (account, accepted) = await AcceptLessHelpAsync();
+
+        await LogAsync(account.Client, account.Sessions[3], kg: 35m);
+        await AssertHiddenButKeptAsync(account);
+
+        await LogAsync(account.Client, account.Sessions[4], kg: 30m);
+        Assert.Equal(accepted, await ShownTargetAsync(account.Client, account.Sessions[2]));
+    }
+
+    [ScenarioTheory]
+    [InlineData("External")]
+    [InlineData("Assisted")]
+    public async Task AfterPainTheLoadComesBack_OnceItIsConfirmedGoneAndSomethingCleanWasDone(string loadMode)
+    {
+        await SetLoadModeAsync(loadMode);
+        var account = await StartAsync();
+        var kg = loadMode == "Assisted" ? 30m : 60m;
+        await LogAsync(account.Client, account.Sessions[0], kg: kg);
+        await LogAsync(account.Client, account.Sessions[1], kg: kg);
+        var seen = await TheOneAsync(account);
+        Assert.True((await AcceptAsync(account.Client, seen)).IsSuccessStatusCode);
+        await LogAsync(account.Client, account.Sessions[3], kg: kg, pain: true);
+        await AssertHiddenButKeptAsync(account);
+
+        foreach (var hold in (await JsonAsync(await account.Client.GetAsync("/api/v1/plans/pain-holds"))).EnumerateArray())
+            Assert.True((await account.Client.PostAsync($"/api/v1/plans/pain-holds/{hold.GetProperty("id").GetGuid()}/resolve", null)).IsSuccessStatusCode);
+        await LogAsync(account.Client, account.Sessions[4], kg: kg);
+
+        Assert.Equal(Kg(seen, "proposedKg"), await ShownTargetAsync(account.Client, account.Sessions[2]));
+    }
+
+    [ScenarioFact]
+    public async Task WhenThePauseEndsTheLoadIsShownAgain()
+    {
+        var account = await StartAsync();
+        await EarnAnIncreaseAsync(account);
+        var seen = await TheOneAsync(account);
+        Assert.True((await AcceptAsync(account.Client, seen)).IsSuccessStatusCode);
+        await InDbAsync(async db =>
+        {
+            db.PlanAdaptations.Add(new PlanAdaptation
+            {
+                Id = Guid.NewGuid(), PlanId = account.PlanId, Kind = "hold_progression", Explanation = "Pausa.",
+                AppliedAt = Clock.GetUtcNow(), EvidenceAt = Clock.GetUtcNow()
+            });
+            return await db.SaveChangesAsync();
+        });
+        await AssertHiddenButKeptAsync(account);
+
+        Clock.Advance(TimeSpan.FromDays(8));
+
+        Assert.Equal(Kg(seen, "proposedKg"), await ShownTargetAsync(ClientFor(account.User), account.Sessions[2]));
+    }
 }
 
 public sealed class LoadRecommendationTests() : LoadRecommendationScenarios(null);
