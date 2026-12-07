@@ -322,7 +322,10 @@ public sealed class LocalizedApiTests() : PlansApiBase(enforced: true)
         var session = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions")[0];
         var logged = await JsonAsync(await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log",
             new { outcome = "NotCompleted", nonCompletionReason = "Time", sets = Array.Empty<object>(), performedAt = Now.AddDays(-1) }));
-        Assert.Equal("Automatic adaptation is a Premium feature.", logged.GetProperty("adaptation").GetProperty("sessionExplanation").GetString());
+        // A free user is told what happened in the session (in English); the app adds what Premium offers, as the locked flag says.
+        var adaptation = logged.GetProperty("adaptation");
+        Assert.True(adaptation.GetProperty("locked").GetBoolean());
+        Assert.False(string.IsNullOrWhiteSpace(adaptation.GetProperty("sessionExplanation").GetString()));
         AssertNoSpanish(logged);
     }
 
@@ -340,6 +343,7 @@ public sealed class LocalizedApiTests() : PlansApiBase(enforced: true)
                 new { title = "Press B", exercises = new object[] { new { exerciseId = "bench-press", sets = 4, targetRir = 2 } } }
             }
         })).StatusCode);
+        await MakeGeneratedAsync(); // a plan the engine generated: it is the one that is lightened after an absence
         var first = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions")[0];
         var sets = Enumerable.Range(1, 4).Select(n => new { exerciseId = "bench-press", setNumber = n, weightKg = 60m, repetitions = 8, rir = 0, completed = true }).ToArray();
         Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{first.GetProperty("id").GetString()}/log",

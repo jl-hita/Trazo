@@ -95,14 +95,19 @@ public interface ITrainingPlanService
 public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILogger<TrainingPlanService>? logger = null) : ITrainingPlanService
 {
     public const string LockedMessage = "Este plan se generó automáticamente: para usarlo necesitas Premium.";
-    public const string AdaptationLockedMessage = "La adaptación automática es una función Premium.";
+    /// <summary>
+    /// What a person without Premium is told about the help she does not have. No plan the user wrote is changed by the engine, so it
+    /// says what Premium adds (advanced recommendations) and that they are only applied when accepted. The app shows the same words.
+    /// </summary>
+    public const string AdaptationLockedMessage =
+        "Tu plan manual sigue bajo tu control. Premium ofrece recomendaciones avanzadas, que solo se aplican si tú las aceptas.";
 
     public const string Disclaimer =
         "Plan generado automáticamente a partir de tu perfil. No es consejo médico ni sustituye a un profesional: " +
         "si notas dolor, detén el ejercicio y consulta a un especialista.";
 
     public const string ManualDisclaimer =
-        "Plan creado por ti. Con Premium, TRAZO adapta cargas, series y descansos según cómo te va. " +
+        "Plan creado por ti. TRAZO no modifica este plan por su cuenta: tú decides las cargas, las series y los descansos. " +
         "No es consejo médico: si notas dolor, detén el ejercicio y consulta a un especialista.";
 
     private const int FutureToleranceMinutes = 5;
@@ -799,7 +804,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
         return new NextSessionView(plan.Id, timeline.Mode, current.Timeline, ToSessionView(session, logs.FirstOrDefault(), guidance), position,
             availability, AvailabilityLocked: !premium, overdue, Reentry: reentry,
-            Reschedule: behind >= 1 ? new RescheduleOfferView(behind) : null, Adjustment: AdjustmentOf(advice, daysAway, behind, overdue.Count),
+            Reschedule: behind >= 1 ? new RescheduleOfferView(behind) : null, Adjustment: AdjustmentOf(advice, daysAway, behind, overdue.Count, plan.Origin == TrainingPlanOrigin.Manual, premium),
             Frequency: await FrequencyAsync(plan, ct));
     }
 
@@ -826,6 +831,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             FrequencyPattern.Transient => ("OnTrack", T("Alguna semana has entrenado menos días que el plan, pero no es un cambio persistente: el plan se mantiene.")),
             _ => ("Unknown", T("Aún no hay suficientes sesiones recientes para medir tu ritmo."))
         };
+        // Without Premium a plan the user wrote is only told the pace, not what to change in it.
+        if (plan.Origin == TrainingPlanOrigin.Manual && state is "Below" or "Above" && !await subscriptions.HasPremiumAsync(plan.UserId, ct))
+            return new FrequencyView(state, a.Observed, a.NominalDays, null, string.Format(
+                T("Entrenas unas {0} veces por semana y el plan está hecho para {1}."), a.Observed?.ToString("0.#", inv), a.NominalDays));
         Guid? proposalId = null;
         if (Applicable(plan) && !await IsLockedAsync(plan, ct) && CurrentPending(reading) is { } pending)
         {
@@ -836,8 +845,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     }
 
     /// <summary>The advisor's decision with its explanation in the request's language.</summary>
-    private AdjustmentView AdjustmentOf(AdjustmentAdvice advice, int? days, int weeksBehind, int overdue)
+    private AdjustmentView AdjustmentOf(AdjustmentAdvice advice, int? days, int weeksBehind, int overdue, bool manual, bool premium)
     {
+        if (manual && !premium) return DescriptiveAdjustment(advice, days, weeksBehind, overdue);
         var message = advice.Reason switch
         {
             AdjustmentReason.BehindCalendar => string.Format(T("Vas {0} semana(s) por detrás del calendario: puedes mover el programa pendiente a esta semana sin perder ninguna sesión."), weeksBehind),
@@ -850,6 +860,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             AdjustmentReason.RepeatedSkips => T("Has omitido varias de tus últimas sesiones: quizá este plan ya no encaja con tu disponibilidad. Puedes crear uno nuevo con tu perfil actual."),
             _ => T("Vas al día: sigue con la siguiente sesión.")
         };
+        // A plan the user wrote is never lightened by itself, so it is not said that a session comes out lighter.
+        if (manual && advice.Reason is AdjustmentReason.AbsenceShort or AdjustmentReason.AbsenceLong)
+            message = T($"Llevas {days} días sin entrenar. Tu plan sigue donde lo dejaste: empieza con cargas algo más ligeras y una serie menos en la primera sesión.");
         return new AdjustmentView(advice.Strategy.ToString(), advice.Reason.ToString(), message, advice.EaseBackSessions, advice.CanReschedule, advice.SuggestSkip, CanSkip: true);
     }
 
@@ -868,7 +881,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         TrainingPlan plan, IReadOnlyList<PlannedSession> pending, bool premium, AdjustmentAdvice advice, DateTimeOffset? lastTrained, int? days, CancellationToken ct)
     {
         if (lastTrained is not { } at || days is not { } away || advice.EaseBackSessions == 0) return null;
-        var applied = premium && await EaseBackInAsync(plan, pending, advice.EaseBackSessions, at, ct);
+        // Only a plan the engine generated is lightened by itself. In a manual one how to come back is a recommendation (Premium).
+        if (plan.Origin == TrainingPlanOrigin.Manual && !premium) return new ReentryView(away, T($"Llevas {away} días sin entrenar."));
+        var applied = premium && plan.Origin == TrainingPlanOrigin.Generated && await EaseBackInAsync(plan, pending, advice.EaseBackSessions, at, ct);
         return new ReentryView(away, T(applied
             ? $"Llevas {away} días sin entrenar. Hemos aligerado esta sesión (una serie menos y una repetición más en reserva) para que vuelvas con buen pie; tu plan sigue donde lo dejaste."
             : $"Llevas {away} días sin entrenar. Tu plan sigue donde lo dejaste: empieza con cargas algo más ligeras y una serie menos en la primera sesión."), applied);
@@ -1580,11 +1595,14 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 return PlanResult<SkipResult>.Ok(replay);
             return PlanResult<SkipResult>.Fail(PlanFailure.AlreadyLogged, "Esta sesión ya está resuelta.");
         }
-        return PlanResult<SkipResult>.Ok(new SkipResult(ToSessionView(session, workout), adapted, SkipMessage(physical)));
+        return PlanResult<SkipResult>.Ok(new SkipResult(ToSessionView(session, workout), adapted, SkipMessage(physical, plan.Origin == TrainingPlanOrigin.Manual)));
     }
 
-    private string SkipMessage(bool physical) => physical
-        ? T("Sesión omitida. El plan sigue con la siguiente y tiene en cuenta cómo te encuentras.")
+    // A plan the user wrote is never changed by the engine: the reason is kept, and the message says no more than that.
+    private string SkipMessage(bool physical, bool manual) => physical
+        ? (manual
+            ? T("Sesión omitida. El motivo queda registrado, pero este plan manual no se modifica automáticamente.")
+            : T("Sesión omitida. El plan sigue con la siguiente y tiene en cuenta cómo te encuentras."))
         : T("Sesión omitida. El plan sigue con la siguiente; no se ha cambiado nada más.");
 
     /// <summary>The result of a skip that is already stored, when it is the same one (same reason, no sets); null when the session was resolved otherwise.</summary>
@@ -1592,8 +1610,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     {
         var log = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).FirstOrDefaultAsync(l => l.PlannedSessionId == session.Id, ct);
         if (log is null || log.Outcome != WorkoutOutcome.NotCompleted || log.Sets.Count > 0 || log.NonCompletionReason != canonical) return null;
-        var adapted = await db.PlanAdaptations.AsNoTracking().AnyAsync(a => a.WorkoutLogId == log.Id && a.Kind != SkipKind, ct);
-        return new SkipResult(ToSessionView(session, log), adapted, SkipMessage(PhysicalSkipReasons.Contains(canonical)));
+        var manual = await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.Id == session.PlanId && p.Origin == TrainingPlanOrigin.Manual, ct);
+        // A review of a manual plan only says the session was read: it is not a change.
+        var adapted = await db.PlanAdaptations.AsNoTracking().AnyAsync(a => a.WorkoutLogId == log.Id && a.Kind != SkipKind && !(manual && a.Kind == ReviewKind), ct);
+        return new SkipResult(ToSessionView(session, log), adapted, SkipMessage(PhysicalSkipReasons.Contains(canonical), manual));
     }
 
     /// <summary>The user's recent workouts (any plan) as the recovery advisor needs them: sets done per exercise and how it felt.</summary>
@@ -1719,15 +1739,18 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         foreach (var json in await db.PlannedSessions.AsNoTracking().Where(s => s.PlanId == plan.Id).Select(s => s.PrescriptionJson).ToListAsync(ct))
             foreach (var e in PrescriptionJson.Read(json)) names.TryAdd(e.ExerciseId, NameOf(e.ExerciseId, e.ExerciseNameSnapshot));
 
+        var manual = plan.Origin == TrainingPlanOrigin.Manual;
+        var premium = await subscriptions.HasPremiumAsync(userId, ct);
         var entries = rows.Select(a =>
         {
             var refs = a.ExerciseIds.Select(id => new ExerciseRefView(id, names.GetValueOrDefault(id, id))).ToList();
             var source = a.WorkoutLogId is { } logId && sources.TryGetValue(logId, out var s) ? s : null;
+            var summary = manual && a.Kind == ReviewKind ? T(SessionRecordedMessage) : SummaryOf(a, refs);
             return new AdaptationEntryView(
-                a.Id, a.AppliedAt, a.Kind, SummaryOf(a, refs), Tn(a.Explanation) ?? a.Explanation, refs, a.SessionsChanged,
+                a.Id, a.AppliedAt, a.Kind, summary, ExplanationOf(a, summary, manual, premium), refs, a.SessionsChanged,
                 a.Kind != ReviewKind && (a.SessionsChanged > 0 || a.Kind == holdKind), source is null ? null : TitleOf(source.Title), source?.PerformedOn);
         }).ToList();
-        return new AdaptationHistoryView(reviews, changes, adjusted, await subscriptions.HasPremiumAsync(userId, ct), entries,
+        return new AdaptationHistoryView(reviews, changes, adjusted, premium && !manual, entries,
             wholePlan ? "plan" : "block", planChanges, HasEarlier: planCount > shown);
     }
 
@@ -1975,11 +1998,14 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
         // Automatic adaptation is a Premium feature: without access the session is still recorded, but nothing is adapted.
         // Nothing is adapted from a log whose pain or illness was left out: the engine would read it as a clean one.
-        var report = !await subscriptions.HasPremiumAsync(userId, ct)
-            ? new AdaptationReport([], "none", AdaptationLockedMessage, [], healthWithheld ? [HealthWithheldMessage] : [], Locked: true)
-            : healthWithheld
-                ? new AdaptationReport([], "none", HealthWithheldMessage, [], [HealthWithheldMessage])
-                : await AdaptAsync(plan, session, workout, prescribed, now, ct);
+        var manual = plan.Origin == TrainingPlanOrigin.Manual;
+        var premium = await subscriptions.HasPremiumAsync(userId, ct);
+        var report = !healthWithheld && (premium || manual)
+            // In a plan the user wrote the engine only reads: without Premium it gives the description, with no recommendation.
+            ? await AdaptAsync(plan, session, workout, prescribed, now, ct)
+            : !premium
+                ? new AdaptationReport([], "none", AdaptationLockedMessage, [], healthWithheld ? [HealthWithheldMessage] : [], Locked: true, Manual: manual)
+                : new AdaptationReport([], "none", HealthWithheldMessage, [], [HealthWithheldMessage], Manual: manual);
         report = Localized(report);
         try
         {
@@ -2017,7 +2043,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             return PlanResult<LogResult>.Fail(PlanFailure.AlreadyLogged, "Esta sesión ya está registrada.");
         var applied = (await db.PlanAdaptations.AsNoTracking().Where(a => a.WorkoutLogId == existing.Id && a.Kind != ReviewKind && a.Kind != LoadCarryKind).OrderBy(a => a.AppliedAt).ToListAsync(ct))
             .Select(a => new AppliedAdaptationView(a.Kind, a.ExerciseIds, a.SessionsChanged, a.Explanation)).ToList();
-        var report = Localized(new AdaptationReport([], "none", "Este registro ya estaba guardado.", applied, []));
+        var manual = await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.Id == session.PlanId && p.Origin == TrainingPlanOrigin.Manual, ct);
+        var report = Localized(new AdaptationReport([], "none", "Este registro ya estaba guardado.", manual ? [] : applied, [], Manual: manual));
         return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, existing), report, Replayed: true));
     }
 
@@ -2065,6 +2092,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
         var exposures = new List<ExerciseExposureRecord>();
         var sessionRecords = new List<SessionRecord>();
+        var sessionRecordLogs = new List<Guid>();
         foreach (var log in logs)
         {
             if (!sessions.TryGetValue(log.PlannedSessionId, out var session)) continue;
@@ -2073,17 +2101,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var eligible = !(mesocycles.TryGetValue(session.MesocycleId, out var meso) && meso.IsDeload)
                            && !PrescriptionJson.IsAdaptationDeload(session.PrescriptionJson);
             var answers = MuscleAnswers.Read(log.MuscleFeedbackJson);
-            var work = new List<(IReadOnlyCollection<string> PrimaryMuscles, int Sets)>();
             foreach (var exercise in exercises)
-            {
-                var primaryMuscles = exercise.PrimaryMuscleGroups.Select(m => m.ToString()).ToList();
-                work.Add((primaryMuscles, exercise.Sets));
                 exposures.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain));
-            }
-            var plannedSets = exercises.Sum(e => e.Sets);
-            sessionRecords.Add(new SessionRecord(log.PerformedAt, log.Outcome, log.NonCompletionReason,
-                SessionRecovery.ForSession(log.Recovery, answers, work), log.PainReported && pain.SessionCounts(log),
-                log.SessionRpe, plannedSets > 0 ? Math.Min(1m, (decimal)log.Sets.Main().Count(s => s.Completed) / plannedSets) : null));
+            sessionRecords.Add(SessionRecordOf(log, exercises, answers, pain));
+            sessionRecordLogs.Add(log.Id);
         }
 
         // Cooldowns run on the timeline of the evidence (EvidenceAt), so a late registration cannot start or skip one.
@@ -2091,10 +2112,34 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             .Where(a => (a.EvidenceAt ?? a.AppliedAt) > evidenceNow.AddDays(-30))
             .Where(a => !a.Kind.StartsWith(MuscleKindPrefix, StringComparison.Ordinal))
             .Select(a => new TrainingAutoAdaptationRecord(KindOf(a.Kind), a.EvidenceAt ?? a.AppliedAt)).ToList();
+        // The engine writes nothing in a plan the user wrote, so no row records the pause of the progression its sessions called for:
+        // it is read from the sessions logged before this one (pure, nothing stored), and the load advice below still respects it.
+        if (plan.Origin == TrainingPlanOrigin.Manual)
+            recent.AddRange(AdaptationPlanner.ReadPauses(sessionRecords.Where((_, i) => sessionRecordLogs[i] != workout.Id).ToList())
+                .Where(p => p.AppliedAt > evidenceNow.AddDays(-30)));
 
         var outcome = AdaptationPlanner.Evaluate(new AdaptationInput(
             exposures, sessionRecords, prescribed.Select(e => e.ExerciseId).ToArray(), recent, evidenceNow,
             IncreaseGuard.HeldExercises(logs.AsEnumerable().Reverse(), pain), pain.SessionOpen));
+
+        // A plan the user wrote is never changed by the engine, whatever the subscription: its origin decides, not the plan the person has.
+        // The reading above is pure and stays (it is the analysis the person is shown); nothing below it may write. Every automatic write of
+        // this method comes after this line, so this is the only place that guards them.
+        if (plan.Origin == TrainingPlanOrigin.Manual)
+        {
+            // The only thing kept is that the session was read: a review says the plan was not changed, which is also what happened. It
+            // holds no change of prescription (no changes trace, no source), is not counted as an adaptation and the engine claims nothing.
+            if (isHead)
+                db.PlanAdaptations.Add(new PlanAdaptation
+                {
+                    Id = Guid.NewGuid(), PlanId = plan.Id, WorkoutLogId = workout.Id, Kind = ReviewKind, ExerciseIds = [],
+                    SessionsChanged = 0, Explanation = outcome.SessionExplanation, AppliedAt = now, EvidenceAt = evidenceNow
+                });
+            var reading = new AdaptationReport(
+                outcome.Exercises.Select(a => new ExerciseAdviceView(a.ExerciseId, a.Action, a.Explanation, a.NextLoadKg, a.SuggestedRepetitions)).ToList(),
+                outcome.SessionAction, outcome.SessionExplanation, [], outcome.Notes.ToList(), Manual: true);
+            return Localized(await subscriptions.HasPremiumAsync(plan.UserId, ct) ? reading : DescriptiveOnly(reading));
+        }
 
         // Sessions that can still change: pending ones AFTER the furthest point of the program already resolved. This is the
         // program order (SequenceIndex), not the planned date: forgotten sessions of the past never use up an adaptation, and
@@ -2251,6 +2296,42 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             outcome.SessionAction, outcome.SessionExplanation, applied, outcome.Notes.Concat(feedback.Notes).Concat(lateNotes).ToList()));
 
         static bool Set(out string target, string value) { target = value; return true; }
+    }
+
+    /// <summary>
+    /// When the sessions of the plans the user wrote called for a pause of the progression (a hold or a deload). The engine writes no row
+    /// in such a plan, so the pause is read from the workouts themselves (<see cref="AdaptationPlanner.ReadPauses"/>): nothing is stored
+    /// and nothing says a change was applied. Plans of origin Generated keep their rows and are not read here.
+    /// </summary>
+    private async Task<List<DateTimeOffset>> ManualPlanPausesAsync(Guid userId, IReadOnlyList<WorkoutLog> logs, PainState pain, CancellationToken ct)
+    {
+        var manualPlans = (await db.TrainingPlans.AsNoTracking().Where(p => p.UserId == userId && p.Origin == TrainingPlanOrigin.Manual)
+            .Select(p => p.Id).ToListAsync(ct)).ToHashSet();
+        var manualLogs = logs.Where(l => manualPlans.Contains(l.PlanId)).ToList();
+        if (manualLogs.Count == 0) return [];
+        var ids = manualLogs.Select(l => l.PlannedSessionId).Distinct().ToList();
+        var prescriptions = await db.PlannedSessions.AsNoTracking().Where(s => ids.Contains(s.Id))
+            .Select(s => new { s.Id, s.PrescriptionJson }).ToDictionaryAsync(s => s.Id, s => s.PrescriptionJson, ct);
+        var pauses = new List<DateTimeOffset>();
+        foreach (var plan in manualLogs.GroupBy(l => l.PlanId))
+        {
+            var records = plan.OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt)
+                .Where(l => prescriptions.ContainsKey(l.PlannedSessionId))
+                .Select(l => SessionRecordOf(l, PrescriptionJson.Read(prescriptions[l.PlannedSessionId]), MuscleAnswers.Read(l.MuscleFeedbackJson), pain)).ToList();
+            pauses.AddRange(AdaptationPlanner.ReadPauses(records).Select(p => p.AppliedAt));
+        }
+        return pauses;
+    }
+
+    /// <summary>One logged session as the session-level reading takes it.</summary>
+    private static SessionRecord SessionRecordOf(
+        WorkoutLog log, IReadOnlyList<TrainingExercisePrescription> exercises, IReadOnlyDictionary<string, MuscleFeedbackInput> answers, PainState pain)
+    {
+        var work = exercises.Select(e => ((IReadOnlyCollection<string>)e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), e.Sets)).ToList();
+        var plannedSets = exercises.Sum(e => e.Sets);
+        return new SessionRecord(log.PerformedAt, log.Outcome, log.NonCompletionReason,
+            SessionRecovery.ForSession(log.Recovery, answers, work), log.PainReported && pain.SessionCounts(log),
+            log.SessionRpe, plannedSets > 0 ? Math.Min(1m, (decimal)log.Sets.Main().Count(s => s.Completed) / plannedSets) : null);
     }
 
     private const string MuscleKindPrefix = "muscle_";
@@ -3286,6 +3367,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                     log.PlanId, late));
         }
 
+        pauses.AddRange(await ManualPlanPausesAsync(userId, logs, pain, ct));
         var result = new Dictionary<string, IReadOnlyList<TrainingEarnedLoad>>(StringComparer.Ordinal);
         foreach (var exercise in history.GroupBy(x => x.Record.ExerciseId, StringComparer.Ordinal))
         {
@@ -3451,6 +3533,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 PrescriptionJson.Read(session.PrescriptionJson).Select(e => (PrescriptionJson.SupersetGroup(session.PrescriptionJson, e.ExerciseId), e.Sets)))
             : null,
         session.PrescriptionJson.Contains(UserAdjustments.FixedMark, StringComparison.Ordinal),
-        session.Status == PlannedSessionStatus.Planned && shown.Count == 0);
+        session.Status == PlannedSessionStatus.Planned && shown.Count == 0,
+        guidance?.ManualPlans.Contains(session.PlanId) == true,
+        guidance is { Premium: false } && guidance.ManualPlans.Contains(session.PlanId));
     }
 }

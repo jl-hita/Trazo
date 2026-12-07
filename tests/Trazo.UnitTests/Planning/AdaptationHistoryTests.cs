@@ -29,6 +29,7 @@ public sealed class AdaptationHistoryTests() : PlansApiBase(enforced: true)
         var client = ClientFor(await AddUserAsync(email, subscribed: premium));
         if (language is not null) client.DefaultRequestHeaders.AcceptLanguage.ParseAdd(language);
         Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", Manual())).StatusCode);
+        if (premium) await MakeGeneratedAsync(); // the plan under test is one the engine adapts
         return client;
     }
 
@@ -124,9 +125,10 @@ public sealed class AdaptationHistoryTests() : PlansApiBase(enforced: true)
 
         var history = await AdaptationsAsync(client);
         Assert.False(history.GetProperty("automatic").GetBoolean());
-        var entry = Assert.Single(history.GetProperty("entries").EnumerateArray());
-        Assert.Equal("skip", entry.GetProperty("kind").GetString());
-        Assert.False(entry.GetProperty("changed").GetBoolean());
+        // The workout was read (a review: no change) and the omission was recorded; neither is a change.
+        var entries = history.GetProperty("entries").EnumerateArray().ToList();
+        Assert.Equal(["review", "skip"], entries.Select(e => e.GetProperty("kind").GetString()!).Order(StringComparer.Ordinal).ToArray());
+        Assert.All(entries, e => Assert.False(e.GetProperty("changed").GetBoolean()));
         Assert.Equal(0, history.GetProperty("changes").GetInt32());
     }
 
@@ -213,6 +215,7 @@ public sealed class AdaptationHistoryTests() : PlansApiBase(enforced: true)
 
         Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsync("/api/v1/plans/current/archive", null)).StatusCode);
         Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", Manual())).StatusCode);
+        await MakeGeneratedAsync();
         Assert.Empty((await AdaptationsAsync(client)).GetProperty("entries").EnumerateArray());
     }
 

@@ -202,6 +202,29 @@ public static class AdaptationPlanner
             or nameof(TrainingExerciseProgressionAction.ReduceLoad) ? advice : null;
     }
 
+    /// <summary>
+    /// The pauses of the progression the sessions of a plan call for (a hold or a deload), read from the history alone, oldest first.
+    /// A plan the engine does not write has no row that records them, so the pause is derived from the same session reading
+    /// <see cref="Evaluate"/> makes (each session read with the five before it). It persists nothing and claims no change was applied.
+    /// </summary>
+    public static IReadOnlyList<TrainingAutoAdaptationRecord> ReadPauses(IReadOnlyList<SessionRecord> history)
+    {
+        ArgumentNullException.ThrowIfNull(history);
+        var pauses = new List<TrainingAutoAdaptationRecord>();
+        for (var i = 0; i < history.Count; i++)
+        {
+            var action = TrainingAdaptationPolicy.Evaluate(history.Take(i + 1).TakeLast(5).Select(ToFeedback).ToArray()).Action;
+            var kind = action switch
+            {
+                TrainingAdaptationAction.HoldProgressionAndReview => TrainingAutoAdaptationKind.HoldProgression,
+                TrainingAdaptationAction.ProposeDeload => TrainingAutoAdaptationKind.Deload,
+                _ => TrainingAutoAdaptationKind.None
+            };
+            if (kind != TrainingAutoAdaptationKind.None) pauses.Add(new TrainingAutoAdaptationRecord(kind, history[i].At));
+        }
+        return pauses;
+    }
+
     public const string ClosedPainExplanation =
         "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.";
 

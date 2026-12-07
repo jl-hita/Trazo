@@ -32,11 +32,12 @@ public sealed class RescheduleAndReentryTests() : PlansApiBase(enforced: true)
             }
     };
 
-    private async Task<HttpClient> StartAsync(string email, bool premium, DateOnly? start, string? mode = null)
+    private async Task<HttpClient> StartAsync(string email, bool premium, DateOnly? start, string? mode = null, bool generated = false)
     {
         var client = ClientFor(await AddUserAsync(email, subscribed: premium));
         var created = await client.PostAsJsonAsync("/api/v1/plans/manual", Manual(start, mode));
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        if (generated) await MakeGeneratedAsync();
         return client;
     }
 
@@ -154,7 +155,7 @@ public sealed class RescheduleAndReentryTests() : PlansApiBase(enforced: true)
     [Fact]
     public async Task AfterALongAbsenceThePremiumFirstSessionIsLighter_OncePerAbsence()
     {
-        var client = await StartAsync("re-premium@example.com", premium: true, StartedLastWeek, "Sequence");
+        var client = await StartAsync("re-premium@example.com", premium: true, StartedLastWeek, "Sequence", generated: true);
         var sessions = await BlockAsync(client);
         Assert.Equal(HttpStatusCode.OK, (await LogAsync(client, sessions[0], Now.AddHours(-1))).StatusCode);
         await MakeLastWorkoutOldAsync(30);
@@ -204,7 +205,7 @@ public sealed class RescheduleAndReentryTests() : PlansApiBase(enforced: true)
     [Fact]
     public async Task AReentryThatLosesTheRaceLightensNothing_ReportsItAsNotApplied_AndAppliesOnTheNextRead()
     {
-        var client = await StartAsync("re-race@example.com", premium: true, StartedLastWeek, "Sequence");
+        var client = await StartAsync("re-race@example.com", premium: true, StartedLastWeek, "Sequence", generated: true);
         var sessions = await BlockAsync(client);
         Assert.Equal(HttpStatusCode.OK, (await LogAsync(client, sessions[0], Now.AddHours(-1))).StatusCode);
         await MakeLastWorkoutOldAsync(30);
@@ -224,7 +225,7 @@ public sealed class RescheduleAndReentryTests() : PlansApiBase(enforced: true)
     [Fact]
     public async Task TwoReadsAtOnceLightenTheSessionOnlyOnce()
     {
-        var client = await StartAsync("re-race@example.com", premium: true, StartedLastWeek, "Sequence");
+        var client = await StartAsync("re-race@example.com", premium: true, StartedLastWeek, "Sequence", generated: true);
         var sessions = await BlockAsync(client);
         Assert.Equal(HttpStatusCode.OK, (await LogAsync(client, sessions[0], Now.AddHours(-1))).StatusCode);
         await MakeLastWorkoutOldAsync(30);
@@ -245,13 +246,13 @@ public sealed class RescheduleAndReentryTests() : PlansApiBase(enforced: true)
         Assert.False(next.GetProperty("reentry").GetProperty("applied").GetBoolean());
         Assert.Contains("30 días", next.GetProperty("reentry").GetProperty("message").GetString());
         Assert.Equal(4, next.GetProperty("session").GetProperty("exercises")[0].GetProperty("sets").GetInt32());
-        Assert.Empty(await AuditAsync());
+        Assert.Empty((await AuditAsync()).Where(a => a.Kind != "review")); // a reading of the session is not a change
     }
 
     [Fact]
     public async Task ACalendarPlanGetsTheLighterSessionToo_AndNothingHappensBeforeThreeWeeksOrWithoutHistory()
     {
-        var client = await StartAsync("re-calendar@example.com", premium: true, StartedLastWeek);
+        var client = await StartAsync("re-calendar@example.com", premium: true, StartedLastWeek, generated: true);
         Assert.Equal(JsonValueKind.Null, (await NextAsync(client)).GetProperty("reentry").ValueKind); // never trained: nothing to come back from
         var sessions = await BlockAsync(client);
         Assert.Equal(HttpStatusCode.OK, (await LogAsync(client, sessions[0], Now.AddHours(-1))).StatusCode);

@@ -28,6 +28,7 @@ public sealed class MuscleAnswerTests : PlansApiBase
         var created = await client.PostAsJsonAsync("/api/v1/plans/manual",
             new { name = "Dos veces", totalWeeks = 4, days = new[] { Day("Monday"), Day("Thursday") } });
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        await MakeGeneratedAsync(); // an engine-generated plan with a prescription fixed to the exercise: the engine adapts it
         return client;
     }
 

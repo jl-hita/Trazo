@@ -23,6 +23,7 @@ public sealed partial class TrainingPlanService
         public HashSet<Guid> AdaptationDeloadSessions { get; } = [];
         /// <summary>Plans written by the user: their loads are shown as written.</summary>
         public HashSet<Guid> ManualPlans { get; } = [];
+        public bool Premium { get; init; }
         /// <summary>
         /// Whether the view says what was done the last time. The week and the next session do; the block and a single session only
         /// need the guards on their targets.
@@ -40,7 +41,7 @@ public sealed partial class TrainingPlanService
     private async Task<SessionGuidance> GuidanceAsync(
         Guid userId, IReadOnlyList<PlannedSession> sessions, bool premium, CancellationToken ct)
     {
-        var guidance = new SessionGuidance();
+        var guidance = new SessionGuidance { Premium = premium };
         var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.UserId == userId)
             .OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt).Take(LoadReferenceLogs).ToListAsync(ct);
         var pain = await PainStateAsync(userId, ct);
@@ -53,7 +54,9 @@ public sealed partial class TrainingPlanService
         var paused = (await db.PlanAdaptations.AsNoTracking()
                 .Where(a => (a.Kind == hold || a.Kind == deload) && db.TrainingPlans.Any(p => p.Id == a.PlanId && p.UserId == userId))
                 .Select(a => new { a.EvidenceAt, a.AppliedAt }).ToListAsync(ct))
-            .Any(a => (a.EvidenceAt ?? a.AppliedAt) > since);
+            .Any(a => (a.EvidenceAt ?? a.AppliedAt) > since)
+            // A plan the user wrote has no row for it: the same pause is read from its workouts.
+            || (await ManualPlanPausesAsync(userId, logs, pain, ct)).Any(at => at > since);
         guidance.AllHeld = paused || IncreaseGuard.SessionPain(logs, pain);
 
         var blocks = sessions.Select(s => s.MesocycleId).Distinct().ToList();
@@ -99,6 +102,14 @@ public sealed partial class TrainingPlanService
 
         if (exercise.TargetLoadKg is not null && last is not null)
             last = last with { SuggestedLoadKg = null, SuggestionBasis = null, BasedOnSessions = null };
+        // In a plan the user wrote, any proposal for the next session (repeating the load too) is Premium: only what was done is
+        // given. "recalibrate" stays after a long break, so that no app puts an old load in the fields.
+        if (last is not null && !guidance.Premium && guidance.ManualPlans.Contains(session.PlanId))
+            last = last with
+            {
+                SuggestedLoadKg = null, BasedOnSessions = null, AdviceWithheld = true,
+                SuggestionBasis = last.SuggestionBasis == RecalibrateBasis ? RecalibrateBasis : null
+            };
         return (exercise, last, noIncrease);
     }
 

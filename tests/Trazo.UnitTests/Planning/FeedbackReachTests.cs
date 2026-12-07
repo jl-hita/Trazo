@@ -33,6 +33,7 @@ public sealed class FeedbackReachTests : PlansApiBase
         var client = ClientFor(await AddUserAsync(email, subscribed: true, healthConsent: healthConsent));
         var created = await client.PostAsJsonAsync("/api/v1/plans/manual", new { name = "Dividido", totalWeeks = Weeks, days = Split });
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        await MakeGeneratedAsync(); // an engine-generated plan with a prescription fixed to the exercise: the engine adapts it
         return client;
     }
 
