@@ -1004,7 +1004,7 @@ public sealed class PlansSubscriptionTests() : PlansApiBase(enforced: true)
     }
 
     [Fact]
-    public async Task FreeUsersGetTheLastLoadToStartFrom_ButNoProposedIncrease()
+    public async Task FreeUsersSeeWhatTheyLiftedLastTime_AndNoProposal()
     {
         var client = ClientFor(await AddUserAsync("free-last@example.com"));
         Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans/manual", ManualPlan())).StatusCode);
@@ -1016,8 +1016,11 @@ public sealed class PlansSubscriptionTests() : PlansApiBase(enforced: true)
         var last = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week")))
             .GetProperty("sessions")[0].GetProperty("exercises")[0].GetProperty("lastPerformance");
 
-        Assert.Equal("repeat", last.GetProperty("suggestionBasis").GetString());
-        Assert.Equal(60m, last.GetProperty("suggestedLoadKg").GetDecimal());
+        Assert.Equal(60m, last.GetProperty("sets")[0].GetProperty("weightKg").GetDecimal());
+        // Repeating that load would be a recommendation too, also when read from the session already done.
+        Assert.True(last.GetProperty("adviceWithheld").GetBoolean());
+        Assert.Equal(JsonValueKind.Null, last.GetProperty("suggestionBasis").ValueKind);
+        Assert.Equal(JsonValueKind.Null, last.GetProperty("suggestedLoadKg").ValueKind);
     }
 
     [Fact]

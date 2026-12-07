@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Aucune série n'est rendue car une douleur n'est pas résolue.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Aucune série n'est ajoutée d'après les retours musculaires car une douleur n'est pas résolue.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Il y a eu une douleur la dernière fois et tu as confirmé qu'elle a disparu : cette séance ne compte pas pour augmenter la charge. Enregistre d'abord une séance normale.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Le volume de {0} reste le même ({1} séries par semaine) : il y a une douleur que tu n'as pas confirmée comme disparue et la série en plus la solliciterait."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Le volume de {0} reste le même ({1} séries par semaine) : il y a une douleur que tu n'as pas confirmée comme disparue et la série en plus la solliciterait.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Aucune charge plus lourde n'est proposée tant qu'une pause ou un signal de douleur n'est pas résolu.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Aucune charge plus lourde n'est proposée : sans tes données de santé, impossible de savoir s'il y a eu une douleur.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Cette recommandation a changé depuis que tu l'as vue. Rien n'a été modifié.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "Les recommandations ne s'acceptent que dans les programmes que tu as créés.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "La charge doit être comprise entre 0 et 1000 kg, avec deux décimales au maximum.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Pour l'instant, impossible de dépasser la dernière charge soulevée sans gêne.",
+ "Esa ya es la carga de tu plan.": "C'est déjà la charge de ton programme.",
+ "Ese identificador de petición ya se usó para otra operación.": "Cet identifiant de requête a déjà servi pour une autre opération.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Charge que tu as acceptée à partir d'une recommandation de TRAZO.",
+ "TRAZO propuso {0} kg.": "TRAZO a proposé {0} kg.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Tu as enregistré {1} kg pour {0} (avant : {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Tu as enregistré {1} kg pour {0} (aucune charge n'était fixée avant)."
 }

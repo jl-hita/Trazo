@@ -208,6 +208,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
     public async Task<bool> SetHealthConsentAsync(Guid userId, bool consent, CancellationToken ct)
     {
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await UserWriteLock.AcquireAsync(db, userId, ct); // what a load recommendation may say depends on it
         var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId, ct);
         if (user is null) return false;
         var now = clock.GetUtcNow();

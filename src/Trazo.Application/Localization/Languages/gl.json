@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Non se recupera ningunha serie porque hai dor sen resolver.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Non se engade ningunha serie polos comentarios musculares porque hai dor sen resolver.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "A última vez houbo dor e xa confirmaches que pasou: esa sesión non conta para subir a carga. Rexistra antes unha sesión normal.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Mantense o volume de {0} ({1} series semanais): hai unha dor que non confirmaches como resolta e a serie de máis cargaríaa."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Mantense o volume de {0} ({1} series semanais): hai unha dor que non confirmaches como resolta e a serie de máis cargaríaa.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Non se propón subir a carga mentres haxa unha pausa ou un sinal de dor sen resolver.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Non se propón subir a carga: sen os teus datos de saúde non se pode saber se houbo dor.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Esta recomendación cambiou desde que a viches. Non se modificou nada.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "As recomendacións que se aceptan son dos plans que creaches ti.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "A carga debe estar entre 0 e 1000 kg, con dous decimais como máximo.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Agora non se pode subir da última carga sen molestias.",
+ "Esa ya es la carga de tu plan.": "Esa xa é a carga do teu plan.",
+ "Ese identificador de petición ya se usó para otra operación.": "Ese identificador de petición xa se usou para outra operación.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Carga que aceptaches a partir dunha recomendación de TRAZO.",
+ "TRAZO propuso {0} kg.": "TRAZO propuxo {0} kg.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Gardaches {1} kg en {0} (antes: {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Gardaches {1} kg en {0} (antes non había carga fixada)."
 }

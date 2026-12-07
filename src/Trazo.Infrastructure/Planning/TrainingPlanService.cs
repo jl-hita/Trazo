@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Trazo.Application.Localization;
@@ -34,6 +35,13 @@ public interface ITrainingPlanService
     /// <summary>The person confirms that one pain is gone; false when the hold is not theirs.</summary>
     Task<bool> ResolvePainHoldAsync(Guid userId, Guid holdId, CancellationToken ct);
     Task<PlanResult<LogResult>> LogSessionAsync(Guid userId, Guid sessionId, ParsedLog log, CancellationToken ct);
+    /// <summary>What the progression proposes to change in the loads of a plan the user wrote (Premium). Null without an active plan.</summary>
+    Task<LoadRecommendationsView?> GetLoadRecommendationsAsync(Guid userId, CancellationToken ct);
+    /// <summary>Writes the accepted load into the next pending session of the exercise, if the recommendation still holds.</summary>
+    Task<PlanResult<LoadAcceptedView>> AcceptLoadRecommendationAsync(
+        Guid userId, string recommendationId, Guid clientRequestId, Guid sessionId, string exerciseId, decimal loadKg, CancellationToken ct);
+    /// <summary>Not now: that recommendation is not offered again until the data behind it change.</summary>
+    Task<PlanResult<bool>> DismissLoadRecommendationAsync(Guid userId, string recommendationId, Guid sessionId, string exerciseId, CancellationToken ct);
     Task<PlanResult<AlternativesResult>> GetAlternativesAsync(Guid userId, Guid sessionId, string exerciseId, int limit, CancellationToken ct);
     Task<PlanResult<SessionView>> AddExerciseAsync(Guid userId, Guid sessionId, AddExerciseRequest request, CancellationToken ct);
     Task<PlanResult<SessionView>> SwapExerciseAsync(Guid userId, Guid sessionId, string exerciseId, string replacementId, bool applyToRemainingBlock, CancellationToken ct);
@@ -510,7 +518,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// every pending session from today onwards is replaced by the new routines (loads set by the adaptation are lost, the
     /// user's edit wins). The plan's length and start date do not change.
     /// </summary>
-    public async Task<PlanResult<PlanView>> UpdateManualAsync(Guid userId, ManualPlan manual, CancellationToken ct)
+    private async Task<PlanResult<PlanView>> UpdateManualUnderLockAsync(Guid userId, ManualPlan manual, CancellationToken ct)
     {
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
@@ -544,6 +552,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             : [];
         var loggedPositions = sessions.Where(s => positionOf.ContainsKey(s.Id)).Select(s => (s.WeekNumber, positionOf[s.Id])).ToHashSet();
         var loggedDates = sessions.Where(s => logged.Contains(s.Id)).Select(s => s.Date).ToHashSet();
+        // The place of every session before the edit, to tell which new one takes it.
+        var slotOf = SlotsInPlan(sessions, sequence);
         // Calendar: pending sessions from today on are replaced. Sequence: there is no "today", every pending session is.
         var removed = sessions.Where(s => !logged.Contains(s.Id) && (sequence || s.Date >= Today)).ToList();
         db.PlannedSessions.RemoveRange(removed);
@@ -572,6 +582,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                                  : PlanSchedule.DateFor(plan.StartDate, week, day.Day!.Value) is var date && (date < Today || loggedDates.Contains(date)))
                         continue;
                     var created = BuildManualSession(plan, mesocycle.Id, week, day, catalog, now);
+                    KeepAcceptedLoads(removed, slotOf, (week, sequence ? position : (int)created.Date!.Value.DayOfWeek), created);
                     db.PlannedSessions.Add(created);
                     addedSessions.Add(created);
                     ordered.Add((mesocycle.Sequence, week, position, created));
@@ -604,10 +615,41 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// <summary>True when the sessions replaced and the ones that took their place have the same weeks, dates, titles and prescriptions.</summary>
     private static bool SameRoutines(IEnumerable<PlannedSession> before, IEnumerable<PlannedSession> after)
     {
+        // The texts are compared as JSON: a session that kept an accepted load holds the same fields written in another order.
         static List<(int Week, DateOnly? Date, string Title, string Prescription)> Key(IEnumerable<PlannedSession> sessions) =>
-            sessions.Select(x => (x.WeekNumber, x.Date, x.Title, x.PrescriptionJson))
-                .OrderBy(x => x.WeekNumber).ThenBy(x => x.Date).ThenBy(x => x.Title, StringComparer.Ordinal).ThenBy(x => x.PrescriptionJson, StringComparer.Ordinal).ToList();
+            sessions.Select(x => (x.WeekNumber, x.Date, x.Title, Canonical(JsonNode.Parse(x.PrescriptionJson))))
+                .OrderBy(x => x.WeekNumber).ThenBy(x => x.Date).ThenBy(x => x.Title, StringComparer.Ordinal).ThenBy(x => x.Item4, StringComparer.Ordinal).ToList();
         return Key(before).SequenceEqual(Key(after));
+    }
+
+    private static string Canonical(JsonNode? node) => node switch
+    {
+        JsonObject map => "{" + string.Join(",", map.Where(p => p.Value is not null).OrderBy(p => p.Key, StringComparer.Ordinal)
+            .Select(p => $"{p.Key}:{Canonical(p.Value)}")) + "}",
+        JsonArray list => "[" + string.Join(",", list.Select(Canonical)) + "]",
+        _ => node?.ToJsonString() ?? "null"
+    };
+
+    /// <summary>Where each session sits: its week and its weekday in a calendar plan, or its position in the rotation.</summary>
+    private static Dictionary<Guid, (int Week, int Place)> SlotsInPlan(IEnumerable<PlannedSession> sessions, bool sequence) =>
+        sessions.GroupBy(s => s.WeekNumber).SelectMany(g => g.OrderBy(s => s.SequenceIndex)
+                .Select((s, i) => (s.Id, Slot: (s.WeekNumber, sequence || s.Date is null ? i : (int)s.Date.Value.DayOfWeek))))
+            .ToDictionary(x => x.Id, x => x.Slot);
+
+    /// <summary>
+    /// A load the user accepted goes on with the session that takes the same place, for the same exercise and repetition range.
+    /// With another exercise or another range it no longer says anything, and it is left behind.
+    /// </summary>
+    private static void KeepAcceptedLoads(
+        IEnumerable<PlannedSession> removed, IReadOnlyDictionary<Guid, (int Week, int Place)> slotOf, (int Week, int Place) slot, PlannedSession created)
+    {
+        foreach (var old in removed.Where(r => slotOf[r.Id] == slot))
+            foreach (var before in PrescriptionJson.Read(old.PrescriptionJson))
+                if (AcceptedLoad.Read(old.PrescriptionJson, before.ExerciseId) is { } mark
+                    && PrescriptionJson.Read(created.PrescriptionJson).Any(e => string.Equals(e.ExerciseId, before.ExerciseId, StringComparison.OrdinalIgnoreCase)
+                        && e.MinRepetitions == before.MinRepetitions && e.MaxRepetitions == before.MaxRepetitions)
+                    && AcceptedLoad.Write(created.PrescriptionJson, mark) is { } kept)
+                    created.PrescriptionJson = kept;
     }
 
     // ---------------------------------------------------------------- read
@@ -658,7 +700,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         }).ToList();
     }
 
-    public async Task<WeekView?> GetCurrentWeekAsync(Guid userId, CancellationToken ct)
+    public Task<WeekView?> GetCurrentWeekAsync(Guid userId, CancellationToken ct) => CurrentWeekAsync(userId, describe: true, ct);
+
+    /// <param name="userId">Whose week.</param>
+    /// <param name="describe">False when only the state of the plan is wanted: the block is still generated, the sessions are left out.</param>
+    /// <param name="ct">Cancellation.</param>
+    private async Task<WeekView?> CurrentWeekAsync(Guid userId, bool describe, CancellationToken ct)
     {
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
@@ -672,7 +719,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             return new WeekView(plan.Id, position.Week, WeekStartOf(plan, position.Week), WeekEndOf(plan, position.Week),
                 nameof(PlanTimeline.Finished), null, [], await IsLockedAsync(plan, ct));
         }
-        return await BuildWeekAsync(plan, position, ct);
+        return await BuildWeekAsync(plan, position, ct, describe);
     }
 
     // ---------------------------------------------------------------- where the plan is, in either mode
@@ -742,7 +789,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     public async Task<NextSessionView?> GetNextAsync(Guid userId, CancellationToken ct)
     {
         // Reading the current week generates the block when it is first needed, so the next session always exists once this returns.
-        var current = await GetCurrentWeekAsync(userId, ct);
+        var current = await CurrentWeekAsync(userId, describe: false, ct);
         if (current is null) return null;
         var plan = await ActivePlanAsync(userId, ct);
         if (plan is null || current.Locked)
@@ -1030,7 +1077,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return position.Week - first;
     }
 
-    public async Task<PlanResult<RescheduleResult>> RescheduleAsync(Guid userId, CancellationToken ct)
+    private async Task<PlanResult<RescheduleResult>> RescheduleUnderLockAsync(Guid userId, CancellationToken ct)
     {
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
@@ -1525,7 +1572,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// the plan keeps going with the next session. Omitting for a reason of agenda (time, equipment, motivation, other) changes nothing else; a
     /// physical reason (fatigue, illness) goes through the usual adaptation (Premium), like any session not completed for that reason.
     /// </summary>
-    public async Task<PlanResult<SkipResult>> SkipSessionAsync(Guid userId, Guid sessionId, string? reason, string? notes, CancellationToken ct)
+    private async Task<PlanResult<SkipResult>> SkipSessionUnderLockAsync(Guid userId, Guid sessionId, string? reason, string? notes, CancellationToken ct)
     {
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
@@ -1595,7 +1642,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 return PlanResult<SkipResult>.Ok(replay);
             return PlanResult<SkipResult>.Fail(PlanFailure.AlreadyLogged, "Esta sesión ya está resuelta.");
         }
-        return PlanResult<SkipResult>.Ok(new SkipResult(ToSessionView(session, workout), adapted, SkipMessage(physical, plan.Origin == TrainingPlanOrigin.Manual)));
+        var withheld = await WithholdsAdviceAsync(session.PlanId, userId, ct);
+        return PlanResult<SkipResult>.Ok(new SkipResult(ToSessionView(session, workout, withheld: withheld), adapted, SkipMessage(physical, plan.Origin == TrainingPlanOrigin.Manual)));
     }
 
     // A plan the user wrote is never changed by the engine: the reason is kept, and the message says no more than that.
@@ -1613,7 +1661,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var manual = await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.Id == session.PlanId && p.Origin == TrainingPlanOrigin.Manual, ct);
         // A review of a manual plan only says the session was read: it is not a change.
         var adapted = await db.PlanAdaptations.AsNoTracking().AnyAsync(a => a.WorkoutLogId == log.Id && a.Kind != SkipKind && !(manual && a.Kind == ReviewKind), ct);
-        return new SkipResult(ToSessionView(session, log), adapted, SkipMessage(PhysicalSkipReasons.Contains(canonical), manual));
+        var withheld = await WithholdsAdviceAsync(session.PlanId, log.UserId, ct);
+        return new SkipResult(ToSessionView(session, log, withheld: withheld), adapted, SkipMessage(PhysicalSkipReasons.Contains(canonical), manual));
     }
 
     /// <summary>The user's recent workouts (any plan) as the recovery advisor needs them: sets done per exercise and how it felt.</summary>
@@ -1696,11 +1745,13 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
         if (plan is null) return null;
-        var planRows = EngineVisible(db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == plan.Id && a.Kind != LoadCarryKind));
+        // The engine's rows, plus what the user accepted from a recommendation: their own other edits stay out, as before.
+        var planRows = db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == plan.Id && a.Kind != LoadCarryKind
+            && (a.Source == null || a.Source != PrescriptionSources.User || a.Kind == AcceptedLoadKind));
         // A pause of the progression rewrites no session and is still a change, as the report of the workout counts it.
         var holdKind = TrainingAutoAdaptationPolicy.DescribeKind(TrainingAutoAdaptationKind.HoldProgression);
         var planChanges = await planRows.CountAsync(
-            a => a.Kind != ReviewKind && a.Kind != SkipKind && (a.SessionsChanged > 0 || a.Kind == holdKind), ct);
+            a => a.Kind != ReviewKind && a.Kind != SkipKind && a.Kind != AcceptedLoadKind && (a.SessionsChanged > 0 || a.Kind == holdKind), ct);
         var planCount = await planRows.CountAsync(ct);
 
         var all = planRows;
@@ -1726,8 +1777,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         }
         var shown = await all.CountAsync(ct);
         var reviews = await all.CountAsync(a => a.Kind == ReviewKind, ct);
-        var changes = await all.CountAsync(a => a.Kind != ReviewKind && a.Kind != SkipKind && (a.SessionsChanged > 0 || a.Kind == holdKind), ct);
-        var adjusted = await all.Where(a => a.Kind != ReviewKind && a.Kind != SkipKind).SumAsync(a => (int?)a.SessionsChanged, ct) ?? 0;
+        // What the user accepted is theirs: counted apart, never as a change or a session TRAZO adjusted.
+        var changes = await all.CountAsync(a => a.Kind != ReviewKind && a.Kind != SkipKind && a.Kind != AcceptedLoadKind && (a.SessionsChanged > 0 || a.Kind == holdKind), ct);
+        var adjusted = await all.Where(a => a.Kind != ReviewKind && a.Kind != SkipKind && a.Kind != AcceptedLoadKind).SumAsync(a => (int?)a.SessionsChanged, ct) ?? 0;
+        var accepted = await all.CountAsync(a => a.Kind == AcceptedLoadKind, ct);
         var rows = await all.OrderByDescending(a => a.AppliedAt).Take(Math.Clamp(take, 1, 100)).ToListAsync(ct);
 
         var logIds = rows.Where(a => a.WorkoutLogId is not null).Select(a => a.WorkoutLogId!.Value).ToList();
@@ -1751,7 +1804,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 a.Kind != ReviewKind && (a.SessionsChanged > 0 || a.Kind == holdKind), source is null ? null : TitleOf(source.Title), source?.PerformedOn);
         }).ToList();
         return new AdaptationHistoryView(reviews, changes, adjusted, premium && !manual, entries,
-            wholePlan ? "plan" : "block", planChanges, HasEarlier: planCount > shown);
+            wholePlan ? "plan" : "block", planChanges, HasEarlier: planCount > shown, AcceptedByUser: accepted);
     }
 
     /// <summary>One line with the numbers: what changed, in which exercises and for how many sessions.</summary>
@@ -1768,6 +1821,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             "deload" => string.Format(T("Descarga: la mitad de las series y dos repeticiones más en reserva en {0} sesiones."), sessions),
             "hold_progression" => T("Progresión de cargas en pausa durante 7 días."),
             LoadUpdateKind => string.Format(T("Nueva carga objetivo en {0}."), names),
+            AcceptedLoadKind => AcceptedSummary(a, names),
             ReentryKind => string.Format(T("Vuelta tras una ausencia: {0} sesión(es) más ligeras."), sessions),
             "muscle_priorities" => T("Prioridades musculares actualizadas: se aplican a los bloques que se generen a partir de ahora."),
             "reschedule" => string.Format(T("Programa movido: {0} sesiones cambian de fecha."), sessions),
@@ -1785,7 +1839,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                              select s).FirstOrDefaultAsync(ct);
         if (session is null) return PlanResult<SessionView>.Fail(PlanFailure.SessionNotFound, "La sesión no existe.");
         var log = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).FirstOrDefaultAsync(l => l.PlannedSessionId == session.Id, ct);
-        return PlanResult<SessionView>.Ok(log is null ? await PendingViewAsync(session, userId, ct) : ToSessionView(session, log));
+        return PlanResult<SessionView>.Ok(log is null
+            ? await PendingViewAsync(session, userId, ct)
+            : ToSessionView(session, log, withheld: await WithholdsAdviceAsync(session.PlanId, userId, ct)));
     }
 
     public async Task<IReadOnlyList<HistoryItem>?> GetHistoryAsync(Guid userId, int take, CancellationToken ct)
@@ -1878,7 +1934,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             LoadMetrics.Dose(workouts), slot is null ? [] : LoadMetrics.PrescribedPerSevenDays(perSession, slot.Weeks));
     }
 
-    public async Task<PlanResult<Guid>> ArchiveAsync(Guid userId, PlanArchiveReason? reason, Guid? planId, CancellationToken ct)
+    private async Task<PlanResult<Guid>> ArchiveUnderLockAsync(Guid userId, PlanArchiveReason? reason, Guid? planId, CancellationToken ct)
     {
         var plan = await db.TrainingPlans.FirstOrDefaultAsync(p => p.UserId == userId && p.Status == TrainingPlanStatus.Active, ct);
         if (plan is null) return PlanResult<Guid>.Fail(PlanFailure.NoActivePlan, "No tienes un plan activo.");
@@ -1910,7 +1966,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// Idempotency is checked before the active-session state is changed; adaptation is then gated by workout chronology so
     /// an old result enriches history without rolling the already-adapted future prescription backwards.
     /// </summary>
-    public async Task<PlanResult<LogResult>> LogSessionAsync(Guid userId, Guid sessionId, ParsedLog log, CancellationToken ct)
+    private async Task<PlanResult<LogResult>> LogSessionUnderLockAsync(Guid userId, Guid sessionId, ParsedLog log, CancellationToken ct)
     {
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
@@ -2023,9 +2079,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var stored = await db.PlannedSessions.AsNoTracking().FirstAsync(s => s.Id == session.Id, ct);
             return await ReplayOrConflictAsync(stored, concurrent, log, ct);
         }
-        // The user's pace may have just become a persistent change: this is the write that keeps the frequency proposal in line with it.
-        await TryRefreshFrequencyProposalAsync(userId, ct);
-        return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, workout), report));
+        return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, workout, withheld: manual && !premium), report));
     }
 
     /// <summary>How the answers about each exercise are stored; the replay compares what was sent with this same text.</summary>
@@ -2045,7 +2099,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             .Select(a => new AppliedAdaptationView(a.Kind, a.ExerciseIds, a.SessionsChanged, a.Explanation)).ToList();
         var manual = await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.Id == session.PlanId && p.Origin == TrainingPlanOrigin.Manual, ct);
         var report = Localized(new AdaptationReport([], "none", "Este registro ya estaba guardado.", manual ? [] : applied, [], Manual: manual));
-        return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, existing), report, Replayed: true));
+        var withheld = await WithholdsAdviceAsync(session.PlanId, existing.UserId, ct);
+        return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, existing, withheld: withheld), report, Replayed: true));
     }
 
     /// <summary>True when the stored log holds exactly what the request describes (outcome, notes and every set).</summary>
@@ -2075,52 +2130,14 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     {
         await EnsureLoadModesAsync(ct);
         var facts = await FactsAsync(ct);
-        var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == plan.Id).ToDictionaryAsync(m => m.Id, ct);
-        var pastLogs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets)
-            .Where(l => l.PlanId == plan.Id && l.Id != workout.Id).OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt)
-            .Take(RecentLogsForHistory).ToListAsync(ct);
-        // The chronology of the evidence is when the workouts HAPPENED, not when they were registered.
-        var logs = pastLogs.Append(workout).OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt).ToList();
-        var evidenceNow = logs[^1].PerformedAt;
+        var evidence = await ReadEvidenceAsync(plan, workout, logged, ct);
+        var (mesocycles, logs, sessions, pain, exposures, recent, evidenceNow) =
+            (evidence.Mesocycles, evidence.Logs, evidence.Sessions, evidence.Pain, evidence.Exposures, evidence.Recent, evidence.At);
         // A late log (older than a workout already saved) enters the history but must not change the plan: the plan was
         // already adapted with newer data, and applying an older reading on top would contradict it.
         var isHead = workout.PerformedAt >= evidenceNow;
-        var sessionIds = logs.Select(l => l.PlannedSessionId).ToList();
-        var sessions = await db.PlannedSessions.AsNoTracking().Where(s => sessionIds.Contains(s.Id)).ToDictionaryAsync(s => s.Id, ct);
-        sessions[logged.Id] = logged;
-        var pain = await PainStateAsync(plan.UserId, ct);
 
-        var exposures = new List<ExerciseExposureRecord>();
-        var sessionRecords = new List<SessionRecord>();
-        var sessionRecordLogs = new List<Guid>();
-        foreach (var log in logs)
-        {
-            if (!sessions.TryGetValue(log.PlannedSessionId, out var session)) continue;
-            var exercises = PrescriptionJson.Read(session.PrescriptionJson);
-            var original = PrescriptionJson.OriginalSets(session.PrescriptionJson);
-            var eligible = !(mesocycles.TryGetValue(session.MesocycleId, out var meso) && meso.IsDeload)
-                           && !PrescriptionJson.IsAdaptationDeload(session.PrescriptionJson);
-            var answers = MuscleAnswers.Read(log.MuscleFeedbackJson);
-            foreach (var exercise in exercises)
-                exposures.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain));
-            sessionRecords.Add(SessionRecordOf(log, exercises, answers, pain));
-            sessionRecordLogs.Add(log.Id);
-        }
-
-        // Cooldowns run on the timeline of the evidence (EvidenceAt), so a late registration cannot start or skip one.
-        var recent = (await EngineVisible(db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == plan.Id)).ToListAsync(ct))
-            .Where(a => (a.EvidenceAt ?? a.AppliedAt) > evidenceNow.AddDays(-30))
-            .Where(a => !a.Kind.StartsWith(MuscleKindPrefix, StringComparison.Ordinal))
-            .Select(a => new TrainingAutoAdaptationRecord(KindOf(a.Kind), a.EvidenceAt ?? a.AppliedAt)).ToList();
-        // The engine writes nothing in a plan the user wrote, so no row records the pause of the progression its sessions called for:
-        // it is read from the sessions logged before this one (pure, nothing stored), and the load advice below still respects it.
-        if (plan.Origin == TrainingPlanOrigin.Manual)
-            recent.AddRange(AdaptationPlanner.ReadPauses(sessionRecords.Where((_, i) => sessionRecordLogs[i] != workout.Id).ToList())
-                .Where(p => p.AppliedAt > evidenceNow.AddDays(-30)));
-
-        var outcome = AdaptationPlanner.Evaluate(new AdaptationInput(
-            exposures, sessionRecords, prescribed.Select(e => e.ExerciseId).ToArray(), recent, evidenceNow,
-            IncreaseGuard.HeldExercises(logs.AsEnumerable().Reverse(), pain), pain.SessionOpen));
+        var outcome = Evaluate(evidence, prescribed.Select(e => e.ExerciseId).ToArray());
 
         // A plan the user wrote is never changed by the engine, whatever the subscription: its origin decides, not the plan the person has.
         // The reading above is pure and stays (it is the analysis the person is shown); nothing below it may write. Every automatic write of
@@ -2570,7 +2587,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             Tn(alternatives.Message)));
     }
 
-    public async Task<PlanResult<SessionView>> SwapExerciseAsync(
+    private async Task<PlanResult<SessionView>> SwapExerciseUnderLockAsync(
         Guid userId, Guid sessionId, string exerciseId, string replacementId, bool applyToRemainingBlock, CancellationToken ct)
     {
         var context = await SessionContextAsync(userId, sessionId, exerciseId, ct);
@@ -2624,7 +2641,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// Adds one exercise to a single pending session. It is part of that session only: it is logged, counts for the history, the
     /// progress and the load like any other, but it is never copied to other sessions or blocks.
     /// </summary>
-    public async Task<PlanResult<SessionView>> AddExerciseAsync(Guid userId, Guid sessionId, AddExerciseRequest request, CancellationToken ct)
+    private async Task<PlanResult<SessionView>> AddExerciseUnderLockAsync(Guid userId, Guid sessionId, AddExerciseRequest request, CancellationToken ct)
     {
         await UseUserClockAsync(userId, ct);
         var plan = await ActivePlanAsync(userId, ct);
@@ -2732,7 +2749,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return plan;
     }
 
-    private async Task<WeekView> BuildWeekAsync(TrainingPlan plan, PlanPosition position, CancellationToken ct)
+    private async Task<WeekView> BuildWeekAsync(TrainingPlan plan, PlanPosition position, CancellationToken ct, bool describe = true)
     {
         var slots = SlotsOf(plan);
         var slot = slots.First(s => s.Contains(position.Week));
@@ -2749,6 +2766,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 return new WeekView(plan.Id, position.Week, WeekStartOf(plan, position.Week), WeekEndOf(plan, position.Week),
                     "GenerationFailed", null, []);
         }
+
+        if (!describe)
+            return new WeekView(plan.Id, position.Week, WeekStartOf(plan, position.Week), WeekEndOf(plan, position.Week),
+                position.State.ToString(), null, [], locked);
 
         var sessions = await db.PlannedSessions.AsNoTracking()
             .Where(s => s.PlanId == plan.Id && s.WeekNumber == position.Week).OrderBy(s => s.SequenceIndex).ToListAsync(ct);
@@ -3500,26 +3521,28 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return SwapContinuity.Reference(last.GetValueOrDefault(LastKey.Of(original, exercise)), last.ContainsKey(LastKey.Of(exercise.ExerciseId, exercise)));
     }
 
-    private SessionView ToSessionView(PlannedSession session, WorkoutLog? log, SessionGuidance? guidance = null)
+    private SessionView ToSessionView(PlannedSession session, WorkoutLog? log, SessionGuidance? guidance = null, bool withheld = false)
     {
         var last = guidance?.Last;
-        // A session already done is shown as it was; one still to be done goes through the guards.
+        withheld |= guidance is not null && Withholds(session, guidance);
+        // A session already done keeps its prescription; one still to be done goes through the guards.
         var shown = PrescriptionJson.Read(session.PrescriptionJson).OrderBy(e => e.Order)
-            .Select(e => log is null && guidance is not null ? Guard(session, e, guidance)
-                : (Exercise: e, Last: last?.GetValueOrDefault(LastKey.Of(e.ExerciseId, e)), Held: false))
+            .Select(e => log is null && guidance is not null ? Guard(session, e, guidance) : Done(session, e, guidance))
             .ToList();
         return new(
         session.Id, session.WeekNumber, session.Date, session.Date?.DayOfWeek, TitleOf(session.Title), session.EstimatedDurationMinutes,
         session.Status.ToString(),
         shown.Select(x => { var e = x.Exercise; return new ExerciseView(
             e.ExerciseId, NameOf(e.ExerciseId, e.ExerciseNameSnapshot), e.Order, e.Sets, e.MinRepetitions, e.MaxRepetitions, e.TargetRepetitionsInReserve,
-            e.RestSeconds, e.ProgressionRule.ToString(), e.TargetLoadKg, Tn(e.LoadBasis), e.WarmupSets, Tn(e.WarmupNote),
+            e.RestSeconds, e.ProgressionRule.ToString(), e.TargetLoadKg, ShownBasis(e.LoadBasis, withheld), e.WarmupSets, Tn(e.WarmupNote),
             e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), e.SecondaryMuscleGroups.Select(m => m.ToString()).ToList(),
             PrescriptionJson.SwappedFrom(session.PrescriptionJson, e.ExerciseId),
             guidance?.ShowLast == true ? x.Last : null,
             PrescriptionJson.SupersetGroup(session.PrescriptionJson, e.ExerciseId),
             PrescriptionJson.IsExtra(session.PrescriptionJson, e.ExerciseId),
-            guidance?.ShowLast == true ? ReplacedReference(session, e, last) : null,
+            guidance?.ShowLast == true && ReplacedReference(session, e, last) is { } replaced
+                ? withheld ? Withheld(replaced) : replaced
+                : null,
             client.Techniques ? e.Technique : null,
             LoadModeOf(e.ExerciseId), x.Held); }).ToList(),
         log is null ? null : new LogView(
@@ -3534,7 +3557,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             : null,
         session.PrescriptionJson.Contains(UserAdjustments.FixedMark, StringComparison.Ordinal),
         session.Status == PlannedSessionStatus.Planned && shown.Count == 0,
-        guidance?.ManualPlans.Contains(session.PlanId) == true,
-        guidance is { Premium: false } && guidance.ManualPlans.Contains(session.PlanId));
+        withheld || guidance?.ManualPlans.Contains(session.PlanId) == true,
+        withheld);
     }
 }

@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Ingen sett gis tilbake fordi det finnes uavklart smerte.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Ingen sett legges til ut fra muskeltilbakemeldinger fordi det finnes uavklart smerte.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Det var smerte sist, og du har bekreftet at den er borte: den økten teller ikke for mer belastning. Registrer en vanlig økt først.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Volumet for {0} beholdes ({1} sett i uken): det finnes en smerte du ikke har bekreftet er borte, og det ekstra settet ville belaste den."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Volumet for {0} beholdes ({1} sett i uken): det finnes en smerte du ikke har bekreftet er borte, og det ekstra settet ville belaste den.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Høyere belastning foreslås ikke så lenge det er en pause eller et uavklart smertesignal.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Høyere belastning foreslås ikke: uten helsedataene dine kan man ikke vite om det gjorde vondt.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Anbefalingen har endret seg siden du så den. Ingenting ble endret.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "Anbefalinger kan bare godtas i planer du har laget selv.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "Belastningen må være mellom 0 og 1000 kg, med høyst to desimaler.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Foreløpig kan du ikke gå over siste belastning uten ubehag.",
+ "Esa ya es la carga de tu plan.": "Det er allerede belastningen i planen din.",
+ "Ese identificador de petición ya se usó para otra operación.": "Denne forespørsels-ID-en er allerede brukt til en annen handling.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Belastning du godtok ut fra en anbefaling fra TRAZO.",
+ "TRAZO propuso {0} kg.": "TRAZO foreslo {0} kg.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Du lagret {1} kg i {0} (før: {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Du lagret {1} kg i {0} (ingen belastning var satt før)."
 }

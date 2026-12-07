@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Trazo.Application.Planning;
 using Trazo.Domain.Planning;
 using Trazo.Training;
@@ -52,6 +53,8 @@ public sealed partial class TrainingPlanService
     /// <summary>What a row of the history says. <paramref name="summary"/> states the fact, with no advice.</summary>
     private string ExplanationOf(PlanAdaptation row, string summary, bool manual, bool premium)
     {
+        if (row.Kind == AcceptedLoadKind && (!manual || premium))
+            return string.Format(T("TRAZO propuso {0} kg."), Invariant((decimal?)Recommendation(row.ChangesJson)?["proposedKg"]));
         if (!manual || premium) return Tn(row.Explanation) ?? row.Explanation;
         if (row.Kind == ReviewKind)
         {
@@ -64,8 +67,19 @@ public sealed partial class TrainingPlanService
 
     private static readonly HashSet<string> EngineAdviceKinds = new(StringComparer.Ordinal)
     {
-        "reduction_sets", "muscle_reduce_set", "muscle_add_set", "restore_sets", "raise_reserve", "deload", "hold_progression", LoadUpdateKind, ReentryKind
+        "reduction_sets", "muscle_reduce_set", "muscle_add_set", "restore_sets", "raise_reserve", "deload", "hold_progression", LoadUpdateKind, ReentryKind, AcceptedLoadKind
     };
+
+    /// <summary>
+    /// Why a load is written. In a plan the user wrote a basis of the engine is advice (older plans have them), so without Premium only
+    /// the one of a load they accepted themselves is said.
+    /// </summary>
+    private string? ShownBasis(string? basis, bool withheld) => withheld && basis != AcceptedLoad.Basis ? null : Tn(basis);
+
+    /// <summary>Whether this account is given no advice about the sessions of that plan: a manual one without Premium.</summary>
+    private async Task<bool> WithholdsAdviceAsync(Guid planId, Guid userId, CancellationToken ct) =>
+        await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.Id == planId && p.Origin == TrainingPlanOrigin.Manual, ct)
+        && !await subscriptions.HasPremiumAsync(userId, ct);
 
     private AdjustmentView DescriptiveAdjustment(AdjustmentAdvice advice, int? days, int weeksBehind, int overdue)
     {

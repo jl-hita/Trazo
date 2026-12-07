@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "由于仍有未解决的疼痛，不恢复任何组数。",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "由于仍有未解决的疼痛，不会根据肌肉反馈增加组数。",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "上次训练时有疼痛，你已确认它消失：那次训练不能作为增加重量的依据。请先记录一次正常训练。",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "{0}的训练量保持不变（每周{1}组）：有一处疼痛你尚未确认消失，多加一组会让它承受负担。"
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "{0}的训练量保持不变（每周{1}组）：有一处疼痛你尚未确认消失，多加一组会让它承受负担。",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "暂停期间或疼痛信号未解除时，不会建议增加重量。",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "不建议增加重量：没有你的健康数据，无法得知是否出现过疼痛。",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "你查看之后该建议已发生变化。未做任何修改。",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "只有你自己创建的计划才能采纳建议。",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "重量须在 0 到 1000 公斤之间，最多两位小数。",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "目前不能超过上次无不适完成的重量。",
+ "Esa ya es la carga de tu plan.": "计划中已经是这个重量。",
+ "Ese identificador de petición ya se usó para otra operación.": "该请求标识已用于其他操作。",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "你根据 TRAZO 建议采纳的重量。",
+ "TRAZO propuso {0} kg.": "TRAZO 建议 {0} 公斤。",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "你为{0}保存了 {1} 公斤（之前：{2} 公斤）。",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "你为{0}保存了 {1} 公斤（之前未设定重量）。"
 }

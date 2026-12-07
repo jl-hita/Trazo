@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "解消されていない痛みがあるため、セットは戻しません。",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "解消されていない痛みがあるため、筋肉のフィードバックによるセット追加はしません。",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "前回は痛みがあり、解消したことを確認済みです。そのセッションは重量を上げる根拠にはなりません。まず通常のセッションを記録してください。",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "{0}のボリュームは変えません（週{1}セット）：解消を確認していない痛みがあり、追加の1セットが負担をかけるためです。"
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "{0}のボリュームは変えません（週{1}セット）：解消を確認していない痛みがあり、追加の1セットが負担をかけるためです。",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "休止中や痛みのサインが解消していない間は、重量アップは提案されません。",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "重量アップは提案されません。健康データがないと、痛みがあったかどうか分かりません。",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "このおすすめは表示した後に変わりました。何も変更されていません。",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "おすすめを適用できるのは、自分で作成したプランだけです。",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "重量は0～1000kgで、小数点以下は2桁までです。",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "今は、違和感なく挙げた直近の重量を超えられません。",
+ "Esa ya es la carga de tu plan.": "それはすでにプランの重量です。",
+ "Ese identificador de petición ya se usó para otra operación.": "このリクエストIDは別の操作で使用済みです。",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "TRAZOのおすすめをもとに適用した重量です。",
+ "TRAZO propuso {0} kg.": "TRAZOの提案は{0}kgでした。",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "{0}に{1}kgを保存しました（以前：{2}kg）。",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0}に{1}kgを保存しました（以前は重量の設定なし）。"
 }

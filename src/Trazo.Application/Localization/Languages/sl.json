@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Nobena serija se ne vrne, ker je bolečina še nerešena.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Na podlagi odzivov o mišicah se ne doda nobena serija, ker je bolečina še nerešena.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Zadnjič je bila prisotna bolečina in potrdil si, da je minila: ta vadba ne šteje za večjo obremenitev. Najprej zabeleži običajno vadbo.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Obseg za {0} ostane enak ({1} serij na teden): obstaja bolečina, za katero nisi potrdil, da je minila, in dodatna serija bi jo obremenila."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Obseg za {0} ostane enak ({1} serij na teden): obstaja bolečina, za katero nisi potrdil, da je minila, in dodatna serija bi jo obremenila.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Dokler traja premor ali nerazrešen znak bolečine, večja obremenitev ni predlagana.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Večja obremenitev ni predlagana: brez tvojih zdravstvenih podatkov ni mogoče vedeti, ali je bolelo.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "To priporočilo se je spremenilo, odkar si ga videl. Nič ni bilo spremenjeno.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "Priporočila je mogoče sprejeti samo v načrtih, ki si jih ustvaril sam.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "Obremenitev mora biti med 0 in 1000 kg, z največ dvema decimalkama.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Zaenkrat ni mogoče preseči zadnje obremenitve brez nelagodja.",
+ "Esa ya es la carga de tu plan.": "To je že obremenitev v tvojem načrtu.",
+ "Ese identificador de petición ya se usó para otra operación.": "Ta identifikator zahteve je bil že uporabljen za drugo dejanje.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Obremenitev, ki si jo sprejel po priporočilu TRAZO.",
+ "TRAZO propuso {0} kg.": "TRAZO je predlagal {0} kg.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Shranil si {1} kg pri vaji {0} (prej: {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Shranil si {1} kg pri vaji {0} (prej obremenitev ni bila določena)."
 }

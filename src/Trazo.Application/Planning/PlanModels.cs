@@ -146,7 +146,9 @@ public sealed record ExerciseRefView(string ExerciseId, string Name);
 /// </summary>
 public sealed record AdaptationHistoryView(
     int Reviews, int Changes, int SessionsAdjusted, bool Automatic, IReadOnlyList<AdaptationEntryView> Entries,
-    string Scope = "block", int PlanChanges = 0, bool HasEarlier = false);
+    string Scope = "block", int PlanChanges = 0, bool HasEarlier = false,
+    /// <summary>Load recommendations the user accepted: theirs, so they are in neither <c>Changes</c> nor <c>SessionsAdjusted</c>.</summary>
+    int AcceptedByUser = 0);
 
 /// <summary>One decision of longitudinal learning: how the weekly sets of a muscle changed for a block and why. Action is decrease, restore, hold or abstain.</summary>
 public sealed record VolumeDecisionView(

@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Žádná série se nevrací, protože bolest ještě není vyřešena.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Na základě zpětné vazby o svalech se žádná série nepřidává, protože bolest ještě není vyřešena.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Minule tu byla bolest a potvrdil(a) jsi, že odezněla: ten trénink se pro zvýšení zátěže nepočítá. Nejdřív zapiš normální trénink.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Objem pro {0} zůstává ({1} sérií týdně): je tu bolest, u které jsi nepotvrdil(a), že odezněla, a série navíc by ji zatížila."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Objem pro {0} zůstává ({1} sérií týdně): je tu bolest, u které jsi nepotvrdil(a), že odezněla, a série navíc by ji zatížila.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Dokud trvá pauza nebo nevyřešený signál bolesti, vyšší zátěž se nenavrhuje.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Vyšší zátěž se nenavrhuje: bez tvých zdravotních údajů nelze vědět, zda tě něco bolelo.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Toto doporučení se od chvíle, kdy jsi ho viděl, změnilo. Nic se neupravilo.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "Doporučení lze přijmout jen v plánech, které sis vytvořil sám.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "Zátěž musí být mezi 0 a 1000 kg, nejvýše na dvě desetinná místa.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Teď nelze překročit poslední zátěž bez obtíží.",
+ "Esa ya es la carga de tu plan.": "Tuto zátěž už v plánu máš.",
+ "Ese identificador de petición ya se usó para otra operación.": "Tento identifikátor požadavku už byl použit pro jinou operaci.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Zátěž, kterou jsi přijal na doporučení TRAZO.",
+ "TRAZO propuso {0} kg.": "TRAZO navrhlo {0} kg.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Uložil jsi {1} kg u cviku {0} (předtím: {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Uložil jsi {1} kg u cviku {0} (předtím nebyla zátěž nastavena)."
 }

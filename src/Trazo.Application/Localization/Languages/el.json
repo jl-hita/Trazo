@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Δεν επανέρχεται κανένα σετ επειδή υπάρχει πόνος που δεν έχει λυθεί.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "Δεν προστίθεται σετ από τα σχόλια για τους μύες επειδή υπάρχει πόνος που δεν έχει λυθεί.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "Την τελευταία φορά υπήρχε πόνος και επιβεβαίωσες ότι πέρασε: εκείνη η προπόνηση δεν μετράει για αύξηση φορτίου. Κατάγραψε πρώτα μια κανονική προπόνηση.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Ο όγκος για {0} μένει ίδιος ({1} σετ την εβδομάδα): υπάρχει πόνος που δεν έχεις επιβεβαιώσει ότι πέρασε και το επιπλέον σετ θα τον επιβάρυνε."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Ο όγκος για {0} μένει ίδιος ({1} σετ την εβδομάδα): υπάρχει πόνος που δεν έχεις επιβεβαιώσει ότι πέρασε και το επιπλέον σετ θα τον επιβάρυνε.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Δεν προτείνεται αύξηση του φορτίου όσο υπάρχει παύση ή ανεπίλυτη ένδειξη πόνου.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Δεν προτείνεται αύξηση του φορτίου: χωρίς τα δεδομένα υγείας σου δεν μπορεί να γίνει γνωστό αν υπήρξε πόνος.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Η σύσταση άλλαξε από τότε που την είδες. Δεν τροποποιήθηκε τίποτα.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "Συστάσεις γίνονται δεκτές μόνο σε πλάνα που δημιούργησες εσύ.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "Το φορτίο πρέπει να είναι από 0 έως 1000 kg, με έως δύο δεκαδικά.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Προς το παρόν δεν μπορείς να ξεπεράσεις το τελευταίο φορτίο χωρίς ενοχλήσεις.",
+ "Esa ya es la carga de tu plan.": "Αυτό είναι ήδη το φορτίο στο πλάνο σου.",
+ "Ese identificador de petición ya se usó para otra operación.": "Αυτό το αναγνωριστικό αιτήματος χρησιμοποιήθηκε ήδη για άλλη ενέργεια.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Φορτίο που αποδέχτηκες από σύσταση του TRAZO.",
+ "TRAZO propuso {0} kg.": "Το TRAZO πρότεινε {0} kg.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Αποθήκευσες {1} kg στο {0} (πριν: {2} kg).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Αποθήκευσες {1} kg στο {0} (πριν δεν είχε οριστεί φορτίο)."
 }

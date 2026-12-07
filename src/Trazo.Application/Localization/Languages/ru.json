@@ -706,5 +706,17 @@
  "No se recupera ninguna serie porque hay dolor sin resolver.": "Подход не возвращается, потому что боль не устранена.",
  "No se añade ninguna serie por feedback muscular porque hay dolor sin resolver.": "По отзывам о мышцах подход не добавляется, потому что боль не устранена.",
  "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.": "В прошлый раз была боль, и вы подтвердили, что она прошла: та тренировка не даёт повода увеличить вес. Сначала запишите обычную тренировку.",
- "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Объём для {0} не меняется ({1} подходов в неделю): есть боль, исчезновение которой вы не подтвердили, и лишний подход нагрузил бы это место."
+ "Se mantiene el volumen de {0} ({1} series semanales): hay un dolor que no has confirmado como resuelto y la serie de más lo cargaría.": "Объём для {0} не меняется ({1} подходов в неделю): есть боль, исчезновение которой вы не подтвердили, и лишний подход нагрузил бы это место.",
+ "No se propone subir la carga mientras haya una pausa o una señal de dolor sin resolver.": "Пока действует пауза или не снят сигнал о боли, увеличение веса не предлагается.",
+ "No se propone subir la carga: sin tus datos de salud no se puede saber si hubo dolor.": "Увеличение веса не предлагается: без данных о здоровье нельзя узнать, была ли боль.",
+ "Esta recomendación ha cambiado desde que la viste. No se ha modificado nada.": "Эта рекомендация изменилась с момента просмотра. Ничего не изменено.",
+ "Las recomendaciones que se aceptan son de los planes que has creado tú.": "Принимать рекомендации можно только в планах, которые вы составили сами.",
+ "La carga debe estar entre 0 y 1000 kg, con dos decimales como máximo.": "Вес должен быть от 0 до 1000 кг, не более двух знаков после запятой.",
+ "Ahora no se puede pedir más que la última vez sin molestias.": "Пока нельзя превышать последний вес, поднятый без дискомфорта.",
+ "Esa ya es la carga de tu plan.": "Этот вес уже указан в вашем плане.",
+ "Ese identificador de petición ya se usó para otra operación.": "Этот идентификатор запроса уже использован для другой операции.",
+ "Carga que aceptaste a partir de una recomendación de TRAZO.": "Вес, который вы приняли по рекомендации TRAZO.",
+ "TRAZO propuso {0} kg.": "TRAZO предложил {0} кг.",
+ "Guardaste {1} kg en {0} (antes: {2} kg).": "Вы сохранили {1} кг в упражнении «{0}» (было: {2} кг).",
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Вы сохранили {1} кг в упражнении «{0}» (раньше вес не был задан)."
 }
