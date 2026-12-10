@@ -33,7 +33,9 @@ public sealed class ClassicalPlanGoldenTests
     ];
 
     private static string WithoutStimulusField(string json) =>
-        System.Text.RegularExpressions.Regex.Replace(json, ",\"effectiveSecondaryMuscleGroups\":\\[[^\\]]*\\]", "");
+        System.Text.RegularExpressions.Regex.Replace(
+            System.Text.RegularExpressions.Regex.Replace(json, ",\"effectiveSecondaryMuscleGroups\":\\[[^\\]]*\\]", ""),
+            ",\"role\":\"[A-Za-z]+\"", "");
 
     private static IEnumerable<(string Name, string Text)> Cases()
     {

@@ -129,7 +129,7 @@ public static class TrainingProgramBalancer
 
     // The dose of the lift a strength session is built around is decided by the lift, never by these proportions.
     private static bool IsMainLift(TrainingExercisePrescription exercise, TrainingGoal goal) =>
-        goal == TrainingGoal.Strength && exercise.Order == 1;
+        goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise);
 
     private static TrainingSessionPrescription With(
         TrainingSessionPrescription session, TrainingExercisePrescription exercise, int sets)

@@ -60,7 +60,10 @@ public sealed record TrainingExercisePrescription(
     // How much a set counts for each muscle, as the catalog said when the exercise was prescribed. Null in older prescriptions, which
     // count 1 for the primary muscles and TrainingStimulus.Indirect for the effective secondary ones.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    IReadOnlyDictionary<TrainingMuscleGroup, decimal>? MuscleContributions = null);
+    IReadOnlyDictionary<TrainingMuscleGroup, decimal>? MuscleContributions = null,
+    // What the exercise is for in the session. Null (not written) in older prescriptions and in what the user wrote or added.
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    ExerciseRole? Role = null);
 
 /// <summary>Controlled vocabulary for reviewed exercise muscle metadata.</summary>
 public enum TrainingMuscleGroup
