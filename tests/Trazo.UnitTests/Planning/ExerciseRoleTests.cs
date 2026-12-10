@@ -68,6 +68,28 @@ public sealed class ExerciseRoleTests
                     Assert.True(e.RestSeconds <= 120, $"{e.ExerciseId} {e.RestSeconds}"));
     }
 
+    /// <summary>The shorter rest is written after the week has its sets: the freed time is not turned into more work.</summary>
+    [Fact]
+    public void TheShorterHypertrophyRestAddsNoWork()
+    {
+        foreach (var experience in Enum.GetValues<TrainingExperience>())
+            foreach (var days in new[] { 2, 3, 4 })
+                foreach (var minutes in new[] { 40, 60, 90 })
+                {
+                    var profile = PlanTestCatalog.Profile(TrainingGoal.Hypertrophy, experience, days, [], null, null, 12, minutes, TrainingProgramSplit.Automatic);
+                    var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
+                    var now = MesocycleGenerator.Generate(profile, 7, slot, Catalog).Sessions;
+                    var before = MesocycleGenerator.Generate(profile, 7, slot, Catalog, rulesBeforeRoles: true).Sessions;
+                    Assert.Equal(before.Count, now.Count);
+                    foreach (var (old, current) in before.Zip(now))
+                    {
+                        Assert.Equal(Exercises(old).Select(e => (e.ExerciseId, e.Sets, Math.Min(e.RestSeconds, 120))),
+                            Exercises(current).Select(e => (e.ExerciseId, e.Sets, e.RestSeconds)));
+                        Assert.True(current.EstimatedDurationMinutes <= old.EstimatedDurationMinutes);
+                    }
+                }
+    }
+
     [Fact]
     public void TheRampIsOfTheLeadLift_AndWhatSaysNoRoleIsReadAsBefore()
     {
@@ -137,26 +159,15 @@ public sealed class ExerciseRoleTests
             PrescriptionJson.Read(PrescriptionJson.Serialize(PrescriptionJson.Read(stored))).Select(e => e.Role));
     }
 
-    /// <summary>The table states what the equipment already said for the seed catalog: adding it changed no aptitude.</summary>
+    /// <summary>Unless the exercise states its own, what its equipment allows; never the selection score nor which exercise it is.</summary>
     [Fact]
-    public void TheAptitudeTableAgreesWithTheEquipmentOfTheSeedCatalog()
-    {
-        foreach (var candidate in Catalog)
-        {
-            var byEquipment = StrengthAptitudes.Of(candidate with { ExerciseId = "own-" + candidate.ExerciseId });
-            Assert.True(byEquipment == StrengthAptitudes.Of(candidate), candidate.ExerciseId);
-        }
-    }
-
-    [Fact]
-    public void AptitudeIsApartFromTheSelectionScore_AndFollowsTheImplementDescribed()
+    public void AptitudeIsApartFromTheSelectionScore_AndFollowsTheEquipmentUnlessStated()
     {
         var bench = Catalog.Single(c => c.ExerciseId == "bench-press");
         Assert.Equal(StrengthAptitude.High, StrengthAptitudes.Of(bench with { SelectionPriority = 0 }));
         Assert.Equal(StrengthAptitude.High, StrengthAptitudes.Of(bench with { SelectionPriority = 100 }));
-        // Another implement under the same id is another exercise to the table.
+        Assert.Equal(StrengthAptitude.High, StrengthAptitudes.Of(bench with { ExerciseId = "own-lift" }));
         Assert.Equal(StrengthAptitude.Moderate, StrengthAptitudes.Of(bench with { RequiredEquipment = ["cable"] }));
-        // What the catalog states wins.
         Assert.Equal(StrengthAptitude.None, StrengthAptitudes.Of(bench with { StrengthAptitude = StrengthAptitude.None }));
     }
 }

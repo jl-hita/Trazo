@@ -230,7 +230,8 @@ public static class TrainingProgramGenerator
                 var (sets, minReps, maxReps, rir, rest, progression) = PrescriptionFor(
                     request.Goal, request.Experience, pattern, role,
                     highAptitude: StrengthAptitudes.IsHigh(candidate),
-                    opensWithHeavyLift: request.RulesBeforeRoles && isFirstExercise && TrainingExerciseSelection.IsHeavy(candidate));
+                    opensWithHeavyLift: isFirstExercise && TrainingExerciseSelection.IsHeavy(candidate),
+                    rulesBeforeRoles: request.RulesBeforeRoles);
                 (minReps, maxReps) = RepetitionsFor(request.Goal, request.Experience, candidate, minReps, maxReps);
                 prescriptions.Add(new TrainingExercisePrescription(
                     candidate.ExerciseId,
@@ -327,6 +328,9 @@ public static class TrainingProgramGenerator
             : request.Goal is TrainingGoal.Hypertrophy or TrainingGoal.Strength
                 ? ApplyHypertrophyRamp(sessionsWithWarmups, request, catalog)
                 : ApplyIntraBlockProgression(sessionsWithWarmups, request.DurationWeeks, request.ContinuesPreviousBlock);
+        // Everything above (volume, accessories, balance, peak week) planned with the longer rest; the shorter one is written now.
+        if (request.Goal == TrainingGoal.Hypertrophy && !request.RulesBeforeRoles)
+            prescribedSessions = WriteHypertrophyRest(prescribedSessions);
         // A dense session says how long it really is after the ramp or the deload changed its sets.
         if (request.Density is not null)
             prescribedSessions = prescribedSessions.Select(session => session with
@@ -379,6 +383,30 @@ public static class TrainingProgramGenerator
     /// per-exercise limit or the session duration. It is never a deload. A block that continues a previous one has no easier start:
     /// no extra reserve and no set trimming. A beginner coming back from a deload or a preparation starts at the usual reserve.
     /// </summary>
+    /// <summary>The longest rest a generated hypertrophy session writes (provisional value, B1-2).</summary>
+    public const int HypertrophyCompoundRestSeconds = 120;
+
+    /// <summary>
+    /// Every compound of a hypertrophy session rests the same, whatever its place. It is applied once the week has its sets: the time
+    /// it frees makes the session shorter and is not turned into more work. Doing it earlier made sessions that fitted run over,
+    /// because the time the person is told also counts approach sets and one-sided work, which the allocation does not.
+    /// </summary>
+    private static IReadOnlyList<TrainingSessionPrescription> WriteHypertrophyRest(
+        IReadOnlyList<TrainingSessionPrescription> sessions) =>
+        sessions.Select(session =>
+        {
+            if (session.Exercises.All(e => e.RestSeconds <= HypertrophyCompoundRestSeconds)) return session;
+            var rested = session with
+            {
+                Exercises = session.Exercises
+                    .Select(e => e with { RestSeconds = Math.Min(e.RestSeconds, HypertrophyCompoundRestSeconds) }).ToArray()
+            };
+            return rested with
+            {
+                EstimatedDurationMinutes = (int)Math.Ceiling(TrainingProgramVolumeAllocator.EstimateDurationSeconds(rested) / 60m)
+            };
+        }).ToArray();
+
     private static IReadOnlyList<TrainingSessionPrescription> ApplyHypertrophyRamp(
         IReadOnlyList<TrainingSessionPrescription> sessions,
         TrainingProgramGenerationRequest request,
@@ -1410,7 +1438,7 @@ public static class TrainingProgramGenerator
     /// </summary>
     private static (int Sets, int MinReps, int MaxReps, decimal Rir, int RestSeconds, TrainingProgressionRule Progression)
         PrescriptionFor(TrainingGoal goal, TrainingExperience experience, TrainingMovementPattern pattern, ExerciseRole role,
-            bool highAptitude = false, bool opensWithHeavyLift = false, bool isSmallIsolation = false)
+            bool highAptitude = false, bool opensWithHeavyLift = false, bool isSmallIsolation = false, bool rulesBeforeRoles = false)
     {
         var beginner = experience == TrainingExperience.Beginner;
         // Single-leg work, accessories and core start at two sets: a lone set of lunges or leg extensions is not a
@@ -1434,10 +1462,11 @@ public static class TrainingProgramGenerator
                 ? (3, 4, 6, 3m, 180, TrainingProgressionRule.DoubleProgression)
                 : (3, 3, 6, 2m, 240, TrainingProgressionRule.DoubleProgression);
         }
-        // Only under the rules before roles (a block that had already started under them): the first heavy lift of an experienced
-        // hypertrophy session rested longer. Since 0.32.0 every compound rests the same, whatever its place (provisional value).
+        // The first heavy lift of an experienced hypertrophy session is given more rest while the week is planned. Since 0.32.0 it is
+        // not what is written (see WriteHypertrophyRest); under the rules before roles it is. Its repetitions come from the catalog;
+        // the range written here only stands for exercises without one.
         if (goal == TrainingGoal.Hypertrophy && opensWithHeavyLift && !beginner)
-            return (2, 6, 10, 2m, 150, TrainingProgressionRule.DoubleProgression);
+            return (2, rulesBeforeRoles ? 6 : 8, rulesBeforeRoles ? 10 : 12, 2m, 150, TrainingProgressionRule.DoubleProgression);
         // Give the main bilateral compound patterns a two-set starting dose. The allocator
         // preserves this baseline and adds volume only where the weekly targets and time allow.
         var baseline = goal switch

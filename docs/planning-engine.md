@@ -554,11 +554,18 @@ Every exercise of a generated session stores its `role`: `PrimaryLift` (the lift
 the position: reordering a session changes neither the role nor the dose. The approach ramp of heavy work belongs to the primary lift.
 Absent in sessions stored before, in the user's own plans and in exercises the user adds; those keep being read by their dose.
 
-Whether an exercise suits leading a strength session (`StrengthAptitudes`) is stated apart from the selection score. The values are
-**provisional**: they reproduce the earlier equipment rule (a barbell or a machine) and await professional review.
+Whether an exercise suits leading a strength session (`StrengthAptitudes`) is a concept of its own, apart from the role and from the
+selection score. **It is only partly resolved (F2-02):** unless an exercise states its own aptitude, and none does yet, it follows the
+equipment (a barbell or a machine is high), so the inverted rows are still high because their bar counts as a barbell. Values per
+exercise belong to the catalog metadata, with their validation criteria and migration, as a separate change.
 
 Hypertrophy compounds rest 120 s wherever they are in the session (provisional); before, the first heavy one of an experienced user
-rested 150 s. A block generated before 0.32.0 keeps the earlier rules, without roles, when its sessions are generated again because the
+rested 150 s. The week is still planned with those 150 s and the 120 s are written once it has its sets: sets, accessories and weekly
+volume are the same as before and the session is shorter. Turning the freed time into sets made sessions that fitted run over, because
+the duration the person is told also counts approach sets and one-sided work, which the allocation does not. Revisit it when the
+allocation uses that duration (phase 5). A technique or a superset, decided later on the written rests, may still use the time.
+
+A block generated before 0.32.0 keeps the earlier rules, without roles, when its sessions are generated again because the
 training days change. Replacing an exercise does not yet give it a prescription or a role of its own: it keeps those of the one replaced.
 
 ## Intensification blocks
