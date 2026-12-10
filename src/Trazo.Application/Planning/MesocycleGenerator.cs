@@ -88,6 +88,7 @@ public static class MesocycleGenerator
             ReturnsFromLighterBlock: !continuesPreviousBlock && slot.Sequence > 1,
             SelectionSeed: seed,
             RulesBeforeRoles: rulesBeforeRoles,
+            CallerWritesRest: true,
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
             MinimumSessionDurationMinutes: profile.MinimumSessionMinutes,
             // Only the program of the plan makes it dense; the caller only says what pain holds back.
@@ -129,6 +130,9 @@ public static class MesocycleGenerator
                 foreach (var (x, changed) in group.Zip(week)) planned[x.index] = changed;
             }
         }
+        // Phases, techniques and supersets are decided: from here on the hypertrophy rest is the written one. PlanningMinutes keeps the
+        // estimate they were decided with. A dense program promises to use its few minutes, so its rests stay as planned.
+        if (profile.Goal == TrainingGoal.Hypertrophy && !profile.Dense && !rulesBeforeRoles) planned = planned.Select(WithWrittenRest).ToArray();
         var facts = ExerciseFacts.From(catalog);
         var generated = phased.Select((session, index) =>
         {
@@ -147,6 +151,15 @@ public static class MesocycleGenerator
             .ToArray();
         return new(sessions, [], result.Prescription.QualityReport, result.Prescription.EngineVersion);
     }
+
+    private static TechniqueSession WithWrittenRest(TechniqueSession session) => session with
+    {
+        Exercises = session.Exercises.Select(e => e with { RestSeconds = TrainingProgramGenerator.WrittenHypertrophyRest(e.RestSeconds) }).ToArray(),
+        Supersets = session.Supersets.Select(s => s with
+        {
+            RestAfterRoundSeconds = TrainingProgramGenerator.WrittenHypertrophyRest(s.RestAfterRoundSeconds)
+        }).ToArray()
+    };
 
     /// <summary>The session with the supersets the engine decided, if any, lettered in session order.</summary>
     private static TechniqueSession Planned(TrainingSessionPrescription session)

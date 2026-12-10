@@ -328,14 +328,18 @@ public static class TrainingProgramGenerator
             : request.Goal is TrainingGoal.Hypertrophy or TrainingGoal.Strength
                 ? ApplyHypertrophyRamp(sessionsWithWarmups, request, catalog)
                 : ApplyIntraBlockProgression(sessionsWithWarmups, request.DurationWeeks, request.ContinuesPreviousBlock);
-        // Everything above (volume, accessories, balance, peak week) planned with the longer rest; the shorter one is written now.
-        if (request.Goal == TrainingGoal.Hypertrophy && !request.RulesBeforeRoles)
-            prescribedSessions = WriteHypertrophyRest(prescribedSessions);
         // A dense session says how long it really is after the ramp or the deload changed its sets.
         if (request.Density is not null)
             prescribedSessions = prescribedSessions.Select(session => session with
             {
                 EstimatedDurationMinutes = (int)Math.Ceiling(TrainingProgramVolumeAllocator.EstimateDurationSeconds(session) / 60m)
+            }).ToArray();
+        // Everything above (volume, accessories, balance, peak week, duration) planned with the longer rest of the first heavy lift; the
+        // shorter one is written now, unless the caller still has decisions to take and writes it itself.
+        if (request.Goal == TrainingGoal.Hypertrophy && request.Density is null && !request.RulesBeforeRoles && !request.CallerWritesRest)
+            prescribedSessions = prescribedSessions.Select(session => session with
+            {
+                Exercises = session.Exercises.Select(e => e with { RestSeconds = WrittenHypertrophyRest(e.RestSeconds) }).ToArray()
             }).ToArray();
         var plan = new TrainingProgramPrescription(
             EngineVersion,
@@ -383,29 +387,22 @@ public static class TrainingProgramGenerator
     /// per-exercise limit or the session duration. It is never a deload. A block that continues a previous one has no easier start:
     /// no extra reserve and no set trimming. A beginner coming back from a deload or a preparation starts at the usual reserve.
     /// </summary>
-    /// <summary>The longest rest a generated hypertrophy session writes (provisional value, B1-2).</summary>
+    /// <summary>The rest a hypertrophy compound is written with (provisional value, B1-2).</summary>
     public const int HypertrophyCompoundRestSeconds = 120;
 
+    // The rest the first heavy lift of an experienced hypertrophy session is planned with, and was written with before 0.32.0.
+    private const int HypertrophyOpenerPlanningRestSeconds = 150;
+
     /// <summary>
-    /// Every compound of a hypertrophy session rests the same, whatever its place. It is applied once the week has its sets: the time
-    /// it frees makes the session shorter and is not turned into more work. Doing it earlier made sessions that fitted run over,
-    /// because the time the person is told also counts approach sets and one-sided work, which the allocation does not.
+    /// What is written for a rest planned in a hypertrophy session: every compound rests the same, whatever its place. It is applied
+    /// once nothing else is decided, so the freed time makes the session shorter and is not turned into more work (doing it earlier
+    /// made sessions that fitted run over, because the time the person is told also counts approach sets and one-sided work). Only
+    /// the first heavy lift, or a superset it is part of, plans longer; what a phase adds on top of that is kept.
     /// </summary>
-    private static IReadOnlyList<TrainingSessionPrescription> WriteHypertrophyRest(
-        IReadOnlyList<TrainingSessionPrescription> sessions) =>
-        sessions.Select(session =>
-        {
-            if (session.Exercises.All(e => e.RestSeconds <= HypertrophyCompoundRestSeconds)) return session;
-            var rested = session with
-            {
-                Exercises = session.Exercises
-                    .Select(e => e with { RestSeconds = Math.Min(e.RestSeconds, HypertrophyCompoundRestSeconds) }).ToArray()
-            };
-            return rested with
-            {
-                EstimatedDurationMinutes = (int)Math.Ceiling(TrainingProgramVolumeAllocator.EstimateDurationSeconds(rested) / 60m)
-            };
-        }).ToArray();
+    public static int WrittenHypertrophyRest(int plannedSeconds) =>
+        plannedSeconds > HypertrophyCompoundRestSeconds
+            ? plannedSeconds - (HypertrophyOpenerPlanningRestSeconds - HypertrophyCompoundRestSeconds)
+            : plannedSeconds;
 
     private static IReadOnlyList<TrainingSessionPrescription> ApplyHypertrophyRamp(
         IReadOnlyList<TrainingSessionPrescription> sessions,
@@ -1463,10 +1460,10 @@ public static class TrainingProgramGenerator
                 : (3, 3, 6, 2m, 240, TrainingProgressionRule.DoubleProgression);
         }
         // The first heavy lift of an experienced hypertrophy session is given more rest while the week is planned. Since 0.32.0 it is
-        // not what is written (see WriteHypertrophyRest); under the rules before roles it is. Its repetitions come from the catalog;
+        // not what is written (see WrittenHypertrophyRest); under the rules before roles it is. Its repetitions come from the catalog;
         // the range written here only stands for exercises without one.
         if (goal == TrainingGoal.Hypertrophy && opensWithHeavyLift && !beginner)
-            return (2, rulesBeforeRoles ? 6 : 8, rulesBeforeRoles ? 10 : 12, 2m, 150, TrainingProgressionRule.DoubleProgression);
+            return (2, rulesBeforeRoles ? 6 : 8, rulesBeforeRoles ? 10 : 12, 2m, HypertrophyOpenerPlanningRestSeconds, TrainingProgressionRule.DoubleProgression);
         // Give the main bilateral compound patterns a two-set starting dose. The allocator
         // preserves this baseline and adds volume only where the weekly targets and time allow.
         var baseline = goal switch
@@ -1515,6 +1512,7 @@ public sealed record TrainingProgramGenerationRequest(
     int SelectionSeed = 0,
     // Generates as engine 0.31.0 did, without roles: for a block that had already started under it when its training days change.
     bool RulesBeforeRoles = false,
+    bool CallerWritesRest = false,
     // A sequence (asynchronous) plan: the sessions follow one continuous rotation instead of the training days of a week, and
     // TrainingDays is ignored. Null for a calendar plan.
     TrainingSessionSequence? Sequence = null,

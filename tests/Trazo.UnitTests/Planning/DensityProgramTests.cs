@@ -290,6 +290,27 @@ public sealed class DensityProgramTests
         });
     }
 
+    /// <summary>The shorter hypertrophy rest does not apply to a dense program: it is generated as before, apart from the role.</summary>
+    [Fact]
+    public void ADensePlanKeepsItsRests()
+    {
+        foreach (var equipment in Gyms)
+            foreach (var minutes in new[] { 30, 35 })
+            {
+                GeneratedSession[] Generate(bool before) => MesocycleGenerator.Generate(
+                    Profile(equipment, minutes), 1, Block, Catalog, techniques: TechniqueAllowance.NoPain, rulesBeforeRoles: before).Sessions.ToArray();
+                var now = Generate(false);
+                var earlier = Generate(true);
+                Assert.Equal(earlier.Length, now.Length);
+                foreach (var (old, current) in earlier.Zip(now))
+                {
+                    Assert.Equal(PrescriptionJson.Read(old.PrescriptionJson).Select(e => (e.ExerciseId, e.Sets, e.RestSeconds, e.Technique?.Type)),
+                        PrescriptionJson.Read(current.PrescriptionJson).Select(e => (e.ExerciseId, e.Sets, e.RestSeconds, e.Technique?.Type)));
+                    Assert.Equal((old.PlanningMinutes, old.EstimatedDurationMinutes), (current.PlanningMinutes, current.EstimatedDurationMinutes));
+                }
+            }
+    }
+
     [Fact]
     public void SessionsUseTheirThirtyToThirtyFiveMinutes()
     {

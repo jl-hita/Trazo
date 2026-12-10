@@ -563,7 +563,9 @@ Hypertrophy compounds rest 120 s wherever they are in the session (provisional);
 rested 150 s. The week is still planned with those 150 s and the 120 s are written once it has its sets: sets, accessories and weekly
 volume are the same as before and the session is shorter. Turning the freed time into sets made sessions that fitted run over, because
 the duration the person is told also counts approach sets and one-sided work, which the allocation does not. Revisit it when the
-allocation uses that duration (phase 5). A technique or a superset, decided later on the written rests, may still use the time.
+allocation uses that duration (phase 5). Techniques and supersets are also decided with the 150 s, so the time is not used by them
+either. `PlanningMinutes` is therefore the estimate the plan was decided with and can be a little longer than the written routine.
+Dense programs are not changed: they promise to use their 30-35 minutes, and shorter rests would break that or add sets.
 
 A block generated before 0.32.0 keeps the earlier rules, without roles, when its sessions are generated again because the
 training days change. Replacing an exercise does not yet give it a prescription or a role of its own: it keeps those of the one replaced.

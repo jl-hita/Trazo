@@ -68,23 +68,27 @@ public sealed class ExerciseRoleTests
                     Assert.True(e.RestSeconds <= 120, $"{e.ExerciseId} {e.RestSeconds}"));
     }
 
-    /// <summary>The shorter rest is written after the week has its sets: the freed time is not turned into more work.</summary>
+    /// <summary>The shorter rest is written once everything is decided: the freed time is not turned into more work.</summary>
     [Fact]
     public void TheShorterHypertrophyRestAddsNoWork()
     {
         foreach (var experience in Enum.GetValues<TrainingExperience>())
             foreach (var days in new[] { 2, 3, 4 })
-                foreach (var minutes in new[] { 40, 60, 90 })
+                foreach (var minutes in new[] { 30, 40, 60, 90 })
                 {
                     var profile = PlanTestCatalog.Profile(TrainingGoal.Hypertrophy, experience, days, [], null, null, 12, minutes, TrainingProgramSplit.Automatic);
                     var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
-                    var now = MesocycleGenerator.Generate(profile, 7, slot, Catalog).Sessions;
-                    var before = MesocycleGenerator.Generate(profile, 7, slot, Catalog, rulesBeforeRoles: true).Sessions;
-                    Assert.Equal(before.Count, now.Count);
-                    foreach (var (old, current) in before.Zip(now))
+                    GeneratedSession[] Generate(bool before) => MesocycleGenerator.Generate(
+                        profile, 7, slot, Catalog, techniques: TechniqueAllowance.NoPain, rulesBeforeRoles: before).Sessions.ToArray();
+                    var now = Generate(false);
+                    var earlier = Generate(true);
+                    Assert.Equal(earlier.Length, now.Length);
+                    foreach (var (old, current) in earlier.Zip(now))
                     {
-                        Assert.Equal(Exercises(old).Select(e => (e.ExerciseId, e.Sets, Math.Min(e.RestSeconds, 120))),
-                            Exercises(current).Select(e => (e.ExerciseId, e.Sets, e.RestSeconds)));
+                        Assert.Equal(
+                            Exercises(old).Select(e => (e.ExerciseId, e.Sets, e.Technique?.Type, TrainingProgramGenerator.WrittenHypertrophyRest(e.RestSeconds))),
+                            Exercises(current).Select(e => (e.ExerciseId, e.Sets, e.Technique?.Type, e.RestSeconds)));
+                        Assert.Equal(old.PlanningMinutes, current.PlanningMinutes);
                         Assert.True(current.EstimatedDurationMinutes <= old.EstimatedDurationMinutes);
                     }
                 }
