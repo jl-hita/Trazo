@@ -547,6 +547,20 @@ schema 2) what the last training block would hand on: per muscle, the net sets t
 most two, zero when performance fell in two or more weeks or pain was recorded. **Nothing reads it to build a plan.** It travels with
 the engine data export.
 
+## Exercise roles (engine 0.32.0)
+
+Every exercise of a generated session stores its `role`: `PrimaryLift` (the lift a strength session is built around, at most one),
+`StrengthDevelopment`, `MuscleDevelopment` or `Complementary`. It is decided when the session is filled and never worked out again from
+the position: reordering a session changes neither the role nor the dose. The approach ramp of heavy work belongs to the primary lift.
+Absent in sessions stored before, in the user's own plans and in exercises the user adds; those keep being read by their dose.
+
+Whether an exercise suits leading a strength session (`StrengthAptitudes`) is stated apart from the selection score. The values are
+**provisional**: they reproduce the earlier equipment rule (a barbell or a machine) and await professional review.
+
+Hypertrophy compounds rest 120 s wherever they are in the session (provisional); before, the first heavy one of an experienced user
+rested 150 s. A block generated before 0.32.0 keeps the earlier rules, without roles, when its sessions are generated again because the
+training days change. Replacing an exercise does not yet give it a prescription or a role of its own: it keeps those of the one replaced.
+
 ## Intensification blocks
 
 For a block whose phase is `intensification` (only strength plans of non-beginners get one, in the second half), `IntensificationPhase` (Application layer, not the

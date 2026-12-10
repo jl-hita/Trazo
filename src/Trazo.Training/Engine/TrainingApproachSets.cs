@@ -4,7 +4,8 @@ namespace Trazo.Training;
 /// What the approach-set rule needs to know of one exercise of a session, in the order it is done. <paramref name="Demanding"/> is
 /// true for a lift that asks for approach sets even when its muscles are already warm (see <see cref="TrainingApproachSets.IsDemanding"/>).
 /// </summary>
-public sealed record ApproachSetInput(IReadOnlyList<string> PrimaryMuscles, int MaxRepetitions, int RestSeconds, bool Demanding = false);
+public sealed record ApproachSetInput(
+    IReadOnlyList<string> PrimaryMuscles, int MaxRepetitions, int RestSeconds, bool Demanding = false, ExerciseRole? Role = null);
 
 /// <summary>The approach sets one exercise gets and what they say.</summary>
 public sealed record ApproachSetPrescription(int Sets, string Note);
@@ -45,7 +46,7 @@ public static class TrainingApproachSets
             var cold = exercise.PrimaryMuscles.Where(name => !warmed.Contains(name)).ToArray();
             warmed.UnionWith(exercise.PrimaryMuscles);
             if (coreOnly) continue;
-            if (TrainingWarmupRamp.Applies(exercise.MaxRepetitions, exercise.RestSeconds))
+            if (TrainingWarmupRamp.Applies(exercise.MaxRepetitions, exercise.RestSeconds, exercise.Role))
             {
                 isFirst = false;
                 var (rampSets, rampNote) = TrainingWarmupRamp.For(exercise.RestSeconds);

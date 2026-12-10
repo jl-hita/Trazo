@@ -21,7 +21,7 @@ public static class FinalTaper
         exercises.Select(e =>
         {
             var half = (e.Sets + 1) / 2;
-            var minimum = TrainingWarmupRamp.Applies(e.MaxRepetitions, e.RestSeconds) ? MainLiftMinimumSets : 1;
+            var minimum = TrainingWarmupRamp.Applies(e.MaxRepetitions, e.RestSeconds, e.Role) ? MainLiftMinimumSets : 1;
             return e with { Sets = Math.Min(e.Sets, Math.Max(minimum, half)) };
         }).ToList();
 }

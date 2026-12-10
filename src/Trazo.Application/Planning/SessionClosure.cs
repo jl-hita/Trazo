@@ -70,7 +70,7 @@ public static class SessionClosure
         IReadOnlyList<TrainingSupersetPrescription> supersets, IReadOnlySet<string>? unilateral)
     {
         var seconds = GeneratedSeconds(exercises, groups, supersets);
-        seconds -= exercises.Sum(e => TrainingWarmupRamp.ExtraSeconds(e.MaxRepetitions, e.RestSeconds));
+        seconds -= exercises.Sum(e => TrainingWarmupRamp.ExtraSeconds(e.MaxRepetitions, e.RestSeconds, e.Role));
         seconds += Math.Max(0, exercises.Sum(e => e.WarmupSets ?? 0) - TrainingWarmupRamp.AllowedSets) * TrainingWarmupRamp.SecondsPerExtraSet;
         if (unilateral is not null)
             seconds += exercises.Where(e => unilateral.Contains(e.ExerciseId))

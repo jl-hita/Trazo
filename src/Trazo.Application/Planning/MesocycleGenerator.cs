@@ -59,7 +59,8 @@ public static class MesocycleGenerator
         int rotationPosition = 0,
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? learnedTargets = null,
         TechniqueAllowance? techniques = null,
-        TrainingDensityRequest? density = null)
+        TrainingDensityRequest? density = null,
+        bool rulesBeforeRoles = false)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -86,6 +87,7 @@ public static class MesocycleGenerator
             ContinuesPreviousBlock: continuesPreviousBlock,
             ReturnsFromLighterBlock: !continuesPreviousBlock && slot.Sequence > 1,
             SelectionSeed: seed,
+            RulesBeforeRoles: rulesBeforeRoles,
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
             MinimumSessionDurationMinutes: profile.MinimumSessionMinutes,
             // Only the program of the plan makes it dense; the caller only says what pain holds back.

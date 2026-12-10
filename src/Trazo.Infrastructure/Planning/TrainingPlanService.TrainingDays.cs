@@ -106,8 +106,10 @@ public sealed partial class TrainingPlanService
             var current = ProfileOf(plan);
             var proposed = current with { TrainingDays = change.Days, Split = change.Split, SessionsPerPeriod = change.Days.Count };
             var previousIds = await LastBlockExerciseIdsAsync(plan, ct);
-            var generated = MesocycleGenerator.Generate(proposed, plan.Seed, slot, candidates, previousIds);
-            comparison = generated.Succeeded ? FrequencyReorganizer.Preview(current, proposed, plan.Seed, slot, candidates, previousIds) : null;
+            // A block already generated is shown with the rules it will be generated again with.
+            var before = plan.Mesocycles.FirstOrDefault(m => m.Sequence == slot.Sequence) is { } shown && ExerciseRoles.Predates(shown.EngineVersion);
+            var generated = MesocycleGenerator.Generate(proposed, plan.Seed, slot, candidates, previousIds, rulesBeforeRoles: before);
+            comparison = generated.Succeeded ? FrequencyReorganizer.Preview(current, proposed, plan.Seed, slot, candidates, previousIds, before) : null;
             if (comparison is null)
                 return PlanResult<TrainingDaysPreview>.Fail(PlanFailure.GenerationFailed, DaysFailedMessage,
                     new Dictionary<string, string[]> { ["plan"] = generated.Errors.ToArray() });
@@ -182,7 +184,7 @@ public sealed partial class TrainingPlanService
             var previousIds = source.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson).Select(e => e.ExerciseId)).Distinct().ToArray();
             // Only the first block learns: two would add the same observations twice in one save.
             var build = await BuildBlockAsync(plan, slot, candidates, previousIds.Length > 0 ? previousIds : null,
-                ContinuesFrom(previous, slot), index - 1, learn, ct);
+                ContinuesFrom(previous, slot), index - 1, learn, ct, rulesBeforeRoles: ExerciseRoles.Predates(block.EngineVersion));
             learn = false;
             if (!build.Generation.Succeeded) return Discard(build.Generation.Errors);
 
@@ -192,7 +194,8 @@ public sealed partial class TrainingPlanService
             foreach (var session in created) session.SequenceIndex = index++;
             db.PlannedSessions.AddRange(created);
             db.LongitudinalDecisions.AddRange(build.Decisions);
-            block.RegenerationsJson = AppendRegeneration(block.RegenerationsJson, Math.Max(change.FromWeek, block.StartWeek), build.Trace!);
+            block.RegenerationsJson = AppendRegeneration(
+                block.RegenerationsJson, Math.Max(change.FromWeek, block.StartWeek), build.Trace!, ExerciseRoles.Predates(block.EngineVersion));
             await ApplyAdjustmentsAsync(plan, block, created, candidates, now, ct);
             added.AddRange(created);
         }
@@ -232,15 +235,18 @@ public sealed partial class TrainingPlanService
         }
     }
 
-    private static string AppendRegeneration(string? stored, int fromWeek, GenerationTrace trace)
+    private static string AppendRegeneration(string? stored, int fromWeek, GenerationTrace trace, bool rulesBeforeRoles)
     {
         var list = stored is null ? new JsonArray() : JsonNode.Parse(stored)!.AsArray();
-        list.Add(new JsonObject
+        var entry = new JsonObject
         {
             ["fromWeek"] = fromWeek, ["generatedAt"] = trace.GeneratedAt, ["engineVersion"] = trace.EngineVersion,
             ["catalogFingerprint"] = trace.CatalogFingerprint, ["snapshotSchemaVersion"] = trace.SnapshotSchemaVersion,
             ["snapshot"] = JsonNode.Parse(trace.SnapshotJson)
-        });
+        };
+        // The engine version alone would not say that the sessions kept the rules the block started with.
+        if (rulesBeforeRoles) entry["rulesBeforeRoles"] = true;
+        list.Add(entry);
         return list.ToJsonString();
     }
 }

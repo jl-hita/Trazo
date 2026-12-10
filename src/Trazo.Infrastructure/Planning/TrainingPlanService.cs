@@ -3073,7 +3073,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// </summary>
     private async Task<BlockBuild> BuildBlockAsync(
         TrainingPlan plan, MesocycleSlot slot, CandidateMappingResult candidates, IReadOnlyList<string>? previousIds, bool continues,
-        int rotationPosition, bool learn, CancellationToken ct)
+        int rotationPosition, bool learn, CancellationToken ct, bool rulesBeforeRoles = false)
     {
         var profile = ProfileOf(plan);
         var loadReferences = await LoadReferencesAsync(plan.UserId, ct);
@@ -3094,7 +3094,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         MesocycleGeneration Generate(IReadOnlyDictionary<TrainingMuscleGroup, decimal>? targets) => MesocycleGenerator.Generate(
             profile, plan.Seed, slot, candidates.Candidates, previousIds, continuesPreviousBlock: continues,
             loadReferences: loadReferences.References, rotationPosition: rotationPosition, learnedTargets: targets,
-            techniques: techniques, density: density);
+            techniques: techniques, density: density, rulesBeforeRoles: rulesBeforeRoles);
         learning = WithoutRaisesUnderPain(learning, await PainStateAsync(plan.UserId, ct), Generate);
         learning = WithoutUndeliveredRaises(learning, Generate);
         var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, Generate);

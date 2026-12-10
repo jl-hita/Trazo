@@ -240,7 +240,8 @@ public static class TrainingAdaptationPrescriptionAdjuster
                 ? array.Select(node => node?.ToString() ?? string.Empty).Where(name => name.Length > 0).ToArray()
                 : [],
             ReadInt(item, "maxRepetitions", int.MaxValue), ReadInt(item, "restSeconds", 0),
-            item["exerciseId"] is JsonValue id && id.TryGetValue<string>(out var exerciseId) && (demanding?.Contains(exerciseId) ?? false))).ToArray());
+            item["exerciseId"] is JsonValue id && id.TryGetValue<string>(out var exerciseId) && (demanding?.Contains(exerciseId) ?? false),
+            Enum.TryParse<ExerciseRole>(ReadString(item, "role", string.Empty), out var role) ? role : null)).ToArray());
         var changed = false;
         for (var index = 0; index < ordered.Length; index++)
         {

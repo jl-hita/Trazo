@@ -172,10 +172,10 @@ public static class FrequencyReorganizer
     /// <summary>The same block generated for the current and for the proposed days, read one week in; null when the proposed one cannot be generated.</summary>
     public static FrequencyPreview? Preview(
         PlanProfile current, PlanProfile proposed, int seed, MesocycleSlot slot,
-        IReadOnlyCollection<TrainingExerciseCandidate> catalog, IReadOnlyList<string>? previousIds)
+        IReadOnlyCollection<TrainingExerciseCandidate> catalog, IReadOnlyList<string>? previousIds, bool rulesBeforeRoles = false)
     {
-        var now = MesocycleGenerator.Generate(current, seed, slot, catalog, previousIds);
-        var next = MesocycleGenerator.Generate(proposed, seed, slot, catalog, previousIds);
+        var now = MesocycleGenerator.Generate(current, seed, slot, catalog, previousIds, rulesBeforeRoles: rulesBeforeRoles);
+        var next = MesocycleGenerator.Generate(proposed, seed, slot, catalog, previousIds, rulesBeforeRoles: rulesBeforeRoles);
         if (!next.Succeeded || next.Quality is null) return null;
         var (nowSessions, nowMinutes, nowVolumes, nowAverage) = WeekShape(now);
         var (nextSessions, nextMinutes, nextVolumes, nextAverage) = WeekShape(next);

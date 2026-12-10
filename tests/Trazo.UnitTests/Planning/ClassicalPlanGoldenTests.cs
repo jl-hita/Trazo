@@ -33,11 +33,9 @@ public sealed class ClassicalPlanGoldenTests
     ];
 
     private static string WithoutStimulusField(string json) =>
-        System.Text.RegularExpressions.Regex.Replace(
-            System.Text.RegularExpressions.Regex.Replace(json, ",\"effectiveSecondaryMuscleGroups\":\\[[^\\]]*\\]", ""),
-            ",\"role\":\"[A-Za-z]+\"", "");
+        System.Text.RegularExpressions.Regex.Replace(json, ",\"effectiveSecondaryMuscleGroups\":\\[[^\\]]*\\]", "");
 
-    private static IEnumerable<(string Name, string Text)> Cases()
+    private static IEnumerable<(string Name, string Text)> Cases(bool rulesBeforeRoles = false)
     {
         var catalog = PlanTestCatalog.Candidates();
         foreach (var goal in Enum.GetValues<TrainingGoal>())
@@ -57,7 +55,8 @@ public sealed class ClassicalPlanGoldenTests
             var result = MesocycleGenerator.Generate(
                 profile, 7, slot, catalog,
                 previousBlockExerciseIds: variant == "second-block" ? ["back-squat", "bench-press"] : null,
-                continuesPreviousBlock: variant == "second-block");
+                continuesPreviousBlock: variant == "second-block",
+                rulesBeforeRoles: rulesBeforeRoles);
             var name = $"{goal}|{experience}|{split}|{days}|eq{equipmentIndex}|{variant}";
             var text = new StringBuilder();
             if (!result.Succeeded) text.Append("ERRORS " + string.Join(" || ", result.Errors)).Append((char)10);
@@ -95,6 +94,21 @@ public sealed class ClassicalPlanGoldenTests
         if (different.Count > 0)
             File.WriteAllText(path.Replace(".txt", ".actual.txt"), string.Join("\n=====\n", different.Select(c => $"## {c.Name}\n{c.Text}")));
         Assert.True(different.Count == 0, $"{different.Count} classical plans changed, first: {different.FirstOrDefault().Name}");
+    }
+
+    /// <summary>
+    /// The rules before roles must keep generating, byte for byte, what engine 0.31.0 generated: a block that started under it is
+    /// generated again with them when the training days change. Its file is never regenerated.
+    /// </summary>
+    [Fact]
+    public void TheRulesBeforeRolesStillGenerateWhatEngine031Did()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        var (version, golden) = Read(ResolveGoldenPath().Replace("classical-plans.txt", "classical-plans-before-roles.txt"));
+        Assert.Equal("0.31.0", version);
+        var different = Cases(rulesBeforeRoles: true).Where(c => !golden.TryGetValue(c.Name, out var hash) || hash != Hash(c.Text))
+            .Select(c => c.Name).ToList();
+        Assert.True(different.Count == 0, $"{different.Count} plans differ from 0.31.0, first: {different.FirstOrDefault()}");
     }
 
     private const string HeaderPrefix = "# engine ";

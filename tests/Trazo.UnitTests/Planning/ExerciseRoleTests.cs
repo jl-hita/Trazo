@@ -58,6 +58,58 @@ public sealed class ExerciseRoleTests
             Assert.Equal(ExerciseRole.Complementary, ExerciseRoles.For(goal, TrainingMovementPattern.Core, false));
     }
 
+    /// <summary>In hypertrophy no compound rests longer for being first (0.32.0, provisional value).</summary>
+    [Fact]
+    public void HypertrophyCompoundsRestTheSameWhateverTheirPlace()
+    {
+        foreach (var experience in Enum.GetValues<TrainingExperience>())
+            foreach (var days in new[] { 2, 3, 4 })
+                Assert.All(Block(TrainingGoal.Hypertrophy, experience, days).SelectMany(Exercises), e =>
+                    Assert.True(e.RestSeconds <= 120, $"{e.ExerciseId} {e.RestSeconds}"));
+    }
+
+    [Fact]
+    public void TheRampIsOfTheLeadLift_AndWhatSaysNoRoleIsReadAsBefore()
+    {
+        Assert.True(TrainingWarmupRamp.Applies(6, 240, ExerciseRole.PrimaryLift));
+        Assert.False(TrainingWarmupRamp.Applies(6, 240, ExerciseRole.StrengthDevelopment));
+        Assert.True(TrainingWarmupRamp.Applies(6, 240));
+        Assert.False(TrainingWarmupRamp.Applies(8, 240, ExerciseRole.PrimaryLift));
+    }
+
+    /// <summary>Reordering a stored session changes the order and nothing about what each exercise is or how much of it is done.</summary>
+    [Fact]
+    public void ReorderingAStoredSessionKeepsRoleAndDose()
+    {
+        var facts = ExerciseFacts.From(Catalog);
+        foreach (var session in Block(TrainingGoal.Strength))
+        {
+            var before = Exercises(session);
+            var reversed = before.OrderByDescending(e => e.Order).Select((e, i) => e with { Order = i + 1 }).ToList();
+            var after = PrescriptionJson.Read(SessionClosure.Close(PrescriptionJson.Serialize(reversed), SessionModel.Generated, facts).Json);
+            static object Dose(TrainingExercisePrescription e) =>
+                (e.ExerciseId, e.Role, e.Sets, e.MinRepetitions, e.MaxRepetitions, e.TargetRepetitionsInReserve, e.RestSeconds);
+            Assert.Equal(before.Select(Dose).OrderBy(x => x.ToString()), after.Select(Dose).OrderBy(x => x.ToString()));
+            var lead = before.Single(e => e.Role == ExerciseRole.PrimaryLift);
+            Assert.Equal(lead.WarmupSets, after.Single(e => e.ExerciseId == lead.ExerciseId).WarmupSets);
+        }
+    }
+
+    /// <summary>Closing a session stored without roles gives what it gave before: nothing is added to it.</summary>
+    [Fact]
+    public void ASessionWithoutRolesIsClosedAsBefore()
+    {
+        var facts = ExerciseFacts.From(Catalog);
+        foreach (var session in Block(TrainingGoal.Strength))
+        {
+            var withRoles = SessionClosure.Close(session.PrescriptionJson, SessionModel.Generated, facts);
+            var without = System.Text.RegularExpressions.Regex.Replace(session.PrescriptionJson, ",\"role\":\"[A-Za-z]+\"", "");
+            var closed = SessionClosure.Close(without, SessionModel.Generated, facts);
+            Assert.Equal(without, closed.Json);
+            Assert.Equal(withRoles.Minutes, closed.Minutes);
+        }
+    }
+
     [Fact]
     public void RulesBeforeRolesWriteNone()
     {

@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.31.0";
+    public const string EngineVersion = "0.32.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -230,7 +230,7 @@ public static class TrainingProgramGenerator
                 var (sets, minReps, maxReps, rir, rest, progression) = PrescriptionFor(
                     request.Goal, request.Experience, pattern, role,
                     highAptitude: StrengthAptitudes.IsHigh(candidate),
-                    opensWithHeavyLift: isFirstExercise && TrainingExerciseSelection.IsHeavy(candidate));
+                    opensWithHeavyLift: request.RulesBeforeRoles && isFirstExercise && TrainingExerciseSelection.IsHeavy(candidate));
                 (minReps, maxReps) = RepetitionsFor(request.Goal, request.Experience, candidate, minReps, maxReps);
                 prescriptions.Add(new TrainingExercisePrescription(
                     candidate.ExerciseId,
@@ -629,7 +629,7 @@ public static class TrainingProgramGenerator
             var ordered = session.Exercises.OrderBy(exercise => exercise.Order).ToArray();
             var approach = TrainingApproachSets.For(ordered.Select(exercise => new ApproachSetInput(
                 exercise.PrimaryMuscleGroups.Select(muscle => muscle.ToString()).ToArray(), exercise.MaxRepetitions, exercise.RestSeconds,
-                demanding?.Contains(exercise.ExerciseId) ?? false)).ToArray());
+                demanding?.Contains(exercise.ExerciseId) ?? false, exercise.Role)).ToArray());
             var exercises = ordered.Select((exercise, index) => approach[index] is { } set
                 ? exercise with { WarmupSets = set.Sets, WarmupNote = set.Note }
                 : exercise).ToArray();
@@ -1434,8 +1434,8 @@ public static class TrainingProgramGenerator
                 ? (3, 4, 6, 3m, 180, TrainingProgressionRule.DoubleProgression)
                 : (3, 3, 6, 2m, 240, TrainingProgressionRule.DoubleProgression);
         }
-        // The first heavy lift of an experienced hypertrophy session rests longer. Its repetitions come from the catalog; the range
-        // written here only stands for exercises without one.
+        // Only under the rules before roles (a block that had already started under them): the first heavy lift of an experienced
+        // hypertrophy session rested longer. Since 0.32.0 every compound rests the same, whatever its place (provisional value).
         if (goal == TrainingGoal.Hypertrophy && opensWithHeavyLift && !beginner)
             return (2, 6, 10, 2m, 150, TrainingProgressionRule.DoubleProgression);
         // Give the main bilateral compound patterns a two-set starting dose. The allocator
