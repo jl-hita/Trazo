@@ -302,6 +302,9 @@ public sealed class DensityProgramTests
                 var now = Generate(false);
                 var earlier = Generate(true);
                 Assert.Equal(earlier.Length, now.Length);
+                // With a barbell the sessions open with the heavy lift that keeps the 150 s other programs lost.
+                if (equipment.Contains("barbell"))
+                    Assert.Contains(now.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)), e => e.RestSeconds == 150);
                 foreach (var (old, current) in earlier.Zip(now))
                 {
                     Assert.Equal(PrescriptionJson.Read(old.PrescriptionJson).Select(e => (e.ExerciseId, e.Sets, e.RestSeconds, e.Technique?.Type)),

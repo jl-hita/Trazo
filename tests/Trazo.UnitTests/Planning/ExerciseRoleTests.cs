@@ -64,8 +64,22 @@ public sealed class ExerciseRoleTests
     {
         foreach (var experience in Enum.GetValues<TrainingExperience>())
             foreach (var days in new[] { 2, 3, 4 })
-                Assert.All(Block(TrainingGoal.Hypertrophy, experience, days).SelectMany(Exercises), e =>
-                    Assert.True(e.RestSeconds <= 120, $"{e.ExerciseId} {e.RestSeconds}"));
+            {
+                var exercises = Block(TrainingGoal.Hypertrophy, experience, days).SelectMany(Exercises).ToList();
+                Assert.All(exercises, e => Assert.True(e.RestSeconds <= 120, $"{e.ExerciseId} {e.RestSeconds}"));
+                Assert.Contains(exercises, e => e.RestSeconds == 120);
+            }
+    }
+
+    /// <summary>The generator writes the shorter rest too when no caller is left to write it (the admin preview).</summary>
+    [Fact]
+    public void TheGeneratorAloneWritesTheShorterHypertrophyRest()
+    {
+        var request = new TrainingProgramGenerationRequest(
+            TrainingGoal.Hypertrophy, TrainingExperience.Intermediate, new DateOnly(2026, 1, 5), 4,
+            [DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], 75, [], []);
+        var exercises = TrainingProgramGenerator.Generate(request, Catalog).Prescription!.Sessions.SelectMany(s => s.Exercises).ToList();
+        Assert.Equal(120, exercises.Max(e => e.RestSeconds));
     }
 
     /// <summary>The shorter rest is written once everything is decided: the freed time is not turned into more work.</summary>

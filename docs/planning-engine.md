@@ -565,10 +565,18 @@ volume are the same as before and the session is shorter. Turning the freed time
 the duration the person is told also counts approach sets and one-sided work, which the allocation does not. Revisit it when the
 allocation uses that duration (phase 5). Techniques and supersets are also decided with the 150 s, so the time is not used by them
 either. `PlanningMinutes` is therefore the estimate the plan was decided with and can be a little longer than the written routine.
-Dense programs are not changed: they promise to use their 30-35 minutes, and shorter rests would break that or add sets.
+Accessories keep their own, shorter rests.
+
+**Exception: dense programs keep 150 s** for their first heavy lift, where the equipment gives one (decided on 2026-12-11). The condition is `PlanProfile.Dense` (`Density` in the generator's
+request), apart from the blocks that keep the rules before roles. Those programs promise to use their 30-35 minutes: writing 120 s left
+216 of 4320 generated sessions below that minimum, and filling the time again changed the sets in 184 of a sample of 600. Neither the
+volume is altered nor the program's promise broken to have one rest everywhere.
 
 A block generated before 0.32.0 keeps the earlier rules, without roles, when its sessions are generated again because the
-training days change. Replacing an exercise does not yet give it a prescription or a role of its own: it keeps those of the one replaced.
+training days change.
+
+**Left for the next change of Block 1:** replacing an exercise does not yet give it a prescription or a role of its own, it keeps those
+of the one replaced (also when the substitute does not suit that role).
 
 ## Intensification blocks
 
