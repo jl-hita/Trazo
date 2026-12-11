@@ -15,6 +15,8 @@
     <ProjectReference Include="../Trazo.Infrastructure/Trazo.Infrastructure.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+    <!-- Transitive of JwtBearer (IdentityModel 8.x asks for 10.0.2). Pinned to the patched version of CVE-2026-128145 (INC-073). -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <!-- Explicit runtime dependency: DatabaseInitialization loads EF Relational from the API host. -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.15" />
     <PackageReference Include="Google.Apis.Auth" Version="1.78.0" />
