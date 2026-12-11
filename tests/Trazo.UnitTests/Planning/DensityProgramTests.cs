@@ -59,15 +59,18 @@ public sealed class DensityProgramTests
     }
 
     private static MesocycleGeneration Generate(
-        PlanProfile profile, int seed = 1, TrainingDensityRequest? density = null, MesocycleSlot? slot = null)
+        PlanProfile profile, int seed = 1, TrainingDensityRequest? density = null, MesocycleSlot? slot = null,
+        bool rulesBeforeRoles = false)
     {
         var generation = MesocycleGenerator.Generate(
-            profile, seed, slot ?? Block, Catalog, techniques: TechniqueAllowance.NoPain, density: density);
+            profile, seed, slot ?? Block, Catalog, techniques: TechniqueAllowance.NoPain, density: density,
+            rulesBeforeRoles: rulesBeforeRoles);
         Assert.True(generation.Succeeded, string.Join(" | ", generation.Errors));
         return generation;
     }
 
-    private sealed record Generated(string Context, PlanProfile Profile, GeneratedSession Session)
+    /// <summary><paramref name="Planned"/> is the same session with the rests it was decided with (the rules before roles write them).</summary>
+    private sealed record Generated(string Context, PlanProfile Profile, GeneratedSession Session, GeneratedSession Planned)
     {
         public IReadOnlyList<TrainingExercisePrescription> Exercises { get; } =
             PrescriptionJson.Read(Session.PrescriptionJson).OrderBy(e => e.Order).ToList();
@@ -90,7 +93,8 @@ public sealed class DensityProgramTests
                             var profile = Profile(Gyms[gym], minutes, limitation, priorities: emphasised
                                 ? new() { ["Biceps"] = "emphasize", ["Deltoids"] = "emphasize" } : null);
                             var context = $"gym {gym}, {minutes} min, [{string.Join(',', limitation)}], emphasis {emphasised}, seed {seed}";
-                            result.AddRange(Generate(profile, seed).Sessions.Select(s => new Generated(context, profile, s)));
+                            result.AddRange(Generate(profile, seed).Sessions.Zip(Generate(profile, seed, rulesBeforeRoles: true).Sessions,
+                                (written, planned) => new Generated(context, profile, written, planned)));
                         }
         return result;
     });
@@ -290,28 +294,46 @@ public sealed class DensityProgramTests
         });
     }
 
-    /// <summary>The shorter hypertrophy rest does not apply to a dense program: it is generated as before, apart from the role.</summary>
-    [Fact]
-    public void ADensePlanKeepsItsRests()
+    /// <summary>Both dense programs rest 120 s like the other hypertrophy plans, and the shorter rest adds no work.</summary>
+    [Theory]
+    [InlineData("advanced-density-3", 30)]
+    [InlineData("advanced-density-3", 35)]
+    [InlineData("intermediate-density-3", 40)]
+    [InlineData("intermediate-density-3", 45)]
+    public void ADensePlanRestsAsTheOthersAndAddsNoWork(string program, int minutes)
     {
+        var recipe = ProgramLibrary.Find(program)!;
         foreach (var equipment in Gyms)
-            foreach (var minutes in new[] { 30, 35 })
+        {
+            var (request, problem) = ProgramLibrary.Request(recipe, new PlanProfileInput(
+                null, null, null, null, null, minutes, equipment, null, null, null, null, null));
+            Assert.Null(problem);
+            var parsed = PlanProfileParser.Parse(request, Start, recipe.Strategy);
+            Assert.True(parsed.Succeeded, string.Join(" | ", parsed.Errors.SelectMany(e => e.Value)));
+            Assert.True(parsed.Profile!.Dense);
+            var now = Generate(parsed.Profile).Sessions;
+            var earlier = Generate(parsed.Profile, rulesBeforeRoles: true).Sessions;
+            Assert.Equal(earlier.Count, now.Count);
+
+            var rests = now.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)).Select(e => e.RestSeconds).ToList();
+            Assert.All(rests, rest => Assert.True(rest <= 120, $"{program} {rest}"));
+            Assert.Contains(120, rests);
+            Assert.All(now.SelectMany(s => PrescriptionJson.Supersets(s.PrescriptionJson)),
+                s => Assert.True(s.RestAfterRoundSeconds <= 120));
+            // With a barbell the sessions opened with a heavy lift at 150 s: what is checked above is a real change.
+            if (equipment.Contains("barbell"))
+                Assert.Contains(earlier.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)), e => e.RestSeconds == 150);
+
+            foreach (var (old, current) in earlier.Zip(now))
             {
-                GeneratedSession[] Generate(bool before) => MesocycleGenerator.Generate(
-                    Profile(equipment, minutes), 1, Block, Catalog, techniques: TechniqueAllowance.NoPain, rulesBeforeRoles: before).Sessions.ToArray();
-                var now = Generate(false);
-                var earlier = Generate(true);
-                Assert.Equal(earlier.Length, now.Length);
-                // With a barbell the sessions open with the heavy lift that keeps the 150 s other programs lost.
-                if (equipment.Contains("barbell"))
-                    Assert.Contains(now.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)), e => e.RestSeconds == 150);
-                foreach (var (old, current) in earlier.Zip(now))
-                {
-                    Assert.Equal(PrescriptionJson.Read(old.PrescriptionJson).Select(e => (e.ExerciseId, e.Sets, e.RestSeconds, e.Technique?.Type)),
-                        PrescriptionJson.Read(current.PrescriptionJson).Select(e => (e.ExerciseId, e.Sets, e.RestSeconds, e.Technique?.Type)));
-                    Assert.Equal((old.PlanningMinutes, old.EstimatedDurationMinutes), (current.PlanningMinutes, current.EstimatedDurationMinutes));
-                }
+                static object Work(TrainingExercisePrescription e) =>
+                    (e.ExerciseId, e.Order, e.Sets, e.MinRepetitions, e.MaxRepetitions, e.TargetRepetitionsInReserve, e.WarmupSets, e.Technique?.Type);
+                Assert.Equal(PrescriptionJson.Read(old.PrescriptionJson).Select(Work), PrescriptionJson.Read(current.PrescriptionJson).Select(Work));
+                Assert.Equal(PrescriptionJson.Supersets(old.PrescriptionJson), PrescriptionJson.Supersets(current.PrescriptionJson));
+                Assert.Equal(old.PlanningMinutes, current.PlanningMinutes);
+                Assert.True(current.EstimatedDurationMinutes <= old.EstimatedDurationMinutes);
             }
+        }
     }
 
     [Fact]
@@ -324,6 +346,10 @@ public sealed class DensityProgramTests
             var floor = s.Session.WeekNumber >= 3 ? minutes - 1 : 25;
             Assert.True(s.Session.PlanningMinutes >= floor && s.Session.PlanningMinutes <= minutes,
                 $"{s.Context}, week {s.Session.WeekNumber}: {s.Session.EstimatedDurationMinutes} min");
+            // Nor is the person told less than the program promises once the weeks use the time offered.
+            if (s.Session.WeekNumber >= 3)
+                Assert.True(s.Session.EstimatedDurationMinutes >= s.Profile.MinimumSessionMinutes,
+                    $"{s.Context}, week {s.Session.WeekNumber}: {s.Session.EstimatedDurationMinutes} min shown");
         });
     }
 
@@ -332,15 +358,23 @@ public sealed class DensityProgramTests
     {
         Assert.All(Sweep.Value, s =>
         {
+            // The estimate is of the session as it was decided; what is written has the same work and no longer rests.
+            var planned = PrescriptionJson.Read(s.Planned.PrescriptionJson).OrderBy(e => e.Order).ToList();
+            Assert.Equal(
+                planned.Select(e => (e.ExerciseId, e.Sets, e.Technique?.Type, TrainingProgramGenerator.WrittenHypertrophyRest(e.RestSeconds))),
+                s.Exercises.Select(e => (e.ExerciseId, e.Sets, e.Technique?.Type, e.RestSeconds)));
+            Assert.Equal(PrescriptionJson.Supersets(s.Planned.PrescriptionJson), s.Supersets);
             var pairs = s.Supersets.Select(x =>
             {
                 var members = s.Members(x.Group);
                 return new TrainingSupersetPair(members[0].ExerciseId, members[1].ExerciseId, x.RestBetweenSeconds, x.RestAfterRoundSeconds);
             }).ToList();
-            var seconds = TrainingProgramVolumeAllocator.EstimateDurationSeconds(
-                    new TrainingSessionPrescription(1, DayOfWeek.Monday, "-", 1, s.Exercises, pairs))
-                + s.Exercises.Sum(e => TechniqueRules.ExtraSeconds(e.Technique, e.Sets));
-            Assert.Equal((int)Math.Ceiling(seconds / 60m), s.Session.PlanningMinutes);
+            decimal Minutes(IReadOnlyList<TrainingExercisePrescription> exercises) => Math.Ceiling((
+                TrainingProgramVolumeAllocator.EstimateDurationSeconds(
+                    new TrainingSessionPrescription(1, DayOfWeek.Monday, "-", 1, exercises, pairs))
+                + exercises.Sum(e => TechniqueRules.ExtraSeconds(e.Technique, e.Sets))) / 60m);
+            Assert.Equal((int)Minutes(planned), s.Session.PlanningMinutes);
+            Assert.True(Minutes(s.Exercises) <= s.Session.PlanningMinutes);
         });
     }
 

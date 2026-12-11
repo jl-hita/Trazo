@@ -336,7 +336,7 @@ public static class TrainingProgramGenerator
             }).ToArray();
         // Everything above (volume, accessories, balance, peak week, duration) planned with the longer rest of the first heavy lift; the
         // shorter one is written now, unless the caller still has decisions to take and writes it itself.
-        if (request.Goal == TrainingGoal.Hypertrophy && request.Density is null && !request.RulesBeforeRoles && !request.CallerWritesRest)
+        if (request.Goal == TrainingGoal.Hypertrophy && !request.RulesBeforeRoles && !request.CallerWritesRest)
             prescribedSessions = prescribedSessions.Select(session => session with
             {
                 Exercises = session.Exercises.Select(e => e with { RestSeconds = WrittenHypertrophyRest(e.RestSeconds) }).ToArray()

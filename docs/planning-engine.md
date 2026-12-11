@@ -573,13 +573,12 @@ allocation uses that duration (phase 5). Techniques and supersets are also decid
 either. `PlanningMinutes` is therefore the estimate the plan was decided with and can be a little longer than the written routine.
 Single-leg work, accessories (including what is added in an accessory slot) and core keep their own, shorter rests.
 
-**Exception: dense programs keep 150 s** for their first heavy lift, where the equipment gives one (decided on 2026-12-11). The
-condition is `PlanProfile.Dense` (`Density` in the generator's request), apart from the blocks that keep the rules before roles. Those
-programs promise a minimum duration (30-35 and 40-45 minutes), and the exception leaves them as they were. Measured on this design, in
-weeks 3 and later (2592 sessions each), writing 120 s there too would change no exercise or set, and the sessions whose **shown** time
-is under the program's minimum would go from 0 to 0 in the advanced program and from 15 to 20 in the intermediate one. By the engine's
-own model of what is written (without approach sets or one-sided work) they would go from 456 to 582 and from 463 to 765. A larger
-effect first quoted (216 of 4320) came from an earlier attempt that planned with 120 s and does not describe this design.
+**Dense programs rest the same** (decided on 2026-12-11): no exception for them. Measured over 17280 of their sessions (first block,
+second block and deload), the only change is 150 -> 120 s: same exercises, sets, supersets, volume and `PlanningMinutes`, and no
+session is longer. The shown time of some gets 1 minute shorter than the program's minimum: in weeks 3 and later of the intermediate
+program, 15 -> 20 of 2592 sessions in the first block and 356 -> 416 of 3456 in the second; the advanced program has none in either
+(845 -> 855 of 864 deload sessions, which were short already). How dense sessions estimate their time is still open and is a separate
+matter. The heavy lift that opens a session is never part of a superset, so rests between rounds do not change.
 
 A block generated before 0.32.0 keeps the earlier rules, without roles, when its sessions are generated again because the
 training days change. Every block generated from now on, also the next one of a plan that already exists, uses the new rules.
