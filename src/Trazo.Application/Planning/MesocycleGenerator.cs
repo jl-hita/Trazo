@@ -59,7 +59,8 @@ public static class MesocycleGenerator
         int rotationPosition = 0,
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? learnedTargets = null,
         TechniqueAllowance? techniques = null,
-        TrainingDensityRequest? density = null)
+        TrainingDensityRequest? density = null,
+        bool rulesBeforeRoles = false)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -86,6 +87,8 @@ public static class MesocycleGenerator
             ContinuesPreviousBlock: continuesPreviousBlock,
             ReturnsFromLighterBlock: !continuesPreviousBlock && slot.Sequence > 1,
             SelectionSeed: seed,
+            RulesBeforeRoles: rulesBeforeRoles,
+            CallerWritesRest: true,
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
             MinimumSessionDurationMinutes: profile.MinimumSessionMinutes,
             // Only the program of the plan makes it dense; the caller only says what pain holds back.
@@ -127,6 +130,9 @@ public static class MesocycleGenerator
                 foreach (var (x, changed) in group.Zip(week)) planned[x.index] = changed;
             }
         }
+        // Phases, techniques and supersets are decided: from here on the hypertrophy rest is the written one, in dense programs too.
+        // PlanningMinutes keeps the estimate they were decided with.
+        if (profile.Goal == TrainingGoal.Hypertrophy && !rulesBeforeRoles) planned = planned.Select(WithWrittenRest).ToArray();
         var facts = ExerciseFacts.From(catalog);
         var generated = phased.Select((session, index) =>
         {
@@ -145,6 +151,15 @@ public static class MesocycleGenerator
             .ToArray();
         return new(sessions, [], result.Prescription.QualityReport, result.Prescription.EngineVersion);
     }
+
+    private static TechniqueSession WithWrittenRest(TechniqueSession session) => session with
+    {
+        Exercises = session.Exercises.Select(e => e with { RestSeconds = TrainingProgramGenerator.WrittenHypertrophyRest(e.RestSeconds) }).ToArray(),
+        Supersets = session.Supersets.Select(s => s with
+        {
+            RestAfterRoundSeconds = TrainingProgramGenerator.WrittenHypertrophyRest(s.RestAfterRoundSeconds)
+        }).ToArray()
+    };
 
     /// <summary>The session with the supersets the engine decided, if any, lettered in session order.</summary>
     private static TechniqueSession Planned(TrainingSessionPrescription session)

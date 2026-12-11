@@ -16,9 +16,13 @@ public static class TrainingWarmupRamp
     public const int AllowedSets = 2;
     public const int SecondsPerExtraSet = 90;
 
-    /// <summary>Only the main lifts of strength plans are prescribed this low with this much rest.</summary>
-    public static bool Applies(int maxRepetitions, int restSeconds) =>
-        maxRepetitions <= HeavyMaximumRepetitions && restSeconds >= HeavyMinimumRestSeconds;
+    /// <summary>
+    /// The ramp is for the lift a strength session is built around, done heavy. Where the prescription says no role (older sessions,
+    /// the user's own plans and additions) the dose alone tells, as before: only a main lift was prescribed this low with this much rest.
+    /// </summary>
+    public static bool Applies(int maxRepetitions, int restSeconds, ExerciseRole? role = null) =>
+        role is null or ExerciseRole.PrimaryLift
+        && maxRepetitions <= HeavyMaximumRepetitions && restSeconds >= HeavyMinimumRestSeconds;
 
     public static (int Sets, string Note) For(int restSeconds)
     {
@@ -28,6 +32,6 @@ public static class TrainingWarmupRamp
         return (sets, $"Series de aproximación hasta el peso de trabajo (porcentaje × repeticiones): {steps}. Descansa 1-2 minutos entre ellas. No cuentan como series de trabajo.");
     }
 
-    public static decimal ExtraSeconds(int maxRepetitions, int restSeconds) =>
-        Applies(maxRepetitions, restSeconds) ? (For(restSeconds).Sets - AllowedSets) * SecondsPerExtraSet : 0;
+    public static decimal ExtraSeconds(int maxRepetitions, int restSeconds, ExerciseRole? role = null) =>
+        Applies(maxRepetitions, restSeconds, role) ? (For(restSeconds).Sets - AllowedSets) * SecondsPerExtraSet : 0;
 }

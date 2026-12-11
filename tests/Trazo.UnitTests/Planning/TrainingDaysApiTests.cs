@@ -98,6 +98,51 @@ public sealed class TrainingDaysApiTests() : PlansApiBase(enforced: false)
         Assert.Equal(("user", FrequencyProposal.Accepted), (record.Kind, record.Status));
     }
 
+    /// <summary>Leaves the stored block as engine 0.31.0 would have: no roles, and its version.</summary>
+    private Task AsGeneratedByAnEngineWithoutRolesAsync() => DbAsync(async db =>
+    {
+        foreach (var session in await db.PlannedSessions.ToListAsync())
+            session.PrescriptionJson = System.Text.RegularExpressions.Regex.Replace(session.PrescriptionJson, ",\"role\":\"[A-Za-z]+\"", "");
+        // The version of a stored block cannot be edited through the model; the test writes the row directly.
+        await db.TrainingMesocycles.ExecuteUpdateAsync(set => set.SetProperty(m => m.EngineVersion, "0.31.0"));
+        return await db.SaveChangesAsync();
+    });
+
+    [Fact]
+    public async Task ABlockStartedWithoutRolesKeepsThoseRulesWhenTheDaysChange()
+    {
+        var client = await GeneratedAsync("days-before-roles@example.com");
+        await AsGeneratedByAnEngineWithoutRolesAsync();
+        var before = await StoredAsync();
+
+        await OkAsync(await client.PostAsJsonAsync(PreviewUrl, new { days = ThreeDays }));
+        await OkAsync(await client.PutAsJsonAsync(Url, new { days = ThreeDays, split = "FullBody" }));
+
+        var after = await StoredAsync();
+        // What had started is untouched, and what is generated again says no role, as the block it belongs to.
+        Assert.Equal(
+            before.Where(s => s.WeekNumber == 1).Select(s => (s.Id, s.PrescriptionJson)),
+            after.Where(s => s.WeekNumber == 1).Select(s => (s.Id, s.PrescriptionJson)));
+        Assert.All(after, s => Assert.DoesNotContain("\"role\"", s.PrescriptionJson));
+        var block = await DbAsync(db => db.TrainingMesocycles.AsNoTracking().SingleAsync());
+        Assert.Equal("0.31.0", block.EngineVersion);
+        var regeneration = Assert.Single(JsonDocument.Parse(block.RegenerationsJson!).RootElement.EnumerateArray().ToList());
+        Assert.True(regeneration.GetProperty("rulesBeforeRoles").GetBoolean());
+    }
+
+    [Fact]
+    public async Task ABlockWithRolesKeepsThemWhenTheDaysChange()
+    {
+        var client = await GeneratedAsync("days-with-roles@example.com");
+
+        await OkAsync(await client.PutAsJsonAsync(Url, new { days = ThreeDays, split = "FullBody" }));
+
+        Assert.All((await StoredAsync()).SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson)), e => Assert.NotNull(e.Role));
+        var block = await DbAsync(db => db.TrainingMesocycles.AsNoTracking().SingleAsync());
+        var regeneration = Assert.Single(JsonDocument.Parse(block.RegenerationsJson!).RootElement.EnumerateArray().ToList());
+        Assert.False(regeneration.TryGetProperty("rulesBeforeRoles", out _));
+    }
+
     [Fact]
     public async Task SendingTheSameDaysAgainChangesNothing()
     {

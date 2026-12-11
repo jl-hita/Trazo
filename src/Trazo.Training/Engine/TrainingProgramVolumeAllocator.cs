@@ -193,7 +193,7 @@ public static class TrainingProgramVolumeAllocator
                                 continue;
                             // The main lifts of a strength plan first; then the least used session and, inside it,
                             // the exercise with fewer sets, then the session order.
-                            var rank = goal == TrainingGoal.Strength && exercise.Order == 1 ? 0 : 1;
+                            var rank = goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise) ? 0 : 1;
                             var key = (Rank: rank, Utilisation: duration / limit, Sets: exercise.Sets);
                             if (key.CompareTo(pickKey) < 0)
                             {
@@ -282,7 +282,7 @@ public static class TrainingProgramVolumeAllocator
     internal static int MaximumSetsFor(
         TrainingExercisePrescription exercise, TrainingGoal goal, bool generatedPlan, TrainingExperience? experience = null) =>
         generatedPlan && CapsBeginner(goal, experience) ? GetMaximumSetsPerExercise(goal, experience)
-        : generatedPlan && goal == TrainingGoal.Strength && exercise.Order == 1
+        : generatedPlan && goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise)
             ? MaximumSetsForStrengthPrimaryLift
             : GetMaximumSetsPerExercise(goal);
 
@@ -586,7 +586,7 @@ public static class TrainingProgramVolumeAllocator
             seconds += exercise.Sets * averageRepetitions * SecondsPerRepEstimate;
             seconds += Math.Max(0, exercise.Sets - 1) * exercise.RestSeconds;
             seconds += TransitionSecondsPerExercise;
-            seconds += TrainingWarmupRamp.ExtraSeconds(exercise.MaxRepetitions, exercise.RestSeconds);
+            seconds += TrainingWarmupRamp.ExtraSeconds(exercise.MaxRepetitions, exercise.RestSeconds, exercise.Role);
         }
         // In a superset the rests are those of the round, not those between the sets of each exercise.
         foreach (var pair in session.SupersetPairs ?? [])
@@ -621,7 +621,7 @@ public static class TrainingProgramVolumeAllocator
         TrainingExercisePrescription exercise, TrainingGoal goal, IReadOnlySet<string>? accessoryExerciseIds)
     {
         if (accessoryExerciseIds is null || accessoryExerciseIds.Contains(exercise.ExerciseId)) return 0;
-        return goal == TrainingGoal.Strength && exercise.Order == 1 ? 2 : 1;
+        return goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise) ? 2 : 1;
     }
 
     private sealed record AllocationCandidate(

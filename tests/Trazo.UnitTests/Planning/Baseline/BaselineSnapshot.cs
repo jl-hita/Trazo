@@ -10,7 +10,9 @@ using Trazo.Training;
 namespace Trazo.UnitTests.Planning.Baseline;
 
 internal sealed record BaselineExercise(
-    string Id, int Sets, int Min, int Max, decimal? Rir, int Rest, int Warmup, bool Ramp, decimal? Load, string? Technique, string? Superset);
+    string Id, int Sets, int Min, int Max, decimal? Rir, int Rest, int Warmup, bool Ramp, decimal? Load, string? Technique, string? Superset,
+    // Null in snapshots of engines before 0.32.0.
+    string? Role = null);
 
 /// <summary>A stored session. <c>Minutes</c> is what the person would see; <c>ModelMinutes</c> is the same model applied again.</summary>
 internal sealed record BaselineSession(int Week, int Index, string Title, int Minutes, decimal ModelMinutes, List<BaselineExercise> Exercises);
@@ -127,7 +129,7 @@ internal sealed record BaselineSnapshot(
             e.ExerciseId, e.Sets, e.MinRepetitions, e.MaxRepetitions, e.TargetRepetitionsInReserve, e.RestSeconds, e.WarmupSets ?? 0,
             // The percentage ramp of a heavy lift, as opposed to the easy approach sets.
             e.WarmupNote?.Contains("porcentaje", StringComparison.Ordinal) ?? false, e.TargetLoadKg,
-            e.Technique?.Type.ToString(), PrescriptionJson.SupersetGroup(prescriptionJson, e.ExerciseId))).ToList());
+            e.Technique?.Type.ToString(), PrescriptionJson.SupersetGroup(prescriptionJson, e.ExerciseId), e.Role?.ToString())).ToList());
     }
 
     // ---------------------------------------------------------------- files

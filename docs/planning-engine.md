@@ -547,6 +547,45 @@ schema 2) what the last training block would hand on: per muscle, the net sets t
 most two, zero when performance fell in two or more weeks or pain was recorded. **Nothing reads it to build a plan.** It travels with
 the engine data export.
 
+## Exercise roles (engine 0.32.0)
+
+Every exercise of a generated session stores its `role`: `PrimaryLift` (the lift a strength session is built around, at most one),
+`StrengthDevelopment`, `MuscleDevelopment` or `Complementary`. It is decided when the session is filled, from the goal, the movement
+pattern and whether it is the slot the session is built around (still the one the slot planner puts first), and never worked out again
+from the position: reordering a stored session changes neither the role nor the sets, repetitions, reserve or rest. The approach ramp of
+heavy work belongs to the primary lift: another exercise with a role gets none, even if the user edits it down to a heavy dose.
+Absent in sessions stored before, in the user's own plans and in exercises the user adds; those keep being read by their dose.
+
+**Approach sets still depend on the order:** the sets of a cold muscle are given to the first exercise that trains it, so reordering
+can move them. Accepted as it is.
+
+Whether an exercise suits leading a strength session (`StrengthAptitudes`) is a concept of its own, apart from the role and from the
+selection score. **It is only partly resolved (F2-02):** unless an exercise states its own aptitude, and none does yet, it follows the
+equipment (a barbell or a machine is high), so the inverted rows are still high because their bar counts as a barbell. Values per
+exercise belong to the catalog metadata, with their validation criteria and migration, as a separate change.
+
+The compounds of the main hypertrophy patterns (squat, hinge, pushes and pulls) rest 120 s wherever they are in the session
+(provisional); before, the first heavy one of an experienced user rested 150 s. For an exercise whose catalog entry states no
+repetition range, that first one now takes 8-12 as the others do (it was 6-10); every exercise of the seeded catalog states one. The week is still planned with those 150 s and the 120 s are written once it has its sets: sets, accessories and weekly
+volume are the same as before and the session is shorter. Turning the freed time into sets made sessions that fitted run over, because
+the duration the person is told also counts approach sets and one-sided work, which the allocation does not. Revisit it when the
+allocation uses that duration (phase 5). Techniques and supersets are also decided with the 150 s, so the time is not used by them
+either. `PlanningMinutes` is therefore the estimate the plan was decided with and can be a little longer than the written routine.
+Single-leg work, accessories (including what is added in an accessory slot) and core keep their own, shorter rests.
+
+**Dense programs rest the same** (decided on 2026-12-11): no exception for them. Measured over 17280 of their sessions (first block,
+second block and deload), the only change is 150 -> 120 s: same exercises, sets, supersets, volume and `PlanningMinutes`, and no
+session is longer. The shown time of some gets 1 minute shorter than the program's minimum: in weeks 3 and later of the intermediate
+program, 15 -> 20 of 2592 sessions in the first block and 356 -> 416 of 3456 in the second; the advanced program has none in either
+(845 -> 855 of 864 deload sessions, which were short already). How dense sessions estimate their time is still open and is a separate
+matter. The heavy lift that opens a session is never part of a superset, so rests between rounds do not change.
+
+A block generated before 0.32.0 keeps the earlier rules, without roles, when its sessions are generated again because the
+training days change. Every block generated from now on, also the next one of a plan that already exists, uses the new rules.
+
+**Left for the next change of Block 1:** replacing an exercise does not yet give it a prescription or a role of its own, it keeps those
+of the one replaced (also when the substitute does not suit that role).
+
 ## Intensification blocks
 
 For a block whose phase is `intensification` (only strength plans of non-beginners get one, in the second half), `IntensificationPhase` (Application layer, not the
@@ -1114,7 +1153,8 @@ emphasis now keeps at least the default ceiling (never above twenty sets). A pro
 
 ## Engine 0.24.0: ramp-up sets for the heavy lifts
 
-A heavy low-repetition lift (at most 6 repetitions with 180 s of rest or more, which only the main lifts of strength plans meet) no
+A heavy low-repetition lift (at most 6 repetitions with 180 s of rest or more, which only the main lifts of strength plans meet; since
+0.32.0, where the exercise states a role, only the primary lift) no
 longer gets "very easy" approach sets. It gets steps up to the working weight (`TrainingWarmupRamp`):
 
 | Rest of the lift | Approach sets (percentage of the working weight × repetitions) |
