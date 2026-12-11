@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "TRAZO 권장 사항을 바탕으로 적용한 중량입니다.",
  "TRAZO propuso {0} kg.": "TRAZO의 제안: {0}kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "{0}에 {1}kg을 저장했습니다(이전: {2}kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0}에 {1}kg을 저장했습니다(이전에는 설정된 중량 없음)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0}에 {1}kg을 저장했습니다(이전에는 설정된 중량 없음).",
+ "Un ejercicio que ya no está en el catálogo": "카탈로그에 더 이상 없는 운동"
 }

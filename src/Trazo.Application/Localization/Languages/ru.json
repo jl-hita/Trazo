@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Вес, который вы приняли по рекомендации TRAZO.",
  "TRAZO propuso {0} kg.": "TRAZO предложил {0} кг.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Вы сохранили {1} кг в упражнении «{0}» (было: {2} кг).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Вы сохранили {1} кг в упражнении «{0}» (раньше вес не был задан)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Вы сохранили {1} кг в упражнении «{0}» (раньше вес не был задан).",
+ "Un ejercicio que ya no está en el catálogo": "Упражнение, которого больше нет в каталоге"
 }

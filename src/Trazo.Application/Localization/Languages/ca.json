@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Càrrega que vas acceptar a partir d'una recomanació de TRAZO.",
  "TRAZO propuso {0} kg.": "TRAZO va proposar {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Vas desar {1} kg a {0} (abans: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Vas desar {1} kg a {0} (abans no hi havia cap càrrega fixada)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Vas desar {1} kg a {0} (abans no hi havia cap càrrega fixada).",
+ "Un ejercicio que ya no está en el catálogo": "Un exercici que ja no és al catàleg"
 }

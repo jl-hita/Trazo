@@ -1,6 +1,7 @@
 using Trazo.Api.Support;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
+using Trazo.Application.Planning;
 using Trazo.Domain.Planning;
 using Trazo.Infrastructure.Persistence;
 using static Trazo.Api.Endpoints.PlanReviewEndpoints;
@@ -62,7 +63,9 @@ public static class AdminPlanReviewEndpoints
             join p in db.TrainingPlans on r.PlanId equals p.Id
             join a in db.Users on r.AssignedToUserId equals a.Id into assignees
             from a in assignees.DefaultIfEmpty()
-            select new { r, u.DisplayName, u.Email, p.Goal, p.Experience, p.Split, p.TotalWeeks, AssigneeName = a != null ? a.DisplayName : null })
+            // The stored defaults of a plan the user wrote without saying them are not shown as theirs.
+            let said = p.Origin == TrainingPlanOrigin.Generated || p.ObjectiveDeclaration == ObjectiveDeclaration.Declared
+            select new { r, u.DisplayName, u.Email, Goal = said ? p.Goal : null, Experience = said ? p.Experience : null, p.Split, p.TotalWeeks, AssigneeName = a != null ? a.DisplayName : null })
             .ToListAsync(ct);
         var messages = (await db.PlanReviewMessages.AsNoTracking()
             .Where(m => ids.Contains(m.RequestId) && m.Author != PlanReviewAuthors.System)
@@ -72,7 +75,7 @@ public static class AdminPlanReviewEndpoints
         {
             var thread = messages.GetValueOrDefault(x.r.Id) ?? [];
             var last = thread.LastOrDefault();
-            return new AdminReviewItem(x.r.Id, StatusName(x.r.Status), x.r.UserId, x.DisplayName, x.Email, x.Goal, x.Experience, x.Split, x.TotalWeeks,
+            return new AdminReviewItem(x.r.Id, StatusName(x.r.Status), x.r.UserId, x.DisplayName, x.Email, x.Goal ?? ManualPlanParser.NotDeclared, x.Experience ?? ManualPlanParser.NotDeclared, x.Split, x.TotalWeeks,
                 x.r.AssignedToUserId, x.AssigneeName, x.r.AssignedToUserId == me, thread.FirstOrDefault()?.Body, last?.Author, thread.Count,
                 x.r.Status != PlanReviewStatus.Reviewed && last?.Author == PlanReviewAuthors.User, x.r.CreatedAt, x.r.UpdatedAt, x.r.ReviewedAt);
         }).ToList();

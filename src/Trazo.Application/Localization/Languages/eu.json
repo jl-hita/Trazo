@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "TRAZOren gomendio batetik onartu zenuen karga.",
  "TRAZO propuso {0} kg.": "TRAZOk {0} kg proposatu zituen.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "{1} kg gorde zenituen {0} ariketan (lehen: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "{1} kg gorde zenituen {0} ariketan (lehen ez zegoen kargarik finkatuta)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "{1} kg gorde zenituen {0} ariketan (lehen ez zegoen kargarik finkatuta).",
+ "Un ejercicio que ya no está en el catálogo": "Katalogoan jada ez dagoen ariketa bat"
 }

@@ -69,7 +69,7 @@ public sealed partial class TrainingPlanService
         if (changes)
         {
             var priorities = TrainingMusclePriorityPlanner.Build(
-                Enum.Parse<TrainingGoal>(plan.Goal), Enum.Parse<TrainingExperience>(plan.Experience), DecodePriorities(plan.MusclePriorities),
+                Enum.Parse<TrainingGoal>(plan.Goal!), Enum.Parse<TrainingExperience>(plan.Experience!), DecodePriorities(plan.MusclePriorities),
                 days.Count, plan.MaxSessionMinutes);
             if (!priorities.Succeeded)
                 return PlanResult<DaysChange>.Fail(PlanFailure.InvalidRequest, "Las prioridades musculares no son válidas.",

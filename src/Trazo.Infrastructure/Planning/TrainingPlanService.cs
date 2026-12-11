@@ -187,12 +187,39 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     private string NameOf(string exerciseId, string fallback) =>
         _names is not null && _names.TryGetValue(exerciseId, out var name) ? name : fallback;
 
-    private AdaptationReport Localized(AdaptationReport r) => Lang == AppLanguage.Es ? r : r with
+    /// <summary>Said instead of an identifier when nothing knows the name of an exercise any more.</summary>
+    private const string UnknownExerciseName = "Un ejercicio que ya no está en el catálogo";
+
+    /// <summary>The names of the exercises the notes are about: the engine writes them as "identifier: text".</summary>
+    private async Task<Dictionary<string, string>> NoteNamesAsync(
+        IEnumerable<string> notes, IEnumerable<TrainingExercisePrescription> prescribed, CancellationToken ct)
+    {
+        var ids = notes.Select(n => ExerciseNote().Match(n)).Where(m => m.Success).Select(m => m.Groups["id"].Value).Distinct().ToList();
+        if (ids.Count == 0) return [];
+        var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
+            .ToDictionaryAsync(e => e.Id, e => e.NameEs, StringComparer.OrdinalIgnoreCase, ct);
+        return ids.ToDictionary(id => id, id => NameOf(id,
+            prescribed.FirstOrDefault(e => string.Equals(e.ExerciseId, id, StringComparison.OrdinalIgnoreCase))?.ExerciseNameSnapshot
+                is { Length: > 0 } written ? written
+            : catalog.TryGetValue(id, out var name) && !string.IsNullOrWhiteSpace(name) ? name : T(UnknownExerciseName)), StringComparer.Ordinal);
+    }
+
+    private string Note(string note, IReadOnlyDictionary<string, string> names) =>
+        ExerciseNote().Match(note) is { Success: true } m && names.TryGetValue(m.Groups["id"].Value, out var name)
+            ? $"{name}: {T(m.Groups["text"].Value)}"
+            : T(note);
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(?<id>[^\s:]+): (?<text>.+)$", System.Text.RegularExpressions.RegexOptions.Singleline)]
+    private static partial System.Text.RegularExpressions.Regex ExerciseNote();
+
+    private AdaptationReport Localized(AdaptationReport r, IReadOnlyDictionary<string, string> noteNames) => Lang == AppLanguage.Es
+        ? r with { Notes = r.Notes.Select(n => Note(n, noteNames)).ToList() }
+        : r with
     {
         Exercises = r.Exercises.Select(e => e with { Explanation = T(e.Explanation) }).ToList(),
         SessionExplanation = T(r.SessionExplanation),
         Applied = r.Applied.Select(a => a with { Explanation = T(a.Explanation) }).ToList(),
-        Notes = r.Notes.Select(T).ToList()
+        Notes = r.Notes.Select(n => Note(n, noteNames)).ToList()
     };
 
     public async Task<DateOnly> TodayAsync(Guid userId, CancellationToken ct)
@@ -292,6 +319,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         {
             Id = Guid.NewGuid(), UserId = userId, Status = TrainingPlanStatus.Active,
             Goal = profile.Goal.ToString(), Experience = profile.Experience.ToString(), Split = profile.Split.ToString(),
+            ObjectiveDeclaration = ObjectiveDeclaration.Declared,
             StartDate = profile.StartDate, TotalWeeks = profile.TotalWeeks,
             SchedulingMode = profile.SchedulingMode, SessionsPerPeriod = profile.SessionsPerPeriod,
             // A sequence plan has no days of the week: its sessions are a continuous rotation identified by their order.
@@ -368,7 +396,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var plan = new TrainingPlan
         {
             Id = Guid.NewGuid(), UserId = userId, Status = TrainingPlanStatus.Active, Origin = TrainingPlanOrigin.Manual,
-            Goal = manual.Goal.ToString(), Experience = manual.Experience.ToString(), Split = TrainingProgramSplit.Automatic.ToString(),
+            Goal = manual.Goal?.ToString(), Experience = manual.Experience?.ToString(), Split = TrainingProgramSplit.Automatic.ToString(),
+            ObjectiveDeclaration = DeclarationOf(manual.Goal, manual.Experience),
             StartDate = manual.StartDate, TotalWeeks = manual.TotalWeeks, SchedulingMode = manual.SchedulingMode,
             SessionsPerPeriod = manual.Days.Count,
             TrainingDays = calendar ? manual.Days.Select(d => $"{d.Day}").ToArray() : [],
@@ -560,6 +589,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
         plan.MacrocycleName = manual.Name;
         plan.MacrocycleNotes = manual.Notes;
+        Declare(plan, manual);
         plan.TrainingDays = sequence ? [] : manual.Days.Select(d => $"{d.Day}").ToArray();
         if (sequence) plan.SessionsPerPeriod = manual.Days.Count;
         plan.UpdatedAt = now;
@@ -842,7 +872,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 PrescriptionJson.Read(PrescriptionJson.CompleteStimulus(s.PrescriptionJson, stimulus)).Select(e => new RecoveryPlannedExercise(
                     e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, e.ExerciseId, Coefficients(e))).ToList())).ToList();
             var recommendation = RecoveryAdvisor.Recommend(
-                candidates, await RecoveryHistoryAsync(userId, clock.GetUtcNow(), ct), clock.GetUtcNow(), Enum.Parse<TrainingExperience>(plan.Experience), Lang,
+                candidates, await RecoveryHistoryAsync(userId, clock.GetUtcNow(), ct), clock.GetUtcNow(), ExperienceOf(plan), Lang,
                 await RecoveryCardioAsync(userId, clock.GetUtcNow(), ct));
             availability = new AvailabilityView(
                 recommendation.Next.State.ToString(), recommendation.Next.AvailableAt, recommendation.Next.Reasons,
@@ -1121,7 +1151,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
         var errors = new Dictionary<string, List<string>>();
         var parsed = PlanProfileParser.ParseMusclePriorities(
-            priorities, Enum.Parse<TrainingGoal>(plan.Goal), Enum.Parse<TrainingExperience>(plan.Experience),
+            priorities, Enum.Parse<TrainingGoal>(plan.Goal!), Enum.Parse<TrainingExperience>(plan.Experience!),
             plan.SchedulingMode == PlanSchedulingMode.Sequence ? plan.SessionsPerPeriod : plan.TrainingDays.Length,
             plan.MaxSessionMinutes, (field, message) => { if (!errors.TryAdd(field, [message])) errors[field].Add(message); });
         if (errors.Count > 0)
@@ -1190,7 +1220,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 var inSession = PrescriptionJson.Read(session.PrescriptionJson).Select(e => e.ExerciseId);
                 var alternative = TrainingExerciseAlternativeFinder.Find(
                     exercise.ExerciseId, exercise.PrimaryMuscleGroups, candidates, excluded.Concat(inSession).ToHashSet(StringComparer.OrdinalIgnoreCase),
-                    Enum.Parse<TrainingGoal>(plan.Goal), Enum.Parse<TrainingExperience>(plan.Experience), plan.AvailableEquipment, 1).Alternatives.FirstOrDefault();
+                    GoalOf(plan), ExperienceOf(plan), plan.AvailableEquipment, 1).Alternatives.FirstOrDefault();
                 var candidate = alternative is null ? null
                     : candidates.FirstOrDefault(c => string.Equals(c.ExerciseId, alternative.ExerciseId, StringComparison.OrdinalIgnoreCase));
                 if (candidate is not null && TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(
@@ -1796,7 +1826,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var premium = await subscriptions.HasPremiumAsync(userId, ct);
         var entries = rows.Select(a =>
         {
-            var refs = a.ExerciseIds.Select(id => new ExerciseRefView(id, names.GetValueOrDefault(id, id))).ToList();
+            var refs = a.ExerciseIds.Select(id => new ExerciseRefView(id, names.GetValueOrDefault(id) ?? T(UnknownExerciseName))).ToList();
             var source = a.WorkoutLogId is { } logId && sources.TryGetValue(logId, out var s) ? s : null;
             var summary = manual && a.Kind == ReviewKind ? T(SessionRecordedMessage) : SummaryOf(a, refs);
             return new AdaptationEntryView(
@@ -2062,7 +2092,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             : !premium
                 ? new AdaptationReport([], "none", AdaptationLockedMessage, [], healthWithheld ? [HealthWithheldMessage] : [], Locked: true, Manual: manual)
                 : new AdaptationReport([], "none", HealthWithheldMessage, [], [HealthWithheldMessage], Manual: manual);
-        report = Localized(report);
+        report = Localized(report, new Dictionary<string, string>());
         try
         {
             await db.SaveChangesAsync(ct);
@@ -2098,7 +2128,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var applied = (await db.PlanAdaptations.AsNoTracking().Where(a => a.WorkoutLogId == existing.Id && a.Kind != ReviewKind && a.Kind != LoadCarryKind).OrderBy(a => a.AppliedAt).ToListAsync(ct))
             .Select(a => new AppliedAdaptationView(a.Kind, a.ExerciseIds, a.SessionsChanged, a.Explanation)).ToList();
         var manual = await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.Id == session.PlanId && p.Origin == TrainingPlanOrigin.Manual, ct);
-        var report = Localized(new AdaptationReport([], "none", "Este registro ya estaba guardado.", manual ? [] : applied, [], Manual: manual));
+        var report = Localized(new AdaptationReport([], "none", "Este registro ya estaba guardado.", manual ? [] : applied, [], Manual: manual), new Dictionary<string, string>());
         var withheld = await WithholdsAdviceAsync(session.PlanId, existing.UserId, ct);
         return PlanResult<LogResult>.Ok(new LogResult(ToSessionView(session, existing, withheld: withheld), report, Replayed: true));
     }
@@ -2155,7 +2185,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var reading = new AdaptationReport(
                 outcome.Exercises.Select(a => new ExerciseAdviceView(a.ExerciseId, a.Action, a.Explanation, a.NextLoadKg, a.SuggestedRepetitions)).ToList(),
                 outcome.SessionAction, outcome.SessionExplanation, [], outcome.Notes.ToList(), Manual: true);
-            return Localized(await subscriptions.HasPremiumAsync(plan.UserId, ct) ? reading : DescriptiveOnly(reading));
+            return Localized(await subscriptions.HasPremiumAsync(plan.UserId, ct) ? reading : DescriptiveOnly(reading),
+                await NoteNamesAsync(outcome.Notes, prescribed, ct));
         }
 
         // Sessions that can still change: pending ones AFTER the furthest point of the program already resolved. This is the
@@ -2308,9 +2339,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 SessionsChanged = 0, Explanation = outcome.SessionExplanation, AppliedAt = now, EvidenceAt = evidenceNow
             });
 
+        var allNotes = outcome.Notes.Concat(feedback.Notes).Concat(lateNotes).ToList();
         return Localized(new AdaptationReport(
             outcome.Exercises.Select(a => new ExerciseAdviceView(a.ExerciseId, a.Action, a.Explanation, a.NextLoadKg, a.SuggestedRepetitions)).ToList(),
-            outcome.SessionAction, outcome.SessionExplanation, applied, outcome.Notes.Concat(feedback.Notes).Concat(lateNotes).ToList()));
+            outcome.SessionAction, outcome.SessionExplanation, applied, allNotes), await NoteNamesAsync(allNotes, prescribed, ct));
 
         static bool Set(out string target, string value) { target = value; return true; }
     }
@@ -2735,7 +2767,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         return TrainingExerciseAlternativeFinder.Find(
             context.Exercise!.ExerciseId, context.Exercise.PrimaryMuscleGroups, context.Candidates!, excluded,
-            Enum.Parse<TrainingGoal>(plan.Goal), Enum.Parse<TrainingExperience>(plan.Experience), plan.AvailableEquipment,
+            GoalOf(plan), ExperienceOf(plan), plan.AvailableEquipment,
             Math.Clamp(limit, 1, 10));
     }
 
@@ -3250,8 +3282,30 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return mesocycle;
     }
 
+    private static TrainingGoal? GoalOf(TrainingPlan plan) =>
+        Enum.TryParse<TrainingGoal>(plan.DeclaredGoal, out var goal) ? goal : null;
+
+    private static TrainingExperience? ExperienceOf(TrainingPlan plan) =>
+        Enum.TryParse<TrainingExperience>(plan.DeclaredExperience, out var level) ? level : null;
+
+    private static ObjectiveDeclaration DeclarationOf(TrainingGoal? goal, TrainingExperience? experience) =>
+        goal is null && experience is null ? ObjectiveDeclaration.NotDeclared : ObjectiveDeclaration.Declared;
+
+    /// <summary>What an edit says about the goal and level of a plan of the user's. What it does not mention stays.</summary>
+    private static void Declare(TrainingPlan plan, ManualPlan manual)
+    {
+        if (!manual.StatesObjective) return;
+        // Saying one of the two must not turn the default stored for the other into something the user said.
+        var goal = manual.StatesGoal ? manual.Goal?.ToString() : plan.DeclaredGoal;
+        var experience = manual.StatesExperience ? manual.Experience?.ToString() : plan.DeclaredExperience;
+        plan.Goal = goal;
+        plan.Experience = experience;
+        plan.ObjectiveDeclaration = goal is null && experience is null ? ObjectiveDeclaration.NotDeclared : ObjectiveDeclaration.Declared;
+    }
+
     internal static PlanProfile ProfileOf(TrainingPlan plan) => new(
-        Enum.Parse<TrainingGoal>(plan.Goal), Enum.Parse<TrainingExperience>(plan.Experience), plan.StartDate, plan.TotalWeeks,
+        // Only generated plans are profiled, and they always say both.
+        Enum.Parse<TrainingGoal>(plan.Goal!), Enum.Parse<TrainingExperience>(plan.Experience!), plan.StartDate, plan.TotalWeeks,
         IsSequence(plan) ? [] : plan.TrainingDays.Select(Enum.Parse<DayOfWeek>).ToList(),
         plan.MaxSessionMinutes, plan.AvailableEquipment,
         plan.ExcludedExerciseIds, plan.Limitations, Enum.Parse<TrainingProgramSplit>(plan.Split), plan.IncludeDeloadPhases,
@@ -3497,7 +3551,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             : plan.Phases.OrderBy(p => p.SequenceNumber).FirstOrDefault(p => position.Week >= p.StartPeriod && position.Week <= p.EndPeriod);
         return new PlanView(
             plan.Id, plan.Status.ToString(), plan.Origin.ToString(), position.State.ToString(), position.Week, plan.TotalWeeks, plan.StartDate,
-            IsSequence(plan) ? null : plan.StartDate.AddDays(plan.TotalWeeks * 7 - 1), plan.Goal, plan.Experience, plan.Split, plan.TrainingDays,
+            IsSequence(plan) ? null : plan.StartDate.AddDays(plan.TotalWeeks * 7 - 1),
+            plan.DeclaredGoal ?? ManualPlanParser.NotDeclared, plan.DeclaredExperience ?? ManualPlanParser.NotDeclared, plan.Split, plan.TrainingDays,
             plan.MaxSessionMinutes, plan.AvailableEquipment, plan.ExcludedExerciseIds, plan.Limitations, phase?.SequenceNumber,
             new MacrocycleView(
                 plan.Origin == TrainingPlanOrigin.Generated ? T(plan.MacrocycleName) : plan.MacrocycleName,

@@ -82,6 +82,7 @@ public sealed partial class TrainingPlanService
     private (TrainingExercisePrescription Exercise, LastPerformanceView? Last, bool Held) Guard(
         PlannedSession session, TrainingExercisePrescription exercise, SessionGuidance guidance)
     {
+        if (guidance.ManualPlans.Contains(session.PlanId)) exercise = AsAccepted(session.PrescriptionJson, exercise);
         var last = guidance.Last.GetValueOrDefault(LastKey.Of(exercise.ExerciseId, exercise));
         var held = guidance.AllHeld || guidance.Held.Contains(exercise.ExerciseId);
         var adaptationDeload = guidance.AdaptationDeloadSessions.Contains(session.Id);
@@ -129,6 +130,15 @@ public sealed partial class TrainingPlanService
         return (exercise, Withholds(session, guidance) ? Withheld(last) : last, false);
     }
 
+    /// <summary>
+    /// A plan the user wrote has no loads of its own: the only target it may ask for is one they accepted. Anything else was written
+    /// by the engine before it stopped changing these plans, and was never accepted: it is not shown (nor deleted).
+    /// </summary>
+    private static TrainingExercisePrescription AsAccepted(string prescriptionJson, TrainingExercisePrescription exercise) =>
+        exercise.TargetLoadKg is null || AcceptedLoad.Read(prescriptionJson, exercise.ExerciseId) is not null
+            ? exercise
+            : exercise with { TargetLoadKg = null, LoadBasis = null };
+
     private static bool Withholds(PlannedSession session, SessionGuidance guidance) =>
         !guidance.Premium && guidance.ManualPlans.Contains(session.PlanId);
 
@@ -147,7 +157,7 @@ public sealed partial class TrainingPlanService
             ? guidance.Readings.GetValueOrDefault(new RangeKey(exercise.ExerciseId, exercise.MinRepetitions, exercise.MaxRepetitions))
             : null;
 
-    /// <summary>In a plan the user wrote the proposal of a card is the progression's own reading, the one that can be accepted.</summary>
+    /// <summary>In a plan the user wrote a card reads the same progression as the recommendations, and proposes no change itself.</summary>
     private static LastPerformanceView? SameReading(
         PlannedSession session, LastPerformanceView? last, SessionGuidance guidance, LoadReading? reading, decimal? heaviest) =>
         last is not null && guidance.Premium && guidance.ManualPlans.Contains(session.PlanId) && last.SuggestionBasis != RecalibrateBasis
@@ -161,14 +171,9 @@ public sealed partial class TrainingPlanService
             return last.SuggestionBasis is "increase" or "estimate"
                 ? last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null }
                 : last;
-        // A change of load that is not offered here (already answered, or the next session holds its own accepted load) has not been
-        // lifted by anyone: only what was really done may be called a repetition.
-        var changes = reading.Action is nameof(TrainingExerciseProgressionAction.IncreaseLoad)
-            or nameof(TrainingExerciseProgressionAction.ReduceLoad);
-        var (load, basis) = reading.Offered ? (reading.NextKg, reading.Change!)
-            : changes ? (reading.RepeatKg, "repeat")
-            : (reading.NextKg, "repeat");
-        return last with { SuggestedLoadKg = load, SuggestionBasis = load is null ? null : basis, BasedOnSessions = null };
+        // A change of load is only ever offered by its recommendation, to be accepted or not. What the card carries is what the app
+        // puts in the fields, so it is never the proposal: only the load already used, never harder than what is safe now.
+        return last with { SuggestedLoadKg = reading.RepeatKg, SuggestionBasis = reading.RepeatKg is null ? null : "repeat", BasedOnSessions = null };
     }
 
     /// <summary>

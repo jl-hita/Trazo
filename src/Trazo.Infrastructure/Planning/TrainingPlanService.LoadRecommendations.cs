@@ -151,7 +151,7 @@ public sealed partial class TrainingPlanService
         var resolvedUpTo = sessions.Where(s => s.Status != PlannedSessionStatus.Planned).Select(s => (int?)s.SequenceIndex).Max() ?? 0;
         var now = clock.GetUtcNow();
         foreach (var session in sessions.Where(s => s.Status == PlannedSessionStatus.Planned && s.SequenceIndex > resolvedUpTo))
-            foreach (var asked in PrescriptionJson.Read(session.PrescriptionJson))
+            foreach (var asked in PrescriptionJson.Read(session.PrescriptionJson).Select(e => AsAccepted(session.PrescriptionJson, e)))
             {
                 var key = new RangeKey(asked.ExerciseId, asked.MinRepetitions, asked.MaxRepetitions);
                 if (result.ContainsKey(key)) continue; // the next session that asks it is the first one met

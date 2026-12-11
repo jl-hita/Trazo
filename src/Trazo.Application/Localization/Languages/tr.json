@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "TRAZO önerisinden kabul ettiğin yük.",
  "TRAZO propuso {0} kg.": "TRAZO {0} kg önerdi.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "{0} için {1} kg kaydettin (önce: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0} için {1} kg kaydettin (önce belirlenmiş yük yoktu)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0} için {1} kg kaydettin (önce belirlenmiş yük yoktu).",
+ "Un ejercicio que ya no está en el catálogo": "Artık katalogda olmayan bir egzersiz"
 }

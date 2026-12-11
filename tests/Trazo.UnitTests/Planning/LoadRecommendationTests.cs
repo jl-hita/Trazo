@@ -374,8 +374,10 @@ public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecomm
         Assert.Equal(proposed, Kg(Assert.Single(report.GetProperty("exercises").EnumerateArray()), "nextLoadKg"));
         var week = await JsonAsync(await account.Client.GetAsync("/api/v1/plans/current/week"));
         var card = week.GetProperty("sessions")[2].GetProperty("exercises")[0].GetProperty("lastPerformance");
-        Assert.Equal(proposed, Kg(card, "suggestedLoadKg"));
-        Assert.Equal("increase", card.GetProperty("suggestionBasis").GetString());
+        // The app fills the fields from the card: it carries what was lifted, never the proposal nobody has accepted yet.
+        Assert.True(proposed > 60m);
+        Assert.Equal(60m, Kg(card, "suggestedLoadKg"));
+        Assert.Equal("repeat", card.GetProperty("suggestionBasis").GetString());
     }
 
     [ScenarioFact]
@@ -726,6 +728,15 @@ public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecomm
         return await db.SaveChangesAsync();
     });
 
+    /// <summary>A load the user had accepted in the session: the only kind of target a plan of theirs asks for.</summary>
+    private Task WriteAcceptedAsync(Guid session, decimal kg) => InDbAsync(async db =>
+    {
+        var row = await db.PlannedSessions.SingleAsync(s => s.Id == session);
+        row.PrescriptionJson = Trazo.Application.Planning.AcceptedLoad.Write(
+            row.PrescriptionJson, new(Bench, kg, Clock.GetUtcNow(), "earlier"))!;
+        return await db.SaveChangesAsync();
+    });
+
     private async Task<Dictionary<string, JsonElement>> EveryReadAsync(Account account)
     {
         var answers = new Dictionary<string, JsonElement>();
@@ -1016,7 +1027,7 @@ public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecomm
     public async Task TheHistoryWritesWeightsAsTheLanguageDoes(string language, string saved, string previous, string proposed)
     {
         var account = await StartFiveAsync(null);
-        await WriteOldAdviceAsync(account.Sessions[2], 57.5m);
+        await WriteAcceptedAsync(account.Sessions[2], 57.5m);
         var seen = await TheOneAsync(account);
         Assert.Equal(62.5m, Kg(seen, "proposedKg"));
         Assert.True((await AcceptAsync(account.Client, seen, kg: 61.25m)).IsSuccessStatusCode);

@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Kuorma, jonka hyväksyit TRAZOn suosituksesta.",
  "TRAZO propuso {0} kg.": "TRAZO ehdotti {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Tallensit {1} kg liikkeeseen {0} (aiemmin: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Tallensit {1} kg liikkeeseen {0} (aiemmin kuormaa ei ollut asetettu)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Tallensit {1} kg liikkeeseen {0} (aiemmin kuormaa ei ollut asetettu).",
+ "Un ejercicio que ya no está en el catálogo": "Liike, jota ei enää ole luettelossa"
 }

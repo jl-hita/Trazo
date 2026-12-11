@@ -304,6 +304,20 @@ applied, or the pain warning).
 Applied by `AdaptationPlanner` (decisions) and `TrainingPlanService` (writes), over the engine's classes. All thresholds are
 the engine's internal product values, not clinical figures.
 
+### Goal and level of a manual plan
+
+Both are optional and nothing is filled in for them (`ManualPlanParser`). `training_plans.Goal` and `Experience` are null when not said, and
+`ObjectiveDeclaration` says where they come from: `Declared`, `NotDeclared`, or `LegacyUnverified` for rows written before this was
+recorded, when the server filled `GeneralFitness` and `Intermediate` by itself. Those rows keep their values and are not acted on.
+
+- Read them through `TrainingPlan.DeclaredGoal` / `DeclaredExperience`; never `Goal` / `Experience` on a path a manual plan can reach.
+- Plan views answer `"NotDeclared"` (older apps show it as text rather than failing on a null); the account export answers `null` with
+  `objectiveDeclaration`.
+- An undeclared goal or level filters no alternative and scales no recovery estimate.
+- `POST /plans/manual` and `PUT /plans/current/manual` accept `goal` and `experience`. Omitted: nothing is said (create) or what the plan
+  says is kept (edit). `"NotDeclared"` takes it away. Declaring one of the two never turns the stored default of the other into a
+  declaration.
+
 **Manual plans are never written by the engine.** Everything below describes a plan of origin `Generated`. For a plan of origin
 `Manual` (Free or Premium alike) `TrainingPlanService.AdaptAsync` runs the same pure reading (`AdaptationPlanner.Evaluate`) and returns
 it as advice, but returns before any write: no target load, sets, reserve, deload or restore is stored, no record of the engine is

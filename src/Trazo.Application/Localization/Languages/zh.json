@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "你根据 TRAZO 建议采纳的重量。",
  "TRAZO propuso {0} kg.": "TRAZO 建议 {0} 公斤。",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "你为{0}保存了 {1} 公斤（之前：{2} 公斤）。",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "你为{0}保存了 {1} 公斤（之前未设定重量）。"
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "你为{0}保存了 {1} 公斤（之前未设定重量）。",
+ "Un ejercicio que ya no está en el catálogo": "一个已不在目录中的动作"
 }
