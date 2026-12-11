@@ -8,6 +8,6 @@
   <ItemGroup>
     <ProjectReference Include="../Trazo.Domain/Trazo.Domain.csproj" />
     <ProjectReference Include="../Trazo.Training/Trazo.Training.csproj" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
   </ItemGroup>
 </Project>
