@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Товар што го прифати од препорака на TRAZO.",
  "TRAZO propuso {0} kg.": "TRAZO предложи {0} кг.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Зачува {1} кг за {0} (претходно: {2} кг).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Зачува {1} кг за {0} (претходно немаше зададен товар)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Зачува {1} кг за {0} (претходно немаше зададен товар).",
+ "Un ejercicio que ya no está en el catálogo": "Вежба што веќе не е во каталогот"
 }

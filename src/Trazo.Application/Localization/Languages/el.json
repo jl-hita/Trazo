@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Φορτίο που αποδέχτηκες από σύσταση του TRAZO.",
  "TRAZO propuso {0} kg.": "Το TRAZO πρότεινε {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Αποθήκευσες {1} kg στο {0} (πριν: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Αποθήκευσες {1} kg στο {0} (πριν δεν είχε οριστεί φορτίο)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Αποθήκευσες {1} kg στο {0} (πριν δεν είχε οριστεί φορτίο).",
+ "Un ejercicio que ya no está en el catálogo": "Μια άσκηση που δεν υπάρχει πια στον κατάλογο"
 }

@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Obciążenie przyjęte na podstawie zalecenia TRAZO.",
  "TRAZO propuso {0} kg.": "TRAZO zaproponowało {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Zapisano {1} kg w ćwiczeniu {0} (wcześniej: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Zapisano {1} kg w ćwiczeniu {0} (wcześniej nie ustawiono obciążenia)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Zapisano {1} kg w ćwiczeniu {0} (wcześniej nie ustawiono obciążenia).",
+ "Un ejercicio que ya no está en el catálogo": "Ćwiczenie, którego nie ma już w katalogu"
 }

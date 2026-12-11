@@ -402,14 +402,15 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
                 user.GoogleSubject is not null, user.TwoFactorEnabled, user.TimeZoneId, user.CreatedAt, user.LastLoginAt,
                 user.HealthConsentAt, user.HealthConsentWithdrawnAt, user.Language, user.ResearchConsent),
             plans.Select(p => new ExportPlan(
-                p.Id, p.Status.ToString(), p.Goal, p.Experience, p.Split, p.StartDate, p.TotalWeeks, p.TrainingDays, p.MaxSessionMinutes,
+                p.Id, p.Status.ToString(), p.DeclaredGoal, p.DeclaredExperience, p.Split, p.StartDate, p.TotalWeeks, p.TrainingDays, p.MaxSessionMinutes,
                 p.AvailableEquipment, p.ExcludedExerciseIds, p.Limitations, p.IncludeDeloadPhases, p.DeloadEveryTrainingWeeks,
                 p.MacrocycleName, p.MacrocycleNotes, p.CreatedAt,
                 p.Phases.OrderBy(x => x.SequenceNumber).Select(x => new ExportPhase(x.SequenceNumber, x.Name, x.PhaseType, x.StartDate, x.EndDate, x.Objective)).ToList(),
                 sessions.Where(s => s.PlanId == p.Id).Select(s => new ExportSession(
                     s.Id, s.WeekNumber, s.Date, s.Title, s.Status.ToString(), s.EstimatedDurationMinutes, ParseJson(s.PrescriptionJson))).ToList(),
                 p.MusclePriorities, p.ArchiveReason?.ToString(), p.Origin.ToString(), p.SchedulingMode.ToString(),
-                p.GenerationStrategyJson is { } strategy ? ParseJson(strategy) : null))
+                p.GenerationStrategyJson is { } strategy ? ParseJson(strategy) : null,
+                (p.Origin == TrainingPlanOrigin.Generated ? ObjectiveDeclaration.Declared : p.ObjectiveDeclaration).ToString()))
                 .ToList(),
             logs.Select(l => new ExportWorkoutLog(
                 l.Id, l.PlanId, l.PlannedSessionId, l.LoggedAt, l.Outcome.ToString(), l.NonCompletionReason, l.Recovery, l.SessionRpe,
@@ -532,11 +533,11 @@ public sealed record ExportAccount(
     string? Language = null, bool ResearchConsent = false);
 
 public sealed record ExportPlan(
-    Guid Id, string Status, string Goal, string Experience, string Split, DateOnly StartDate, int TotalWeeks, string[] TrainingDays,
+    Guid Id, string Status, string? Goal, string? Experience, string Split, DateOnly StartDate, int TotalWeeks, string[] TrainingDays,
     int MaxSessionMinutes, string[] AvailableEquipment, string[] ExcludedExerciseIds, string[] Limitations, bool IncludeDeloadPhases,
     int DeloadEveryTrainingWeeks, string MacrocycleName, string MacrocycleNotes, DateTimeOffset CreatedAt,
     IReadOnlyList<ExportPhase> Phases, IReadOnlyList<ExportSession> Sessions, string[]? MusclePriorities = null,
-    string? ArchiveReason = null, string? Origin = null, string? Scheduling = null, JsonElement? Strategy = null);
+    string? ArchiveReason = null, string? Origin = null, string? Scheduling = null, JsonElement? Strategy = null, string? ObjectiveDeclaration = null);
 
 public sealed record ExportPhase(int Sequence, string Name, string Type, DateOnly? StartDate, DateOnly? EndDate, string Objective);
 public sealed record ExportSession(Guid Id, int Week, DateOnly? Date, string Title, string Status, int EstimatedDurationMinutes, JsonElement Prescription);

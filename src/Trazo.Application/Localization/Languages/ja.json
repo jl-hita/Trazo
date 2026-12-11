@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "TRAZOのおすすめをもとに適用した重量です。",
  "TRAZO propuso {0} kg.": "TRAZOの提案は{0}kgでした。",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "{0}に{1}kgを保存しました（以前：{2}kg）。",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0}に{1}kgを保存しました（以前は重量の設定なし）。"
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0}に{1}kgを保存しました（以前は重量の設定なし）。",
+ "Un ejercicio que ya no está en el catálogo": "カタログから削除された種目"
 }

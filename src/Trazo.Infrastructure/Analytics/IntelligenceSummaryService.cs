@@ -190,7 +190,7 @@ public sealed class IntelligenceSummaryService(TrazoDbContext db, TimeProvider c
                               && log.PerformedAt >= start && log.PerformedAt < end
                           select new
                           {
-                              Version = block.EngineVersion!, plan.Experience, plan.UserId, LogId = log.Id, log.Outcome, log.PainReported,
+                              Version = block.EngineVersion!, Experience = plan.Experience!, plan.UserId, LogId = log.Id, log.Outcome, log.PainReported,
                               session.PrescriptionJson
                           }).ToListAsync(ct);
         var logIds = rows.Select(r => r.LogId).ToList();

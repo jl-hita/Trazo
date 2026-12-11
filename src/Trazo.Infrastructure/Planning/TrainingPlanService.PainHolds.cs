@@ -41,7 +41,7 @@ public sealed partial class TrainingPlanService
         return open.GroupBy(h => h.ExerciseId?.ToLowerInvariant()).Select(g => g.OrderBy(h => h.OpenedAt).First())
             .OrderBy(h => h.OpenedAt).ThenBy(h => h.ExerciseId, StringComparer.Ordinal)
             .Select(h => new PainHoldView(h.Id, h.ExerciseId,
-                h.ExerciseId is { } id ? NameOf(id, spanish.GetValueOrDefault(id, id)) : null, h.OpenedAt))
+                h.ExerciseId is { } id ? NameOf(id, spanish.GetValueOrDefault(id) ?? T(UnknownExerciseName)) : null, h.OpenedAt))
             .ToList();
     }
 

@@ -385,7 +385,7 @@ public sealed class AccountApiTests : IDisposable
             Reason = "Texto libre con datos personales de Ana", PolicyVersion = "longitudinal-2.0", CreatedAt = Now
         });
         await db.SaveChangesAsync();
-        return (plan.Id, plan.Goal);
+        return (plan.Id, plan.Goal!);
     }
 
     [Theory]

@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Opterećenje koje si prihvatio na preporuku aplikacije TRAZO.",
  "TRAZO propuso {0} kg.": "TRAZO je predložio {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Sačuvao si {1} kg za {0} (pre: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Sačuvao si {1} kg za {0} (pre nije bilo zadatog opterećenja)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Sačuvao si {1} kg za {0} (pre nije bilo zadatog opterećenja).",
+ "Un ejercicio que ya no está en el catálogo": "Вежба које више нема у каталогу"
 }

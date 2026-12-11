@@ -473,6 +473,8 @@ internal static class EnglishCatalog
          "The pending program moved {0} week(s) to continue from this week."),
         ("Sesión omitida a propósito ({0}): no cuenta como entrenamiento ni como exposición y el plan sigue con la siguiente.",
          "Session skipped on purpose ({0}): it counts neither as training nor as an exposure and the plan goes on with the next one."),
+        ("Un ejercicio que ya no está en el catálogo",
+         "An exercise that is no longer in the catalogue"),
         ("Plan manual",
          "Manual plan"),
         ("Llevas {0} días sin entrenar.",

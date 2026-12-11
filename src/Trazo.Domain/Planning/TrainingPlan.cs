@@ -58,6 +58,16 @@ public enum WorkoutOutcome
     NotCompleted
 }
 
+/// <summary>Where the goal and level of a plan come from; see <see cref="TrainingPlan.DeclaredGoal"/>.</summary>
+public enum ObjectiveDeclaration
+{
+    /// <summary>Stored before it was recorded: kept, but not acted on in a plan the user wrote.</summary>
+    LegacyUnverified,
+    /// <summary>The user did not say.</summary>
+    NotDeclared,
+    Declared
+}
+
 /// <summary>
 /// A user's training plan: the profile it was generated for and the macrocycle (a list of phases).
 /// Only the phase summary is stored here; the detailed sessions are generated one mesocycle at a time
@@ -73,8 +83,20 @@ public sealed class TrainingPlan
     public PlanArchiveReason? ArchiveReason { get; set; }
     /// <summary>Immutable provenance: editing a generated plan never turns it into a manual plan.</summary>
     public TrainingPlanOrigin Origin { get; set; } = TrainingPlanOrigin.Generated;
-    public required string Goal { get; set; }
-    public required string Experience { get; set; }
+    /// <summary>Null only in a plan the user wrote without saying what it is for. Read it through <see cref="DeclaredGoal"/>.</summary>
+    public required string? Goal { get; set; }
+    /// <summary>Null only in a plan the user wrote without saying their level. Read it through <see cref="DeclaredExperience"/>.</summary>
+    public required string? Experience { get; set; }
+    /// <summary>
+    /// Whether what <see cref="Goal"/> and <see cref="Experience"/> hold was said by the person. It matters in plans the user wrote:
+    /// the ones created before this was recorded were given a default for both, which cannot be told from a choice.
+    /// </summary>
+    public ObjectiveDeclaration ObjectiveDeclaration { get; set; } = ObjectiveDeclaration.LegacyUnverified;
+
+    /// <summary>The goal to act on: what a generated plan was built for, or what the user said of a plan of theirs. Null otherwise.</summary>
+    public string? DeclaredGoal => Declares ? Goal : null;
+    public string? DeclaredExperience => Declares ? Experience : null;
+    private bool Declares => Origin == TrainingPlanOrigin.Generated || ObjectiveDeclaration == ObjectiveDeclaration.Declared;
     public required string Split { get; set; }
     public DateOnly StartDate { get; set; }
     /// <summary>Plan length in periods: weeks in a calendar plan, cycles (one pass through the session rotation) in a sequence plan.</summary>

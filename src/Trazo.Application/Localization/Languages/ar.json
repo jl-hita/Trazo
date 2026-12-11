@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "حمل قبلته بناءً على توصية من TRAZO.",
  "TRAZO propuso {0} kg.": "اقترح TRAZO {0} كجم.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "حفظت {1} كجم في {0} (السابق: {2} كجم).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "حفظت {1} كجم في {0} (لم يكن هناك حمل محدد من قبل)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "حفظت {1} كجم في {0} (لم يكن هناك حمل محدد من قبل).",
+ "Un ejercicio que ya no está en el catálogo": "تمرين لم يعد في الكتالوج"
 }

@@ -230,8 +230,13 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         var last = bench.GetProperty("lastPerformance");
         if (premium)
         {
-            Assert.Equal(62.5m, last.GetProperty("suggestedLoadKg").GetDecimal());
-            Assert.Equal("increase", last.GetProperty("suggestionBasis").GetString());
+            // The card only carries the load already used: the increase is offered apart, to be accepted.
+            Assert.Equal(60m, last.GetProperty("suggestedLoadKg").GetDecimal());
+            Assert.Equal("repeat", last.GetProperty("suggestionBasis").GetString());
+            var offered = Assert.Single((await JsonAsync(await client.GetAsync("/api/v1/plans/current/load-recommendations")))
+                .GetProperty("items").EnumerateArray());
+            Assert.Equal(62.5m, offered.GetProperty("proposedKg").GetDecimal());
+            Assert.Equal("increase", offered.GetProperty("action").GetString());
         }
         else AssertNothingProposed(last); // not even repeating the last load
         Assert.Equal(!premium, last.GetProperty("adviceWithheld").GetBoolean());
@@ -312,6 +317,8 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         {
             Assert.Equal(60m, paused.GetProperty("suggestedLoadKg").GetDecimal());
             Assert.Equal("repeat", paused.GetProperty("suggestionBasis").GetString());
+            Assert.Empty((await JsonAsync(await client.GetAsync("/api/v1/plans/current/load-recommendations")))
+                .GetProperty("items").EnumerateArray()); // nor is anything offered to be accepted
         }
         else AssertNothingProposed(paused);
 
@@ -324,8 +331,12 @@ public sealed class ManualPlanAutomaticChangesTests() : PlansApiBase(enforced: t
         var later = Bench(await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"))).GetProperty("lastPerformance");
         if (premium)
         {
-            Assert.Equal("increase", later.GetProperty("suggestionBasis").GetString());
-            Assert.Equal(62.5m, later.GetProperty("suggestedLoadKg").GetDecimal());
+            Assert.Equal("repeat", later.GetProperty("suggestionBasis").GetString());
+            Assert.Equal(60m, later.GetProperty("suggestedLoadKg").GetDecimal());
+            var offered = Assert.Single((await JsonAsync(await client.GetAsync("/api/v1/plans/current/load-recommendations")))
+                .GetProperty("items").EnumerateArray());
+            Assert.Equal(62.5m, offered.GetProperty("proposedKg").GetDecimal());
+            Assert.Equal("increase", offered.GetProperty("action").GetString());
         }
         else AssertNothingProposed(later);
     }

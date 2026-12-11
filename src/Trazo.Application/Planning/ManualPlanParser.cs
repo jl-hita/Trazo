@@ -4,8 +4,17 @@ namespace Trazo.Application.Planning;
 
 /// <summary>A validated manual plan; exercises are still ids that the service resolves against the catalog.</summary>
 public sealed record ManualPlan(
-    string Name, string Notes, DateOnly StartDate, int TotalWeeks, TrainingGoal Goal, TrainingExperience Experience,
-    IReadOnlyList<ManualDay> Days, Trazo.Domain.Planning.PlanSchedulingMode SchedulingMode = Trazo.Domain.Planning.PlanSchedulingMode.Calendar);
+    string Name, string Notes, DateOnly StartDate, int TotalWeeks, TrainingGoal? Goal, TrainingExperience? Experience,
+    IReadOnlyList<ManualDay> Days, Trazo.Domain.Planning.PlanSchedulingMode SchedulingMode = Trazo.Domain.Planning.PlanSchedulingMode.Calendar)
+{
+    /// <summary>
+    /// The request spoke about the goal or the level (a value, or <see cref="ManualPlanParser.NotDeclared"/>). Without it an edit keeps
+    /// what the plan says: an app that does not know these fields cannot erase them.
+    /// </summary>
+    public bool StatesObjective { get; init; }
+    public bool StatesGoal { get; init; }
+    public bool StatesExperience { get; init; }
+}
 
 public sealed record ManualDay(
     DayOfWeek? Day, string Title, IReadOnlyList<ManualExercise> Exercises, IReadOnlyList<TrainingSupersetPrescription>? Supersets = null);
@@ -26,6 +35,8 @@ public static class ManualPlanParser
     public const int MaximumExercisesPerDay = 15;
     public const int MaximumSets = 10;
     public const int DefaultRestSeconds = 90;
+    /// <summary>The user does not say their goal or level; also what a plan view answers when they did not.</summary>
+    public const string NotDeclared = "NotDeclared";
 
     /// <summary>One session, checked with the rules of a manual routine; error fields are those of the session ("exercises.1").</summary>
     public static (ManualDay? Day, IReadOnlyDictionary<string, string[]> Errors) ParseSession(
@@ -62,10 +73,21 @@ public static class ManualPlanParser
         if (start < today.AddDays(-PlanProfileParser.StartDateMaxDaysInThePast) || start > today.AddDays(PlanProfileParser.StartDateMaxDaysInTheFuture))
             Fail("startDate", $"La fecha de inicio debe estar entre {PlanProfileParser.StartDateMaxDaysInThePast} días atrás y {PlanProfileParser.StartDateMaxDaysInTheFuture} días adelante.");
 
-        var goal = TrainingGoal.GeneralFitness;
-        if (!string.IsNullOrWhiteSpace(input.Goal) && !TryEnum(input.Goal, out goal)) Fail("goal", "El objetivo no es válido.");
-        var experience = TrainingExperience.Intermediate;
-        if (!string.IsNullOrWhiteSpace(input.Experience) && !TryEnum(input.Experience, out experience)) Fail("experience", "El nivel de experiencia no es válido.");
+        // Nothing is filled in for what the user did not say.
+        TrainingGoal? goal = null;
+        var statesGoal = !string.IsNullOrWhiteSpace(input.Goal);
+        if (statesGoal && !Unsaid(input.Goal))
+        {
+            if (TryEnum(input.Goal, out TrainingGoal parsed)) goal = parsed;
+            else Fail("goal", "El objetivo no es válido.");
+        }
+        TrainingExperience? experience = null;
+        var statesExperience = !string.IsNullOrWhiteSpace(input.Experience);
+        if (statesExperience && !Unsaid(input.Experience))
+        {
+            if (TryEnum(input.Experience, out TrainingExperience parsed)) experience = parsed;
+            else Fail("experience", "El nivel de experiencia no es válido.");
+        }
 
         var mode = Trazo.Domain.Planning.PlanSchedulingMode.Calendar;
         if (!string.IsNullOrWhiteSpace(input.SchedulingMode) && !TryEnum(input.SchedulingMode, out mode))
@@ -150,7 +172,10 @@ public static class ManualPlanParser
 
         if (errors.Count > 0) return new(null, errors.ToDictionary(p => p.Key, p => p.Value.ToArray()));
         return new(new ManualPlan(name, notes, start, weeks, goal, experience,
-                sequence ? days : days.OrderBy(d => ((int)d.Day!.Value + 6) % 7).ToList(), mode),
+                sequence ? days : days.OrderBy(d => ((int)d.Day!.Value + 6) % 7).ToList(), mode)
+            {
+                StatesGoal = statesGoal, StatesExperience = statesExperience, StatesObjective = statesGoal || statesExperience
+            },
             new Dictionary<string, string[]>());
     }
 
@@ -165,6 +190,8 @@ public static class ManualPlanParser
             input.LoadDropPercent ?? d.LoadDropPercent, input.SegmentMinRepetitions ?? d.SegmentMinRepetitions,
             input.SegmentMaxRepetitions ?? d.SegmentMaxRepetitions, input.TargetRir ?? d.TargetRir);
     }
+
+    private static bool Unsaid(string? value) => string.Equals(value?.Trim(), NotDeclared, StringComparison.OrdinalIgnoreCase);
 
     private static bool TryEnum<T>(string? value, out T result) where T : struct, Enum =>
         Enum.TryParse(value?.Trim(), ignoreCase: true, out result) && Enum.IsDefined(result) && !int.TryParse(value, out _);

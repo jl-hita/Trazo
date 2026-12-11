@@ -28,8 +28,8 @@ public static class TrainingExerciseAlternativeFinder
         IReadOnlyList<TrainingMuscleGroup> currentPrimaryMuscles,
         IReadOnlyCollection<TrainingExerciseCandidate> catalog,
         IReadOnlySet<string> excludedExerciseIds,
-        TrainingGoal goal,
-        TrainingExperience experience,
+        TrainingGoal? goal,
+        TrainingExperience? experience,
         IReadOnlyCollection<string>? availableEquipment = null,
         int limit = DefaultLimit)
     {
@@ -50,8 +50,9 @@ public static class TrainingExerciseAlternativeFinder
                 (candidate.IsReviewed || candidate.IsOwnedByCurrentProfessional)
                 && !string.Equals(candidate.ExerciseId, currentExerciseId, StringComparison.OrdinalIgnoreCase)
                 && !excludedExerciseIds.Contains(candidate.ExerciseId)
-                && (int)candidate.MinimumExperience <= (int)experience
-                && (candidate.SuitableGoals.Contains(goal) || TrainingProgramGenerator.IsAccessoryGoalCompatible(candidate, goal))
+                // A goal or a level nobody said filters nothing.
+                && (experience is not { } level || (int)candidate.MinimumExperience <= (int)level)
+                && (goal is not { } wanted || candidate.SuitableGoals.Contains(wanted) || TrainingProgramGenerator.IsAccessoryGoalCompatible(candidate, wanted))
                 && (equipment.Count == 0 || TrainingProgramGenerator.HasRequiredEquipment(candidate.RequiredEquipment, equipment)))
             .ToArray();
 

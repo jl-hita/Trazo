@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Gewicht dat je hebt geaccepteerd op advies van TRAZO.",
  "TRAZO propuso {0} kg.": "TRAZO stelde {0} kg voor.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Je hebt {1} kg opgeslagen bij {0} (eerder: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Je hebt {1} kg opgeslagen bij {0} (eerder was er geen gewicht ingesteld)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Je hebt {1} kg opgeslagen bij {0} (eerder was er geen gewicht ingesteld).",
+ "Un ejercicio que ya no está en el catálogo": "Een oefening die niet meer in de catalogus staat"
 }

@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Záťaž, ktorú si prijal na odporúčanie TRAZO.",
  "TRAZO propuso {0} kg.": "TRAZO navrhlo {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Uložil si {1} kg pri cviku {0} (predtým: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Uložil si {1} kg pri cviku {0} (predtým záťaž nebola nastavená)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Uložil si {1} kg pri cviku {0} (predtým záťaž nebola nastavená).",
+ "Un ejercicio que ya no está en el catálogo": "Cvik, ktorý už v katalógu nie je"
 }

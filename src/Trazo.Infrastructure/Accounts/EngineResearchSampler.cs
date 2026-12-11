@@ -81,12 +81,12 @@ public static class EngineResearchSampler
     /// <summary>The generalised profile of a plan: closed vocabularies and coarse numbers only.</summary>
     public static EngineResearchPlanContext ContextOf(TrainingPlan p) => new()
     {
-        Goal = TokenOrNull(p.Goal), Experience = TokenOrNull(p.Experience), Split = TokenOrNull(p.Split),
+        Goal = TokenOrNull(p.DeclaredGoal), Experience = TokenOrNull(p.DeclaredExperience), Split = TokenOrNull(p.Split),
         Readiness = Readiness.Contains(p.Readiness) ? p.Readiness : null,
         EngineVersion = Version.IsMatch(p.EngineVersion) ? p.EngineVersion : null,
         SessionsPerPeriod = Math.Clamp(p.SessionsPerPeriod, 0, 7),
         TotalPeriodsBand = Math.Min(52, (Math.Max(p.TotalWeeks, 1) + 3) / 4 * 4)
     };
 
-    private static string? TokenOrNull(string value) => Token.IsMatch(value) ? value : null;
+    private static string? TokenOrNull(string? value) => value is not null && Token.IsMatch(value) ? value : null;
 }

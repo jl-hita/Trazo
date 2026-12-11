@@ -61,7 +61,7 @@ public static class RecoveryAdvisor
     public const int AlternativeCandidates = 3;
 
     public static RecoveryRecommendation Recommend(
-        IReadOnlyList<RecoveryCandidate> candidates, IReadOnlyList<RecoveryExposure> history, DateTimeOffset now, TrainingExperience experience,
+        IReadOnlyList<RecoveryCandidate> candidates, IReadOnlyList<RecoveryExposure> history, DateTimeOffset now, TrainingExperience? experience,
         AppLanguage language = AppLanguage.Es, IReadOnlyList<RecoveryCardio>? cardio = null)
     {
         ArgumentNullException.ThrowIfNull(candidates);
@@ -78,7 +78,7 @@ public static class RecoveryAdvisor
     }
 
     public static RecoveryAssessment Assess(
-        RecoveryCandidate candidate, IReadOnlyList<RecoveryExposure> history, DateTimeOffset now, TrainingExperience experience,
+        RecoveryCandidate candidate, IReadOnlyList<RecoveryExposure> history, DateTimeOffset now, TrainingExperience? experience,
         AppLanguage language = AppLanguage.Es) =>
         Assess(candidate, MuscleReadiness(history, experience), now, language);
 
@@ -135,7 +135,7 @@ public static class RecoveryAdvisor
     private static readonly string[] RideMuscles = ["Quadriceps", "Glutes"];
 
     /// <summary>For each muscle, when it will be recovered according to the workout that keeps it busy the longest.</summary>
-    private static Dictionary<string, Readiness> MuscleReadiness(IReadOnlyList<RecoveryExposure> history, TrainingExperience experience)
+    private static Dictionary<string, Readiness> MuscleReadiness(IReadOnlyList<RecoveryExposure> history, TrainingExperience? experience)
     {
         var result = new Dictionary<string, Readiness>(StringComparer.Ordinal);
         var experienceFactor = experience switch

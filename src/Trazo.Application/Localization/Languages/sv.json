@@ -718,5 +718,6 @@
  "Carga que aceptaste a partir de una recomendación de TRAZO.": "Belastning du godkände utifrån en rekommendation från TRAZO.",
  "TRAZO propuso {0} kg.": "TRAZO föreslog {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Du sparade {1} kg i {0} (tidigare: {2} kg).",
- "Guardaste {1} kg en {0} (antes no había carga fijada).": "Du sparade {1} kg i {0} (ingen belastning var inställd tidigare)."
+ "Guardaste {1} kg en {0} (antes no había carga fijada).": "Du sparade {1} kg i {0} (ingen belastning var inställd tidigare).",
+ "Un ejercicio que ya no está en el catálogo": "En övning som inte längre finns i katalogen"
 }

@@ -37,7 +37,7 @@ public sealed partial class TrainingPlanService
         var adherence = await RecentAdherenceAsync(plan, logs, sessions.Select(s => (s.WeekNumber, s.PrescriptionJson)).ToList(), ct);
         return new(Recommendations.Build(
             exposures, adherence, T,
-            id => NameOf(id, names.GetValueOrDefault(id) ?? id),
+            id => NameOf(id, names.GetValueOrDefault(id) ?? T(UnknownExerciseName)),
             id => pending.Where(s => s.Exercises.Any(e => string.Equals(e.ExerciseId, id, StringComparison.OrdinalIgnoreCase)))
                 .Select(s => (Guid?)s.Id).FirstOrDefault()));
     }

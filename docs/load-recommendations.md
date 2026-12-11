@@ -9,8 +9,22 @@ One reading for each exercise and repetition range, for the **next pending sessi
 the session card and the list below all come from it (`TrainingPlanService.LoadReadingsAsync`), using the progression of
 `AdaptationPlanner` unchanged.
 
-The proposal belongs to the next session only. Once it was answered, or that session holds a load the user accepted, the cards of the
-other sessions repeat the load **really lifted** the latest time, until a workout changes it.
+**The card never carries a proposal.** What a card holds is what the app puts in the weight fields, so for every pending session of a
+manual plan `suggestedLoadKg` is only the load **really lifted** the latest time (`suggestionBasis` `repeat`), never harder than what is
+safe now. An increase or a decrease travels only in the recommendation, with its own way to accept or dismiss it. The finish screen
+describes it with the same figure.
+
+The proposal belongs to the next session only; an accepted load is written in that session and in no other.
+
+**The only target a manual plan asks for is an accepted one.** The user's editor writes no loads, so any other target stored in a manual
+plan was put there by the engine before it stopped changing these plans. Pending sessions neither show it nor count it as the current
+load. It is not deleted.
+
+The app applies the same rule on its side: in a manual session it fills a field only from the target or from a `repeat` proposal, so an
+older or cached answer cannot fill in a change.
+
+The step proposed inside a session after the first set (`FirstSetLoadHint`) is separate: it is applied only when the user taps it, and
+is withheld without Premium.
 
 Only changes of load are offered. Nothing is offered when the exercise moves no load, the last exposure is stale, or the same proposal
 was already answered. Nothing that progresses (more load, or less assistance) is offered while there is a pain hold, a strong

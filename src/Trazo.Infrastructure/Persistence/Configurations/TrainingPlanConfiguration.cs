@@ -34,8 +34,10 @@ public sealed class TrainingPlanConfiguration : IEntityTypeConfiguration<Trainin
         builder.Property(x => x.ArchiveReason).HasConversion<string>().HasMaxLength(30);
         builder.Property(x => x.Origin).HasConversion<string>().HasMaxLength(20).IsRequired();
         builder.Property(x => x.SchedulingMode).HasConversion<string>().HasMaxLength(20).IsRequired();
-        builder.Property(x => x.Goal).HasMaxLength(40).IsRequired();
-        builder.Property(x => x.Experience).HasMaxLength(40).IsRequired();
+        // Null when the user wrote a plan without saying them (never filled in with a default).
+        builder.Property(x => x.Goal).HasMaxLength(40);
+        builder.Property(x => x.Experience).HasMaxLength(40);
+        builder.Property(x => x.ObjectiveDeclaration).HasConversion<string>().HasMaxLength(20).IsRequired();
         builder.Property(x => x.Split).HasMaxLength(40).IsRequired();
         builder.Property(x => x.TrainingDays).AsJsonText();
         builder.Property(x => x.AvailableEquipment).AsJsonText();
