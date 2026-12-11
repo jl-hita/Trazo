@@ -211,3 +211,19 @@ public sealed class ManualPlanCoherenceTests() : ManualPlanCoherenceScenarios(nu
 /// <summary>The same on a real PostgreSQL with the real migrations (CI job "postgres").</summary>
 [Trait("Category", "Postgres")]
 public sealed class PostgresManualPlanCoherenceTests() : ManualPlanCoherenceScenarios(PostgresSettings.ConnectionString);
+
+public sealed class NoteIdentifierTests
+{
+    [Theory]
+    [InlineData("bench-press: Dolor, no se sube la carga.", "bench-press")]
+    [InlineData("ex-HorizontalPush: Dolor.", "ex-HorizontalPush")]
+    public void AnExerciseIdentifierIsRecognised(string note, string id) =>
+        Assert.Equal(id, Trazo.Infrastructure.Planning.TrainingPlanService.ExerciseNote().Match(note).Groups["id"].Value);
+
+    [Theory]
+    [InlineData("Chest: objetivo de 10 series efectivas por semana.")]
+    [InlineData("Aviso: revisa tu plan.")]
+    [InlineData("No se recupera ninguna serie porque hay dolor sin resolver.")]
+    public void AMuscleOrAPlainSentenceIsNotTakenForAnExercise(string note) =>
+        Assert.False(Trazo.Infrastructure.Planning.TrainingPlanService.ExerciseNote().Match(note).Success);
+}

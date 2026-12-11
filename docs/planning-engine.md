@@ -318,6 +318,10 @@ recorded, when the server filled `GeneralFitness` and `Intermediate` by itself. 
   says is kept (edit). `"NotDeclared"` takes it away. Declaring one of the two never turns the stored default of the other into a
   declaration.
 
+### Names in adaptation notes
+
+The engine writes an exercise note as `identifier: text` (the identifier starts in lower case). The service replaces the identifier with the name the plan wrote for it, else the catalogue name in the request language, else "an exercise that is no longer in the catalogue". A word with a capital before a colon (a muscle) or a plain sentence is never taken for an identifier.
+
 **Manual plans are never written by the engine.** Everything below describes a plan of origin `Generated`. For a plan of origin
 `Manual` (Free or Premium alike) `TrainingPlanService.AdaptAsync` runs the same pure reading (`AdaptationPlanner.Evaluate`) and returns
 it as advice, but returns before any write: no target load, sets, reserve, deload or restore is stored, no record of the engine is

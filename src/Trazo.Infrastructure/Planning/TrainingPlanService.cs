@@ -209,8 +209,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             ? $"{name}: {T(m.Groups["text"].Value)}"
             : T(note);
 
-    [System.Text.RegularExpressions.GeneratedRegex(@"^(?<id>[^\s:]+): (?<text>.+)$", System.Text.RegularExpressions.RegexOptions.Singleline)]
-    private static partial System.Text.RegularExpressions.Regex ExerciseNote();
+    // An exercise identifier starts in lower case; a muscle ("Chest: ...") or any other word before a colon is not one.
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(?<id>[a-z0-9][^\s:]*): (?<text>.+)$", System.Text.RegularExpressions.RegexOptions.Singleline)]
+    internal static partial System.Text.RegularExpressions.Regex ExerciseNote();
 
     private AdaptationReport Localized(AdaptationReport r, IReadOnlyDictionary<string, string> noteNames) => Lang == AppLanguage.Es
         ? r with { Notes = r.Notes.Select(n => Note(n, noteNames)).ToList() }
