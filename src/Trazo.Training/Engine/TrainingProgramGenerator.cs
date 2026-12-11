@@ -377,16 +377,6 @@ public static class TrainingProgramGenerator
         TrainingProgramGenerationResult Failure(string error) => new(null, [error]);
     }
 
-    /// <summary>
-    /// Automatic intra-block ramp for hypertrophy and strength blocks (internal product heuristic, not a
-    /// guideline figure; general fitness keeps the legacy scheme). Effort rises across the block (RIR offset +1 in week 1, 0 in the middle
-    /// weeks and -1 in the last one; blocks of five weeks or more step down in halves). The last week reaches RIR 1 in hypertrophy;
-    /// beginners stop at RIR 2, and so do the compound lifts of strength. In hypertrophy blocks of three or more weeks volume rises too:
-    /// the first week (the first two in blocks of four or more) trims one set from exercises with three or more sets, the middle weeks
-    /// keep the allocated dose and the last week adds at most one set per muscle, never above the muscle's weekly ceiling, the
-    /// per-exercise limit or the session duration. It is never a deload. A block that continues a previous one has no easier start:
-    /// no extra reserve and no set trimming. A beginner coming back from a deload or a preparation starts at the usual reserve.
-    /// </summary>
     /// <summary>The rest a hypertrophy compound is written with (provisional value, B1-2).</summary>
     public const int HypertrophyCompoundRestSeconds = 120;
 
@@ -404,6 +394,16 @@ public static class TrainingProgramGenerator
             ? plannedSeconds - (HypertrophyOpenerPlanningRestSeconds - HypertrophyCompoundRestSeconds)
             : plannedSeconds;
 
+    /// <summary>
+    /// Automatic intra-block ramp for hypertrophy and strength blocks (internal product heuristic, not a
+    /// guideline figure; general fitness keeps the legacy scheme). Effort rises across the block (RIR offset +1 in week 1, 0 in the middle
+    /// weeks and -1 in the last one; blocks of five weeks or more step down in halves). The last week reaches RIR 1 in hypertrophy;
+    /// beginners stop at RIR 2, and so do the compound lifts of strength. In hypertrophy blocks of three or more weeks volume rises too:
+    /// the first week (the first two in blocks of four or more) trims one set from exercises with three or more sets, the middle weeks
+    /// keep the allocated dose and the last week adds at most one set per muscle, never above the muscle's weekly ceiling, the
+    /// per-exercise limit or the session duration. It is never a deload. A block that continues a previous one has no easier start:
+    /// no extra reserve and no set trimming. A beginner coming back from a deload or a preparation starts at the usual reserve.
+    /// </summary>
     private static IReadOnlyList<TrainingSessionPrescription> ApplyHypertrophyRamp(
         IReadOnlyList<TrainingSessionPrescription> sessions,
         TrainingProgramGenerationRequest request,
@@ -1512,6 +1512,7 @@ public sealed record TrainingProgramGenerationRequest(
     int SelectionSeed = 0,
     // Generates as engine 0.31.0 did, without roles: for a block that had already started under it when its training days change.
     bool RulesBeforeRoles = false,
+    // The caller still has decisions to take with the planned rests and writes the hypertrophy ones itself (WrittenHypertrophyRest).
     bool CallerWritesRest = false,
     // A sequence (asynchronous) plan: the sessions follow one continuous rotation instead of the training days of a week, and
     // TrainingDays is ignored. Null for a calendar plan.
