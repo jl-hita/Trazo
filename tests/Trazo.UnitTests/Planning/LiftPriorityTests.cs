@@ -565,4 +565,38 @@ public sealed class LiftPriorityTests
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Trazo.sln"))) dir = dir.Parent;
         return Path.Combine(dir!.FullName, "src", "Trazo.Infrastructure", "Seeds");
     }
+
+    [Fact]
+    public void DeclaringALiftInAStrengthPlanNeverGivesItFewerWeeklySets()
+    {
+        // With the real catalog: the hinge leads once a week, and the other hinge slot used to move to another exercise "for variety".
+        var lifts = new Dictionary<TrainingMovementPattern, string> { [Squat] = "squat", [Hinge] = "deadlift", [Bench] = "bench-press", [Press] = "ohp" };
+        var catalog = RealCatalog.Candidates();
+        foreach (var seed in new[] { 1, 7, 23 })
+        foreach (var days in new[] { 3, 4 })
+        foreach (var minutes in new[] { 45, 60, 75 })
+        foreach (var family in lifts.Keys)
+        {
+            var profile = PlanTestCatalog.Profile(TrainingGoal.Strength, TrainingExperience.Intermediate, days, [], null, null, 12, minutes);
+            int Sets(TrainingMovementPattern[]? declared) => MesocycleGenerator.Generate(profile with { PriorityLifts = declared }, seed,
+                    new MesocycleSlot(1, 1, "accumulation", 1, 4), catalog)
+                .Sessions.Where(x => x.WeekNumber == 3).SelectMany(Exercises).Where(e => e.ExerciseId == lifts[family]).Sum(e => e.Sets);
+            var with = Sets([family]);
+            var without = Sets(null);
+            Assert.True(with >= without, $"seed {seed} {days}d {minutes}m {family}: {with} sets, {without} without it");
+        }
+    }
+
+    [Theory]
+    [InlineData(TrainingExperience.Intermediate, 45, 120)]
+    [InlineData(TrainingExperience.Intermediate, 60, 120)]
+    [InlineData(TrainingExperience.Intermediate, 75, 180)]
+    [InlineData(TrainingExperience.Beginner, 60, 120)]
+    [InlineData(TrainingExperience.Beginner, 75, 150)]
+    public void TheDeclaredLiftOfAHypertrophyPlanRestsLongOnlyWhereSessionsHaveRoomForIt(TrainingExperience experience, int minutes, int rest)
+    {
+        var block = Generate(TrainingGoal.Hypertrophy, 3, [Bench], experience, minutes: minutes);
+        Assert.NotEmpty(Leads(block, 3));
+        Assert.All(Leads(block, 3), l => Assert.Equal(rest, l.Lead.RestSeconds));
+    }
 }

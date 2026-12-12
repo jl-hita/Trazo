@@ -225,9 +225,15 @@ public static class TrainingProgramGenerator
                 // across a mesocycle supports progression and performance tracking.
                 var bestScore = compatibleCandidates.Max(Score);
                 // The main lift of a strength session is always the best heavy lift of its pattern.
+                // A declared lift that leads only once a week keeps the other exposure of its family: variety must not leave a person with
+                // less of the very lift they asked to get stronger at.
+                var declaredLift = !leads && strength && liftPriorities.Lead.Count(family => family == pattern) == 1
+                    ? TrainingLiftPriorities.MostSpecific(compatibleCandidates.Where(StrengthAptitudes.IsHigh).ToArray())
+                        .FirstOrDefault(x => x.LiftSpecificity is not null)
+                    : null;
                 var candidate = leads
                     ? ordered[0]
-                    : ordered
+                    : declaredLift ?? ordered
                         .Where(x => bestScore - Score(x) <= PoolPriorityWindow)
                         .MinBy(x => selectedThisWeek.GetValueOrDefault(x.ExerciseId))!;
 
@@ -240,6 +246,10 @@ public static class TrainingProgramGenerator
                     highAptitude: StrengthAptitudes.IsHigh(candidate),
                     opensWithHeavyLift: isFirstExercise && TrainingExerciseSelection.IsHeavy(candidate),
                     rulesBeforeRoles: request.RulesBeforeRoles);
+                // The long rest of a declared lift takes the time of other work. Where sessions are short, that work is a muscle's
+                // weekly minimum, so the lift rests like the other heavy compounds of a hypertrophy plan.
+                if (role == ExerciseRole.PrimaryLift && !strength && request.MaximumSessionDurationMinutes < MinutesForTheLongLiftRest)
+                    rest = Math.Min(rest, ShortSessionLiftRestSeconds);
                 (minReps, maxReps) = role == ExerciseRole.PrimaryLift
                     ? (minReps, maxReps)
                     : RepetitionsFor(request.Goal, request.Experience, candidate, minReps, maxReps);
@@ -1371,6 +1381,10 @@ public static class TrainingProgramGenerator
     private const int DirectArmSets = 2;
     private const int MaximumWeeklyHamstringAccessories = 2;
     private const int ShortSessionMinutes = 45;
+
+    // Internal product heuristics for the declared lift of a hypertrophy plan (provisional).
+    private const int MinutesForTheLongLiftRest = 75;
+    private const int ShortSessionLiftRestSeconds = 120;
     private const int DenseAccessorySlots = 2;
 
     private static Func<IReadOnlyList<TrainingExercisePrescription>, IReadOnlyList<TrainingSupersetPair>>? SupersetPairing(

@@ -1296,14 +1296,28 @@ week allows, and two priorities never share a session. In the sessions it leads:
 - the exercise is the most specific one the equipment, level and exclusions allow (`Reference`, else `Variation`) that also admits heavy
   loads; it opens the session and takes the `PrimaryLift` role;
 - in hypertrophy plans it is prescribed 3 sets of 5–8 repetitions at RIR 2 (beginners: 6–10 at RIR 3; 5 is the bottom of the range the
-  catalog allows for hypertrophy), 180 s of rest (beginners 150 s), and the written hypertrophy rest rule does not shorten it;
+  catalog allows for hypertrophy), 180 s of rest (beginners 150 s) when the plan's sessions are 75 minutes or longer and 120 s when they are shorter, and the written
+  hypertrophy rest rule does not shorten it;
 - it takes its muscles' weekly volume before the other exercises and is the last to lose sets when time or a ceiling forces it. When it
   leads twice a week it stops at four sets each time; when it leads once it keeps the ceiling of any exercise, so declaring a lift does not
   leave it with fewer weekly sets than it would have had. In strength plans the lead was already the `PrimaryLift`; the priority chooses
   *which* patterns lead and when.
 
+In a strength plan, a declared family that leads only once a week (the hinge, or a lift sharing a short week with another) uses the
+same lift, at its secondary dose, in the family's other slot: the preference for variety must not leave a person with less of the lift
+they asked for.
+
+**Effect on the other muscles (measured, not guaranteed).** The goal is not the same volume as a plan without priorities: the lift gains
+sets (on average from about 3 to about 7 a week) and that time comes from somewhere. The criterion used is that no muscle should fall
+under the engine's own weekly minimum because of the priority, to the extent time allows. Over 1,728 combinations (two goals, three
+levels, 3 to 6 days, 45/60/75 minutes, every single and pair, three seeds, full equipment): in strength plans no muscle falls under its
+minimum in any week; in hypertrophy plans the number of muscle-weeks under it stays about the same (763 against 740 of 5,370 in a full
+week), with 84 falling under it and 61 rising above it. The falls are only in 45 and 60 minute sessions, at most 3 sets, mostly
+triceps, hamstrings and chest; the worst case is an advanced lifter with three 45-minute sessions prioritising the squat (hamstrings
+8.5 to 5 effective sets). Longer sessions avoid it.
+
 Declaring a lift never takes a movement pattern out of a session: what the week would have held without it stays behind the lead. Weekly
-volume ceilings are the usual ones. The session time limit the engine plans against is respected with priorities as without them. The longer rest of the lead uses
+volume ceilings are the usual ones. The session time limit the engine plans against is respected with priorities as without them. The lead's sets and rest use
 more of that time, so an individual session can be several minutes longer than its counterpart without priorities; the duration shown to
 the person also counts the closing of the session, which can take it past the requested time with or without priorities.
 
