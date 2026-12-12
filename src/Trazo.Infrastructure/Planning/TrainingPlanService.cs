@@ -287,7 +287,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             new PreparationOptions(
                 Names<TrainingReadiness>(), PreparationPhase.MinimumWeeks, PreparationPhase.MaximumWeeks, PreparationPhase.NewWeeks,
                 PreparationPhase.ReturningShortBreakWeeks, PreparationPhase.ReturningLongBreakWeeks, PreparationPhase.LongBreakMonths,
-                PreparationPhase.MinimumWeeksAfter));
+                PreparationPhase.MinimumWeeksAfter),
+            new PriorityLiftOptions(
+                TrainingLiftPriorities.Eligible.Select(f => f.ToString()).ToArray(), TrainingLiftPriorities.MaximumFamilies,
+                Enum.GetValues<TrainingGoal>().Where(TrainingLiftPriorities.Allows).Select(g => g.ToString()).ToArray()));
     }
 
     private static string[] Names<T>() where T : struct, Enum => Enum.GetNames<T>();
@@ -328,6 +331,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             MaxSessionMinutes = profile.MaxSessionMinutes, AvailableEquipment = profile.AvailableEquipment.ToArray(),
             ExcludedExerciseIds = profile.ExcludedExerciseIds.ToArray(), Limitations = profile.Limitations.ToArray(),
             MusclePriorities = EncodePriorities(profile.MusclePriorities),
+            PriorityLifts = TrainingLiftPriorities.Normalise(profile.Goal, profile.PriorityLifts).Select(f => f.ToString()).ToArray(),
             IncludeDeloadPhases = profile.IncludeDeloadPhases, DeloadEveryTrainingWeeks = profile.DeloadEveryTrainingWeeks,
             Readiness = profile.Readiness.ToString(), PreparationWeeks = profile.PreparationWeeks, LongBreak = profile.LongBreak,
             Seed = planSeed, GenerationStrategyJson = profile.Strategy?.ToJson(), EngineVersion = string.Empty, MacrocycleName = name ?? macrocycle.Draft.Name,
@@ -3311,7 +3315,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         plan.MaxSessionMinutes, plan.AvailableEquipment,
         plan.ExcludedExerciseIds, plan.Limitations, Enum.Parse<TrainingProgramSplit>(plan.Split), plan.IncludeDeloadPhases,
         plan.DeloadEveryTrainingWeeks, plan.SchedulingMode, plan.SessionsPerPeriod, DecodePriorities(plan.MusclePriorities),
-        Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks, ProgramStrategy.FromJson(plan.GenerationStrategyJson), plan.LongBreak);
+        Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks, ProgramStrategy.FromJson(plan.GenerationStrategyJson), plan.LongBreak,
+        plan.PriorityLifts.Select(Enum.Parse<TrainingMovementPattern>).ToArray());
 
     /// <summary>"Muscle:Priority" entries for the plan row; Grow is the default and is never stored.</summary>
     private static string[] EncodePriorities(IReadOnlyDictionary<TrainingMuscleGroup, TrainingMusclePriority>? priorities) =>
@@ -3566,7 +3571,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             plan.SchedulingMode.ToString(), plan.SessionsPerPeriod,
             DecodePriorities(plan.MusclePriorities).ToDictionary(pair => pair.Key.ToString(), pair => pair.Value.ToString()),
             EarliestLogDate: plan.StartDate.AddDays(-plan.ScheduleShiftDays),
-            CanChangeTrainingDays: plan.Status == TrainingPlanStatus.Active && CanChangeDays(plan) && position.State != PlanTimeline.Finished);
+            CanChangeTrainingDays: plan.Status == TrainingPlanStatus.Active && CanChangeDays(plan) && position.State != PlanTimeline.Finished,
+            PriorityLifts: plan.PriorityLifts);
     }
 
     /// <summary>What the user did with the exercise a swapped one replaced, shown only while the replacement has no history of its own.</summary>

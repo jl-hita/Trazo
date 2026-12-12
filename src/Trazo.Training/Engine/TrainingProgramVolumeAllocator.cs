@@ -13,6 +13,7 @@ public static class TrainingProgramVolumeAllocator
     // The first lift of a strength session is its main lift: it may reach five sets (3-5 is the usual strength dose
     // for the lift being trained), while the remaining exercises keep the three-set ceiling.
     private const int MaximumSetsForStrengthPrimaryLift = 5;
+    private const int MaximumSetsForHypertrophyPriorityLift = 4;
     // A session that uses less than this share of the time the user offered may raise its compound lifts up to the
     // weekly ceiling of the muscles involved (never beyond it).
     private const decimal TimeFillUtilisation = 0.70m;
@@ -284,7 +285,10 @@ public static class TrainingProgramVolumeAllocator
         generatedPlan && CapsBeginner(goal, experience) ? GetMaximumSetsPerExercise(goal, experience)
         : generatedPlan && goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise)
             ? MaximumSetsForStrengthPrimaryLift
-            : GetMaximumSetsPerExercise(goal);
+            // The heavy exposure of a priority lift inside a hypertrophy plan stays at what a heavy session can repeat.
+            : generatedPlan && goal == TrainingGoal.Hypertrophy && exercise.Role == ExerciseRole.PrimaryLift
+                ? Math.Min(GetMaximumSetsPerExercise(goal), MaximumSetsForHypertrophyPriorityLift)
+                : GetMaximumSetsPerExercise(goal);
 
     /// <summary>Effective sets per muscle: direct plus indirect work, each by its coefficient.</summary>
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> CalculateEffectiveVolume(

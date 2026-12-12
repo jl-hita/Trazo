@@ -37,7 +37,9 @@ public sealed record PlanView(
     // The first day a workout of this plan can be dated.
     DateOnly? EarliestLogDate = null,
     // Whether the user can change the training days and split: a generated calendar plan, not a prebuilt program, not finished.
-    bool CanChangeTrainingDays = false);
+    bool CanChangeTrainingDays = false,
+    // Families of lift the plan was created to get stronger at (empty = none declared). Fixed for the life of the plan.
+    IReadOnlyList<string>? PriorityLifts = null);
 
 /// <summary>
 /// What a muscle priority asked for and what the block in progress really holds, in effective weekly sets. <c>Status</c> is Met, Below or Above;
@@ -279,7 +281,14 @@ public sealed record PlanOptions(
     IReadOnlyList<DayOption> DayOptions, string WeekStartsOn, string DefaultTimeZone,
     IReadOnlyList<string>? SchedulingModes = null, int MinimumSessionsPerPeriod = 2, int MaximumSessionsPerPeriod = 6,
     IReadOnlyList<SplitSupportOption>? SplitSupport = null,
-    PreparationOptions? Preparation = null);
+    PreparationOptions? Preparation = null,
+    PriorityLiftOptions? PriorityLifts = null);
+
+/// <summary>
+/// The families of lift a person can declare as the ones they want to get stronger at, how many at most, and the goals that accept them.
+/// Absent in a server that does not know them, so a client only offers what the server understands.
+/// </summary>
+public sealed record PriorityLiftOptions(IReadOnlyList<string> Families, int Maximum, IReadOnlyList<string> Goals);
 
 /// <summary>The starting points a plan can declare and the weeks of preparation each one suggests (the user may change them within the limits).</summary>
 public sealed record PreparationOptions(

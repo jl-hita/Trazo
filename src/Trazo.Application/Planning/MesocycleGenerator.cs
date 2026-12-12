@@ -89,6 +89,7 @@ public static class MesocycleGenerator
             SelectionSeed: seed,
             RulesBeforeRoles: rulesBeforeRoles,
             CallerWritesRest: true,
+            PriorityLifts: profile.PriorityLifts,
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
             MinimumSessionDurationMinutes: profile.MinimumSessionMinutes,
             // Only the program of the plan makes it dense; the caller only says what pain holds back.
@@ -154,7 +155,7 @@ public static class MesocycleGenerator
 
     private static TechniqueSession WithWrittenRest(TechniqueSession session) => session with
     {
-        Exercises = session.Exercises.Select(e => e with { RestSeconds = TrainingProgramGenerator.WrittenHypertrophyRest(e.RestSeconds) }).ToArray(),
+        Exercises = session.Exercises.Select(e => e with { RestSeconds = TrainingProgramGenerator.WrittenHypertrophyRest(e.RestSeconds, e.Role) }).ToArray(),
         Supersets = session.Supersets.Select(s => s with
         {
             RestAfterRoundSeconds = TrainingProgramGenerator.WrittenHypertrophyRest(s.RestAfterRoundSeconds)

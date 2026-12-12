@@ -206,9 +206,10 @@ public static class TrainingAdaptationPrescriptionAdjuster
             if (target["technique"] is JsonObject technique &&
                 !(replacement.AllowedTechniques ?? []).Any(t => string.Equals(t.ToString(), technique["type"]?.ToString(), StringComparison.OrdinalIgnoreCase)))
                 RemoveTechnique(target);
+            var leadNote = SettleLeadRole(target, replacement);
             // The approach sets depend on the muscles of the exercise: the replacement gets its own (what the generator would give it).
             RefreshWarmups(items);
-            var rationale = $"Intercambio solicitado por el paciente: {originalName} → {replacement.Name} (mismo patrón o mismos músculos principales).";
+            var rationale = $"Intercambio solicitado por el paciente: {originalName} → {replacement.Name} (mismo patrón o mismos músculos principales).{leadNote}";
             target["selectionRationale"] = rationale.Length <= 500 ? rationale : rationale[..500];
 
             legacyPrescription = string.Join(Environment.NewLine, exercises.OfType<JsonObject>()
@@ -219,6 +220,28 @@ public static class TrainingAdaptationPrescriptionAdjuster
         catch (JsonException) { return false; }
         catch (InvalidOperationException) { return false; }
         catch (FormatException) { return false; }
+    }
+
+    /// <summary>
+    /// The lift a session is built around is a role of the slot, not a property of the exercise: a replacement keeps it only if it can
+    /// take that work (<see cref="StrengthAptitudes"/>). One that cannot (a goblet squat for a barbell squat) does not inherit the heavy dose
+    /// either: it becomes ordinary work of its goal, with the repetitions and rest that work has. Returns the sentence that says so.
+    /// </summary>
+    private static string SettleLeadRole(JsonObject target, TrainingExerciseCandidate replacement)
+    {
+        if (ReadString(target, "role", string.Empty) != nameof(ExerciseRole.PrimaryLift) || StrengthAptitudes.IsHigh(replacement)) return string.Empty;
+        var strengthLead = ReadInt(target, "maxRepetitions", 12) <= 6;
+        target["role"] = strengthLead ? nameof(ExerciseRole.StrengthDevelopment) : nameof(ExerciseRole.MuscleDevelopment);
+        if (ReadInt(target, "maxRepetitions", 12) <= 8)
+        {
+            var (min, max) = strengthLead ? (5, 8)
+                : replacement.HypertrophyPreferredRepRange is { } preferred ? (preferred.Min, preferred.Max) : (8, 12);
+            target["minRepetitions"] = min;
+            target["maxRepetitions"] = max;
+        }
+        var rest = ReadInt(target, "restSeconds", 0);
+        if (strengthLead ? rest > 180 : rest > 120) target["restSeconds"] = strengthLead ? 180 : 120;
+        return " El sustituto no admite cargas altas: deja de ser el levantamiento principal de la sesión y se trabaja como el resto de su objetivo.";
     }
 
     /// <summary>

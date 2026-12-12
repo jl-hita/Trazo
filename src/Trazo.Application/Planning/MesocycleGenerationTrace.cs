@@ -77,6 +77,9 @@ public static class MesocycleGenerationTrace
                 limitations = Sorted(profile.Limitations),
                 musclePriorities = (profile.MusclePriorities ?? new Dictionary<TrainingMuscleGroup, TrainingMusclePriority>())
                     .OrderBy(p => p.Key).ToDictionary(p => p.Key.ToString(), p => p.Value.ToString()),
+                // The families the plan was created to get stronger at; null for a plan without them, so older snapshots read the same.
+                priorityLifts = TrainingLiftPriorities.Normalise(profile.Goal, profile.PriorityLifts) is { Count: > 0 } lifts
+                    ? lifts.Select(f => f.ToString()).ToArray() : null,
                 includeDeloadPhases = profile.IncludeDeloadPhases,
                 deloadEveryTrainingWeeks = profile.DeloadEveryTrainingWeeks,
                 startDate = profile.StartDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),

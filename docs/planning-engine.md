@@ -1272,3 +1272,54 @@ sessions, and a new report opens it again. Confirming lifts that hold only. Sess
 for an increase: a normal session comes first. A strong discomfort keeps its window of three exposures. At start-up, holds are
 opened for what pain was already holding back, and nothing older. The learning between blocks adds no set, and gives none back, while a session pain is held; with pain on an exercise it
 only drops a raise that would give that exercise more sets.
+
+## Priority lifts (engine 0.33.0)
+
+A person who trains for strength or for hypertrophy may say, when creating a generated plan, which families of lift they want to get
+stronger at: `Squat`, `Hinge` (the deadlift pattern), `HorizontalPush` and `VerticalPush`. At most two; pulls are not offered.
+It is optional and has no default: nobody is given priorities they did not ask for, and a plan without them is generated exactly as before
+(the classical-plan golden is byte-identical apart from the version line).
+
+**What the engine does with them.** The priority is a *dose* decision, not a volume decision. Each priority family leads up to two sessions
+a week (the hinge, one: the heaviest work on the lower back is limited by recovery rather than by preference), spaced as far apart as the
+week allows, and two priorities never share a session. In the sessions it leads, the lift:
+
+- opens the session (it is placed first and the orderer keeps it there);
+- is a high-aptitude exercise when the equipment allows one, preferring the free barbell version of the family, read from the exercise metadata (barbell, both sides at once), never from its name;
+- takes the `PrimaryLift` role: in hypertrophy plans 3 sets of 4–8 repetitions at RIR 2 (beginners: 6–10 at RIR 3), 180 s of rest
+  (beginners 150 s), at most 4 sets, and the written hypertrophy rest rule does not shorten it. In strength plans the lead was already the
+  `PrimaryLift`; the priority chooses *which* patterns lead and when.
+
+Weekly volume per muscle is allocated as before; the selection of the complementary exercises is unchanged. A session can be at most a few
+minutes longer than without the priority (the longer rest of the lead).
+
+**When the priority cannot be honoured** the plan is still generated and the quality report says why (`selectionWarnings`, in Spanish like the
+other generator warnings): no exercise of the family admits heavy loads with the equipment available; the family is absent from the
+sessions (for example it is excluded); the sessions are taken by the other priority; or the week has a single session for it.
+
+**Substitution.** Replacing a lead by an exercise that does not admit heavy loads (`TrySwapExercise`) takes the role away from it:
+it becomes `StrengthDevelopment` if the original asked for 6 repetitions or fewer, `MuscleDevelopment` otherwise, and the rationale says so.
+
+**Storage and lifetime.** `TrainingPlan.PriorityLifts` (text JSON array, `'[]'` for every plan that existed before, migration
+`20261223100000_PlanPriorityLifts`, additive and reversible). It is written once, at creation, and **never changed**: there is no endpoint
+to edit it; another choice means another plan. The snapshot of each block records the families it was generated with
+(`profile.priorityLifts`, absent when none), so a block is always read as it was generated. A block generated before 0.33.0, or without
+priorities, is not altered when its sessions are regenerated (change of training days): `rulesBeforeRoles` blocks ignore priorities.
+
+**Manual plans** carry no priorities: the field is ignored if sent, the view and the export show none, nothing about the prescription
+the user wrote changes, and a priority never authorises a recommendation (Premium recommendations still need explicit acceptance).
+
+**API.** `POST /api/v1/plans` accepts `priorityLifts: string[]`; `GET /api/v1/plans/current` returns it (empty when none);
+`GET /api/v1/plans/options` returns `priorityLifts: { families, maximum, goals }` so a client only offers what the server understands;
+the account export includes it. Invalid input (unknown or repeated family, more than two, goal other than strength or hypertrophy) is a
+400 with the error under `priorityLifts`. Older clients do not send or read it and keep working unchanged.
+
+**Evidence and its limits.** The ACSM 2026 position stand (overview of reviews, resistance training for muscle function, hypertrophy
+and physical performance in healthy adults) was consulted only through its public summary, not the full text: it supports that consistent
+training matters most, that heavier loads (around 80 % of 1RM) in 2–3 sets favour strength, that volume around 10 sets per muscle and week
+suits hypertrophy, and that individualisation matters. Those points justify *not* adding volume and giving the lead heavier work.
+The choice of two exposures a week and the single hinge exposure is product design with professional-consensus support (frequency effects
+in volume-equated meta-analyses are small), not a result of the review. The preference for the free barbell version and the aptitude derived from the
+equipment are provisional and need calibration. TRAZO is not a powerlifting application: there is no peaking toward a competition lift,
+no secondary objective and no per-lift periodisation.
+

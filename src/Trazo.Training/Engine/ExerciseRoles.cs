@@ -62,7 +62,8 @@ public static class ExerciseRoles
         {
             TrainingGoal.Strength => leads ? ExerciseRole.PrimaryLift
                 : supporting ? ExerciseRole.MuscleDevelopment : ExerciseRole.StrengthDevelopment,
-            TrainingGoal.Hypertrophy => ExerciseRole.MuscleDevelopment,
+            // Only a family the person declared leads a hypertrophy session.
+            TrainingGoal.Hypertrophy => leads ? ExerciseRole.PrimaryLift : ExerciseRole.MuscleDevelopment,
             _ => supporting ? ExerciseRole.Complementary : ExerciseRole.StrengthDevelopment
         };
     }
