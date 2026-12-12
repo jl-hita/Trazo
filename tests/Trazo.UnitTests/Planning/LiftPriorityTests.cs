@@ -599,4 +599,89 @@ public sealed class LiftPriorityTests
         Assert.NotEmpty(Leads(block, 3));
         Assert.All(Leads(block, 3), l => Assert.Equal(rest, l.Lead.RestSeconds));
     }
+
+    // The deadlift and the hamstring rules of the hinge (INC-084) --------------------------------------------------------------------
+
+    // Every hinge of the library that can be the lift of the family, the lift itself first.
+    private static readonly string[] Deadlifts = ["deadlift", "sumo-deadlift", "hex-bar-deadlift", "romanian-deadlift", "deficit-deadlift"];
+
+    private static MesocycleGeneration Deadlifting(
+        TrainingGoal goal, string[] equipment, string[]? excluded = null, string[]? limitations = null, int days = 3, int minutes = 75,
+        TrainingExperience experience = TrainingExperience.Intermediate)
+    {
+        var profile = PlanTestCatalog.Profile(goal, experience, days, equipment, excluded, limitations, 12, minutes) with { PriorityLifts = [Hinge] };
+        var result = MesocycleGenerator.Generate(profile, 7, new MesocycleSlot(1, 1, "accumulation", 1, 4), Catalog);
+        Assert.True(result.Succeeded, string.Join(" || ", result.Errors));
+        return result;
+    }
+
+    private static string[] HingeWarnings(MesocycleGeneration block) =>
+        block.Quality!.Warnings.Where(w => w.StartsWith("Prioridad del peso muerto")).ToArray();
+
+    [Theory]
+    [InlineData("barbell")]
+    [InlineData("barbell,squat-rack,bench,dumbbell")]
+    [InlineData("barbell,squat-rack,bench,dumbbell,cable,pull-up-bar")]
+    [InlineData("barbell,squat-rack,bench,dumbbell,leg-curl-machine")]
+    public void ADeclaredDeadliftLeadsWhereverItCanBeDone_WithOrWithoutHamstringAccessories(string equipment)
+    {
+        foreach (var goal in new[] { TrainingGoal.Hypertrophy, TrainingGoal.Strength })
+        foreach (var experience in new[] { TrainingExperience.Intermediate, TrainingExperience.Advanced })
+        foreach (var days in new[] { 2, 3, 4 })
+        foreach (var minutes in new[] { 45, 60, 75 })
+        {
+            var block = Deadlifting(goal, equipment.Split(','), days: days, minutes: minutes, experience: experience);
+            var label = $"{goal} {experience} {days}d {minutes}m";
+            Assert.Empty(HingeWarnings(block));
+            foreach (var week in new[] { 1, 2, 3, 4 })
+            {
+                var leads = Leads(block, week).Where(l => PatternOf(l.Lead.ExerciseId) == Hinge).ToList();
+                // A strength session with nothing else heavy to be built around (a lone barbell) takes the deadlift again.
+                if (goal == TrainingGoal.Hypertrophy) Assert.True(leads.Count == 1, $"{label} week {week}: {leads.Count} hinge leads");
+                else Assert.True(leads.Count >= 1, $"{label} week {week}: no hinge lead");
+                Assert.All(leads, l => Assert.True(l.Lead.ExerciseId == "deadlift", $"{label} week {week}: {l.Lead.ExerciseId}"));
+            }
+        }
+    }
+
+    [Fact]
+    public void WithoutHamstringAccessories_TheOtherHingeOfAHypertrophyWeekStillTrainsTheHamstringsDirectly()
+    {
+        var block = Deadlifting(TrainingGoal.Hypertrophy, ["barbell", "squat-rack", "bench", "dumbbell"], days: 3);
+        var others = Week(block, 3).SelectMany(Exercises)
+            .Where(e => PatternOf(e.ExerciseId) == Hinge && e.Role != ExerciseRole.PrimaryLift).ToList();
+        Assert.NotEmpty(others);
+        Assert.All(others, e => Assert.Contains(TrainingMuscleGroup.Hamstrings, Catalog.Single(c => c.ExerciseId == e.ExerciseId).PrimaryMuscleGroups));
+    }
+
+    [Theory]
+    [InlineData(TrainingGoal.Hypertrophy, "trap-bar,dumbbell,bench", "deadlift", "hex-bar-deadlift")]
+    [InlineData(TrainingGoal.Hypertrophy, "barbell,squat-rack,bench,dumbbell", "deadlift,romanian-deadlift,deficit-deadlift,hex-bar-deadlift", "sumo-deadlift")]
+    [InlineData(TrainingGoal.Strength, "barbell,squat-rack,bench,dumbbell", "deadlift,romanian-deadlift,deficit-deadlift,hex-bar-deadlift", "sumo-deadlift")]
+    public void WhenTheDeadliftCannotBeDone_TheOnlyVariationLeadsEvenIfItTrainsTheHamstringsLess(
+        TrainingGoal goal, string equipment, string excluded, string expected)
+    {
+        var block = Deadlifting(goal, equipment.Split(','), excluded.Split(','));
+        Assert.Contains(HingeWarnings(block), w => w.Contains("se trabaja con una variante suya"));
+        var lead = Assert.Single(Leads(block, 3), l => PatternOf(l.Lead.ExerciseId) == Hinge);
+        Assert.Equal(expected, lead.Lead.ExerciseId);
+    }
+
+    [Theory]
+    [InlineData("every-variant-excluded", TrainingExperience.Intermediate, "barbell,squat-rack,bench,dumbbell")]
+    [InlineData("no-barbell", TrainingExperience.Intermediate, "dumbbell,bench,cable")]
+    [InlineData("beginner", TrainingExperience.Beginner, "barbell,squat-rack,bench,dumbbell")]
+    [InlineData("lower-back", TrainingExperience.Intermediate, "barbell,squat-rack,bench,dumbbell")]
+    public void WhenNothingCanBeTheLift_ThePlanSaysSoAndNoOtherHingeLeads(string reason, TrainingExperience experience, string equipment)
+    {
+        foreach (var goal in new[] { TrainingGoal.Hypertrophy, TrainingGoal.Strength })
+        {
+            var block = Deadlifting(goal, equipment.Split(','), reason == "every-variant-excluded" ? Deadlifts : null,
+                reason == "lower-back" ? ["LowerBack"] : null, experience: experience);
+            Assert.Contains(HingeWarnings(block), w => w.Contains("ni el levantamiento ni una variante"));
+            var leads = block.Sessions.SelectMany(Exercises).Where(e => e.Role == ExerciseRole.PrimaryLift && PatternOf(e.ExerciseId) == Hinge);
+            if (goal == TrainingGoal.Hypertrophy) Assert.False(leads.Any(), reason);
+            else Assert.All(leads, e => Assert.DoesNotContain(e.ExerciseId, Deadlifts));
+        }
+    }
 }

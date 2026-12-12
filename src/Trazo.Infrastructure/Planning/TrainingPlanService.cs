@@ -749,9 +749,13 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var blocks = plan.Mesocycles.Where(m => !m.IsDeload).OrderBy(m => m.StartWeek).ToList();
         var block = blocks.LastOrDefault(m => m.StartWeek <= position.Week) ?? blocks.FirstOrDefault();
         if (block is null) return null;
-        var sessions = await db.PlannedSessions.AsNoTracking().Where(s => s.MesocycleId == block.Id && s.WeekNumber == block.StartWeek)
-            .OrderBy(s => s.SequenceIndex).Select(s => s.PrescriptionJson).ToListAsync(ct);
-        if (sessions.Count == 0) return null;
+        // The last week of the block, not its first: a change of training days never rewrites the week in progress, so the weeks
+        // already behind can still be laid out the old way for as long as the block lasts.
+        var planned = await db.PlannedSessions.AsNoTracking().Where(s => s.MesocycleId == block.Id)
+            .OrderBy(s => s.SequenceIndex).Select(s => new { s.WeekNumber, s.PrescriptionJson }).ToListAsync(ct);
+        if (planned.Count == 0) return null;
+        var lastWeek = planned.Max(s => s.WeekNumber);
+        var sessions = planned.Where(s => s.WeekNumber == lastWeek).Select(s => s.PrescriptionJson).ToList();
         var leads = sessions.SelectMany(json => PrescriptionJson.Read(json).Where(e => e.Role == ExerciseRole.PrimaryLift)).ToList();
         var ids = leads.Select(l => l.ExerciseId).Distinct().ToList();
         var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))

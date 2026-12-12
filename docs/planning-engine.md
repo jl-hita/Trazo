@@ -1294,7 +1294,8 @@ a week (the hinge, one: the heaviest work on the lower back is limited by recove
 week allows, and two priorities never share a session. In the sessions it leads:
 
 - the exercise is the most specific one the equipment, level and exclusions allow (`Reference`, else `Variation`) that also admits heavy
-  loads; it opens the session and takes the `PrimaryLift` role;
+  loads; it opens the session and takes the `PrimaryLift` role. It is looked for among everything the profile can do, **before** the
+  preferences of the ordinary hinge slot (see below);
 - in hypertrophy plans it is prescribed 3 sets of 5–8 repetitions at RIR 2 (beginners: 6–10 at RIR 3; 5 is the bottom of the range the
   catalog allows for hypertrophy), 180 s of rest (beginners 150 s) when the plan's sessions are 75 minutes or longer and 120 s when they are shorter, and the written
   hypertrophy rest rule does not shorten it;
@@ -1302,6 +1303,13 @@ week allows, and two priorities never share a session. In the sessions it leads:
   leads twice a week it stops at four sets each time; when it leads once it keeps the ceiling of any exercise, so declaring a lift does not
   leave it with fewer weekly sets than it would have had. In strength plans the lead was already the `PrimaryLift`; the priority chooses
   *which* patterns lead and when.
+
+**The hinge slot and the hamstrings (0.33.1).** An ordinary hinge slot prefers exercises that train the hamstrings and, outside strength
+plans with no hamstring accessory, those that have them as a primary muscle. Those preferences do not choose the declared lift: with no
+leg curl a declared deadlift is still the conventional deadlift, not a Romanian deadlift. The other hinge slot of the week keeps the
+preference, so it goes on giving the hamstrings their direct work. The cost is in weeks with a single hinge session: there the deadlift
+takes the place of the Romanian deadlift and the hamstrings only get what the deadlift counts for them (half), with no direct sets. In
+0.33.0 the preferences were applied first, so the declared deadlift was silently replaced and reported as unavailable.
 
 In a strength plan, a declared family that leads only once a week (the hinge, or a lift sharing a short week with another) uses the
 same lift, at its secondary dose, in the family's other slot: the preference for variety must not leave a person with less of the lift
@@ -1323,8 +1331,9 @@ the person also counts the closing of the session, which can take it past the re
 
 **When the priority cannot be honoured** the plan is still generated. The quality report says why (`selectionWarnings`, in Spanish like the
 other generator warnings) and `GET /api/v1/plans/current` returns `priorityLiftDelivery`: for each declared family, `status` (`Lift`,
-`Variation` or `NotApplied`), the exercise names and the sessions per week they lead, read from the first week of the block in progress
-(deload blocks excluded). No equipment, level or exclusion ever produces a substitute that is not the lift or a marked variation: the
+`Variation` or `NotApplied`), the exercise names and the sessions per week they lead, read from the last week of the block in progress
+(deload blocks excluded): a change of training days leaves the week in progress as it was, and the summary says what the plan does from
+then on. No equipment, level or exclusion ever produces a substitute that is not the lift or a marked variation: the
 family is then trained as any other. With the current catalog this means, for example, that beginners can only prioritise the bench press
 (the other three lifts require intermediate experience) and that a gym without a barbell cannot prioritise any.
 

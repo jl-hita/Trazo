@@ -239,4 +239,30 @@ public sealed class LiftPriorityApiTests() : PlansApiBase(enforced: false)
         Assert.Equal(("Squat", "NotApplied", 0), (delivery.Family, delivery.Status, delivery.Sessions));
         Assert.Empty(delivery.Exercises);
     }
+
+    [Fact]
+    public async Task AfterChangingTheTrainingDays_ThePlanCountsTheSessionsOfTheNewWeek_NotOfTheWeekInProgress()
+    {
+        // INC-082: the week in progress keeps its old distribution, so it must not be the one the summary is read from.
+        var (_, client) = await CreateAsync("delivery-days@example.com",
+            WithLifts(lifts: ["Squat", "HorizontalPush"], days: ["Monday", "Wednesday", "Friday"]));
+        var before = (await DeliveryAsync(client)).ToDictionary(d => d.Family, d => d.Sessions);
+
+        var changed = await client.PutAsJsonAsync("/api/v1/plans/current/training-days",
+            new { days = new[] { "Monday", "Tuesday", "Thursday", "Friday" } });
+        Assert.True(changed.IsSuccessStatusCode, await changed.Content.ReadAsStringAsync());
+
+        var sessions = await SessionsAsync();
+        var patterns = new Dictionary<string, string> { ["Squat"] = "squat", ["HorizontalPush"] = "bench-press" };
+        int Planned(string family, int week) => Leads(sessions.Where(x => x.WeekNumber == week)).Count(l => l.ExerciseId == patterns[family]);
+        // The case only means something if the two distributions differ for some lift.
+        Assert.Contains(patterns.Keys, family => Planned(family, 1) != Planned(family, 2));
+
+        var after = (await DeliveryAsync(client)).ToDictionary(d => d.Family, d => d.Sessions);
+        Assert.All(patterns.Keys, family =>
+        {
+            Assert.Equal(Planned(family, 1), before[family]);
+            Assert.Equal(Planned(family, 2), after[family]);
+        });
+    }
 }
