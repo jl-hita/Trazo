@@ -41,7 +41,7 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
     /// <summary>A past workout at the top of the range, hung from one of the last sessions of the plan so the week stays pending.</summary>
     private Task<bool> SeedAsync(
         Started plan, int daysAgo, decimal kg = 60m, bool setPain = false, bool sessionPain = false, string? discomfort = null, int fromEnd = 0,
-        (int Min, int Max)? range = null) =>
+        (int Min, int Max)? range = null, int? done = null, decimal rir = 3m) =>
         InDbAsync(async db =>
         {
             var row = await db.TrainingPlans.SingleAsync(p => p.UserId == plan.UserId);
@@ -71,7 +71,7 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
                 log.Sets.Add(new WorkoutSetLog
                 {
                     Id = Guid.NewGuid(), WorkoutLogId = log.Id, ExerciseId = plan.Exercise, SetNumber = set, WeightKg = kg,
-                    Repetitions = reps, Rir = 3m, Completed = true, PainReported = setPain && set == sets
+                    Repetitions = done ?? reps, Rir = rir, Completed = true, PainReported = setPain && set == sets
                 });
             db.WorkoutLogs.Add(log);
             await db.SaveChangesAsync();
@@ -166,6 +166,76 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
         Assert.Equal(65m, Number(shown, "targetLoadKg"));
         Assert.Null(Number(shown.GetProperty("lastPerformance"), "suggestedLoadKg"));
     }
+
+    [Fact]
+    public async Task TheEstimateFromSeveralSessionsNeverRaisesTheLoad()
+    {
+        var plan = await StartAsync();
+        // Top of the range with reserve to spare: the estimate alone would ask for more than was lifted.
+        await SeedAsync(plan, 7, kg: 30m, fromEnd: 1);
+        await SeedAsync(plan, 3, kg: 30m);
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal(30m, Prefilled(shown));
+        Assert.Equal("repeat", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+    }
+
+    [Fact]
+    public async Task TheEstimateFromSeveralSessionsStillLowersTheLoad()
+    {
+        var plan = await StartAsync();
+        // The bottom of the range with nothing left in reserve: less than what the range asks at its target effort.
+        await SeedAsync(plan, 7, kg: 60m, fromEnd: 1, done: plan.Min, rir: 0m);
+        await SeedAsync(plan, 3, kg: 60m, done: plan.Min, rir: 0m);
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal("estimate", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+        Assert.True(Prefilled(shown) < 60m);
+    }
+
+    [Theory]
+    // The number is the help. The time that hurt used more of it than the normal one, or less.
+    [InlineData(30, 40)]
+    [InlineData(40, 30)]
+    public async Task WithAssistanceAPainNeverComesWithLessHelp(int normal, int painful)
+    {
+        var plan = await StartAsync();
+        await AsAssistedAsync(plan);
+        await SeedAsync(plan, 7, kg: normal, fromEnd: 1);
+        await SeedAsync(plan, 3, kg: painful, discomfort: "strong", sessionPain: true);
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal(40m, Prefilled(shown));
+        Assert.True(shown.GetProperty("increaseOnHold").GetBoolean());
+    }
+
+    /// <summary>The same with a target already written for the session: it may not ask for less help than the latest time.</summary>
+    [Theory]
+    [InlineData(25, false)]
+    [InlineData(45, true)]
+    public async Task WithAssistanceAHeldTargetIsOnlyShownWhenItIsNotHarder(int target, bool kept)
+    {
+        var plan = await StartAsync();
+        await AsAssistedAsync(plan);
+        await SeedAsync(plan, 7, kg: 40m, fromEnd: 1);
+        await SeedAsync(plan, 3, kg: 30m, discomfort: "strong", sessionPain: true);
+        await EditStoredAsync(plan.SessionId, plan.Exercise, item => item["targetLoadKg"] = (decimal)target);
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal(kept ? target : null, (int?)Number(shown, "targetLoadKg"));
+        if (!kept) Assert.Equal(40m, Prefilled(shown));
+    }
+
+    private Task<bool> AsAssistedAsync(Started plan) => InDbAsync(async db =>
+    {
+        (await db.ExerciseCatalog.SingleAsync(e => e.Id == plan.Exercise)).LoadMode = "Assisted";
+        await db.SaveChangesAsync();
+        return true;
+    });
 
     [Fact]
     public async Task AStepLargerThanTheProgressionAllowsIsNotProposed()
@@ -322,6 +392,36 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
         Assert.False(fixedSession.GetProperty("needsReview").GetBoolean());
         var logged = await client.PostAsJsonAsync(url + "/log", new { outcome = "Completed", sets = CompleteSets(fixedSession) });
         Assert.True(logged.StatusCode == HttpStatusCode.OK, await logged.Content.ReadAsStringAsync());
+    }
+
+    /// <summary>Two sets prescribed: with one done each time nothing harder is shown, proposed or written ahead.</summary>
+    [Theory]
+    [InlineData(1, false)]
+    [InlineData(2, true)]
+    public async Task WithTwoSetsPrescribedOneDoneDoesNotEarnAnIncrease(int done, bool increases)
+    {
+        var plan = await StartAsync();
+        await EditStoredAsync(plan.SessionId, plan.Exercise, i => i["sets"] = 2);
+        await SeedAsync(plan, 7, fromEnd: 1);
+        await SeedAsync(plan, 3);
+        await InDbAsync(async db =>
+        {
+            foreach (var set in await db.WorkoutSetLogs.Where(s => s.ExerciseId == plan.Exercise && s.SetNumber > done).ToListAsync())
+            {
+                set.Completed = false;
+                set.WeightKg = null;
+                set.Repetitions = null;
+                set.Rir = null;
+                set.SkippedReason = "time";
+            }
+            await db.SaveChangesAsync();
+            return true;
+        });
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal(increases ? "increase" : "repeat", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+        Assert.Equal(increases, Prefilled(shown) > 60m);
     }
 
     // ------------------------------------------------------------------ strong discomfort in the adaptation

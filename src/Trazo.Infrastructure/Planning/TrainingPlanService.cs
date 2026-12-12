@@ -2883,6 +2883,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             .ToListAsync(ct);
         foreach (var byExercise in rows.Where(r => r.WeightKg is > 0).GroupBy(r => r.ExerciseId))
             guidance.Lifted[byExercise.Key] = byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).First().Max(r => r.WeightKg!.Value);
+        await EnsureLoadModesAsync(ct);
+        // What the progression reads of each time, so that a heavier load is proposed by its rule and by no other one.
+        var records = premium
+            ? await ViewExposuresAsync(userId, ids, ct)
+            : new Dictionary<string, IReadOnlyList<ExerciseExposureRecord>>(StringComparer.Ordinal);
         // A set done with pain is never what a load is proposed from, and an exercise done with pain (told on the session or on
         // the exercise, also once confirmed as gone) never earns more load: only a normal session afterwards does.
         var painful = await PainfulExposuresAsync(userId, ct);
@@ -2911,6 +2916,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var heaviest = sets.Max(r => r.WeightKg);
             var clean = history.Where(g => !painful(g.Key, key.ExerciseId)).ToList();
             var painLast = painful(newest[key.ExerciseId], key.ExerciseId) || painful(latest.Key, key.ExerciseId);
+            var mode = TrainingLoadModes.Parse(LoadModeOf(key.ExerciseId));
             decimal? suggested = null;
             string? basis = null;
             int? usedSessions = null;
@@ -2933,7 +2939,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             else if (heaviest is > 0 && painLast)
             {
                 // Nothing goes up after pain: the lighter of what was done then and in the last normal session.
-                suggested = clean.FirstOrDefault()?.Max(r => r.WeightKg) is { } normal ? Math.Min(normal, heaviest.Value) : heaviest;
+                // With assistance the number is the help, so the easier of the two is the larger one.
+                suggested = clean.FirstOrDefault()?.Max(r => r.WeightKg) is not { } normal ? heaviest
+                    : mode == TrainingLoadMode.Assisted ? Math.Max(normal, heaviest.Value) : Math.Min(normal, heaviest.Value);
                 basis = "repeat";
             }
             else if (heaviest is > 0 && history.Skip(1).FirstOrDefault()?.Max(r => r.WeightKg) is { } before
@@ -2946,27 +2954,28 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             else if (heaviest is > 0)
             {
                 // Proposing a heavier load is automatic progression, a Premium feature; everyone gets the last load to start from.
-                // The same bar as the progression: the latest sessions at this load at the top of the range (three when the reserve
-                // was not written, two when it was), and a step within the progression's own ceiling. A larger step is only given
-                // by the progression itself, which then writes it as the target.
+                // Whether it goes up is the progression's own answer for this range (see AdaptationPlanner): the latest sessions at the
+                // top of the range with their sets done, not one good set. How much is the step this screen already used, and only
+                // within the progression's ceiling: a larger change is given by the progression itself, which writes it as the target.
                 var step = TrainingLoadEstimator.IncrementFor(heaviest.Value);
-                var atTop = premium && step <= heaviest.Value * TrainingExerciseProgressionEngine.DefaultMaximumLoadIncreasePercent / 100m && TopOfRangeConfirmed(
-                    // A session with pain in between breaks the run of sessions that earn the step.
-                    history.TakeWhile(g => !painful(g.Key, key.ExerciseId))
-                        .Select(g => g.Select(r => (r.WeightKg, r.Repetitions, r.Rir)).ToList()).ToList(),
-                    heaviest.Value, key.Max, key.Rir);
+                var earned = premium && records.TryGetValue(key.ExerciseId, out var own)
+                    ? AdaptationPlanner.AdviseRange(own, key.Min, key.Max, holdActive: false, painPending: false)
+                    : null;
+                var atTop = step <= heaviest.Value * TrainingExerciseProgressionEngine.DefaultMaximumLoadIncreasePercent / 100m
+                    && earned?.Action == nameof(TrainingExerciseProgressionAction.IncreaseLoad) && earned.NextLoadKg > heaviest;
                 suggested = atTop ? heaviest + step : heaviest;
                 basis = atTop ? "increase" : "repeat";
-                // With two or more sessions of the exercise, the load of the new one is estimated from the best of each (weighted towards the
-                // latest) instead of repeating the last one: a bad day does not drag the load down nor a good one push it up. Premium, like every automatic load.
-                if (premium && !atTop)
+                // With two or more sessions of the exercise, the best set of each (weighted towards the latest) may say that the last load
+                // is now too much. It never raises it: one good set is not what earns a heavier load. Premium, like every automatic load.
+                if (premium && !atTop && mode != TrainingLoadMode.Assisted)
                 {
                     var recent = StaleHistory.SinceLastBreak(clean.AsEnumerable().Reverse().ToList(), g => g.First().LoggedAt)
                         .Reverse().Take(LoadEstimationSessions).ToList();
                     if (LoadEstimation.Estimate(
                             recent.Select(g => g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0)
                                 .Select(r => new TrainingExecutedSet("working", r.WeightKg, r.Repetitions, r.Rir, true)).ToList()).ToList(),
-                            key.Min, key.Max, key.Rir, heaviest!.Value) is { } estimate)
+                            key.Min, key.Max, key.Rir, heaviest!.Value) is { } estimate
+                        && estimate < heaviest)
                     {
                         suggested = estimate;
                         basis = "estimate";
@@ -3012,16 +3021,37 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         "Knee" => "Rodilla", "Shoulder" => "Hombro", "LowerBack" => "Zona lumbar", "Wrist" => "Muñeca", "Elbow" => "Codo", _ => area
     };
 
-    private static bool TopOfRangeConfirmed(
-        IReadOnlyList<List<(decimal? WeightKg, int? Repetitions, decimal? Rir)>> latestFirst, decimal load, int maximum, decimal? targetRir)
+    /// <summary>
+    /// The times each of these exercises was done, as the progression reads them (the same reading the recommendations use), oldest
+    /// first. A session with pain stays in: the progression is the one that judges it.
+    /// </summary>
+    private async Task<IReadOnlyDictionary<string, IReadOnlyList<ExerciseExposureRecord>>> ViewExposuresAsync(
+        Guid userId, IReadOnlyList<string> exercises, CancellationToken ct)
     {
-        var reserveMissing = targetRir is not null && latestFirst.Take(2).Any(s => s.Any(r => r.WeightKg == load && r.Rir is null));
-        var needed = reserveMissing ? 3 : 2;
-        return latestFirst.Count >= needed && latestFirst.Take(needed).All(session =>
+        var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets)
+            .Where(l => l.UserId == userId && l.Sets.Any(s => exercises.Contains(s.ExerciseId)))
+            .OrderByDescending(l => l.PerformedAt).ThenByDescending(l => l.LoggedAt).Take(LoadReferenceLogs).ToListAsync(ct);
+        var ids = logs.Select(l => l.PlannedSessionId).Distinct().ToList();
+        var sessions = await db.PlannedSessions.AsNoTracking().Where(s => ids.Contains(s.Id))
+            .Select(s => new { s.Id, s.MesocycleId, s.PrescriptionJson, s.SequenceIndex }).ToDictionaryAsync(s => s.Id, ct);
+        var blocks = sessions.Values.Select(s => s.MesocycleId).Distinct().ToList();
+        var deloads = (await db.TrainingMesocycles.AsNoTracking().Where(m => m.IsDeload && blocks.Contains(m.Id)).Select(m => m.Id)
+            .ToListAsync(ct)).ToHashSet();
+        var pain = await PainStateAsync(userId, ct);
+        var result = exercises.ToDictionary(e => e, _ => new List<ExerciseExposureRecord>(), StringComparer.Ordinal);
+        // Oldest first; workouts registered for the same instant follow the order of their sessions in the plan.
+        foreach (var log in logs.OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt)
+                     .ThenBy(l => sessions.GetValueOrDefault(l.PlannedSessionId)?.SequenceIndex ?? 0))
         {
-            var atLoad = session.Where(r => r.WeightKg == load).ToList();
-            return atLoad.Count > 0 && atLoad.All(r => r.Repetitions >= maximum && (r.Rir is null || targetRir is null || r.Rir >= targetRir));
-        });
+            if (!sessions.TryGetValue(log.PlannedSessionId, out var session)) continue;
+            var original = PrescriptionJson.OriginalSets(session.PrescriptionJson);
+            var answers = MuscleAnswers.Read(log.MuscleFeedbackJson);
+            var eligible = !deloads.Contains(session.MesocycleId) && !PrescriptionJson.IsAdaptationDeload(session.PrescriptionJson);
+            foreach (var exercise in PrescriptionJson.Read(session.PrescriptionJson))
+                if (result.TryGetValue(exercise.ExerciseId, out var list) && log.Sets.Any(s => s.ExerciseId == exercise.ExerciseId))
+                    list.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain));
+        }
+        return result.ToDictionary(p => p.Key, p => (IReadOnlyList<ExerciseExposureRecord>)p.Value, StringComparer.Ordinal);
     }
 
     /// <summary>

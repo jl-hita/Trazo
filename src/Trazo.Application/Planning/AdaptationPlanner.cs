@@ -241,6 +241,20 @@ public static class AdaptationPlanner
     public const string ClosedPainExplanation =
         "La última vez hubo dolor y ya lo has confirmado como resuelto: esa sesión no cuenta para subir la carga. Registra antes una sesión normal.";
 
+    /// <summary>
+    /// The advice for one repetition range: read up to the latest time that range was really done. Null when it never was. What shows a
+    /// proposal for a range and what offers it as a recommendation both ask here.
+    /// </summary>
+    public static ExerciseAdvice? AdviseRange(
+        IReadOnlyList<ExerciseExposureRecord> history, int minRepetitions, int maxRepetitions, bool holdActive, bool painPending)
+    {
+        ArgumentNullException.ThrowIfNull(history);
+        for (var i = history.Count - 1; i >= 0; i--)
+            if (history[i].MinRepetitions == minRepetitions && history[i].MaxRepetitions == maxRepetitions && history[i].Sets.Any(s => s.Completed))
+                return AdviseExercise(history.Take(i + 1).ToArray(), holdActive, painPending);
+        return null;
+    }
+
     private static ExerciseAdvice AdviseExercise(IReadOnlyList<ExerciseExposureRecord> history, bool holdActive, bool painPending)
     {
         // Exposures from before a long break are not evidence of what the user can do now.

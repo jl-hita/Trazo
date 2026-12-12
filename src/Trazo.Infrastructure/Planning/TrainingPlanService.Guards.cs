@@ -103,11 +103,14 @@ public sealed partial class TrainingPlanService
 
         last = SameReading(session, last, guidance, reading, heaviest);
 
-        if (noIncrease && last?.SuggestedLoadKg > heaviest)
-            last = last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null };
+        // With assistance the number is the help: more is easier, so what may not be asked for is less of it than is known to be fine.
+        var mode = TrainingLoadModes.Parse(LoadModeOf(exercise.ExerciseId));
+        var limit = mode == TrainingLoadMode.Assisted ? guidance.Protections.SafeLoad(exercise.ExerciseId, mode) : heaviest;
+        if (noIncrease && Harder(mode, last?.SuggestedLoadKg, limit))
+            last = last! with { SuggestedLoadKg = limit, SuggestionBasis = "repeat", BasedOnSessions = null };
         // A load already written above the last one is not asked for while it is held. A planned deload block keeps what it was
         // generated with, and a plan the user wrote keeps what they wrote.
-        if ((held || adaptationDeload) && !guidance.ManualPlans.Contains(session.PlanId) && exercise.TargetLoadKg > heaviest)
+        if ((held || adaptationDeload) && !guidance.ManualPlans.Contains(session.PlanId) && Harder(mode, exercise.TargetLoadKg, limit))
             exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
 
         if (exercise.TargetLoadKg is not null && last is not null)

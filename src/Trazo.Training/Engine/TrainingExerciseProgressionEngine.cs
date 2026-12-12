@@ -466,8 +466,9 @@ public static class TrainingExerciseProgressionEngine
             return ExposureAnalysis.Failure(
                 "La prescripción de este ejercicio cambió entre exposiciones (series, rango o RIR). Espera a registrar una sesión con la prescripción actual antes de progresar.");
 
-        // One prescribed set may differ (another load, or left out for an outside reason); the rest are what is judged.
-        var needed = Math.Max(1, prescription.PlannedWorkingSets - 1);
+        // One prescribed set may differ (another load, or left out for an outside reason); the rest are what is judged. One set
+        // alone is never enough when two or more were prescribed.
+        var needed = Math.Max(Math.Min(2, prescription.PlannedWorkingSets), prescription.PlannedWorkingSets - 1);
         const string wrongCount = "El número de series efectivas registradas no coincide con las prescritas. Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.";
         const string missingData = "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.";
         if (exposure.WorkingSets is null || exposure.WorkingSets.Count < prescription.PlannedWorkingSets)

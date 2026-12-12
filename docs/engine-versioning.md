@@ -44,3 +44,6 @@ fingerprint includes the new `liftSpecificity` catalog property (`fingerprintVer
 `0.33.1`: correction of a broken rule (`patch`). The declared lift is chosen before the hamstring preferences of the hinge slot, so output
 changes only in plans that declare the deadlift family where those preferences hid the lift or its variation.
 
+`0.33.2`: correction of broken rules (`patch`), in what is shown with a session (`load-progression.md`): a heavier load follows the
+progression (not one good set; with two or more sets prescribed, at least two have to be done), the estimate from several sessions never raises a load, and with assistance a pain never brings less help.
+Generated plans are the same as under `0.33.1` (the golden changes only in its version line).
