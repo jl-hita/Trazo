@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.32.0";
+    public const string EngineVersion = "0.33.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -101,7 +101,8 @@ public static class TrainingProgramGenerator
                 .ToArray();
         }
 
-        var sessionPatterns = PlanSessionPatterns(unit.Templates, request, Compatible);
+        var (sessionPatterns, liftPriorities) = PlanSessionPatterns(unit.Templates, request, Compatible);
+        selectionWarnings.AddRange(liftPriorities.Warnings);
         var supersetPairs = SupersetPairing(request, catalog);
         var sessions = new List<TrainingSessionPrescription>();
         // The sessions of ONE unit (a week of a calendar plan, one pass through the cycle of a sequence plan) are chosen here. Their
@@ -188,10 +189,17 @@ public static class TrainingProgramGenerator
                 // never a goblet squat, a dumbbell squat or a push-up, whenever the profile has one.
                 var isFirstExercise = prescriptions.Count == 0;
                 var strength = request.Goal == TrainingGoal.Strength;
-                if (strength && isFirstExercise)
+                // The lift a session is built around: in a strength plan the one the slot planner put first; in a hypertrophy plan only
+                // the family the person asked to get stronger at, in the sessions chosen for it (never by position).
+                var leads = strength ? isFirstExercise : liftPriorities.Lead[dayIndex] == pattern;
+                if (leads)
                 {
                     var heavy = compatibleCandidates.Where(StrengthAptitudes.IsHigh).ToArray();
                     if (heavy.Length > 0) compatibleCandidates = heavy;
+                    // A family the person declared is trained through the lift itself, or a variation of it when the profile does not
+                    // have it: getting stronger at the squat is not done with a leg press, nor at the deadlift with a hip thrust.
+                    if (liftPriorities.Lead[dayIndex] == pattern)
+                        compatibleCandidates = TrainingLiftPriorities.MostSpecific(compatibleCandidates);
                 }
 
                 // A dense session prefers, among the exercises about as good as the best one, those it can alternate.
@@ -206,7 +214,7 @@ public static class TrainingProgramGenerator
                 // Strength progresses by adding load to the same lifts, so its selection depends only on the
                 // profile and the plan seed: every block of the plan trains the same exercises on the same days.
                 // The other goals rotate among the few best exercises from block to block.
-                var ordered = strength
+                var ordered = strength || leads
                     ? compatibleCandidates
                     : RotateCuratedPool(compatibleCandidates, Score, request.RotationIndex ?? 0, request.PreviousBlockExerciseIds, request.IsDeload);
 
@@ -217,22 +225,34 @@ public static class TrainingProgramGenerator
                 // across a mesocycle supports progression and performance tracking.
                 var bestScore = compatibleCandidates.Max(Score);
                 // The main lift of a strength session is always the best heavy lift of its pattern.
-                var candidate = strength && isFirstExercise
+                // A declared lift that leads only once a week keeps the other exposure of its family: variety must not leave a person with
+                // less of the very lift they asked to get stronger at.
+                var declaredLift = !leads && strength && liftPriorities.Lead.Count(family => family == pattern) == 1
+                    ? TrainingLiftPriorities.MostSpecific(compatibleCandidates.Where(StrengthAptitudes.IsHigh).ToArray())
+                        .FirstOrDefault(x => x.LiftSpecificity is not null)
+                    : null;
+                var candidate = leads
                     ? ordered[0]
-                    : ordered
+                    : declaredLift ?? ordered
                         .Where(x => bestScore - Score(x) <= PoolPriorityWindow)
                         .MinBy(x => selectedThisWeek.GetValueOrDefault(x.ExerciseId))!;
 
                 selectedThisWeek[candidate.ExerciseId] = selectedThisWeek.GetValueOrDefault(candidate.ExerciseId) + 1;
 
                 // The slot planner puts the lift the session is built around first. From here on it is told apart by its role.
-                var role = ExerciseRoles.For(request.Goal, pattern, leads: strength && isFirstExercise);
+                var role = ExerciseRoles.For(request.Goal, pattern, leads);
                 var (sets, minReps, maxReps, rir, rest, progression) = PrescriptionFor(
                     request.Goal, request.Experience, pattern, role,
                     highAptitude: StrengthAptitudes.IsHigh(candidate),
                     opensWithHeavyLift: isFirstExercise && TrainingExerciseSelection.IsHeavy(candidate),
                     rulesBeforeRoles: request.RulesBeforeRoles);
-                (minReps, maxReps) = RepetitionsFor(request.Goal, request.Experience, candidate, minReps, maxReps);
+                // The long rest of a declared lift takes the time of other work. Where sessions are short, that work is a muscle's
+                // weekly minimum, so the lift rests like the other heavy compounds of a hypertrophy plan.
+                if (role == ExerciseRole.PrimaryLift && !strength && request.MaximumSessionDurationMinutes < MinutesForTheLongLiftRest)
+                    rest = Math.Min(rest, ShortSessionLiftRestSeconds);
+                (minReps, maxReps) = role == ExerciseRole.PrimaryLift
+                    ? (minReps, maxReps)
+                    : RepetitionsFor(request.Goal, request.Experience, candidate, minReps, maxReps);
                 prescriptions.Add(new TrainingExercisePrescription(
                     candidate.ExerciseId,
                     candidate.CatalogVersion,
@@ -339,7 +359,7 @@ public static class TrainingProgramGenerator
         if (request.Goal == TrainingGoal.Hypertrophy && !request.RulesBeforeRoles && !request.CallerWritesRest)
             prescribedSessions = prescribedSessions.Select(session => session with
             {
-                Exercises = session.Exercises.Select(e => e with { RestSeconds = WrittenHypertrophyRest(e.RestSeconds) }).ToArray()
+                Exercises = session.Exercises.Select(e => e with { RestSeconds = WrittenHypertrophyRest(e.RestSeconds, e.Role) }).ToArray()
             }).ToArray();
         var plan = new TrainingProgramPrescription(
             EngineVersion,
@@ -389,8 +409,9 @@ public static class TrainingProgramGenerator
     /// made sessions that fitted run over, because the time the person is told also counts approach sets and one-sided work). Only
     /// the first heavy lift, or a superset it is part of, plans longer; what a phase adds on top of that is kept.
     /// </summary>
-    public static int WrittenHypertrophyRest(int plannedSeconds) =>
-        plannedSeconds > HypertrophyCompoundRestSeconds
+    public static int WrittenHypertrophyRest(int plannedSeconds, ExerciseRole? role = null) =>
+        role == ExerciseRole.PrimaryLift ? plannedSeconds
+        : plannedSeconds > HypertrophyCompoundRestSeconds
             ? plannedSeconds - (HypertrophyOpenerPlanningRestSeconds - HypertrophyCompoundRestSeconds)
             : plannedSeconds;
 
@@ -441,7 +462,8 @@ public static class TrainingProgramGenerator
                 {
                     var isIsolation = patternById.TryGetValue(exercise.ExerciseId, out var pattern) &&
                         (pattern == TrainingMovementPattern.Accessory || pattern == TrainingMovementPattern.Core);
-                    var floor = request.Experience != TrainingExperience.Beginner &&
+                    // The lift a session is built around never goes closer than two repetitions from failure.
+                    var floor = request.Experience != TrainingExperience.Beginner && exercise.Role != ExerciseRole.PrimaryLift &&
                         (isIsolation || request.Goal == TrainingGoal.Hypertrophy) ? 1m : 2m;
                     return exercise with
                     {
@@ -503,7 +525,9 @@ public static class TrainingProgramGenerator
         {
             foreach (var exercise in weekSessions[sessionIndex].Exercises.OrderBy(x => x.Order).ToArray())
             {
-                if (exercise.Sets >= maxSets) continue;
+                if (exercise.Sets >= maxSets || (exercise.Role == ExerciseRole.PrimaryLift && exercise.Sets >=
+                    TrainingProgramVolumeAllocator.MaximumSetsInWeek(weekSessions, exercise, TrainingGoal.Hypertrophy, generatedPlan: true, null)))
+                    continue;
                 var contributions = exercise.Contributions();
                 var tracked = contributions.Keys
                     .Where(ceilings.ContainsKey)
@@ -741,7 +765,7 @@ public static class TrainingProgramGenerator
     /// Strength: the session opens with a main lift that can be loaded heavily, and the sessions of the week open
     /// with different patterns when they can (squat, press, deadlift) instead of three squat-first days.
     /// </summary>
-    private static IReadOnlyList<TrainingMovementPattern>[] PlanSessionPatterns(
+    private static (IReadOnlyList<TrainingMovementPattern>[] Sessions, TrainingLiftPriorities.Allocation Priorities) PlanSessionPatterns(
         IReadOnlyList<SessionTemplate> split,
         TrainingProgramGenerationRequest request,
         Func<TrainingMovementPattern, TrainingExerciseCandidate[]> compatible)
@@ -749,16 +773,30 @@ public static class TrainingProgramGenerator
         var everySessionHasCore = HasExplicitCorePriority(request.MuscleVolumeTargets);
         var openedWith = new HashSet<TrainingMovementPattern>();
         var result = new IReadOnlyList<TrainingMovementPattern>[split.Count];
+        var template = split.Select(t => (IReadOnlyList<TrainingMovementPattern>)t.Patterns
+            .Where(pattern => pattern != TrainingMovementPattern.Core || everySessionHasCore).ToArray()).ToArray();
+        // The families the person wants to get stronger at take the sessions they lead first; the rest of the week is planned around them.
+        var declared = request.RulesBeforeRoles ? [] : TrainingLiftPriorities.Normalise(request.Goal, request.PriorityLifts);
+        var priorities = declared.Count == 0
+            ? TrainingLiftPriorities.Allocation.None(split.Count)
+            : TrainingLiftPriorities.Allocate(template, declared, family => TrainingLiftPriorities.BestAvailable(compatible(family)));
         for (var index = 0; index < split.Count; index++)
         {
-            var patterns = split[index].Patterns
-                .Where(pattern => pattern != TrainingMovementPattern.Core || everySessionHasCore)
-                .ToList();
-            if (request.Goal == TrainingGoal.Strength && patterns.Count > 0)
+            var patterns = template[index].ToList();
+            if (priorities.Lead[index] is { } chosen)
             {
+                openedWith.Add(chosen);
+                patterns.Remove(chosen);
+                patterns.Insert(0, chosen);
+            }
+            else if (request.Goal == TrainingGoal.Strength && patterns.Count > 0)
+            {
+                // A family that is a priority leads only where it was given the session: its heavy exposures are already counted.
                 var mainLifts = StrengthMainLiftOrder
                     .Where(pattern => patterns.Contains(pattern) && compatible(pattern).Any(StrengthAptitudes.IsHigh))
                     .ToArray();
+                var open = mainLifts.Where(pattern => !priorities.Leads(pattern)).ToArray();
+                if (open.Length > 0) mainLifts = open;
                 if (mainLifts.Length > 0)
                 {
                     var fresh = mainLifts.Where(pattern => !openedWith.Contains(pattern)).ToArray();
@@ -774,8 +812,20 @@ public static class TrainingProgramGenerator
         }
         // The extra press needs room: shorter sessions keep their week as it was.
         if (request.Goal == TrainingGoal.Strength && request.MaximumSessionDurationMinutes >= MinutesForTheExtraPress)
-            OpenWithBench(result, compatible);
-        return result;
+            OpenWithBench(result, compatible, priorities);
+        // Declaring a lift never takes a movement out of a session: what the week would have held without it (the second press of a
+        // short strength week, for one) stays, behind the lift that leads.
+        if (declared.Count > 0)
+        {
+            var (plain, _) = PlanSessionPatterns(split, request with { PriorityLifts = null }, compatible);
+            for (var index = 0; index < result.Length; index++)
+            {
+                var missing = plain[index].Where(pattern => !result[index].Contains(pattern)).ToArray();
+                if (missing.Length > 0 && result[index].Count > 0)
+                    result[index] = [result[index][0], .. missing, .. result[index].Skip(1)];
+            }
+        }
+        return (result, priorities);
     }
 
     private const int MinutesForTheExtraPress = 60;
@@ -786,12 +836,15 @@ public static class TrainingProgramGenerator
     /// horizontal one and keeps the overhead press right after it.
     /// </summary>
     private static void OpenWithBench(
-        IReadOnlyList<TrainingMovementPattern>[] sessions, Func<TrainingMovementPattern, TrainingExerciseCandidate[]> compatible)
+        IReadOnlyList<TrainingMovementPattern>[] sessions, Func<TrainingMovementPattern, TrainingExerciseCandidate[]> compatible,
+        TrainingLiftPriorities.Allocation priorities)
     {
         if (sessions.Any(s => s.Count > 0 && s[0] == TrainingMovementPattern.HorizontalPush)) return;
         if (!compatible(TrainingMovementPattern.HorizontalPush).Any(StrengthAptitudes.IsHigh)) return;
-        var index = Array.FindIndex(sessions, s => s.Count > 0 && s[0] == TrainingMovementPattern.VerticalPush
-            && !s.Contains(TrainingMovementPattern.HorizontalPush));
+        // A session given to a priority family keeps it.
+        var index = Enumerable.Range(0, sessions.Length).FirstOrDefault(i => sessions[i].Count > 0
+            && sessions[i][0] == TrainingMovementPattern.VerticalPush && !sessions[i].Contains(TrainingMovementPattern.HorizontalPush)
+            && priorities.Lead[i] is null, -1);
         if (index >= 0) sessions[index] = [TrainingMovementPattern.HorizontalPush, .. sessions[index]];
     }
 
@@ -1328,6 +1381,10 @@ public static class TrainingProgramGenerator
     private const int DirectArmSets = 2;
     private const int MaximumWeeklyHamstringAccessories = 2;
     private const int ShortSessionMinutes = 45;
+
+    // Internal product heuristics for the declared lift of a hypertrophy plan (provisional).
+    private const int MinutesForTheLongLiftRest = 75;
+    private const int ShortSessionLiftRestSeconds = 120;
     private const int DenseAccessorySlots = 2;
 
     private static Func<IReadOnlyList<TrainingExercisePrescription>, IReadOnlyList<TrainingSupersetPair>>? SupersetPairing(
@@ -1452,6 +1509,16 @@ public static class TrainingProgramGenerator
         // session is the session's main lift. It starts at three sets (the allocator may raise it to five) and, on a lift
         // that accepts high loads, uses low repetitions and long rest (beginners stop a little higher, further from
         // failure). Profiles whose equipment has no heavy lift for that slot keep the 5-8 range.
+        if (role == ExerciseRole.PrimaryLift && goal != TrainingGoal.Strength)
+        {
+            // The lift a person asked to get stronger at inside a hypertrophy plan: heavier than the muscle work around it, never close
+            // to failure, with enough rest to repeat the sets. The volume is the one the muscle already has; only the dose per set changes
+            // (provisional: product design on the evidence that strength is specific to the load and the movement, not a figure from a guideline).
+            // Five is the bottom of what the catalog allows these lifts in hypertrophy work, so the lead stays inside the general rules.
+            return beginner
+                ? (3, 6, 10, 3m, 150, TrainingProgressionRule.DoubleProgression)
+                : (3, 5, 8, 2m, 180, TrainingProgressionRule.DoubleProgression);
+        }
         if (role == ExerciseRole.PrimaryLift)
         {
             if (!highAptitude) return (3, 5, 8, beginner ? 3m : 2m, 180, TrainingProgressionRule.DoubleProgression);
@@ -1514,6 +1581,8 @@ public sealed record TrainingProgramGenerationRequest(
     bool RulesBeforeRoles = false,
     // The caller still has decisions to take with the planned rests and writes the hypertrophy ones itself (WrittenHypertrophyRest).
     bool CallerWritesRest = false,
+    // Families of lift the person wants to get stronger at (see TrainingLiftPriorities). Null or empty: no specific work.
+    IReadOnlyList<TrainingMovementPattern>? PriorityLifts = null,
     // A sequence (asynchronous) plan: the sessions follow one continuous rotation instead of the training days of a week, and
     // TrainingDays is ignored. Null for a calendar plan.
     TrainingSessionSequence? Sequence = null,
@@ -1550,7 +1619,9 @@ public sealed record TrainingExerciseCandidate(
     // Done one side at a time: the sets of the exercise are done twice (once per side).
     bool IsUnilateral = false,
     // Only when the catalog states it; otherwise StrengthAptitudes decides.
-    StrengthAptitude? StrengthAptitude = null);
+    StrengthAptitude? StrengthAptitude = null,
+    // Whether this is the lift people mean by its family, or a variation of it (catalog metadata). Null: neither.
+    LiftSpecificity? LiftSpecificity = null);
 
 /// <summary>A part of a muscle group that an exercise trains and that the plan reserves direct work for.</summary>
 public enum TrainingExerciseEmphasis

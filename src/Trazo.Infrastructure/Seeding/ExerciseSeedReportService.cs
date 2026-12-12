@@ -63,6 +63,7 @@ public sealed class ExerciseSeedReportService(TrazoDbContext db)
             Check(engine, "emphasis", SameSet(expected.Emphasis ?? [], row.Emphasis));
             Check(engine, "limitationAreas", SameSet(expected.LimitationAreas ?? [], row.LimitationAreas));
         Check(engine, "allowedTechniques", SameSet(expected.AllowedTechniques ?? [], row.AllowedTechniques));
+        Check(engine, "liftSpecificity", (expected.LiftSpecificity ?? "") == row.LiftSpecificity);
             Check(engine, "metadataReviewed", expected.MetadataReviewed == row.MetadataReviewed);
             // The seed text may leave defaults unsaid: the validated entry is what the catalog stores.
             var canonical = ExerciseMetadataValidator.Validate(expected).Metadata;
@@ -129,7 +130,7 @@ public sealed class ExerciseSeedReportService(TrazoDbContext db)
         item.SelectionPriority, item.EffectiveSecondaryMuscles, item.Emphasis, item.LimitationAreas, item.MetadataReviewed, item.AllowedTechniques,
         item.MuscleContributions.Count == 0 ? null : item.MuscleContributions,
         Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions), Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions),
-        item.LoadMode);
+        item.LoadMode, item.LiftSpecificity);
 
     private static TrainingRepetitionRange? Range(int? min, int? max) => min is { } low && max is { } high ? new(low, high) : null;
 

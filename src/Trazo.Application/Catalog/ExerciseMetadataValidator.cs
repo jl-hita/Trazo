@@ -21,7 +21,9 @@ public sealed record ExerciseMetadata(
     TrainingRepetitionRange? HypertrophyPreferredRepRange = null,
     TrainingRepetitionRange? HypertrophyAllowedRepRange = null,
     // What the weight of a set means (a name of TrainingLoadMode). Absent: External, or Bodyweight when the exercise is a bodyweight one.
-    string? LoadMode = null);
+    string? LoadMode = null,
+    // Whether the exercise is the lift of its family ("Reference") or a variation of it ("Variation"); absent or empty: neither.
+    string? LiftSpecificity = null);
 
 /// <summary>The texts of an exercise in one language.</summary>
 public sealed record ExerciseText(string Name, string Description, string[] Instructions, string[] Tips);
@@ -148,6 +150,12 @@ public static partial class ExerciseMetadataValidator
         else if (input.IsBodyweight && !movesBody && ExerciseCatalogVocabulary.LoadModes.Contains(loadMode))
             Fail("loadMode", "A bodyweight exercise is Bodyweight or BodyweightLoadable.");
 
+        var specificity = string.IsNullOrWhiteSpace(input.LiftSpecificity)
+            ? ""
+            : One("liftSpecificity", input.LiftSpecificity, ExerciseCatalogVocabulary.LiftSpecificities);
+        if (specificity.Length > 0 && !TrainingLiftPriorities.Eligible.Any(f => f.ToString() == pattern))
+            Fail("liftSpecificity", "Only a squat, hinge, horizontal press or vertical press can be a priority lift.");
+
         var displayEquipment = input.Equipment?.Trim();
         if (string.IsNullOrEmpty(displayEquipment)) displayEquipment = null;
         else if (!DisplayEquipmentPattern().IsMatch(displayEquipment))
@@ -171,7 +179,7 @@ public static partial class ExerciseMetadataValidator
             One("minimumExperience", input.MinimumExperience, ExerciseCatalogVocabulary.Experiences),
             Many("suitableGoals", input.SuitableGoals, ExerciseCatalogVocabulary.Goals, 1),
             equipment, input.SelectionPriority, effective, emphasis, input.LimitationAreas is null ? null : areas, input.MetadataReviewed, techniques,
-            contributions, preferredRange, allowedRange, loadMode);
+            contributions, preferredRange, allowedRange, loadMode, LiftSpecificity: specificity);
 
         return new ExerciseValidation(clean, errors.ToDictionary(e => e.Key, e => e.Value.ToArray(), StringComparer.Ordinal));
     }

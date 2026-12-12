@@ -287,7 +287,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             new PreparationOptions(
                 Names<TrainingReadiness>(), PreparationPhase.MinimumWeeks, PreparationPhase.MaximumWeeks, PreparationPhase.NewWeeks,
                 PreparationPhase.ReturningShortBreakWeeks, PreparationPhase.ReturningLongBreakWeeks, PreparationPhase.LongBreakMonths,
-                PreparationPhase.MinimumWeeksAfter));
+                PreparationPhase.MinimumWeeksAfter),
+            new PriorityLiftOptions(
+                TrainingLiftPriorities.Eligible.Select(f => f.ToString()).ToArray(), TrainingLiftPriorities.MaximumFamilies,
+                Enum.GetValues<TrainingGoal>().Where(TrainingLiftPriorities.Allows).Select(g => g.ToString()).ToArray()));
     }
 
     private static string[] Names<T>() where T : struct, Enum => Enum.GetNames<T>();
@@ -328,6 +331,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             MaxSessionMinutes = profile.MaxSessionMinutes, AvailableEquipment = profile.AvailableEquipment.ToArray(),
             ExcludedExerciseIds = profile.ExcludedExerciseIds.ToArray(), Limitations = profile.Limitations.ToArray(),
             MusclePriorities = EncodePriorities(profile.MusclePriorities),
+            PriorityLifts = TrainingLiftPriorities.Normalise(profile.Goal, profile.PriorityLifts).Select(f => f.ToString()).ToArray(),
             IncludeDeloadPhases = profile.IncludeDeloadPhases, DeloadEveryTrainingWeeks = profile.DeloadEveryTrainingWeeks,
             Readiness = profile.Readiness.ToString(), PreparationWeeks = profile.PreparationWeeks, LongBreak = profile.LongBreak,
             Seed = planSeed, GenerationStrategyJson = profile.Strategy?.ToJson(), EngineVersion = string.Empty, MacrocycleName = name ?? macrocycle.Draft.Name,
@@ -691,7 +695,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var plan = await ActivePlanAsync(userId, ct);
         if (plan is null) return null;
         var position = await PositionAsync(plan, ct);
-        return ToView(plan, position) with { PriorityDelivery = await PriorityDeliveryAsync(plan, position, ct) };
+        return ToView(plan, position) with
+        {
+            PriorityDelivery = await PriorityDeliveryAsync(plan, position, ct),
+            PriorityLiftDelivery = await PriorityLiftDeliveryAsync(plan, position, ct)
+        };
     }
 
     /// <summary>
@@ -728,6 +736,34 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 _ => null
             };
             return new PriorityDeliveryView(i.Muscle.ToString(), i.Priority.ToString(), i.TargetSets, i.AssignedSets, i.Status.ToString(), note);
+        }).ToList();
+    }
+
+    /// <summary>
+    /// Which lift leads sessions for each declared family, read from the first week of the block in progress, so the plan says what was
+    /// done with what was asked, including that nothing could be.
+    /// </summary>
+    private async Task<IReadOnlyList<PriorityLiftDeliveryView>?> PriorityLiftDeliveryAsync(TrainingPlan plan, PlanPosition position, CancellationToken ct)
+    {
+        if (plan.Origin != TrainingPlanOrigin.Generated || plan.PriorityLifts.Length == 0) return null;
+        var blocks = plan.Mesocycles.Where(m => !m.IsDeload).OrderBy(m => m.StartWeek).ToList();
+        var block = blocks.LastOrDefault(m => m.StartWeek <= position.Week) ?? blocks.FirstOrDefault();
+        if (block is null) return null;
+        var sessions = await db.PlannedSessions.AsNoTracking().Where(s => s.MesocycleId == block.Id && s.WeekNumber == block.StartWeek)
+            .OrderBy(s => s.SequenceIndex).Select(s => s.PrescriptionJson).ToListAsync(ct);
+        if (sessions.Count == 0) return null;
+        var leads = sessions.SelectMany(json => PrescriptionJson.Read(json).Where(e => e.Role == ExerciseRole.PrimaryLift)).ToList();
+        var ids = leads.Select(l => l.ExerciseId).Distinct().ToList();
+        var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
+            .Select(e => new { e.Id, e.MovementPattern, e.LiftSpecificity }).ToDictionaryAsync(e => e.Id, ct);
+        return plan.PriorityLifts.Select(family =>
+        {
+            var found = leads.Where(l => catalog.TryGetValue(l.ExerciseId, out var item) && item.LiftSpecificity.Length > 0
+                && string.Equals(item.MovementPattern, family, StringComparison.OrdinalIgnoreCase)).ToList();
+            var status = found.Count == 0 ? "NotApplied"
+                : found.Any(l => catalog[l.ExerciseId].LiftSpecificity == nameof(LiftSpecificity.Reference)) ? "Lift" : "Variation";
+            return new PriorityLiftDeliveryView(family, status,
+                found.Select(l => NameOf(l.ExerciseId, l.ExerciseNameSnapshot)).Distinct().ToList(), found.Count);
         }).ToList();
     }
 
@@ -1225,7 +1261,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 var candidate = alternative is null ? null
                     : candidates.FirstOrDefault(c => string.Equals(c.ExerciseId, alternative.ExerciseId, StringComparison.OrdinalIgnoreCase));
                 if (candidate is not null && TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(
-                        session.PrescriptionJson, exercise.ExerciseId, candidate, out var updated, out _, FitsRepetitions(plan)))
+                        session.PrescriptionJson, exercise.ExerciseId, candidate, out var updated, out _, FitsRepetitions(plan), plan.PriorityLifts))
                 {
                     session.PrescriptionJson = updated;
                     touched.Add(candidate.ExerciseId);
@@ -2647,7 +2683,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         foreach (var target in targets)
         {
             if (!TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(target.PrescriptionJson, exerciseId, candidate, out var updated, out _,
-                    FitsRepetitions(context.Plan!))) continue;
+                    FitsRepetitions(context.Plan!), context.Plan!.PriorityLifts)) continue;
             var closed = Closed(context.Plan!, LimitationRules.ProtectStored(updated, context.Plan!.Limitations, presses), facts);
             swaps.Add(Modified(target, target.PrescriptionJson, closed.Json));
             Store(target, closed);
@@ -3311,7 +3347,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         plan.MaxSessionMinutes, plan.AvailableEquipment,
         plan.ExcludedExerciseIds, plan.Limitations, Enum.Parse<TrainingProgramSplit>(plan.Split), plan.IncludeDeloadPhases,
         plan.DeloadEveryTrainingWeeks, plan.SchedulingMode, plan.SessionsPerPeriod, DecodePriorities(plan.MusclePriorities),
-        Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks, ProgramStrategy.FromJson(plan.GenerationStrategyJson), plan.LongBreak);
+        Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks, ProgramStrategy.FromJson(plan.GenerationStrategyJson), plan.LongBreak,
+        plan.PriorityLifts.Select(Enum.Parse<TrainingMovementPattern>).ToArray());
 
     /// <summary>"Muscle:Priority" entries for the plan row; Grow is the default and is never stored.</summary>
     private static string[] EncodePriorities(IReadOnlyDictionary<TrainingMuscleGroup, TrainingMusclePriority>? priorities) =>
@@ -3566,7 +3603,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             plan.SchedulingMode.ToString(), plan.SessionsPerPeriod,
             DecodePriorities(plan.MusclePriorities).ToDictionary(pair => pair.Key.ToString(), pair => pair.Value.ToString()),
             EarliestLogDate: plan.StartDate.AddDays(-plan.ScheduleShiftDays),
-            CanChangeTrainingDays: plan.Status == TrainingPlanStatus.Active && CanChangeDays(plan) && position.State != PlanTimeline.Finished);
+            CanChangeTrainingDays: plan.Status == TrainingPlanStatus.Active && CanChangeDays(plan) && position.State != PlanTimeline.Finished,
+            PriorityLifts: plan.PriorityLifts);
     }
 
     /// <summary>What the user did with the exercise a swapped one replaced, shown only while the replacement has no history of its own.</summary>

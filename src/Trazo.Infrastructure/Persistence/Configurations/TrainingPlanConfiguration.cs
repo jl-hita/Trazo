@@ -44,6 +44,7 @@ public sealed class TrainingPlanConfiguration : IEntityTypeConfiguration<Trainin
         builder.Property(x => x.ExcludedExerciseIds).AsJsonText();
         builder.Property(x => x.Limitations).AsJsonText();
         builder.Property(x => x.MusclePriorities).AsJsonText();
+        builder.Property(x => x.PriorityLifts).AsJsonText();
         builder.Property(x => x.Readiness).HasMaxLength(20).IsRequired();
         builder.Property(x => x.EngineVersion).HasMaxLength(40).IsRequired();
         // A plan stays the program it was started as: written once.

@@ -166,7 +166,9 @@ public static class TrainingAdaptationPrescriptionAdjuster
         TrainingExerciseCandidate replacement,
         out string updatedJson,
         out string legacyPrescription,
-        bool fitRepetitions = false)
+        bool fitRepetitions = false,
+        // The families the plan declares as priorities: their lead is only kept by the lift itself or a variation of it.
+        IReadOnlyCollection<string>? priorityFamilies = null)
     {
         updatedJson = json;
         legacyPrescription = string.Empty;
@@ -206,9 +208,11 @@ public static class TrainingAdaptationPrescriptionAdjuster
             if (target["technique"] is JsonObject technique &&
                 !(replacement.AllowedTechniques ?? []).Any(t => string.Equals(t.ToString(), technique["type"]?.ToString(), StringComparison.OrdinalIgnoreCase)))
                 RemoveTechnique(target);
+            var declared = priorityFamilies?.Contains(replacement.MovementPattern.ToString(), StringComparer.OrdinalIgnoreCase) == true;
+            var leadNote = SettleLeadRole(target, replacement, declared);
             // The approach sets depend on the muscles of the exercise: the replacement gets its own (what the generator would give it).
             RefreshWarmups(items);
-            var rationale = $"Intercambio solicitado por el paciente: {originalName} → {replacement.Name} (mismo patrón o mismos músculos principales).";
+            var rationale = $"Intercambio solicitado por el paciente: {originalName} → {replacement.Name} (mismo patrón o mismos músculos principales).{leadNote}";
             target["selectionRationale"] = rationale.Length <= 500 ? rationale : rationale[..500];
 
             legacyPrescription = string.Join(Environment.NewLine, exercises.OfType<JsonObject>()
@@ -219,6 +223,31 @@ public static class TrainingAdaptationPrescriptionAdjuster
         catch (JsonException) { return false; }
         catch (InvalidOperationException) { return false; }
         catch (FormatException) { return false; }
+    }
+
+    /// <summary>
+    /// The lift a session is built around is a role of the slot, not a property of the exercise: a replacement keeps it only if it can
+    /// take that work (<see cref="StrengthAptitudes"/>). One that cannot (a goblet squat for a barbell squat) does not inherit the heavy dose
+    /// either: it becomes ordinary work of its goal, with the repetitions and rest that work has. Returns the sentence that says so.
+    /// </summary>
+    private static string SettleLeadRole(JsonObject target, TrainingExerciseCandidate replacement, bool declaredFamily)
+    {
+        if (ReadString(target, "role", string.Empty) != nameof(ExerciseRole.PrimaryLift)) return string.Empty;
+        // A session keeps its lead with any exercise that takes heavy loads, unless the family is one the person declared: then only that
+        // lift or a variation of it is what they asked to get stronger at.
+        if (StrengthAptitudes.IsHigh(replacement) && (!declaredFamily || replacement.LiftSpecificity is not null)) return string.Empty;
+        var strengthLead = ReadInt(target, "maxRepetitions", 12) <= 6;
+        target["role"] = strengthLead ? nameof(ExerciseRole.StrengthDevelopment) : nameof(ExerciseRole.MuscleDevelopment);
+        if (ReadInt(target, "maxRepetitions", 12) <= 8)
+        {
+            var (min, max) = strengthLead ? (5, 8)
+                : replacement.HypertrophyPreferredRepRange is { } preferred ? (preferred.Min, preferred.Max) : (8, 12);
+            target["minRepetitions"] = min;
+            target["maxRepetitions"] = max;
+        }
+        var rest = ReadInt(target, "restSeconds", 0);
+        if (strengthLead ? rest > 180 : rest > 120) target["restSeconds"] = strengthLead ? 180 : 120;
+        return " El sustituto no permite trabajar ese levantamiento con cargas altas: deja de ser el levantamiento principal de la sesión y se trabaja como el resto de su objetivo.";
     }
 
     /// <summary>

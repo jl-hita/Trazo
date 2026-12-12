@@ -36,3 +36,8 @@ increases while a pain pause is open (Trazo#333) and the learning between blocks
 changed what later blocks and adaptations produce under the version `0.28.1`. Plans generated before and after them carry the same version. They are
 not renumbered (it would rewrite the history of stored plans); the later versions (`0.29.0` to `0.31.0`) make the difference unambiguous from the
 moment of Phase 1 on.
+
+`0.33.0` (Block 3 of Phase 2): priority lifts. Plans without priorities are generated exactly as under `0.32.0` (the golden changes
+only in its version line); the generator output changes only when a plan declares them, so the bump is `minor` by the rule above. The block snapshot's candidate
+fingerprint includes the new `liftSpecificity` catalog property (`fingerprintVersion` 4).
+

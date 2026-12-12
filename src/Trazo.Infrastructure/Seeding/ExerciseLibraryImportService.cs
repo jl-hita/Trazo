@@ -205,7 +205,7 @@ public sealed class ExerciseLibraryImportService(
                 "SelectionPriority" = EXCLUDED."SelectionPriority", "UpdatedAt" = NOW(),
                 -- The archive does not carry the planning metadata, so changed content has to be reviewed again.
                 "EffectiveSecondaryMuscles" = '{}', "Emphasis" = '{}', "LimitationAreas" = '{}', "AllowedTechniques" = '{}', "MetadataReviewed" = FALSE,
-                "MuscleContributions" = '{}', "PreferredMinRepetitions" = NULL, "PreferredMaxRepetitions" = NULL,
+                "LiftSpecificity" = '', "MuscleContributions" = '{}', "PreferredMinRepetitions" = NULL, "PreferredMaxRepetitions" = NULL,
                 "AllowedMinRepetitions" = NULL, "AllowedMaxRepetitions" = NULL
             WHERE EXISTS (SELECT 1 FROM exercise_catalog_import_metadata m
                           WHERE m.exercise_id = EXCLUDED.exercise_id AND m.is_locally_curated = FALSE)

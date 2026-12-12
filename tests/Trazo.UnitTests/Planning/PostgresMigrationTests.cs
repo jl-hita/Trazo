@@ -143,6 +143,32 @@ public sealed class PostgresMigrationTests : IDisposable
         Assert.Equal(["curl|1|0"], Query(_connection, Rows));
     }
 
+    [ScenarioFact]
+    public void The_priority_lifts_migration_gives_every_existing_plan_no_lifts_and_goes_down_and_up_again()
+    {
+        const string BeforeLifts = "20261222100000_ManualPlanObjective";
+        using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeLifts);
+        var user = Guid.NewGuid();
+        InsertMinimalRow("users", new() { ["Id"] = $"'{user}'", ["Role"] = "'user'", ["Email"] = $"'{user}'", ["NormalizedEmail"] = $"'{user}'" });
+        InsertMinimalRow("training_plans", new()
+        {
+            ["UserId"] = $"'{user}'", ["Status"] = "'Active'", ["Origin"] = "'Generated'", ["SchedulingMode"] = "'Calendar'", ["MacrocycleName"] = "'Antes'"
+        });
+
+        using (var db = Context()) db.Database.Migrate();
+        using (var db = Context()) Assert.Empty(db.Database.GetPendingMigrations());
+        const string CatalogColumn = "SELECT column_name FROM information_schema.columns WHERE table_name = 'exercise_catalog' AND column_name = 'LiftSpecificity'";
+        Assert.Single(Query(_connection, CatalogColumn));
+        // What a plan had before is what it has now: no lifts, and nothing else of the row touched.
+        Assert.Equal(["Antes|[]"], Query(_connection, "SELECT \"MacrocycleName\" || '|' || \"PriorityLifts\" FROM training_plans"));
+
+        using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeLifts);
+        Assert.DoesNotContain("PriorityLifts", Query(_connection, "SELECT column_name FROM information_schema.columns WHERE table_name = 'training_plans'"));
+        Assert.Empty(Query(_connection, CatalogColumn));
+        Assert.Equal(["Antes"], Query(_connection, "SELECT \"MacrocycleName\" FROM training_plans"));
+        using (var db = Context()) db.Database.Migrate();
+    }
+
     private const string BeforeTrace = "20261126100000_FrequencyProposals";
     private const string BeforePrescriptionHistory = "20261127100000_MesocycleGenerationTrace";
     private const string BeforeSessionVersion = "20261128100000_PrescriptionAdaptationHistory";

@@ -77,6 +77,9 @@ public static class MesocycleGenerationTrace
                 limitations = Sorted(profile.Limitations),
                 musclePriorities = (profile.MusclePriorities ?? new Dictionary<TrainingMuscleGroup, TrainingMusclePriority>())
                     .OrderBy(p => p.Key).ToDictionary(p => p.Key.ToString(), p => p.Value.ToString()),
+                // The families the plan was created to get stronger at; null for a plan without them, so older snapshots read the same.
+                priorityLifts = TrainingLiftPriorities.Normalise(profile.Goal, profile.PriorityLifts) is { Count: > 0 } lifts
+                    ? lifts.Select(f => f.ToString()).ToArray() : null,
                 includeDeloadPhases = profile.IncludeDeloadPhases,
                 deloadEveryTrainingWeeks = profile.DeloadEveryTrainingWeeks,
                 startDate = profile.StartDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
@@ -205,9 +208,10 @@ public static class CatalogFingerprint
             allowedRepetitions = c.HypertrophyAllowedRepRange,
             emphasis = Sorted((c.Emphasis ?? []).Select(e => e.ToString())),
             limitationAreas = Sorted(c.LimitationAreas ?? []),
-            allowedTechniques = Sorted((c.AllowedTechniques ?? []).Select(t => t.ToString()))
+            allowedTechniques = Sorted((c.AllowedTechniques ?? []).Select(t => t.ToString())),
+            liftSpecificity = c.LiftSpecificity?.ToString()
         }).ToArray();
-        return JsonSerializer.Serialize(new { fingerprintVersion = 3, exercises }, Canonical);
+        return JsonSerializer.Serialize(new { fingerprintVersion = 4, exercises }, Canonical);
     }
 
     public static string Compute(IEnumerable<TrainingExerciseCandidate> catalog) =>

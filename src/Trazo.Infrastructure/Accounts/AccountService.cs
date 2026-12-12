@@ -410,7 +410,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
                     s.Id, s.WeekNumber, s.Date, s.Title, s.Status.ToString(), s.EstimatedDurationMinutes, ParseJson(s.PrescriptionJson))).ToList(),
                 p.MusclePriorities, p.ArchiveReason?.ToString(), p.Origin.ToString(), p.SchedulingMode.ToString(),
                 p.GenerationStrategyJson is { } strategy ? ParseJson(strategy) : null,
-                (p.Origin == TrainingPlanOrigin.Generated ? ObjectiveDeclaration.Declared : p.ObjectiveDeclaration).ToString()))
+                (p.Origin == TrainingPlanOrigin.Generated ? ObjectiveDeclaration.Declared : p.ObjectiveDeclaration).ToString(), p.PriorityLifts))
                 .ToList(),
             logs.Select(l => new ExportWorkoutLog(
                 l.Id, l.PlanId, l.PlannedSessionId, l.LoggedAt, l.Outcome.ToString(), l.NonCompletionReason, l.Recovery, l.SessionRpe,
@@ -537,7 +537,8 @@ public sealed record ExportPlan(
     int MaxSessionMinutes, string[] AvailableEquipment, string[] ExcludedExerciseIds, string[] Limitations, bool IncludeDeloadPhases,
     int DeloadEveryTrainingWeeks, string MacrocycleName, string MacrocycleNotes, DateTimeOffset CreatedAt,
     IReadOnlyList<ExportPhase> Phases, IReadOnlyList<ExportSession> Sessions, string[]? MusclePriorities = null,
-    string? ArchiveReason = null, string? Origin = null, string? Scheduling = null, JsonElement? Strategy = null, string? ObjectiveDeclaration = null);
+    string? ArchiveReason = null, string? Origin = null, string? Scheduling = null, JsonElement? Strategy = null, string? ObjectiveDeclaration = null,
+    string[]? PriorityLifts = null);
 
 public sealed record ExportPhase(int Sequence, string Name, string Type, DateOnly? StartDate, DateOnly? EndDate, string Objective);
 public sealed record ExportSession(Guid Id, int Week, DateOnly? Date, string Title, string Status, int EstimatedDurationMinutes, JsonElement Prescription);

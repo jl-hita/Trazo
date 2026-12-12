@@ -118,6 +118,12 @@ public sealed class TrainingPlan
     public string[] Limitations { get; set; } = [];
     /// <summary>Per-muscle priorities as "Muscle:Priority" entries (Emphasize, Grow, Maintain). A muscle that is not listed is Grow.</summary>
     public string[] MusclePriorities { get; set; } = [];
+    /// <summary>
+    /// Families of lift the user wants to get stronger at (Squat, Hinge, HorizontalPush, VerticalPush; at most two). Empty = none declared,
+    /// which is what every plan created before they existed has. Written once when a generated plan is created and never changed: a plan
+    /// keeps the specific work it was started with, so the blocks already generated are never reinterpreted (D-P07).
+    /// </summary>
+    public string[] PriorityLifts { get; set; } = [];
     public bool IncludeDeloadPhases { get; set; }
     /// <summary>Training weeks between deloads (4-8), or 0 when TRAZO places them automatically.</summary>
     public int DeloadEveryTrainingWeeks { get; set; } = 4;

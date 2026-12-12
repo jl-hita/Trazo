@@ -27,7 +27,9 @@ public sealed record PlanProfileInput(
     /// <summary>Weeks of preparation (1-4, counted inside <c>TotalWeeks</c>); when absent the readiness gives its default.</summary>
     int? PreparationWeeks = null,
     /// <summary>Only for "Returning": the break lasted <see cref="PreparationPhase.LongBreakMonths"/> months or more. It sets the default weeks and, for an experienced lifter, how light the preparation is.</summary>
-    bool? LongBreak = null);
+    bool? LongBreak = null,
+    /// <summary>Families of lift the person wants to get stronger at: "Squat", "Hinge", "HorizontalPush", "VerticalPush" (at most two; strength and hypertrophy plans only). Absent or empty: no specific work, as always.</summary>
+    string[]? PriorityLifts = null);
 
 /// <summary>A validated, typed profile the engine can use.</summary>
 public sealed record PlanProfile(
@@ -52,7 +54,9 @@ public sealed record PlanProfile(
     /// <summary>The rules of the prebuilt program the plan comes from. Null for any other plan.</summary>
     ProgramStrategy? Strategy = null,
     /// <summary>A "Returning" plan whose break was long (see <see cref="PreparationPhase.ProfileFor"/>). False for any other plan.</summary>
-    bool LongBreak = false)
+    bool LongBreak = false,
+    /// <summary>The families of lift the person wants to get stronger at (<see cref="TrainingLiftPriorities"/>). Empty when none was declared.</summary>
+    IReadOnlyList<TrainingMovementPattern>? PriorityLifts = null)
 {
     /// <summary>The shortest session this profile may be generated with.</summary>
     public int MinimumSessionMinutes => Strategy?.MinimumSessionMinutes ?? PlanProfileParser.MinimumSessionMinutes;
@@ -204,11 +208,12 @@ public static partial class PlanProfileParser
         }
 
         var priorities = ParseMusclePriorities(input.MusclePriorities, errors.Count == 0 ? goal : null, experience, perPeriod, minutes, Fail);
+        var priorityLifts = ParsePriorityLifts(input.PriorityLifts, errors.Count == 0 ? goal : null, Fail);
 
         if (errors.Count > 0)
             return new(null, errors.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray()));
         return new(new PlanProfile(goal, experience, start, totalWeeks, days.Distinct().ToList(), minutes, equipment,
-            excluded, limitations, split, includeDeload, deloadEvery, mode, perPeriod, priorities, readiness, preparationWeeks, strategy, longBreak), new Dictionary<string, string[]>());
+            excluded, limitations, split, includeDeload, deloadEvery, mode, perPeriod, priorities, readiness, preparationWeeks, strategy, longBreak, priorityLifts), new Dictionary<string, string[]>());
     }
 
     public static string SessionMinutesMessage(int minimum) =>
@@ -253,6 +258,45 @@ public static partial class PlanProfileParser
         var check = TrainingMusclePriorityPlanner.Build(goal.Value, experience, normalised, Math.Max(2, sessionsPerWeek), maximumSessionMinutes);
         foreach (var error in check.Errors) fail(field, error);
         return check.Succeeded ? normalised : new Dictionary<TrainingMuscleGroup, TrainingMusclePriority>();
+    }
+
+    /// <summary>
+    /// Validates the lifts the person wants to get stronger at and returns them as families, in the order given. Only the four families of
+    /// <see cref="TrainingLiftPriorities.Eligible"/>, once each, at most <see cref="TrainingLiftPriorities.MaximumFamilies"/>, and only in
+    /// strength and hypertrophy plans. Nothing declared is not an error: it is the plan without specific work.
+    /// <paramref name="goal"/> is null when another field already failed.
+    /// </summary>
+    public static IReadOnlyList<TrainingMovementPattern> ParsePriorityLifts(string[]? input, TrainingGoal? goal, Action<string, string> fail)
+    {
+        const string field = "priorityLifts";
+        var result = new List<TrainingMovementPattern>();
+        if (input is null || input.Length == 0) return result;
+        var valid = true;
+        foreach (var raw in input)
+        {
+            if (!TryEnum<TrainingMovementPattern>(raw, out var family) || !TrainingLiftPriorities.Eligible.Contains(family))
+            {
+                fail(field, $"La familia de levantamiento '{Clip(raw)}' no es válida. Admitidas: {string.Join(", ", TrainingLiftPriorities.Eligible)}.");
+                valid = false;
+            }
+            else if (result.Contains(family))
+            {
+                fail(field, $"La familia de levantamiento {family} está repetida.");
+                valid = false;
+            }
+            else result.Add(family);
+        }
+        if (valid && result.Count > TrainingLiftPriorities.MaximumFamilies)
+        {
+            fail(field, $"Se pueden priorizar como máximo {TrainingLiftPriorities.MaximumFamilies} familias de levantamiento.");
+            valid = false;
+        }
+        if (valid && goal is { } declared && !TrainingLiftPriorities.Allows(declared))
+        {
+            fail(field, "Las prioridades de levantamientos solo se aplican a planes de fuerza o de hipertrofia.");
+            valid = false;
+        }
+        return valid ? result : [];
     }
 
     public const int MinimumSessionsPerPeriod = 2;

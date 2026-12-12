@@ -11,7 +11,7 @@ internal static class ExerciseTestSchema
           exercise_id TEXT PRIMARY KEY, "Source" TEXT NOT NULL, "NameEn" TEXT NOT NULL, "NameEs" TEXT NOT NULL,
           "DescriptionEs" TEXT NOT NULL, "InstructionsEs" TEXT NOT NULL, "TipsEs" TEXT NOT NULL, "ForceType" TEXT NOT NULL,
           "Mechanic" TEXT NOT NULL, "Difficulty" TEXT NOT NULL, "Equipment" TEXT NULL, "BodyPart" TEXT NOT NULL,
-          "Met" REAL NOT NULL, "IsUnilateral" INTEGER NOT NULL, "IsBodyweight" INTEGER NOT NULL, "LoadMode" TEXT NOT NULL DEFAULT 'External', "MovementPattern" TEXT NOT NULL,
+          "Met" REAL NOT NULL, "IsUnilateral" INTEGER NOT NULL, "IsBodyweight" INTEGER NOT NULL, "LoadMode" TEXT NOT NULL DEFAULT 'External', "LiftSpecificity" TEXT NOT NULL DEFAULT '', "MovementPattern" TEXT NOT NULL,
           "PrimaryMuscles" TEXT NOT NULL, "SecondaryMuscles" TEXT NOT NULL, "MinimumExperience" TEXT NOT NULL,
           "SuitableGoals" TEXT NOT NULL, "RequiredEquipment" TEXT NOT NULL, "SelectionPriority" INTEGER NOT NULL,
           "SeedVersion" INTEGER NOT NULL, "IsActive" INTEGER NOT NULL DEFAULT 1,
