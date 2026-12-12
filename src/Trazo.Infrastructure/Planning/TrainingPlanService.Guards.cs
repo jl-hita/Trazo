@@ -16,6 +16,8 @@ public sealed partial class TrainingPlanService
         public HashSet<string> Stale { get; } = new(StringComparer.Ordinal);
         /// <summary>The heaviest load of the latest workout of each exercise, sets with pain included.</summary>
         public Dictionary<string, decimal> Lifted { get; } = new(StringComparer.Ordinal);
+        /// <summary>The step of load of each exercise, where the history shows one.</summary>
+        public Dictionary<string, decimal?> Steps { get; } = new(StringComparer.Ordinal);
         /// <summary>A pain report on a whole session, or a pause or deload of the progression, holds every exercise.</summary>
         public bool AllHeld { get; set; }
         public IReadOnlySet<string> Held { get; set; } = new HashSet<string>();

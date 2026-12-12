@@ -102,7 +102,7 @@ public sealed record TrainingLoadSuggestion(decimal LoadKg, string Basis);
 /// </summary>
 public sealed record TrainingLoadReference(
     string ExerciseId, decimal WeightKg, int Repetitions, decimal? Rir = null, int Sets = 1,
-    IReadOnlyList<TrainingEarnedLoad>? Earned = null);
+    IReadOnlyList<TrainingEarnedLoad>? Earned = null, decimal? StepKg = null);
 
 /// <summary>A load the progression engine moved to for one repetition range. It is not an estimate.</summary>
 public sealed record TrainingEarnedLoad(int MinRepetitions, int MaxRepetitions, decimal LoadKg, string Basis);

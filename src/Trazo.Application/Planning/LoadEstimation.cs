@@ -22,7 +22,8 @@ public static class LoadEstimation
     /// <param name="sessions">Working sets grouped by session, newest first; only the first three sessions are considered.</param>
     /// <returns>The load to propose, or null when the evidence is not enough (fewer than two sessions with usable sets).</returns>
     public static decimal? Estimate(
-        IReadOnlyList<IReadOnlyList<TrainingExecutedSet>> sessions, int minRepetitions, int maxRepetitions, decimal? targetRir, decimal lastLoadKg)
+        IReadOnlyList<IReadOnlyList<TrainingExecutedSet>> sessions, int minRepetitions, int maxRepetitions, decimal? targetRir, decimal lastLoadKg,
+        decimal? stepKg = null)
     {
         if (lastLoadKg <= 0 || minRepetitions < 1 || maxRepetitions < minRepetitions) return null;
         decimal sum = 0, weight = 0;
@@ -48,6 +49,6 @@ public static class LoadEstimation
         var unknownEffort = latest.Length > 0 && latest.Any(s => s.Rir is null) && latest.All(s => s.Repetitions >= minRepetitions);
         var lowest = unknownEffort ? lastLoadKg : lastLoadKg * (1 - MaximumDropPercent / 100m);
         var bounded = Math.Clamp(raw, lowest, lastLoadKg * (1 + MaximumRisePercent / 100m));
-        return TrainingLoadEstimator.Round(bounded, lastLoadKg < 20m ? 1m : 2.5m);
+        return TrainingLoadEstimator.Round(bounded, stepKg is > 0 ? stepKg.Value : TrainingLoadEstimator.IncrementFor(lastLoadKg));
     }
 }

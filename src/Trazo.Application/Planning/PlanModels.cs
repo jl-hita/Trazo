@@ -88,7 +88,9 @@ public sealed record ExerciseView(
     /// <summary>
     /// Pain, a strong discomfort, a pause or a deload: neither the plan nor the app may propose more load than was last lifted.
     /// </summary>
-    bool IncreaseOnHold = false);
+    bool IncreaseOnHold = false,
+    /// <summary>The step of load read from what the user has used on this equipment; null when there is not enough to read it.</summary>
+    decimal? LoadStepKg = null);
 
 /// <summary>One set of the last time the user did an exercise.</summary>
 public sealed record LastSetView(int SetNumber, decimal? WeightKg, int? Repetitions, decimal? Rir);

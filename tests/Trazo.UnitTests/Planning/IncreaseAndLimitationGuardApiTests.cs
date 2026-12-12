@@ -168,6 +168,39 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
     }
 
     [Fact]
+    public async Task TheEstimateFromSeveralSessionsNeverRaisesTheLoad()
+    {
+        var plan = await StartAsync();
+        // Top of the range with reserve to spare: the estimate alone would ask for more than was lifted.
+        await SeedAsync(plan, 7, kg: 30m, fromEnd: 1);
+        await SeedAsync(plan, 3, kg: 30m);
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal(30m, Prefilled(shown));
+        Assert.Equal("repeat", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+    }
+
+    [Fact]
+    public async Task WithAssistanceAPainNeverComesWithLessHelp()
+    {
+        var plan = await StartAsync();
+        await InDbAsync(async db =>
+        {
+            (await db.ExerciseCatalog.SingleAsync(e => e.Id == plan.Exercise)).LoadMode = "Assisted";
+            await db.SaveChangesAsync();
+            return true;
+        });
+        // The number is the help: 30 kg was the normal time, 40 kg was needed the time it hurt.
+        await SeedAsync(plan, 7, kg: 30m, fromEnd: 1);
+        await SeedAsync(plan, 3, kg: 40m, discomfort: "strong", sessionPain: true);
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal(40m, Prefilled(shown));
+    }
+
+    [Fact]
     public async Task AStepLargerThanTheProgressionAllowsIsNotProposed()
     {
         var plan = await StartAsync();
