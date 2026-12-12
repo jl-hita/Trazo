@@ -394,6 +394,36 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
         Assert.True(logged.StatusCode == HttpStatusCode.OK, await logged.Content.ReadAsStringAsync());
     }
 
+    /// <summary>Two sets prescribed: with one done each time nothing harder is shown, proposed or written ahead.</summary>
+    [Theory]
+    [InlineData(1, false)]
+    [InlineData(2, true)]
+    public async Task WithTwoSetsPrescribedOneDoneDoesNotEarnAnIncrease(int done, bool increases)
+    {
+        var plan = await StartAsync();
+        await EditStoredAsync(plan.SessionId, plan.Exercise, i => i["sets"] = 2);
+        await SeedAsync(plan, 7, fromEnd: 1);
+        await SeedAsync(plan, 3);
+        await InDbAsync(async db =>
+        {
+            foreach (var set in await db.WorkoutSetLogs.Where(s => s.ExerciseId == plan.Exercise && s.SetNumber > done).ToListAsync())
+            {
+                set.Completed = false;
+                set.WeightKg = null;
+                set.Repetitions = null;
+                set.Rir = null;
+                set.SkippedReason = "time";
+            }
+            await db.SaveChangesAsync();
+            return true;
+        });
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal(increases ? "increase" : "repeat", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+        Assert.Equal(increases, Prefilled(shown) > 60m);
+    }
+
     // ------------------------------------------------------------------ strong discomfort in the adaptation
 
     private static async Task<JsonElement> LogAsync(Started plan, string? discomfort)
