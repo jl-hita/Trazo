@@ -41,7 +41,7 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
     /// <summary>A past workout at the top of the range, hung from one of the last sessions of the plan so the week stays pending.</summary>
     private Task<bool> SeedAsync(
         Started plan, int daysAgo, decimal kg = 60m, bool setPain = false, bool sessionPain = false, string? discomfort = null, int fromEnd = 0,
-        (int Min, int Max)? range = null) =>
+        (int Min, int Max)? range = null, int? done = null, decimal rir = 3m) =>
         InDbAsync(async db =>
         {
             var row = await db.TrainingPlans.SingleAsync(p => p.UserId == plan.UserId);
@@ -71,7 +71,7 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
                 log.Sets.Add(new WorkoutSetLog
                 {
                     Id = Guid.NewGuid(), WorkoutLogId = log.Id, ExerciseId = plan.Exercise, SetNumber = set, WeightKg = kg,
-                    Repetitions = reps, Rir = 3m, Completed = true, PainReported = setPain && set == sets
+                    Repetitions = done ?? reps, Rir = rir, Completed = true, PainReported = setPain && set == sets
                 });
             db.WorkoutLogs.Add(log);
             await db.SaveChangesAsync();
@@ -179,6 +179,20 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
 
         Assert.Equal(30m, Prefilled(shown));
         Assert.Equal("repeat", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+    }
+
+    [Fact]
+    public async Task TheEstimateFromSeveralSessionsStillLowersTheLoad()
+    {
+        var plan = await StartAsync();
+        // The bottom of the range with nothing left in reserve: less than what the range asks at its target effort.
+        await SeedAsync(plan, 7, kg: 60m, fromEnd: 1, done: plan.Min, rir: 0m);
+        await SeedAsync(plan, 3, kg: 60m, done: plan.Min, rir: 0m);
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal("estimate", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
+        Assert.True(Prefilled(shown) < 60m);
     }
 
     [Theory]
