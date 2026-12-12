@@ -41,3 +41,6 @@ moment of Phase 1 on.
 only in its version line); the generator output changes only when a plan declares them, so the bump is `minor` by the rule above. The block snapshot's candidate
 fingerprint includes the new `liftSpecificity` catalog property (`fingerprintVersion` 4).
 
+`0.33.1`: correction of a broken rule (`patch`). The declared lift is chosen before the hamstring preferences of the hinge slot, so output
+changes only in plans that declare the deadlift family where those preferences hid the lift or its variation.
+

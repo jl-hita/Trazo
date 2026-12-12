@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.33.0";
+    public const string EngineVersion = "0.33.1";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -62,9 +62,12 @@ public static class TrainingProgramGenerator
             && x.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings) && (x.IsReviewed || x.IsOwnedByCurrentProfessional)
             && IsAccessoryGoalCompatible(x, request.Goal) && (int)x.MinimumExperience <= (int)request.Experience
             && (equipment.Count == 0 || HasRequiredEquipment(x.RequiredEquipment, equipment)) && !excluded.Contains(x.ExerciseId));
-        TrainingExerciseCandidate[] Compatible(TrainingMovementPattern pattern)
+        // What a pattern can be trained with: what the profile can do, preferably marked for its goal, best first. The lift a
+        // person declared is looked for here, before the preferences that shape the ordinary slots (see Compatible).
+        var fittingByPattern = new Dictionary<TrainingMovementPattern, TrainingExerciseCandidate[]>();
+        TrainingExerciseCandidate[] Fitting(TrainingMovementPattern pattern)
         {
-            if (compatibleByPattern.TryGetValue(pattern, out var cached)) return cached;
+            if (fittingByPattern.TryGetValue(pattern, out var cached)) return cached;
             var usable = catalog
                 .Where(x => (x.IsReviewed || x.IsOwnedByCurrentProfessional)
                     && x.MovementPattern == pattern
@@ -80,6 +83,16 @@ public static class TrainingProgramGenerator
                 fitting = usable;
                 selectionWarnings.Add($"Ningún ejercicio de patrón {pattern} pensado para este objetivo es compatible con el material y las limitaciones indicadas; se usa el mejor disponible, que puede no admitir mucha carga.");
             }
+            return fittingByPattern[pattern] = fitting
+                .OrderByDescending(Score)
+                .ThenBy(x => TrainingExerciseSelection.TieBreak(request.SelectionSeed, x.ExerciseId))
+                .ThenBy(x => x.ExerciseId, StringComparer.Ordinal)
+                .ToArray();
+        }
+        TrainingExerciseCandidate[] Compatible(TrainingMovementPattern pattern)
+        {
+            if (compatibleByPattern.TryGetValue(pattern, out var cached)) return cached;
+            var fitting = Fitting(pattern);
             // The hinge is the only compound slot that trains the hamstrings. Whenever the profile has a hinge
             // that counts for them (a deadlift or a Romanian deadlift), the glute-only and upper-back variants (bridge, hip
             // thrust, rack pull) are left out of the slot.
@@ -94,14 +107,10 @@ public static class TrainingProgramGenerator
             if (pattern == TrainingMovementPattern.Hinge && request.Goal != TrainingGoal.Strength &&
                 fitting.Any(TrainsHamstringsDirectly) && !HasHamstringAccessory())
                 fitting = fitting.Where(TrainsHamstringsDirectly).ToArray();
-            return compatibleByPattern[pattern] = fitting
-                .OrderByDescending(Score)
-                .ThenBy(x => TrainingExerciseSelection.TieBreak(request.SelectionSeed, x.ExerciseId))
-                .ThenBy(x => x.ExerciseId, StringComparer.Ordinal)
-                .ToArray();
+            return compatibleByPattern[pattern] = fitting;
         }
 
-        var (sessionPatterns, liftPriorities) = PlanSessionPatterns(unit.Templates, request, Compatible);
+        var (sessionPatterns, liftPriorities) = PlanSessionPatterns(unit.Templates, request, Compatible, Fitting);
         selectionWarnings.AddRange(liftPriorities.Warnings);
         var supersetPairs = SupersetPairing(request, catalog);
         var sessions = new List<TrainingSessionPrescription>();
@@ -118,7 +127,9 @@ public static class TrainingProgramGenerator
             for (var patternIndex = 0; patternIndex < requiredPatterns.Count; patternIndex++)
             {
                 var pattern = requiredPatterns[patternIndex];
-                var compatibleCandidates = Compatible(pattern);
+                // A session given to a declared family is built around its lift, whatever the slot would prefer otherwise: the
+                // deadlift is not left out of the plan of someone with no leg curl because a Romanian deadlift trains the hamstrings more.
+                var compatibleCandidates = liftPriorities.Lead[dayIndex] == pattern ? Fitting(pattern) : Compatible(pattern);
 
                 if (pattern == TrainingMovementPattern.Core)
                 {
@@ -228,7 +239,9 @@ public static class TrainingProgramGenerator
                 // A declared lift that leads only once a week keeps the other exposure of its family: variety must not leave a person with
                 // less of the very lift they asked to get stronger at.
                 var declaredLift = !leads && strength && liftPriorities.Lead.Count(family => family == pattern) == 1
-                    ? TrainingLiftPriorities.MostSpecific(compatibleCandidates.Where(StrengthAptitudes.IsHigh).ToArray())
+                    ? TrainingLiftPriorities.MostSpecific(Fitting(pattern)
+                            .Where(x => StrengthAptitudes.IsHigh(x) && !prescriptions.Any(p => string.Equals(p.ExerciseId, x.ExerciseId, StringComparison.OrdinalIgnoreCase)))
+                            .ToArray())
                         .FirstOrDefault(x => x.LiftSpecificity is not null)
                     : null;
                 var candidate = leads
@@ -768,7 +781,8 @@ public static class TrainingProgramGenerator
     private static (IReadOnlyList<TrainingMovementPattern>[] Sessions, TrainingLiftPriorities.Allocation Priorities) PlanSessionPatterns(
         IReadOnlyList<SessionTemplate> split,
         TrainingProgramGenerationRequest request,
-        Func<TrainingMovementPattern, TrainingExerciseCandidate[]> compatible)
+        Func<TrainingMovementPattern, TrainingExerciseCandidate[]> compatible,
+        Func<TrainingMovementPattern, TrainingExerciseCandidate[]> declarable)
     {
         var everySessionHasCore = HasExplicitCorePriority(request.MuscleVolumeTargets);
         var openedWith = new HashSet<TrainingMovementPattern>();
@@ -779,7 +793,7 @@ public static class TrainingProgramGenerator
         var declared = request.RulesBeforeRoles ? [] : TrainingLiftPriorities.Normalise(request.Goal, request.PriorityLifts);
         var priorities = declared.Count == 0
             ? TrainingLiftPriorities.Allocation.None(split.Count)
-            : TrainingLiftPriorities.Allocate(template, declared, family => TrainingLiftPriorities.BestAvailable(compatible(family)));
+            : TrainingLiftPriorities.Allocate(template, declared, family => TrainingLiftPriorities.BestAvailable(declarable(family)));
         for (var index = 0; index < split.Count; index++)
         {
             var patterns = template[index].ToList();
@@ -817,7 +831,7 @@ public static class TrainingProgramGenerator
         // short strength week, for one) stays, behind the lift that leads.
         if (declared.Count > 0)
         {
-            var (plain, _) = PlanSessionPatterns(split, request with { PriorityLifts = null }, compatible);
+            var (plain, _) = PlanSessionPatterns(split, request with { PriorityLifts = null }, compatible, declarable);
             for (var index = 0; index < result.Length; index++)
             {
                 var missing = plain[index].Where(pattern => !result[index].Contains(pattern)).ToArray();
