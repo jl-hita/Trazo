@@ -18,6 +18,7 @@ internal static class RealCatalog
         public bool MetadataReviewed { get; init; }
         public bool IsUnilateral { get; init; }
         public string[]? AllowedTechniques { get; init; }
+        public string? LiftSpecificity { get; init; }
         public Dictionary<string, decimal> MuscleContributions { get; init; } = [];
         public TrainingRepetitionRange? HypertrophyPreferredRepRange { get; init; }
         public TrainingRepetitionRange? HypertrophyAllowedRepRange { get; init; }
@@ -38,7 +39,7 @@ internal static class RealCatalog
             BodyPart = "x", MovementPattern = s.MovementPattern, MinimumExperience = s.MinimumExperience, SuitableGoals = s.SuitableGoals,
             PrimaryMuscles = s.PrimaryMuscles, SecondaryMuscles = s.SecondaryMuscles, RequiredEquipment = s.RequiredEquipment,
             SelectionPriority = s.SelectionPriority, IsActive = s.IsActive, SeedVersion = 1, EffectiveSecondaryMuscles = s.EffectiveSecondaryMuscles,
-            Emphasis = s.Emphasis, LimitationAreas = s.LimitationAreas, MetadataReviewed = s.MetadataReviewed, IsUnilateral = s.IsUnilateral, AllowedTechniques = s.AllowedTechniques ?? [],
+            Emphasis = s.Emphasis, LimitationAreas = s.LimitationAreas, MetadataReviewed = s.MetadataReviewed, IsUnilateral = s.IsUnilateral, AllowedTechniques = s.AllowedTechniques ?? [], LiftSpecificity = s.LiftSpecificity ?? "",
             MuscleContributions = s.MuscleContributions,
             PreferredMinRepetitions = s.HypertrophyPreferredRepRange?.Min, PreferredMaxRepetitions = s.HypertrophyPreferredRepRange?.Max,
             AllowedMinRepetitions = s.HypertrophyAllowedRepRange?.Min, AllowedMaxRepetitions = s.HypertrophyAllowedRepRange?.Max

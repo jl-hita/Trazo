@@ -13,7 +13,7 @@ public static class TrainingProgramVolumeAllocator
     // The first lift of a strength session is its main lift: it may reach five sets (3-5 is the usual strength dose
     // for the lift being trained), while the remaining exercises keep the three-set ceiling.
     private const int MaximumSetsForStrengthPrimaryLift = 5;
-    private const int MaximumSetsForHypertrophyPriorityLift = 4;
+    private const int MaximumSetsForRepeatedPriorityLift = 4;
     // A session that uses less than this share of the time the user offered may raise its compound lifts up to the
     // weekly ceiling of the muscles involved (never beyond it).
     private const decimal TimeFillUtilisation = 0.70m;
@@ -120,7 +120,7 @@ public static class TrainingProgramVolumeAllocator
                     for (var exerciseIndex = 0; exerciseIndex < session.Exercises.Count; exerciseIndex++)
                     {
                         var exercise = session.Exercises[exerciseIndex];
-                        if (exercise.Sets >= MaximumSetsFor(exercise, goal, accessoryExerciseIds is not null, experience))
+                        if (exercise.Sets >= MaximumSetsInWeek(weekSessions, exercise, goal, accessoryExerciseIds is not null, experience))
                             continue;
                         if (duration + AdditionalSetSeconds(session, exercise) > maximumSessionDurationMinutes * 60m ||
                             ExceedsSessionDose(session, exercise))
@@ -182,7 +182,7 @@ public static class TrainingProgramVolumeAllocator
                         {
                             var exercise = session.Exercises[exerciseIndex];
                             if (accessoryExerciseIds.Contains(exercise.ExerciseId) ||
-                                exercise.Sets >= MaximumSetsFor(exercise, goal, true, experience) ||
+                                exercise.Sets >= MaximumSetsInWeek(weekSessions, exercise, goal, true, experience) ||
                                 duration + AdditionalSetSeconds(session, exercise) > limit ||
                                 ExceedsSessionDose(session, exercise))
                                 continue;
@@ -194,7 +194,7 @@ public static class TrainingProgramVolumeAllocator
                                 continue;
                             // The main lifts of a strength plan first; then the least used session and, inside it,
                             // the exercise with fewer sets, then the session order.
-                            var rank = goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise) ? 0 : 1;
+                            var rank = IsAllocatedFirst(exercise, goal) ? 0 : 1;
                             var key = (Rank: rank, Utilisation: duration / limit, Sets: exercise.Sets);
                             if (key.CompareTo(pickKey) < 0)
                             {
@@ -277,6 +277,22 @@ public static class TrainingProgramVolumeAllocator
     public const int MaximumSetsPerExerciseForBeginners = 4;
 
     /// <summary>
+    /// <see cref="MaximumSetsFor"/> read inside its week. A declared lift that leads twice in a hypertrophy plan stops at four sets each
+    /// time (eight heavy sets of one movement a week); one that leads once keeps the ceiling of any exercise, so asking for it never
+    /// leaves it with fewer sets than it would have had.
+    /// </summary>
+    internal static int MaximumSetsInWeek(
+        IReadOnlyList<TrainingSessionPrescription> week, TrainingExercisePrescription exercise, TrainingGoal goal, bool generatedPlan,
+        TrainingExperience? experience)
+    {
+        var maximum = MaximumSetsFor(exercise, goal, generatedPlan, experience);
+        return goal == TrainingGoal.Hypertrophy && exercise.Role == ExerciseRole.PrimaryLift &&
+               week.Sum(s => s.Exercises.Count(e => e.ExerciseId == exercise.ExerciseId && e.Role == ExerciseRole.PrimaryLift)) > 1
+            ? Math.Min(maximum, MaximumSetsForRepeatedPriorityLift)
+            : maximum;
+    }
+
+    /// <summary>
     /// Ceiling for one exercise. In a generated plan (the generator tells the allocator which exercises are
     /// accessories) the main lift of a strength session may reach five sets; everything else keeps the shared ceiling.
     /// </summary>
@@ -285,10 +301,7 @@ public static class TrainingProgramVolumeAllocator
         generatedPlan && CapsBeginner(goal, experience) ? GetMaximumSetsPerExercise(goal, experience)
         : generatedPlan && goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise)
             ? MaximumSetsForStrengthPrimaryLift
-            // The heavy exposure of a priority lift inside a hypertrophy plan stays at what a heavy session can repeat.
-            : generatedPlan && goal == TrainingGoal.Hypertrophy && exercise.Role == ExerciseRole.PrimaryLift
-                ? Math.Min(GetMaximumSetsPerExercise(goal), MaximumSetsForHypertrophyPriorityLift)
-                : GetMaximumSetsPerExercise(goal);
+            : GetMaximumSetsPerExercise(goal);
 
     /// <summary>Effective sets per muscle: direct plus indirect work, each by its coefficient.</summary>
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> CalculateEffectiveVolume(
@@ -625,8 +638,15 @@ public static class TrainingProgramVolumeAllocator
         TrainingExercisePrescription exercise, TrainingGoal goal, IReadOnlySet<string>? accessoryExerciseIds)
     {
         if (accessoryExerciseIds is null || accessoryExerciseIds.Contains(exercise.ExerciseId)) return 0;
-        return goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise) ? 2 : 1;
+        return IsAllocatedFirst(exercise, goal) ? 2 : 1;
     }
+
+    /// <summary>
+    /// The exercises that take the weekly volume of their muscles before the rest: the lift of a strength session and, in a hypertrophy
+    /// plan, the lift a person declared (it is the only one with that role there). It moves sets towards them; it adds none to the week.
+    /// </summary>
+    internal static bool IsAllocatedFirst(TrainingExercisePrescription exercise, TrainingGoal goal) =>
+        goal == TrainingGoal.Strength ? ExerciseRoles.IsLeadLift(exercise) : exercise.Role == ExerciseRole.PrimaryLift;
 
     private sealed record AllocationCandidate(
         int SessionIndex, int ExerciseIndex, decimal Score, decimal LocalPrimaryVolume, int Rank);

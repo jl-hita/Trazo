@@ -26,6 +26,7 @@ public sealed class ExerciseCatalogItemConfiguration : IEntityTypeConfiguration<
         builder.Property(x => x.BodyPart).HasMaxLength(100).IsRequired();
         builder.Property(x => x.MovementPattern).HasMaxLength(80).IsRequired();
         builder.Property(x => x.LoadMode).HasMaxLength(24).IsRequired().HasDefaultValue("External");
+        builder.Property(x => x.LiftSpecificity).HasMaxLength(16).IsRequired().HasDefaultValue("");
         builder.Property(x => x.PrimaryMuscles).HasColumnType("text[]").IsRequired();
         builder.Property(x => x.SecondaryMuscles).HasColumnType("text[]").IsRequired();
         builder.Property(x => x.MinimumExperience).HasMaxLength(40).IsRequired();

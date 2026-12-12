@@ -211,4 +211,32 @@ public sealed class LiftPriorityApiTests() : PlansApiBase(enforced: false)
         Assert.Equal(2, options.GetProperty("maximum").GetInt32());
         Assert.Equal(["Hypertrophy", "Strength"], Lifts(options, "goals").Order().ToArray());
     }
+
+    private static async Task<List<(string Family, string Status, int Sessions, string[] Exercises)>> DeliveryAsync(HttpClient client) =>
+        (await JsonAsync(await client.GetAsync("/api/v1/plans/current"))).GetProperty("priorityLiftDelivery").EnumerateArray()
+            .Select(d => (d.GetProperty("family").GetString()!, d.GetProperty("status").GetString()!, d.GetProperty("sessionsPerWeek").GetInt32(), Lifts(d, "exercises")))
+            .ToList();
+
+    [Fact]
+    public async Task ThePlanSaysWhichExerciseLeadsForEachDeclaredLift()
+    {
+        var (_, client) = await CreateAsync("delivery@example.com", WithLifts(lifts: ["Squat", "HorizontalPush"]));
+        var delivery = await DeliveryAsync(client);
+        Assert.Equal(["Squat", "HorizontalPush"], delivery.Select(d => d.Family).ToArray());
+        Assert.All(delivery, d => Assert.Equal(("Lift", 2, 1), (d.Status, d.Sessions, d.Exercises.Length)));
+    }
+
+    [Fact]
+    public async Task ALiftThatCannotBeDoneIsShownAsNotApplied_InsteadOfSilentlyIgnored()
+    {
+        var (_, client) = await CreateAsync("notapplied@example.com", new
+        {
+            goal = "Hypertrophy", experience = "Intermediate", totalWeeks = 12, trainingDays = new[] { "Monday", "Tuesday", "Thursday", "Friday" },
+            maxSessionMinutes = 75, availableEquipment = new[] { "dumbbell", "bench", "cable", "pull-up-bar" },
+            excludedExerciseIds = Array.Empty<string>(), limitations = Array.Empty<string>(), priorityLifts = new[] { "Squat" }
+        });
+        var delivery = Assert.Single(await DeliveryAsync(client));
+        Assert.Equal(("Squat", "NotApplied", 0), (delivery.Family, delivery.Status, delivery.Sessions));
+        Assert.Empty(delivery.Exercises);
+    }
 }

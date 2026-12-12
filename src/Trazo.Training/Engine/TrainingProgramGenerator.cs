@@ -196,13 +196,10 @@ public static class TrainingProgramGenerator
                 {
                     var heavy = compatibleCandidates.Where(StrengthAptitudes.IsHigh).ToArray();
                     if (heavy.Length > 0) compatibleCandidates = heavy;
-                    // A family the person declared is trained through its reference lift when the profile has it: getting stronger at the
-                    // squat is not done with a hack squat. Without it, the best loadable exercise of the family leads.
+                    // A family the person declared is trained through the lift itself, or a variation of it when the profile does not
+                    // have it: getting stronger at the squat is not done with a leg press, nor at the deadlift with a hip thrust.
                     if (liftPriorities.Lead[dayIndex] == pattern)
-                    {
-                        var reference = compatibleCandidates.Where(x => TrainingLiftPriorities.IsFreeBarbellLift(x)).ToArray();
-                        if (reference.Length > 0) compatibleCandidates = reference;
-                    }
+                        compatibleCandidates = TrainingLiftPriorities.MostSpecific(compatibleCandidates);
                 }
 
                 // A dense session prefers, among the exercises about as good as the best one, those it can alternate.
@@ -518,7 +515,9 @@ public static class TrainingProgramGenerator
         {
             foreach (var exercise in weekSessions[sessionIndex].Exercises.OrderBy(x => x.Order).ToArray())
             {
-                if (exercise.Sets >= maxSets) continue;
+                if (exercise.Sets >= maxSets || (exercise.Role == ExerciseRole.PrimaryLift && exercise.Sets >=
+                    TrainingProgramVolumeAllocator.MaximumSetsInWeek(weekSessions, exercise, TrainingGoal.Hypertrophy, generatedPlan: true, null)))
+                    continue;
                 var contributions = exercise.Contributions();
                 var tracked = contributions.Keys
                     .Where(ceilings.ContainsKey)
@@ -770,7 +769,7 @@ public static class TrainingProgramGenerator
         var declared = request.RulesBeforeRoles ? [] : TrainingLiftPriorities.Normalise(request.Goal, request.PriorityLifts);
         var priorities = declared.Count == 0
             ? TrainingLiftPriorities.Allocation.None(split.Count)
-            : TrainingLiftPriorities.Allocate(template, declared, family => compatible(family).Any(StrengthAptitudes.IsHigh));
+            : TrainingLiftPriorities.Allocate(template, declared, family => TrainingLiftPriorities.BestAvailable(compatible(family)));
         for (var index = 0; index < split.Count; index++)
         {
             var patterns = template[index].ToList();
@@ -804,6 +803,18 @@ public static class TrainingProgramGenerator
         // The extra press needs room: shorter sessions keep their week as it was.
         if (request.Goal == TrainingGoal.Strength && request.MaximumSessionDurationMinutes >= MinutesForTheExtraPress)
             OpenWithBench(result, compatible, priorities);
+        // Declaring a lift never takes a movement out of a session: what the week would have held without it (the second press of a
+        // short strength week, for one) stays, behind the lift that leads.
+        if (declared.Count > 0)
+        {
+            var (plain, _) = PlanSessionPatterns(split, request with { PriorityLifts = null }, compatible);
+            for (var index = 0; index < result.Length; index++)
+            {
+                var missing = plain[index].Where(pattern => !result[index].Contains(pattern)).ToArray();
+                if (missing.Length > 0 && result[index].Count > 0)
+                    result[index] = [result[index][0], .. missing, .. result[index].Skip(1)];
+            }
+        }
         return (result, priorities);
     }
 
@@ -1489,9 +1500,10 @@ public static class TrainingProgramGenerator
             // The lift a person asked to get stronger at inside a hypertrophy plan: heavier than the muscle work around it, never close
             // to failure, with enough rest to repeat the sets. The volume is the one the muscle already has; only the dose per set changes
             // (provisional: product design on the evidence that strength is specific to the load and the movement, not a figure from a guideline).
+            // Five is the bottom of what the catalog allows these lifts in hypertrophy work, so the lead stays inside the general rules.
             return beginner
                 ? (3, 6, 10, 3m, 150, TrainingProgressionRule.DoubleProgression)
-                : (3, 4, 8, 2m, 180, TrainingProgressionRule.DoubleProgression);
+                : (3, 5, 8, 2m, 180, TrainingProgressionRule.DoubleProgression);
         }
         if (role == ExerciseRole.PrimaryLift)
         {
@@ -1593,7 +1605,9 @@ public sealed record TrainingExerciseCandidate(
     // Done one side at a time: the sets of the exercise are done twice (once per side).
     bool IsUnilateral = false,
     // Only when the catalog states it; otherwise StrengthAptitudes decides.
-    StrengthAptitude? StrengthAptitude = null);
+    StrengthAptitude? StrengthAptitude = null,
+    // Whether this is the lift people mean by its family, or a variation of it (catalog metadata). Null: neither.
+    LiftSpecificity? LiftSpecificity = null);
 
 /// <summary>A part of a muscle group that an exercise trains and that the plan reserves direct work for.</summary>
 public enum TrainingExerciseEmphasis

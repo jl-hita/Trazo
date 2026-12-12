@@ -9,7 +9,14 @@ internal static class PlanTestCatalog
 {
     private static ExerciseCatalogItem I(string id, string pattern, string[] primary, string[] secondary, string[] equipment,
         string experience = "Beginner", int priority = 70, string[]? goals = null) =>
-        ExerciseCandidateMapperTests.Item(id, pattern, experience, goals, primary, secondary, equipment, priority: priority).Described();
+        Marked(ExerciseCandidateMapperTests.Item(id, pattern, experience, goals, primary, secondary, equipment, priority: priority).Described());
+
+    // The lifts people mean by their family, as the shipped catalog marks them.
+    private static ExerciseCatalogItem Marked(ExerciseCatalogItem item)
+    {
+        item.LiftSpecificity = item.Id is "squat" or "deadlift" or "bench-press" or "ohp" ? "Reference" : item.Id == "romanian-deadlift" ? "Variation" : "";
+        return item;
+    }
 
     public static IReadOnlyList<ExerciseCatalogItem> Items() =>
     [

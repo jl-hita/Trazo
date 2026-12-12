@@ -157,11 +157,14 @@ public sealed class PostgresMigrationTests : IDisposable
 
         using (var db = Context()) db.Database.Migrate();
         using (var db = Context()) Assert.Empty(db.Database.GetPendingMigrations());
+        const string CatalogColumn = "SELECT column_name FROM information_schema.columns WHERE table_name = 'exercise_catalog' AND column_name = 'LiftSpecificity'";
+        Assert.Single(Query(_connection, CatalogColumn));
         // What a plan had before is what it has now: no lifts, and nothing else of the row touched.
         Assert.Equal(["Antes|[]"], Query(_connection, "SELECT \"MacrocycleName\" || '|' || \"PriorityLifts\" FROM training_plans"));
 
         using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeLifts);
         Assert.DoesNotContain("PriorityLifts", Query(_connection, "SELECT column_name FROM information_schema.columns WHERE table_name = 'training_plans'"));
+        Assert.Empty(Query(_connection, CatalogColumn));
         Assert.Equal(["Antes"], Query(_connection, "SELECT \"MacrocycleName\" FROM training_plans"));
         using (var db = Context()) db.Database.Migrate();
     }

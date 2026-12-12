@@ -73,35 +73,33 @@ public sealed class LiftPriorityTests
     // 3 ---------------------------------------------------------------------------------------------------------------------------
 
     [Theory]
-    [InlineData(TrainingExperience.Intermediate, 4, 8, 180, 2)]
-    [InlineData(TrainingExperience.Advanced, 4, 8, 180, 2)]
-    [InlineData(TrainingExperience.Beginner, 6, 10, 150, 3)]
+    [InlineData(TrainingExperience.Intermediate, "squat", 5, 8, 180)]
+    [InlineData(TrainingExperience.Advanced, "squat", 5, 8, 180)]
+    [InlineData(TrainingExperience.Beginner, "bench-press", 6, 10, 150)]
     public void AHypertrophyPriorityGivesTheReferenceLiftTwoHeavyExposuresPerWeek(
-        TrainingExperience experience, int min, int max, int rest, int minimumReserve)
+        TrainingExperience experience, string expected, int min, int max, int rest)
     {
-        var block = Generate(TrainingGoal.Hypertrophy, 3, [Squat], experience);
+        // A beginner's catalog has the bench press; the barbell squat is for later, which the test below looks at.
+        var family = PatternOf(expected);
+        var block = Generate(TrainingGoal.Hypertrophy, 3, [family], experience);
         foreach (var week in Enumerable.Range(1, 4))
         {
             var leads = Leads(block, week).ToList();
             Assert.Equal(2, leads.Count);
             Assert.Equal(2, leads.Select(l => l.Session.Title).Distinct().Count());
-            foreach (var (session, lead) in leads)
+            foreach (var (_, lead) in leads)
             {
-                // The barbell squat when the level admits it; a beginner's squat is the best loadable one the catalog allows them.
-                if (experience == TrainingExperience.Beginner) Assert.Equal(Squat, PatternOf(lead.ExerciseId));
-                else Assert.Equal("squat", lead.ExerciseId);
-                Assert.Equal(StrengthAptitude.High, StrengthAptitudes.Of(Catalog.Single(c => c.ExerciseId == lead.ExerciseId)));
+                Assert.Equal(expected, lead.ExerciseId);
                 Assert.Equal((min, max, rest), (lead.MinRepetitions, lead.MaxRepetitions, lead.RestSeconds));
-                Assert.True(lead.Sets is >= 1 and <= 4, $"{lead.Sets} sets");
+                Assert.True(lead.Sets is >= 2 and <= 5, $"{lead.Sets} sets");
                 // Never closer to failure than two repetitions, whatever the week of the ramp.
-                Assert.True(lead.TargetRepetitionsInReserve >= (experience == TrainingExperience.Beginner ? 2m : 2m));
+                Assert.True(lead.TargetRepetitionsInReserve >= 2m);
                 Assert.Equal(1, lead.Order);
             }
         }
         // The rest of the squat pattern in the week is muscle work, as before.
-        var others = Week(block, 1).SelectMany(Exercises).Where(e => e.Role != ExerciseRole.PrimaryLift && PatternOf(e.ExerciseId) == Squat);
+        var others = Week(block, 1).SelectMany(Exercises).Where(e => e.Role != ExerciseRole.PrimaryLift && PatternOf(e.ExerciseId) == family);
         Assert.All(others, e => Assert.Equal(ExerciseRole.MuscleDevelopment, e.Role));
-        Assert.True(minimumReserve >= 2);
     }
 
     // 4 ---------------------------------------------------------------------------------------------------------------------------
@@ -123,8 +121,8 @@ public sealed class LiftPriorityTests
     {
         var block = Generate(TrainingGoal.Hypertrophy, 4, [Hinge, Press]);
         var leads = Leads(block).ToList();
-        Assert.Single(leads, l => PatternOf(l.Lead.ExerciseId) == Hinge);
-        Assert.Equal(2, leads.Count(l => PatternOf(l.Lead.ExerciseId) == Press));
+        Assert.Single(leads, l => l.Lead.ExerciseId == "deadlift");
+        Assert.Equal(2, leads.Count(l => l.Lead.ExerciseId == "ohp"));
     }
 
     // 5 ---------------------------------------------------------------------------------------------------------------------------
@@ -199,7 +197,7 @@ public sealed class LiftPriorityTests
         // A strength session always has a lead lift and keeps the best one it has; a hypertrophy plan gets no specific work it cannot give.
         if (goal == TrainingGoal.Hypertrophy) Assert.Empty(squatLeads);
         else Assert.All(squatLeads, l => Assert.NotEqual(StrengthAptitude.High, StrengthAptitudes.Of(Catalog.Single(c => c.ExerciseId == l.Lead.ExerciseId))));
-        Assert.Contains(block.Quality!.Warnings, w => w.StartsWith("Prioridad de la sentadilla:") && w.Contains("carga alta"));
+        Assert.Contains(block.Quality!.Warnings, w => w.StartsWith("Prioridad de la sentadilla:") && w.Contains("ni el levantamiento ni una variante"));
     }
 
     [Fact]
@@ -222,7 +220,7 @@ public sealed class LiftPriorityTests
         Assert.Single(Leads(block), l => PatternOf(l.Lead.ExerciseId) == Squat);
         Assert.Single(Leads(block), l => PatternOf(l.Lead.ExerciseId) == Bench);
         Assert.Contains(block.Quality!.Warnings, w => w.StartsWith("Prioridad de la sentadilla:") && w.Contains("solo una sesión"));
-        Assert.Contains(block.Quality!.Warnings, w => w.StartsWith("Prioridad del press horizontal:") && w.Contains("solo una sesión"));
+        Assert.Contains(block.Quality!.Warnings, w => w.StartsWith("Prioridad del press banca:") && w.Contains("solo una sesión"));
     }
 
     [Fact]
@@ -230,7 +228,7 @@ public sealed class LiftPriorityTests
     {
         // Full body A and B hold the squat; only A holds the bench. The bench must not be the one left out.
         var allocation = TrainingLiftPriorities.Allocate(
-            [[Squat, Bench], [Squat]], [Squat, Bench], _ => true);
+            [[Squat, Bench], [Squat]], [Squat, Bench], _ => LiftSpecificity.Reference);
         Assert.Equal([Bench, Squat], allocation.Lead.ToArray());
         Assert.Contains(allocation.Warnings, w => w.StartsWith("Prioridad de la sentadilla:") && w.Contains("solo una sesión"));
     }
@@ -238,10 +236,10 @@ public sealed class LiftPriorityTests
     [Fact]
     public void AFamilyTheWeekDoesNotHoldIsSaidAndGetsNoSession()
     {
-        var allocation = TrainingLiftPriorities.Allocate([[Squat], [Squat]], [Bench], _ => true);
+        var allocation = TrainingLiftPriorities.Allocate([[Squat], [Squat]], [Bench], _ => LiftSpecificity.Reference);
         Assert.All(allocation.Lead, l => Assert.Null(l));
         Assert.Contains(allocation.Warnings, w => w.Contains("no la incluye en ninguna sesión"));
-        var occupied = TrainingLiftPriorities.Allocate([[Squat, Press]], [Squat, Press], _ => true);
+        var occupied = TrainingLiftPriorities.Allocate([[Squat, Press]], [Squat, Press], _ => LiftSpecificity.Reference);
         Assert.Contains(occupied.Warnings, w => w.Contains("ocupadas por la otra prioridad"));
     }
 
@@ -249,7 +247,7 @@ public sealed class LiftPriorityTests
     public void HeavySessionsAreSpacedAcrossTheWeek()
     {
         // Squat in five of five sessions: the two heavy ones are the first and the last, never two neighbours.
-        var allocation = TrainingLiftPriorities.Allocate(Enumerable.Repeat<IReadOnlyList<TrainingMovementPattern>>([Squat], 5).ToArray(), [Squat], _ => true);
+        var allocation = TrainingLiftPriorities.Allocate(Enumerable.Repeat<IReadOnlyList<TrainingMovementPattern>>([Squat], 5).ToArray(), [Squat], _ => LiftSpecificity.Reference);
         Assert.Equal([0, 4], allocation.Lead.Select((l, i) => (l, i)).Where(x => x.l is not null).Select(x => x.i).ToArray());
     }
 
@@ -382,7 +380,7 @@ public sealed class LiftPriorityTests
     {
         var json = LeadSession(goal, [Squat]);
         var front = Catalog.Single(c => c.ExerciseId == "front-squat");
-        Assert.True(TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(json, "squat", front, out var swapped, out _));
+        Assert.True(TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(json, "squat", front, out var swapped, out _, priorityFamilies: ["Squat"]));
         var lead = PrescriptionJson.Read(swapped).Single(e => e.ExerciseId == "front-squat");
         Assert.Equal(ExerciseRole.PrimaryLift, lead.Role);
     }
@@ -396,7 +394,7 @@ public sealed class LiftPriorityTests
         var before = PrescriptionJson.Read(json).Single(e => e.ExerciseId == "squat");
         var goblet = Catalog.Single(c => c.ExerciseId == "goblet-squat");
         Assert.NotEqual(StrengthAptitude.High, StrengthAptitudes.Of(goblet));
-        Assert.True(TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(json, "squat", goblet, out var swapped, out _));
+        Assert.True(TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(json, "squat", goblet, out var swapped, out _, priorityFamilies: ["Squat"]));
         var after = PrescriptionJson.Read(swapped).Single(e => e.ExerciseId == "goblet-squat");
         Assert.Equal(expected, after.Role);
         Assert.True(after.RestSeconds <= maximumRest);
@@ -416,5 +414,155 @@ public sealed class LiftPriorityTests
         Assert.True(TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(session.PrescriptionJson, other.ExerciseId, goblet, out var swapped, out _));
         Assert.Equal(ExerciseRole.MuscleDevelopment, PrescriptionJson.Read(swapped).Single(e => e.ExerciseId == "goblet-squat").Role);
         Assert.Single(PrescriptionJson.Read(swapped), e => e.Role == ExerciseRole.PrimaryLift);
+    }
+
+    // Which exercise is the lift of its family ------------------------------------------------------------------------------------
+
+    [Fact]
+    public void TheCatalogNamesOneLiftPerFamily_AndOnlyInTheFamiliesThatCanBeDeclared()
+    {
+        var marked = Catalog.Where(c => c.LiftSpecificity is not null).ToList();
+        Assert.All(marked, c => Assert.Contains(c.MovementPattern, TrainingLiftPriorities.Eligible));
+        Assert.All(marked, c => Assert.Equal(StrengthAptitude.High, StrengthAptitudes.Of(c)));
+        Assert.Equal(["bench-press", "deadlift", "ohp", "squat"],
+            marked.Where(c => c.LiftSpecificity == LiftSpecificity.Reference).Select(c => c.ExerciseId).Order().ToArray());
+        // The same bar is not the same lift: none of these is the squat, the deadlift or a press the person named.
+        Assert.DoesNotContain(marked, c => c.ExerciseId is "hip-thrust" or "barbell-glute-bridge" or "good-morning" or "rack-pull"
+            or "leg-press" or "hack-squat" or "push-press");
+    }
+
+    [Theory]
+    [InlineData(TrainingGoal.Hypertrophy)]
+    [InlineData(TrainingGoal.Strength)]
+    public void ADeclaredDeadliftIsTrainedWithTheDeadlift_NotWithAnotherHingeOnTheSameBar(TrainingGoal goal)
+    {
+        foreach (var days in new[] { 3, 4 })
+        {
+            var leads = Leads(Generate(goal, days, [Hinge])).Where(l => PatternOf(l.Lead.ExerciseId) == Hinge).ToList();
+            Assert.Equal(["deadlift"], leads.Select(l => l.Lead.ExerciseId).ToArray());
+        }
+    }
+
+    [Fact]
+    public void WithoutTheLiftOrAVariationNothingLeadsInItsName_AndThePlanSaysSo()
+    {
+        // Machines only: a leg press or a hip thrust machine takes heavy loads and is neither the squat nor the deadlift.
+        string[] machines = ["leg-press-machine", "hip-thrust-machine", "chest-press-machine", "shoulder-press-machine", "cable"];
+        var block = Generate(TrainingGoal.Hypertrophy, 4, [Squat, Hinge], equipment: machines);
+        Assert.Empty(Leads(block));
+        Assert.Equal(2, block.Quality!.Warnings.Count(w => w.StartsWith("Prioridad") && w.Contains("ni el levantamiento ni una variante")));
+        Assert.Equal(Generate(TrainingGoal.Hypertrophy, 4, null, equipment: machines).Sessions.Select(s => s.PrescriptionJson),
+            block.Sessions.Select(s => s.PrescriptionJson));
+    }
+
+    [Fact]
+    public void ABeginnerWhoDeclaresALiftTheCatalogKeepsForLaterIsToldSo_AndGetsTheirUsualPlan()
+    {
+        var block = Generate(TrainingGoal.Hypertrophy, 3, [Squat], TrainingExperience.Beginner);
+        Assert.Empty(Leads(block));
+        Assert.Contains(block.Quality!.Warnings, w => w.StartsWith("Prioridad de la sentadilla:"));
+        Assert.Equal(Generate(TrainingGoal.Hypertrophy, 3, null, TrainingExperience.Beginner).Sessions.Select(s => s.PrescriptionJson),
+            block.Sessions.Select(s => s.PrescriptionJson));
+    }
+
+    [Fact]
+    public void AVariationLeadsOnlyWhenTheLiftItselfCannot_AndThePlanSaysSo()
+    {
+        var withoutSquat = Catalog.Where(c => c.ExerciseId != "squat").ToArray();
+        var block = Generate(TrainingGoal.Hypertrophy, 3, [Squat], catalog: withoutSquat);
+        Assert.All(Leads(block), l => Assert.Contains(l.Lead.ExerciseId, new[] { "front-squat", "pause-squat" }));
+        Assert.NotEmpty(Leads(block));
+        Assert.Contains(block.Quality!.Warnings, w => w.StartsWith("Prioridad de la sentadilla:") && w.Contains("variante"));
+    }
+
+    [Fact]
+    public void WhateverTheWeekAndTheEquipment_AHypertrophyLeadIsALiftOfADeclaredFamily_AndNoSessionHasTwo()
+    {
+        var families = new[] { Squat, Hinge, Bench, Press };
+        var equipments = new[] { Array.Empty<string>(), new[] { "barbell", "bench", "squat-rack" }, new[] { "dumbbell", "bench" } };
+        var splits = new (int Days, TrainingProgramSplit Split)[]
+            { (3, TrainingProgramSplit.Automatic), (4, TrainingProgramSplit.Automatic), (5, TrainingProgramSplit.Hybrid), (6, TrainingProgramSplit.PushPullLegs) };
+        foreach (var (days, split) in splits)
+        foreach (var equipment in equipments)
+        for (var i = 0; i < families.Length; i++)
+        for (var j = i + 1; j < families.Length; j++)
+        {
+            TrainingMovementPattern[] declared = [families[i], families[j]];
+            var block = Generate(TrainingGoal.Hypertrophy, days, declared, equipment: equipment, split: split);
+            var leads = Leads(block).ToList();
+            foreach (var (_, lead) in leads)
+            {
+                var candidate = Catalog.Single(c => c.ExerciseId == lead.ExerciseId);
+                Assert.NotNull(candidate.LiftSpecificity);
+                Assert.Contains(candidate.MovementPattern, declared);
+            }
+            Assert.Equal(leads.Count, leads.Select(l => l.Session.Title).Distinct().Count());
+            Assert.True(leads.Count(l => PatternOf(l.Lead.ExerciseId) == Hinge) <= 1);
+            foreach (var family in declared)
+                Assert.True(leads.Count(l => PatternOf(l.Lead.ExerciseId) == family) <= 2);
+            // With the barbell every declared lift gets at least one session, in every week of 3 to 6 days.
+            if (equipment.Length != 2)
+                foreach (var family in declared)
+                    Assert.Contains(leads, l => PatternOf(l.Lead.ExerciseId) == family);
+        }
+    }
+
+    // A replacement of a declared lift --------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void AMachineInPlaceOfADeclaredLiftDoesNotKeepItsPlace_ButWithoutADeclarationAStrengthSessionKeepsItsLead()
+    {
+        var json = LeadSession(TrainingGoal.Strength, [Squat]);
+        var hack = Catalog.Single(c => c.ExerciseId == "hack-squat");
+        Assert.True(TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(json, "squat", hack, out var declared, out _, priorityFamilies: ["Squat"]));
+        Assert.Equal(ExerciseRole.StrengthDevelopment, PrescriptionJson.Read(declared).Single(e => e.ExerciseId == "hack-squat").Role);
+        Assert.True(TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(json, "squat", hack, out var undeclared, out _));
+        Assert.Equal(ExerciseRole.PrimaryLift, PrescriptionJson.Read(undeclared).Single(e => e.ExerciseId == "hack-squat").Role);
+    }
+
+    // The effect of declaring a lift --------------------------------------------------------------------------------------------
+
+    [Theory]
+    [InlineData(TrainingExperience.Intermediate)]
+    [InlineData(TrainingExperience.Advanced)]
+    public void DeclaringALiftInAHypertrophyPlanNeverGivesItFewerExposuresOrSets_NorTakesAMovementOutOfASession(TrainingExperience experience)
+    {
+        var lifts = new Dictionary<TrainingMovementPattern, string> { [Squat] = "squat", [Hinge] = "deadlift", [Bench] = "bench-press", [Press] = "ohp" };
+        foreach (var days in new[] { 3, 4 })
+        foreach (var minutes in new[] { 45, 75 })
+        foreach (var family in lifts.Keys)
+        {
+            var with = Generate(TrainingGoal.Hypertrophy, days, [family], experience, minutes: minutes);
+            var without = Generate(TrainingGoal.Hypertrophy, days, null, experience, minutes: minutes);
+            var declared = Week(with, 3).SelectMany(Exercises).Where(e => e.ExerciseId == lifts[family]).ToList();
+            var usual = Week(without, 3).SelectMany(Exercises).Where(e => e.ExerciseId == lifts[family]).ToList();
+            Assert.True(declared.Count >= Math.Max(1, usual.Count), $"{family} {days}d {minutes}m: {declared.Count} exposures, {usual.Count} without");
+            Assert.True(declared.Sum(e => e.Sets) >= usual.Sum(e => e.Sets), $"{family} {days}d {minutes}m: fewer sets than without it");
+            // Twice a week it stops at four sets each time; once, it keeps the ceiling of any exercise.
+            var leads = Leads(with, 3).Select(l => l.Lead).ToList();
+            Assert.All(leads, l => Assert.InRange(l.Sets, 3, leads.Count > 1 ? 4 : 5));
+            foreach (var (a, b) in Week(with, 3).Zip(Week(without, 3)))
+                Assert.Empty(Exercises(b).Select(e => PatternOf(e.ExerciseId)).Except(Exercises(a).Select(e => PatternOf(e.ExerciseId))));
+        }
+    }
+
+    [Theory]
+    [InlineData("Squat", "Reference", true)]
+    [InlineData("Hinge", "Variation", true)]
+    [InlineData("Squat", "", true)]
+    [InlineData("HorizontalPull", "Reference", false)]
+    [InlineData("Squat", "Main", false)]
+    public void TheCatalogAcceptsASpecificityOnlyWhereItMeansSomething(string pattern, string specificity, bool valid)
+    {
+        var entry = Trazo.Infrastructure.Seeding.ExerciseSeed.LoadAsync(SeedDirectory()).GetAwaiter().GetResult().Entries.Single(e => e.Id == "squat");
+        var result = Trazo.Application.Catalog.ExerciseMetadataValidator.Validate(entry.Metadata() with { MovementPattern = pattern, LiftSpecificity = specificity });
+        Assert.Equal(valid, !result.Errors.ContainsKey("liftSpecificity"));
+    }
+
+    private static string SeedDirectory()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Trazo.sln"))) dir = dir.Parent;
+        return Path.Combine(dir!.FullName, "src", "Trazo.Infrastructure", "Seeds");
     }
 }

@@ -52,7 +52,7 @@ public sealed partial class ExerciseLibraryExporter(TrazoDbContext db)
                 nameEs = x.NameEs, nameEn = x.NameEn, descriptionEs = x.DescriptionEs,
                 instructionsEs = x.InstructionsEs, tipsEs = x.TipsEs, forceType = x.ForceType, mechanic = x.Mechanic,
                 difficulty = x.Difficulty, equipment = x.Equipment, bodyPart = x.BodyPart, met = x.Met,
-                isUnilateral = x.IsUnilateral, isBodyweight = x.IsBodyweight, loadMode = x.LoadMode, movementPattern = x.MovementPattern,
+                isUnilateral = x.IsUnilateral, isBodyweight = x.IsBodyweight, loadMode = x.LoadMode, liftSpecificity = x.LiftSpecificity, movementPattern = x.MovementPattern,
                 primaryMuscles = x.PrimaryMuscles, secondaryMuscles = x.SecondaryMuscles,
                 minimumExperience = x.MinimumExperience, suitableGoals = x.SuitableGoals,
                 requiredEquipment = x.RequiredEquipment, selectionPriority = x.SelectionPriority

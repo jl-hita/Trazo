@@ -276,7 +276,7 @@ public static partial class AdminExercisesEndpoints
         i.IsBodyweight ?? false, i.MovementPattern ?? "", i.PrimaryMuscles ?? [], i.SecondaryMuscles ?? [],
         i.MinimumExperience ?? "", i.SuitableGoals ?? [], i.RequiredEquipment ?? [], i.SelectionPriority ?? 50,
         i.EffectiveSecondaryMuscles, i.Emphasis, i.LimitationAreas, i.MetadataReviewed ?? false, i.AllowedTechniques,
-        i.MuscleContributions, i.HypertrophyPreferredRepRange, i.HypertrophyAllowedRepRange, i.LoadMode);
+        i.MuscleContributions, i.HypertrophyPreferredRepRange, i.HypertrophyAllowedRepRange, i.LoadMode, i.LiftSpecificity);
 
     /// <summary>
     /// An editor that does not send the coefficients or the ranges keeps the stored ones: a coefficient survives while its muscle
@@ -288,6 +288,9 @@ public static partial class AdminExercisesEndpoints
         var result = requested;
         // An editor that does not send the load mode keeps the stored one.
         if (string.IsNullOrWhiteSpace(requested.LoadMode)) result = result with { LoadMode = stored.LoadMode };
+        // Same for the priority lift: absent keeps it, an empty text clears it; an exercise moved to another family loses it.
+        if (requested.LiftSpecificity is null && requested.MovementPattern == stored.MovementPattern)
+            result = result with { LiftSpecificity = stored.LiftSpecificity };
         if (requested.HypertrophyPreferredRepRange is null && requested.HypertrophyAllowedRepRange is null)
             result = result with
             {
@@ -312,6 +315,7 @@ public static partial class AdminExercisesEndpoints
         item.InstructionsEs = c.InstructionsEs; item.TipsEs = c.TipsEs; item.Equipment = c.Equipment; item.Met = c.Met;
         item.IsUnilateral = c.IsUnilateral; item.IsBodyweight = c.IsBodyweight; item.PrimaryMuscles = c.PrimaryMuscles;
         item.LoadMode = c.LoadMode ?? item.LoadMode;
+        item.LiftSpecificity = c.LiftSpecificity ?? "";
         item.SecondaryMuscles = c.SecondaryMuscles; item.SuitableGoals = c.SuitableGoals;
         item.RequiredEquipment = c.RequiredEquipment; item.SelectionPriority = c.SelectionPriority;
         item.EffectiveSecondaryMuscles = c.EffectiveSecondaryMuscles ?? []; item.Emphasis = c.Emphasis ?? [];
@@ -355,7 +359,7 @@ public static partial class AdminExercisesEndpoints
             x.SelectionPriority, x.IsActive, !seedIndex.Contains(id) && (meta?.IsLocallyCurated ?? false), meta?.SourceSystem, slots, x.CreatedAt, x.UpdatedAt,
             seedIndex.Contains(id), x.EffectiveSecondaryMuscles, x.Emphasis, x.LimitationAreas, x.MetadataReviewed, x.AllowedTechniques,
             x.MuscleContributions, ExerciseSeedReportService.Metadata(x).HypertrophyPreferredRepRange,
-            ExerciseSeedReportService.Metadata(x).HypertrophyAllowedRepRange, x.LoadMode);
+            ExerciseSeedReportService.Metadata(x).HypertrophyAllowedRepRange, x.LoadMode, x.LiftSpecificity);
     }
 
     private static void Log(ILoggerFactory loggerFactory, ClaimsPrincipal principal, string action, string exerciseId) =>
@@ -382,7 +386,7 @@ public sealed record AdminExerciseDetail(
     string[] EffectiveSecondaryMuscles, string[] Emphasis, string[] LimitationAreas, bool MetadataReviewed, string[] AllowedTechniques,
     IReadOnlyDictionary<string, decimal> MuscleContributions,
     TrainingRepetitionRange? HypertrophyPreferredRepRange, TrainingRepetitionRange? HypertrophyAllowedRepRange,
-    string LoadMode = "External");
+    string LoadMode = "External", string LiftSpecificity = "");
 
 public sealed record AdminExerciseInput(
     string? Id, string? NameEs, string? NameEn, string? DescriptionEs, string[]? InstructionsEs, string[]? TipsEs,
@@ -392,7 +396,7 @@ public sealed record AdminExerciseInput(
     string[]? EffectiveSecondaryMuscles = null, string[]? Emphasis = null, string[]? LimitationAreas = null, bool? MetadataReviewed = null,
     string[]? AllowedTechniques = null, Dictionary<string, decimal>? MuscleContributions = null,
     TrainingRepetitionRange? HypertrophyPreferredRepRange = null, TrainingRepetitionRange? HypertrophyAllowedRepRange = null,
-    string? LoadMode = null);
+    string? LoadMode = null, string? LiftSpecificity = null);
 
 public sealed record AdminExerciseOptions(
     string[] MovementPatterns, string[] Difficulties, string[] Experiences, string[] Equipment, string[] ForceTypes,

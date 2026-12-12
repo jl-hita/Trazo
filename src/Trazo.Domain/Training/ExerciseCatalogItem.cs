@@ -23,6 +23,12 @@ public sealed class ExerciseCatalogItem
     public bool IsBodyweight { get; set; }
     /// <summary>What the weight of a set means: <c>External</c>, <c>Bodyweight</c>, <c>BodyweightLoadable</c> or <c>Assisted</c> (names of <c>TrainingLoadMode</c>).</summary>
     public string LoadMode { get; set; } = "External";
+
+    /// <summary>
+    /// Whether the exercise is the lift people mean by its movement family (<c>Reference</c>: back squat, deadlift, bench press, overhead
+    /// press), a barbell variation of it (<c>Variation</c>) or neither (empty). Names of <c>LiftSpecificity</c>.
+    /// </summary>
+    public string LiftSpecificity { get; set; } = "";
     public required string MovementPattern { get; set; }
     public string[] PrimaryMuscles { get; set; } = [];
     public string[] SecondaryMuscles { get; set; } = [];

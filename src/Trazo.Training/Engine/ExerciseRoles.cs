@@ -28,6 +28,18 @@ public enum StrengthAptitude { High, Moderate, None }
 /// by a professional): unless the exercise states its own, it follows what its equipment allows, as the engine always did, so a barbell
 /// or a machine is High. Values exercise by exercise belong to the catalog metadata, not to this code, and are not there yet.
 /// </summary>
+/// <summary>
+/// How close an exercise is to the lift people mean when they name its family ("my squat", "my deadlift"). Stated by the catalog, never
+/// deduced from equipment or names: a hip thrust uses the same bar as a deadlift and is not one.
+/// </summary>
+public enum LiftSpecificity
+{
+    /// <summary>The lift itself: back squat, conventional deadlift, flat bench press, standing overhead press.</summary>
+    Reference,
+    /// <summary>A barbell variation that builds that lift (front squat, sumo deadlift, close-grip bench press).</summary>
+    Variation
+}
+
 public static class StrengthAptitudes
 {
     public static StrengthAptitude Of(TrainingExerciseCandidate candidate) => candidate.StrengthAptitude ?? FromEquipment(candidate);

@@ -1280,25 +1280,47 @@ stronger at: `Squat`, `Hinge` (the deadlift pattern), `HorizontalPush` and `Vert
 It is optional and has no default: nobody is given priorities they did not ask for, and a plan without them is generated exactly as before
 (the classical-plan golden is byte-identical apart from the version line).
 
+**What counts as a priority lift.** A movement pattern is not enough: a hip thrust is a `Hinge` and a leg press a `Squat`, and neither
+is what a person means. The catalog says it with `liftSpecificity`, a property of the exercise (never a list of identifiers in the engine):
+`Reference` is the lift itself (one per family: back squat, deadlift, barbell bench press, standing overhead press), `Variation` a close
+barbell variation that stands in when the lift cannot be done (front and pause squat; sumo, hex bar, Romanian and deficit deadlift; incline,
+close-grip and paused bench press; seated barbell overhead press), and empty means the exercise is never the lift. It is only accepted on
+`Squat`, `Hinge`, `HorizontalPush` and `VerticalPush`, is edited through the administration API like the rest of the metadata, travels in
+the seed, the catalog artifact and the library export, and is cleared by a library import that changes the exercise. The choice of which
+exercises carry it is a product decision that a professional may want to revise.
+
 **What the engine does with them.** The priority is a *dose* decision, not a volume decision. Each priority family leads up to two sessions
 a week (the hinge, one: the heaviest work on the lower back is limited by recovery rather than by preference), spaced as far apart as the
-week allows, and two priorities never share a session. In the sessions it leads, the lift:
+week allows, and two priorities never share a session. In the sessions it leads:
 
-- opens the session (it is placed first and the orderer keeps it there);
-- is a high-aptitude exercise when the equipment allows one, preferring the free barbell version of the family, read from the exercise metadata (barbell, both sides at once), never from its name;
-- takes the `PrimaryLift` role: in hypertrophy plans 3 sets of 4–8 repetitions at RIR 2 (beginners: 6–10 at RIR 3), 180 s of rest
-  (beginners 150 s), at most 4 sets, and the written hypertrophy rest rule does not shorten it. In strength plans the lead was already the
-  `PrimaryLift`; the priority chooses *which* patterns lead and when.
+- the exercise is the most specific one the equipment, level and exclusions allow (`Reference`, else `Variation`) that also admits heavy
+  loads; it opens the session and takes the `PrimaryLift` role;
+- in hypertrophy plans it is prescribed 3 sets of 5–8 repetitions at RIR 2 (beginners: 6–10 at RIR 3; 5 is the bottom of the range the
+  catalog allows for hypertrophy), 180 s of rest (beginners 150 s), and the written hypertrophy rest rule does not shorten it;
+- it takes its muscles' weekly volume before the other exercises and is the last to lose sets when time or a ceiling forces it. When it
+  leads twice a week it stops at four sets each time; when it leads once it keeps the ceiling of any exercise, so declaring a lift does not
+  leave it with fewer weekly sets than it would have had. In strength plans the lead was already the `PrimaryLift`; the priority chooses
+  *which* patterns lead and when.
 
-Weekly volume per muscle is allocated as before; the selection of the complementary exercises is unchanged. A session can be at most a few
-minutes longer than without the priority (the longer rest of the lead).
+Declaring a lift never takes a movement pattern out of a session: what the week would have held without it stays behind the lead. Weekly
+volume ceilings are the usual ones. The session time limit the engine plans against is respected with priorities as without them. The longer rest of the lead uses
+more of that time, so an individual session can be several minutes longer than its counterpart without priorities; the duration shown to
+the person also counts the closing of the session, which can take it past the requested time with or without priorities.
 
-**When the priority cannot be honoured** the plan is still generated and the quality report says why (`selectionWarnings`, in Spanish like the
-other generator warnings): no exercise of the family admits heavy loads with the equipment available; the family is absent from the
-sessions (for example it is excluded); the sessions are taken by the other priority; or the week has a single session for it.
+**When the priority cannot be honoured** the plan is still generated. The quality report says why (`selectionWarnings`, in Spanish like the
+other generator warnings) and `GET /api/v1/plans/current` returns `priorityLiftDelivery`: for each declared family, `status` (`Lift`,
+`Variation` or `NotApplied`), the exercise names and the sessions per week they lead, read from the first week of the block in progress
+(deload blocks excluded). No equipment, level or exclusion ever produces a substitute that is not the lift or a marked variation: the
+family is then trained as any other. With the current catalog this means, for example, that beginners can only prioritise the bench press
+(the other three lifts require intermediate experience) and that a gym without a barbell cannot prioritise any.
 
-**Substitution.** Replacing a lead by an exercise that does not admit heavy loads (`TrySwapExercise`) takes the role away from it:
-it becomes `StrengthDevelopment` if the original asked for 6 repetitions or fewer, `MuscleDevelopment` otherwise, and the rationale says so.
+**Substitution.** Replacing a declared lead by an exercise that is not the lift or a variation, or that does not admit heavy loads
+(`TrySwapExercise`), takes the role away from it: it becomes `StrengthDevelopment` if the original asked for 6 repetitions or fewer,
+`MuscleDevelopment` otherwise, and the rationale says so. Leads of families that were not declared keep the earlier rule (heavy loads).
+
+**Pulls.** Rows and pull-downs are not offered: the catalog has no single reference lift for them and the engine's heavy exposure is built
+around lifts that are usually measured by their load. It is a deliberate limit of this block, not an oversight; adding a pull family would
+need its own reference exercises and its own balance rules.
 
 **Storage and lifetime.** `TrainingPlan.PriorityLifts` (text JSON array, `'[]'` for every plan that existed before, migration
 `20261223100000_PlanPriorityLifts`, additive and reversible). It is written once, at creation, and **never changed**: there is no endpoint
@@ -1319,7 +1341,7 @@ and physical performance in healthy adults) was consulted only through its publi
 training matters most, that heavier loads (around 80 % of 1RM) in 2–3 sets favour strength, that volume around 10 sets per muscle and week
 suits hypertrophy, and that individualisation matters. Those points justify *not* adding volume and giving the lead heavier work.
 The choice of two exposures a week and the single hinge exposure is product design with professional-consensus support (frequency effects
-in volume-equated meta-analyses are small), not a result of the review. The preference for the free barbell version and the aptitude derived from the
-equipment are provisional and need calibration. TRAZO is not a powerlifting application: there is no peaking toward a competition lift,
+in volume-equated meta-analyses are small), not a result of the review. The repetition range, the rest, the set limits, the choice of reference lifts and variations and the aptitude derived from the
+equipment are product decisions, provisional and in need of calibration. TRAZO is not a powerlifting application: there is no peaking toward a competition lift,
 no secondary objective and no per-lift periodisation.
 

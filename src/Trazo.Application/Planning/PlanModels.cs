@@ -39,7 +39,9 @@ public sealed record PlanView(
     // Whether the user can change the training days and split: a generated calendar plan, not a prebuilt program, not finished.
     bool CanChangeTrainingDays = false,
     // Families of lift the plan was created to get stronger at (empty = none declared). Fixed for the life of the plan.
-    IReadOnlyList<string>? PriorityLifts = null);
+    IReadOnlyList<string>? PriorityLifts = null,
+    // Null when no lift was declared or there is no block to look at yet.
+    IReadOnlyList<PriorityLiftDeliveryView>? PriorityLiftDelivery = null);
 
 /// <summary>
 /// What a muscle priority asked for and what the block in progress really holds, in effective weekly sets. <c>Status</c> is Met, Below or Above;
@@ -47,6 +49,12 @@ public sealed record PlanView(
 /// block was generated with the current priorities; a change applies from the next block.
 /// </summary>
 public sealed record PriorityDeliveryView(string Muscle, string Priority, decimal TargetSets, decimal AssignedSets, string Status, string? Note);
+
+/// <summary>
+/// What the block in progress really does for a declared lift family. <paramref name="Status"/>: <c>Lift</c> (the lift itself leads
+/// sessions), <c>Variation</c> (only a variation of it could) or <c>NotApplied</c> (nothing the profile can do: no specific work).
+/// </summary>
+public sealed record PriorityLiftDeliveryView(string Family, string Status, IReadOnlyList<string> Exercises, int SessionsPerWeek);
 
 public sealed record ExerciseView(
     string ExerciseId,

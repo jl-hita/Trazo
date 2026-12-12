@@ -104,7 +104,7 @@ public static class TrainingProgramBalancer
                      .Where(x => wanted(x.Exercise))
                      .OrderBy(x => x.Exercise.Sets).ThenBy(x => x.Index).ThenBy(x => x.Exercise.Order))
         {
-            if (exercise.Sets >= TrainingProgramVolumeAllocator.MaximumSetsFor(exercise, goal, generatedPlan: true, experience) ||
+            if (exercise.Sets >= TrainingProgramVolumeAllocator.MaximumSetsInWeek(week, exercise, goal, generatedPlan: true, experience) ||
                 TrainingProgramVolumeAllocator.ExceedsSessionDose(session, exercise))
                 continue;
             var changed = With(session, exercise, exercise.Sets + 1);
@@ -129,7 +129,7 @@ public static class TrainingProgramBalancer
 
     // The dose of the lift a strength session is built around is decided by the lift, never by these proportions.
     private static bool IsMainLift(TrainingExercisePrescription exercise, TrainingGoal goal) =>
-        goal == TrainingGoal.Strength && ExerciseRoles.IsLeadLift(exercise);
+        TrainingProgramVolumeAllocator.IsAllocatedFirst(exercise, goal);
 
     private static TrainingSessionPrescription With(
         TrainingSessionPrescription session, TrainingExercisePrescription exercise, int sets)

@@ -7,7 +7,8 @@ on real equipment/level/day profiles to see what it actually selects.
 ## What the engine reads
 
 Only `movementPattern`, `requiredEquipment`, `suitableGoals`, `minimumExperience`, `selectionPriority` and the primary/secondary
-muscles drive generation. `equipment`, `difficulty`, `forceType`, `mechanic`, `bodyPart`, `isUnilateral` and `isBodyweight` are
+muscles drive generation (plus `liftSpecificity`, only in plans that declare priority lifts, and the strength aptitude; see
+`planning-engine.md`). `equipment`, `difficulty`, `forceType`, `mechanic`, `bodyPart`, `isUnilateral` and `isBodyweight` are
 display/filter metadata (app, admin panel). A wrong value there is a data-quality problem, not a planning bug.
 `ExerciseEquipmentRequirements.Overrides` is a second source of truth for `requiredEquipment` and wins over the seed for 33 ids.
 

@@ -3,7 +3,7 @@ namespace Trazo.Training;
 /// <summary>
 /// The lifts a person wants to get stronger at (F2-04, D-P05a). It is a statement about movement families, not about named exercises and
 /// not about the place an exercise has in a session: the engine finds, for each family, the sessions of the week that train it and makes
-/// the family's best loadable exercise the lift the session is built around in some of them. Nothing here raises the weekly volume of any
+/// the lift of the family (squat, deadlift, bench press, overhead press, as the catalog marks them) the one some of them are built around. Nothing here raises the weekly volume of any
 /// muscle: it changes which sessions a lift leads, and with what dose, not how many sets the week holds.
 /// </summary>
 public static class TrainingLiftPriorities
@@ -32,11 +32,21 @@ public static class TrainingLiftPriorities
         !Allows(goal) ? [] : (declared ?? []).Where(Eligible.Contains).Distinct().Take(MaximumFamilies).ToArray();
 
     /// <summary>
-    /// Whether an exercise is the free barbell version of its family, which is what "my squat" or "my bench" usually means. It is read from
-    /// the metadata of the exercise (barbell, both sides at once), never from its name, and only for a declared family.
+    /// Whether an exercise can lead the sessions of a declared family: it is the lift of the family or a variation of it, as the catalog
+    /// says (never read from its name), and it admits heavy loads.
     /// </summary>
-    public static bool IsFreeBarbellLift(TrainingExerciseCandidate candidate) =>
-        !candidate.IsUnilateral && candidate.RequiredEquipment.Contains("barbell", StringComparer.OrdinalIgnoreCase);
+    public static bool IsSpecific(TrainingExerciseCandidate candidate) => candidate.LiftSpecificity is not null && StrengthAptitudes.IsHigh(candidate);
+
+    /// <summary>The closest thing to the lift of a family among the candidates a profile can do; null when there is none.</summary>
+    public static LiftSpecificity? BestAvailable(IEnumerable<TrainingExerciseCandidate> candidates) =>
+        candidates.Where(IsSpecific).Select(c => c.LiftSpecificity).Min();
+
+    /// <summary>The lifts themselves when there are any, otherwise the variations.</summary>
+    public static TrainingExerciseCandidate[] MostSpecific(TrainingExerciseCandidate[] candidates)
+    {
+        var best = BestAvailable(candidates);
+        return best is null ? candidates : candidates.Where(c => IsSpecific(c) && c.LiftSpecificity == best).ToArray();
+    }
 
     /// <summary>What was decided for one week of sessions.</summary>
     /// <param name="Lead">For each session of the unit, the family whose lift builds it, or null.</param>
@@ -53,11 +63,11 @@ public static class TrainingLiftPriorities
     /// </summary>
     /// <param name="sessions">The families each session of the unit trains.</param>
     /// <param name="priorities">The declared families, already normalised.</param>
-    /// <param name="canLead">Whether the profile has an exercise of the family that takes heavy loads (equipment, level, limitations).</param>
+    /// <param name="available">The closest thing to the lift of the family this profile can do (equipment, level, limitations), or null.</param>
     public static Allocation Allocate(
         IReadOnlyList<IReadOnlyList<TrainingMovementPattern>> sessions,
         IReadOnlyList<TrainingMovementPattern> priorities,
-        Func<TrainingMovementPattern, bool> canLead)
+        Func<TrainingMovementPattern, LiftSpecificity?> available)
     {
         var lead = new TrainingMovementPattern?[sessions.Count];
         var warnings = new List<string>();
@@ -66,9 +76,10 @@ public static class TrainingLiftPriorities
         {
             var name = Name(family);
             var holding = Enumerable.Range(0, sessions.Count).Where(i => sessions[i].Contains(family)).ToList();
-            if (!canLead(family))
+            var best = available(family);
+            if (best is null)
             {
-                warnings.Add($"Prioridad {name}: ningún ejercicio de esa familia admite carga alta con el material, el nivel y las limitaciones indicadas; se entrena como el resto, sin dosis específica.");
+                warnings.Add($"Prioridad {name}: con el material, el nivel y las limitaciones indicadas no se puede hacer ni el levantamiento ni una variante suya; se entrena como el resto, sin dosis específica.");
                 continue;
             }
             if (holding.Count == 0)
@@ -76,6 +87,8 @@ public static class TrainingLiftPriorities
                 warnings.Add($"Prioridad {name}: la distribución semanal elegida no la incluye en ninguna sesión; con más días o otra distribución tendría exposición específica.");
                 continue;
             }
+            if (best == LiftSpecificity.Variation)
+                warnings.Add($"Prioridad {name}: el propio levantamiento no está disponible con lo indicado; se trabaja con una variante suya.");
             wanted.Add((family, Spread(holding)));
         }
         // Families take turns, the one with fewer sessions to choose from first, so that neither is left without one needlessly.
@@ -114,9 +127,9 @@ public static class TrainingLiftPriorities
     private static string Name(TrainingMovementPattern family) => family switch
     {
         TrainingMovementPattern.Squat => "de la sentadilla",
-        TrainingMovementPattern.Hinge => "de la bisagra de cadera (peso muerto)",
-        TrainingMovementPattern.HorizontalPush => "del press horizontal",
-        TrainingMovementPattern.VerticalPush => "del press vertical",
+        TrainingMovementPattern.Hinge => "del peso muerto",
+        TrainingMovementPattern.HorizontalPush => "del press banca",
+        TrainingMovementPattern.VerticalPush => "del press militar",
         _ => family.ToString()
     };
 }

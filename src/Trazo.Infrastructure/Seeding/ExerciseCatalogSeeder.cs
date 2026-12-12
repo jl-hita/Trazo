@@ -84,7 +84,7 @@ public sealed class ExerciseCatalogSeeder(
         row.ForceType == m.ForceType && row.Mechanic == m.Mechanic && row.Difficulty == m.Difficulty &&
         row.Equipment == m.Equipment && row.BodyPart == m.BodyPart && row.Met.Equals(m.Met) &&
         row.IsUnilateral == m.IsUnilateral && row.IsBodyweight == m.IsBodyweight && row.LoadMode == (m.LoadMode ?? TrainingLoadModes.Default(m.IsBodyweight).ToString()) &&
-        row.MovementPattern == m.MovementPattern &&
+        row.MovementPattern == m.MovementPattern && row.LiftSpecificity == (m.LiftSpecificity ?? "") &&
         row.PrimaryMuscles.SequenceEqual(m.PrimaryMuscles) && row.SecondaryMuscles.SequenceEqual(m.SecondaryMuscles) &&
         row.MinimumExperience == m.MinimumExperience && row.SuitableGoals.SequenceEqual(m.SuitableGoals) &&
         row.RequiredEquipment.SequenceEqual(m.RequiredEquipment) && row.SelectionPriority == m.SelectionPriority &&
@@ -106,6 +106,7 @@ public sealed class ExerciseCatalogSeeder(
         row.Difficulty = m.Difficulty; row.Equipment = m.Equipment; row.BodyPart = m.BodyPart; row.Met = m.Met;
         row.IsUnilateral = m.IsUnilateral; row.IsBodyweight = m.IsBodyweight; row.MovementPattern = m.MovementPattern;
         row.LoadMode = m.LoadMode ?? TrainingLoadModes.Default(m.IsBodyweight).ToString();
+        row.LiftSpecificity = m.LiftSpecificity ?? "";
         row.PrimaryMuscles = m.PrimaryMuscles; row.SecondaryMuscles = m.SecondaryMuscles;
         row.MinimumExperience = m.MinimumExperience; row.SuitableGoals = m.SuitableGoals;
         row.RequiredEquipment = m.RequiredEquipment; row.SelectionPriority = m.SelectionPriority;

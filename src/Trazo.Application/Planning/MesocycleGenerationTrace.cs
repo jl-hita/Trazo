@@ -208,9 +208,10 @@ public static class CatalogFingerprint
             allowedRepetitions = c.HypertrophyAllowedRepRange,
             emphasis = Sorted((c.Emphasis ?? []).Select(e => e.ToString())),
             limitationAreas = Sorted(c.LimitationAreas ?? []),
-            allowedTechniques = Sorted((c.AllowedTechniques ?? []).Select(t => t.ToString()))
+            allowedTechniques = Sorted((c.AllowedTechniques ?? []).Select(t => t.ToString())),
+            liftSpecificity = c.LiftSpecificity?.ToString()
         }).ToArray();
-        return JsonSerializer.Serialize(new { fingerprintVersion = 3, exercises }, Canonical);
+        return JsonSerializer.Serialize(new { fingerprintVersion = 4, exercises }, Canonical);
     }
 
     public static string Compute(IEnumerable<TrainingExerciseCandidate> catalog) =>

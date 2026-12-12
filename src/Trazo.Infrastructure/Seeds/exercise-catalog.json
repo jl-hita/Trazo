@@ -973,6 +973,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "HorizontalPush",
+    "liftSpecificity": "Reference",
     "primaryMuscles": [
       "Chest"
     ],
@@ -2471,6 +2472,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "HorizontalPush",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Triceps",
       "Chest"
@@ -2796,6 +2798,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "Hinge",
+    "liftSpecificity": "Reference",
     "primaryMuscles": [
       "Glutes"
     ],
@@ -2868,6 +2871,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "Hinge",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Glutes"
     ],
@@ -3750,6 +3754,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "Squat",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Glutes",
       "Quadriceps"
@@ -4363,6 +4368,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "Hinge",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Glutes",
       "Quadriceps"
@@ -4703,6 +4709,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "HorizontalPush",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Chest"
     ],
@@ -6400,6 +6407,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "VerticalPush",
+    "liftSpecificity": "Reference",
     "primaryMuscles": [
       "Deltoids"
     ],
@@ -6679,6 +6687,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "HorizontalPush",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Chest"
     ],
@@ -6745,6 +6754,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "Squat",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Glutes",
       "Quadriceps"
@@ -7704,6 +7714,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "Hinge",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Glutes",
       "Hamstrings"
@@ -7841,6 +7852,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "VerticalPush",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Deltoids"
     ],
@@ -9033,6 +9045,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "Squat",
+    "liftSpecificity": "Reference",
     "primaryMuscles": [
       "Glutes",
       "Quadriceps"
@@ -9447,6 +9460,7 @@
     "isUnilateral": false,
     "isBodyweight": false,
     "movementPattern": "Hinge",
+    "liftSpecificity": "Variation",
     "primaryMuscles": [
       "Glutes",
       "Quadriceps",
