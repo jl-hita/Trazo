@@ -16,8 +16,6 @@ public sealed partial class TrainingPlanService
         public HashSet<string> Stale { get; } = new(StringComparer.Ordinal);
         /// <summary>The heaviest load of the latest workout of each exercise, sets with pain included.</summary>
         public Dictionary<string, decimal> Lifted { get; } = new(StringComparer.Ordinal);
-        /// <summary>The step of load of each exercise, where the history shows one.</summary>
-        public Dictionary<string, decimal?> Steps { get; } = new(StringComparer.Ordinal);
         /// <summary>A pain report on a whole session, or a pause or deload of the progression, holds every exercise.</summary>
         public bool AllHeld { get; set; }
         public IReadOnlySet<string> Held { get; set; } = new HashSet<string>();
@@ -105,11 +103,14 @@ public sealed partial class TrainingPlanService
 
         last = SameReading(session, last, guidance, reading, heaviest);
 
-        if (noIncrease && last?.SuggestedLoadKg > heaviest)
-            last = last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null };
+        // With assistance the number is the help: more is easier, so what may not be asked for is less of it than is known to be fine.
+        var mode = TrainingLoadModes.Parse(LoadModeOf(exercise.ExerciseId));
+        var limit = mode == TrainingLoadMode.Assisted ? guidance.Protections.SafeLoad(exercise.ExerciseId, mode) : heaviest;
+        if (noIncrease && Harder(mode, last?.SuggestedLoadKg, limit))
+            last = last! with { SuggestedLoadKg = limit, SuggestionBasis = "repeat", BasedOnSessions = null };
         // A load already written above the last one is not asked for while it is held. A planned deload block keeps what it was
         // generated with, and a plan the user wrote keeps what they wrote.
-        if ((held || adaptationDeload) && !guidance.ManualPlans.Contains(session.PlanId) && exercise.TargetLoadKg > heaviest)
+        if ((held || adaptationDeload) && !guidance.ManualPlans.Contains(session.PlanId) && Harder(mode, exercise.TargetLoadKg, limit))
             exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
 
         if (exercise.TargetLoadKg is not null && last is not null)

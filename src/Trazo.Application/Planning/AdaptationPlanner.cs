@@ -27,9 +27,7 @@ public sealed record ExerciseExposureRecord(
     /// <summary>The user answered that the exercise gave a strong discomfort: no automatic increase follows from it.</summary>
     bool StrongDiscomfort = false,
     /// <summary>Done with a pain since confirmed as gone: no signal any more, and no basis for an increase either.</summary>
-    bool ClosedPain = false,
-    /// <summary>The equipment of the exercise in the catalog, which says how its loads move (see <see cref="TrainingLoadStep"/>).</summary>
-    string? Equipment = null);
+    bool ClosedPain = false);
 
 public sealed record SessionRecord(
     DateTimeOffset At, WorkoutOutcome Outcome, string Reason, string Recovery, bool Pain, decimal? Rpe, decimal? CompletionRatio);
@@ -259,14 +257,11 @@ public static class AdaptationPlanner
 
     private static ExerciseAdvice AdviseExercise(IReadOnlyList<ExerciseExposureRecord> history, bool holdActive, bool painPending)
     {
-        // The equipment does not change with a break: its step is read from every load ever used on it.
-        var usedLoads = history.Where(e => e.LoadMode == TrainingLoadMode.External)
-            .SelectMany(e => e.Sets).Where(s => s.Completed && s.WeightKg is > 0).Select(s => s.WeightKg!.Value).ToArray();
         // Exposures from before a long break are not evidence of what the user can do now.
         history = StaleHistory.SinceLastBreak(history, e => e.At);
         var latest = history[^1];
         var lastLoad = WorkingLoad(latest);
-        var increment = TrainingLoadStep.For(lastLoad ?? TrainingLoadEstimator.LightLoadThresholdKg, latest.Equipment, usedLoads);
+        var increment = TrainingLoadEstimator.IncrementFor(lastLoad ?? TrainingLoadEstimator.LightLoadThresholdKg);
         var prescription = new TrainingExerciseProgressionPrescription(
             latest.ExerciseId, latest.PlannedSets, latest.MinRepetitions, latest.MaxRepetitions, latest.TargetRir,
             latest.Rule, lastLoad is null ? null : increment, LoadMode: latest.LoadMode);

@@ -181,24 +181,47 @@ public sealed class IncreaseAndLimitationGuardApiTests() : PlansApiBase(enforced
         Assert.Equal("repeat", Text(shown.GetProperty("lastPerformance"), "suggestionBasis"));
     }
 
-    [Fact]
-    public async Task WithAssistanceAPainNeverComesWithLessHelp()
+    [Theory]
+    // The number is the help. The time that hurt used more of it than the normal one, or less.
+    [InlineData(30, 40)]
+    [InlineData(40, 30)]
+    public async Task WithAssistanceAPainNeverComesWithLessHelp(int normal, int painful)
     {
         var plan = await StartAsync();
-        await InDbAsync(async db =>
-        {
-            (await db.ExerciseCatalog.SingleAsync(e => e.Id == plan.Exercise)).LoadMode = "Assisted";
-            await db.SaveChangesAsync();
-            return true;
-        });
-        // The number is the help: 30 kg was the normal time, 40 kg was needed the time it hurt.
-        await SeedAsync(plan, 7, kg: 30m, fromEnd: 1);
-        await SeedAsync(plan, 3, kg: 40m, discomfort: "strong", sessionPain: true);
+        await AsAssistedAsync(plan);
+        await SeedAsync(plan, 7, kg: normal, fromEnd: 1);
+        await SeedAsync(plan, 3, kg: painful, discomfort: "strong", sessionPain: true);
 
         var shown = await ShownAsync(plan);
 
         Assert.Equal(40m, Prefilled(shown));
+        Assert.True(shown.GetProperty("increaseOnHold").GetBoolean());
     }
+
+    /// <summary>The same with a target already written for the session: it may not ask for less help than the latest time.</summary>
+    [Theory]
+    [InlineData(25, false)]
+    [InlineData(45, true)]
+    public async Task WithAssistanceAHeldTargetIsOnlyShownWhenItIsNotHarder(int target, bool kept)
+    {
+        var plan = await StartAsync();
+        await AsAssistedAsync(plan);
+        await SeedAsync(plan, 7, kg: 40m, fromEnd: 1);
+        await SeedAsync(plan, 3, kg: 30m, discomfort: "strong", sessionPain: true);
+        await EditStoredAsync(plan.SessionId, plan.Exercise, item => item["targetLoadKg"] = (decimal)target);
+
+        var shown = await ShownAsync(plan);
+
+        Assert.Equal(kept ? target : null, (int?)Number(shown, "targetLoadKg"));
+        if (!kept) Assert.Equal(40m, Prefilled(shown));
+    }
+
+    private Task<bool> AsAssistedAsync(Started plan) => InDbAsync(async db =>
+    {
+        (await db.ExerciseCatalog.SingleAsync(e => e.Id == plan.Exercise)).LoadMode = "Assisted";
+        await db.SaveChangesAsync();
+        return true;
+    });
 
     [Fact]
     public async Task AStepLargerThanTheProgressionAllowsIsNotProposed()
