@@ -28,9 +28,10 @@ with a session (`lastPerformance`) and the loads carried into a new block. None 
 | Deload, pain, strong discomfort, pause, poor recovery, session not finished | hold; protections are read before anything else |
 | No usable history | no load is proposed |
 
-`lastPerformance.suggestionBasis: "increase"` is this rule's answer and, in addition, only when the step is within 5 % of the heaviest load:
-a larger one is given by the progression itself, which writes it as the target. `"estimate"` may only **lower** the load shown; one good set
-never earns a heavier one.
+`lastPerformance.suggestionBasis: "increase"` takes from this rule whether the load goes up. The load shown is at most what fits within 5 %
+of the heaviest load last used: a larger change (calibration, or a step the repetitions support) is only given by the progression itself,
+which writes it as the target. With no step that fits, the last load is repeated. `"estimate"` may only **lower** the load shown; one good
+set never earns a heavier one.
 
 ## Increments
 
