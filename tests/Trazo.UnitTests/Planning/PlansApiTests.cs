@@ -158,7 +158,7 @@ public abstract class PlansApiBase : IDisposable
                 if (DeclaresLoads)
                 {
                     services.RemoveAll<ILoadAvailabilitySource>();
-                    services.AddSingleton<ILoadAvailabilitySource, StandardLoads>();
+                    services.AddScoped<ILoadAvailabilitySource, StandardLoads>();
                 }
             });
         });

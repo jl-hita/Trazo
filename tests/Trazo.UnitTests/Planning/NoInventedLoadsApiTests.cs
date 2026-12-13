@@ -44,7 +44,9 @@ public abstract class NoInventedLoadsScenarios(bool enforced) : PlansApiBase(enf
         await db.SaveChangesAsync();
     }
 
-    private async Task SeedAsync(Started plan, int daysAgo, int fromEnd, decimal kg, int? reps = null)
+    private async Task SeedAsync(
+        Started plan, int daysAgo, int fromEnd, decimal kg, int? reps = null, IReadOnlyList<LoadAnswer>? answers = null,
+        string recovery = "Good")
     {
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
@@ -55,7 +57,8 @@ public abstract class NoInventedLoadsScenarios(bool enforced) : PlansApiBase(enf
         var log = new WorkoutLog
         {
             Id = Guid.NewGuid(), UserId = plan.UserId, PlanId = row.Id, PlannedSessionId = session.Id, LoggedAt = at, PerformedAt = at,
-            PerformedOn = DateOnly.FromDateTime(at.UtcDateTime), TimeZoneId = "UTC", Outcome = WorkoutOutcome.Completed, Recovery = "Good"
+            PerformedOn = DateOnly.FromDateTime(at.UtcDateTime), TimeZoneId = "UTC", Outcome = WorkoutOutcome.Completed, Recovery = recovery,
+            LoadAnswersJson = LoadAnswers.Serialize(answers ?? [])
         };
         var sets = PrescriptionJson.Read(session.PrescriptionJson).First(e => e.ExerciseId == plan.Exercise).Sets;
         for (var set = 1; set <= sets; set++)
@@ -106,6 +109,95 @@ public abstract class NoInventedLoadsScenarios(bool enforced) : PlansApiBase(enf
         Assert.True(Number(shown, "targetLoadKg") is null || Number(shown, "targetLoadKg") == kg);
     }
 
+    private static JsonElement? Question(JsonElement last) =>
+        last.TryGetProperty("loadQuestion", out var v) && v.ValueKind == JsonValueKind.Object ? v : null;
+
+    private static LoadAnswer Said(Started plan, decimal? next, bool heavier = true, decimal from = 60m, string? exercise = null) =>
+        new(exercise ?? plan.Exercise, from, heavier, next);
+
+    protected async Task AGeneratedPlanAsks(int reps, string direction, decimal plausible)
+    {
+        var plan = await StartAsync();
+        await SeedAsync(plan, 7, 1, 60m, reps == 0 ? null : reps);
+        await SeedAsync(plan, 3, 0, 60m, reps == 0 ? null : reps);
+
+        var question = Question((await ShownAsync(plan)).GetProperty("lastPerformance"))!.Value;
+
+        Assert.Equal((60m, direction, plausible), (Number(question, "fromKg")!.Value, Text(question, "direction"),
+            Number(question, "plausibleKg")!.Value));
+    }
+
+    /// <summary>Two sessions at the top of the range (or well under it) and the answer given with the last one.</summary>
+    private async Task<JsonElement> AnsweredAsync(decimal? next, bool heavier = true)
+    {
+        var plan = await StartAsync();
+        int? reps = heavier ? null : 1;
+        await SeedAsync(plan, 7, 1, 60m, reps);
+        await SeedAsync(plan, 3, 0, 60m, reps, [Said(plan, next, heavier)]);
+        return await ShownAsync(plan);
+    }
+
+    protected async Task AnAnswerIsUsedInAGeneratedPlan(double said, bool heavier, string basis, double suggested)
+    {
+        var shown = await AnsweredAsync((decimal)said, heavier);
+        var last = shown.GetProperty("lastPerformance");
+
+        Assert.Null(Question(last));
+        Assert.Null(Text(last, "loadGuidance"));
+        Assert.Equal((basis, (decimal?)(decimal)suggested), (Text(last, "suggestionBasis"), Number(last, "suggestedLoadKg")));
+    }
+
+    protected async Task WhatDoesNotApplyIsNotUsed(string what)
+    {
+        var plan = await StartAsync();
+        if (what == "another weight since")
+        {
+            await SeedAsync(plan, 14, 3, 60m, answers: [Said(plan, 62.5m)]);
+            await SeedAsync(plan, 10, 2, 50m);
+        }
+        var answers = what switch
+        {
+            "another load" => new[] { Said(plan, 57.5m, from: 55m) },
+            "another exercise" => [Said(plan, 62.5m, exercise: "some-other-exercise")],
+            "the other direction" => [Said(plan, 57.5m, heavier: false)],
+            _ => []
+        };
+        if (what == "too old") await SeedAsync(plan, StaleHistory.Days + 5, 2, 60m, answers: [Said(plan, 62.5m)]);
+        await SeedAsync(plan, 7, 1, 60m, answers: answers);
+        await SeedAsync(plan, 3, 0, 60m);
+
+        var last = (await ShownAsync(plan)).GetProperty("lastPerformance");
+
+        Assert.Equal("next_available", Text(last, "loadGuidance"));
+        Assert.Equal(60m, Number(last, "suggestedLoadKg"));
+        Assert.NotNull(Question(last));
+    }
+
+    protected async Task AnAnswerStillValidIsUsedAgain()
+    {
+        var plan = await StartAsync();
+        await SeedAsync(plan, 10, 2, 60m, answers: [Said(plan, 62.5m)]);
+        await SeedAsync(plan, 7, 1, 60m);
+        await SeedAsync(plan, 3, 0, 60m);
+
+        var last = (await ShownAsync(plan)).GetProperty("lastPerformance");
+
+        Assert.Equal(62.5m, Number(last, "suggestedLoadKg"));
+        Assert.Null(Question(last));
+    }
+
+    protected async Task InsufficientRecoveryLeavesNothingToAsk()
+    {
+        var plan = await StartAsync();
+        await SeedAsync(plan, 7, 1, 60m);
+        await SeedAsync(plan, 3, 0, 60m, recovery: "Insufficient");
+
+        var last = (await ShownAsync(plan)).GetProperty("lastPerformance");
+
+        Assert.Null(Text(last, "loadGuidance"));
+        Assert.Null(Question(last));
+    }
+
     protected async Task AHeavyLoadIsNotReplacedByAnInventedOne()
     {
         var plan = await StartAsync();
@@ -131,13 +223,120 @@ public sealed class NoInventedLoadsApiTests() : NoInventedLoadsScenarios(enforce
     [Fact]
     public Task AHeavyLoad() => AHeavyLoadIsNotReplacedByAnInventedOne();
 
+    [Theory]
+    [InlineData(0, "heavier", 90)]
+    [InlineData(1, "lighter", 40)]
+    public Task TheNextWeightIsAskedFor(int reps, string direction, int plausible) => AGeneratedPlanAsks(reps, direction, plausible);
+
+    [Theory]
+    [InlineData(62.5, true, "increase", 62.5)]
+    [InlineData(70, true, "repeat", 60)] // too big a jump: kept, not proposed, not asked again
+    [InlineData(55, false, "decrease", 55)]
+    public Task AnAnswerIsUsed(double said, bool heavier, string basis, double suggested) =>
+        AnAnswerIsUsedInAGeneratedPlan(said, heavier, basis, suggested);
+
+    [Theory]
+    [InlineData("another load")]
+    [InlineData("another exercise")]
+    [InlineData("the other direction")]
+    [InlineData("another weight since")]
+    [InlineData("too old")]
+    public Task AnAnswerOfAnotherSituationIsNotUsed(string what) => WhatDoesNotApplyIsNotUsed(what);
+
     [Fact]
-    public void TheApplicationKnowsNobodysLoads() =>
-        Assert.IsType<UnknownLoadAvailability>(_factory.Services.GetRequiredService<ILoadAvailabilitySource>());
+    public Task AValidAnswerIsNotAskedForAgain() => AnAnswerStillValidIsUsedAgain();
+
+    [Fact]
+    public Task InsufficientRecovery() => InsufficientRecoveryLeavesNothingToAsk();
+
+    [Fact]
+    public void TheApplicationKnowsOnlyWhatWasAnswered()
+    {
+        using var scope = _factory.Services.CreateScope();
+        Assert.IsType<AnsweredLoadAvailability>(scope.ServiceProvider.GetRequiredService<ILoadAvailabilitySource>());
+    }
 }
 
 public sealed class NoInventedLoadsFreeApiTests() : NoInventedLoadsScenarios(enforced: true)
 {
     [Fact]
     public Task WithoutPremiumNothingChanges() => AnEarnedIncreaseNamesNoWeight(premium: false, 60m);
+}
+
+/// <summary>A block generated while nobody's loads are known: it may ask for a load that was lifted, never for another one.</summary>
+public sealed class NoInventedLoadsNewBlockApiTests : PlansApiBase
+{
+    private static readonly DateTimeOffset Start = new(2026, 11, 16, 8, 0, 0, TimeSpan.Zero);
+    private static readonly AdjustableClock Clock = new(Start);
+
+    public NoInventedLoadsNewBlockApiTests() : base(enforced: false, clock: Clock) { }
+
+    protected override bool DeclaresLoads => false;
+
+    private static decimal? Target(JsonElement exercise) =>
+        exercise.TryGetProperty("targetLoadKg", out var load) && load.ValueKind == JsonValueKind.Number ? load.GetDecimal() : null;
+
+    [Fact]
+    public async Task TheNextBlockAsksForNoWeightThatWasNotLifted()
+    {
+        Clock.Now = Start;
+        var user = await AddUserAsync("block@example.com");
+        var client = ClientFor(user);
+        var created = await client.PostAsJsonAsync("/api/v1/plans", new
+        {
+            goal = "Hypertrophy", experience = "Intermediate", totalWeeks = 12, schedulingMode = "Sequence", sessionsPerPeriod = 3,
+            maxSessionMinutes = 75, availableEquipment = Array.Empty<string>(), excludedExerciseIds = Array.Empty<string>(),
+            limitations = Array.Empty<string>()
+        });
+        Assert.True(created.IsSuccessStatusCode, await created.Content.ReadAsStringAsync());
+
+        var lifted = new Dictionary<string, HashSet<decimal>>(StringComparer.Ordinal);
+        var increases = 0;
+        // Four weeks and the deload, every set at the top of its range: every rule that would add weight is met.
+        for (var n = 0; n < 15; n++)
+        {
+            var session = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"))).GetProperty("session");
+            var sets = new List<object>();
+            foreach (var exercise in session.GetProperty("exercises").EnumerateArray())
+            {
+                var id = exercise.GetProperty("exerciseId").GetString()!;
+                var load = Target(exercise) ?? 40m;
+                if (!lifted.TryGetValue(id, out var loads)) lifted[id] = loads = [];
+                // Nothing written into the block asks for a weight nobody lifted.
+                if (Target(exercise) is { } target) Assert.Contains(target, loads);
+                loads.Add(load);
+                for (var set = 1; set <= exercise.GetProperty("sets").GetInt32(); set++)
+                    sets.Add(new { exerciseId = id, setNumber = set, weightKg = load, repetitions = exercise.GetProperty("maxRepetitions").GetInt32(), completed = true });
+            }
+            var logged = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{session.GetProperty("id").GetString()}/log",
+                new { outcome = "Completed", recovery = "Good", sessionRpe = 7, sets });
+            Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync());
+            foreach (var advice in (await JsonAsync(logged)).GetProperty("adaptation").GetProperty("exercises").EnumerateArray())
+                if (advice.GetProperty("action").GetString() == "IncreaseLoad")
+                {
+                    increases++;
+                    if (advice.TryGetProperty("nextLoadKg", out var next) && next.ValueKind == JsonValueKind.Number)
+                        Assert.Contains(next.GetDecimal(), lifted[advice.GetProperty("exerciseId").GetString()!]);
+                }
+            Clock.Now = Clock.Now.AddDays(7.0 / 3);
+        }
+        Assert.True(increases > 0, "nothing earned more weight: the block would prove nothing");
+
+        Assert.True((await client.GetAsync("/api/v1/plans/current/next")).IsSuccessStatusCode);
+        var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
+        var written = 0;
+        foreach (var session in week.GetProperty("sessions").EnumerateArray())
+        {
+            Assert.Equal(6, session.GetProperty("weekNumber").GetInt32());
+            foreach (var exercise in session.GetProperty("exercises").EnumerateArray())
+            {
+                var id = exercise.GetProperty("exerciseId").GetString()!;
+                if (Target(exercise) is { } target) { written++; Assert.Contains(target, lifted[id]); }
+                if (exercise.TryGetProperty("lastPerformance", out var last) && last.ValueKind == JsonValueKind.Object
+                    && last.TryGetProperty("suggestedLoadKg", out var suggested) && suggested.ValueKind == JsonValueKind.Number)
+                    Assert.Contains(suggested.GetDecimal(), lifted[id]);
+            }
+        }
+        Assert.True(written > 0, "the block asks for no load at all: it would prove nothing");
+    }
 }

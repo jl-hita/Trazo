@@ -10,5 +10,5 @@ public sealed class StandardLoads : ILoadAvailabilitySource
         Enumerable.Range(1, 19).Select(kg => (decimal)kg).Concat([2.5m, 7.5m, 12.5m, 17.5m])
             .Concat(Enumerable.Range(8, 240).Select(step => step * 2.5m)));
 
-    public LoadAvailability For(Guid userId, string exerciseId) => Everything;
+    public Task<LoadBook> ReadAsync(Guid userId, CancellationToken ct) => Task.FromResult(new LoadBook(_ => Everything));
 }

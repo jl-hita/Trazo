@@ -148,12 +148,8 @@ public abstract class LoadRecommendationBase : PlansApiBase
         subscription.ExpiresAt = Clock.GetUtcNow().AddSeconds(-1);
         return await db.SaveChangesAsync();
     });
-}
 
-/// <summary>Offering, accepting, dismissing and protecting load recommendations of a plan the user wrote.</summary>
-public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecommendationBase(postgres)
-{
-    private void CreateTheOtherTables()
+    protected void CreateTheOtherTables()
     {
         var options = new DbContextOptionsBuilder<TrazoDbContext>().UseSqlite(_fixture.ConnectionString)
             .ReplaceService<IModelCustomizer, PlanSqliteCustomizer>().Options;
@@ -164,6 +160,11 @@ public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecomm
             try { db.Database.ExecuteSqlRaw(statement.Replace("{", "{{").Replace("}", "}}")); }
             catch (Microsoft.Data.Sqlite.SqliteException) { } // already there
     }
+}
+
+/// <summary>Offering, accepting, dismissing and protecting load recommendations of a plan the user wrote.</summary>
+public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecommendationBase(postgres)
+{
 
     [ScenarioTheory]
     [InlineData(null)]
