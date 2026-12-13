@@ -266,6 +266,33 @@ public sealed class ProgramApiTests() : PlansApiBase(enforced: false)
             muscle => Assert.True(untrained.Contains(muscle) || trained.Contains(muscle), muscle));
     }
 
+    // INC-081: the sheet was drawn with a fixed seed and the plan with a random one, so another main lift could arrive.
+    [Fact]
+    public async Task ThePlanOfAProgramStartsWithTheExercisesItsSheetShowed()
+    {
+        var listing = ClientFor(await AddUserAsync("sheet-list@example.com"));
+        var ids = (await JsonAsync(await listing.GetAsync("/api/v1/plans/programs"))).EnumerateArray()
+            .Select(p => p.GetProperty("id").GetString()!).ToList();
+        var different = new List<string>();
+        foreach (var id in ids)
+        {
+            var client = ClientFor(await AddUserAsync($"sheet-{id}@example.com"));
+            // The specialisation asks for its muscles; the rest ignore them.
+            var body = new { musclePriorities = new Dictionary<string, string> { ["Chest"] = "emphasize" } };
+            var sheet = await JsonAsync(await client.PostAsJsonAsync($"/api/v1/plans/programs/{id}/sheet", body));
+            var created = await client.PostAsJsonAsync($"/api/v1/plans/programs/{id}", body);
+            Assert.True(created.StatusCode == HttpStatusCode.Created, id + ": " + await created.Content.ReadAsStringAsync());
+
+            var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
+            var shown = sheet.GetProperty("sampleSession").GetProperty("exercises").EnumerateArray().Select(e => e.GetProperty("exerciseId").GetString());
+            var title = sheet.GetProperty("sampleSession").GetProperty("title").GetString();
+            var first = week.GetProperty("sessions").EnumerateArray().First(s => s.GetProperty("title").GetString() == title);
+            var received = first.GetProperty("exercises").EnumerateArray().Select(e => e.GetProperty("exerciseId").GetString());
+            if (!shown.SequenceEqual(received)) different.Add($"{id}: {string.Join(",", shown)} / {string.Join(",", received)}");
+        }
+        Assert.True(different.Count == 0, string.Join(Environment.NewLine, different));
+    }
+
     [Fact]
     public async Task LowVolumeProgramCanBePreviewedAndStarted()
     {

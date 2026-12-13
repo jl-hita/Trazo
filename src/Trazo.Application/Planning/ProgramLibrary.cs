@@ -40,6 +40,12 @@ public sealed record ProgramRecipe(
 /// </summary>
 public static class ProgramLibrary
 {
+    /// <summary>
+    /// The seed of a ready-made program, for its sheet and for the plan it starts: what is shown before accepting is what is received,
+    /// and a program looks the same each time it is read (INC-081).
+    /// </summary>
+    public const int Seed = 1;
+
     private const string FullBody = "Cada sesión trabaja todo el cuerpo: cada músculo se entrena varias veces por semana.";
     private const string UpperLower = "Alterna sesiones de torso y de pierna: cada músculo se entrena unas dos veces por semana.";
     private const string PushPullLegs = "Reparte la semana en empuje, tirón y pierna.";
