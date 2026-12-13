@@ -6,8 +6,10 @@ namespace Trazo.Training;
 ///
 /// Matching, in order of preference (internal product criteria, not literature thresholds):
 ///  1. Same movement pattern AND at least one shared primary muscle ("pattern" match). Ranked by the
-///     share of the current primary muscles that the alternative also trains, then by curated
-///     SelectionPriority. Members of the curated rotation pool are flagged.
+///     share of the current primary muscles that the alternative also trains. Among the exercises the catalog rates about as
+///     good as the best match, the one that keeps more of the current exercise's work muscle by muscle goes first (a hip
+///     thrust shares the glutes with a deadlift but none of its hamstring and back work); then curated SelectionPriority.
+///     Members of the curated rotation pool are flagged.
 ///  2. Only when there is no pattern match: exercises that train ALL the current primary muscles
 ///     whatever their pattern ("muscles" match), so a patient without the usual equipment still gets
 ///     an option that trains the same muscles.
@@ -72,8 +74,21 @@ public static class TrainingExerciseAlternativeFinder
         if (matches.Count == 0)
             return new([], NoAlternativeMessage);
 
+        // How much of the current exercise's work, muscle by muscle, the alternative keeps (catalog contributions).
+        var work = current?.Contributions().Where(part => part.Value > 0m).ToArray() ?? [];
+        decimal Kept(TrainingExerciseCandidate candidate)
+        {
+            if (work.Length == 0) return 0m;
+            var contributions = candidate.Contributions();
+            return work.Sum(part => Math.Min(part.Value, contributions.GetValueOrDefault(part.Key))) / work.Sum(part => part.Value);
+        }
+        // Keeping more of the work never lifts a niche exercise (a deficit deadlift) over the usual ones.
+        var usual = matches.Max(item => item.Candidate.SelectionPriority) - PoolPriorityWindow;
+
         var ranked = matches
             .OrderByDescending(item => Overlap(item.Candidate))
+            .ThenByDescending(item => item.Candidate.SelectionPriority >= usual)
+            .ThenByDescending(item => Kept(item.Candidate))
             .ThenByDescending(item => item.Candidate.SelectionPriority)
             .ThenBy(item => item.Candidate.ExerciseId, StringComparer.Ordinal)
             .ToArray();
