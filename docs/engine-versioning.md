@@ -52,3 +52,7 @@ Generated plans are the same as under `0.33.1` (the golden changes only in its v
 progressions, reductions, added weight and assistance are directions without a number, a new block only writes loads already lifted,
 and the intensification phase keeps the load. Exercises, sets and repetitions are the same as under `0.33.2`.
 Still `0.34.0` (not released before this): the next weight the person answers is a known load (decision D-P14); the rules that decide whether to move are unchanged.
+
+`0.34.1`: correction of a broken rule (`patch`). An answer about the next weight is no longer lost because the same exercise was
+done with another load in another repetition range or in a deload (`load-progression.md`, INC-090). Generated plans are the same as under
+`0.34.0` (the golden changes only in its version line).
