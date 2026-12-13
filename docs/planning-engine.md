@@ -577,6 +577,13 @@ Absent in sessions stored before, in the user's own plans and in exercises the u
 **Approach sets still depend on the order:** the sets of a cold muscle are given to the first exercise that trains it, so reordering
 can move them. Accepted as it is.
 
+**Main lift of a strength session.** The first of squat, hinge, horizontal press, overhead press and row that the profile can load
+heavily and that has not already opened another session of the week. A vertical pull never leads. So a row leads a session that
+also has a press only when that press cannot take heavy loads (dumbbells; a shoulder limitation that removes the barbell and Smith
+presses) or a press already leads another day; where nothing can be loaded heavily, the order of the session template decides.
+The press is not promoted to 3-6 repetitions to avoid it. Whether a dumbbell or machine press should count as apt is pending
+professional review (INC-001).
+
 Whether an exercise suits leading a strength session (`StrengthAptitudes`) is a concept of its own, apart from the role and from the
 selection score. **It is only partly resolved (F2-02):** unless an exercise states its own aptitude, and none does yet, it follows the
 equipment (a barbell or a machine is high), so the inverted rows are still high because their bar counts as a barbell. Values per
