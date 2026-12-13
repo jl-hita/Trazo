@@ -5,7 +5,8 @@ user accepts it.
 
 ## What is offered
 
-One reading for each exercise and repetition range, for the **next pending session** that asks for it. The finish screen of a workout,
+One reading for each exercise and repetition range, for the **next pending session that asks for it after the furthest session
+already resolved**, in program order (`SequenceIndex`, not the date). The finish screen of a workout,
 the session card and the list below all come from it (`TrainingPlanService.LoadReadingsAsync`), using the progression of
 `AdaptationPlanner` unchanged.
 
@@ -14,7 +15,11 @@ manual plan `suggestedLoadKg` is only the load **really lifted** the latest time
 safe now. An increase or a decrease travels only in the recommendation, with its own way to accept or dismiss it. The finish screen
 describes it with the same figure.
 
-The proposal belongs to the next session only; an accepted load is written in that session and in no other.
+The proposal belongs to that session only; an accepted load is written in it and in no other.
+
+A session left behind (done out of order) is still pending, and the app may show it as the next one, but it gets no proposal and no
+load written by the engine: nothing before the furthest point reached is changed. The same rule applies to the loads a generated
+plan carries forward. The latest workout registered is always the evidence, whichever session it was.
 
 **The only target a manual plan asks for is an accepted one.** The user's editor writes no loads, so any other target stored in a manual
 plan was put there by the engine before it stopped changing these plans. Pending sessions neither show it nor count it as the current
