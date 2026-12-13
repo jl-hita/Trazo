@@ -148,6 +148,25 @@ public sealed class SeriesToleranceTests
         AssertNothingHarder(AdaptationPlanner.Advise([first, last], holdActive: what == "pause", painPending: false));
     }
 
+    /// <summary>One very easy session calibrates at once, and still never past a protection (INC-092).</summary>
+    [Theory]
+    [InlineData("pain")]
+    [InlineData("pause")]
+    [InlineData("recovery")]
+    [InlineData("deload")]
+    [InlineData("discomfort")]
+    public void NoProtectionIsSkippedByACalibration(string what)
+    {
+        var session = Session(0, 3, 3, rir: 4m);
+        AssertIncrease(Advise(session));
+        if (what == "pain") session = session with { Sets = session.Sets.Select(s => s with { Pain = true }).ToArray() };
+        if (what == "recovery") session = session with { Recovery = "Insufficient" };
+        if (what == "deload") session = session with { ProgressionEligible = false };
+        if (what == "discomfort") session = session with { StrongDiscomfort = true };
+
+        AssertNothingHarder(AdaptationPlanner.Advise([session], holdActive: what == "pause", painPending: false));
+    }
+
     private static ExerciseAdvice Advise(params ExerciseExposureRecord[] history) =>
         AdaptationPlanner.Advise(history, holdActive: false, painPending: false);
 
