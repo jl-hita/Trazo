@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "TRAZO предложил {0} кг.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Вы сохранили {1} кг в упражнении «{0}» (было: {2} кг).",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "Вы сохранили {1} кг в упражнении «{0}» (раньше вес не был задан).",
- "Un ejercicio que ya no está en el catálogo": "Упражнение, которого больше нет в каталоге"
+ "Un ejercicio que ya no está en el catálogo": "Упражнение, которого больше нет в каталоге",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "Если следующий вес — это больший скачок, оставьте нагрузку и продолжайте добавлять повторения.",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "Нагрузка, вероятно, была слишком большой: на следующей тренировке возьмите ближайший меньший вес из имеющихся.",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "Добавьте отягощение: начните с самого маленького из имеющихся и вернитесь к нижней границе диапазона повторений.",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "Уменьшите помощь до следующего доступного уровня и вернитесь к нижней границе диапазона повторений.",
+ "Misma carga que la última vez.": "Та же нагрузка, что и в прошлый раз."
 }

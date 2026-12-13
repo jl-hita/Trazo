@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "TRAZO foreslo {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Du lagret {1} kg i {0} (før: {2} kg).",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "Du lagret {1} kg i {0} (ingen belastning var satt før).",
- "Un ejercicio que ya no está en el catálogo": "En øvelse som ikke lenger finnes i katalogen"
+ "Un ejercicio que ya no está en el catálogo": "En øvelse som ikke lenger finnes i katalogen",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "Hvis neste vekt er et større sprang, behold belastningen og fortsett å legge til repetisjoner.",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "Belastningen var sannsynligvis for tung: bruk neste gang den nærmeste lettere vekten du har.",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "Legg til ekstra vekt: start med den minste du har og gå tilbake til bunnen av repetisjonsområdet.",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "Reduser hjelpen til neste tilgjengelige trinn og gå tilbake til bunnen av repetisjonsområdet.",
+ "Misma carga que la última vez.": "Samme belastning som sist."
 }

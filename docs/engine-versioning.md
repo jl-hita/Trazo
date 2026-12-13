@@ -47,3 +47,8 @@ changes only in plans that declare the deadlift family where those preferences h
 `0.33.2`: correction of broken rules (`patch`), in what is shown with a session (`load-progression.md`): a heavier load follows the
 progression (not one good set; with two or more sets prescribed, at least two have to be done), the estimate from several sessions never raises a load, and with assistance a pain never brings less help.
 Generated plans are the same as under `0.33.1` (the golden changes only in its version line).
+
+`0.34.0`: no next weight is computed without knowing it is available (`load-progression.md`, INC-089). Behaviour change (`minor`):
+progressions, reductions, added weight and assistance are directions without a number, a new block only writes loads already lifted,
+and the intensification phase keeps the load. Exercises, sets and repetitions are the same as under `0.33.2`.
+Still `0.34.0` (not released before this): the next weight the person answers is a known load (decision D-P14); the rules that decide whether to move are unchanged.

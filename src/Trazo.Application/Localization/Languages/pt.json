@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "O TRAZO propôs {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Guardaste {1} kg em {0} (antes: {2} kg).",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "Guardaste {1} kg em {0} (antes não havia carga definida).",
- "Un ejercicio que ya no está en el catálogo": "Um exercício que já não está no catálogo"
+ "Un ejercicio que ya no está en el catálogo": "Um exercício que já não está no catálogo",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "Se o peso seguinte for um salto maior, mantém a carga e continua a somar repetições.",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "A carga era provavelmente demasiado alta: na próxima sessão usa o peso imediatamente inferior que tiveres.",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "Adiciona lastro: começa com o mais pequeno que tiveres e volta ao extremo inferior do intervalo de repetições.",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "Reduz a ajuda para o nível seguinte disponível e volta ao extremo inferior do intervalo de repetições.",
+ "Misma carga que la última vez.": "A mesma carga da última vez."
 }

@@ -335,9 +335,9 @@ action of the user and is not part of this rule.
 | Signal | Reading | What happens |
 |---|---|---|
 | Reps inside the range, effort as planned | `AddRepetitions` | Next load stays; suggestion of +1 rep per set |
-| Top of the range (or above) twice in a row at the same load | `IncreaseLoad` | One increment (1 kg below 20 kg, otherwise 2.5 kg), written into the next session that has the exercise as `targetLoadKg`. When the increment is more than 5 % of the load it is earned with repetitions first (see "Engine 0.14.1") |
+| Top of the range (or above) twice in a row at the same load | `IncreaseLoad` | To the next load known to be available, written into the next session that has the exercise as `targetLoadKg`; more than 5 % is earned with repetitions first. With none known, no number: `next_available` (see `load-progression.md`) |
 | Top of the range once | `ConfirmTopOfRange` | Same load again |
-| Same load failed twice (sets or minimum reps) | `ReduceLoad` | Load lowered with the estimator (capped), written into the next session |
+| Same load failed twice (sets or minimum reps) | `ReduceLoad` | To a lighter load known to be available; with none known, `lower_available` and no number |
 | Pain in a set or in the session | pause | Progression held, load not pushed, warning in `notes`. **Never automated** |
 | Fatigue repeated in an exercise (RIR well under target or sets skipped for fatigue, 2 of 3 sessions) | reduce one set | One set less in that exercise for the next 3 sessions that hold it, deloads aside (cooldown 14 days) |
 | Three clean sessions at a reduced dose | restore | One set given back, never above the original |
@@ -444,9 +444,9 @@ the answer:
 | Mode | Below the top of the range | Top of the range, confirmed |
 |---|---|---|
 | `Bodyweight` | `AddRepetitions`, no load | `AdvanceVariation` (a harder variation or an exercise with load); a weight typed by mistake is ignored |
-| `BodyweightLoadable`, no added load | `AddRepetitions` | `IncreaseLoad` to the first added load (2.5 kg) |
+| `BodyweightLoadable`, no added load | `AddRepetitions` | `IncreaseLoad`: start with the smallest added load there is (no number) |
 | `BodyweightLoadable`, with added load | as an external load | as an external load |
-| `Assisted` | `AddRepetitions` | `ReduceLoad`: 2.5 kg less help; with none to take away, `AdvanceVariation` |
+| `Assisted` | `AddRepetitions` | `ReduceLoad`: the next level with less help (no number); with no help in use, `AdvanceVariation` |
 
 Failing the minimum of the range twice at the same weight is a review (`HoldAndReview`) for these modes, never a lighter load: for an
 assisted exercise a lower number would mean *more* difficulty. Not done yet: raising the repetition range of a `Bodyweight` exercise up
@@ -457,9 +457,9 @@ to about 30 before moving on, the chain of variations (`progressesTo`), timed ex
 
 Each exercise of `GET /plans/current/week` carries `lastPerformance` (null when the user never logged it): the date and the completed,
 pain-free sets of the latest session with that exercise in any of the user's plans, plus `suggestedLoadKg` and `suggestionBasis`.
-The load repeats the heaviest weight of that day (`repeat`) or adds one increment, 1 kg below 20 kg and 2.5 kg above, when every
-set at that weight reached the top of the repetition range in the latest sessions and that step is within the progression's 5 %
-ceiling (`increase`).
+The load repeats the heaviest weight of that day (`repeat`). A heavier one (`increase`) is given only when it is known to be available;
+otherwise `loadGuidance` says which way (`next_available`, `lower_available` with `suggestionBasis: "lower"` and no number). See
+`load-progression.md`.
 
 A session still to be done carries one figure: with a `targetLoadKg`, `suggestedLoadKg` is null. `increaseOnHold` is true, and neither
 figure exceeds the last load lifted, while any of these holds (`IncreaseGuard`, shared with the adaptation and the load references of
@@ -789,7 +789,7 @@ The plan is recalculated **after every logged session**, not at the end of the b
 - Texts follow `Accept-Language`; every new sentence has its entry in `EnglishCatalog`.
 - **How long they last.** The adjustments belong to the plan: archiving it or creating another leaves them out of the screen (they stay stored for the history and to tune the engine). Inside a plan, `scope=block` (default) shows the block in progress (the one of the first pending session) and `scope=plan` every block; `planChanges` and `hasEarlier` tell the client there is more. An adjustment is in a block when the workout that caused it is; the ones with no workout (absences, moves) belong to the block when they happened after the last workout of an earlier block.
 
-**Proposed load with several sessions** (`lastPerformance.suggestionBasis: "estimate"`, `basedOnSessions`; Premium). `LoadEstimation` takes the best estimated maximum (Epley with the reserve reported) of up to the last three sessions of the exercise, weighted 3:2:1 from the latest, converts it to the load of the middle of the repetition range at the prescribed reserve, rounds it to the increment (1 kg below 20 kg, otherwise 2.5 kg) and bounds it around the last load (down 10 %; it is only shown when it is **below** the heaviest load last used: an estimate never raises a load, only the progression does, see `load-progression.md`). It needs two sessions with usable sets; with one it stays on `repeat`, and `increase` (every set at the top of the range) keeps priority. Limit: the estimate is per exercise, so a new exercise has no proposal even if an equivalent one has history.
+**Estimate from several sessions** (Premium). `LoadEstimation` takes the best estimated maximum (Epley with the reserve reported) of up to the last three sessions of the exercise, weighted 3:2:1 from the latest. It needs two sessions with usable sets. When it comes out **below** the heaviest load last used, the view says `lower_available` without a number: an estimate is not a weight somebody has, and it never raises a load (`load-progression.md`).
 
 ## Language (`Accept-Language`)
 

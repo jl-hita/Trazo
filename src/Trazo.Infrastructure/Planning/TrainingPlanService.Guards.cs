@@ -25,6 +25,7 @@ public sealed partial class TrainingPlanService
         public HashSet<Guid> ManualPlans { get; } = [];
         public bool Premium { get; init; }
         public Protections Protections { get; set; } = null!;
+        public LoadBook Loads { get; set; } = LoadBook.Empty;
         /// <summary>The active manual plan <see cref="Readings"/> belong to.</summary>
         public Guid? ReadPlan { get; set; }
         public Dictionary<RangeKey, LoadReading> Readings { get; set; } = [];
@@ -108,15 +109,39 @@ public sealed partial class TrainingPlanService
         var limit = mode == TrainingLoadMode.Assisted ? guidance.Protections.SafeLoad(exercise.ExerciseId, mode) : heaviest;
         if (noIncrease && Harder(mode, last?.SuggestedLoadKg, limit))
             last = last! with { SuggestedLoadKg = limit, SuggestionBasis = "repeat", BasedOnSessions = null };
+        if (noIncrease && last?.LoadGuidance == TrainingLoadGuidance.NextAvailable)
+            last = last with { LoadGuidance = null };
         // A load already written above the last one is not asked for while it is held. A planned deload block keeps what it was
         // generated with, and a plan the user wrote keeps what they wrote.
         if ((held || adaptationDeload) && !guidance.ManualPlans.Contains(session.PlanId) && Harder(mode, exercise.TargetLoadKg, limit))
             exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
 
+        // A target of a generated plan that the progression has left behind is not shown beside the advice to change it (the
+        // stored one is kept).
+        if (last?.LoadGuidance is { } told && !guidance.ManualPlans.Contains(session.PlanId) && exercise.TargetLoadKg is { } written
+            && (told == TrainingLoadGuidance.LowerAvailable ? !(written < heaviest) : written <= heaviest))
+            exercise = exercise with { TargetLoadKg = null, LoadBasis = null };
+
         if (exercise.TargetLoadKg is not null && last is not null)
-            last = last with { SuggestedLoadKg = null, SuggestionBasis = null, BasedOnSessions = null };
+            last = last with { SuggestedLoadKg = null, SuggestionBasis = null, BasedOnSessions = null, LoadGuidance = null };
         if (last is not null && Withholds(session, guidance)) last = Withheld(last);
+        if (last is not null) last = last with { LoadQuestion = QuestionFor(exercise.ExerciseId, mode, last, guidance) };
         return (exercise, last, noIncrease);
+    }
+
+    /// <summary>
+    /// The next weight is asked for only where the direction is given without a number, and only when the last workout says without
+    /// doubt which load it is asked from (its working load is also its heaviest) and it was not already answered.
+    /// </summary>
+    private static LoadQuestionView? QuestionFor(string exerciseId, TrainingLoadMode mode, LastPerformanceView last, SessionGuidance guidance)
+    {
+        if (last.LoadGuidance is null || mode == TrainingLoadMode.Bodyweight) return null;
+        var from = TrainingExerciseProgressionEngine.MainLoad(last.Sets.Select(s =>
+            new TrainingExecutedSet("working", s.WeightKg, s.Repetitions, s.Rir, true)));
+        if (from is not > 0 || from != last.Sets.Max(s => s.WeightKg)) return null;
+        // With assistance less help is the progression: a smaller number.
+        var heavier = last.LoadGuidance == TrainingLoadGuidance.NextAvailable && mode != TrainingLoadMode.Assisted;
+        return guidance.Loads.Answered(exerciseId, from.Value, heavier) ? null : LoadAnswers.Question(from.Value, heavier);
     }
 
     /// <summary>
@@ -151,7 +176,7 @@ public sealed partial class TrainingPlanService
     /// </summary>
     private static LastPerformanceView Withheld(LastPerformanceView last) => last with
     {
-        SuggestedLoadKg = null, BasedOnSessions = null, AdviceWithheld = true,
+        SuggestedLoadKg = null, BasedOnSessions = null, AdviceWithheld = true, LoadGuidance = null,
         SuggestionBasis = last.SuggestionBasis is RecalibrateBasis or SwapContinuity.ReferenceBasis ? last.SuggestionBasis : null
     };
 
@@ -171,12 +196,17 @@ public sealed partial class TrainingPlanService
     {
         // Without a reading in this plan (history of an earlier one) only repeating is said: no second calculation of progression.
         if (reading is null)
-            return last.SuggestionBasis is "increase" or "estimate"
-                ? last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null }
+            return last.SuggestionBasis is "increase" or "estimate" or "lower" or "decrease" || last.LoadGuidance is not null
+                ? last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null, LoadGuidance = null }
                 : last;
         // A change of load is only ever offered by its recommendation, to be accepted or not. What the card carries is what the app
         // puts in the fields, so it is never the proposal: only the load already used, never harder than what is safe now.
-        return last with { SuggestedLoadKg = reading.RepeatKg, SuggestionBasis = reading.RepeatKg is null ? null : "repeat", BasedOnSessions = null };
+        // Without a number there is nothing to accept: the direction is all the recommendation can say.
+        return last with
+        {
+            SuggestedLoadKg = reading.RepeatKg, SuggestionBasis = reading.RepeatKg is null ? null : "repeat", BasedOnSessions = null,
+            LoadGuidance = reading.Guidance
+        };
     }
 
     /// <summary>
@@ -194,7 +224,8 @@ public sealed partial class TrainingPlanService
         // Something easier is called for: less weight or, with assistance, more help than the value accepted gives.
         return mode == TrainingLoadMode.Assisted
             ? target <= reading.HelpFoundTooLittle
-            : reading.Action == nameof(TrainingExerciseProgressionAction.ReduceLoad) && reading.NextKg < target;
+            : reading.Action == nameof(TrainingExerciseProgressionAction.ReduceLoad)
+                && (reading.Guidance == TrainingLoadGuidance.LowerAvailable || reading.NextKg < target);
     }
 
     private async Task<SessionView> PendingViewAsync(PlannedSession session, Guid userId, CancellationToken ct)

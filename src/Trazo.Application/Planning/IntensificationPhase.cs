@@ -30,11 +30,12 @@ public static class IntensificationPhase
         min = Math.Min(min, max);
         var load = e.TargetLoadKg;
         var basis = e.LoadBasis;
-        if (load is > 0 && max < e.MaxRepetitions)
+        // Only with a known step: a heavier load is not made up, the set is made harder by its repetitions and reserve.
+        if (load is > 0 && max < e.MaxRepetitions && e.SmallestLoadIncrementKg is > 0)
         {
             // Epley: the same effort at fewer repetitions allows a heavier load.
             var factor = Math.Min(MaximumLoadIncrease, (1 + e.MaxRepetitions / 30m) / (1 + max / 30m));
-            var step = e.SmallestLoadIncrementKg is > 0 ? e.SmallestLoadIncrementKg.Value : 0.5m;
+            var step = e.SmallestLoadIncrementKg.Value;
             load = Math.Round(load.Value * factor / step, MidpointRounding.AwayFromZero) * step;
             basis = (basis is null ? "" : basis + " ") + "Fase de intensificación: carga ajustada a menos repeticiones.";
         }

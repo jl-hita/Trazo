@@ -284,6 +284,11 @@ public sealed class WorkoutLog
     /// account; only Premium adapts the plan from them.
     /// </summary>
     public string? MuscleFeedbackJson { get; set; }
+    /// <summary>
+    /// What the person answered when asked for the next weight they have:
+    /// <c>[{"exerciseId":"bench","fromKg":60,"heavier":true,"nextKg":62.5}]</c>, with no <c>nextKg</c> when they did not know.
+    /// </summary>
+    public string? LoadAnswersJson { get; set; }
 
     public List<WorkoutSetLog> Sets { get; set; } = [];
 }

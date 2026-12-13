@@ -17,11 +17,15 @@ public sealed class LoadModeTests
 
     private static SetRecord Set(decimal? kg, int reps, decimal? rir = 2) => new(kg, reps, rir, true, null, false);
 
-    private static ExerciseAdvice Advise(TrainingLoadMode mode, SetRecord[][] exposures, string exercise = "x")
+    /// <summary>Plates of 2.5 kg and nothing smaller, for added weight and for the levels of an assisted machine.</summary>
+    private static readonly LoadAvailability Plates = LoadAvailability.Of(Enumerable.Range(1, 40).Select(step => step * 2.5m));
+
+    private static ExerciseAdvice Advise(
+        TrainingLoadMode mode, SetRecord[][] exposures, string exercise = "x", LoadAvailability? loads = null)
     {
         var history = exposures.Select((sets, i) => new ExerciseExposureRecord(
             T0.AddDays(3 * i), exercise, sets.Length, 6, 10, 2m, TrainingProgressionRule.DoubleProgression, true, sets,
-            WorkoutOutcome.Completed, "Good", LoadMode: mode)).ToArray();
+            WorkoutOutcome.Completed, "Good", LoadMode: mode, Availability: loads ?? Trazo.UnitTests.Planning.StandardLoads.Everything)).ToArray();
         var sessions = history.Select(e => new SessionRecord(e.At, WorkoutOutcome.Completed, "None", "Good", false, 7, 1m)).ToArray();
         return AdaptationPlanner.Evaluate(new AdaptationInput(history, sessions, [exercise], [], history[^1].At)).Exercises.Single();
     }
@@ -131,7 +135,7 @@ public sealed class LoadModeTests
     [Fact]
     public void ALoadableExerciseWithoutLoadStartsAddingWeightAtTheTop()
     {
-        var advice = Advise(TrainingLoadMode.BodyweightLoadable, [Sets(null, 10), Sets(0, 10)]);
+        var advice = Advise(TrainingLoadMode.BodyweightLoadable, [Sets(null, 10), Sets(0, 10)], loads: Plates);
 
         Assert.Equal(nameof(TrainingExerciseProgressionAction.IncreaseLoad), advice.Action);
         Assert.Equal(2.5m, advice.NextLoadKg);
@@ -178,7 +182,7 @@ public sealed class LoadModeTests
     [Fact]
     public void WithAlmostNoHelpLeftTheNextStepIsTheUnassistedExercise()
     {
-        var advice = Advise(TrainingLoadMode.Assisted, [Sets(2.5m, 10), Sets(2.5m, 10)]);
+        var advice = Advise(TrainingLoadMode.Assisted, [Sets(2.5m, 10), Sets(2.5m, 10)], loads: Plates);
 
         Assert.Equal(nameof(TrainingExerciseProgressionAction.AdvanceVariation), advice.Action);
         // No further reduction is suggested: the help the exercise was done with stays as the reference.

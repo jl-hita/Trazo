@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "TRAZOの提案は{0}kgでした。",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "{0}に{1}kgを保存しました（以前：{2}kg）。",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0}に{1}kgを保存しました（以前は重量の設定なし）。",
- "Un ejercicio que ya no está en el catálogo": "カタログから削除された種目"
+ "Un ejercicio que ya no está en el catálogo": "カタログから削除された種目",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "次の重量の増え幅が大きい場合は、重量を変えずに回数を増やし続けてください。",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "重量が重すぎた可能性があります。次回は手元にある一段軽い重量を使ってください。",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "加重を追加します。手元にある最も小さい重りから始め、回数の範囲の下限に戻ってください。",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "補助を利用できる次の段階まで減らし、回数の範囲の下限に戻ってください。",
+ "Misma carga que la última vez.": "前回と同じ重量です。"
 }

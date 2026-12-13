@@ -20,7 +20,7 @@ public sealed class RealWorkoutProgressionTests
     private static ExerciseAdvice Advise(SetRecord[] sets, int times = 2, WorkoutOutcome outcome = WorkoutOutcome.Completed)
     {
         var history = Enumerable.Range(0, times).Select(i => new ExerciseExposureRecord(
-            T0.AddDays(3 * i), "bench-press", 3, 6, 10, 2m, TrainingProgressionRule.DoubleProgression, true, sets, outcome, "Good")).ToArray();
+            T0.AddDays(3 * i), "bench-press", 3, 6, 10, 2m, TrainingProgressionRule.DoubleProgression, true, sets, outcome, "Good", Availability: Trazo.UnitTests.Planning.StandardLoads.Everything)).ToArray();
         var sessions = history.Select(e => new SessionRecord(e.At, outcome, "None", "Good", false, 7, 1m)).ToArray();
         return AdaptationPlanner.Evaluate(new AdaptationInput(history, sessions, ["bench-press"], [], history[^1].At)).Exercises.Single();
     }
@@ -40,7 +40,7 @@ public sealed class RealWorkoutProgressionTests
             var heavy = i % 2 == 1;
             var sets = heavy ? new[] { Done(70, 6), Done(70, 6), Done(70, 6) } : [Done(), Done(), Done()];
             return new ExerciseExposureRecord(T0.AddDays(2 * i), "bench-press", 3, heavy ? 3 : 6, heavy ? 6 : 10, 2m,
-                TrainingProgressionRule.DoubleProgression, true, sets, WorkoutOutcome.Completed, "Good");
+                TrainingProgressionRule.DoubleProgression, true, sets, WorkoutOutcome.Completed, "Good", Availability: Trazo.UnitTests.Planning.StandardLoads.Everything);
         }).ToArray();
         var sessions = history.Select(e => new SessionRecord(e.At, WorkoutOutcome.Completed, "None", "Good", false, 7, 1m)).ToArray();
 
@@ -53,9 +53,9 @@ public sealed class RealWorkoutProgressionTests
     public void PainOnTheOtherRange_StillHoldsTheLoad()
     {
         var painful = new ExerciseExposureRecord(T0.AddDays(2), "bench-press", 3, 3, 6, 2m, TrainingProgressionRule.DoubleProgression, true,
-            [Done(70, 5) with { Pain = true }], WorkoutOutcome.Completed, "Good");
+            [Done(70, 5) with { Pain = true }], WorkoutOutcome.Completed, "Good", Availability: Trazo.UnitTests.Planning.StandardLoads.Everything);
         ExerciseExposureRecord Volume(int day) => new(T0.AddDays(day), "bench-press", 3, 6, 10, 2m, TrainingProgressionRule.DoubleProgression, true,
-            [Done(), Done(), Done()], WorkoutOutcome.Completed, "Good");
+            [Done(), Done(), Done()], WorkoutOutcome.Completed, "Good", Availability: Trazo.UnitTests.Planning.StandardLoads.Everything);
         ExerciseExposureRecord[] history = [Volume(0), painful, Volume(4)];
 
         var advice = AdaptationPlanner.Evaluate(new AdaptationInput(history, [], ["bench-press"], [], T0.AddDays(4))).Exercises.Single();

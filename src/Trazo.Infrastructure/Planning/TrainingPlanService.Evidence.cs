@@ -40,6 +40,7 @@ public sealed partial class TrainingPlanService
         sessions[headSession.Id] = headSession;
         var pain = painState ?? await PainStateAsync(plan.UserId, ct);
 
+        var loads = await loadSource.ReadAsync(plan.UserId, ct);
         var exposures = new List<ExerciseExposureRecord>();
         var sessionRecords = new List<SessionRecord>();
         var sessionRecordLogs = new List<Guid>();
@@ -52,7 +53,7 @@ public sealed partial class TrainingPlanService
                            && !PrescriptionJson.IsAdaptationDeload(session.PrescriptionJson);
             var answers = MuscleAnswers.Read(log.MuscleFeedbackJson);
             foreach (var exercise in exercises)
-                exposures.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain));
+                exposures.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain, loads));
             sessionRecords.Add(SessionRecordOf(log, exercises, answers, pain));
             sessionRecordLogs.Add(log.Id);
         }

@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.33.2";
+    public const string EngineVersion = "0.34.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -722,25 +722,21 @@ public static class TrainingProgramGenerator
                 var sets = Enumerable.Repeat(
                     new TrainingExecutedSet("working", reference.WeightKg, reference.Repetitions, reference.Rir, true),
                     Math.Clamp(reference.Sets, 1, 10)).ToArray();
-                var increment = exercise.SmallestLoadIncrementKg ?? TrainingLoadEstimator.IncrementFor(reference.WeightKg);
-                // A deload is not the place for a new load: it keeps the estimate from what was really lifted.
+                // A deload is not the place for a new load: it keeps to what was really lifted.
                 if (useEarnedLoads && reference.Earned?.FirstOrDefault(load =>
                         load.MinRepetitions == exercise.MinRepetitions && load.MaxRepetitions == exercise.MaxRepetitions) is { } earned)
-                    return exercise with { TargetLoadKg = earned.LoadKg, LoadBasis = earned.Basis, SmallestLoadIncrementKg = increment };
+                    return exercise with { TargetLoadKg = earned.LoadKg, LoadBasis = earned.Basis };
                 var suggestion = TrainingLoadEstimator.Suggest(
                     sets, exercise.MinRepetitions, exercise.MaxRepetitions,
-                    exercise.TargetRepetitionsInReserve, increment,
+                    exercise.TargetRepetitionsInReserve, exercise.SmallestLoadIncrementKg,
                     // A block that asks for clearly more repetitions than were last done may need a clearly lighter load.
                     maximumDropPercent: reference.Repetitions < exercise.MinRepetitions
                         ? TrainingLoadEstimator.NewRangeMaximumDropPercent : null);
-                return suggestion is null
+                // An estimate is not a weight somebody has. The load already lifted is written when the estimate does not ask for
+                // less; when it does, the block starts with no number.
+                return suggestion is null || suggestion.LoadKg < reference.WeightKg
                     ? exercise
-                    : exercise with
-                    {
-                        TargetLoadKg = suggestion.LoadKg,
-                        LoadBasis = suggestion.Basis,
-                        SmallestLoadIncrementKg = increment
-                    };
+                    : exercise with { TargetLoadKg = reference.WeightKg, LoadBasis = "Misma carga que la última vez." };
             }).ToArray()
         }).ToArray();
     }

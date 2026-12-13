@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "TRAZO ehdotti {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Tallensit {1} kg liikkeeseen {0} (aiemmin: {2} kg).",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "Tallensit {1} kg liikkeeseen {0} (aiemmin kuormaa ei ollut asetettu).",
- "Un ejercicio que ya no está en el catálogo": "Liike, jota ei enää ole luettelossa"
+ "Un ejercicio que ya no está en el catálogo": "Liike, jota ei enää ole luettelossa",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "Jos seuraava paino on suurempi hyppy, pidä kuorma ja jatka toistojen lisäämistä.",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "Kuorma oli luultavasti liian raskas: käytä ensi kerralla seuraavaksi kevyempää painoa, joka sinulla on.",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "Lisää lisäpainoa: aloita pienimmästä, joka sinulla on, ja palaa toistoalueen alarajalle.",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "Vähennä avustusta seuraavalle käytettävissä olevalle tasolle ja palaa toistoalueen alarajalle.",
+ "Misma carga que la última vez.": "Sama kuorma kuin viime kerralla."
 }

@@ -226,7 +226,7 @@ public sealed class AdaptationPlannerTests
 
     private static ExerciseExposureRecord Exposure(int day, IReadOnlyList<SetRecord> sets, WorkoutOutcome outcome = WorkoutOutcome.Completed,
         string recovery = "Good", int planned = 3, bool eligible = true, string id = "bench-press", int? original = null) =>
-        new(T0.AddDays(day), id, planned, 6, 10, 2m, TrainingProgressionRule.DoubleProgression, eligible, sets, outcome, recovery, original);
+        new(T0.AddDays(day), id, planned, 6, 10, 2m, TrainingProgressionRule.DoubleProgression, eligible, sets, outcome, recovery, original, Availability: StandardLoads.Everything);
 
     private static SessionRecord Session(int day, WorkoutOutcome outcome = WorkoutOutcome.Completed, string recovery = "Good",
         string reason = "None", bool pain = false, decimal? rpe = 7, decimal? completion = 1m) =>
