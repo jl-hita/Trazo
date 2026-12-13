@@ -34,7 +34,7 @@ nor from the kind of equipment.
 
 An answer is `exercise, load asked from, direction (heavier | lighter), next weight or "I do not know"`. It says what comes next after
 that load in that direction and nothing else: it is not read the other way round, not carried to another load and not shared with
-another exercise (dumbbells, barbell, cable and machine variants are different exercises).
+another exercise (dumbbells, barbell, cable and machine variants are different exercises). Knowing only the next heavier one, a load that was too heavy gets the direction: no lighter weight is worked out from that step, in the number or in the text.
 
 It stops counting (`LoadAnswers.Current`) when:
 

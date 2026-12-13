@@ -160,4 +160,23 @@ public sealed class LoadAnswersTests
         var elsewhere = Advise(60m, new NextLoadAnswer(50m, true, 52.5m));
         Assert.Equal(TrainingLoadGuidance.NextAvailable, elsewhere.LoadGuidance);
     }
+
+    /// <summary>
+    /// Knowing only the next heavier weight says nothing about the lighter one: a load that was too heavy gets the direction, and
+    /// neither the number nor the text names a weight worked out from the other step.
+    /// </summary>
+    [Theory]
+    [InlineData(62.5, TrainingLoadMode.External)]
+    [InlineData(70, TrainingLoadMode.External)]
+    [InlineData(70, TrainingLoadMode.BodyweightLoadable)]
+    public void AHeavierAnswerNeverNamesALighterWeight(double next, TrainingLoadMode mode)
+    {
+        var advice = Advise(60m, new NextLoadAnswer(60m, true, (decimal)next), reps: 6, mode);
+
+        Assert.Equal(nameof(TrainingExerciseProgressionAction.ReduceLoad), advice.Action);
+        Assert.Equal(TrainingLoadGuidance.LowerAvailable, advice.LoadGuidance);
+        Assert.Null(advice.NextLoadKg);
+        Assert.Contains("el peso disponible inmediatamente inferior", advice.Explanation);
+        Assert.DoesNotContain("reduce a unos", advice.Explanation);
+    }
 }

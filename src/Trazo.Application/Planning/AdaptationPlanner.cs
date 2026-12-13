@@ -281,7 +281,8 @@ public static class AdaptationPlanner
             .TakeLast(3).Select(ToExposure).ToArray();
         if (history.TakeLast(3).Any(HasPain)) exposures[^1] = exposures[^1] with { PainReported = true };
 
-        var raw = Available(TrainingExerciseProgressionEngine.Evaluate(prescription, exposures), available, lastLoad, latest.LoadMode);
+        var raw = Available(TrainingExerciseProgressionEngine.Evaluate(prescription, exposures), available, lastLoad, latest.LoadMode,
+            () => TrainingExerciseProgressionEngine.Evaluate(prescription with { SmallestLoadIncrementKg = null }, exposures));
         var result = TrainingProgressionHold.Apply(raw, holdActive || history.TakeLast(IncreaseGuard.ExerciseWindow).Any(e => e.StrongDiscomfort));
         // Say WHY the increase was withheld: a pain report is a different reason from a routine progression pause.
         if (painPending && !ReferenceEquals(result, raw) && result.Action == TrainingExerciseProgressionAction.HoldAndReview)
@@ -321,7 +322,8 @@ public static class AdaptationPlanner
 
     /// <summary>A number the engine estimated is moved to a load that exists; one that cannot be is not given.</summary>
     private static TrainingExerciseProgressionRecommendation Available(
-        TrainingExerciseProgressionRecommendation raw, LoadAvailability available, decimal? lastLoad, TrainingLoadMode mode)
+        TrainingExerciseProgressionRecommendation raw, LoadAvailability available, decimal? lastLoad, TrainingLoadMode mode,
+        Func<TrainingExerciseProgressionRecommendation> withoutStep)
     {
         if (mode == TrainingLoadMode.BodyweightLoadable && lastLoad is null or 0
             && raw.Action == TrainingExerciseProgressionAction.IncreaseLoad)
@@ -347,6 +349,9 @@ public static class AdaptationPlanner
             _ => raw.SuggestedLoadKg
         };
         if (real == raw.SuggestedLoadKg) return raw;
+        // The step known is the one the other way (only the next heavier load was answered): what was worked out from it is not a
+        // weight they have, and neither is it named in the text.
+        if (real is null && raw.SuggestedLoadKg is not null) return withoutStep();
         // The text names the load that was moved: it names the one that exists instead.
         var explanation = raw.SuggestedLoadKg is { } named && real is { } there
             ? raw.Explanation.Replace($" {named:0.##} kg en la próxima", $" {there:0.##} kg en la próxima", StringComparison.Ordinal)
