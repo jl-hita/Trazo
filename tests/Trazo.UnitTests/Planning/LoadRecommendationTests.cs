@@ -166,6 +166,27 @@ public abstract class LoadRecommendationBase : PlansApiBase
 public abstract class LoadRecommendationScenarios(string? postgres) : LoadRecommendationBase(postgres)
 {
 
+    /// <summary>
+    /// A session done ahead of another one: nothing is offered for the one left behind, although it is still pending (and is the
+    /// next one the app shows). The program order, not the date, says what is still ahead (docs/load-recommendations.md, C-4).
+    /// </summary>
+    [ScenarioTheory]
+    [InlineData(null)]
+    [InlineData("Sequence")]
+    public async Task ASessionLeftBehindGetsNoRecommendation_TheOneAfterTheFurthestDoneDoes(string? mode)
+    {
+        var account = await StartAsync(mode: mode);
+        await LogAsync(account.Client, account.Sessions[0]);
+        await LogAsync(account.Client, account.Sessions[2]);
+
+        var recommendation = await TheOneAsync(account);
+        Assert.Equal(account.Sessions[3], recommendation.GetProperty("sessionId").GetGuid());
+
+        // Done afterwards, the one left behind is the latest evidence, and what follows still starts after the furthest one.
+        await LogAsync(account.Client, account.Sessions[1]);
+        Assert.Equal(account.Sessions[3], (await TheOneAsync(account)).GetProperty("sessionId").GetGuid());
+    }
+
     [ScenarioTheory]
     [InlineData(null)]
     [InlineData("Sequence")]
