@@ -8,7 +8,8 @@ public sealed record ParsedLog(
     WorkoutOutcome Outcome, string NonCompletionReason, string Recovery, decimal? SessionRpe, bool Pain, string? Notes,
     IReadOnlyList<ParsedSet> Sets, IReadOnlyDictionary<string, ExerciseFeedbackInput>? ExerciseFeedback = null,
     DateTimeOffset? PerformedAt = null, Guid? ClientRequestId = null,
-    IReadOnlyDictionary<string, MuscleFeedbackInput>? MuscleFeedback = null);
+    IReadOnlyDictionary<string, MuscleFeedbackInput>? MuscleFeedback = null,
+    IReadOnlyList<LoadAnswer>? LoadAnswers = null);
 
 public sealed record ParsedLogResult(ParsedLog? Log, IReadOnlyDictionary<string, string[]> Errors)
 {
@@ -128,7 +129,7 @@ public static class LogSessionValidator
 
         if (errors.Count > 0) return new(null, errors.ToDictionary(p => p.Key, p => p.Value.ToArray()));
         return new(new ParsedLog(outcome, reason!, recovery!, request.SessionRpe, request.PainReported ?? false, notes, sets, feedback,
-                request.PerformedAt, request.ClientRequestId, muscles),
+                request.PerformedAt, request.ClientRequestId, muscles, LoadAnswers.Parse(request.LoadAnswers)),
             new Dictionary<string, string[]>());
     }
 

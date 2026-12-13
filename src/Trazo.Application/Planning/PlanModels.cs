@@ -107,7 +107,9 @@ public sealed record LastPerformanceView(DateOnly Date, IReadOnlyList<LastSetVie
     /// The load should change but which one there is is not known: "next_available" or "lower_available". Never comes with a
     /// proposed number. Absent for apps that do not read it, which keep the load last used.
     /// </summary>
-    string? LoadGuidance = null);
+    string? LoadGuidance = null,
+    // Set when the app may ask for the next weight the person has (see LoadQuestionView). Older apps ignore it.
+    LoadQuestionView? LoadQuestion = null);
 
 public sealed record LoggedSetView(string ExerciseId, int SetNumber, decimal? WeightKg, int? Repetitions, decimal? Rir, bool Completed, string? SkippedReason, bool Pain, int Segment = 0);
 
@@ -328,7 +330,8 @@ public sealed record LogSetRequest(
 public sealed record LogSessionRequest(
     string? Outcome, string? NonCompletionReason, string? Recovery, decimal? SessionRpe, bool? PainReported,
     string? Notes, LogSetRequest[]? Sets, Dictionary<string, ExerciseFeedbackInput>? ExerciseFeedback = null,
-    DateTimeOffset? PerformedAt = null, Guid? ClientRequestId = null, Dictionary<string, MuscleFeedbackInput>? MuscleFeedback = null);
+    DateTimeOffset? PerformedAt = null, Guid? ClientRequestId = null, Dictionary<string, MuscleFeedbackInput>? MuscleFeedback = null,
+    LoadAnswerRequest[]? LoadAnswers = null);
 
 /// <summary>
 /// The two questions about a muscle: how recovered it was before its first exercise (recovered|justRecovered|notRecovered) and how

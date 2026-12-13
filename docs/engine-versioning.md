@@ -51,3 +51,4 @@ Generated plans are the same as under `0.33.1` (the golden changes only in its v
 `0.34.0`: no next weight is computed without knowing it is available (`load-progression.md`, INC-089). Behaviour change (`minor`):
 progressions, reductions, added weight and assistance are directions without a number, a new block only writes loads already lifted,
 and the intensification phase keeps the load. Exercises, sets and repetitions are the same as under `0.33.2`.
+Still `0.34.0` (not released before this): the next weight the person answers is a known load (decision D-P14); the rules that decide whether to move are unchanged.

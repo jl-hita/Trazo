@@ -25,6 +25,7 @@ public sealed partial class TrainingPlanService
         public HashSet<Guid> ManualPlans { get; } = [];
         public bool Premium { get; init; }
         public Protections Protections { get; set; } = null!;
+        public LoadBook Loads { get; set; } = LoadBook.Empty;
         /// <summary>The active manual plan <see cref="Readings"/> belong to.</summary>
         public Guid? ReadPlan { get; set; }
         public Dictionary<RangeKey, LoadReading> Readings { get; set; } = [];
@@ -124,7 +125,23 @@ public sealed partial class TrainingPlanService
         if (exercise.TargetLoadKg is not null && last is not null)
             last = last with { SuggestedLoadKg = null, SuggestionBasis = null, BasedOnSessions = null, LoadGuidance = null };
         if (last is not null && Withholds(session, guidance)) last = Withheld(last);
+        if (last is not null) last = last with { LoadQuestion = QuestionFor(exercise.ExerciseId, mode, last, guidance) };
         return (exercise, last, noIncrease);
+    }
+
+    /// <summary>
+    /// The next weight is asked for only where the direction is given without a number, and only when the last workout says without
+    /// doubt which load it is asked from (its working load is also its heaviest) and it was not already answered.
+    /// </summary>
+    private static LoadQuestionView? QuestionFor(string exerciseId, TrainingLoadMode mode, LastPerformanceView last, SessionGuidance guidance)
+    {
+        if (last.LoadGuidance is null || mode == TrainingLoadMode.Bodyweight) return null;
+        var from = TrainingExerciseProgressionEngine.MainLoad(last.Sets.Select(s =>
+            new TrainingExecutedSet("working", s.WeightKg, s.Repetitions, s.Rir, true)));
+        if (from is not > 0 || from != last.Sets.Max(s => s.WeightKg)) return null;
+        // With assistance less help is the progression: a smaller number.
+        var heavier = last.LoadGuidance == TrainingLoadGuidance.NextAvailable && mode != TrainingLoadMode.Assisted;
+        return guidance.Loads.Answered(exerciseId, from.Value, heavier) ? null : LoadAnswers.Question(from.Value, heavier);
     }
 
     /// <summary>
@@ -179,7 +196,7 @@ public sealed partial class TrainingPlanService
     {
         // Without a reading in this plan (history of an earlier one) only repeating is said: no second calculation of progression.
         if (reading is null)
-            return last.SuggestionBasis is "increase" or "estimate" or "lower" || last.LoadGuidance is not null
+            return last.SuggestionBasis is "increase" or "estimate" or "lower" or "decrease" || last.LoadGuidance is not null
                 ? last with { SuggestedLoadKg = heaviest, SuggestionBasis = "repeat", BasedOnSessions = null, LoadGuidance = null }
                 : last;
         // A change of load is only ever offered by its recommendation, to be accepted or not. What the card carries is what the app

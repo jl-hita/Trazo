@@ -2104,7 +2104,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             Outcome = log.Outcome, NonCompletionReason = log.NonCompletionReason, Recovery = log.Recovery,
             SessionRpe = log.SessionRpe, PainReported = log.Pain, Notes = log.Notes,
             ExerciseFeedbackJson = ExerciseFeedbackText(log),
-            MuscleFeedbackJson = MuscleAnswers.Serialize(log.MuscleFeedback)
+            MuscleFeedbackJson = MuscleAnswers.Serialize(log.MuscleFeedback),
+            LoadAnswersJson = LoadAnswers.Serialize((log.LoadAnswers ?? [])
+                .Where(a => prescribed.Any(e => string.Equals(e.ExerciseId, a.ExerciseId, StringComparison.OrdinalIgnoreCase))).ToList())
         };
         foreach (var set in log.Sets)
             workout.Sets.Add(new WorkoutSetLog
@@ -2886,6 +2888,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             guidance.Lifted[byExercise.Key] = byExercise.GroupBy(r => r.Id).OrderByDescending(g => g.First().LoggedAt).First().Max(r => r.WeightKg!.Value);
         await EnsureLoadModesAsync(ct);
         // What the progression reads of each time, so that a heavier load is proposed by its rule and by no other one.
+        var loads = guidance.Loads = await loadSource.ReadAsync(userId, ct);
         var records = premium
             ? await ViewExposuresAsync(userId, ids, ct)
             : new Dictionary<string, IReadOnlyList<ExerciseExposureRecord>>(StringComparer.Ordinal);
@@ -2965,15 +2968,19 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 guide = earned?.LoadGuidance;
                 // This screen gives the smallest step there is, and only within the progression's ceiling: a larger change is given by
                 // the progression itself, which writes it as the target.
-                var above = loadSource.For(userId, key.ExerciseId).NextAbove(heaviest.Value);
+                var above = loads.For(key.ExerciseId).NextAbove(heaviest.Value);
                 var atTop = guide is null && earned?.Action == nameof(TrainingExerciseProgressionAction.IncreaseLoad)
                     && earned.NextLoadKg > heaviest
                     && above - heaviest <= heaviest.Value * TrainingExerciseProgressionEngine.DefaultMaximumLoadIncreasePercent / 100m;
                 suggested = atTop ? above : heaviest;
                 basis = atTop ? "increase" : "repeat";
+                // The progression asks for less and which load that is is known.
+                var lower = guide is null && mode != TrainingLoadMode.Assisted
+                    && earned?.Action == nameof(TrainingExerciseProgressionAction.ReduceLoad) && earned.NextLoadKg < heaviest;
+                if (lower) (suggested, basis) = (earned!.NextLoadKg, "decrease");
                 // With two or more sessions of the exercise, the best set of each (weighted towards the latest) may say that the last load
                 // is now too much. It never raises it: one good set is not what earns a heavier load. Premium, like every automatic load.
-                if (premium && !atTop && guide is null && mode != TrainingLoadMode.Assisted)
+                if (premium && !atTop && !lower && guide is null && mode != TrainingLoadMode.Assisted)
                 {
                     var recent = StaleHistory.SinceLastBreak(clean.AsEnumerable().Reverse().ToList(), g => g.First().LoggedAt)
                         .Reverse().Take(LoadEstimationSessions).ToList();
@@ -2984,8 +2991,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                         && estimate < heaviest)
                     {
                         // An estimate is not a weight they have: it is moved to one that is, or only says which way.
-                        var there = loadSource.For(userId, key.ExerciseId);
-                        if (there.Covers(heaviest.Value) && there.AtOrBelow(estimate) is { } real)
+                        var there = loads.For(key.ExerciseId);
+                        if (there.Covers(heaviest.Value) && (there.AtOrBelow(estimate) ?? there.NextBelow(heaviest.Value)) is { } real
+                            && real < heaviest)
                         {
                             suggested = real;
                             basis = "estimate";
@@ -3055,6 +3063,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var deloads = (await db.TrainingMesocycles.AsNoTracking().Where(m => m.IsDeload && blocks.Contains(m.Id)).Select(m => m.Id)
             .ToListAsync(ct)).ToHashSet();
         var pain = await PainStateAsync(userId, ct);
+        var loads = await loadSource.ReadAsync(userId, ct);
         var result = exercises.ToDictionary(e => e, _ => new List<ExerciseExposureRecord>(), StringComparer.Ordinal);
         // Oldest first; workouts registered for the same instant follow the order of their sessions in the plan.
         foreach (var log in logs.OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt)
@@ -3066,7 +3075,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var eligible = !deloads.Contains(session.MesocycleId) && !PrescriptionJson.IsAdaptationDeload(session.PrescriptionJson);
             foreach (var exercise in PrescriptionJson.Read(session.PrescriptionJson))
                 if (result.TryGetValue(exercise.ExerciseId, out var list) && log.Sets.Any(s => s.ExerciseId == exercise.ExerciseId))
-                    list.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain));
+                    list.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain, loads));
         }
         return result.ToDictionary(p => p.Key, p => (IReadOnlyList<ExerciseExposureRecord>)p.Value, StringComparer.Ordinal);
     }
@@ -3519,6 +3528,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             .Select(a => a.EvidenceAt ?? a.AppliedAt).ToList();
 
         var pain = await PainStateAsync(userId, ct);
+        var book = await loadSource.ReadAsync(userId, ct);
         var history = new List<(ExerciseExposureRecord Record, Guid PlanId, bool Late)>();
         foreach (var log in logs.OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt))
         {
@@ -3527,7 +3537,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var answers = MuscleAnswers.Read(log.MuscleFeedbackJson);
             var late = (log.LoggedAt - log.PerformedAt).TotalDays > Trazo.Application.Planning.Longitudinal.LongitudinalPolicy.LateRegistrationDays;
             foreach (var exercise in PrescriptionJson.Read(session.PrescriptionJson).Where(e => exercises.Contains(e.ExerciseId)))
-                history.Add((ExposureOf(log, answers, session.MesocycleId, exercise, !deloadSessions.Contains(log.PlannedSessionId), original, pain),
+                history.Add((ExposureOf(log, answers, session.MesocycleId, exercise, !deloadSessions.Contains(log.PlannedSessionId), original, pain, book),
                     log.PlanId, late));
         }
 
@@ -3560,7 +3570,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// <summary>One exercise of a logged session as the progression reads it.</summary>
     private ExerciseExposureRecord ExposureOf(
         WorkoutLog log, IReadOnlyDictionary<string, MuscleFeedbackInput> answers, Guid mesocycleId, TrainingExercisePrescription exercise,
-        bool eligible, IReadOnlyDictionary<string, int> originalSets, PainState pain)
+        bool eligible, IReadOnlyDictionary<string, int> originalSets, PainState pain, LoadBook loads)
     {
         var id = exercise.ExerciseId;
         var counts = pain.ExerciseCounts(id, log);
@@ -3581,7 +3591,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             TrainingLoadModes.Parse(LoadModeOf(id)),
             IncreaseGuard.ToldStrong(log.ExerciseFeedbackJson).Contains(id) || (counts && IncreaseGuard.ToldPain(log.ExerciseFeedbackJson).Contains(id)),
             ClosedPain: closed,
-            Availability: loadSource.For(log.UserId, id));
+            Availability: loads.For(id));
     }
 
     /// <summary>See <see cref="ExerciseTolerance"/>: only what the user reported about discomfort and pain.</summary>

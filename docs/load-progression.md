@@ -23,15 +23,70 @@ A computed, estimated or assumed weight is never one of them.
 
 ## Availability
 
-`LoadAvailability` holds the exact loads that can be put on **one exercise**, in kilograms and counted the way they are logged (per
-hand, total, stack mark). It answers only about a current load that is one of them (`Covers`): anything else means another machine,
-another gym, another convention or other units, and nothing is taken from it.
+`LoadAvailability` holds what is known about the loads of **one exercise**, in kilograms and counted the way they are logged (per hand,
+total, stack mark). It answers only about a current load it knows something about (`Covers`).
 
-**Nothing feeds it yet.** TRAZO stores the kinds of equipment a person has, not their plates, dumbbells, stacks or gym, and has no
-pounds. So it is `Unknown` for every user, and in production no next weight is computed. A source (something the user declares, per
-exercise) is a product decision still to be taken.
+The only thing that feeds it is **what the person answers when asked for the next weight they have** (decision D-P14, option C). TRAZO
+knows no plates, dumbbells, stacks or gyms, and has no pounds. Nothing is read from the history (two loads in a row do not give a third)
+nor from the kind of equipment.
 
-Nothing is read from the history (two loads in a row do not give a third) nor from the kind of equipment.
+### One answer is one pair, not an inventory
+
+An answer is `exercise, load asked from, direction (heavier | lighter), next weight or "I do not know"`. It says what comes next after
+that load in that direction and nothing else: it is not read the other way round, not carried to another load and not shared with
+another exercise (dumbbells, barbell, cable and machine variants are different exercises).
+
+It stops counting (`LoadAnswers.Current`) when:
+
+| Cause | Why |
+|---|---|
+| It is older than 42 days (`StaleHistory.Days`) | The same age at which history stops being a reference |
+| A workout of the exercise, from the one it came with on, has a working load that is neither the load asked from nor the answer | Another machine, another gym, or the situation moved on |
+| The workout it came with is undone | It is stored with it |
+| A later answer about the same exercise, load and direction | The later one wins |
+
+TRAZO cannot tell two gyms apart. Somebody who changes gym and keeps lifting one of the two weights of the pair will not be asked
+again until the answer expires; they can always log what they really lifted, which drops it.
+
+### When it is asked
+
+`lastPerformance.loadQuestion` is present only when the view gives a direction without a number (`loadGuidance`), the working load of
+the last workout is also its heaviest (otherwise it is not clear which load the question is about) and there is no answer that still
+counts. It follows the guidance, so it is Premium and is never asked while pain, a pause, a deload or poor recovery hold the load.
+There is no question for the first added weight of a bodyweight exercise, nor before anything was logged.
+
+### Contract
+
+`GET` session views, in `lastPerformance`:
+
+```json
+"loadQuestion": { "fromKg": 60, "direction": "heavier", "recommendableKg": 63, "plausibleKg": 90 }
+```
+
+`recommendableKg` (null going down) is the heaviest answer that can be proposed at once: the 5 % ceiling. `plausibleKg` is the
+furthest answer taken at all (half as much again or 10 kg, whichever is more, the proportion of `LoadJump`): beyond it the value is as
+likely pounds or a typing mistake.
+
+`POST .../sessions/{id}/log`, optional, at most 30:
+
+```json
+"loadAnswers": [ { "exerciseId": "bench-press", "fromKg": 60, "direction": "heavier", "nextKg": 62.5 } ]
+```
+
+No `nextKg` means "I do not know". An answer that is not usable (wrong direction, implausible, more than two decimals, an exercise the
+session does not have) is dropped; **it never refuses the workout**. Answers are kept in `workout_logs.LoadAnswersJson` (nullable,
+migration `WorkoutLoadAnswers`; reverting it drops only the answers) and are part of the account export.
+
+### What an answer does
+
+It only tells the progression which weight exists. Whether to move is still the progression's decision.
+
+| Case | Effect |
+|---|---|
+| Next weight within 5 % and an increase earned | Proposed (generated plan); offered as a recommendation to accept (manual plan) |
+| Above 5 % | Not proposed: repetitions first, as with any known load. Not asked again |
+| Lighter, and a reduction called for | Proposed (`suggestionBasis: "decrease"`) |
+| "I do not know" | The direction without a number; not asked again while the answer counts |
 
 ## Without a known load
 
@@ -70,8 +125,12 @@ neither load nor repetitions. This is a product decision, not evidence.
 
 ## Limits
 
-- No declared loads yet, so no numeric increase anywhere.
+- A number appears only after somebody answers; until then there is no numeric increase or reduction.
+- Gyms are not told apart (see above).
+- A new block does not use the answers: it writes loads already lifted, and the advice applies from the sessions on.
+- Added weight for the first time is never asked.
 - Plans written before engine 0.34.0 keep the targets stored in them.
 - An app without `loadGuidance` puts the last load in the fields even when a lighter one is called for.
+- An app without `loadQuestion` never asks and keeps the direction.
 - A heavier load the person logged themselves can be carried as the next one.
 - Loads are in kilograms.

@@ -65,7 +65,7 @@ public static class DependencyInjection
         services.AddScoped<Trazo.Application.Planning.ClientCapabilities>();
         services.AddScoped<Trazo.Infrastructure.Planning.IUserTimeZone, Trazo.Infrastructure.Planning.UserTimeZone>();
         services.AddScoped<Trazo.Infrastructure.Accounts.IAccountService, Trazo.Infrastructure.Accounts.AccountService>();
-        services.AddSingleton<Trazo.Infrastructure.Planning.ILoadAvailabilitySource, Trazo.Infrastructure.Planning.UnknownLoadAvailability>();
+        services.AddScoped<Trazo.Infrastructure.Planning.ILoadAvailabilitySource, Trazo.Infrastructure.Planning.AnsweredLoadAvailability>();
         services.AddScoped<Trazo.Infrastructure.Planning.ITrainingPlanService, Trazo.Infrastructure.Planning.TrainingPlanService>();
         services.AddScoped<ExerciseCatalogSeeder>();
         services.AddScoped<ExerciseSeedReportService>();
