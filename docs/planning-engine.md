@@ -832,6 +832,13 @@ and injury exclusions (`limitationAreas`) are catalog data too, and a test forbi
 `rowing-machine` has no meaningful secondary (decisions per exercise: `exercise-review.md`). A graded model (fractions of a set) was not introduced: there is no
 evidence base in the product to calibrate the fractions.
 
+## Ready-made programs and their sheet
+
+The sheet of a ready-made program and the plan it starts are generated with the same seed (`ProgramLibrary.Seed`), so the exercises shown
+before accepting are the ones received. They can still differ when what the person declares differs from what the sheet assumes: the sheet
+is drawn at the program's lowest level and shows week 3, after the introductory weeks with fewer sets. Plans created before this keep their
+own seed.
+
 ## Load continuity when an exercise is swapped
 
 TRAZO does not convert a load between two different exercises: a fixed ratio (dumbbell press = x% of barbell press) would be an arbitrary

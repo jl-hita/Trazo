@@ -228,7 +228,7 @@ public static class PlansEndpoints
         var (own, problem) = ProgramLibrary.Request(recipe, request);
         if (problem is { } refused)
             return Results.ValidationProblem(new Dictionary<string, string[]> { [refused.Field] = [refused.Message] });
-        return await CreateFromAsync(own, recipe.Name, principal, plans, zones, accounts, ct, recipe.Strategy);
+        return await CreateFromAsync(own, recipe.Name, principal, plans, zones, accounts, ct, recipe.Strategy, ProgramLibrary.Seed);
     }
 
     private static Task<IResult> CreateAsync(
@@ -238,7 +238,7 @@ public static class PlansEndpoints
     private static async Task<IResult> CreateFromAsync(
         PlanProfileInput request, string? name, ClaimsPrincipal principal, ITrainingPlanService plans, IUserTimeZone zones,
         Trazo.Infrastructure.Accounts.IAccountService accounts, CancellationToken ct,
-        ProgramStrategy? strategy = null)
+        ProgramStrategy? strategy = null, int? seed = null)
     {
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         var sentZone = !string.IsNullOrWhiteSpace(request.TimeZone);
@@ -247,7 +247,7 @@ public static class PlansEndpoints
         if (sentZone) zones.RequestOverride = request.TimeZone;
         var parsed = PlanProfileParser.Parse(request, await plans.TodayAsync(userId, ct), strategy);
         if (!parsed.Succeeded) return Results.ValidationProblem(parsed.Errors.ToDictionary(p => p.Key, p => p.Value));
-        var result = await plans.CreateAsync(userId, parsed.Profile!, null, ct, name);
+        var result = await plans.CreateAsync(userId, parsed.Profile!, seed, ct, name);
         if (result.Succeeded && sentZone) await accounts.SetTimeZoneAsync(userId, request.TimeZone!, ct);
         return result.Succeeded ? Results.Created("/api/v1/plans/current", result.Value) : Failure(result);
     }

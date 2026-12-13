@@ -6,8 +6,6 @@ namespace Trazo.Infrastructure.Planning;
 /// <summary>The prebuilt programs: the list and the sheet shown before starting one.</summary>
 public sealed partial class TrainingPlanService
 {
-    /// <summary>The same seed for every sheet, so a program looks the same each time it is read.</summary>
-    private const int ProgramSheetSeed = 1;
     /// <summary>The first normal training week, after the introductory weeks with reduced volume.</summary>
     private const int ProgramSheetWeek = 3;
 
@@ -33,7 +31,7 @@ public sealed partial class TrainingPlanService
         var candidates = await LoadCandidatesAsync(ct);
         var profile = parsed.Profile!;
         var generation = MesocycleGenerator.Generate(
-            profile, ProgramSheetSeed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates.Candidates,
+            profile, ProgramLibrary.Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates.Candidates,
             techniques: client.Techniques ? TechniqueAllowance.NoPain : null);
         if (!generation.Succeeded)
             return PlanResult<ProgramSheetView>.Fail(PlanFailure.GenerationFailed, "No se pudo generar un plan con ese perfil.",
