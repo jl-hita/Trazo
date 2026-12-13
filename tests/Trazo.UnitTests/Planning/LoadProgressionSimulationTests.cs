@@ -43,7 +43,7 @@ public sealed class LoadProgressionSimulationTests(ITestOutputHelper output)
                     var sets = Enumerable.Range(0, e.Sets).Select(_ => new SetRecord(
                         loads[e.ExerciseId], Math.Max(e.MaxRepetitions, asked.GetValueOrDefault(e.ExerciseId)), e.TargetRepetitionsInReserve ?? 2m, true, null, false)).ToArray();
                     history.Add(new ExerciseExposureRecord(at, e.ExerciseId, e.Sets, e.MinRepetitions, e.MaxRepetitions,
-                        e.TargetRepetitionsInReserve, e.ProgressionRule, true, sets, WorkoutOutcome.Completed, "Good"));
+                        e.TargetRepetitionsInReserve, e.ProgressionRule, true, sets, WorkoutOutcome.Completed, "Good", Availability: Trazo.UnitTests.Planning.StandardLoads.Everything));
                 }
                 sessionRecords.Add(new SessionRecord(at, WorkoutOutcome.Completed, "None", "Good", false, 7, 1m));
                 var outcome = AdaptationPlanner.Evaluate(new AdaptationInput(

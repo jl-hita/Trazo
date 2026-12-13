@@ -1,3 +1,4 @@
+using Trazo.Infrastructure.Planning;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -154,9 +155,20 @@ public abstract class PlansApiBase : IDisposable
                     services.AddDbContext<TrazoDbContext>(o => o.UseNpgsql(databaseConnection).AddInterceptors(Race));
                 services.RemoveAll<TimeProvider>();
                 services.AddSingleton<TimeProvider>(clock ?? new FixedClock(Now));
+                if (DeclaresLoads)
+                {
+                    services.RemoveAll<ILoadAvailabilitySource>();
+                    services.AddSingleton<ILoadAvailabilitySource, StandardLoads>();
+                }
             });
         });
     }
+
+    /// <summary>
+    /// Whether the person of these tests has declared what they can put on the bar (see <see cref="StandardLoads"/>). Nobody can in
+    /// the application yet, where a next weight is never a number: NoInventedLoadsApiTests covers that.
+    /// </summary>
+    protected virtual bool DeclaresLoads => true;
 
     public void Dispose()
     {

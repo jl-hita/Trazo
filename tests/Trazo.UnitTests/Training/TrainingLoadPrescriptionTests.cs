@@ -79,7 +79,8 @@ public sealed class TrainingLoadPrescriptionTests
         {
             Assert.Equal("ex-HorizontalPush", e.ExerciseId);
             Assert.Equal(80m, e.TargetLoadKg);
-            Assert.NotNull(e.SmallestLoadIncrementKg);
+            // No step is assumed for equipment nobody described.
+            Assert.Null(e.SmallestLoadIncrementKg);
         });
         Assert.All(result.Prescription.Sessions.Where(s => s.WeekNumber == 2).SelectMany(s => s.Exercises),
             e => Assert.Null(e.TargetLoadKg));

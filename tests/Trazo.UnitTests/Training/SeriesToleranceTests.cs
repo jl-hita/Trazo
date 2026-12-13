@@ -179,5 +179,5 @@ public sealed class SeriesToleranceTests
         new DateTimeOffset(2026, 10, 1, 10, 0, 0, TimeSpan.Zero).AddDays(day), "lift", planned, 8, 12, 2m, TrainingProgressionRule.DoubleProgression,
         true, Enumerable.Range(0, planned).Select(i => i < done
             ? new SetRecord(60m, reps, rir, true, null, false)
-            : new SetRecord(null, null, null, false, reason, false)).ToArray(), WorkoutOutcome.Completed, "Good");
+            : new SetRecord(null, null, null, false, reason, false)).ToArray(), WorkoutOutcome.Completed, "Good", Availability: Trazo.UnitTests.Planning.StandardLoads.Everything);
 }
