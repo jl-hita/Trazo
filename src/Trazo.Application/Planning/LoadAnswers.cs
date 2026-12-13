@@ -12,11 +12,14 @@ public sealed record LoadAnswerRequest(string? ExerciseId, decimal? FromKg, stri
 /// <summary>A valid answer, as it is kept with the workout it was given in.</summary>
 public sealed record LoadAnswer(string ExerciseId, decimal FromKg, bool Heavier, decimal? NextKg);
 
-/// <summary>An answer and when the workout it came with happened.</summary>
-public sealed record DatedLoadAnswer(LoadAnswer Answer, DateTimeOffset At, DateTimeOffset LoggedAt);
+/// <summary>
+/// An answer and when the workout it came with happened. <paramref name="Context"/> is the work that workout asked of the exercise
+/// (its repetition range, or <see cref="LoadAnswers.Deload"/>); null when it is not known.
+/// </summary>
+public sealed record DatedLoadAnswer(LoadAnswer Answer, DateTimeOffset At, DateTimeOffset LoggedAt, string? Context = null);
 
-/// <summary>The load one workout of one exercise was really done with.</summary>
-public sealed record WorkedLoad(string ExerciseId, DateTimeOffset At, decimal LoadKg);
+/// <summary>The load one workout of one exercise was really done with, and the work it was asked for (as in an answer).</summary>
+public sealed record WorkedLoad(string ExerciseId, DateTimeOffset At, decimal LoadKg, string? Context = null);
 
 /// <summary>
 /// The question the app may ask about an exercise: the next weight above (or below) <paramref name="FromKg"/>.
@@ -31,6 +34,8 @@ public static class LoadAnswers
     public const string Heavier = "heavier";
     public const string Lighter = "lighter";
     public const int Maximum = 30;
+    /// <summary>The context of a deload workout: its loads are not those of any repetition range.</summary>
+    public const string Deload = "deload";
     private const decimal MaximumKg = 1000m;
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -83,8 +88,10 @@ public static class LoadAnswers
 
     /// <summary>
     /// The answers that still say something, the latest for each exercise, load and direction. One stops counting when it is older than
-    /// a long break (<see cref="StaleHistory"/>) or once a workout of the exercise, from the one it came with on, was done with a load
-    /// that is neither the one asked about nor the answer: that is another machine, another gym, or a situation that has moved on.
+    /// a long break (<see cref="StaleHistory"/>) or once a workout of the exercise, from the one it came with on, contradicts it:
+    /// in the same work (see <see cref="DatedLoadAnswer.Context"/>), any load that is neither the one asked about nor the answer
+    /// (another machine, another gym, or a situation that has moved on); in other work (a heavy day beside a volume day, a deload),
+    /// which has loads of its own, only a load between those two, as the answer was then not the next one.
     /// </summary>
     public static IReadOnlyList<DatedLoadAnswer> Current(
         IEnumerable<DatedLoadAnswer> answers, IEnumerable<WorkedLoad> worked, DateTimeOffset now)
@@ -94,8 +101,16 @@ public static class LoadAnswers
             .GroupBy(a => (a.Answer.ExerciseId.ToLowerInvariant(), a.Answer.FromKg, a.Answer.Heavier))
             .Select(g => g.OrderByDescending(a => a.At).ThenByDescending(a => a.LoggedAt).First())
             .Where(a => !StaleHistory.IsStale(a.At, now)
-                        && done[a.Answer.ExerciseId].Where(w => w.At >= a.At)
-                            .All(w => w.LoadKg == a.Answer.FromKg || w.LoadKg == a.Answer.NextKg))
+                        && !done[a.Answer.ExerciseId].Any(w => w.At >= a.At && Contradicts(w, a)))
             .ToList();
+    }
+
+    private static bool Contradicts(WorkedLoad worked, DatedLoadAnswer answer)
+    {
+        var (from, next) = (answer.Answer.FromKg, answer.Answer.NextKg);
+        if (worked.LoadKg == from || worked.LoadKg == next) return false;
+        // Without knowing what one of the two asked for, they are taken as the same work: asking again is the safe side.
+        if (answer.Context is null || worked.Context is null || worked.Context == answer.Context) return true;
+        return next is { } said && worked.LoadKg > Math.Min(from, said) && worked.LoadKg < Math.Max(from, said);
     }
 }

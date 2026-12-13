@@ -90,6 +90,35 @@ public sealed class LoadAnswersTests
     public void AnotherWeightSinceMakesItAnotherSituation(int kg) =>
         Assert.Empty(LoadAnswers.Current([Given(20, 62.5m)], [Did(20, 60m), Did(10, kg), Did(3, 60m)], Now));
 
+    private const string Volume = "6-10";
+    private const string Heavy = "3-5";
+
+    private static IReadOnlyList<DatedLoadAnswer> CurrentOf(decimal? next, decimal kg, string? did, bool heavier = true) =>
+        LoadAnswers.Current(
+            [Given(20, next, heavier: heavier) with { Context = Volume }],
+            [Did(20, 60m) with { Context = Volume }, Did(10, kg) with { Context = did }], Now);
+
+    /// <summary>The heavy day of an exercise that comes twice a week says nothing about the other one (INC-090).</summary>
+    [Theory]
+    [InlineData(62.5, 80, Heavy, true)]
+    [InlineData(62.5, 40, LoadAnswers.Deload, true)]
+    [InlineData(null, 80, Heavy, true)] // "I do not know" is not asked again because of another day
+    [InlineData(57.5, 80, Heavy, false)]
+    public void AnotherRangeOrADeloadKeepsTheAnswer(double? next, int kg, string did, bool heavier) =>
+        Assert.Single(CurrentOf((decimal?)next, kg, did, heavier));
+
+    [Theory]
+    [InlineData(65, 62.5, Heavy, true)]
+    [InlineData(65, 62.5, LoadAnswers.Deload, true)]
+    [InlineData(55, 57.5, Heavy, false)]
+    public void AWeightBetweenTheTwoWasNotTheNextOne_WhereverItWasLifted(double next, double kg, string did, bool heavier) =>
+        Assert.Empty(CurrentOf((decimal)next, (decimal)kg, did, heavier));
+
+    [Theory]
+    [InlineData(Volume)]
+    [InlineData(null)] // what was asked for is not known: taken as the same work
+    public void AnotherWeightInTheSameWorkStillEndsIt(string? did) => Assert.Empty(CurrentOf(62.5m, 80m, did));
+
     [Fact]
     public void WhatWasDoneBeforeItOrOnAnotherExerciseSaysNothing() =>
         Assert.Single(LoadAnswers.Current([Given(20, 62.5m)], [Did(30, 80m), Did(3, 80m, "squat")], Now));
@@ -159,6 +188,40 @@ public sealed class LoadAnswersTests
 
         var elsewhere = Advise(60m, new NextLoadAnswer(50m, true, 52.5m));
         Assert.Equal(TrainingLoadGuidance.NextAvailable, elsewhere.LoadGuidance);
+    }
+
+    /// <summary>
+    /// The one exception to "a jump above 5 % is earned with repetitions" (INC-092): when a single session shows the load is far
+    /// below the person's (top of the range with two or more repetitions to spare beyond the target), an answered weight up to 10 %
+    /// above is proposed at once. Never a weight other than the answered one.
+    /// </summary>
+    [Theory]
+    [InlineData(65, 4, 65)] // 8.3 %: within the calibration ceiling
+    [InlineData(70, 4, 60)] // 16.7 %: past it, however easy
+    [InlineData(65, 2, 65)] // 8.3 % without the margin: two sessions, as the repetitions at the top already support it
+    [InlineData(70, 2, 60)] // 16.7 % without the margin: more repetitions first
+    public void AVeryEasySessionMayUseAnAnsweredWeightUpToTenPercent(int next, int rir, int expected)
+    {
+        var loads = LoadAvailability.Answered([new NextLoadAnswer(60m, true, next)]);
+        var session = Session(0, 60m, loads, 12, TrainingLoadMode.External);
+        var easy = session with { Sets = session.Sets.Select(s => s with { Rir = rir }).ToArray() };
+        var history = rir >= 4 ? [easy] : new[] { easy, easy with { At = easy.At.AddDays(3) } };
+
+        var advice = AdaptationPlanner.Advise(history, holdActive: false, painPending: false);
+
+        Assert.Equal(expected, advice.NextLoadKg);
+    }
+
+    /// <summary>With assistance the number is the help: only the answered level is ever named, and only going down (INC-091).</summary>
+    [Fact]
+    public void WithAssistanceOnlyTheAnsweredLevelIsNamed()
+    {
+        var withoutAnswer = Advise(30m, new NextLoadAnswer(40m, false, 35m), mode: TrainingLoadMode.Assisted);
+        Assert.Equal((TrainingLoadGuidance.NextAvailable, (decimal?)30m), (withoutAnswer.LoadGuidance, withoutAnswer.NextLoadKg));
+
+        // However far the answered level is: there is no ceiling on the step (INC-091, open).
+        var answered = Advise(30m, new NextLoadAnswer(30m, false, 20m), mode: TrainingLoadMode.Assisted);
+        Assert.Equal((20m, (string?)null), (answered.NextLoadKg, answered.LoadGuidance));
     }
 
     /// <summary>

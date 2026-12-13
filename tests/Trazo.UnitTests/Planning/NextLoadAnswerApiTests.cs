@@ -113,6 +113,37 @@ public abstract class NextLoadAnswerScenarios(string? postgres) : LoadRecommenda
         Assert.NotNull(Object(await LastTimeAsync(account, 3), "loadQuestion"));
     }
 
+    /// <summary>The same press twice a week, a volume day and a heavy day, with a load of its own each (INC-090).</summary>
+    [ScenarioFact]
+    public async Task TheHeavyDayOfTheSameExerciseKeepsTheAnswerOfTheOther()
+    {
+        var user = await AddUserAsync("ana@example.com", subscribed: true, healthConsent: true);
+        var client = ClientFor(user);
+        var days = new[] { ("Monday", "A", 6, 10), ("Tuesday", "B", 3, 5), ("Wednesday", "C", 6, 10) };
+        var created = await client.PostAsJsonAsync("/api/v1/plans/manual", new
+        {
+            name = "Press", totalWeeks = 6, days = days.Select(d => new
+            {
+                day = d.Item1, title = d.Item2,
+                exercises = new[] { new { exerciseId = Bench, sets = 4, minRepetitions = d.Item3, maxRepetitions = d.Item4, targetRir = 2 } }
+            }).ToArray()
+        });
+        Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        var planId = (await JsonAsync(await client.GetAsync("/api/v1/plans/current"))).GetProperty("id").GetGuid();
+        var account = new Account(user, client, planId, await InDbAsync(db => db.PlannedSessions.AsNoTracking()
+            .Where(s => s.PlanId == planId).OrderBy(s => s.SequenceIndex).Select(s => s.Id).ToListAsync()));
+        await LogAsync(client, account.Sessions[0]);
+        await LogAsync(client, account.Sessions[1], kg: 80m, reps: 4);
+        await LogAsync(client, account.Sessions[2]);
+        await LogWithAnswersAsync(account, 3, Answer(62.5m));
+        Assert.Equal(62.5m, Kg(await TheOneAsync(account), "proposedKg"));
+
+        await LogAsync(client, account.Sessions[4], kg: 80m, reps: 4);
+
+        Assert.Equal(62.5m, Kg(await TheOneAsync(account), "proposedKg"));
+        Assert.Null(Object(await LastTimeAsync(account, 5), "loadQuestion"));
+    }
+
     [ScenarioFact]
     public async Task UndoingTheWorkoutTakesItsAnswerAway()
     {

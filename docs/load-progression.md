@@ -41,9 +41,13 @@ It stops counting (`LoadAnswers.Current`) when:
 | Cause | Why |
 |---|---|
 | It is older than 42 days (`StaleHistory.Days`) | The same age at which history stops being a reference |
-| A workout of the exercise, from the one it came with on, has a working load that is neither the load asked from nor the answer | Another machine, another gym, or the situation moved on |
+| A workout of the exercise in the same work (same repetition range), from the one it came with on, has a working load that is neither the load asked from nor the answer | Another machine, another gym, or the situation moved on |
+| A workout of the exercise in other work (another range, or a deload) has a working load between those two | The answer was then not the next weight |
 | The workout it came with is undone | It is stored with it |
 | A later answer about the same exercise, load and direction | The later one wins |
+
+An exercise that comes twice a week (a heavy day and a volume day) has a load of its own on each, so the loads of one say nothing
+about the answer given on the other. The work a workout asked for is read from its session; if it cannot be read, it is taken as the same.
 
 TRAZO cannot tell two gyms apart. Somebody who changes gym and keeps lifting one of the two weights of the pair will not be asked
 again until the answer expires; they can always log what they really lifted, which drops it.
@@ -84,7 +88,7 @@ It only tells the progression which weight exists. Whether to move is still the 
 | Case | Effect |
 |---|---|
 | Next weight within 5 % and an increase earned | Proposed (generated plan); offered as a recommendation to accept (manual plan) |
-| Above 5 % | Not proposed: repetitions first, as with any known load. Not asked again |
+| Above 5 % | Proposed only once the repetitions done already support it (Epley, the engine's rule for any known load); otherwise more repetitions first. Not asked again |
 | Lighter, and a reduction called for | Proposed (`suggestionBasis: "decrease"`) |
 | "I do not know" | The direction without a number; not asked again while the answer counts |
 
@@ -96,12 +100,31 @@ It only tells the progression which weight exists. Whether to move is still the 
 | Less help (assisted) | `next_available`: the next level down |
 | Added weight for the first time | "Start with the smallest you have" |
 | Too heavy (two failed sessions, or a lower estimate) | `loadGuidance: lower_available`; no number, and apps that read the field do not put the heavy load in the fields |
-| Very easy (calibration) | No jump: it is confirmed like any other session |
+| Very easy (calibration) | No jump: without a known weight it is confirmed like any other session |
 | New block, estimate at or above what was lifted | The load already lifted |
 | New block, estimate under it | No target |
 
-With a known next load the engine's rules apply to it unchanged: within 5 % it is proposed; above it, repetitions first, and an explicit
-ceiling on the exercise holds.
+With a known next load the engine's rules apply to it unchanged: within 5 % it is proposed; above it, only when the repetitions of
+the confirming sessions already support it (at least the top of the range), and an explicit ceiling on the exercise holds.
+
+### Calibration: the one step above 5 %
+
+When **one** session has every set at the top of the range with two or more repetitions in reserve beyond the target (all written
+down), the load is far below the person's and the confirmations are not waited for. The answered weight is proposed if it is at most
+**10 %** above (and at most what the estimate for the bottom of the range allows). It never names any other weight. One failed session
+after such a jump takes it back to the load before.
+
+This applies where the progression writes or offers a change (the target of the next session of a generated plan, the recommendation
+of a manual one). The card of a session and the question itself (`recommendableKg`) keep the flat 5 % ceiling, which is stricter than
+the two rules above: the app may say "keep the load and add repetitions" on the day of the answer and the next session may carry the
+answered weight, with the reason written beside it. Both ceilings are product values, not evidence.
+
+### Assisted exercises
+
+The number is the help given by the machine: less of it is harder. The only level ever named is the one the person answered as the
+next one with less help. **There is no ceiling on the size of that step** (only the implausibility limit of the answer), because
+how much harder it is depends on the body weight, which the progression does not read; a percentage of the help would not measure it.
+This is open (INC-091). After two failed sessions the progression asks for a review and never adds help by itself.
 
 ## What the load shown with a session does (`lastPerformance`)
 
