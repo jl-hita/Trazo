@@ -56,3 +56,6 @@ Still `0.34.0` (not released before this): the next weight the person answers is
 `0.34.1`: correction of a broken rule (`patch`). An answer about the next weight is no longer lost because the same exercise was
 done with another load in another repetition range or in a deload (`load-progression.md`, INC-090). Generated plans are the same as under
 `0.34.0` (the golden changes only in its version line).
+
+`0.35.0`: replacements are ordered also by how much of the replaced exercise they keep, muscle by muscle (INC-013). Generated plans do not
+change; what changes is the list offered to swap an exercise and the replacement made when a new limitation rules one out.
