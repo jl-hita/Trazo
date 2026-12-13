@@ -62,32 +62,8 @@ public static class PushEndpoints
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         if (!IsValidToken(request?.Token)) return Results.ValidationProblem(new Dictionary<string, string[]> { ["token"] = ["Expected a registration token."] });
         var token = request!.Token!;
-        var now = clock.GetUtcNow();
-
-        for (var attempt = 0; attempt < 2; attempt++)
-        {
-            var existing = await db.DeviceTokens.FirstOrDefaultAsync(d => d.Token == token, ct);
-            if (existing is not null)
-            {
-                // The phone now belongs to whoever is signed in on it.
-                existing.UserId = userId;
-                existing.LastSeenAt = now;
-            }
-            else
-            {
-                db.DeviceTokens.Add(new DeviceToken { Id = Guid.NewGuid(), UserId = userId, Token = token, Platform = "android", CreatedAt = now, LastSeenAt = now });
-            }
-            try
-            {
-                await db.SaveChangesAsync(ct);
-                break;
-            }
-            catch (DbUpdateException ex) when (attempt == 0 && DbErrors.IsUniqueViolation(ex))
-            {
-                // Two requests registered the same token at once: the second one updates the row the first created.
-                db.ChangeTracker.Clear();
-            }
-        }
+        // The phone now belongs to whoever is signed in on it.
+        await DeviceTokenStore.UpsertAsync(db, userId, token, clock.GetUtcNow(), ct);
 
         // A user keeps at most a few devices: the least recently seen ones go first.
         var stale = await db.DeviceTokens.Where(d => d.UserId == userId).OrderByDescending(d => d.LastSeenAt)
