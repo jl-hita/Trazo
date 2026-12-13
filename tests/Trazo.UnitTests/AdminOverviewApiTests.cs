@@ -501,7 +501,9 @@ public sealed class AdminOverviewApiTests : IDisposable
         Assert.Equal("InvalidOperationException", last.GetProperty("error").GetString());
         Assert.Equal(Start.AddMinutes(5), last.GetProperty("at").GetDateTimeOffset());
         Assert.DoesNotContain("someone@example.com", raw);
-        Assert.DoesNotContain("535", raw);
+        // The server's answer code is nowhere in what is returned. The build's commit hash is not part of it and may hold those digits.
+        var commit = body.GetProperty("health").GetProperty("commit").GetString();
+        Assert.DoesNotContain("535", string.IsNullOrEmpty(commit) ? raw : raw.Replace(commit, ""));
         var alert = body.GetProperty("alerts").EnumerateArray().Single(a => a.GetProperty("id").GetString() == "smtp-failing");
         Assert.Equal("critical", alert.GetProperty("severity").GetString());
         Assert.Equal("/settings", alert.GetProperty("link").GetString());

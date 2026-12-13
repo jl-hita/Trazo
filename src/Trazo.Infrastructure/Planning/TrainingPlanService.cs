@@ -1904,11 +1904,16 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     public async Task<PlanResult<SessionView>> GetSessionAsync(Guid userId, Guid sessionId, CancellationToken ct)
     {
-        var session = await (from s in db.PlannedSessions.AsNoTracking()
-                             join p in db.TrainingPlans.AsNoTracking() on s.PlanId equals p.Id
-                             where s.Id == sessionId && p.UserId == userId
-                             select s).FirstOrDefaultAsync(ct);
-        if (session is null) return PlanResult<SessionView>.Fail(PlanFailure.SessionNotFound, "La sesión no existe.");
+        // The names of the exercises in the person's language and what a weight means for each, as the week reads them (INC-095).
+        await UseUserClockAsync(userId, ct);
+        var found = await (from s in db.PlannedSessions.AsNoTracking()
+                           join p in db.TrainingPlans.AsNoTracking() on s.PlanId equals p.Id
+                           where s.Id == sessionId && p.UserId == userId
+                           select new { Session = s, p.Origin }).FirstOrDefaultAsync(ct);
+        if (found is null) return PlanResult<SessionView>.Fail(PlanFailure.SessionNotFound, "La sesión no existe.");
+        var session = found.Session;
+        // What the person wrote in their own plan is never translated.
+        _generatedPlan = found.Origin == TrainingPlanOrigin.Generated;
         var log = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).FirstOrDefaultAsync(l => l.PlannedSessionId == session.Id, ct);
         return PlanResult<SessionView>.Ok(log is null
             ? await PendingViewAsync(session, userId, ct)
