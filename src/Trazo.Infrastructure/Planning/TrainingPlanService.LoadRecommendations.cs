@@ -46,7 +46,7 @@ public sealed partial class TrainingPlanService
         PlannedSession Session, TrainingExercisePrescription Asked, TrainingLoadMode Mode, string Action, string Explanation, decimal? NextKg,
         IReadOnlyList<int>? Repetitions, decimal? LastUsedKg, decimal? SafeKg, bool IncreaseBlocked, string? Change, string Key,
         Guid SourceLogId, DateTimeOffset SourceAt, DateTimeOffset SourceLoggedAt, DateOnly SourceDate, bool Decided,
-        decimal? HelpFoundTooLittle = null)
+        decimal? HelpFoundTooLittle = null, string? Guidance = null)
     {
         public bool Offered => Change is not null && !Decided;
         public decimal? LimitKg => IncreaseBlocked ? SafeKg : null;
@@ -179,6 +179,7 @@ public sealed partial class TrainingPlanService
                 var explanation = advice.Explanation;
                 var next = advice.NextLoadKg;
                 var repetitions = advice.SuggestedRepetitions;
+                var guide = advice.LoadGuidance;
                 // Progressing is adding weight or, with assistance, taking help away.
                 var progresses = action == (mode == TrainingLoadMode.Assisted
                     ? nameof(TrainingExerciseProgressionAction.ReduceLoad)
@@ -191,12 +192,15 @@ public sealed partial class TrainingPlanService
                         explanation = healthUnknown ? HealthUnknownText : HeldText;
                         next = lastUsed;
                         repetitions = null;
+                        guide = null;
                     }
                     if (Harder(mode, next, safe)) next = safe;
                 }
 
                 // A change is one against what the session asks for or, with nothing written in it, against the load last used.
                 var current = asked.TargetLoadKg ?? lastUsed;
+                // A load that is not known to be available is not offered.
+                if (guide is not null) next = null;
                 var change = next is not > 0 ? null
                     : action == nameof(TrainingExerciseProgressionAction.IncreaseLoad) && !(next <= current) ? Increase
                     : action == nameof(TrainingExerciseProgressionAction.ReduceLoad) && !(next >= current) ? Decrease
@@ -205,7 +209,7 @@ public sealed partial class TrainingPlanService
                 var decided = dismissed.Contains(basis) || AcceptedLoad.Read(session.PrescriptionJson, asked.ExerciseId)?.Key == basis;
                 result[key] = new(session, asked, mode, action, explanation, next, repetitions, lastUsed, safe, blocked, change, basis,
                     source.Id, exposure.At, source.LoggedAt, source.PerformedOn, decided,
-                    mode == TrainingLoadMode.Assisted ? HelpFoundTooLittle(history, asked) : null);
+                    mode == TrainingLoadMode.Assisted ? HelpFoundTooLittle(history, asked) : null, guide);
             }
         return result;
     }

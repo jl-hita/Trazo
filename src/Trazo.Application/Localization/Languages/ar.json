@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "اقترح TRAZO {0} كجم.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "حفظت {1} كجم في {0} (السابق: {2} كجم).",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "حفظت {1} كجم في {0} (لم يكن هناك حمل محدد من قبل).",
- "Un ejercicio que ya no está en el catálogo": "تمرين لم يعد في الكتالوج"
+ "Un ejercicio que ya no está en el catálogo": "تمرين لم يعد في الكتالوج",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "إذا كان الوزن التالي قفزة أكبر، فاحتفظ بالحمل وواصل إضافة التكرارات.",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "على الأرجح كان الحمل ثقيلاً جداً: استخدم في الحصة القادمة الوزن الأخف التالي المتوفر لديك.",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "أضف حملاً إضافياً: ابدأ بأصغر وزن متوفر لديك وعُد إلى الحد الأدنى من نطاق التكرارات.",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "قلّل المساعدة إلى المستوى التالي المتاح وعُد إلى الحد الأدنى من نطاق التكرارات.",
+ "Misma carga que la última vez.": "الحمل نفسه كالمرة السابقة."
 }

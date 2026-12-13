@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "TRAZO 建议 {0} 公斤。",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "你为{0}保存了 {1} 公斤（之前：{2} 公斤）。",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "你为{0}保存了 {1} 公斤（之前未设定重量）。",
- "Un ejercicio que ya no está en el catálogo": "一个已不在目录中的动作"
+ "Un ejercicio que ya no está en el catálogo": "一个已不在目录中的动作",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "如果下一个重量的跨度更大，请保持当前重量并继续增加次数。",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "当前重量很可能过重：下次训练请使用你现有的小一档重量。",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "增加负重：从你现有的最小配重开始，并回到次数范围的下限。",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "将辅助降到下一个可用档位，并回到次数范围的下限。",
+ "Misma carga que la última vez.": "与上次相同的重量。"
 }

@@ -72,11 +72,11 @@ public static class TrainingExerciseProgressionEngine
         var raw = EvaluateCore(plain, constant);
         // Only the assisted exercise keeps a number: the help the last exposure was done with.
         var assistance = mode == TrainingLoadMode.Assisted && history.Count > 0 ? MainLoad(history[^1].WorkingSets) : null;
-        return ForMode(mode, raw, assistance);
+        return ForMode(mode, raw, assistance, Enumerable.Repeat(prescription.MinRepetitions, Math.Max(0, prescription.PlannedWorkingSets)).ToArray());
     }
 
     private static TrainingExerciseProgressionRecommendation ForMode(
-        TrainingLoadMode mode, TrainingExerciseProgressionRecommendation raw, decimal? assistance)
+        TrainingLoadMode mode, TrainingExerciseProgressionRecommendation raw, decimal? assistance, IReadOnlyList<int> bottom)
     {
         switch (raw.Action)
         {
@@ -92,7 +92,7 @@ public static class TrainingExerciseProgressionEngine
                     ? raw
                     : raw with { Explanation = "Has alcanzado el máximo del rango. Repítelo en otra sesión antes de pasar a una variante más difícil o a un ejercicio con carga." };
             case TrainingExerciseProgressionAction.IncreaseLoad:
-                return AtTheLimit(mode, raw, assistance);
+                return AtTheLimit(mode, raw, assistance, bottom);
             case TrainingExerciseProgressionAction.ReduceLoad:
                 // The load of a failed exposure is not one to lower here: the person reviews it.
                 return Recommendation(TrainingExerciseProgressionAction.HoldAndReview,
@@ -104,25 +104,19 @@ public static class TrainingExerciseProgressionEngine
 
     /// <summary>The top of the range was confirmed: the next step depends on what the weight means.</summary>
     private static TrainingExerciseProgressionRecommendation AtTheLimit(
-        TrainingLoadMode mode, TrainingExerciseProgressionRecommendation raw, decimal? assistance)
+        TrainingLoadMode mode, TrainingExerciseProgressionRecommendation raw, decimal? assistance, IReadOnlyList<int> bottom)
     {
         const string confirmed = "Dos exposiciones consecutivas cumplen el rango y el RIR.";
-        var back = raw.SuggestedRepetitionsBySet;
+        var back = raw.SuggestedRepetitionsBySet ?? bottom;
+        // Which weights can be added, or which levels of help the machine has, is not known: none is named.
         if (mode == TrainingLoadMode.BodyweightLoadable)
-        {
-            var start = TrainingLoadEstimator.DefaultLoadIncrementKg;
             return new(TrainingExerciseProgressionAction.IncreaseLoad,
-                $"{confirmed} Añade lastre: empieza con {start:0.##} kg y vuelve al extremo inferior del rango de repeticiones.",
-                start, start, back, null);
-        }
+                $"{confirmed} Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.",
+                null, null, back, null);
         if (mode == TrainingLoadMode.Assisted && assistance is > 0)
-        {
-            var next = Math.Max(0m, assistance.Value - TrainingLoadEstimator.DefaultLoadIncrementKg);
-            if (next > 0)
-                return new(TrainingExerciseProgressionAction.ReduceLoad,
-                    $"{confirmed} Reduce la ayuda a unos {next:0.##} kg y vuelve al extremo inferior del rango de repeticiones.",
-                    next, assistance.Value - next, back, null);
-        }
+            return new(TrainingExerciseProgressionAction.ReduceLoad,
+                $"{confirmed} Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.",
+                null, null, back, null);
         return new(TrainingExerciseProgressionAction.AdvanceVariation,
             $"{confirmed} Pasa a una variante más difícil o a un ejercicio con carga.", null, null, null, null);
     }
@@ -244,7 +238,7 @@ public static class TrainingExerciseProgressionEngine
         if (prescription.SmallestLoadIncrementKg is not > 0)
             return new(
                 TrainingExerciseProgressionAction.IncreaseLoad,
-                $"{confirmed} Sube solo el menor incremento disponible del material, sin superar el {maximumIncreasePercent:0.##} % de la carga actual; registra el nuevo peso para calibrar futuras recomendaciones.",
+                $"{confirmed} Sube solo el menor incremento disponible del material, sin superar el {maximumIncreasePercent:0.##} % de la carga actual; registra el nuevo peso para calibrar futuras recomendaciones. Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.",
                 null, null, Enumerable.Repeat(prescription.MinRepetitions, prescription.PlannedWorkingSets).ToArray(),
                 maximumIncreasePercent);
 
@@ -402,7 +396,12 @@ public static class TrainingExerciseProgressionEngine
         }
 
         var current = load!.Value;
-        var increment = prescription.SmallestLoadIncrementKg ?? TrainingLoadEstimator.DefaultLoadIncrementKg;
+        var failed = $"En las dos últimas exposiciones con {current:0.##} kg no se completó el trabajo prescrito (series o mínimo de repeticiones). ";
+        if (prescription.SmallestLoadIncrementKg is not { } increment)
+            return new(
+                TrainingExerciseProgressionAction.ReduceLoad,
+                failed + "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior. Revísalo si hay dolor o fatiga.",
+                null, null, Enumerable.Repeat(prescription.MinRepetitions, prescription.PlannedWorkingSets).ToArray(), null);
         var lastCompleted = recent[^1].WorkingSets.Where(set => set.Completed).ToArray();
         var suggested = TrainingLoadEstimator.Suggest(
             lastCompleted, prescription.MinRepetitions, prescription.MaxRepetitions, prescription.TargetRir, increment)?.LoadKg;
@@ -412,7 +411,7 @@ public static class TrainingExerciseProgressionEngine
             suggested = Math.Max(increment, current - increment);
         return new(
             TrainingExerciseProgressionAction.ReduceLoad,
-            $"En las dos últimas exposiciones con {current:0.##} kg no se completó el trabajo prescrito (series o mínimo de repeticiones). " +
+            failed +
             $"Es probable que la carga fuera demasiado alta: reduce a unos {suggested:0.##} kg en la próxima sesión y vuelve a progresar desde ahí. Revísalo si hay dolor o fatiga.",
             suggested, current - suggested, Enumerable.Repeat(prescription.MinRepetitions, prescription.PlannedWorkingSets).ToArray(), null);
     }

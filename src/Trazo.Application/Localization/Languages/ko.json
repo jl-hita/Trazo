@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "TRAZO의 제안: {0}kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "{0}에 {1}kg을 저장했습니다(이전: {2}kg).",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "{0}에 {1}kg을 저장했습니다(이전에는 설정된 중량 없음).",
- "Un ejercicio que ya no está en el catálogo": "카탈로그에 더 이상 없는 운동"
+ "Un ejercicio que ya no está en el catálogo": "카탈로그에 더 이상 없는 운동",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "다음 무게의 증가 폭이 크면 무게를 유지하고 반복 횟수를 계속 늘리세요.",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "무게가 너무 무거웠을 가능성이 큽니다. 다음 운동에서는 가지고 있는 바로 아래 무게를 사용하세요.",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "추가 중량을 더하세요. 가지고 있는 가장 작은 것부터 시작하고 반복 범위의 하한으로 돌아가세요.",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "보조를 사용할 수 있는 다음 단계로 줄이고 반복 범위의 하한으로 돌아가세요.",
+ "Misma carga que la última vez.": "지난번과 같은 무게입니다."
 }

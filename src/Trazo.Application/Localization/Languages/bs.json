@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "TRAZO je predložio {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Sačuvao si {1} kg za {0} (prije: {2} kg).",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "Sačuvao si {1} kg za {0} (prije nije bilo zadanog opterećenja).",
- "Un ejercicio que ya no está en el catálogo": "Vježba koje više nema u katalogu"
+ "Un ejercicio que ya no está en el catálogo": "Vježba koje više nema u katalogu",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "Ako je sljedeća težina veći skok, zadrži opterećenje i nastavi dodavati ponavljanja.",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "Opterećenje je vjerovatno bilo preveliko: na sljedećem treningu koristi prvu lakšu težinu koju imaš.",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "Dodaj dodatno opterećenje: počni s najmanjim koje imaš i vrati se na donju granicu raspona ponavljanja.",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "Smanji pomoć na sljedeći dostupni nivo i vrati se na donju granicu raspona ponavljanja.",
+ "Misma carga que la última vez.": "Isto opterećenje kao prošli put."
 }

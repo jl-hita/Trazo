@@ -27,7 +27,9 @@ public sealed record ExerciseExposureRecord(
     /// <summary>The user answered that the exercise gave a strong discomfort: no automatic increase follows from it.</summary>
     bool StrongDiscomfort = false,
     /// <summary>Done with a pain since confirmed as gone: no signal any more, and no basis for an increase either.</summary>
-    bool ClosedPain = false);
+    bool ClosedPain = false,
+    /// <summary>The loads that can really be put on it (see <see cref="LoadAvailability"/>); null when not known.</summary>
+    LoadAvailability? Availability = null);
 
 public sealed record SessionRecord(
     DateTimeOffset At, WorkoutOutcome Outcome, string Reason, string Recovery, bool Pain, decimal? Rpe, decimal? CompletionRatio);
@@ -46,7 +48,12 @@ public sealed record AdaptationInput(
 
 /// <summary>The engine's reading of one exercise after a session. <see cref="NextLoadKg"/> is what the next session should show.</summary>
 public sealed record ExerciseAdvice(
-    string ExerciseId, string Action, string Explanation, decimal? NextLoadKg, IReadOnlyList<int>? SuggestedRepetitions);
+    string ExerciseId, string Action, string Explanation, decimal? NextLoadKg, IReadOnlyList<int>? SuggestedRepetitions,
+    /// <summary>
+    /// Set when the load should change but no available one is known (see <see cref="TrainingLoadGuidance"/>). With
+    /// <see cref="TrainingLoadGuidance.NextAvailable"/>, <see cref="NextLoadKg"/> is only the load last used, as a reference.
+    /// </summary>
+    string? LoadGuidance = null);
 
 /// <summary>A change the engine decided to make by itself to the upcoming sessions.</summary>
 public sealed record AutoAction(TrainingAutoAdaptationKind Kind, IReadOnlyList<string> ExerciseIds, string Explanation);
@@ -211,7 +218,7 @@ public static class AdaptationPlanner
         ArgumentNullException.ThrowIfNull(history);
         if (history.Count == 0) return null;
         var advice = AdviseExercise(history, holdActive: false, painPending: false);
-        return advice.NextLoadKg is > 0 && advice.Action is nameof(TrainingExerciseProgressionAction.IncreaseLoad)
+        return advice.LoadGuidance is null && advice.NextLoadKg is > 0 && advice.Action is nameof(TrainingExerciseProgressionAction.IncreaseLoad)
             or nameof(TrainingExerciseProgressionAction.ReduceLoad) ? advice : null;
     }
 
@@ -261,17 +268,20 @@ public static class AdaptationPlanner
         history = StaleHistory.SinceLastBreak(history, e => e.At);
         var latest = history[^1];
         var lastLoad = WorkingLoad(latest);
-        var increment = TrainingLoadEstimator.IncrementFor(lastLoad ?? TrainingLoadEstimator.LightLoadThresholdKg);
+        // The only source of a step: loads known to be available. Without them there is no number to go to.
+        var available = latest.Availability ?? LoadAvailability.Unknown;
+        // With assistance a heavier number is less work: its levels are read in Available instead.
+        decimal? step = lastLoad is { } used && latest.LoadMode != TrainingLoadMode.Assisted ? available.NextAbove(used) - used : null;
         var prescription = new TrainingExerciseProgressionPrescription(
             latest.ExerciseId, latest.PlannedSets, latest.MinRepetitions, latest.MaxRepetitions, latest.TargetRir,
-            latest.Rule, lastLoad is null ? null : increment, LoadMode: latest.LoadMode);
+            latest.Rule, step, LoadMode: latest.LoadMode);
         // An exercise can come twice a week with different repetition ranges (a heavy day and a volume day): each range
         // progresses on its own exposures. Pain is read on all of them, whatever the range.
         var exposures = history.Where(e => e.MinRepetitions == latest.MinRepetitions && e.MaxRepetitions == latest.MaxRepetitions)
             .TakeLast(3).Select(ToExposure).ToArray();
         if (history.TakeLast(3).Any(HasPain)) exposures[^1] = exposures[^1] with { PainReported = true };
 
-        var raw = TrainingExerciseProgressionEngine.Evaluate(prescription, exposures);
+        var raw = Available(TrainingExerciseProgressionEngine.Evaluate(prescription, exposures), available, lastLoad, latest.LoadMode);
         var result = TrainingProgressionHold.Apply(raw, holdActive || history.TakeLast(IncreaseGuard.ExerciseWindow).Any(e => e.StrongDiscomfort));
         // Say WHY the increase was withheld: a pain report is a different reason from a routine progression pause.
         if (painPending && !ReferenceEquals(result, raw) && result.Action == TrainingExerciseProgressionAction.HoldAndReview)
@@ -291,11 +301,57 @@ public static class AdaptationPlanner
                 "La carga anotada es mucho mayor que la anterior: no se usa como referencia hasta que la repitas. Si fue un error, corrígela.",
                 before, null);
 
-        // The next session shows the suggested load; otherwise the load that was actually used, unless pain was reported.
-        decimal? next = result.SuggestedLoadKg ?? (painNow ? null : lastLoad);
+        var guidance = result.SuggestedLoadKg is not null ? null : GuidanceOf(result.Action, latest.LoadMode);
+        // The next session shows the suggested load; otherwise the load that was actually used, unless pain was reported. A load
+        // that was too heavy is not carried on.
+        decimal? next = guidance == TrainingLoadGuidance.LowerAvailable ? null : result.SuggestedLoadKg ?? (painNow ? null : lastLoad);
         // A bodyweight exercise has no load to carry over, and an added load of zero is no target.
         if (latest.LoadMode == TrainingLoadMode.Bodyweight || next is <= 0) next = null;
-        return new ExerciseAdvice(latest.ExerciseId, result.Action.ToString(), result.Explanation, next, result.SuggestedRepetitionsBySet);
+        return new ExerciseAdvice(latest.ExerciseId, result.Action.ToString(), result.Explanation, next, result.SuggestedRepetitionsBySet, guidance);
+    }
+
+    private static string? GuidanceOf(TrainingExerciseProgressionAction action, TrainingLoadMode mode) => (action, mode) switch
+    {
+        (TrainingExerciseProgressionAction.IncreaseLoad, _) => TrainingLoadGuidance.NextAvailable,
+        // With assistance, taking help away is the progression.
+        (TrainingExerciseProgressionAction.ReduceLoad, TrainingLoadMode.Assisted) => TrainingLoadGuidance.NextAvailable,
+        (TrainingExerciseProgressionAction.ReduceLoad, _) => TrainingLoadGuidance.LowerAvailable,
+        _ => null
+    };
+
+    /// <summary>A number the engine estimated is moved to a load that exists; one that cannot be is not given.</summary>
+    private static TrainingExerciseProgressionRecommendation Available(
+        TrainingExerciseProgressionRecommendation raw, LoadAvailability available, decimal? lastLoad, TrainingLoadMode mode)
+    {
+        if (mode == TrainingLoadMode.BodyweightLoadable && lastLoad is null or 0
+            && raw.Action == TrainingExerciseProgressionAction.IncreaseLoad)
+            return raw with { SuggestedLoadKg = available.Smallest };
+        if (lastLoad is not { } used || !available.Covers(used)) return raw;
+        if (mode == TrainingLoadMode.Assisted)
+        {
+            if (raw.Action != TrainingExerciseProgressionAction.ReduceLoad) return raw;
+            return available.NextBelow(used) is { } less
+                ? raw with { SuggestedLoadKg = less }
+                : raw with
+                {
+                    Action = TrainingExerciseProgressionAction.AdvanceVariation,
+                    Explanation = "Dos exposiciones consecutivas cumplen el rango y el RIR. Pasa a una variante más difícil o a un ejercicio con carga."
+                };
+        }
+        var real = raw.Action switch
+        {
+            TrainingExerciseProgressionAction.ReduceLoad =>
+                raw.SuggestedLoadKg is { } down && available.AtOrBelow(down) is { } under && under < used ? under : available.NextBelow(used),
+            TrainingExerciseProgressionAction.IncreaseLoad when raw.SuggestedLoadKg is { } up =>
+                available.AtOrBelow(up) is { } over && over > used ? over : available.NextAbove(used),
+            _ => raw.SuggestedLoadKg
+        };
+        if (real == raw.SuggestedLoadKg) return raw;
+        // The text names the load that was moved: it names the one that exists instead.
+        var explanation = raw.SuggestedLoadKg is { } named && real is { } there
+            ? raw.Explanation.Replace($" {named:0.##} kg en la próxima", $" {there:0.##} kg en la próxima", StringComparison.Ordinal)
+            : raw.Explanation;
+        return raw with { SuggestedLoadKg = real, Explanation = explanation };
     }
 
     /// <summary>A set-level pain signal: the pain flag or a set skipped because of pain.</summary>

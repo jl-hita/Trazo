@@ -719,5 +719,10 @@
  "TRAZO propuso {0} kg.": "TRAZO navrhlo {0} kg.",
  "Guardaste {1} kg en {0} (antes: {2} kg).": "Uložil si {1} kg pri cviku {0} (predtým: {2} kg).",
  "Guardaste {1} kg en {0} (antes no había carga fijada).": "Uložil si {1} kg pri cviku {0} (predtým záťaž nebola nastavená).",
- "Un ejercicio que ya no está en el catálogo": "Cvik, ktorý už v katalógu nie je"
+ "Un ejercicio que ya no está en el catálogo": "Cvik, ktorý už v katalógu nie je",
+ "Si el siguiente peso supone un salto mayor, mantén la carga y sigue sumando repeticiones.": "Ak je ďalšia váha väčší skok, nechaj záťaž a ďalej pridávaj opakovania.",
+ "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "Záťaž bola zrejme príliš vysoká: nabudúce použi najbližšiu ľahšiu váhu, ktorú máš.",
+ "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "Pridaj závažie: začni najmenším, ktoré máš, a vráť sa na dolnú hranicu rozsahu opakovaní.",
+ "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "Zníž dopomoc na ďalší dostupný stupeň a vráť sa na dolnú hranicu rozsahu opakovaní.",
+ "Misma carga que la última vez.": "Rovnaká záťaž ako minule."
 }

@@ -102,7 +102,12 @@ public sealed record LastSetView(int SetNumber, decimal? WeightKg, int? Repetiti
 /// </summary>
 public sealed record LastPerformanceView(DateOnly Date, IReadOnlyList<LastSetView> Sets, decimal? SuggestedLoadKg, string? SuggestionBasis, int? BasedOnSessions = null,
     /// <summary>Only what was done is given: the account has no recommendations for this plan, so the app proposes and prefills nothing.</summary>
-    bool AdviceWithheld = false);
+    bool AdviceWithheld = false,
+    /// <summary>
+    /// The load should change but which one there is is not known: "next_available" or "lower_available". Never comes with a
+    /// proposed number. Absent for apps that do not read it, which keep the load last used.
+    /// </summary>
+    string? LoadGuidance = null);
 
 public sealed record LoggedSetView(string ExerciseId, int SetNumber, decimal? WeightKg, int? Repetitions, decimal? Rir, bool Completed, string? SkippedReason, bool Pain, int Segment = 0);
 
