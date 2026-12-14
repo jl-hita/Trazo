@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Håll ländryggen mot dynan genom hela rörelsen.",
-   "Fötterna högre upp på plattan flyttar betoningen till säte och baksida lår.",
+   "Fötterna högre upp på plattan flyttar betoningen till sätet.",
    "Styr nedvägen; ta inte sats från bottenläget."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Spreta inte för mycket med armbågarna.",
-   "Spänn säte och mage genom hela rörelsen.",
+   "Spänn säte och mage genom hela rörelsen. Har du ett ställ, ta stången därifrån på lämplig höjd.",
    "Titta i golvet för att hålla nacken neutral."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Använd en dyna eller handduk på stången om den gör ont i armbågarna.",
-   "Håll magen spänd så att du inte tippar framåt."
+   "Håll magen spänd så att du inte tippar framåt. Har du ett ställ, ta stången därifrån på lämplig höjd."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Använd mindre vikt än stående: bålen får stabilisera.",
-   "Spänn säte och mage genom hela rörelsen."
+   "Spänn säte och mage genom hela rörelsen. Har du ett ställ, ta stången därifrån på lämplig höjd."
   ]
  },
  "sliding-leg-curl": {

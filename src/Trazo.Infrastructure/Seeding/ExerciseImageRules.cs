@@ -9,6 +9,12 @@ public static class ExerciseImageRules
     public const int MaximumSlot = 3;
 
     /// <summary>Detects the format from the file signature; the declared content type is never trusted.</summary>
+    /// <summary>
+    /// Only the accepted formats are shown to users. A row in any other one is a leftover of the generated schematic figures,
+    /// which were withdrawn for being anatomically wrong (docs/exercise-images.md); it stays stored and is not served.
+    /// </summary>
+    public const string ServedCondition = "content_type IN ('image/webp', 'image/png', 'image/jpeg')";
+
     public static bool TryDetectContentType(ReadOnlySpan<byte> data, out string contentType)
     {
         contentType = "";

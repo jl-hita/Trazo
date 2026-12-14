@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Hold lænden mod puden gennem hele bevægelsen.",
-   "Fødderne højere på pladen flytter vægten til baller og baglår.",
+   "Fødderne højere på pladen flytter vægten til ballerne.",
    "Styr nedturen; tag ikke fart fra bunden."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Spred ikke albuerne for meget ud til siderne.",
-   "Spænd baller og mave hele vejen.",
+   "Spænd baller og mave hele vejen. Har du et stativ, så tag stangen fra det i en passende højde.",
    "Se ned for at holde nakken neutral."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Brug en pude eller et håndklæde på stangen, hvis den generer albuerne.",
-   "Hold maven spændt, så du ikke tipper forover."
+   "Hold maven spændt, så du ikke tipper forover. Har du et stativ, så tag stangen fra det i en passende højde."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Brug mindre vægt end stående: kroppen skal stabilisere.",
-   "Spænd baller og mave hele vejen."
+   "Spænd baller og mave hele vejen. Har du et stativ, så tag stangen fra det i en passende højde."
   ]
  },
  "sliding-leg-curl": {

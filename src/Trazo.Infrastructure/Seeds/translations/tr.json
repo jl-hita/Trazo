@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Hareket boyunca beli pede yapışık tut.",
-   "Ayakları platformda yukarı koymak vurguyu kalça ve arka bacağa kaydırır.",
+   "Ayakları platformda yukarı koymak vurguyu kalçaya kaydırır.",
    "İnişi kontrol et; en alt noktadan sekme."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Dirsekleri yanlara fazla açma.",
-   "Hareket boyunca kalça ve karnı sık.",
+   "Hareket boyunca kalça ve karnı sık. Sehpan varsa barı uygun yükseklikten oradan al.",
    "Boynu nötr tutmak için yere bak."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Dirsekleri rahatsız ediyorsa bara ped veya havlu sar.",
-   "Öne eğilmemek için karnı sıkı tut."
+   "Öne eğilmemek için karnı sıkı tut. Sehpan varsa barı uygun yükseklikten oradan al."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Ayakta yaptığından daha az ağırlık kullan: gövde dengeleyici görevi görür.",
-   "Hareket boyunca kalça ve karnı sık."
+   "Hareket boyunca kalça ve karnı sık. Sehpan varsa barı uygun yükseklikten oradan al."
   ]
  },
  "sliding-leg-curl": {

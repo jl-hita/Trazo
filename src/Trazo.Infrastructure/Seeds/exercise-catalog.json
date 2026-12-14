@@ -4155,7 +4155,7 @@
     ],
     "tipsEs": [
       "Mantén la zona lumbar pegada al almohadillado durante todo el movimiento.",
-      "Colocar los pies más arriba en la plataforma desplaza el énfasis hacia glúteos e isquiotibiales.",
+      "Colocar los pies más arriba en la plataforma desplaza el énfasis hacia los glúteos.",
       "Controla la bajada; no te impulses desde el punto más bajo."
     ],
     "forceType": "push",
@@ -5433,7 +5433,7 @@
     ],
     "tipsEs": [
       "No abras los codos en exceso hacia los lados.",
-      "Aprieta los glúteos y el abdomen durante todo el movimiento.",
+      "Aprieta los glúteos y el abdomen durante todo el movimiento. Si tienes un soporte, toma la barra desde él a la altura adecuada.",
       "Mira al suelo para mantener el cuello neutro."
     ],
     "forceType": "push",
@@ -6540,7 +6540,7 @@
       "Mantén el torso erguido y las caderas extendidas.",
       "Baja el cuerpo hacia adelante lentamente resistiendo con los isquiotibiales.",
       "Amortigua la caída con las manos justo antes de tocar el suelo.",
-      "Empuja con las manos para volver y tírate hacia la posición inicial.",
+      "Empuja con las manos para volver a la posición inicial.",
       "Repite el número de repeticiones deseado."
     ],
     "tipsEs": [
@@ -10418,7 +10418,7 @@
     ],
     "tipsEs": [
       "Usa una almohadilla o toalla en la barra si te molesta en los codos.",
-      "Mantén el abdomen firme para no inclinarte hacia delante."
+      "Mantén el abdomen firme para no inclinarte hacia delante. Si tienes un soporte, toma la barra desde él a la altura adecuada."
     ],
     "forceType": "push",
     "mechanic": "compound",
@@ -10493,7 +10493,7 @@
     ],
     "tipsEs": [
       "Usa menos peso que de pie: el tronco hace de estabilizador.",
-      "Aprieta los glúteos y el abdomen durante todo el movimiento."
+      "Aprieta los glúteos y el abdomen durante todo el movimiento. Si tienes un soporte, toma la barra desde él a la altura adecuada."
     ],
     "forceType": "push",
     "mechanic": "compound",
@@ -10734,7 +10734,6 @@
       "Shoulder"
     ],
     "allowedTechniques": [
-      "DropSet",
       "MyoRepMatch",
       "MyoReps",
       "RestPause"

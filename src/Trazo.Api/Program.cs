@@ -449,7 +449,7 @@ app.MapGet("/api/v1/exercises/{id}/images", async (string id, TrazoDbContext db,
         var slots = new List<int>();
         var hasRepDbImages = false;
         await using var command = new NpgsqlCommand(
-            "SELECT slot, source FROM exercise_catalog_images WHERE exercise_id = @id ORDER BY slot", connection);
+            $"SELECT slot, source FROM exercise_catalog_images WHERE exercise_id = @id AND {ExerciseImageRules.ServedCondition} ORDER BY slot", connection);
         command.Parameters.AddWithValue("id", id);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken))
@@ -477,7 +477,7 @@ app.MapGet("/api/v1/exercises/{id}/images/{slot:int}", async (
     try
     {
         await using var command = new NpgsqlCommand(
-            "SELECT content_type, data, source FROM exercise_catalog_images WHERE exercise_id = @id AND slot = @slot", connection);
+            $"SELECT content_type, data, source FROM exercise_catalog_images WHERE exercise_id = @id AND slot = @slot AND {ExerciseImageRules.ServedCondition}", connection);
         command.Parameters.AddWithValue("id", id);
         command.Parameters.AddWithValue("slot", (short)slot);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
