@@ -1491,3 +1491,5 @@ built without pulling. It says so, says what equipment would add it, and never c
 - **Core** follows the general rule: added only when it is a priority.
 - **Bands.** A band row needs no anchor, so bands alone allow pulling. The band pulldown and straight-arm pulldown need a high,
   firm anchor, as their instructions say; without one they can be excluded and the row remains.
+A plan created before 0.41.0 keeps the days and sessions it was made with, including in the blocks generated later; the
+short week applies to new plans and to a change of training days.

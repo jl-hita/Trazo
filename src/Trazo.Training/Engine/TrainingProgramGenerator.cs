@@ -240,7 +240,9 @@ public static partial class TrainingProgramGenerator
                 (int)x.MinimumExperience <= (int)request.Experience && HasRequiredEquipment(x.RequiredEquipment, equipment)));
         if (cannotPull)
         {
-            unit = TrainingSessionRotation.WithoutPulling(unit);
+            unit = request.KeepsWeekWithoutPulling
+                ? unit with { Templates = TrainingSessionRotation.WithoutPullDays(unit.Templates) }
+                : TrainingSessionRotation.WithoutPulling(unit);
             selectionWarnings.Add(NoPullingWarning);
         }
         var (sessionPatterns, liftPriorities) = PlanSessionPatterns(unit.Templates, request, Compatible, Fitting);
@@ -1927,6 +1929,8 @@ public sealed record TrainingProgramGenerationRequest(
     bool RulesBeforeRoles = false,
     // Leaves out the accessory added for a muscle under its range (engine 0.38.0), to compare what another rule changes on its own.
     bool RulesBeforeWeeklyVolume = false,
+    // A plan created before engine 0.41.0: without anything to pull with it keeps the days and sessions it was made with.
+    bool KeepsWeekWithoutPulling = false,
     // The caller still has decisions to take with the planned rests and writes the hypertrophy ones itself (WrittenHypertrophyRest).
     bool CallerWritesRest = false,
     // Families of lift the person wants to get stronger at (see TrainingLiftPriorities). Null or empty: no specific work.

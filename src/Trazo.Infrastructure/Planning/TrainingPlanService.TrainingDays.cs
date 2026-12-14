@@ -45,7 +45,7 @@ public sealed partial class TrainingPlanService
         }
         if (days.Count is < 2 or > 6) return InvalidDays("days", "Selecciona entre 2 y 6 días de entrenamiento por semana.");
         days = days.OrderBy(d => ((int)d + 6) % 7).ToList(); // Monday first
-        // As when the plan was made: without anything to pull with, four days at most, built by the engine its own way.
+        // As when the plan was made: without anything to pull with, three days at most, built by the engine its own way.
         if (days.Count > TrainingSessionRotation.MaximumDaysWithoutPulling && ExperienceOf(plan) is { } level &&
             await NothingToPullWithAsync(plan.AvailableEquipment, level, ct))
         {

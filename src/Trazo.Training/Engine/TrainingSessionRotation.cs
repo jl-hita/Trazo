@@ -110,6 +110,24 @@ public static class TrainingSessionRotation
     /// </summary>
     public const int MaximumDaysWithoutPulling = 3;
 
+    private static readonly Version FirstEngineWithShortWeekWithoutPulling = new(0, 41, 0);
+
+    /// <summary>
+    /// Whether a plan was created before that limit. Such a plan keeps the days it was made with: its later blocks are not
+    /// shortened behind the person's back.
+    /// </summary>
+    public static bool PredatesShortWeekWithoutPulling(string? engineVersion) =>
+        Version.TryParse(engineVersion, out var version) && version < FirstEngineWithShortWeekWithoutPulling;
+
+    /// <summary>A pulling day of such a plan becomes another one, so no session is left empty.</summary>
+    internal static IReadOnlyList<SessionTemplate> WithoutPullDays(IReadOnlyList<SessionTemplate> templates) =>
+        templates.Select(template => template.Title switch
+        {
+            "Tracción" => templates.Count >= 5 ? Push : FullBodyA,
+            "Tracción B" => templates.Count >= 5 ? PushB : FullBodyB,
+            _ => template
+        }).ToArray();
+
     /// <summary>
     /// For someone who cannot pull. Whatever the split, its upper days would only push and its pulling days would be empty,
     /// so the week is full body, on at most <see cref="MaximumDaysWithoutPulling"/> of the days asked for.

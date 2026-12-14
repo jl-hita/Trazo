@@ -90,6 +90,7 @@ public static class MesocycleGenerator
             SelectionSeed: seed,
             RulesBeforeRoles: rulesBeforeRoles,
             RulesBeforeWeeklyVolume: rulesBeforeWeeklyVolume,
+            KeepsWeekWithoutPulling: profile.KeepsWeekWithoutPulling,
             CallerWritesRest: true,
             PriorityLifts: profile.PriorityLifts,
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,

@@ -40,6 +40,25 @@ public sealed class HomeEquipmentTests
                 TrainingProgramSplit.Automatic, true, 4, PlanSchedulingMode.Calendar, 0, priorities, TrainingReadiness.Regular, 0),
             seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), Catalog);
 
+    // A plan made before the three-day week keeps its six days in its later blocks: nothing is cut behind the person's back.
+    [Theory]
+    [InlineData("0.40.0", true)]
+    [InlineData("0.41.0", false)]
+    [InlineData("manual", false)]
+    public void AnOlderPlanWithoutPullingKeepsItsWeek(string engine, bool keeps)
+    {
+        Assert.Equal(keeps, TrainingSessionRotation.PredatesShortWeekWithoutPulling(engine));
+        var profile = new PlanProfile(TrainingGoal.Hypertrophy, TrainingExperience.Intermediate, new DateOnly(2026, 11, 16), 12,
+            Enum.GetValues<DayOfWeek>().Where(d => d != DayOfWeek.Sunday).ToList(),
+            60, ["none"], [], [], TrainingProgramSplit.PushPullLegs, true, 4) { KeepsWeekWithoutPulling = keeps };
+        var generation = MesocycleGenerator.Generate(profile, 7, new MesocycleSlot(2, 1, "accumulation", 5, 4), Catalog);
+
+        Assert.True(generation.Succeeded, string.Join(" ", generation.Errors));
+        var week = generation.Sessions.Where(s => s.WeekNumber == 5).ToList();
+        Assert.Equal(keeps ? 6 : 3, week.Count);
+        Assert.All(week, s => Assert.NotEqual("[]", s.PrescriptionJson));
+    }
+
     public static TheoryData<string> Names => new(Materials.Select(m => m.Name));
 
     [Theory]

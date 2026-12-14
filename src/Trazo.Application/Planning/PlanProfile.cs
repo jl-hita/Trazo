@@ -58,6 +58,9 @@ public sealed record PlanProfile(
     /// <summary>The families of lift the person wants to get stronger at (<see cref="TrainingLiftPriorities"/>). Empty when none was declared.</summary>
     IReadOnlyList<TrainingMovementPattern>? PriorityLifts = null)
 {
+    /// <summary>Set for a stored plan made before the short week without pulling; false for a plan being created.</summary>
+    public bool KeepsWeekWithoutPulling { get; init; }
+
     /// <summary>The shortest session this profile may be generated with.</summary>
     public int MinimumSessionMinutes => Strategy?.MinimumSessionMinutes ?? PlanProfileParser.MinimumSessionMinutes;
 

@@ -708,7 +708,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     }
 
     /// <summary>
-    /// A new plan of someone with nothing to pull with holds at most four days: more would only repeat the same few exercises.
+    /// A new plan of someone with nothing to pull with holds at most three days: more would only repeat the same few exercises.
     /// The split is left to the engine, which builds such a week its own way.
     /// </summary>
     private async Task<PlanProfile> WithinWhatCanBeTrainedAsync(PlanProfile profile, CancellationToken ct)
@@ -3454,7 +3454,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         plan.ExcludedExerciseIds, plan.Limitations, Enum.Parse<TrainingProgramSplit>(plan.Split), plan.IncludeDeloadPhases,
         plan.DeloadEveryTrainingWeeks, plan.SchedulingMode, plan.SessionsPerPeriod, DecodePriorities(plan.MusclePriorities),
         Enum.Parse<TrainingReadiness>(plan.Readiness), plan.PreparationWeeks, ProgramStrategy.FromJson(plan.GenerationStrategyJson), plan.LongBreak,
-        plan.PriorityLifts.Select(Enum.Parse<TrainingMovementPattern>).ToArray());
+        plan.PriorityLifts.Select(Enum.Parse<TrainingMovementPattern>).ToArray())
+    {
+        // Its sessions per week were chosen then: a later block does not cut them.
+        KeepsWeekWithoutPulling = TrainingSessionRotation.PredatesShortWeekWithoutPulling(plan.EngineVersion)
+    };
 
     /// <summary>"Muscle:Priority" entries for the plan row; Grow is the default and is never stored.</summary>
     private static string[] EncodePriorities(IReadOnlyDictionary<TrainingMuscleGroup, TrainingMusclePriority>? priorities) =>
