@@ -22,4 +22,9 @@ public sealed class PlanNoticesTests
         }
         Assert.Null(TrainingPlanNotices.Text("something-newer"));
     }
+
+    // The Serbian of the API, like that of the app and of the exercise texts, is written in the Latin alphabet.
+    [Fact]
+    public void SerbianIsWrittenInOneAlphabet() =>
+        Assert.DoesNotContain(ServerTranslations.For(AppLanguage.Sr).Values, v => v.Any(c => c is >= '\u0400' and <= '\u04FF'));
 }
