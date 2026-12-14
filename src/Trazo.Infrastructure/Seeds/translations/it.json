@@ -2295,5 +2295,33 @@
    "Meno peso che in piedi: il tronco stabilizza.",
    "Contrai glutei e addome."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Leg curl scivolato",
+  "description": "Un leg curl senza attrezzi su un pavimento liscio, facendo scivolare i talloni su asciugamani con il bacino sollevato.",
+  "instructions": [
+   "Sdraiati sulla schiena su un pavimento liscio, ginocchia piegate, ogni tallone su un asciugamano.",
+   "Solleva il bacino fino ad allineare spalle, bacino e ginocchia.",
+   "Col bacino alto, allontana i talloni scivolando fin dove riesci a controllare.",
+   "Piega le ginocchia per riportare i talloni."
+  ],
+  "tips": [
+   "Se il ritorno è troppo duro, fai solo l'andata e riposizionati col bacino a terra.",
+   "Non lasciar cadere il bacino."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Pulldown a braccia tese con elastico",
+  "description": "Un esercizio di isolamento per i dorsali con un elastico ancorato in alto e le braccia tese.",
+  "instructions": [
+   "Ancora l'elastico sopra la testa e controlla che l'ancoraggio tenga.",
+   "Mettiti di fronte, braccia quasi tese avanti all'altezza delle spalle, elastico già in tensione.",
+   "Porta le mani in basso ad arco fino alle cosce.",
+   "Torna lentamente alla partenza."
+  ],
+  "tips": [
+   "Tieni i gomiti quasi tesi per tutto il movimento.",
+   "Allontanati dall'ancoraggio per renderlo più duro."
+  ]
  }
 }

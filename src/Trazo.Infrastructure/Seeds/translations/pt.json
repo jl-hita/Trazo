@@ -2295,5 +2295,33 @@
    "Use menos peso que em pé: o tronco é o estabilizador.",
    "Contraia glúteos e abdômen durante todo o movimento."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Flexão de pernas deslizante",
+  "description": "Um leg curl sem material num chão liso, deslizando os calcanhares sobre toalhas com a anca elevada.",
+  "instructions": [
+   "Deita-te de costas num chão liso, joelhos dobrados e cada calcanhar sobre uma toalha.",
+   "Eleva a anca até alinhar ombros, anca e joelhos.",
+   "Com a anca em cima, afasta os calcanhares a deslizar até onde consigas controlar.",
+   "Dobra os joelhos para trazer os calcanhares de volta."
+  ],
+  "tips": [
+   "Se a volta for demasiado dura, faz só a ida e reposiciona-te com a anca no chão.",
+   "Não deixes cair a anca."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Puxada de braços retos com elástico",
+  "description": "Um exercício de isolamento para os dorsais com um elástico preso no alto e os braços retos.",
+  "instructions": [
+   "Prende o elástico acima da cabeça e confirma que a fixação aguenta.",
+   "Fica de frente, braços quase retos à frente à altura dos ombros e o elástico já tenso.",
+   "Leva as mãos para baixo num arco até às coxas.",
+   "Volta devagar ao início."
+  ],
+  "tips": [
+   "Mantém os cotovelos quase retos o tempo todo.",
+   "Afasta-te da fixação para ficar mais difícil."
+  ]
  }
 }

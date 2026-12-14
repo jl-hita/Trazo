@@ -1455,3 +1455,24 @@ remove the work they promise. They can still be shown a few minutes longer than 
 
 Rest figures: Singer et al. 2024 find a small hypertrophy advantage for resting more than 60 s and no appreciable one past 90 s;
 for strength, rests of two minutes or more are kept (Grgic et al. 2018). The order of the steps is a product decision.
+
+## Home equipment (engine 0.39.0)
+
+Plans for people without a full gym, checked by `HomeEquipmentTests` for each combination of dumbbells, bench, barbell, rack,
+pull-up bar and bands. A generated plan only asks for what was ticked.
+
+- **Knee flexion.** A curl sliding the heels on towels needs no equipment. It is intermediate and low in priority, so a gym never
+  picks it over a machine. Where it is added it takes the slot a leg curl takes in a gym, which can displace other accessory
+  work. A dumbbell curl with the weight between the feet was not added: hard to load, easy to drop.
+- **The loaded hinge stays.** A curl done with no equipment does not count as
+  the hamstring accessory that lets the hinge be a deadlift: with a barbell the Romanian deadlift keeps its place. A curl done with
+  no equipment is left out of dense programs and of sessions of 35 minutes or less, where it would take sets from the compound
+  lifts.
+- **Band straight-arm pulldown.** Used only when the lats are emphasised. Otherwise rows and pulldowns already train them and it
+  would displace work nothing else covers.
+- **A pull-up bar and nothing else.** The row is replaced by a vertical pull, as a vertical pull already was by a row, and the plan
+  says so.
+
+Limits that stay: without any equipment there is nothing to pull against, and a beginner with a barbell and no rack has no row for
+their level; no plan is generated and the message says what to add. With only barbells or a bar there is no lateral raise, and
+without bands or a cable nothing isolates the lats. A pullover is not counted as lat work: the evidence is not enough.

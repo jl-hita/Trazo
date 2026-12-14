@@ -2295,5 +2295,33 @@
    "Ayakta yaptığından daha az ağırlık kullan: gövde dengeleyici görevi görür.",
    "Hareket boyunca kalça ve karnı sık."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Kaydırmalı bacak curl",
+  "description": "Kaygan zeminde ekipmansız arka bacak curl'ü: kalça yukarıdayken topuklar havlu üzerinde kayar.",
+  "instructions": [
+   "Kaygan zeminde sırtüstü yat, dizler bükülü ve her topuk bir havlunun üzerinde.",
+   "Omuz, kalça ve diz aynı hizaya gelene kadar kalçanı kaldır.",
+   "Kalça yukarıdayken topuklarını kontrol edebildiğin kadar uzağa kaydır.",
+   "Dizlerini bükerek topukları geri çek."
+  ],
+  "tips": [
+   "Dönüş çok zorsa yalnızca gidişi yap ve kalçanı yere koyup yeniden başla.",
+   "Kalçanın düşmesine izin verme."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Lastikle düz kol çekiş",
+  "description": "Yükseğe sabitlenmiş lastik ve düz kollarla sırt kanat kasları için izolasyon hareketi.",
+  "instructions": [
+   "Lastiği baş hizasının üstüne sabitle ve bağlantının sağlam olduğunu kontrol et.",
+   "Yüzünü ona dön; kollar omuz hizasında önde, neredeyse düz ve lastik gergin olsun.",
+   "Ellerini yay çizerek uyluklarına indir.",
+   "Yavaşça başlangıca dön."
+  ],
+  "tips": [
+   "Hareket boyunca dirseklerini neredeyse düz tut.",
+   "Zorlaştırmak için bağlantıdan uzaklaş."
+  ]
  }
 }

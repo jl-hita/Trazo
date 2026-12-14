@@ -2295,5 +2295,33 @@
    "Użyj mniejszego ciężaru niż na stojąco: tułów pełni rolę stabilizatora.",
    "Napnij pośladki i brzuch przez cały ruch."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Uginanie nóg ze ślizgiem",
+  "description": "Uginanie nóg bez sprzętu na gładkiej podłodze: pięty ślizgają się po ręcznikach przy uniesionych biodrach.",
+  "instructions": [
+   "Połóż się na plecach na gładkiej podłodze, kolana ugięte, każda pięta na ręczniku.",
+   "Unieś biodra, aż barki, biodra i kolana znajdą się w jednej linii.",
+   "Z uniesionymi biodrami odsuwaj pięty tak daleko, jak kontrolujesz ruch.",
+   "Ugnij kolana, przyciągając pięty z powrotem."
+  ],
+  "tips": [
+   "Jeśli powrót jest zbyt trudny, rób tylko wyprost i zaczynaj od nowa z biodrami na podłodze.",
+   "Nie pozwól opaść biodrom."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Ściąganie prostymi ramionami z gumą",
+  "description": "Ćwiczenie izolowane na najszersze grzbietu z gumą zaczepioną wysoko i prostymi ramionami.",
+  "instructions": [
+   "Zaczep gumę powyżej głowy i sprawdź, czy mocowanie trzyma.",
+   "Stań przodem, ramiona prawie proste przed sobą na wysokości barków, guma już napięta.",
+   "Prowadź dłonie łukiem w dół do ud.",
+   "Wróć powoli do pozycji wyjściowej."
+  ],
+  "tips": [
+   "Przez cały ruch trzymaj łokcie prawie proste.",
+   "Odsuń się od mocowania, aby utrudnić."
+  ]
  }
 }

@@ -2295,5 +2295,33 @@
    "Nimm weniger Gewicht als im Stehen: Der Rumpf stabilisiert.",
    "Spanne Gesäß und Bauch während der ganzen Bewegung an."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Gleitendes Beinbeugen",
+  "description": "Ein Beinbeuger-Curl ohne Geräte auf glattem Boden: Die Fersen gleiten auf Handtüchern bei angehobener Hüfte.",
+  "instructions": [
+   "Leg dich auf glattem Boden auf den Rücken, Knie gebeugt, jede Ferse auf einem Handtuch.",
+   "Heb die Hüfte, bis Schultern, Hüfte und Knie eine Linie bilden.",
+   "Lass die Fersen bei gehobener Hüfte so weit weggleiten, wie du es kontrollieren kannst.",
+   "Beuge die Knie und zieh die Fersen zurück."
+  ],
+  "tips": [
+   "Ist der Rückweg zu schwer, mach nur den Hinweg und setz mit der Hüfte am Boden neu an.",
+   "Lass die Hüfte nicht absinken."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Latziehen mit gestreckten Armen am Band",
+  "description": "Eine Isolationsübung für den Latissimus mit hoch verankertem Band und gestreckten Armen.",
+  "instructions": [
+   "Befestige das Band über Kopfhöhe und prüfe, ob die Verankerung hält.",
+   "Stell dich davor, Arme fast gestreckt auf Schulterhöhe nach vorn, das Band schon gespannt.",
+   "Führe die Hände im Bogen zu den Oberschenkeln.",
+   "Kehre langsam in die Ausgangsposition zurück."
+  ],
+  "tips": [
+   "Halte die Ellbogen durchgehend fast gestreckt.",
+   "Geh weiter von der Verankerung weg, um es schwerer zu machen."
+  ]
  }
 }

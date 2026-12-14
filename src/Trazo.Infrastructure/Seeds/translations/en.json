@@ -2295,5 +2295,33 @@
    "Use a pad or towel on the bar if it bothers your elbows.",
    "Keep your abs tight so you don't tip forward."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Sliding Leg Curl",
+  "description": "A bodyweight leg curl on a smooth floor, sliding your heels on towels with your hips raised.",
+  "instructions": [
+   "Lie on your back on a smooth floor with your knees bent and each heel on a towel.",
+   "Raise your hips until your shoulders, hips and knees are in line.",
+   "With your hips up, slide your heels away as far as you can control.",
+   "Bend your knees to pull your heels back in."
+  ],
+  "tips": [
+   "If the way back is too hard, only do the way out and reset with your hips on the floor.",
+   "Don't let your hips drop."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Band Straight-Arm Pulldown",
+  "description": "An isolation exercise for the lats with a band anchored high and your arms straight.",
+  "instructions": [
+   "Anchor the band above head height and check that the anchor holds.",
+   "Face it with your arms forward at shoulder height, almost straight and the band already tight.",
+   "Pull your hands down in an arc to your thighs.",
+   "Return slowly to the start."
+  ],
+  "tips": [
+   "Keep your elbows almost straight throughout.",
+   "Step further from the anchor to make it harder."
+  ]
  }
 }

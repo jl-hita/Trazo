@@ -2295,5 +2295,33 @@
    "Použi menšiu váhu než v stoji: stabilizuje stred tela.",
    "Zadok a brucho drž spevnené počas celého pohybu."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Kĺzavé zakopávanie",
+  "description": "Zakopávanie bez výbavy na hladkej podlahe: päty kĺžu po uterákoch so zdvihnutou panvou.",
+  "instructions": [
+   "Ľahni si na chrbát na hladkú podlahu, kolená pokrčené, každá päta na uteráku.",
+   "Zdvihni panvu, až budú ramená, boky a kolená v jednej línii.",
+   "S panvou hore odsúvaj päty tak ďaleko, ako pohyb udržíš pod kontrolou.",
+   "Pokrč kolená a pritiahni päty späť."
+  ],
+  "tips": [
+   "Ak je cesta späť príliš ťažká, rob len cestu tam a začni znova s panvou na zemi.",
+   "Nenechaj panvu klesnúť."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Sťahovanie vystretými pažami s gumou",
+  "description": "Izolovaný cvik na najširší sval chrbta s gumou ukotvenou hore a vystretými pažami.",
+  "instructions": [
+   "Ukotvi gumu nad hlavou a skontroluj, či úchyt drží.",
+   "Postav sa čelom, paže takmer vystreté pred sebou vo výške ramien, guma už napnutá.",
+   "Veď ruky oblúkom dole k stehnám.",
+   "Pomaly sa vráť do východiskovej polohy."
+  ],
+  "tips": [
+   "Lakte drž po celý čas takmer vystreté.",
+   "Odstúp ďalej od úchytu, aby to bolo ťažšie."
+  ]
  }
 }

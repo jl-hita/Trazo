@@ -2295,5 +2295,33 @@
    "Uzmi manju težinu nego stojeći: trup mora stabilizirati.",
    "Stražnjicu i trbuh drži stegnutima cijelim pokretom."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Klizni pregib nogu",
+  "description": "Pregib nogu bez opreme na glatkom podu: pete klize po ručnicima uz podignute kukove.",
+  "instructions": [
+   "Lezi na leđa na glatkom podu, koljena savijena, svaka peta na ručniku.",
+   "Podigni kukove dok ramena, kukovi i koljena ne budu u liniji.",
+   "S podignutim kukovima odmiči pete koliko možeš kontrolirati.",
+   "Savij koljena i povuci pete natrag."
+  ],
+  "tips": [
+   "Ako je povratak pretežak, radi samo odlazak i kreni ispočetka s kukovima na podu.",
+   "Ne daj kukovima da padnu."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Potezanje ravnim rukama s gumom",
+  "description": "Izolacijska vježba za široki leđni mišić s gumom učvršćenom visoko i ravnim rukama.",
+  "instructions": [
+   "Učvrsti gumu iznad glave i provjeri drži li uporište.",
+   "Stani licem prema njoj, ruke gotovo ravne ispred u visini ramena, guma već zategnuta.",
+   "Vodi šake u luku prema bedrima.",
+   "Polako se vrati na početak."
+  ],
+  "tips": [
+   "Laktove drži gotovo ravne cijelo vrijeme.",
+   "Odmakni se od uporišta da bude teže."
+  ]
  }
 }

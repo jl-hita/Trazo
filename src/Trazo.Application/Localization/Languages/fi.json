@@ -724,5 +724,6 @@
  "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "Kuorma oli luultavasti liian raskas: käytä ensi kerralla seuraavaksi kevyempää painoa, joka sinulla on.",
  "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "Lisää lisäpainoa: aloita pienimmästä, joka sinulla on, ja palaa toistoalueen alarajalle.",
  "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "Vähennä avustusta seuraavalle käytettävissä olevalle tasolle ja palaa toistoalueen alarajalle.",
- "Misma carga que la última vez.": "Sama kuorma kuin viime kerralla."
+ "Misma carga que la última vez.": "Sama kuorma kuin viime kerralla.",
+ "Con el material marcado no hay ningún ejercicio de tirón: añade bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte.": "Valituilla välineillä ei voi tehdä yhtään vetoliikettä: lisää vastuskuminauhat, käsipainot, leuanvetotanko tai levytanko telineellä."
 }

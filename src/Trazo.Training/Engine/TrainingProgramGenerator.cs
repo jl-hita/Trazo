@@ -26,7 +26,7 @@ public static partial class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.38.0";
+    public const string EngineVersion = "0.39.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -94,6 +94,9 @@ public static partial class TrainingProgramGenerator
         bool HasHamstringAccessory() => catalog.Any(x => x.MovementPattern == TrainingMovementPattern.Accessory
             && x.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings) && (x.IsReviewed || x.IsOwnedByCurrentProfessional)
             && IsAccessoryGoalCompatible(x, request.Goal) && (int)x.MinimumExperience <= (int)request.Experience
+            // A curl done with nothing at all is hard to load: it adds knee flexion but does not stand in for the
+            // hamstring work of the loaded hinge.
+            && x.RequiredEquipment.Count > 0
             && (equipment.Count == 0 || HasRequiredEquipment(x.RequiredEquipment, equipment)) && !excluded.Contains(x.ExerciseId));
         // What a pattern can be trained with: what the profile can do, preferably marked for its goal, best first. The lift a
         // person declared is looked for here, before the preferences that shape the ordinary slots (see Compatible).
@@ -122,6 +125,9 @@ public static partial class TrainingProgramGenerator
                 .ThenBy(x => x.ExerciseId, StringComparer.Ordinal)
                 .ToArray();
         }
+        bool LacksOnlyTheMaterial(TrainingMovementPattern pattern) => equipment.Count > 0 && catalog.Any(x =>
+            (x.IsReviewed || x.IsOwnedByCurrentProfessional) && x.MovementPattern == pattern &&
+            (int)x.MinimumExperience <= (int)request.Experience && !excluded.Contains(x.ExerciseId));
         TrainingExerciseCandidate[] Compatible(TrainingMovementPattern pattern)
         {
             if (compatibleByPattern.TryGetValue(pattern, out var cached)) return cached;
@@ -194,14 +200,20 @@ public static partial class TrainingProgramGenerator
                 // The same idea for the two patterns a limitation or a small home gym can leave empty: overhead
                 // pressing (shoulder) and single-leg work (knee). The session keeps its sibling pattern when it
                 // has one (horizontal press, hinge) and receives it as a substitute when it does not. The
-                // omission is reported in the plan's warnings; squat, hinge, horizontal press and row are never
-                // dropped, so a profile without them still fails with the explanation below.
+                // omission is reported in the plan's warnings. When it is the material that rules out every row, a
+                // vertical pull takes its place if there is one (a pull-up bar and nothing else). Squat, hinge,
+                // horizontal press and pulling altogether are never dropped: without them it fails, explained below.
                 if (compatibleCandidates.Length == 0 &&
-                    pattern is TrainingMovementPattern.VerticalPush or TrainingMovementPattern.SingleLeg)
+                    (pattern is TrainingMovementPattern.VerticalPush or TrainingMovementPattern.SingleLeg ||
+                        (pattern == TrainingMovementPattern.HorizontalPull && LacksOnlyTheMaterial(pattern) &&
+                            Compatible(TrainingMovementPattern.VerticalPull).Length > 0)))
                 {
-                    var sibling = pattern == TrainingMovementPattern.VerticalPush
-                        ? TrainingMovementPattern.HorizontalPush
-                        : TrainingMovementPattern.Hinge;
+                    var sibling = pattern switch
+                    {
+                        TrainingMovementPattern.VerticalPush => TrainingMovementPattern.HorizontalPush,
+                        TrainingMovementPattern.HorizontalPull => TrainingMovementPattern.VerticalPull,
+                        _ => TrainingMovementPattern.Hinge
+                    };
                     var substitutes = Compatible(sibling);
                     if (requiredPatterns.Contains(sibling) || substitutes.Length == 0)
                     {
@@ -973,7 +985,12 @@ public static partial class TrainingProgramGenerator
         var matchingEquipment = matchingExperience.Where(x => equipment.Count == 0 || HasRequiredEquipment(x.RequiredEquipment, equipment)).ToArray();
         var matchingExclusions = matchingEquipment.Where(x => !excluded.Contains(x.ExerciseId)).ToArray();
 
-        return $"No hay ejercicios compatibles para el patrón '{pattern}'. " +
+        // The one gap a person can fix by buying or ticking something: there is no pulling with the body alone.
+        var hint = pattern == TrainingMovementPattern.HorizontalPull && matchingExperience.Length > 0 && matchingEquipment.Length == 0
+            ? "Con el material marcado no hay ningún ejercicio de tirón: añade bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte. "
+            : "";
+
+        return $"No hay ejercicios compatibles para el patrón '{pattern}'. " + hint +
             $"Candidatos: catálogo={catalog.Count}, revisados/propios={reviewed.Length}, patrón={matchingPattern.Length}, " +
             $"objetivo={matchingGoal.Length}, experiencia={matchingExperience.Length}, material={matchingEquipment.Length}, " +
             $"tras exclusiones={matchingExclusions.Length}. " +
@@ -1108,6 +1125,10 @@ public static partial class TrainingProgramGenerator
     /// within that pool the engine chooses the muscles with the largest remaining weekly deficit. This stage must not be used
     /// to compensate for a missing required compound pattern: those failures are handled earlier and reported explicitly.
     /// </summary>
+    private static bool IsBandLatIsolation(TrainingExerciseCandidate x) =>
+        x.MovementPattern == TrainingMovementPattern.Accessory && x.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Lats) &&
+        x.RequiredEquipment.Count > 0 && x.RequiredEquipment.All(token => NormalizeEquipmentToken(token) == "resistance-band");
+
     private static void AddOptionalAccessoryExercises(
         TrainingProgramGenerationRequest request,
         IEnumerable<TrainingExerciseCandidate> catalog,
@@ -1308,6 +1329,12 @@ public static partial class TrainingProgramGenerator
                     && (int)candidate.MinimumExperience <= (int)request.Experience
                     && (equipment.Count == 0 || HasRequiredEquipment(candidate.RequiredEquipment, equipment))
                     && !excluded.Contains(candidate.ExerciseId)
+                    // A band isolation for the lats is only a lever for someone who prioritizes them: rows and pulldowns
+                    // already train them, and it would take the place of work nothing else covers.
+                    && !(IsBandLatIsolation(candidate) && !emphasized.Contains(TrainingMuscleGroup.Lats))
+                    // In a short or dense session the curl done with nothing at all would take sets from the compound lifts.
+                    && !((dense || request.MaximumSessionDurationMinutes <= 35) && candidate.RequiredEquipment.Count == 0 &&
+                        candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
                     && (allowedMuscles is null || candidate.StimulatedMuscles()
                         .Any(allowedMuscles.Contains))
                     // By default, two direct hamstring accessories a week are enough.

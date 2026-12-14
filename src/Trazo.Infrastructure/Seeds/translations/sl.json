@@ -2295,5 +2295,33 @@
    "Uporabi manjšo težo kot stoje: trup mora stabilizirati.",
    "Zadnjica in trebuh naj bosta napeta ves gib."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Drseči upogib nog",
+  "description": "Upogib nog brez opreme na gladkih tleh: pete drsijo po brisačah z dvignjenimi boki.",
+  "instructions": [
+   "Ulezi se na hrbet na gladka tla, kolena pokrčena, vsaka peta na brisači.",
+   "Dvigni boke, da so ramena, boki in kolena v ravni črti.",
+   "Z dvignjenimi boki odrivaj pete tako daleč, kolikor gib nadzoruješ.",
+   "Pokrči kolena in povleci pete nazaj."
+  ],
+  "tips": [
+   "Če je pot nazaj pretežka, delaj samo pot stran in začni znova z boki na tleh.",
+   "Ne dovoli, da boki padejo."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Potisk z iztegnjenimi rokami navzdol z elastiko",
+  "description": "Izolacijska vaja za široko hrbtno mišico z visoko pritrjeno elastiko in iztegnjenimi rokami.",
+  "instructions": [
+   "Pritrdi elastiko nad glavo in preveri, da pritrdišče drži.",
+   "Postavi se obrnjen k njej, roke skoraj iztegnjene naprej v višini ramen, elastika že napeta.",
+   "Dlani vodi v loku navzdol do stegen.",
+   "Počasi se vrni v začetni položaj."
+  ],
+  "tips": [
+   "Komolci naj bodo ves čas skoraj iztegnjeni.",
+   "Stopi dlje od pritrdišča, da bo težje."
+  ]
  }
 }

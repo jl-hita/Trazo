@@ -73,6 +73,10 @@ it replaces. New plans and new blocks only; stored sessions are not rewritten. T
 goes first: a face pull no longer takes the shoulder slot of a pushing day from a lateral raise (and appears twice in the week). 
 Also: a hip thrust or bridge and a deadlift are `different` from each other in a replacement list, and each comes after its own kind.
 
+`0.39.0`: home equipment (`planning-engine.md`). Behaviour change (`minor`): plans without machines can include a sliding leg
+curl, a band straight-arm pulldown serves a lat priority, and a pull-up bar alone replaces the row with a vertical pull. Plans for
+a full gym are unchanged. New plans and new blocks only.
+
 `0.38.0`: weekly volume and session time (`planning-engine.md`). Behaviour change (`minor`): a generated session is no longer shown
 longer than the person's maximum (rests are shortened first, sets and accessories only if that is not enough), a hypertrophy week
 may add an accessory for a muscle under its range when there is time, and a shoulder priority goes to lateral raises. New plans and

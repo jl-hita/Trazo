@@ -10550,5 +10550,140 @@
       "max": 15
     },
     "metadataReviewed": true
+  },
+  {
+    "id": "sliding-leg-curl",
+    "version": 1,
+    "source": "trazo-curated",
+    "nameEs": "Curl Femoral Deslizante",
+    "nameEn": "Sliding Leg Curl",
+    "descriptionEs": "Un curl de isquiotibiales sin material en un suelo liso, deslizando los talones sobre toallas con la cadera elevada.",
+    "instructionsEs": [
+      "Túmbate boca arriba en un suelo liso, con las rodillas flexionadas y cada talón sobre una toalla.",
+      "Eleva la cadera hasta alinear hombros, cadera y rodillas.",
+      "Con la cadera arriba, desliza los talones alejándolos hasta donde puedas controlar.",
+      "Flexiona las rodillas para traer los talones de vuelta."
+    ],
+    "tipsEs": [
+      "Si la vuelta es demasiado dura, haz solo la ida y recolócate apoyando la cadera en el suelo.",
+      "No dejes caer la cadera."
+    ],
+    "forceType": "pull",
+    "mechanic": "isolation",
+    "difficulty": "intermediate",
+    "equipment": null,
+    "bodyPart": "upper_legs",
+    "met": 4,
+    "isUnilateral": false,
+    "isBodyweight": true,
+    "movementPattern": "Accessory",
+    "primaryMuscles": [
+      "Hamstrings"
+    ],
+    "secondaryMuscles": [
+      "Calves",
+      "Glutes"
+    ],
+    "minimumExperience": "Intermediate",
+    "suitableGoals": [
+      "Hypertrophy",
+      "GeneralFitness"
+    ],
+    "requiredEquipment": [],
+    "selectionPriority": 42,
+    "isActive": true,
+    "effectiveSecondaryMuscles": [],
+    "emphasis": [],
+    "limitationAreas": [],
+    "allowedTechniques": [
+      "MyoRepMatch",
+      "MyoReps",
+      "RestPause"
+    ],
+    "muscleFunctions": {
+      "KneeFlexion": "Direct"
+    },
+    "muscleContributions": {
+      "Hamstrings": 1,
+      "Calves": 0,
+      "Glutes": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 25
+    },
+    "metadataReviewed": true,
+    "loadMode": "Bodyweight"
+  },
+  {
+    "id": "band-straight-arm-pulldown",
+    "version": 1,
+    "source": "trazo-curated",
+    "nameEs": "Jalón con Brazos Rectos con Banda",
+    "nameEn": "Band Straight-Arm Pulldown",
+    "descriptionEs": "Un ejercicio de aislamiento para los dorsales con una banda anclada en alto y los brazos rectos.",
+    "instructionsEs": [
+      "Ancla la banda por encima de la cabeza y comprueba que el anclaje aguanta.",
+      "Colócate de cara, con los brazos al frente a la altura de los hombros, casi rectos y la banda ya tensa.",
+      "Lleva las manos hacia abajo en un arco hasta los muslos.",
+      "Vuelve despacio a la posición inicial."
+    ],
+    "tipsEs": [
+      "Mantén los codos casi rectos en todo momento.",
+      "Aléjate del anclaje para hacerlo más duro."
+    ],
+    "forceType": "pull",
+    "mechanic": "isolation",
+    "difficulty": "beginner",
+    "equipment": "resistance_band",
+    "bodyPart": "back",
+    "met": 4,
+    "isUnilateral": false,
+    "isBodyweight": false,
+    "movementPattern": "Accessory",
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [
+      "Deltoids",
+      "Triceps"
+    ],
+    "minimumExperience": "Beginner",
+    "suitableGoals": [
+      "Hypertrophy",
+      "GeneralFitness"
+    ],
+    "requiredEquipment": [
+      "resistance-band"
+    ],
+    "selectionPriority": 36,
+    "isActive": true,
+    "effectiveSecondaryMuscles": [],
+    "emphasis": [],
+    "limitationAreas": [],
+    "allowedTechniques": [
+      "MyoRepMatch",
+      "MyoReps",
+      "RestPause"
+    ],
+    "muscleFunctions": {},
+    "muscleContributions": {
+      "Lats": 1,
+      "Deltoids": 0,
+      "Triceps": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
+    "metadataReviewed": true
   }
 ]
