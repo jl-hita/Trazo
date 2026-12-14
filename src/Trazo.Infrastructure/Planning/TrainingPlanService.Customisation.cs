@@ -101,43 +101,6 @@ public sealed partial class TrainingPlanService
         return PlanResult<SessionView>.Ok(await PendingViewAsync(session, userId, ct));
     }
 
-    public async Task<PlanResult<PlanView>> UpdateSessionMinutesAsync(Guid userId, int minutes, CancellationToken ct)
-    {
-        await UseUserClockAsync(userId, ct);
-        var plan = await ActivePlanAsync(userId, ct);
-        if (plan is null) return PlanResult<PlanView>.Fail(PlanFailure.NoActivePlan, "No tienes un plan activo.");
-        if (plan.Origin != TrainingPlanOrigin.Generated) return PlanResult<PlanView>.Fail(PlanFailure.NotAllowed, ManualEditorMessage);
-        if (await IsLockedAsync(plan, ct)) return PlanResult<PlanView>.Fail(PlanFailure.PremiumRequired, LockedMessage);
-        // A program may allow sessions shorter than an ordinary plan, for its whole life.
-        var profile = ProfileOf(plan);
-        if (minutes < profile.MinimumSessionMinutes || minutes > 180)
-        {
-            var message = PlanProfileParser.SessionMinutesMessage(profile.MinimumSessionMinutes);
-            return PlanResult<PlanView>.Fail(PlanFailure.InvalidRequest, message,
-                new Dictionary<string, string[]> { ["minutes"] = [message] });
-        }
-        if (plan.MaxSessionMinutes != minutes)
-        {
-            // The block must still be possible to generate with the new time, or the plan would stop at the next one.
-            var candidates = (await LoadCandidatesAsync(ct)).Candidates;
-            var slot = SlotsOf(plan).FirstOrDefault(s => plan.Mesocycles.All(m => m.Sequence != s.Sequence)) ?? SlotsOf(plan).Last();
-            var check = MesocycleGenerator.Generate(profile with { MaxSessionMinutes = minutes }, plan.Seed, slot, candidates,
-                await LastBlockExerciseIdsAsync(plan, ct));
-            if (!check.Succeeded)
-                return PlanResult<PlanView>.Fail(PlanFailure.GenerationFailed, "No se pudo generar un plan con ese perfil.",
-                    new Dictionary<string, string[]> { ["plan"] = check.Errors.ToArray() });
-            plan.MaxSessionMinutes = minutes;
-            plan.UpdatedAt = clock.GetUtcNow();
-            db.PlanAdaptations.Add(Traced(new PlanAdaptation
-            {
-                Id = Guid.NewGuid(), PlanId = plan.Id, Kind = DurationKind, ExerciseIds = [], SessionsChanged = 0, AppliedAt = plan.UpdatedAt,
-                Explanation = "El usuario cambió la duración máxima de las sesiones."
-            }, PrescriptionSources.User, []));
-            if (!await SaveUnlessConflictAsync(ct)) return PlanResult<PlanView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
-        }
-        return PlanResult<PlanView>.Ok((await GetCurrentAsync(userId, ct))!);
-    }
-
     public async Task<PlanResult<bool>> ClearAdjustmentsAsync(Guid userId, CancellationToken ct)
     {
         var plan = await ActivePlanAsync(userId, ct);
