@@ -26,9 +26,9 @@ public static partial class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    internal const string NoPullingWarning = "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla.";
+    internal const string NoPullingWarning = "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla. Sin tirón, un plan nuevo usa como máximo tres días por semana.";
 
-    public const string EngineVersion = "0.40.0";
+    public const string EngineVersion = "0.41.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -232,7 +232,7 @@ public static partial class TrainingProgramGenerator
         }
 
         // Nothing to pull with (no equipment, or only things that cannot be rowed or hung from) is no reason to refuse a plan:
-        // it is built without pulling and says so. A day that would be only pulling then trains the whole body.
+        // it is built without pulling and says so, with a week of its own (see WithoutPulling).
         var cannotPull = new[] { TrainingMovementPattern.HorizontalPull, TrainingMovementPattern.VerticalPull }
             .All(pattern => Compatible(pattern).Length == 0 && LacksOnlyTheMaterial(pattern) && !catalog.Any(x =>
                 // Exercises the person excluded do not count as missing material: that still fails and says so.
@@ -240,7 +240,9 @@ public static partial class TrainingProgramGenerator
                 (int)x.MinimumExperience <= (int)request.Experience && HasRequiredEquipment(x.RequiredEquipment, equipment)));
         if (cannotPull)
         {
-            unit = unit with { Templates = TrainingSessionRotation.WithoutPullDays(unit.Templates) };
+            unit = request.KeepsWeekWithoutPulling
+                ? unit with { Templates = TrainingSessionRotation.WithoutPullDays(unit.Templates) }
+                : TrainingSessionRotation.WithoutPulling(unit);
             selectionWarnings.Add(NoPullingWarning);
         }
         var (sessionPatterns, liftPriorities) = PlanSessionPatterns(unit.Templates, request, Compatible, Fitting);
@@ -1927,6 +1929,8 @@ public sealed record TrainingProgramGenerationRequest(
     bool RulesBeforeRoles = false,
     // Leaves out the accessory added for a muscle under its range (engine 0.38.0), to compare what another rule changes on its own.
     bool RulesBeforeWeeklyVolume = false,
+    // A plan created before engine 0.41.0: without anything to pull with it keeps the days and sessions it was made with.
+    bool KeepsWeekWithoutPulling = false,
     // The caller still has decisions to take with the planned rests and writes the hypertrophy ones itself (WrittenHypertrophyRest).
     bool CallerWritesRest = false,
     // Families of lift the person wants to get stronger at (see TrainingLiftPriorities). Null or empty: no specific work.

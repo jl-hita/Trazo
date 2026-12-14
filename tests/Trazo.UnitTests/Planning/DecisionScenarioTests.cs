@@ -108,7 +108,14 @@ public sealed class DecisionScenarioTests
             "Strength Advanced Automatic 3d, band only, 45': Glutes 21",
             "Strength Advanced Automatic 3d, band only, 75': Glutes 21",
             "Strength Advanced Automatic 3d, bodyweight only, 45': Glutes 21",
-            "Strength Advanced Automatic 3d, bodyweight only, 75': Glutes 23"
+            "Strength Advanced Automatic 3d, bodyweight only, 75': Glutes 23",
+            // With nothing to pull with a longer week is planned as three days (engine 0.41.0), so it is the same week.
+            "Strength Advanced Automatic 4d, bodyweight only, 45': Glutes 21",
+            "Strength Advanced Automatic 4d, bodyweight only, 75': Glutes 23",
+            "Strength Advanced PushPullLegs 5d, bodyweight only, 45': Glutes 21",
+            "Strength Advanced PushPullLegs 5d, bodyweight only, 75': Glutes 23",
+            "Strength Advanced PushPullLegs 6d, bodyweight only, 45': Glutes 21",
+            "Strength Advanced PushPullLegs 6d, bodyweight only, 75': Glutes 23"
         ]), string.Join(Environment.NewLine, offences));
     }
 

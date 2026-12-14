@@ -45,6 +45,13 @@ public sealed partial class TrainingPlanService
         }
         if (days.Count is < 2 or > 6) return InvalidDays("days", "Selecciona entre 2 y 6 días de entrenamiento por semana.");
         days = days.OrderBy(d => ((int)d + 6) % 7).ToList(); // Monday first
+        // As when the plan was made: without anything to pull with, three days at most, built by the engine its own way.
+        if (days.Count > TrainingSessionRotation.MaximumDaysWithoutPulling && ExperienceOf(plan) is { } level &&
+            await NothingToPullWithAsync(plan.AvailableEquipment, level, ct))
+        {
+            days = TrainingSessionRotation.Spread(days, TrainingSessionRotation.MaximumDaysWithoutPulling).ToList();
+            request = request with { Split = null };
+        }
 
         var splits = Enum.GetValues<TrainingProgramSplit>().Where(s => TrainingSessionRotation.IsSupportedWeekly(s, days.Count)).ToList();
         // "Automatic" only covers two to four days; five are the hybrid week and six push/pull/legs, as when a plan is created.

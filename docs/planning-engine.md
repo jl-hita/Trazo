@@ -1473,6 +1473,23 @@ pull-up bar and bands. A generated plan only asks for what was ticked.
 - **A pull-up bar and nothing else.** The row is replaced by a vertical pull, as a vertical pull already was by a row, and the plan
   says so.
 
-Limits that stay: without any equipment there is nothing to pull against, and a beginner with a barbell and no rack has no row for
-their level; no plan is generated and the message says what to add. With only barbells or a bar there is no lateral raise, and
-without bands or a cable nothing isolates the lats. A pullover is not counted as lat work: the evidence is not enough.
+Limits that stay: with only barbells or a bar there is no lateral raise, and without bands or a cable nothing isolates the lats.
+A pullover is not counted as lat work: the evidence is not enough.
+
+## Nothing to pull with (engine 0.41.0)
+
+Without equipment, or with only things that cannot be rowed or hung from (a beginner with a barbell and no rack), a plan is
+built without pulling. It says so, says what equipment would add it, and never counts other work as back work.
+
+- **At most three days a week**, whatever the split or the days asked for, each one full body. When the calendar allows it they
+  are not neighbouring days. New plans and changes of training days store those days, so the calendar, adherence and the plan
+  agree. An existing plan with more days gets the shorter week from its next block.
+- **Why three.** With pushing days alternated with leg days (up to six sessions) the glutes reached 27-30 weekly sets and the
+  quadriceps 24. Full-body pushing days plus two leg days still gave 22-28 glute sets. A pressing day without legs held one
+  exercise for a beginner, who has no overhead press without equipment. Three full-body days stay within the weekly ceilings,
+  except the known gap of an advanced strength plan (21-23 glute sets).
+- **Core** follows the general rule: added only when it is a priority.
+- **Bands.** A band row needs no anchor, so bands alone allow pulling. The band pulldown and straight-arm pulldown need a high,
+  firm anchor, as their instructions say; without one they can be excluded and the row remains.
+A plan created before 0.41.0 keeps the days and sessions it was made with, including in the blocks generated later; the
+short week applies to new plans and to a change of training days.

@@ -105,9 +105,21 @@ public static class TrainingSessionRotation
         };
 
     /// <summary>
-    /// For someone who cannot pull: a pulling day becomes another one, so no session is left empty. With five or more
-    /// sessions it pushes, because full-body days on top of the leg days would pile the leg volume up.
+    /// The most training days of a week without anything to pull with: the days pushing can be repeated. With more, the few
+    /// exercises left were only repeated: the glutes went past their weekly ceiling, or a pressing day held a single exercise.
     /// </summary>
+    public const int MaximumDaysWithoutPulling = 3;
+
+    private static readonly Version FirstEngineWithShortWeekWithoutPulling = new(0, 41, 0);
+
+    /// <summary>
+    /// Whether a plan was created before that limit. Such a plan keeps the days it was made with: its later blocks are not
+    /// shortened behind the person's back.
+    /// </summary>
+    public static bool PredatesShortWeekWithoutPulling(string? engineVersion) =>
+        Version.TryParse(engineVersion, out var version) && version < FirstEngineWithShortWeekWithoutPulling;
+
+    /// <summary>A pulling day of such a plan becomes another one, so no session is left empty.</summary>
     internal static IReadOnlyList<SessionTemplate> WithoutPullDays(IReadOnlyList<SessionTemplate> templates) =>
         templates.Select(template => template.Title switch
         {
@@ -115,6 +127,56 @@ public static class TrainingSessionRotation
             "Tracción B" => templates.Count >= 5 ? PushB : FullBodyB,
             _ => template
         }).ToArray();
+
+    /// <summary>
+    /// For someone who cannot pull. Whatever the split, its upper days would only push and its pulling days would be empty,
+    /// so the week is full body, on at most <see cref="MaximumDaysWithoutPulling"/> of the days asked for.
+    /// </summary>
+    internal static GenerationUnit WithoutPulling(GenerationUnit unit)
+    {
+        var count = Math.Min(unit.SessionsPerPeriod, MaximumDaysWithoutPulling);
+        if (unit.IsSequence)
+        {
+            IReadOnlyList<SessionTemplate> cycle = [FullBodyA, FullBodyB];
+            return unit with
+            {
+                Templates = cycle, Days = Slots(cycle.Count), PeriodDays = Slots(count), SessionsPerPeriod = count,
+                WeeksPerUnit = cycle.Count / (decimal)count
+            };
+        }
+
+        var days = Spread(unit.Days, count);
+        SessionTemplate[] week = [FullBodyA, FullBodyB, FullBodyA with { Title = "Cuerpo completo C" }];
+        return unit with { Templates = week.Take(count).ToArray(), Days = days, PeriodDays = days, SessionsPerPeriod = count };
+    }
+
+    /// <summary>
+    /// <paramref name="size"/> of the given days, with as few neighbouring days of the week among them as possible; the
+    /// earliest ones when several choices are as good. The days come and go in week order.
+    /// </summary>
+    public static IReadOnlyList<DayOfWeek> Spread(IReadOnlyList<DayOfWeek> days, int size)
+    {
+        if (days.Count <= size) return days;
+        int[]? best = null;
+        var fewest = int.MaxValue;
+        for (var mask = 1; mask < 1 << days.Count; mask++)
+        {
+            var chosen = Enumerable.Range(0, days.Count).Where(i => (mask & (1 << i)) != 0).ToArray();
+            if (chosen.Length != size) continue;
+            var neighbours = chosen.Sum(i => chosen.Count(j => ((int)days[j] - (int)days[i] + 7) % 7 == 1));
+            if (neighbours > fewest || neighbours == fewest && !Earlier(chosen, best!)) continue;
+            fewest = neighbours;
+            best = chosen;
+        }
+        return best!.Select(i => days[i]).ToArray();
+
+        static bool Earlier(int[] left, int[] right)
+        {
+            for (var i = 0; i < left.Length; i++)
+                if (left[i] != right[i]) return left[i] < right[i];
+            return false;
+        }
+    }
 
     /// <summary>The week of a calendar plan: the sessions of the split for that number of days, or empty when unsupported.</summary>
     internal static IReadOnlyList<SessionTemplate> Weekly(TrainingProgramSplit split, int daysPerWeek)
