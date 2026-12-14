@@ -43,6 +43,33 @@ public sealed class TrainingDaysApiTests() : PlansApiBase(enforced: false)
     private static string[] Strings(JsonElement element, string name) =>
         element.GetProperty(name).EnumerateArray().Select(x => x.GetString()!).ToArray();
 
+    private static readonly string[] SixDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    // Without anything to pull with a new plan holds three days at most, however many are asked for.
+    [Fact]
+    public async Task WithNothingToPullWithAPlanHoldsThreeDaysAtMost()
+    {
+        var client = ClientFor(await AddUserAsync("no-pull-days@example.com"));
+        var created = await client.PostAsJsonAsync("/api/v1/plans", new
+        {
+            goal = "Hypertrophy", experience = "Intermediate", totalWeeks = 12, trainingDays = SixDays, maxSessionMinutes = 60,
+            availableEquipment = new[] { "none" }, excludedExerciseIds = Array.Empty<string>(), limitations = Array.Empty<string>(),
+            split = "PushPullLegs"
+        });
+        Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        var plan = await DbAsync(db => db.TrainingPlans.AsNoTracking().SingleAsync());
+        Assert.Equal(["Monday", "Wednesday", "Friday"], plan.TrainingDays);
+        Assert.Equal("Automatic", plan.Split);
+        Assert.Equal(3, (await StoredAsync()).Count(s => s.WeekNumber == 1 && s.PrescriptionJson.Length > 0));
+
+        // Asking for five again gives three of them, never five.
+        var preview = await OkAsync(await client.PostAsJsonAsync(PreviewUrl, new { days = SixDays[..5], split = "Hybrid" }));
+        Assert.Equal(3, Strings(preview, "days").Length);
+        Assert.Equal("Automatic", preview.GetProperty("split").GetString());
+        await OkAsync(await client.PutAsJsonAsync(Url, new { days = SixDays[..5], split = "Hybrid" }));
+        Assert.Equal(3, (await DbAsync(db => db.TrainingPlans.AsNoTracking().SingleAsync())).TrainingDays.Length);
+    }
+
     [Fact]
     public async Task APreviewShowsWhatChangesAndStoresNothing()
     {

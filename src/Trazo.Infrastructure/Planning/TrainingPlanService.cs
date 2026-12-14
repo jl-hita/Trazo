@@ -313,6 +313,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             return PlanResult<PlanView>.Fail(PlanFailure.ActivePlanExists,
                 "Ya tienes un plan activo. Archívalo antes de crear otro.");
 
+        profile = await WithinWhatCanBeTrainedAsync(profile, ct);
+
         var macrocycle = MacrocyclePlanner.Build(profile);
         if (macrocycle.Draft is null)
             return PlanResult<PlanView>.Fail(PlanFailure.InvalidRequest, "No se pudo planificar el macrociclo.",
@@ -704,6 +706,29 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             Notices = await NoticesAsync(plan, ct)
         };
     }
+
+    /// <summary>
+    /// A new plan of someone with nothing to pull with holds at most four days: more would only repeat the same few exercises.
+    /// The split is left to the engine, which builds such a week its own way.
+    /// </summary>
+    private async Task<PlanProfile> WithinWhatCanBeTrainedAsync(PlanProfile profile, CancellationToken ct)
+    {
+        const int most = TrainingSessionRotation.MaximumDaysWithoutPulling;
+        var sequence = profile.SchedulingMode == PlanSchedulingMode.Sequence;
+        if ((sequence ? profile.SessionsPerPeriod : profile.TrainingDays.Count) <= most ||
+            !await NothingToPullWithAsync(profile.AvailableEquipment, profile.Experience, ct))
+            return profile;
+        var days = TrainingSessionRotation.Spread(profile.TrainingDays.OrderBy(d => ((int)d + 6) % 7).ToList(), most);
+        return profile with
+        {
+            TrainingDays = sequence ? profile.TrainingDays : days.ToList(),
+            SessionsPerPeriod = profile.SessionsPerPeriod > most ? most : profile.SessionsPerPeriod,
+            Split = TrainingProgramSplit.Automatic
+        };
+    }
+
+    private async Task<bool> NothingToPullWithAsync(IReadOnlyList<string> equipment, TrainingExperience experience, CancellationToken ct) =>
+        equipment.Count > 0 && TrainingProgramGenerator.NoPullingNotice((await LoadCandidatesAsync(ct)).Candidates, equipment, experience) is not null;
 
     private async Task<IReadOnlyList<string>?> NoticesAsync(TrainingPlan plan, CancellationToken ct)
     {

@@ -843,7 +843,7 @@ internal static class EnglishCatalog
          "They do not count as working sets."),
         ("No hay ejercicios compatibles para el patrón '{0}'.",
          "There are no compatible exercises for the pattern '{0}'."),
-        ("Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla.", "With the equipment ticked there is no pulling exercise, so this program has no pulling and the back and biceps get little work. Resistance bands, dumbbells, a pull-up bar or a racked barbell would add it."),
+        ("Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla. Sin tirón, un plan nuevo usa como máximo tres días por semana.", "With the equipment ticked there is no pulling exercise, so this program has no pulling and the back and biceps get little work. Resistance bands, dumbbells, a pull-up bar or a racked barbell would add it. Without pulling, a new plan uses at most three days a week."),
         ("Comprueba aprobación, patrón, objetivo, nivel mínimo, material disponible y ejercicios excluidos.",
          "Check approval, pattern, goal, minimum level, available equipment and excluded exercises."),
         ("El objetivo de entrenamiento no es válido.",

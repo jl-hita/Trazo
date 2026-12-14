@@ -167,6 +167,80 @@ public sealed class HomeEquipmentTests
         }
     }
 
+    private static bool Presses(string id) => Pattern(id) is TrainingMovementPattern.HorizontalPush or TrainingMovementPattern.VerticalPush;
+
+    private static readonly DayOfWeek[][] Weeks =
+    [
+        [DayOfWeek.Monday, DayOfWeek.Thursday],
+        [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday],
+        [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Friday],
+        [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Thursday, DayOfWeek.Friday],
+        [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Friday, DayOfWeek.Saturday],
+        [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday]
+    ];
+
+    // Without pulling a week is full body on three days at most, apart from each other when the calendar allows it, and no
+    // muscle of the back is claimed by an exercise that cannot train it.
+    [Theory]
+    [InlineData("none", TrainingExperience.Beginner)]
+    [InlineData("none", TrainingExperience.Intermediate)]
+    [InlineData("none", TrainingExperience.Advanced)]
+    [InlineData("bb", TrainingExperience.Beginner)]
+    [InlineData("bb_bench", TrainingExperience.Beginner)]
+    public void WithoutPullingAWeekIsFullBodyOnThreeDaysAtMost(string material, TrainingExperience level)
+    {
+        var tokens = Materials.Single(m => m.Name == material).Tokens;
+        foreach (var goal in new[] { TrainingGoal.Hypertrophy, TrainingGoal.Strength, TrainingGoal.GeneralFitness })
+        foreach (var split in new[] { TrainingProgramSplit.Automatic, TrainingProgramSplit.FullBody, TrainingProgramSplit.UpperLower, TrainingProgramSplit.PushPullLegs, TrainingProgramSplit.Hybrid })
+        foreach (var days in Weeks)
+        foreach (var minutes in new[] { 35, 60, 90 })
+        foreach (var mode in new[] { PlanSchedulingMode.Calendar, PlanSchedulingMode.Sequence })
+        {
+            if (mode == PlanSchedulingMode.Calendar ? !TrainingSessionRotation.IsSupportedWeekly(split, days.Length)
+                    : !TrainingSessionRotation.IsSupportedSequence(split, days.Length)) continue;
+            var generation = MesocycleGenerator.Generate(
+                new PlanProfile(goal, level, new DateOnly(2026, 11, 16), 12, mode == PlanSchedulingMode.Calendar ? days : [], minutes, tokens, [], [],
+                    split, true, 4, mode, mode == PlanSchedulingMode.Sequence ? days.Length : 0, null, TrainingReadiness.Regular, 0),
+                7, new MesocycleSlot(1, 1, "accumulation", 1, 4), Catalog);
+            var at = $"{material} {goal} {level} {split} {days.Length} {minutes} {mode}";
+            Assert.True(generation.Succeeded, $"{at}: {string.Join(" ", generation.Errors)}");
+
+            var week = generation.Sessions.Where(s => s.WeekNumber == 3)
+                .Select(s => (s.Date, Ids: PrescriptionJson.Read(s.PrescriptionJson).Select(e => (e.ExerciseId, e.Sets)).ToList())).ToList();
+            Assert.True(week.Count == Math.Min(days.Length, TrainingSessionRotation.MaximumDaysWithoutPulling), $"{at}: {week.Count} sessions");
+            Assert.All(week, s => Assert.True(s.Ids.Sum(e => e.Sets) >= 4, $"{at}: a session of {s.Ids.Sum(e => e.Sets)} sets"));
+            Assert.All(week.SelectMany(s => s.Ids), e => Assert.DoesNotContain(
+                Catalog.Single(c => c.ExerciseId == e.ExerciseId).PrimaryMuscleGroups,
+                m => m is TrainingMuscleGroup.Lats));
+            Assert.DoesNotContain(week.SelectMany(s => s.Ids), e => Pattern(e.ExerciseId) is TrainingMovementPattern.HorizontalPull or TrainingMovementPattern.VerticalPull);
+            // Six days asked for, three taken: none of them next to another.
+            if (mode == PlanSchedulingMode.Calendar && days.Length >= 5)
+                Assert.All(week.Zip(week.Skip(1)), pair => Assert.True(pair.Second.Date!.Value.DayNumber - pair.First.Date!.Value.DayNumber >= 2, $"{at}: neighbouring days"));
+        }
+    }
+
+    [Fact]
+    public void FewerDaysAreTheOnesLeastNextToEachOther()
+    {
+        Assert.Equal([DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], TrainingSessionRotation.Spread(Weeks[5], 3));
+        Assert.Equal([DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], TrainingSessionRotation.Spread(Weeks[4], 3));
+        Assert.Equal(Weeks[1], TrainingSessionRotation.Spread(Weeks[1], 3));
+    }
+
+    // Bands need no anchor to row: without a high point to tie one to, the pulldown can be left out and the back is still trained.
+    [Fact]
+    public void WithBandsAndNowhereToAnchorThemThereIsStillARow()
+    {
+        var generation = MesocycleGenerator.Generate(
+            new PlanProfile(TrainingGoal.Hypertrophy, TrainingExperience.Beginner, new DateOnly(2026, 11, 16), 12, Weeks[2], 60,
+                ["resistance-band"], ["band-lat-pulldown", "band-straight-arm-pulldown"], [], TrainingProgramSplit.Automatic, true, 4,
+                PlanSchedulingMode.Calendar, 0, null, TrainingReadiness.Regular, 0),
+            7, new MesocycleSlot(1, 1, "accumulation", 1, 4), Catalog);
+        Assert.True(generation.Succeeded, string.Join(" ", generation.Errors));
+        Assert.Contains("band-row", Ids(generation));
+        Assert.DoesNotContain(generation.Quality!.Warnings, w => w.Contains(NoPulling, StringComparison.Ordinal));
+    }
+
     [Theory]
     [InlineData("bb")]
     [InlineData("bb_bench")]
