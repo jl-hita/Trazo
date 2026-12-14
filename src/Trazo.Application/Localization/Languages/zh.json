@@ -724,5 +724,6 @@
  "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "当前重量很可能过重：下次训练请使用你现有的小一档重量。",
  "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "增加负重：从你现有的最小配重开始，并回到次数范围的下限。",
  "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "将辅助降到下一个可用档位，并回到次数范围的下限。",
- "Misma carga que la última vez.": "与上次相同的重量。"
+ "Misma carga que la última vez.": "与上次相同的重量。",
+ "Con el material marcado no hay ningún ejercicio de tirón: añade bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte.": "所选器械无法进行任何拉类动作：请添加弹力带、哑铃、单杠或带架的杠铃。"
 }

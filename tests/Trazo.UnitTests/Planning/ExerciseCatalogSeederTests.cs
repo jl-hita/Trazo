@@ -63,7 +63,7 @@ public sealed class ExerciseCatalogSeederTests : IDisposable
             using var document = JsonDocument.Parse(await File.ReadAllTextAsync(path));
             Assert.Equal(2, document.RootElement.GetProperty("schemaVersion").GetInt32());
             var exercises = document.RootElement.GetProperty("exercises").EnumerateArray().ToList();
-            Assert.Equal(150, exercises.Count);
+            Assert.Equal(152, exercises.Count);
             Assert.All(exercises, e =>
             {
                 var contributions = e.GetProperty("muscleContributions");

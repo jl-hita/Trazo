@@ -2295,5 +2295,33 @@
    "Použij menší váhu než ve stoje: stabilizuje střed těla.",
    "Hýždě a břicho drž zpevněné po celý pohyb."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Klouzavé zakopávání",
+  "description": "Zakopávání bez vybavení na hladké podlaze: paty kloužou po ručnících se zvednutou pánví.",
+  "instructions": [
+   "Lehni si na záda na hladkou podlahu, kolena pokrčená, každá pata na ručníku.",
+   "Zvedni pánev, až budou ramena, boky a kolena v jedné linii.",
+   "S pánví nahoře odsouvej paty tak daleko, jak pohyb udržíš pod kontrolou.",
+   "Pokrč kolena a přitáhni paty zpět."
+  ],
+  "tips": [
+   "Je-li cesta zpět moc těžká, dělej jen cestu tam a začni znovu s pánví na zemi.",
+   "Nenech pánev klesnout."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Stahování napnutými pažemi s gumou",
+  "description": "Izolovaný cvik na široký sval zádový s gumou ukotvenou nahoře a nataženými pažemi.",
+  "instructions": [
+   "Ukotvi gumu nad hlavou a zkontroluj, že úchyt drží.",
+   "Postav se čelem, paže téměř natažené před sebou ve výšce ramen, guma už napnutá.",
+   "Veď ruce obloukem dolů ke stehnům.",
+   "Pomalu se vrať do výchozí polohy."
+  ],
+  "tips": [
+   "Lokty měj po celou dobu téměř natažené.",
+   "Odstup dál od úchytu, ať je to těžší."
+  ]
  }
 }

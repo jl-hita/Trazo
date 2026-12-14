@@ -2295,5 +2295,33 @@
    "Plus léger que debout : le tronc stabilise.",
    "Serre fessiers et abdos tout du long."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Leg curl glissé",
+  "description": "Un leg curl sans matériel sur un sol lisse, en faisant glisser les talons sur des serviettes, hanches levées.",
+  "instructions": [
+   "Allonge-toi sur le dos sur un sol lisse, genoux fléchis, chaque talon sur une serviette.",
+   "Lève les hanches jusqu'à aligner épaules, hanches et genoux.",
+   "Hanches hautes, éloigne les talons en glissant aussi loin que tu peux le contrôler.",
+   "Fléchis les genoux pour ramener les talons."
+  ],
+  "tips": [
+   "Si le retour est trop dur, ne fais que l'aller et replace-toi les hanches au sol.",
+   "Ne laisse pas tomber les hanches."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Tirage bras tendus à l'élastique",
+  "description": "Un exercice d'isolation des dorsaux avec un élastique ancré en hauteur et les bras tendus.",
+  "instructions": [
+   "Ancre l'élastique au-dessus de la tête et vérifie que l'ancrage tient.",
+   "Place-toi face à lui, bras presque tendus devant à hauteur d'épaules, l'élastique déjà tendu.",
+   "Descends les mains en arc jusqu'aux cuisses.",
+   "Reviens lentement au départ."
+  ],
+  "tips": [
+   "Garde les coudes presque tendus tout du long.",
+   "Éloigne-toi de l'ancrage pour durcir l'exercice."
+  ]
  }
 }

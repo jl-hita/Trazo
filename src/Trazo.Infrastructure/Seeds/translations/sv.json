@@ -2295,5 +2295,33 @@
    "Använd mindre vikt än stående: bålen får stabilisera.",
    "Spänn säte och mage genom hela rörelsen."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Glidande bencurl",
+  "description": "En bencurl utan redskap på ett slätt golv: hälarna glider på handdukar med höften lyft.",
+  "instructions": [
+   "Ligg på rygg på ett slätt golv med böjda knän och varje häl på en handduk.",
+   "Lyft höften tills axlar, höft och knän är i linje.",
+   "Låt hälarna glida bort med höften uppe, så långt du kan kontrollera.",
+   "Böj knäna och dra tillbaka hälarna."
+  ],
+  "tips": [
+   "Är vägen tillbaka för tung, gör bara vägen ut och börja om med höften i golvet.",
+   "Låt inte höften sjunka."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Raka armars latsdrag med band",
+  "description": "En isoleringsövning för latsen med ett band fäst högt och raka armar.",
+  "instructions": [
+   "Fäst bandet ovanför huvudhöjd och kontrollera att fästet håller.",
+   "Ställ dig vänd mot det, armarna nästan raka framåt i axelhöjd och bandet redan spänt.",
+   "För händerna nedåt i en båge till låren.",
+   "Gå långsamt tillbaka till start."
+  ],
+  "tips": [
+   "Håll armbågarna nästan raka hela vägen.",
+   "Ställ dig längre från fästet för att göra det tyngre."
+  ]
  }
 }

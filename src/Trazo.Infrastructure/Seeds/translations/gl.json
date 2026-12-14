@@ -2295,5 +2295,33 @@
    "Usa menos peso ca de pé: o tronco fai de estabilizador.",
    "Aperta os glúteos e o abdome durante todo o movemento."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Curl femoral esvarante",
+  "description": "Un curl de isquiotibiais sen material nun chan liso, esvarando os talóns sobre toallas coa cadeira elevada.",
+  "instructions": [
+   "Déitate boca arriba nun chan liso, cos xeonllos flexionados e cada talón sobre unha toalla.",
+   "Eleva a cadeira ata aliñar ombros, cadeira e xeonllos.",
+   "Coa cadeira arriba, afasta os talóns esvarando ata onde poidas controlar.",
+   "Flexiona os xeonllos para traer os talóns de volta."
+  ],
+  "tips": [
+   "Se a volta é demasiado dura, fai só a ida e recolócate coa cadeira no chan.",
+   "Non deixes caer a cadeira."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Xalón cos brazos rectos con banda",
+  "description": "Un exercicio de illamento para os dorsais cunha banda ancorada no alto e os brazos rectos.",
+  "instructions": [
+   "Ancora a banda por riba da cabeza e comproba que a ancoraxe aguanta.",
+   "Ponte de fronte, cos brazos diante á altura dos ombros, case rectos e a banda xa tensa.",
+   "Leva as mans abaixo nun arco ata as coxas.",
+   "Volve amodo á posición inicial."
+  ],
+  "tips": [
+   "Mantén os cóbados case rectos en todo momento.",
+   "Afástate da ancoraxe para facelo máis duro."
+  ]
  }
 }

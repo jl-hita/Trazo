@@ -2295,5 +2295,33 @@
    "Fes servir menys pes que dret: el tronc fa d'estabilitzador.",
    "Prem glutis i abdomen."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Curl femoral lliscant",
+  "description": "Un curl d'isquiotibials sense material en un terra llis, fent lliscar els talons sobre tovalloles amb el maluc elevat.",
+  "instructions": [
+   "Estira't de panxa enlaire en un terra llis, amb els genolls flexionats i cada taló sobre una tovallola.",
+   "Eleva el maluc fins a alinear espatlles, maluc i genolls.",
+   "Amb el maluc amunt, allunya els talons lliscant fins on puguis controlar.",
+   "Flexiona els genolls per tornar els talons."
+  ],
+  "tips": [
+   "Si la tornada és massa dura, fes només l'anada i recol·loca't amb el maluc a terra.",
+   "No deixis caure el maluc."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Estirada amb braços rectes amb banda",
+  "description": "Un exercici d'aïllament per als dorsals amb una banda ancorada amunt i els braços rectes.",
+  "instructions": [
+   "Ancora la banda per sobre del cap i comprova que l'ancoratge aguanta.",
+   "Posa't de cara, amb els braços endavant a l'alçada de les espatlles, gairebé rectes i la banda ja tensa.",
+   "Porta les mans avall en arc fins a les cuixes.",
+   "Torna a poc a poc a la posició inicial."
+  ],
+  "tips": [
+   "Mantén els colzes gairebé rectes en tot moment.",
+   "Allunya't de l'ancoratge per fer-ho més dur."
+  ]
  }
 }

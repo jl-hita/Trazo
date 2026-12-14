@@ -84,7 +84,7 @@ public sealed class LoadModeTests
         foreach (var entry in seed.Entries.Where(e => !e.IsBodyweight && e.Id != "assisted-pull-ups"))
             Assert.True(entry.LoadMode is null or "External", $"{entry.Id}: {entry.LoadMode}");
         Assert.Equal(8, modes.Values.Count(m => m == "BodyweightLoadable"));
-        Assert.Equal(23, modes.Values.Count(m => m == "Bodyweight"));
+        Assert.Equal(24, modes.Values.Count(m => m == "Bodyweight"));
     }
 
     // ---------------------------------------------------------------- bodyweight

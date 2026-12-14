@@ -2295,5 +2295,33 @@
    "Erabili zutik baino pisu gutxiago: enborrak egonkortzaile lana egiten du.",
    "Estutu gluteoak eta abdomena mugimendu osoan."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Hanka-flexio irristatua",
+  "description": "Iskiotibialentzako materialik gabeko curla lurzoru leunean: orpoak toailen gainean irristatzen dira aldaka altxatuta.",
+  "instructions": [
+   "Etzan ahoz gora lurzoru leunean, belaunak tolestuta eta orpo bakoitza toaila baten gainean.",
+   "Altxa aldaka sorbaldak, aldaka eta belaunak lerrokatu arte.",
+   "Aldaka goian dela, urrundu orpoak irristatuz kontrola dezakezun arte.",
+   "Tolestu belaunak orpoak itzultzeko."
+  ],
+  "tips": [
+   "Itzulera gogorregia bada, egin joanekoa bakarrik eta berriro kokatu aldaka lurrean jarrita.",
+   "Ez utzi aldaka erortzen."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Beso zuzeneko tiraketa bandarekin",
+  "description": "Bizkar-hegaletarako isolamendu-ariketa, banda goian lotuta eta besoak zuzen.",
+  "instructions": [
+   "Lotu banda burutik gora eta egiaztatu lotura sendoa dela.",
+   "Jarri aurrez aurre, besoak aurrera sorbalden parean, ia zuzen eta banda jada tenk.",
+   "Eraman eskuak behera arku batean izterretaraino.",
+   "Itzuli poliki hasierako jarrerara."
+  ],
+  "tips": [
+   "Eutsi ukondoak ia zuzen une oro.",
+   "Urrundu loturatik zailagoa egiteko."
+  ]
  }
 }

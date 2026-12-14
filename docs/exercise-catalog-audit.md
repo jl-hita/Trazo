@@ -91,3 +91,15 @@ One change: `dumbbell-shoulder-press` 75 → 85.
 - 96 was rejected: it replaced the barbell press in strength plans and dropped the second variant in dumbbell plans.
 - The barbell presses stay: their trunk and lower back demand and the rack are a reason not to be a default, and no evidence says
   more. For a coach to review.
+
+## Home equipment (2026-12-14)
+
+Every active entry was checked for the material it declares against what its instructions ask for, and plans were generated for
+each home combination. Added: `sliding-leg-curl` and `band-straight-arm-pulldown` (knee flexion had no exercise without a machine, a
+band, a ball or a suspension trainer; bands had no lat isolation). Their priorities (42 and 36) keep them behind the machine
+and cable versions.
+
+Not added, and why: a dumbbell leg curl (hard to load and easy to drop, and a replacement list would call it the same as the
+machine one); a dumbbell pullover as a lat exercise (only EMG, and it points to the chest as much as to the lats); a row with
+a table or a towel on a door (not safe to prescribe unseen). The catalog still does not describe range of motion or muscle length,
+so no exercise is preferred for it beyond the priority already set.

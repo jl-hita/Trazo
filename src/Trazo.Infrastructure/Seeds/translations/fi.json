@@ -2295,5 +2295,33 @@
    "Käytä vähemmän painoa kuin seisten: keskivartalon on vakautettava.",
    "Jännitä pakarat ja vatsa koko liikkeen ajan."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Liukuva polvenkoukistus",
+  "description": "Välineetön polvenkoukistus liukkaalla lattialla: kantapäät liukuvat pyyhkeiden päällä lantio ylhäällä.",
+  "instructions": [
+   "Käy selinmakuulle liukkaalle lattialle polvet koukussa, kumpikin kantapää pyyhkeellä.",
+   "Nosta lantio niin, että hartiat, lantio ja polvet ovat samassa linjassa.",
+   "Liu'uta kantapäitä kauemmas lantio ylhäällä niin pitkälle kuin hallitset liikkeen.",
+   "Koukista polvet ja vedä kantapäät takaisin."
+  ],
+  "tips": [
+   "Jos paluu on liian raskas, tee vain menoliike ja aloita uudelleen lantio lattiassa.",
+   "Älä anna lantion pudota."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Suorin käsin alasveto kuminauhalla",
+  "description": "Leveiden selkälihasten eristävä liike: nauha kiinnitettynä ylös ja kädet suorina.",
+  "instructions": [
+   "Kiinnitä nauha pään yläpuolelle ja varmista, että kiinnitys pitää.",
+   "Seiso sitä kohti, kädet lähes suorina edessä hartioiden tasolla ja nauha valmiiksi kireällä.",
+   "Vie kädet kaaressa alas reisille.",
+   "Palaa hitaasti alkuasentoon."
+  ],
+  "tips": [
+   "Pidä kyynärpäät koko ajan lähes suorina.",
+   "Siirry kauemmas kiinnityksestä, jos haluat lisää vastusta."
+  ]
  }
 }

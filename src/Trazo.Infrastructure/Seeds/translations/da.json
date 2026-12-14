@@ -2295,5 +2295,33 @@
    "Brug mindre vægt end stående: kroppen skal stabilisere.",
    "Spænd baller og mave hele vejen."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Glidende leg curl",
+  "description": "En leg curl uden udstyr på et glat gulv: hælene glider på håndklæder med hoften løftet.",
+  "instructions": [
+   "Læg dig på ryggen på et glat gulv med bøjede knæ og hver hæl på et håndklæde.",
+   "Løft hoften, til skuldre, hofte og knæ er på linje.",
+   "Lad hælene glide væk med hoften oppe, så langt du kan styre det.",
+   "Bøj knæene og træk hælene tilbage."
+  ],
+  "tips": [
+   "Er vejen tilbage for hård, så lav kun vejen ud og start forfra med hoften i gulvet.",
+   "Lad ikke hoften falde."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Nedtræk med strakte arme med elastik",
+  "description": "En isolationsøvelse for den brede rygmuskel med en elastik fæstnet højt og strakte arme.",
+  "instructions": [
+   "Fastgør elastikken over hovedhøjde og tjek, at fæstet holder.",
+   "Stå vendt mod den med armene næsten strakte frem i skulderhøjde og elastikken stram.",
+   "Før hænderne ned i en bue til lårene.",
+   "Vend langsomt tilbage til start."
+  ],
+  "tips": [
+   "Hold albuerne næsten strakte hele vejen.",
+   "Stil dig længere fra fæstet for at gøre det hårdere."
+  ]
  }
 }

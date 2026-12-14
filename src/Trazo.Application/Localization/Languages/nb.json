@@ -724,5 +724,6 @@
  "Es probable que la carga fuera demasiado alta: usa en la próxima sesión el peso disponible inmediatamente inferior.": "Belastningen var sannsynligvis for tung: bruk neste gang den nærmeste lettere vekten du har.",
  "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "Legg til ekstra vekt: start med den minste du har og gå tilbake til bunnen av repetisjonsområdet.",
  "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "Reduser hjelpen til neste tilgjengelige trinn og gå tilbake til bunnen av repetisjonsområdet.",
- "Misma carga que la última vez.": "Samme belastning som sist."
+ "Misma carga que la última vez.": "Samme belastning som sist.",
+ "Con el material marcado no hay ningún ejercicio de tirón: añade bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte.": "Med valgt utstyr finnes det ingen trekkøvelse: legg til strikker, manualer, en pull-up-stang eller en vektstang med stativ."
 }

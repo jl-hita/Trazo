@@ -145,6 +145,13 @@ public sealed class ExerciseSelectionPhase4Tests
         Assert.Equal((TrainingAlternativeSimilarity.Similar, true), (ball.Similarity, ball.LessLoadable));
     }
 
+    [Fact]
+    public void ABodyweightCurlReplacesAMachineCurlAsLessLoadableNeverAsTheSame()
+    {
+        var curl = Replacements("leg-curl").Single(a => a.ExerciseId == "sliding-leg-curl");
+        Assert.Equal((TrainingAlternativeSimilarity.Similar, true), (curl.Similarity, curl.LessLoadable));
+    }
+
     [Theory]
     [InlineData("hip-thrust", "deadlift")]
     [InlineData("barbell-glute-bridge", "romanian-deadlift")]

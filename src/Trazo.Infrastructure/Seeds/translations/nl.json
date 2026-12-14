@@ -2295,5 +2295,33 @@
    "Minder gewicht dan staand: de romp stabiliseert.",
    "Span billen en buik aan."
   ]
+ },
+ "sliding-leg-curl": {
+  "name": "Glijdende leg curl",
+  "description": "Een leg curl zonder materiaal op een gladde vloer: je hielen glijden op handdoeken met je heupen omhoog.",
+  "instructions": [
+   "Ga op je rug op een gladde vloer liggen, knieën gebogen, elke hiel op een handdoek.",
+   "Til je heupen op tot schouders, heupen en knieën in één lijn staan.",
+   "Schuif met de heupen hoog je hielen weg zo ver als je het kunt beheersen.",
+   "Buig je knieën om de hielen terug te halen."
+  ],
+  "tips": [
+   "Is de terugweg te zwaar, doe dan alleen de heenweg en begin opnieuw met je heupen op de grond.",
+   "Laat je heupen niet zakken."
+  ]
+ },
+ "band-straight-arm-pulldown": {
+  "name": "Straight-arm pulldown met band",
+  "description": "Een isolatieoefening voor de brede rugspier met een hoog bevestigde band en gestrekte armen.",
+  "instructions": [
+   "Bevestig de band boven hoofdhoogte en controleer of het houvast stevig is.",
+   "Ga ervoor staan, armen bijna gestrekt naar voren op schouderhoogte, de band al strak.",
+   "Breng je handen in een boog omlaag naar je dijen.",
+   "Ga langzaam terug naar het begin."
+  ],
+  "tips": [
+   "Houd je ellebogen steeds bijna gestrekt.",
+   "Ga verder van het bevestigingspunt staan om het zwaarder te maken."
+  ]
  }
 }

@@ -142,6 +142,7 @@ Sources were read from abstracts, not full texts.
 |---|---|---|
 | arnold-press | AnteriorDeltoid | LateralDeltoid |
 | ball-leg-curl | KneeFlexion | — |
+| sliding-leg-curl | KneeFlexion | — |
 | band-pull-apart | PosteriorDeltoid | — |
 | band-row | — | PosteriorDeltoid |
 | band-shoulder-press | AnteriorDeltoid | LateralDeltoid |
@@ -242,6 +243,7 @@ Sources were read from abstracts, not full texts.
 | assisted-pull-ups | Lats | Biceps | Forearms, Deltoids, UpperBack | P0 B1 | 6-12 | 5-20 | G7 |
 | ball-leg-curl | Hamstrings | — | Calves, Glutes | P0 | 8-15 | 6-25 | G10 |
 | banded-standing-curl | Hamstrings | — | Calves | P0 | 10-20 | 8-30 | G11 |
+| band-straight-arm-pulldown | Lats | — | Deltoids, Triceps | P0 | 10-20 | 8-30 | G14 |
 | band-lat-pulldown | Lats | Biceps | UpperBack | P0 B1 | 10-20 | 8-30 | G11 |
 | band-pull-apart | UpperBack, Deltoids | — | RotatorCuff | P0 | 10-20 | 8-30 | G11 |
 | band-row | UpperBack, Lats | Biceps | Deltoids | P0 B1 | 10-20 | 8-30 | G11 |
@@ -375,6 +377,7 @@ Sources were read from abstracts, not full texts.
 | standing-calf-raise | Calves | — | — | P0 | 8-20 | 6-30 | G17 |
 | standing-hip-abduction | Abductors, Glutes | — | ErectorSpinae | P0 | 8-20 | 6-30 | G8 |
 | step-ups | Glutes, Quadriceps | — | Calves, Hamstrings | P0 | 8-15 | 6-20 | G4 |
+| sliding-leg-curl | Hamstrings | — | Calves, Glutes | P0 | 8-15 | 6-25 | G10 |
 | straight-arm-pulldown | Lats | — | Deltoids, Triceps | P0 | 10-20 | 8-30 | G14 |
 | sumo-deadlift | Glutes, Quadriceps, Adductors | — | Hamstrings, ErectorSpinae, UpperBack, Forearms | P0 | 6-10 | 5-15 | G1 |
 | t-bar-row | Lats, UpperBack | Biceps | ErectorSpinae | P0 B1 | 6-12 | 5-20 | G2 |
