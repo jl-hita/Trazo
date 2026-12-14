@@ -59,24 +59,14 @@ public static class SessionClosure
     }
 
     /// <summary>
-    /// The duration the person is told: the engine's model plus what it leaves out. The approach sets count by what each exercise really
-    /// prescribes (the fixed allowance of the session covers two; each one beyond takes <see cref="TrainingWarmupRamp.SecondsPerExtraSet"/>
-    /// seconds, which replaces the extra time the model gave the ramp of a heavy lift on its own) and an exercise done one side at a time
-    /// takes its work twice. It only informs: the decisions of the engine (allocation, techniques, reorganisation of the days) keep the
-    /// engine's own model (<see cref="GeneratedSeconds"/>) until the allocation is changed to use this one (phase 5). Provisional (D-P02).
+    /// The duration the person is told: the seconds of the model (<see cref="GeneratedSeconds"/>) plus what it leaves out (see
+    /// <see cref="TrainingSessionTime"/>). A generated block is fitted to the maximum of the person with this figure
+    /// (see <see cref="SessionTimeFit"/>); the allocation and the techniques still decide with the model. Provisional (D-P02).
     /// </summary>
     public static decimal DisplayedSeconds(
         IReadOnlyList<TrainingExercisePrescription> exercises, IReadOnlyDictionary<string, string> groups,
-        IReadOnlyList<TrainingSupersetPrescription> supersets, IReadOnlySet<string>? unilateral)
-    {
-        var seconds = GeneratedSeconds(exercises, groups, supersets);
-        seconds -= exercises.Sum(e => TrainingWarmupRamp.ExtraSeconds(e.MaxRepetitions, e.RestSeconds, e.Role));
-        seconds += Math.Max(0, exercises.Sum(e => e.WarmupSets ?? 0) - TrainingWarmupRamp.AllowedSets) * TrainingWarmupRamp.SecondsPerExtraSet;
-        if (unilateral is not null)
-            seconds += exercises.Where(e => unilateral.Contains(e.ExerciseId))
-                .Sum(e => e.Sets * (e.MinRepetitions + e.MaxRepetitions) / 2m * TrainingProgramVolumeAllocator.SecondsPerRepEstimate);
-        return seconds;
-    }
+        IReadOnlyList<TrainingSupersetPrescription> supersets, IReadOnlySet<string>? unilateral) =>
+        TrainingSessionTime.ShownSeconds(GeneratedSeconds(exercises, groups, supersets), exercises, unilateral);
 
     /// <summary>
     /// The seconds the engine's model gives a session: the generator's estimate, what the techniques add and the rests of the rounds of

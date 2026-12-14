@@ -1421,3 +1421,37 @@ generated plan carries, for every week or rotation, the direct and partial sets 
 the anterior, lateral and posterior deltoid, hip extension, hip abduction, and the hamstrings in hip extension and in knee
 flexion. They are never added to each other or to the volume. Selection does not read them yet. Rules, sources and limits:
 [exercise-muscle-contributions.md](exercise-muscle-contributions.md#functions).
+
+## Weekly volume and session time (engine 0.38.0)
+
+**Another exercise for a muscle under its range** (hypertrophy, not in dense programs). The accessory slots are a fixed number and
+each exercise stops at its set ceiling, so a week could leave a muscle under its range with half of the time unused. After the sets
+are allocated, a muscle still two or more sets under the bottom of its range gets one more accessory (two or three sets) in the
+session with most time left. Limits: the session stays in time, at most 8 exercises, one accessory per primary muscle and session,
+no weekly ceiling or session dose exceeded, only what the profile's material and limitations allow. The goal is the bottom of the
+range, not its middle. A shoulder short of sets gets a lateral raise first and never a front raise.
+
+**A shoulder priority goes to the lateral raise.** Rows reach the rear of the shoulder and presses the front; only the lateral raise
+trains the side directly. With the deltoids emphasized it is preferred in any accessory slot. A week without direct rear work is not
+a shortfall while it has pulls.
+
+**The maximum time is a maximum of the time shown.** The allocation plans with a model that leaves out approach sets beyond two and
+the second side of one-sided exercises. When a block is finished, each session whose shown duration is over the person's maximum is
+fitted, one step at a time, until it is not:
+
+1. rest of an isolation exercise down to 60 s;
+2. rest of a compound lift that is not the main one down to 90 s (120 s in a strength plan);
+3. a session with techniques or a superset goes back to how it was without them;
+4. a set above two of muscles that stay over the bottom of their range;
+5. a set above two of an accessory, then of another lift;
+6. a whole accessory (from every week, so that all keep the same exercises);
+7. a set of the main lift or of a declared lift, only when nothing else is left.
+
+No movement pattern is dropped. A session that cannot fit even so is left as it is. It applies to new plans and new blocks; stored
+sessions are not rewritten, and what a person adds to a session by hand is not trimmed.
+
+**Dense programs are not fitted.** Their contract is the work they fit in the estimate they plan with; fitting the time shown would
+remove the work they promise. They can still be shown a few minutes longer than their sheet (open, INC-062).
+
+Rest figures: Singer et al. 2024 find a small hypertrophy advantage for resting more than 60 s and no appreciable one past 90 s;
+for strength, rests of two minutes or more are kept (Grgic et al. 2018). The order of the steps is a product decision.
