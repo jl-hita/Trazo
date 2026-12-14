@@ -23,7 +23,9 @@ public sealed record ExerciseMetadata(
     // What the weight of a set means (a name of TrainingLoadMode). Absent: External, or Bodyweight when the exercise is a bodyweight one.
     string? LoadMode = null,
     // Whether the exercise is the lift of its family ("Reference") or a variation of it ("Variation"); absent or empty: neither.
-    string? LiftSpecificity = null);
+    string? LiftSpecificity = null,
+    // The functions of its muscles the exercise serves and how ("Direct" or "Partial"). Absent: none.
+    IReadOnlyDictionary<string, string>? MuscleFunctions = null);
 
 /// <summary>The texts of an exercise in one language.</summary>
 public sealed record ExerciseText(string Name, string Description, string[] Instructions, string[] Tips);
@@ -179,7 +181,8 @@ public static partial class ExerciseMetadataValidator
             One("minimumExperience", input.MinimumExperience, ExerciseCatalogVocabulary.Experiences),
             Many("suitableGoals", input.SuitableGoals, ExerciseCatalogVocabulary.Goals, 1),
             equipment, input.SelectionPriority, effective, emphasis, input.LimitationAreas is null ? null : areas, input.MetadataReviewed, techniques,
-            contributions, preferredRange, allowedRange, loadMode, LiftSpecificity: specificity);
+            contributions, preferredRange, allowedRange, loadMode, LiftSpecificity: specificity,
+            MuscleFunctions: Functions(input.MuscleFunctions, primary, contributions, Fail));
 
         return new ExerciseValidation(clean, errors.ToDictionary(e => e.Key, e => e.Value.ToArray(), StringComparer.Ordinal));
     }
@@ -213,6 +216,25 @@ public static partial class ExerciseMetadataValidator
                 : input.MuscleContributions is null && effective.Contains(muscle) ? TrainingStimulus.Indirect : 0m;
             if (value >= TrainingStimulus.Direct) fail(field, $"A secondary muscle counts less than a whole set ({muscle}).");
             result[muscle] = value;
+        }
+        return result;
+    }
+
+    private static SortedDictionary<string, string> Functions(
+        IReadOnlyDictionary<string, string>? stated, string[] primary, IReadOnlyDictionary<string, decimal> contributions,
+        Action<string, string> fail)
+    {
+        const string field = "muscleFunctions";
+        var result = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (name, value) in stated ?? new Dictionary<string, string>())
+        {
+            var function = ExerciseCatalogVocabulary.Functions.FirstOrDefault(f => string.Equals(f, name, StringComparison.OrdinalIgnoreCase));
+            var role = ExerciseCatalogVocabulary.FunctionRoles.FirstOrDefault(r => string.Equals(r, value, StringComparison.OrdinalIgnoreCase));
+            if (function is null) fail(field, $"Unknown function '{name}'. Use: {string.Join(", ", ExerciseCatalogVocabulary.Functions)}.");
+            else if (role is null) fail(field, $"Use {string.Join(" or ", ExerciseCatalogVocabulary.FunctionRoles)} ({function}).");
+            else if (!TrainingMuscleFunctions.Fits(Enum.Parse<TrainingMuscleFunction>(function), Enum.Parse<TrainingFunctionRole>(role), primary, contributions))
+                fail(field, $"'{function}' does not fit the muscles of the exercise: a direct function needs its muscle as primary, a partial one needs it to count.");
+            else result[function] = role;
         }
         return result;
     }

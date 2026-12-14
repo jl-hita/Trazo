@@ -59,3 +59,7 @@ done with another load in another repetition range or in a deload (`load-progres
 
 `0.35.0`: replacements are ordered also by how much of the replaced exercise they keep, muscle by muscle (INC-013). Generated plans do not
 change; what changes is the list offered to swap an exercise and the replacement made when a new limitation rules one out.
+
+`0.36.0`: the catalog states which functions of a muscle each exercise serves (the three parts of the deltoids, hip extension and
+abduction, and the two actions of the hamstrings) and the quality report of a plan says which are covered. No plan changes: the
+set counts, their coefficients and every selection rule are those of `0.35.0` (the golden changes only in its version line).

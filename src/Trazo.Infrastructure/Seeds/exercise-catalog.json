@@ -55,6 +55,7 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Abdominals": 1,
       "Deltoids": 0,
@@ -74,7 +75,7 @@
   },
   {
     "id": "arnold-press",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Press Arnold",
     "nameEn": "Arnold Press",
@@ -124,6 +125,10 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0,
@@ -196,6 +201,7 @@
     "allowedTechniques": [
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Biceps": 0.5,
@@ -215,7 +221,7 @@
   },
   {
     "id": "ball-leg-curl",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Curl de Piernas con Pelota de Estabilidad",
     "nameEn": "Stability Ball Leg Curl",
@@ -265,6 +271,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "KneeFlexion": "Direct"
+    },
     "muscleContributions": {
       "Hamstrings": 1,
       "Calves": 0,
@@ -282,7 +291,7 @@
   },
   {
     "id": "banded-standing-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl de Pierna de Pie con Banda",
     "nameEn": "Banded Standing Leg Curl",
@@ -332,6 +341,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "KneeFlexion": "Direct"
+    },
     "muscleContributions": {
       "Hamstrings": 1,
       "Calves": 0
@@ -399,6 +411,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Biceps": 0.5,
@@ -416,7 +429,7 @@
   },
   {
     "id": "band-pull-apart",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Band Pull-Apart",
     "nameEn": "Band Pull-Apart",
@@ -465,6 +478,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Direct"
+    },
     "muscleContributions": {
       "UpperBack": 1,
       "Deltoids": 1,
@@ -482,7 +498,7 @@
   },
   {
     "id": "band-row",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Remo con Banda Elástica",
     "nameEn": "Resistance Band Row",
@@ -534,6 +550,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "UpperBack": 1,
       "Lats": 1,
@@ -552,7 +571,7 @@
   },
   {
     "id": "band-shoulder-press",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Press de Hombros con Banda Elástica",
     "nameEn": "Resistance Band Shoulder Press",
@@ -605,6 +624,10 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "Triceps": 0.5,
@@ -622,7 +645,7 @@
   },
   {
     "id": "barbell-bulgarian-split-squat",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Sentadilla Búlgara con Barra",
     "nameEn": "Barbell Bulgarian Split Squat",
@@ -671,6 +694,9 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -739,6 +765,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Biceps": 1,
       "Forearms": 0
@@ -755,7 +782,7 @@
   },
   {
     "id": "barbell-glute-bridge",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Puente de Glúteos con Barra",
     "nameEn": "Barbell Glute Bridge",
@@ -802,6 +829,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Hamstrings": 0
@@ -818,7 +848,7 @@
   },
   {
     "id": "barbell-row",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Remo con Barra Inclinado",
     "nameEn": "Bent-Over Barbell Row",
@@ -870,6 +900,9 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -932,6 +965,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -947,7 +981,7 @@
   },
   {
     "id": "bench-press",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Press de Banca con Barra",
     "nameEn": "Barbell Bench Press",
@@ -1000,6 +1034,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -1017,7 +1054,7 @@
   },
   {
     "id": "bent-knee-inverted-row",
-    "version": 8,
+    "version": 9,
     "source": "trazo-curated",
     "nameEs": "Remo Invertido con Rodillas Flexionadas",
     "nameEn": "Bent-Knee Inverted Row",
@@ -1071,6 +1108,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -1136,6 +1176,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -1151,7 +1192,7 @@
   },
   {
     "id": "bodyweight-reverse-lunge",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Zancada Inversa con Peso Corporal",
     "nameEn": "Bodyweight Reverse Lunge",
@@ -1197,6 +1238,9 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -1214,7 +1258,7 @@
   },
   {
     "id": "bodyweight-squat",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Sentadilla con Peso Corporal",
     "nameEn": "Bodyweight Squat",
@@ -1262,6 +1306,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -1281,7 +1328,7 @@
   },
   {
     "id": "bulgarian-split-squat",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Sentadilla Búlgara",
     "nameEn": "Bulgarian Split Squat",
@@ -1332,6 +1379,9 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -1400,6 +1450,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Abdominals": 1,
       "Obliques": 0
@@ -1465,6 +1516,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Biceps": 1
     },
@@ -1526,6 +1578,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "RotatorCuff": 1,
       "Deltoids": 0
@@ -1593,6 +1646,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0
@@ -1609,7 +1663,7 @@
   },
   {
     "id": "cable-front-raise",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Elevaciones Frontales en Polea",
     "nameEn": "Cable Front Raise",
@@ -1658,6 +1712,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1
     },
@@ -1673,7 +1730,7 @@
   },
   {
     "id": "cable-lateral-raise",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales en Polea",
     "nameEn": "Cable Lateral Raise",
@@ -1728,6 +1785,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "LateralDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0
@@ -1799,6 +1859,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Triceps": 1,
       "Deltoids": 0
@@ -1865,6 +1926,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Obliques": 1,
       "Abdominals": 1,
@@ -1884,7 +1946,7 @@
   },
   {
     "id": "cable-reverse-fly",
-    "version": 8,
+    "version": 9,
     "source": "repdb-free",
     "nameEs": "Pájaro en Polea",
     "nameEn": "Cable Reverse Fly",
@@ -1938,6 +2000,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0.5
@@ -2003,6 +2068,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "HipFlexors": 1,
       "Abdominals": 1,
@@ -2020,7 +2086,7 @@
   },
   {
     "id": "chest-press-machine",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press de Pecho en Máquina",
     "nameEn": "Machine Chest Press",
@@ -2074,6 +2140,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -2091,7 +2160,7 @@
   },
   {
     "id": "chest-supported-db-row",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Remo con Mancuernas con Apoyo en el Pecho",
     "nameEn": "Chest-Supported Dumbbell Row",
@@ -2143,6 +2212,9 @@
       "DropSet",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -2161,7 +2233,7 @@
   },
   {
     "id": "chest-supported-kettlebell-row",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Remo con Pesa Rusa Apoyado en el Pecho",
     "nameEn": "Chest-Supported Kettlebell Row",
@@ -2215,6 +2287,9 @@
       "DropSet",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -2233,7 +2308,7 @@
   },
   {
     "id": "chest-supported-machine-row",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Remo en Máquina con Apoyo en el Pecho",
     "nameEn": "Chest-Supported Machine Row",
@@ -2290,6 +2365,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -2308,7 +2386,7 @@
   },
   {
     "id": "chest-supported-t-bar-row",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Remo en T con Apoyo en el Pecho",
     "nameEn": "Chest-Supported T-Bar Row",
@@ -2360,6 +2438,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -2431,6 +2512,7 @@
     "allowedTechniques": [
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Biceps": 0.5,
@@ -2448,7 +2530,7 @@
   },
   {
     "id": "close-grip-bench-press",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Press de Banca con Agarre Cerrado",
     "nameEn": "Close-Grip Bench Press",
@@ -2499,6 +2581,9 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Triceps": 1,
       "Chest": 1,
@@ -2516,7 +2601,7 @@
   },
   {
     "id": "db-bench-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press de Banca con Mancuernas",
     "nameEn": "Dumbbell Bench Press",
@@ -2565,6 +2650,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -2629,6 +2717,7 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0
@@ -2645,7 +2734,7 @@
   },
   {
     "id": "db-squat",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Sentadilla con Mancuernas",
     "nameEn": "Dumbbell Squat",
@@ -2696,6 +2785,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -2757,6 +2849,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Abdominals": 1,
       "HipFlexors": 0
@@ -2773,7 +2866,7 @@
   },
   {
     "id": "deadlift",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Peso Muerto con Barra",
     "nameEn": "Barbell Deadlift",
@@ -2828,6 +2921,10 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct",
+      "HamstringHipExtension": "Partial"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "ErectorSpinae": 0.5,
@@ -2847,7 +2944,7 @@
   },
   {
     "id": "deficit-deadlift",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Peso Muerto con Déficit",
     "nameEn": "Deficit Deadlift",
@@ -2900,6 +2997,10 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct",
+      "HamstringHipExtension": "Partial"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "ErectorSpinae": 0.5,
@@ -2970,6 +3071,7 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Abdominals": 1,
       "Obliques": 0,
@@ -2988,7 +3090,7 @@
   },
   {
     "id": "dumbbell-bent-over-row",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Remo Inclinado con Mancuernas",
     "nameEn": "Bent-Over Dumbbell Row",
@@ -3040,6 +3142,9 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -3107,6 +3212,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Biceps": 1,
       "Forearms": 0
@@ -3175,6 +3281,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Forearms": 1,
       "UpperBack": 0.5,
@@ -3195,7 +3302,7 @@
   },
   {
     "id": "dumbbell-front-raise",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Elevaciones Frontales con Mancuernas",
     "nameEn": "Dumbbell Front Raise",
@@ -3244,6 +3351,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1
     },
@@ -3259,7 +3369,7 @@
   },
   {
     "id": "dumbbell-reverse-fly",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Pájaro con Mancuernas",
     "nameEn": "Dumbbell Reverse Fly",
@@ -3313,6 +3423,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0.5
@@ -3329,7 +3442,7 @@
   },
   {
     "id": "dumbbell-romanian-deadlift",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Peso Muerto Rumano con Mancuernas",
     "nameEn": "Dumbbell Romanian Deadlift",
@@ -3381,6 +3494,10 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct",
+      "HamstringHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Hamstrings": 1,
@@ -3399,7 +3516,7 @@
   },
   {
     "id": "dumbbell-shoulder-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press de Hombros con Mancuernas",
     "nameEn": "Dumbbell Shoulder Press",
@@ -3452,6 +3569,10 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0,
@@ -3518,6 +3639,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "UpperBack": 1,
       "Forearms": 0
@@ -3581,6 +3703,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -3596,7 +3719,7 @@
   },
   {
     "id": "elevated-pike-push-up",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pica con Manos Elevadas",
     "nameEn": "Elevated Pike Push-Up",
@@ -3647,6 +3770,10 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "Triceps": 0.5,
@@ -3664,7 +3791,7 @@
   },
   {
     "id": "face-pull",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Face Pull en Polea",
     "nameEn": "Cable Face Pull",
@@ -3714,6 +3841,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 1
@@ -3730,7 +3860,7 @@
   },
   {
     "id": "front-squat",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Sentadilla Frontal",
     "nameEn": "Front Squat",
@@ -3785,6 +3915,9 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -3804,7 +3937,7 @@
   },
   {
     "id": "glute-bridge",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Puente de Glúteos",
     "nameEn": "Glute Bridge",
@@ -3849,6 +3982,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Hamstrings": 0
@@ -3865,7 +4001,7 @@
   },
   {
     "id": "goblet-squat",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Sentadilla Goblet",
     "nameEn": "Goblet Squat",
@@ -3914,6 +4050,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -3932,7 +4071,7 @@
   },
   {
     "id": "good-morning",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Buenos Días con Barra",
     "nameEn": "Good Morning",
@@ -3980,6 +4119,10 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct",
+      "HamstringHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Hamstrings": 1,
@@ -3997,7 +4140,7 @@
   },
   {
     "id": "hack-squat",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Hack Squat",
     "nameEn": "Hack Squat",
@@ -4052,6 +4195,9 @@
     "allowedTechniques": [
       "DropSet"
     ],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -4121,6 +4267,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Biceps": 1,
       "Forearms": 0
@@ -4137,7 +4284,7 @@
   },
   {
     "id": "handstand-push-up",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pino",
     "nameEn": "Handstand Push-Up",
@@ -4186,6 +4333,10 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "Triceps": 0.5,
@@ -4255,6 +4406,7 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "HipFlexors": 1,
       "Abdominals": 1,
@@ -4323,6 +4475,7 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "HipFlexors": 1,
       "Abdominals": 1,
@@ -4341,7 +4494,7 @@
   },
   {
     "id": "hex-bar-deadlift",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Peso Muerto con Barra Hexagonal",
     "nameEn": "Hex Bar Deadlift",
@@ -4398,6 +4551,10 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct",
+      "HamstringHipExtension": "Partial"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -4418,7 +4575,7 @@
   },
   {
     "id": "hip-abduction",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Abducción de Cadera en Máquina",
     "nameEn": "Machine Hip Abduction",
@@ -4468,6 +4625,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "HipAbduction": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Abductors": 1
@@ -4534,6 +4694,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Adductors": 1
     },
@@ -4549,7 +4710,7 @@
   },
   {
     "id": "hip-thrust",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Hip Thrust con Barra",
     "nameEn": "Barbell Hip Thrust",
@@ -4597,6 +4758,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Hamstrings": 0
@@ -4613,7 +4777,7 @@
   },
   {
     "id": "horizontal-leg-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Prensa de Piernas Horizontal",
     "nameEn": "Horizontal Leg Press",
@@ -4665,6 +4829,9 @@
       "DropSet",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -4683,7 +4850,7 @@
   },
   {
     "id": "incline-bench-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press en Banco Inclinado con Barra",
     "nameEn": "Incline Barbell Bench Press",
@@ -4736,6 +4903,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -4800,6 +4970,7 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "UpperBack": 1,
       "Deltoids": 0
@@ -4868,6 +5039,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Biceps": 1
     },
@@ -4883,7 +5055,7 @@
   },
   {
     "id": "incline-db-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press con Mancuernas en Banco Inclinado",
     "nameEn": "Incline Dumbbell Press",
@@ -4933,6 +5105,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -4950,7 +5125,7 @@
   },
   {
     "id": "incline-push-ups",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Flexiones Inclinadas",
     "nameEn": "Incline Push-Up",
@@ -5006,6 +5181,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -5023,7 +5201,7 @@
   },
   {
     "id": "inverted-row",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Remo Invertido",
     "nameEn": "Inverted Row",
@@ -5080,6 +5258,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -5145,6 +5326,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "TibialisAnterior": 1
     },
@@ -5160,7 +5342,7 @@
   },
   {
     "id": "kneeling-cable-row",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Remo en Polea Arrodillado",
     "nameEn": "Kneeling Cable Row",
@@ -5215,6 +5397,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -5233,7 +5418,7 @@
   },
   {
     "id": "knee-push-ups",
-    "version": 8,
+    "version": 9,
     "source": "repdb-free",
     "nameEs": "Flexiones con Rodillas Apoyadas",
     "nameEn": "Knee Push-Up",
@@ -5289,6 +5474,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -5307,7 +5495,7 @@
   },
   {
     "id": "lateral-raise",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales con Mancuernas",
     "nameEn": "Dumbbell Lateral Raise",
@@ -5358,6 +5546,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "LateralDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1
     },
@@ -5429,6 +5620,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Biceps": 0.5,
@@ -5447,7 +5639,7 @@
   },
   {
     "id": "leg-curl",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Curl de Piernas Tumbado",
     "nameEn": "Lying Leg Curl",
@@ -5498,6 +5690,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "KneeFlexion": "Direct"
+    },
     "muscleContributions": {
       "Hamstrings": 1,
       "Calves": 0
@@ -5563,6 +5758,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Quadriceps": 1
     },
@@ -5578,7 +5774,7 @@
   },
   {
     "id": "leg-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Prensa de Piernas",
     "nameEn": "Leg Press",
@@ -5632,6 +5828,9 @@
       "DropSet",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -5697,6 +5896,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -5756,6 +5956,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Abdominals": 1,
       "HipFlexors": 1,
@@ -5822,6 +6023,7 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "ErectorSpinae": 1,
       "Glutes": 0,
@@ -5888,6 +6090,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Biceps": 1
     },
@@ -5953,6 +6156,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -6021,6 +6225,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -6038,7 +6243,7 @@
   },
   {
     "id": "machine-reverse-fly",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Pájaro en Máquina",
     "nameEn": "Machine Reverse Fly",
@@ -6092,6 +6297,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0.5
@@ -6160,6 +6368,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Abdominals": 1,
       "Obliques": 0
@@ -6176,7 +6385,7 @@
   },
   {
     "id": "machine-shoulder-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press de Hombros en Máquina",
     "nameEn": "Machine Shoulder Press",
@@ -6232,6 +6441,10 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0,
@@ -6298,6 +6511,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Biceps": 0.5,
@@ -6316,7 +6530,7 @@
   },
   {
     "id": "nordic-hamstring-curl",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Curl Nórdico de Isquiotibiales",
     "nameEn": "Nordic Hamstring Curl",
@@ -6365,6 +6579,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "KneeFlexion": "Direct"
+    },
     "muscleContributions": {
       "Hamstrings": 1,
       "Calves": 0,
@@ -6382,7 +6599,7 @@
   },
   {
     "id": "ohp",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press Militar con Barra",
     "nameEn": "Barbell Overhead Press",
@@ -6436,6 +6653,10 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0,
@@ -6453,7 +6674,7 @@
   },
   {
     "id": "one-arm-seated-cable-row",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Remo Unilateral Sentado en Polea",
     "nameEn": "One-Arm Seated Cable Row",
@@ -6509,6 +6730,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -6579,6 +6803,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Triceps": 1
     },
@@ -6594,7 +6819,7 @@
   },
   {
     "id": "parallel-bar-dips",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Fondos en Paralelas",
     "nameEn": "Parallel Bar Dips",
@@ -6646,6 +6871,9 @@
     "allowedTechniques": [
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Triceps": 1,
@@ -6663,7 +6891,7 @@
   },
   {
     "id": "paused-bench-press",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Press de Banca con Pausa",
     "nameEn": "Paused Bench Press",
@@ -6713,6 +6941,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -6730,7 +6961,7 @@
   },
   {
     "id": "pause-squat",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Sentadilla con Pausa",
     "nameEn": "Pause Squat",
@@ -6783,6 +7014,9 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -6855,6 +7089,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -6872,7 +7107,7 @@
   },
   {
     "id": "pendlay-row",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Remo Pendlay",
     "nameEn": "Pendlay Row",
@@ -6923,6 +7158,9 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -6942,7 +7180,7 @@
   },
   {
     "id": "pike-push-up",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Flexiones en Pica",
     "nameEn": "Pike Push-Up",
@@ -6992,6 +7230,10 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "Triceps": 0.5,
@@ -7009,7 +7251,7 @@
   },
   {
     "id": "pistol-squat",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Sentadilla a una Pierna (Pistol)",
     "nameEn": "Pistol Squat",
@@ -7057,6 +7299,9 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -7121,6 +7366,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Abdominals": 1,
       "Obliques": 0,
@@ -7140,7 +7386,7 @@
   },
   {
     "id": "plate-loaded-glute-drive",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Hip Thrust en Máquina de Discos",
     "nameEn": "Plate-Loaded Glute Drive",
@@ -7188,6 +7434,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Hamstrings": 0,
@@ -7256,6 +7505,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Biceps": 1
     },
@@ -7323,6 +7573,7 @@
     "allowedTechniques": [
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Biceps": 0.5,
@@ -7341,7 +7592,7 @@
   },
   {
     "id": "push-press",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Push Press",
     "nameEn": "Push Press",
@@ -7393,6 +7644,10 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "Triceps": 0.5,
@@ -7411,7 +7666,7 @@
   },
   {
     "id": "push-up",
-    "version": 8,
+    "version": 9,
     "source": "repdb-free",
     "nameEs": "Flexiones",
     "nameEn": "Push-Up",
@@ -7465,6 +7720,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -7482,7 +7740,7 @@
   },
   {
     "id": "rack-pull",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Peso Muerto desde Rack",
     "nameEn": "Rack Pull",
@@ -7536,6 +7794,9 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "UpperBack": 0.5,
@@ -7556,7 +7817,7 @@
   },
   {
     "id": "reverse-lunge",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Zancada Inversa con Mancuernas",
     "nameEn": "Reverse Lunge",
@@ -7605,6 +7866,9 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -7671,6 +7935,7 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Quadriceps": 1,
       "HipFlexors": 0,
@@ -7688,7 +7953,7 @@
   },
   {
     "id": "romanian-deadlift",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Peso Muerto Rumano",
     "nameEn": "Romanian Deadlift",
@@ -7739,6 +8004,10 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct",
+      "HamstringHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Hamstrings": 1,
@@ -7807,6 +8076,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 0,
       "Quadriceps": 0,
@@ -7828,7 +8098,7 @@
   },
   {
     "id": "seated-barbell-overhead-press",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Press Militar Sentado con Barra",
     "nameEn": "Seated Barbell Overhead Press",
@@ -7880,6 +8150,10 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0,
@@ -7897,7 +8171,7 @@
   },
   {
     "id": "seated-cable-row",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Remo Sentado en Polea",
     "nameEn": "Seated Cable Row",
@@ -7955,6 +8229,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -8022,6 +8299,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -8085,6 +8363,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -8100,7 +8379,7 @@
   },
   {
     "id": "seated-dumbbell-lateral-raise",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales Sentado con Mancuernas",
     "nameEn": "Seated Dumbbell Lateral Raise",
@@ -8157,6 +8436,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "LateralDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0
@@ -8173,7 +8455,7 @@
   },
   {
     "id": "seated-leg-curl",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Curl de Piernas Sentado",
     "nameEn": "Seated Leg Curl",
@@ -8224,6 +8506,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "KneeFlexion": "Direct"
+    },
     "muscleContributions": {
       "Hamstrings": 1,
       "Calves": 0
@@ -8289,6 +8574,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "UpperBack": 1
     },
@@ -8304,7 +8590,7 @@
   },
   {
     "id": "side-lying-hip-abduction",
-    "version": 7,
+    "version": 8,
     "source": "repdb-free",
     "nameEs": "Abducción de Cadera Tumbado de Lado",
     "nameEn": "Side-Lying Hip Abduction",
@@ -8351,6 +8637,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "HipAbduction": "Direct"
+    },
     "muscleContributions": {
       "Abductors": 1,
       "Glutes": 1
@@ -8415,6 +8704,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Adductors": 1
     },
@@ -8476,6 +8766,7 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Obliques": 1,
       "Abdominals": 1,
@@ -8493,7 +8784,7 @@
   },
   {
     "id": "single-arm-db-row",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Remo con Mancuerna a un Brazo",
     "nameEn": "Single-Arm Dumbbell Row",
@@ -8545,6 +8836,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -8563,7 +8857,7 @@
   },
   {
     "id": "single-arm-plate-loaded-lateral-raise",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales a un Brazo en Máquina de Discos",
     "nameEn": "Single-Arm Plate-Loaded Lateral Raise",
@@ -8618,6 +8912,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "LateralDeltoid": "Direct"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "UpperBack": 0
@@ -8634,7 +8931,7 @@
   },
   {
     "id": "single-leg-glute-bridge",
-    "version": 6,
+    "version": 7,
     "source": "trazo-curated",
     "nameEs": "Puente de Glúteos a una Pierna",
     "nameEn": "Single-Leg Glute Bridge",
@@ -8677,6 +8974,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Hamstrings": 0
@@ -8738,6 +9038,7 @@
       "Elbow"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Triceps": 1
     },
@@ -8753,7 +9054,7 @@
   },
   {
     "id": "smith-machine-bench-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press de Banca en Máquina Smith",
     "nameEn": "Smith Machine Bench Press",
@@ -8805,6 +9106,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -8868,6 +9172,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -8883,7 +9188,7 @@
   },
   {
     "id": "smith-machine-incline-bench-press",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Press Inclinado en Máquina Smith",
     "nameEn": "Smith Machine Incline Bench Press",
@@ -8935,6 +9240,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Deltoids": 0,
@@ -8952,7 +9260,7 @@
   },
   {
     "id": "smith-machine-squat",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Sentadilla en Máquina Smith",
     "nameEn": "Smith Machine Squat",
@@ -9002,6 +9310,9 @@
     "emphasis": [],
     "limitationAreas": [],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -9020,7 +9331,7 @@
   },
   {
     "id": "squat",
-    "version": 5,
+    "version": 6,
     "source": "repdb-free",
     "nameEs": "Sentadilla Trasera con Barra",
     "nameEn": "Barbell Back Squat",
@@ -9075,6 +9386,9 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -9146,6 +9460,7 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Abdominals": 1,
       "Deltoids": 0,
@@ -9213,6 +9528,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Calves": 1
     },
@@ -9228,7 +9544,7 @@
   },
   {
     "id": "standing-hip-abduction",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Abducción de Cadera de Pie",
     "nameEn": "Standing Hip Abduction",
@@ -9279,6 +9595,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "HipAbduction": "Direct"
+    },
     "muscleContributions": {
       "Abductors": 1,
       "Glutes": 1,
@@ -9296,7 +9615,7 @@
   },
   {
     "id": "step-ups",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Subidas al Escalón",
     "nameEn": "Step-Up",
@@ -9349,6 +9668,9 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -9419,6 +9741,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Deltoids": 0,
@@ -9436,7 +9759,7 @@
   },
   {
     "id": "sumo-deadlift",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Peso Muerto Sumo",
     "nameEn": "Sumo Deadlift",
@@ -9488,6 +9811,9 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -9509,7 +9835,7 @@
   },
   {
     "id": "t-bar-row",
-    "version": 4,
+    "version": 5,
     "source": "repdb-free",
     "nameEs": "Remo en T",
     "nameEn": "T-Bar Row",
@@ -9565,6 +9891,9 @@
       "LowerBack"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Lats": 1,
       "UpperBack": 1,
@@ -9631,6 +9960,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Triceps": 1
     },
@@ -9646,7 +9976,7 @@
   },
   {
     "id": "trx-hamstring-curl",
-    "version": 6,
+    "version": 7,
     "source": "repdb-free",
     "nameEs": "Curl de Isquiotibiales con TRX",
     "nameEn": "TRX Hamstring Curl",
@@ -9697,6 +10027,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "KneeFlexion": "Direct"
+    },
     "muscleContributions": {
       "Hamstrings": 1,
       "Calves": 0,
@@ -9768,6 +10101,7 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Biceps": 0.5,
@@ -9785,7 +10119,7 @@
   },
   {
     "id": "walking-lunge",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Zancada Caminando con Mancuernas",
     "nameEn": "Dumbbell Walking Lunge",
@@ -9834,6 +10168,9 @@
       "Knee"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Quadriceps": 1,
       "Glutes": 1,
@@ -9852,7 +10189,7 @@
   },
   {
     "id": "weighted-dip",
-    "version": 4,
+    "version": 5,
     "source": "trazo-curated",
     "nameEs": "Fondos con Lastre",
     "nameEn": "Weighted Dip",
@@ -9902,6 +10239,9 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Chest": 1,
       "Triceps": 1,
@@ -9970,6 +10310,7 @@
       "Elbow"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {},
     "muscleContributions": {
       "Lats": 1,
       "Biceps": 0.5,
@@ -9988,7 +10329,7 @@
   },
   {
     "id": "wide-grip-seated-cable-row",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Remo Sentado en Polea con Agarre Ancho",
     "nameEn": "Wide-Grip Seated Cable Row",
@@ -10043,6 +10384,9 @@
       "MyoReps",
       "RestPause"
     ],
+    "muscleFunctions": {
+      "PosteriorDeltoid": "Partial"
+    },
     "muscleContributions": {
       "UpperBack": 1,
       "Lats": 0.5,
@@ -10061,7 +10405,7 @@
   },
   {
     "id": "zercher-squat",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Sentadilla Zercher",
     "nameEn": "Zercher Squat",
@@ -10114,6 +10458,9 @@
       "Wrist"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "GluteHipExtension": "Direct"
+    },
     "muscleContributions": {
       "Glutes": 1,
       "Quadriceps": 1,
@@ -10133,7 +10480,7 @@
   },
   {
     "id": "z-press",
-    "version": 5,
+    "version": 6,
     "source": "trazo-curated",
     "nameEs": "Z Press",
     "nameEn": "Z Press",
@@ -10184,6 +10531,10 @@
       "Shoulder"
     ],
     "allowedTechniques": [],
+    "muscleFunctions": {
+      "AnteriorDeltoid": "Direct",
+      "LateralDeltoid": "Partial"
+    },
     "muscleContributions": {
       "Deltoids": 1,
       "Triceps": 0.5,

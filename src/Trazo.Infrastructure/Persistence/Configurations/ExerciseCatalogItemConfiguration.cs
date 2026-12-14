@@ -41,6 +41,14 @@ public sealed class ExerciseCatalogItemConfiguration : IEntityTypeConfiguration<
                     (left, right) => left!.Count == right!.Count && !left.Except(right).Any(),
                     value => value.Aggregate(0, (hash, pair) => hash ^ HashCode.Combine(pair.Key, pair.Value)),
                     value => new Dictionary<string, decimal>(value)));
+        builder.Property(x => x.MuscleFunctions).HasColumnType("jsonb").IsRequired()
+            .HasConversion(
+                value => JsonSerializer.Serialize(value, (JsonSerializerOptions?)null),
+                stored => JsonSerializer.Deserialize<Dictionary<string, string>>(stored, (JsonSerializerOptions?)null) ?? new Dictionary<string, string>(),
+                new ValueComparer<Dictionary<string, string>>(
+                    (left, right) => left!.Count == right!.Count && !left.Except(right).Any(),
+                    value => value.Aggregate(0, (hash, pair) => hash ^ HashCode.Combine(pair.Key, pair.Value)),
+                    value => new Dictionary<string, string>(value)));
         builder.Property(x => x.Emphasis).HasColumnType("text[]").IsRequired();
         builder.Property(x => x.LimitationAreas).HasColumnType("text[]").IsRequired();
         builder.Property(x => x.AllowedTechniques).HasColumnType("text[]").IsRequired();

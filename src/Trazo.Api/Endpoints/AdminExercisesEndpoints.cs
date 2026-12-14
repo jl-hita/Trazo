@@ -276,7 +276,7 @@ public static partial class AdminExercisesEndpoints
         i.IsBodyweight ?? false, i.MovementPattern ?? "", i.PrimaryMuscles ?? [], i.SecondaryMuscles ?? [],
         i.MinimumExperience ?? "", i.SuitableGoals ?? [], i.RequiredEquipment ?? [], i.SelectionPriority ?? 50,
         i.EffectiveSecondaryMuscles, i.Emphasis, i.LimitationAreas, i.MetadataReviewed ?? false, i.AllowedTechniques,
-        i.MuscleContributions, i.HypertrophyPreferredRepRange, i.HypertrophyAllowedRepRange, i.LoadMode, i.LiftSpecificity);
+        i.MuscleContributions, i.HypertrophyPreferredRepRange, i.HypertrophyAllowedRepRange, i.LoadMode, i.LiftSpecificity, i.MuscleFunctions);
 
     /// <summary>
     /// An editor that does not send the coefficients or the ranges keeps the stored ones: a coefficient survives while its muscle
@@ -296,7 +296,7 @@ public static partial class AdminExercisesEndpoints
             {
                 HypertrophyPreferredRepRange = stored.HypertrophyPreferredRepRange, HypertrophyAllowedRepRange = stored.HypertrophyAllowedRepRange
             };
-        if (requested.MuscleContributions is not null || stored.MuscleContributions is null) return result;
+        if (requested.MuscleContributions is not null || stored.MuscleContributions is null) return KeepFunctions(stored, result);
         var primary = (requested.PrimaryMuscles ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var effective = (requested.EffectiveSecondaryMuscles ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var cardio = string.Equals(requested.MovementPattern, "Cardio", StringComparison.OrdinalIgnoreCase);
@@ -307,7 +307,24 @@ public static partial class AdminExercisesEndpoints
             var before = stored.MuscleContributions.GetValueOrDefault(muscle);
             kept[muscle] = !effective.Contains(muscle) ? 0m : before is > 0m and < 1m ? before : TrainingStimulus.Indirect;
         }
-        return result with { MuscleContributions = kept };
+        return KeepFunctions(stored, result with { MuscleContributions = kept });
+    }
+
+    /// <summary>
+    /// An editor that does not send the functions keeps the stored ones that still fit the muscles of the request. An exercise moved
+    /// to another movement pattern loses them: they described the old movement.
+    /// </summary>
+    private static ExerciseMetadata KeepFunctions(ExerciseMetadata stored, ExerciseMetadata requested)
+    {
+        if (requested.MuscleFunctions is not null) return requested;
+        if (stored.MuscleFunctions is null || stored.MovementPattern != requested.MovementPattern) return requested;
+        // The coefficients the request will end up with, defaults included, decide which partial functions still have their muscle.
+        var graded = ExerciseMetadataValidator.Validate(requested).Metadata;
+        var kept = stored.MuscleFunctions
+            .Where(f => TrainingMuscleFunctions.Fits(Enum.Parse<TrainingMuscleFunction>(f.Key), Enum.Parse<TrainingFunctionRole>(f.Value),
+                graded.PrimaryMuscles, graded.MuscleContributions ?? new Dictionary<string, decimal>()))
+            .ToDictionary(f => f.Key, f => f.Value, StringComparer.Ordinal);
+        return requested with { MuscleFunctions = kept };
     }
 
     private static void Apply(ExerciseCatalogItem item, ExerciseMetadata c)
@@ -322,6 +339,7 @@ public static partial class AdminExercisesEndpoints
         item.LimitationAreas = c.LimitationAreas ?? []; item.MetadataReviewed = c.MetadataReviewed;
         item.AllowedTechniques = c.AllowedTechniques ?? [];
         item.MuscleContributions = new Dictionary<string, decimal>(c.MuscleContributions ?? new Dictionary<string, decimal>());
+        item.MuscleFunctions = new Dictionary<string, string>(c.MuscleFunctions ?? new Dictionary<string, string>());
         item.PreferredMinRepetitions = c.HypertrophyPreferredRepRange?.Min; item.PreferredMaxRepetitions = c.HypertrophyPreferredRepRange?.Max;
         item.AllowedMinRepetitions = c.HypertrophyAllowedRepRange?.Min; item.AllowedMaxRepetitions = c.HypertrophyAllowedRepRange?.Max;
     }
@@ -359,7 +377,7 @@ public static partial class AdminExercisesEndpoints
             x.SelectionPriority, x.IsActive, !seedIndex.Contains(id) && (meta?.IsLocallyCurated ?? false), meta?.SourceSystem, slots, x.CreatedAt, x.UpdatedAt,
             seedIndex.Contains(id), x.EffectiveSecondaryMuscles, x.Emphasis, x.LimitationAreas, x.MetadataReviewed, x.AllowedTechniques,
             x.MuscleContributions, ExerciseSeedReportService.Metadata(x).HypertrophyPreferredRepRange,
-            ExerciseSeedReportService.Metadata(x).HypertrophyAllowedRepRange, x.LoadMode, x.LiftSpecificity);
+            ExerciseSeedReportService.Metadata(x).HypertrophyAllowedRepRange, x.LoadMode, x.LiftSpecificity, x.MuscleFunctions);
     }
 
     private static void Log(ILoggerFactory loggerFactory, ClaimsPrincipal principal, string action, string exerciseId) =>
@@ -386,7 +404,7 @@ public sealed record AdminExerciseDetail(
     string[] EffectiveSecondaryMuscles, string[] Emphasis, string[] LimitationAreas, bool MetadataReviewed, string[] AllowedTechniques,
     IReadOnlyDictionary<string, decimal> MuscleContributions,
     TrainingRepetitionRange? HypertrophyPreferredRepRange, TrainingRepetitionRange? HypertrophyAllowedRepRange,
-    string LoadMode = "External", string LiftSpecificity = "");
+    string LoadMode = "External", string LiftSpecificity = "", IReadOnlyDictionary<string, string>? MuscleFunctions = null);
 
 public sealed record AdminExerciseInput(
     string? Id, string? NameEs, string? NameEn, string? DescriptionEs, string[]? InstructionsEs, string[]? TipsEs,
@@ -396,7 +414,7 @@ public sealed record AdminExerciseInput(
     string[]? EffectiveSecondaryMuscles = null, string[]? Emphasis = null, string[]? LimitationAreas = null, bool? MetadataReviewed = null,
     string[]? AllowedTechniques = null, Dictionary<string, decimal>? MuscleContributions = null,
     TrainingRepetitionRange? HypertrophyPreferredRepRange = null, TrainingRepetitionRange? HypertrophyAllowedRepRange = null,
-    string? LoadMode = null, string? LiftSpecificity = null);
+    string? LoadMode = null, string? LiftSpecificity = null, Dictionary<string, string>? MuscleFunctions = null);
 
 public sealed record AdminExerciseOptions(
     string[] MovementPatterns, string[] Difficulties, string[] Experiences, string[] Equipment, string[] ForceTypes,

@@ -68,6 +68,7 @@ public sealed class ExerciseSeedReportService(TrazoDbContext db)
             // The seed text may leave defaults unsaid: the validated entry is what the catalog stores.
             var canonical = ExerciseMetadataValidator.Validate(expected).Metadata;
             Check(engine, "muscleContributions", ExerciseCatalogSeeder.SameContributions(row.MuscleContributions, canonical.MuscleContributions));
+            Check(engine, "muscleFunctions", ExerciseCatalogSeeder.SameFunctions(row.MuscleFunctions, canonical.MuscleFunctions));
             var stored_ = Metadata(row);
             Check(engine, "hypertrophyPreferredRepRange", canonical.HypertrophyPreferredRepRange == stored_.HypertrophyPreferredRepRange);
             Check(engine, "hypertrophyAllowedRepRange", canonical.HypertrophyAllowedRepRange == stored_.HypertrophyAllowedRepRange);
@@ -130,7 +131,8 @@ public sealed class ExerciseSeedReportService(TrazoDbContext db)
         item.SelectionPriority, item.EffectiveSecondaryMuscles, item.Emphasis, item.LimitationAreas, item.MetadataReviewed, item.AllowedTechniques,
         item.MuscleContributions.Count == 0 ? null : item.MuscleContributions,
         Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions), Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions),
-        item.LoadMode, item.LiftSpecificity);
+        item.LoadMode, item.LiftSpecificity,
+        item.MuscleFunctions.Count == 0 ? null : item.MuscleFunctions);
 
     private static TrainingRepetitionRange? Range(int? min, int? max) => min is { } low && max is { } high ? new(low, high) : null;
 

@@ -39,8 +39,12 @@ Sources were read from abstracts and search extracts, not from every full text. 
 Known weak points, to review first:
 
 1. **Deadlifts** (hamstrings and lower back 0.5): no study found that measures hamstring growth from the conventional deadlift.
-2. **Deltoids**: the group does not separate anterior, lateral and posterior parts, so presses and rows count 0 for it. This
-   under-counts the front and rear delts on purpose; splitting the group would need new data and a catalog review.
+2. **Deltoids**: the set count of the group does not separate its parts, so presses and rows count 0 for it. That under-counts
+   the front and rear delts on purpose; which part is trained is stated by the functions below, without adding sets.
+4. **Lower back**: deadlifts and the rack pull count 0.5 while Romanian deadlifts and good mornings count 0, although their
+   isometric demand is at least similar. No evidence found to decide which side is right; left for professional review.
+5. **Trap-bar versus sumo deadlift**: the trap bar counts 0.5 for the hamstrings and the sumo deadlift 0. No training study of
+   either; left as it was.
 3. **Single-leg squats** count nothing for the adductors, though they probably train them.
 4. **Isometric exercises** (planks, carries) are counted in "repetitions" by convention.
 
@@ -109,6 +113,125 @@ reason behind it.
 - **G19** (6-15, allowed 5-20) — Zona media exigente.
 - **G20** (4-10, allowed 3-15) — Zona media avanzada.
 - **G21** (10-20, allowed 6-30) — Cardio: solo por completar el catálogo; el generador no lo programa como fuerza.
+
+## Functions
+
+The set count of a muscle group does not say which part or action of it was trained. `muscleFunctions` answers that for three groups,
+as a yes/no question of coverage: **it has no coefficient and never adds sets** to the group.
+
+| Function | Group | Direct | Partial | Level of evidence |
+|---|---|---|---|---|
+| AnteriorDeltoid | Deltoids | Overhead presses, front raises | Horizontal and inclined presses, dips, push-ups | Bench press training enlarged the anterior deltoid, less than the pectoral (Lanza et al. 2024, *J Bodyw Mov Ther*, DOI 10.1016/j.jbmt.2024.07.054; MRI, 24 untrained men). The other presses are an extrapolation; "direct" for overhead presses is biomechanics |
+| LateralDeltoid | Deltoids | Lateral raises | Overhead presses | Lateral raise training enlarged it (Larsen et al. 2025, DOI 10.3389/fphys.2025.1611468; no control group). The bench press did **not** (Lanza 2024). "Partial" for overhead presses is an inference: no training study found |
+| PosteriorDeltoid | Deltoids | Reverse flies, face pull, band pull-apart | Horizontal rows | **Biomechanics only.** No training study found measuring it for rows or flies |
+| GluteHipExtension | Glutes | Squats, hinges, bridges, thrusts, single-leg work | — | Squats and hip thrusts grew the gluteus maximus similarly (Plotkin et al. 2023); deep squats grew it (Kubo et al. 2019). Other members of the families are an extrapolation |
+| HipAbduction | Abductors | Hip abductions | — | Anatomy. Kept apart so that abductions are not read as hip extension |
+| HamstringHipExtension | Hamstrings | Romanian deadlift, good morning | Deadlift, deficit deadlift, trap-bar deadlift | Stiff-leg and Romanian deadlifts and 45° hip extensions enlarge hamstrings (Bourne et al. 2017, DOI 10.1136/bjsports-2016-096130; Morin et al. 2025, DOI 10.1152/japplphysiol.00237.2025). No study found for deadlifts that also extend the knee, so they stay partial; the good morning is an inference |
+| KneeFlexion | Hamstrings | Leg curls, Nordic curl | — | Trains the short head of the biceps femoris too, which hip extension cannot (anatomy) |
+
+Squats and hip thrusts grow little or no hamstring (Kubo 2019; Plotkin 2023) and state no hamstring function. Stabilising and
+incidental work states none. Vertical pulls, chest flies and straight-arm work state no deltoid function: nothing found justifies it.
+
+How coverage is read (`TrainingMuscleFunctions.Cover`): direct and partial sets are reported apart and never added together. A function
+with only partial sets is not covered. An exercise nobody has graded (custom or imported) is **not assessed**, which is not the same as
+missing. The plan's quality report carries it; no plan is generated differently because of it yet.
+
+Sources were read from abstracts, not full texts.
+
+| Exercise | Direct | Partial |
+|---|---|---|
+| arnold-press | AnteriorDeltoid | LateralDeltoid |
+| ball-leg-curl | KneeFlexion | — |
+| band-pull-apart | PosteriorDeltoid | — |
+| band-row | — | PosteriorDeltoid |
+| band-shoulder-press | AnteriorDeltoid | LateralDeltoid |
+| banded-standing-curl | KneeFlexion | — |
+| barbell-bulgarian-split-squat | GluteHipExtension | — |
+| barbell-glute-bridge | GluteHipExtension | — |
+| barbell-row | — | PosteriorDeltoid |
+| bench-press | — | AnteriorDeltoid |
+| bent-knee-inverted-row | — | PosteriorDeltoid |
+| bodyweight-reverse-lunge | GluteHipExtension | — |
+| bodyweight-squat | GluteHipExtension | — |
+| bulgarian-split-squat | GluteHipExtension | — |
+| cable-front-raise | AnteriorDeltoid | — |
+| cable-lateral-raise | LateralDeltoid | — |
+| cable-reverse-fly | PosteriorDeltoid | — |
+| chest-press-machine | — | AnteriorDeltoid |
+| chest-supported-db-row | — | PosteriorDeltoid |
+| chest-supported-kettlebell-row | — | PosteriorDeltoid |
+| chest-supported-machine-row | — | PosteriorDeltoid |
+| chest-supported-t-bar-row | — | PosteriorDeltoid |
+| close-grip-bench-press | — | AnteriorDeltoid |
+| db-bench-press | — | AnteriorDeltoid |
+| db-squat | GluteHipExtension | — |
+| deadlift | GluteHipExtension | HamstringHipExtension |
+| deficit-deadlift | GluteHipExtension | HamstringHipExtension |
+| dumbbell-bent-over-row | — | PosteriorDeltoid |
+| dumbbell-front-raise | AnteriorDeltoid | — |
+| dumbbell-reverse-fly | PosteriorDeltoid | — |
+| dumbbell-romanian-deadlift | GluteHipExtension, HamstringHipExtension | — |
+| dumbbell-shoulder-press | AnteriorDeltoid | LateralDeltoid |
+| elevated-pike-push-up | AnteriorDeltoid | LateralDeltoid |
+| face-pull | PosteriorDeltoid | — |
+| front-squat | GluteHipExtension | — |
+| glute-bridge | GluteHipExtension | — |
+| goblet-squat | GluteHipExtension | — |
+| good-morning | GluteHipExtension, HamstringHipExtension | — |
+| hack-squat | GluteHipExtension | — |
+| handstand-push-up | AnteriorDeltoid | LateralDeltoid |
+| hex-bar-deadlift | GluteHipExtension | HamstringHipExtension |
+| hip-abduction | HipAbduction | — |
+| hip-thrust | GluteHipExtension | — |
+| horizontal-leg-press | GluteHipExtension | — |
+| incline-bench-press | — | AnteriorDeltoid |
+| incline-db-press | — | AnteriorDeltoid |
+| incline-push-ups | — | AnteriorDeltoid |
+| inverted-row | — | PosteriorDeltoid |
+| knee-push-ups | — | AnteriorDeltoid |
+| kneeling-cable-row | — | PosteriorDeltoid |
+| lateral-raise | LateralDeltoid | — |
+| leg-curl | KneeFlexion | — |
+| leg-press | GluteHipExtension | — |
+| machine-reverse-fly | PosteriorDeltoid | — |
+| machine-shoulder-press | AnteriorDeltoid | LateralDeltoid |
+| nordic-hamstring-curl | KneeFlexion | — |
+| ohp | AnteriorDeltoid | LateralDeltoid |
+| one-arm-seated-cable-row | — | PosteriorDeltoid |
+| parallel-bar-dips | — | AnteriorDeltoid |
+| pause-squat | GluteHipExtension | — |
+| paused-bench-press | — | AnteriorDeltoid |
+| pendlay-row | — | PosteriorDeltoid |
+| pike-push-up | AnteriorDeltoid | LateralDeltoid |
+| pistol-squat | GluteHipExtension | — |
+| plate-loaded-glute-drive | GluteHipExtension | — |
+| push-press | AnteriorDeltoid | LateralDeltoid |
+| push-up | — | AnteriorDeltoid |
+| rack-pull | GluteHipExtension | — |
+| reverse-lunge | GluteHipExtension | — |
+| romanian-deadlift | GluteHipExtension, HamstringHipExtension | — |
+| seated-barbell-overhead-press | AnteriorDeltoid | LateralDeltoid |
+| seated-cable-row | — | PosteriorDeltoid |
+| seated-dumbbell-lateral-raise | LateralDeltoid | — |
+| seated-leg-curl | KneeFlexion | — |
+| side-lying-hip-abduction | HipAbduction | — |
+| single-arm-db-row | — | PosteriorDeltoid |
+| single-arm-plate-loaded-lateral-raise | LateralDeltoid | — |
+| single-leg-glute-bridge | GluteHipExtension | — |
+| smith-machine-bench-press | — | AnteriorDeltoid |
+| smith-machine-incline-bench-press | — | AnteriorDeltoid |
+| smith-machine-squat | GluteHipExtension | — |
+| squat | GluteHipExtension | — |
+| standing-hip-abduction | HipAbduction | — |
+| step-ups | GluteHipExtension | — |
+| sumo-deadlift | GluteHipExtension | — |
+| t-bar-row | — | PosteriorDeltoid |
+| trx-hamstring-curl | KneeFlexion | — |
+| walking-lunge | GluteHipExtension | — |
+| weighted-dip | — | AnteriorDeltoid |
+| wide-grip-seated-cable-row | — | PosteriorDeltoid |
+| z-press | AnteriorDeltoid | LateralDeltoid |
+| zercher-squat | GluteHipExtension | — |
 
 ## Catalog
 

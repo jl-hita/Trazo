@@ -1382,3 +1382,11 @@ in volume-equated meta-analyses are small), not a result of the review. The repe
 equipment are product decisions, provisional and in need of calibration. TRAZO is not a powerlifting application: there is no peaking toward a competition lift,
 no secondary objective and no per-lift periodisation.
 
+
+## Muscle functions (engine 0.36.0)
+
+The effective sets of a muscle group (`TrainingStimulus`) stay the only measure of volume. Next to it, the quality report of a
+generated plan carries, for every week or rotation, the direct and partial sets of each function (`TrainingMuscleFunctions.Cover`):
+the anterior, lateral and posterior deltoid, hip extension, hip abduction, and the hamstrings in hip extension and in knee
+flexion. They are never added to each other or to the volume. Selection does not read them yet. Rules, sources and limits:
+[exercise-muscle-contributions.md](exercise-muscle-contributions.md#functions).

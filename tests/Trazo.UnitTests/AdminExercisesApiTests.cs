@@ -294,6 +294,38 @@ public sealed class AdminExercisesApiTests : IDisposable
     }
 
     [Fact]
+    public async Task TheMuscleFunctionsAreValidatedKeptByAnEditorThatDoesNotSendThemAndDroppedWithTheirMovement()
+    {
+        var client = await ClientAsync("superadmin");
+        object Body(object? functions, string pattern = "HorizontalPush", string primary = "Chest") => new
+        {
+            id = "function-press", nameEs = "Press", nameEn = "Function press", descriptionEs = "Empuje.",
+            instructionsEs = new[] { "Uno.", "Dos.", "Tres." }, forceType = "push", mechanic = "compound", difficulty = "beginner",
+            bodyPart = "chest", movementPattern = pattern, primaryMuscles = new[] { primary }, muscleFunctions = functions,
+            minimumExperience = "Beginner", suitableGoals = new[] { "Hypertrophy" }, requiredEquipment = new[] { "barbell" }
+        };
+        async Task<string> Stored()
+        {
+            var detail = await JsonAsync(await client.GetAsync("/api/v1/admin/exercises/function-press"));
+            return detail.GetProperty("muscleFunctions").GetRawText();
+        }
+
+        // A direct function of a muscle the exercise does not have as primary is refused.
+        var refused = await client.PostAsJsonAsync("/api/v1/admin/exercises", Body(new { AnteriorDeltoid = "Direct" }));
+        Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
+
+        var created = await client.PostAsJsonAsync("/api/v1/admin/exercises", Body(new { AnteriorDeltoid = "Partial" }));
+        Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        var edited = await client.PutAsJsonAsync("/api/v1/admin/exercises/function-press", Body(null));
+        Assert.True(edited.StatusCode == HttpStatusCode.OK, await edited.Content.ReadAsStringAsync());
+        Assert.Equal("""{"AnteriorDeltoid":"Partial"}""", await Stored());
+
+        var moved = await client.PutAsJsonAsync("/api/v1/admin/exercises/function-press", Body(null, "Accessory"));
+        Assert.True(moved.StatusCode == HttpStatusCode.OK, await moved.Content.ReadAsStringAsync());
+        Assert.Equal("{}", await Stored());
+    }
+
+    [Fact]
     public async Task SeedExercises_AreMarkedAndReadOnly_ExceptForTheirImages()
     {
         var client = await ClientAsync("superadmin");
