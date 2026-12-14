@@ -104,6 +104,15 @@ public static class TrainingSessionRotation
             _ => false
         };
 
+    /// <summary>For someone who cannot pull: a pulling day becomes a full-body one, so no session is left empty.</summary>
+    internal static IReadOnlyList<SessionTemplate> WithoutPullDays(IReadOnlyList<SessionTemplate> templates) =>
+        templates.Select(template => template.Title switch
+        {
+            "Tracción" => FullBodyA,
+            "Tracción B" => FullBodyB,
+            _ => template
+        }).ToArray();
+
     /// <summary>The week of a calendar plan: the sessions of the split for that number of days, or empty when unsupported.</summary>
     internal static IReadOnlyList<SessionTemplate> Weekly(TrainingProgramSplit split, int daysPerWeek)
     {

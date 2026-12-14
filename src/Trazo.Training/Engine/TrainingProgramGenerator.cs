@@ -26,7 +26,9 @@ public static partial class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.39.0";
+    internal const string NoPullingWarning = "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla.";
+
+    public const string EngineVersion = "0.40.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -149,6 +151,15 @@ public static partial class TrainingProgramGenerator
             return compatibleByPattern[pattern] = fitting;
         }
 
+        // Nothing to pull with (no equipment, or only things that cannot be rowed or hung from) is no reason to refuse a plan:
+        // it is built without pulling and says so. A day that would be only pulling then trains the whole body.
+        var cannotPull = new[] { TrainingMovementPattern.HorizontalPull, TrainingMovementPattern.VerticalPull }
+            .All(pattern => Compatible(pattern).Length == 0 && LacksOnlyTheMaterial(pattern));
+        if (cannotPull)
+        {
+            unit = unit with { Templates = TrainingSessionRotation.WithoutPullDays(unit.Templates) };
+            selectionWarnings.Add(NoPullingWarning);
+        }
         var (sessionPatterns, liftPriorities) = PlanSessionPatterns(unit.Templates, request, Compatible, Fitting);
         selectionWarnings.AddRange(liftPriorities.Warnings);
         var supersetPairs = SupersetPairing(request, catalog);
@@ -197,12 +208,15 @@ public static partial class TrainingProgramGenerator
                     compatibleCandidates = Compatible(TrainingMovementPattern.HorizontalPull);
                 }
 
+                if (cannotPull && pattern is TrainingMovementPattern.HorizontalPull or TrainingMovementPattern.VerticalPull)
+                    continue;
+
                 // The same idea for the two patterns a limitation or a small home gym can leave empty: overhead
                 // pressing (shoulder) and single-leg work (knee). The session keeps its sibling pattern when it
                 // has one (horizontal press, hinge) and receives it as a substitute when it does not. The
                 // omission is reported in the plan's warnings. When it is the material that rules out every row, a
-                // vertical pull takes its place if there is one (a pull-up bar and nothing else). Squat, hinge,
-                // horizontal press and pulling altogether are never dropped: without them it fails, explained below.
+                // vertical pull takes its place if there is one (a pull-up bar and nothing else). Squat, hinge
+                // and horizontal press are never dropped: without them it fails, explained below.
                 if (compatibleCandidates.Length == 0 &&
                     (pattern is TrainingMovementPattern.VerticalPush or TrainingMovementPattern.SingleLeg ||
                         (pattern == TrainingMovementPattern.HorizontalPull && LacksOnlyTheMaterial(pattern) &&
@@ -985,12 +999,7 @@ public static partial class TrainingProgramGenerator
         var matchingEquipment = matchingExperience.Where(x => equipment.Count == 0 || HasRequiredEquipment(x.RequiredEquipment, equipment)).ToArray();
         var matchingExclusions = matchingEquipment.Where(x => !excluded.Contains(x.ExerciseId)).ToArray();
 
-        // The one gap a person can fix by buying or ticking something: there is no pulling with the body alone.
-        var hint = pattern == TrainingMovementPattern.HorizontalPull && matchingExperience.Length > 0 && matchingEquipment.Length == 0
-            ? "Con el material marcado no hay ningún ejercicio de tirón: añade bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte. "
-            : "";
-
-        return $"No hay ejercicios compatibles para el patrón '{pattern}'. " + hint +
+        return $"No hay ejercicios compatibles para el patrón '{pattern}'. " +
             $"Candidatos: catálogo={catalog.Count}, revisados/propios={reviewed.Length}, patrón={matchingPattern.Length}, " +
             $"objetivo={matchingGoal.Length}, experiencia={matchingExperience.Length}, material={matchingEquipment.Length}, " +
             $"tras exclusiones={matchingExclusions.Length}. " +
@@ -1196,7 +1205,9 @@ public static partial class TrainingProgramGenerator
         // No press or row trains the side of the shoulder, and it recovers fast, so a pulling day and a full body get one
         // more slot for a lateral raise, last: it takes no exercise from the back or the arms, only time that is left.
         var isPull = title.Contains("tracción", StringComparison.OrdinalIgnoreCase) || title.Contains("traccion", StringComparison.OrdinalIgnoreCase);
-        var lateralSlot = request.Goal == TrainingGoal.Hypertrophy && !dense && (isPull || allowedMuscles is null);
+        // Dense programs keep their own contract and the older rules keep generating what they did.
+        var lateralRules = !dense && !request.RulesBeforeRoles;
+        var lateralSlot = request.Goal == TrainingGoal.Hypertrophy && lateralRules && (isPull || allowedMuscles is null);
         // A full body then gives the rear of the shoulder the time still left, when nothing of the week trains it directly.
         if (lateralSlot) slotKinds.Add(AccessorySlot.Lateral);
         if (lateralSlot && allowedMuscles is null) slotKinds.Add(AccessorySlot.Rear);
@@ -1312,7 +1323,7 @@ public static partial class TrainingProgramGenerator
             var lateralSessions = earlier.Count(session => session.Exercises.Any(e => lateralIds.Contains(e.ExerciseId)));
             var lateralSets = earlier.SelectMany(session => session.Exercises).Where(e => lateralIds.Contains(e.ExerciseId)).Sum(e => e.Sets);
             var lateralHere = currentExercises.Any(e => lateralIds.Contains(e.ExerciseId));
-            var lateralWanted = !lateralHere &&
+            var lateralWanted = lateralRules && !lateralHere &&
                 lateralSets + DirectLateralDeltoidSets <= MaximumWeeklyLateralSets(request.Experience) * weeksPerUnit &&
                 lateralSessions < (allowedMuscles is null ? DirectIsolationWeeklyExposures : MaximumWeeklyLateralSessions) * weeksPerUnit;
 
@@ -1336,8 +1347,9 @@ public static partial class TrainingProgramGenerator
                 foreach (var gap in new[] { DirectIsolationGap.LateralDeltoid, DirectIsolationGap.Biceps, DirectIsolationGap.Triceps })
                     directNeeds[gap] = Math.Max(0, DirectIsolationWeeklyExposures - directCounts.GetValueOrDefault(gap));
                 // Lateral raises are counted by session, not by different exercise: the same raise twice is two exposures.
-                directNeeds[DirectIsolationGap.LateralDeltoid] = !lateralWanted ? 0
-                    : Math.Max(1, DirectIsolationWeeklyExposures - lateralSessions);
+                if (lateralRules)
+                    directNeeds[DirectIsolationGap.LateralDeltoid] = !lateralWanted ? 0
+                        : Math.Max(1, DirectIsolationWeeklyExposures - lateralSessions);
             }
 
             int DirectNeed(TrainingExerciseCandidate candidate) =>
@@ -1444,7 +1456,7 @@ public static partial class TrainingProgramGenerator
             if (candidates.Length > 1 && IsShoulderIsolation(candidates[0].Candidate) &&
                 (askedForShoulder || slotKind != AccessorySlot.Emphasis && !shoulderSlot && (DirectNeed(candidates[0].Candidate) == 0 ||
                     // Past the two lateral sessions of a week, the rear of the shoulder may have its turn in the slot.
-                    lateralSessions >= DirectIsolationWeeklyExposures * weeksPerUnit &&
+                    lateralRules && lateralSessions >= DirectIsolationWeeklyExposures * weeksPerUnit &&
                     // Never on a pushing day: its shoulder slot stays with the side.
                     !title.Contains("empuje", StringComparison.OrdinalIgnoreCase))))
             {

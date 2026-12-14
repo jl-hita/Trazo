@@ -156,6 +156,7 @@ Sources were read from abstracts, not full texts.
 | bodyweight-squat | GluteHipExtension | — |
 | bulgarian-split-squat | GluteHipExtension | — |
 | cable-front-raise | AnteriorDeltoid | — |
+| band-lateral-raise | LateralDeltoid | — |
 | cable-lateral-raise | LateralDeltoid | — |
 | cable-reverse-fly | PosteriorDeltoid | — |
 | chest-press-machine | — | AnteriorDeltoid |
@@ -244,6 +245,7 @@ Sources were read from abstracts, not full texts.
 | ball-leg-curl | Hamstrings | — | Calves, Glutes | P0 | 8-15 | 6-25 | G10 |
 | banded-standing-curl | Hamstrings | — | Calves | P0 | 10-20 | 8-30 | G11 |
 | band-straight-arm-pulldown | Lats | — | Deltoids, Triceps | P0 | 10-20 | 8-30 | G14 |
+| band-lateral-raise | Deltoids | — | — | P0 | 10-20 | 8-30 | G14 |
 | band-lat-pulldown | Lats | Biceps | UpperBack | P0 B1 | 10-20 | 8-30 | G11 |
 | band-pull-apart | UpperBack, Deltoids | — | RotatorCuff | P0 | 10-20 | 8-30 | G11 |
 | band-row | UpperBack, Lats | Biceps | Deltoids | P0 B1 | 10-20 | 8-30 | G11 |
