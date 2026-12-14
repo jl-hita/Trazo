@@ -24,6 +24,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="../Trazo.Infrastructure/Seeds/**/*.json"
+             Exclude="../Trazo.Infrastructure/Seeds/exercise-images/**/*"
              Link="Seeds/%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" />

@@ -168,6 +168,14 @@ The Angular development server runs at `http://localhost:4200`. Configure its AP
 - [Subscriptions](docs/subscriptions.md)
 - [Push notifications](docs/push-notifications.md)
 
+## Image credits
+
+- Exercise data by [RepDB (repdb.co)](https://repdb.co).
+- Some exercise drawings by [Everkinetic](https://commons.wikimedia.org/wiki/Category:Everkinetic), adapted, under
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+See [docs/exercise-images.md](docs/exercise-images.md) for the rules and the licence of each source.
+
 ## Project status
 
 TRAZO is an actively developed product, not a finished public service. The core Android, API and administration flows are implemented and continue to evolve. CI and deployment automation are in place; production readiness still depends on continued end-to-end validation, security review and operational testing.
