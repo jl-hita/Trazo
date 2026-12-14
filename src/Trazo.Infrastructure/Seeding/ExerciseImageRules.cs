@@ -15,6 +15,20 @@ public static class ExerciseImageRules
     /// </summary>
     public const string ServedCondition = "content_type IN ('image/webp', 'image/png', 'image/jpeg')";
 
+    /// <summary>Images RepDB publishes in its free tier.</summary>
+    public const string RepDbSource = "repdb-free";
+
+    /// <summary>Everkinetic drawings, taken from Wikimedia Commons under CC BY-SA 3.0.</summary>
+    public const string EverkineticSource = "everkinetic-cc-by-sa";
+
+    /// <summary>The credit that the licence of an image asks to be shown with it, or null when it asks for none.</summary>
+    public static string? Attribution(string source) => source switch
+    {
+        RepDbSource => "Exercise data by RepDB (repdb.co)",
+        EverkineticSource => "Illustration by Everkinetic (db.everkinetic.com), adapted, CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0)",
+        _ => null
+    };
+
     public static bool TryDetectContentType(ReadOnlySpan<byte> data, out string contentType)
     {
         contentType = "";

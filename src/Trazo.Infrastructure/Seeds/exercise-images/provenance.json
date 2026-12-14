@@ -1,0 +1,126 @@
+[
+  {
+    "exerciseId": "close-grip-bench-press",
+    "slot": 0,
+    "source": "repdb-free",
+    "author": "RepDB",
+    "license": "RepDB Free Tier License v1.0",
+    "licenseUrl": "https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md",
+    "sourceUrl": "https://github.com/RepDB/exercise-dataset/blob/240f80216db18050f19d9cd8402ca126476d2b96/images/flat/close-grip-bench-press-start.webp",
+    "sourceRevision": "commit:240f80216db18050f19d9cd8402ca126476d2b96",
+    "changes": "None",
+    "sha256": "11bf151372ad6adb39236873d41cf112956179e19d3b7fb6f2453235b0663ea9",
+    "replaces": [
+      "651f11fba3659cb55969ca0c48263fb9937da2940996ee38bf66bfff7660e370"
+    ],
+    "download": "https://raw.githubusercontent.com/RepDB/exercise-dataset/240f80216db18050f19d9cd8402ca126476d2b96/images/flat/close-grip-bench-press-start.webp"
+  },
+  {
+    "exerciseId": "close-grip-bench-press",
+    "slot": 1,
+    "source": "repdb-free",
+    "author": "RepDB",
+    "license": "RepDB Free Tier License v1.0",
+    "licenseUrl": "https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md",
+    "sourceUrl": "https://github.com/RepDB/exercise-dataset/blob/240f80216db18050f19d9cd8402ca126476d2b96/images/flat/close-grip-bench-press-peak.webp",
+    "sourceRevision": "commit:240f80216db18050f19d9cd8402ca126476d2b96",
+    "changes": "None",
+    "sha256": "e2feef83caac3f033c03e0c4d10203357f07d9e42696b7be6524f7ef00bb63cb",
+    "replaces": [
+      "e85762c0b4ec9a243f6b1629f1006419877349b884b72d33964ceb8a3458439b"
+    ],
+    "download": "https://raw.githubusercontent.com/RepDB/exercise-dataset/240f80216db18050f19d9cd8402ca126476d2b96/images/flat/close-grip-bench-press-peak.webp"
+  },
+  {
+    "exerciseId": "smith-machine-incline-bench-press",
+    "slot": 0,
+    "source": "everkinetic-cc-by-sa",
+    "author": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smith_machine_incline_bench_press_1.svg",
+    "sourceRevision": "sha1:e70fbd73c38982d1a4302ff53a80c14a975948e4",
+    "changes": "Rasterized from SVG, cropped, centred on a 512x512 light blue background and encoded as WebP. The adapted image is shared under the same licence.",
+    "sha256": "f50eb9161e51caf05472d52de6e02da0e403baeb4cd2d22ea77aec5db07edbe4",
+    "replaces": [
+      "3dad7f1bf3b3c504ade0c860d47770f3dcddd8d899d2aecc448935d774a0daaa"
+    ]
+  },
+  {
+    "exerciseId": "smith-machine-incline-bench-press",
+    "slot": 1,
+    "source": "everkinetic-cc-by-sa",
+    "author": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smith_machine_incline_bench_press_2.svg",
+    "sourceRevision": "sha1:aad6f9e5986a0cc75aaa0a12fafa01ec8b772602",
+    "changes": "Rasterized from SVG, cropped, centred on a 512x512 light blue background and encoded as WebP. The adapted image is shared under the same licence.",
+    "sha256": "ae2ee14a00611a7700e297a99a5816ed3aaf8c07b68bb6ec0dc84668ac780850",
+    "replaces": [
+      "c458c9b5b3eca00a7c6cf231d513d2f02072bb6b50be319378aef767f18036c5"
+    ]
+  },
+  {
+    "exerciseId": "sumo-deadlift",
+    "slot": 0,
+    "source": "repdb-free",
+    "author": "RepDB",
+    "license": "RepDB Free Tier License v1.0",
+    "licenseUrl": "https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md",
+    "sourceUrl": "https://github.com/RepDB/exercise-dataset/blob/240f80216db18050f19d9cd8402ca126476d2b96/images/flat/sumo-deadlift-start.webp",
+    "sourceRevision": "commit:240f80216db18050f19d9cd8402ca126476d2b96",
+    "changes": "None",
+    "sha256": "12d4dedfeb2de87c358e78b2ff8007c5a9dd7853480c7cc1fca0f559497b1b8b",
+    "replaces": [
+      "408ef963c2ca03b7ed7ace51029e616ea9117960044c5b5f96bd834dfb6f03da"
+    ],
+    "download": "https://raw.githubusercontent.com/RepDB/exercise-dataset/240f80216db18050f19d9cd8402ca126476d2b96/images/flat/sumo-deadlift-start.webp"
+  },
+  {
+    "exerciseId": "sumo-deadlift",
+    "slot": 1,
+    "source": "repdb-free",
+    "author": "RepDB",
+    "license": "RepDB Free Tier License v1.0",
+    "licenseUrl": "https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md",
+    "sourceUrl": "https://github.com/RepDB/exercise-dataset/blob/240f80216db18050f19d9cd8402ca126476d2b96/images/flat/sumo-deadlift-peak.webp",
+    "sourceRevision": "commit:240f80216db18050f19d9cd8402ca126476d2b96",
+    "changes": "None",
+    "sha256": "7a799c518f433d9bc9f6949b95e78a185ddc19bf8d32bee3cd5828358098012a",
+    "replaces": [
+      "4aa36f7f984523d124510767aef7b67af49223876f48446f52a385c2fd9c319a"
+    ],
+    "download": "https://raw.githubusercontent.com/RepDB/exercise-dataset/240f80216db18050f19d9cd8402ca126476d2b96/images/flat/sumo-deadlift-peak.webp"
+  },
+  {
+    "exerciseId": "walking-lunge",
+    "slot": 0,
+    "source": "everkinetic-cc-by-sa",
+    "author": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walking_lunges_1.svg",
+    "sourceRevision": "sha1:82ad89d337a987370576e8adbdb548cbe4c472b0",
+    "changes": "Rasterized from SVG, cropped, centred on a 512x512 light blue background and encoded as WebP. The adapted image is shared under the same licence.",
+    "sha256": "f2cc998afc7b2dff2315cbc11f50649e6bd7ea3942e28080dfb88ac04a8c1a26",
+    "replaces": [
+      "b324ef38adc700fbbb1193bd663e70e8705c34b88b902ed60b357cbd38f5d1cf"
+    ]
+  },
+  {
+    "exerciseId": "walking-lunge",
+    "slot": 1,
+    "source": "everkinetic-cc-by-sa",
+    "author": "Everkinetic",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walking_lunges_2.svg",
+    "sourceRevision": "sha1:2b5a675e3d8a574923dd638e2b6802f2dc57ab56",
+    "changes": "Rasterized from SVG, cropped, centred on a 512x512 light blue background and encoded as WebP. The adapted image is shared under the same licence.",
+    "sha256": "4662572dac6c8bd4186d4c20188fd0280ee5f16744ae70c5f5d3bb2eef605435",
+    "replaces": [
+      "0ac2d0d0fb89422526b0bf948ccfb562f22460650d885ae42ee3f321df9288e4"
+    ]
+  }
+]

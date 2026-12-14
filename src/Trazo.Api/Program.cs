@@ -447,7 +447,7 @@ app.MapGet("/api/v1/exercises/{id}/images", async (string id, TrazoDbContext db,
     try
     {
         var slots = new List<int>();
-        var hasRepDbImages = false;
+        var credits = new SortedSet<string>(StringComparer.Ordinal);
         await using var command = new NpgsqlCommand(
             $"SELECT slot, source FROM exercise_catalog_images WHERE exercise_id = @id AND {ExerciseImageRules.ServedCondition} ORDER BY slot", connection);
         command.Parameters.AddWithValue("id", id);
@@ -455,9 +455,9 @@ app.MapGet("/api/v1/exercises/{id}/images", async (string id, TrazoDbContext db,
         while (await reader.ReadAsync(cancellationToken))
         {
             slots.Add(reader.GetInt16(0));
-            hasRepDbImages |= reader.GetString(1) == "repdb-free";
+            if (ExerciseImageRules.Attribution(reader.GetString(1)) is { } credit) credits.Add(credit);
         }
-        return Results.Ok(new { slots, attribution = hasRepDbImages ? "Exercise data by RepDB (repdb.co)" : null });
+        return Results.Ok(new { slots, attribution = credits.Count > 0 ? string.Join(" · ", credits) : null });
     }
     finally
     {
@@ -485,8 +485,8 @@ app.MapGet("/api/v1/exercises/{id}/images/{slot:int}", async (
         context.Response.Headers.CacheControl = "public, max-age=86400";
         // Images share the origin of the administration console: opened directly, an SVG must not be able to run anything.
         context.Response.Headers.ContentSecurityPolicy = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
-        if (reader.GetString(2) == "repdb-free")
-            context.Response.Headers["X-Image-Attribution"] = "Exercise data by RepDB (repdb.co)";
+        if (ExerciseImageRules.Attribution(reader.GetString(2)) is { } credit)
+            context.Response.Headers["X-Image-Attribution"] = credit;
         return Results.File((byte[])reader["data"], reader.GetString(0));
     }
     finally

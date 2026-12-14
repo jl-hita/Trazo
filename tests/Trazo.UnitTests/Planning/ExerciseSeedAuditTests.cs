@@ -220,6 +220,17 @@ public sealed class ExerciseSeedAuditTests
             Assert.True(Entries().Single(x => x.GetProperty("id").GetString() == id).GetProperty("version").GetInt32() >= 3, id);
     }
 
+    // A text that tells where to take the bar from belongs to an exercise done with a bar.
+    [Fact]
+    public void OnlyBarbellExercisesSayToTakeTheBarFromARack()
+    {
+        var withoutABar = Entries()
+            .Where(x => Names(x, "instructionsEs").Concat(Names(x, "tipsEs")).Any(t => t.Contains("toma la barra", StringComparison.OrdinalIgnoreCase)))
+            .Where(x => !Names(x, "requiredEquipment").Contains("barbell"))
+            .Select(x => x.GetProperty("id").GetString()!);
+        Assert.Empty(withoutABar);
+    }
+
     [Fact]
     public void EveryExerciseNameIsUniqueAndPresentInBothLanguages()
     {
