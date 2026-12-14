@@ -264,6 +264,18 @@ public abstract class PlansApiBase : IDisposable
 /// <summary>The user-facing plan API: creation, the current week only, logging with adaptation, swaps and ownership.</summary>
 public sealed class PlansApiTests() : PlansApiBase(enforced: false)
 {
+    [Fact]
+    public async Task APlanWithNoEquipmentSaysItHasNoPulling_AndOneWithEquipmentSaysNothing()
+    {
+        var (_, bare, _) = await StartPlanAsync("bare@example.com", Profile(equipment: new[] { "none" }));
+        var notices = (await JsonAsync(await bare.GetAsync("/api/v1/plans/current"))).GetProperty("notices").EnumerateArray().ToList();
+        Assert.Contains("tirón", Assert.Single(notices).GetString());
+
+        var (_, gym, _) = await StartPlanAsync("gym@example.com");
+        var view = await JsonAsync(await gym.GetAsync("/api/v1/plans/current"));
+        Assert.True(!view.TryGetProperty("notices", out var none) || none.ValueKind == JsonValueKind.Null);
+    }
+
     // ------------------------------------------------------------------ extra exercise
 
     [Fact]
@@ -461,8 +473,19 @@ public sealed class PlansApiTests() : PlansApiBase(enforced: false)
     {
         var user = await AddUserAsync("none@example.com");
         var client = ClientFor(user);
+        // Missing material no longer refuses a plan by itself (nothing to pull with is planned without pulling); ruling
+        // out every squat still does.
+        string[] squats;
+        using (var scope = _factory.Services.CreateScope())
+            squats = await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().ExerciseCatalog
+                .Where(e => e.MovementPattern == "Squat").Select(e => e.Id).ToArrayAsync();
 
-        var response = await client.PostAsJsonAsync("/api/v1/plans", Profile(equipment: new[] { "kettlebell" }));
+        var response = await client.PostAsJsonAsync("/api/v1/plans", new
+        {
+            goal = "Hypertrophy", experience = "Intermediate", totalWeeks = 12,
+            trainingDays = new[] { "Monday", "Tuesday", "Thursday", "Friday" }, maxSessionMinutes = 75,
+            availableEquipment = new[] { "none" }, excludedExerciseIds = squats, limitations = Array.Empty<string>()
+        });
 
         Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
         Assert.Equal("plan_generation_failed", (await JsonAsync(response)).GetProperty("title").GetString());

@@ -80,11 +80,8 @@ public sealed class DecisionScenarioTests
     public void ThePlansThatCannotBeBuiltAreTheKnownOnes_AndSayWhichPatternIsMissing()
     {
         // Equipment, goal and the movement pattern with nothing to offer. A change here is a change of what users can get.
-        string[] known =
-        [
-            "bodyweight only|GeneralFitness|HorizontalPull", "bodyweight only|Hypertrophy|HorizontalPull",
-            "bodyweight only|Strength|HorizontalPull"
-        ];
+        // Since engine 0.40.0 a profile with nothing to pull with gets a plan without pulling that says so, so none is left.
+        string[] known = [];
 
         var failed = All.Value.Where(s => !s.Result.Succeeded)
             .Select(s => $"{s.Equipment}|{s.Goal}|{s.Result.Errors[0].Split('\'')[1]}").Distinct().Order(StringComparer.Ordinal).ToArray();
@@ -99,8 +96,8 @@ public sealed class DecisionScenarioTests
     [Fact]
     public void NoMuscleGoesOverTwentyWeeklySets_ExceptTheGlutesOfStrengthWithNoHeavyLegLift()
     {
-        // Known gap (priority P7): in the peak weeks of an advanced strength plan with only dumbbells, or only bands (a plan
-        // that could not be built before engine 0.18.0), the glutes go just past twenty.
+        // Known gap (priority P7): in the peak weeks of an advanced strength plan with only dumbbells, only bands (a plan
+        // that could not be built before engine 0.18.0) or nothing at all (before 0.40.0), the glutes go just past twenty.
         var offences = Planned.SelectMany(s => PriorityDelivery.WeeklySets(s.Week).Where(m => m.Value > 20m)
             .Select(m => $"{s.Name}: {m.Key} {m.Value:0}")).ToArray();
 
@@ -109,7 +106,9 @@ public sealed class DecisionScenarioTests
             "Strength Advanced Automatic 3d, dumbbells and bench, 45': Glutes 21",
             "Strength Advanced Automatic 3d, dumbbells and bench, 75': Glutes 21",
             "Strength Advanced Automatic 3d, band only, 45': Glutes 21",
-            "Strength Advanced Automatic 3d, band only, 75': Glutes 23"
+            "Strength Advanced Automatic 3d, band only, 75': Glutes 21",
+            "Strength Advanced Automatic 3d, bodyweight only, 45': Glutes 21",
+            "Strength Advanced Automatic 3d, bodyweight only, 75': Glutes 23"
         ]), string.Join(Environment.NewLine, offences));
     }
 
