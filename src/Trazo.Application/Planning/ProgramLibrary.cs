@@ -77,11 +77,11 @@ public static class ProgramLibrary
                 TrainingMuscleGroup.Quadriceps, TrainingMuscleGroup.Hamstrings, TrainingMuscleGroup.Glutes,
                 TrainingMuscleGroup.Calves]),
         Recipe("intermediate-density-3", "Densidad intermedia · 3 días",
-            "Tres sesiones de cuerpo completo de 40 a 45 minutos. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.",
+            "Tres sesiones cortas de cuerpo completo. Usa superseries compatibles para ahorrar tiempo sin alterar la selección de los ejercicios principales ni exigir técnicas intensivas.",
             TrainingExperience.Intermediate, TrainingProgramSplit.FullBody, 3, 45, minimumSessionMinutes: 40) with
             { Density = true, PreferPairableExercises = false },
         Recipe("advanced-density-3", "Densidad avanzada · 3 días",
-            "Tres sesiones de cuerpo completo de 30 a 35 minutos para usuarios avanzados. Cuando el material lo permite, alterna en superseries ejercicios que no compiten entre sí, como pecho y espalda. Solo de forma ocasional añade una técnica intensiva a un aislamiento, sin llevarte al fallo absoluto. En ese tiempo no se alcanza todo el volumen de un programa largo: se priorizan las series de calidad.",
+            "Tres sesiones cortas de cuerpo completo para usuarios avanzados. Cuando el material lo permite, alterna en superseries ejercicios que no compiten entre sí, como pecho y espalda. Solo de forma ocasional añade una técnica intensiva a un aislamiento, sin llevarte al fallo absoluto. En ese tiempo no se alcanza todo el volumen de un programa largo: se priorizan las series de calidad.",
             TrainingExperience.Advanced, TrainingProgramSplit.FullBody, 3, 35, minimumSessionMinutes: 30) with
             { Density = true, PreferPairableExercises = true }
     ];
@@ -139,12 +139,16 @@ public static class ProgramLibrary
     }
 }
 
-/// <summary>A program as listed. <c>Locked</c> says the person needs Premium to start it.</summary>
+/// <summary>
+/// A program as listed. <c>Locked</c> says the person needs Premium to start it. <c>SessionMinutes</c> is the maximum the program
+/// plans with (in a sheet, the one the person chose), not a duration; <c>SessionsMayExceedMaximum</c> says that the sessions of
+/// this program can be estimated longer than that maximum (dense programs), so it must not be presented as their length.
+/// </summary>
 public sealed record ProgramView(
     string Id, string Name, string Description, string MinimumExperience, int SessionsPerWeek, string SchedulingMode, string Split,
     int SessionMinutes, int TotalWeeks, IReadOnlyList<string> EmphasisedMuscles, bool Locked,
     int MinimumSessionMinutes = PlanProfileParser.MinimumSessionMinutes,
-    string Goal = nameof(TrainingGoal.Hypertrophy), int MaximumChosenMuscles = 0);
+    string Goal = nameof(TrainingGoal.Hypertrophy), int MaximumChosenMuscles = 0, bool SessionsMayExceedMaximum = false);
 
 public sealed record ProgramMuscleSets(string Muscle, decimal WeeklySets);
 

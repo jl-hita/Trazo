@@ -512,4 +512,50 @@ public sealed class DensityProgramApiTests() : PlansApiBase(enforced: false)
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
         Assert.Equal(35, (await JsonAsync(created)).GetProperty("maxSessionMinutes").GetInt32());
     }
+
+    /// <summary>D-P21: the sheet says the estimated length of the sessions, not the maximum they were planned with.</summary>
+    [Theory]
+    [InlineData("advanced-density-3", 30)]
+    [InlineData("advanced-density-3", 35)]
+    [InlineData("intermediate-density-3", 40)]
+    [InlineData("intermediate-density-3", 45)]
+    public async Task TheSheetOfADenseProgramSaysHowLongItsSessionsReallyAre(string program, int maximum)
+    {
+        var client = ClientFor(await AddUserAsync($"dense-time-{program}-{maximum}@example.com"));
+        var sheet = await JsonAsync(await client.PostAsJsonAsync($"/api/v1/plans/programs/{program}/sheet", new { maxSessionMinutes = maximum }));
+        var view = sheet.GetProperty("program");
+
+        Assert.True(view.GetProperty("sessionsMayExceedMaximum").GetBoolean());
+        // The maximum stays what was chosen, and it is not what the sessions are said to last.
+        Assert.Equal(maximum, view.GetProperty("sessionMinutes").GetInt32());
+        var longest = sheet.GetProperty("longestSessionMinutes").GetInt32();
+        Assert.True(longest > maximum, $"{program}: longest {longest}, maximum {maximum}");
+
+        // The figures are those of the sessions of the plan that is then created, over its whole first block.
+        var (request, _) = ProgramLibrary.Request(ProgramLibrary.Find(program)!, new PlanProfileInput(
+            null, null, null, null, null, maximum, null, null, null, null, null, null));
+        var parsed = PlanProfileParser.Parse(request, new DateOnly(2026, 11, 16), ProgramLibrary.Find(program)!.Strategy);
+        var sessions = MesocycleGenerator.Generate(parsed.Profile!, ProgramLibrary.Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4),
+            RealCatalog.Candidates(), techniques: null).Sessions;
+        Assert.InRange(longest, sessions.Max(s => s.EstimatedDurationMinutes) - 1, sessions.Max(s => s.EstimatedDurationMinutes) + 1);
+        // Nothing was taken from them to make the time fit.
+        Assert.All(sessions, s => Assert.InRange(s.PlanningMinutes, 1, maximum));
+    }
+
+    [Fact]
+    public async Task APrefabricatedProgramThatFitsSaysSoAndItsListDoesNotWarn()
+    {
+        var client = ClientFor(await AddUserAsync("fits-program@example.com"));
+        var list = (await JsonAsync(await client.GetAsync("/api/v1/plans/programs"))).EnumerateArray().ToList();
+        Assert.All(list, p => Assert.Equal(ProgramLibrary.Find(p.GetProperty("id").GetString()!)!.Density,
+            p.GetProperty("sessionsMayExceedMaximum").GetBoolean()));
+        foreach (var recipe in ProgramLibrary.All.Where(r => !r.Density && r.MaximumChosenMuscles == 0))
+        {
+            var response = await client.PostAsJsonAsync($"/api/v1/plans/programs/{recipe.Id}/sheet", new { });
+            var sheet = await JsonAsync(response);
+            Assert.True(sheet.GetProperty("longestSessionMinutes").GetInt32() <= sheet.GetProperty("program").GetProperty("sessionMinutes").GetInt32(), recipe.Id);
+        }
+        // No description states a length the sessions of a dense program do not have.
+        Assert.All(ProgramLibrary.All.Where(r => r.Density), r => Assert.DoesNotContain("minutos", r.Description, StringComparison.Ordinal));
+    }
 }

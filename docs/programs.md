@@ -23,6 +23,11 @@ Todos son de 12 semanas. Densidad avanzada permite sesiones desde 30 minutos; de
 suelta para no mostrar un valor sin nombre en apps anteriores. Los minutos son el **máximo** elegido: la ficha dice cuánto
 duran de verdad las sesiones con el material de la persona.
 
+**Programas densos (decisión D-P21, 2026-12-14).** Sus sesiones pueden estimarse más largas que el máximo elegido, porque se
+planifican sin las series de aproximación ni el segundo lado de los unilaterales y no se recortan para cuadrar el tiempo. El
+servidor los marca (`sessionsMayExceedMaximum`) y la app distingue el máximo elegido de la duración estimada y avisa cuando la
+supera. Sus descripciones no dan minutos.
+
 ## Programas retirados (2026-11-30)
 
 `express-hypertrophy-3` (muy poco volumen en 25 minutos), `full-body-4` (casi igual a Torso/pierna 4),
@@ -119,7 +124,7 @@ Los programas son Premium, como todo plan generado; no cambian permisos ni suscr
 | Operación | Efecto |
 |---|---|
 | `GET /api/v1/plans/programs` | Los programas, traducidos, con `goal` y `maximumChosenMuscles`; `locked` si falta Premium |
-| `POST /api/v1/plans/programs/{id}/sheet` | Ficha para el material, limitaciones y duración enviados (cuerpo como el de crear plan, todo opcional). Devuelve la duración elegida y el mínimo admitido por ese programa, la sesión más corta y más larga (`shortestSessionMinutes`, `longestSessionMinutes`) y `untrainedMuscles`. No guarda nada |
+| `POST /api/v1/plans/programs/{id}/sheet` | Ficha para el material, limitaciones y duración enviados (cuerpo como el de crear plan, todo opcional). Devuelve la duración elegida y el mínimo admitido por ese programa, la sesión más corta de una semana normal y la más larga del primer bloque (`shortestSessionMinutes`, `longestSessionMinutes`), `sessionsMayExceedMaximum` y `untrainedMuscles`. No guarda nada |
 | `POST /api/v1/plans/programs/{id}` | Crea el plan (Premium). El programa fija objetivo, reparto, modo y prioridades (en la especialización las elige la persona); el usuario puede indicar nivel (igual o superior al mínimo), días (tantos como sesiones), minutos, semanas, material, limitaciones, exclusiones y fecha |
 
 El plan toma el nombre del programa.
