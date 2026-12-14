@@ -55,12 +55,14 @@ public sealed partial class TrainingPlanService
                 e.ExerciseId, NameOf(e.ExerciseId, e.ExerciseNameSnapshot), e.Sets, e.MinRepetitions, e.MaxRepetitions)).ToList());
         var locked = !await subscriptions.HasPremiumAsync(userId, ct);
         return PlanResult<ProgramSheetView>.Ok(new ProgramSheetView(ToProgramView(recipe, locked) with { SessionMinutes = profile.MaxSessionMinutes }, equipment, sets, sample,
-            week.Min(s => s.Session.EstimatedDurationMinutes), week.Max(s => s.Session.EstimatedDurationMinutes), untrained));
+            // The estimate of the sessions themselves. The shortest of a normal week; the longest of the whole block, since a later
+            // week can add sets and the person should know before starting how long a session can get.
+            week.Min(s => s.Session.EstimatedDurationMinutes), generation.Sessions.Max(s => s.EstimatedDurationMinutes), untrained));
     }
 
     private ProgramView ToProgramView(ProgramRecipe recipe, bool locked) => new(
         recipe.Id, T(recipe.Name), T(recipe.Description), recipe.MinimumExperience.ToString(), recipe.SessionsPerWeek,
         recipe.SchedulingMode.ToString(), recipe.Split.ToString(), recipe.SessionMinutes, recipe.TotalWeeks,
         recipe.Emphasised.Select(m => m.ToString()).ToList(), locked, recipe.MinimumSessionMinutes,
-        recipe.Goal.ToString(), recipe.MaximumChosenMuscles);
+        recipe.Goal.ToString(), recipe.MaximumChosenMuscles, recipe.Density);
 }
