@@ -2323,5 +2323,19 @@
    "Laktove drži gotovo ravne cijelo vrijeme.",
    "Odmakni se od uporišta da bude teže."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Lateralno podizanje s elastičnom trakom",
+  "description": "Izolacijska vježba za bočni dio ramena s trakom ispod stopala.",
+  "instructions": [
+   "Stanite na sredinu trake i držite po jedan kraj u svakoj ruci.",
+   "Stojite uspravno, ruke uz tijelo, laktovi blago savijeni.",
+   "Podižite ruke u stranu do visine ramena.",
+   "Spuštajte polako, a da se traka potpuno ne opusti."
+  ],
+  "tips": [
+   "Ne njišite tijelo i ne podižite ramena.",
+   "Raširite stopala da bude teže."
+  ]
  }
 }

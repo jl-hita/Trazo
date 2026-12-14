@@ -2323,5 +2323,19 @@
    "Tieni i gomiti quasi tesi per tutto il movimento.",
    "Allontanati dall'ancoraggio per renderlo più duro."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Alzate laterali con elastico",
+  "description": "Un esercizio di isolamento per la parte laterale della spalla con un elastico sotto i piedi.",
+  "instructions": [
+   "Sali sul centro dell'elastico e tieni un'estremità in ogni mano.",
+   "In piedi, braccia lungo i fianchi e gomiti leggermente flessi.",
+   "Apri le braccia di lato fino all'altezza delle spalle.",
+   "Scendi lentamente senza che l'elastico perda del tutto tensione."
+  ],
+  "tips": [
+   "Non oscillare con il corpo e non sollevare le spalle.",
+   "Allarga i piedi per renderlo più impegnativo."
+  ]
  }
 }

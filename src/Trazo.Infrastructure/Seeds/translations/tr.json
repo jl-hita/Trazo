@@ -2323,5 +2323,19 @@
    "Hareket boyunca dirseklerini neredeyse düz tut.",
    "Zorlaştırmak için bağlantıdan uzaklaş."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Bantla yana açış",
+  "description": "Ayakların altındaki bantla omzun yan kısmını çalıştıran izolasyon hareketi.",
+  "instructions": [
+   "Bandın ortasına basın ve her elinizle bir ucunu tutun.",
+   "Kollar yanlarda, dirsekler hafif bükülü şekilde dik durun.",
+   "Kollarınızı omuz hizasına kadar yana açın.",
+   "Bant tamamen gevşemeden yavaşça indirin."
+  ],
+  "tips": [
+   "Gövdenizi sallamayın, omuzlarınızı kaldırmayın.",
+   "Ayaklarınızı daha geniş açarak zorlaştırın."
+  ]
  }
 }

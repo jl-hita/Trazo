@@ -2323,5 +2323,19 @@
    "Lokty měj po celou dobu téměř natažené.",
    "Odstup dál od úchytu, ať je to těžší."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Upažování s odporovou gumou",
+  "description": "Izolovaný cvik na boční část ramene s gumou přišlápnutou chodidly.",
+  "instructions": [
+   "Stoupněte si na střed gumy a do každé ruky chyťte jeden konec.",
+   "Stůjte vzpřímeně, paže podél těla a lokty mírně pokrčené.",
+   "Upažujte, dokud paže nejsou ve výši ramen.",
+   "Pomalu spouštějte, aniž by guma úplně povolila."
+  ],
+  "tips": [
+   "Nešvihejte tělem a nezvedejte ramena k uším.",
+   "Širším postojem cvik ztížíte."
+  ]
  }
 }

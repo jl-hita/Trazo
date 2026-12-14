@@ -2323,5 +2323,19 @@
    "Håll armbågarna nästan raka hela vägen.",
    "Ställ dig längre från fästet för att göra det tyngre."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Sidolyft med gummiband",
+  "description": "En isolationsövning för axelns sida med ett band under fötterna.",
+  "instructions": [
+   "Stå mitt på bandet och håll en ände i varje hand.",
+   "Stå rakt med armarna längs sidorna och lätt böjda armbågar.",
+   "Lyft armarna ut åt sidorna till axelhöjd.",
+   "Sänk långsamt utan att bandet blir helt slakt."
+  ],
+  "tips": [
+   "Gunga inte med kroppen och dra inte upp axlarna.",
+   "Stå bredare för att göra det tyngre."
+  ]
  }
 }

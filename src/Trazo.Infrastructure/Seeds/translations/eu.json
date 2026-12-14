@@ -2323,5 +2323,19 @@
    "Eutsi ukondoak ia zuzen une oro.",
    "Urrundu loturatik zailagoa egiteko."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Alboko altxaketa bandarekin",
+  "description": "Sorbaldaren alboko aldea isolatzeko ariketa, banda oinen azpian dela.",
+  "instructions": [
+   "Zapaldu bandaren erdia eta heldu mutur bana esku bakoitzean.",
+   "Zutik, besoak alboetan eta ukondoak pixka bat tolestuta.",
+   "Ireki besoak alboetara sorbalden parera arte.",
+   "Jaitsi poliki, banda guztiz lasaitu gabe."
+  ],
+  "tips": [
+   "Ez kulunkatu gorputza eta ez igo sorbaldak.",
+   "Zabaldu oinak gogorragoa izateko."
+  ]
  }
 }

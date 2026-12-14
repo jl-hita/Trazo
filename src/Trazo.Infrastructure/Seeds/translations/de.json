@@ -2323,5 +2323,19 @@
    "Halte die Ellbogen durchgehend fast gestreckt.",
    "Geh weiter von der Verankerung weg, um es schwerer zu machen."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Seitheben mit Widerstandsband",
+  "description": "Eine Isolationsübung für die seitliche Schulter mit einem Band unter den Füßen.",
+  "instructions": [
+   "Stelle dich auf die Mitte des Bandes und halte in jeder Hand ein Ende.",
+   "Steh aufrecht, die Arme an den Seiten, die Ellbogen leicht gebeugt.",
+   "Hebe die Arme seitlich bis auf Schulterhöhe.",
+   "Senke sie langsam, ohne dass das Band ganz schlaff wird."
+  ],
+  "tips": [
+   "Schwinge nicht mit dem Körper und zieh die Schultern nicht hoch.",
+   "Ein breiterer Stand macht die Übung schwerer."
+  ]
  }
 }

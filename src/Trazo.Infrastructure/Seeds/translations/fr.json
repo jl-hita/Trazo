@@ -2323,5 +2323,19 @@
    "Garde les coudes presque tendus tout du long.",
    "Éloigne-toi de l'ancrage pour durcir l'exercice."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Élévation latérale avec élastique",
+  "description": "Un exercice d'isolation pour le côté de l'épaule avec un élastique sous les pieds.",
+  "instructions": [
+   "Placez les pieds sur le milieu de l'élastique et tenez une extrémité dans chaque main.",
+   "Debout, les bras le long du corps et les coudes légèrement fléchis.",
+   "Écartez les bras sur les côtés jusqu'à hauteur d'épaules.",
+   "Redescendez lentement sans détendre complètement l'élastique."
+  ],
+  "tips": [
+   "Ne balancez pas le corps et ne haussez pas les épaules.",
+   "Écartez davantage les pieds pour durcir l'exercice."
+  ]
  }
 }

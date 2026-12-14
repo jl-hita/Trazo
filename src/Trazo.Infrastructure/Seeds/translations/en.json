@@ -2323,5 +2323,19 @@
    "Keep your elbows almost straight throughout.",
    "Step further from the anchor to make it harder."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Band Lateral Raise",
+  "description": "An isolation exercise for the side of the shoulder with a band held under your feet.",
+  "instructions": [
+   "Stand on the middle of the band and hold one end in each hand.",
+   "Stand tall with your arms at your sides and your elbows slightly bent.",
+   "Raise your arms out to the sides until they reach shoulder height.",
+   "Lower slowly without letting the band go completely slack."
+  ],
+  "tips": [
+   "Don't swing your body or shrug your shoulders.",
+   "Place your feet wider apart to make it harder."
+  ]
  }
 }

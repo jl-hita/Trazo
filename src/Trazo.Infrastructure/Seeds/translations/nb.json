@@ -2323,5 +2323,19 @@
    "Hold albuene nesten strake hele veien.",
    "Stå lenger fra festet for å gjøre det tyngre."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Sidehev med strikk",
+  "description": "En isolasjonsøvelse for siden av skulderen med en strikk under føttene.",
+  "instructions": [
+   "Stå midt på strikken og hold én ende i hver hånd.",
+   "Stå oppreist med armene langs siden og lett bøyde albuer.",
+   "Løft armene ut til siden til de er i skulderhøyde.",
+   "Senk rolig uten at strikken blir helt slakk."
+  ],
+  "tips": [
+   "Ikke sving med kroppen eller trekk opp skuldrene.",
+   "Stå bredere for å gjøre det tyngre."
+  ]
  }
 }

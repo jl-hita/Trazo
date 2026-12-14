@@ -2323,5 +2323,19 @@
    "Lakte drž po celý čas takmer vystreté.",
    "Odstúp ďalej od úchytu, aby to bolo ťažšie."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Upažovanie s odporovou gumou",
+  "description": "Izolovaný cvik na bočnú časť ramena s gumou pod chodidlami.",
+  "instructions": [
+   "Postavte sa na stred gumy a do každej ruky chyťte jeden koniec.",
+   "Stojte vzpriamene, ruky pri tele a lakte mierne pokrčené.",
+   "Upažujte, kým ruky nie sú vo výške ramien.",
+   "Pomaly spúšťajte bez toho, aby guma úplne povolila."
+  ],
+  "tips": [
+   "Nešvihajte telom a nedvíhajte plecia k ušiam.",
+   "Širším postojom cvik sťažíte."
+  ]
  }
 }

@@ -2323,5 +2323,19 @@
    "Hold albuerne næsten strakte hele vejen.",
    "Stil dig længere fra fæstet for at gøre det hårdere."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Sidehævning med elastik",
+  "description": "En isolationsøvelse til siden af skulderen med en elastik under fødderne.",
+  "instructions": [
+   "Stå på midten af elastikken, og hold en ende i hver hånd.",
+   "Stå rank med armene ned langs siden og let bøjede albuer.",
+   "Løft armene ud til siden, til de er i skulderhøjde.",
+   "Sænk langsomt, uden at elastikken bliver helt slap."
+  ],
+  "tips": [
+   "Sving ikke med kroppen, og træk ikke skuldrene op.",
+   "Stil fødderne bredere for at gøre det tungere."
+  ]
  }
 }

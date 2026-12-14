@@ -15,6 +15,8 @@ namespace Trazo.Application.Planning;
 internal static class SessionTimeFit
 {
     private const int FloorSets = 2;
+    // Direct lateral-raise sets a hypertrophy week keeps for as long as anything else can give way.
+    private const int ProtectedWeeklyLateralSets = 8;
     private const int StrengthLeadFloorSets = 3;
     // Hypertrophy gains little from resting more than a minute and nothing clear from resting more than a minute and a half.
     private const int ShortIsolationRestSeconds = 60;
@@ -28,6 +30,10 @@ internal static class SessionTimeFit
     {
         var accessories = catalog
             .Where(c => c.MovementPattern is TrainingMovementPattern.Accessory or TrainingMovementPattern.Core)
+            .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var lateral = catalog
+            .Where(c => c.MovementPattern == TrainingMovementPattern.Accessory &&
+                c.Functions?.GetValueOrDefault(TrainingMuscleFunction.LateralDeltoid) == TrainingFunctionRole.Direct)
             .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
         // A lift the person declared as theirs is protected like the one a session is built around, wherever it appears.
         var declared = catalog
@@ -62,10 +68,18 @@ internal static class SessionTimeFit
             bool Lead(TrainingExercisePrescription e) => e.Role == ExerciseRole.PrimaryLift || declared.Contains(e.ExerciseId);
             var leadFloor = profile.Goal == TrainingGoal.Strength ? StrengthLeadFloorSets : FloorSets;
 
+            // The shoulder's set count includes what presses give its front, so a lateral raise looks spare when it is the
+            // only work its side gets: it gives way last while the week has little of it.
+            var lateralSets = sessions.Where(s => s.WeekNumber == session.WeekNumber).SelectMany(s => s.Exercises)
+                .Where(e => lateral.Contains(e.ExerciseId)).Sum(e => e.Sets);
+            bool Kept(TrainingExercisePrescription e, int sets) =>
+                profile.Goal == TrainingGoal.Hypertrophy && lateral.Contains(e.ExerciseId) &&
+                lateralSets - (sets == 0 ? e.Sets : sets) < ProtectedWeeklyLateralSets;
+
             TrainingExercisePrescription? Best(Func<TrainingExercisePrescription, bool> wanted, Func<TrainingExercisePrescription, int> sets) =>
                 session.Exercises.Where(wanted)
                     .Where(e => !(sets(e) == 0 && session.SupersetGroups.ContainsKey(e.ExerciseId)))
-                    .OrderByDescending(e => Spare(e, sets(e))).ThenByDescending(Accessory)
+                    .OrderBy(e => Kept(e, sets(e))).ThenByDescending(e => Spare(e, sets(e))).ThenByDescending(Accessory)
                     .ThenByDescending(e => e.Sets).ThenByDescending(e => e.Order)
                     .FirstOrDefault();
 

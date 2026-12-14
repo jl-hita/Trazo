@@ -2323,5 +2323,19 @@
    "Mantém os cotovelos quase retos o tempo todo.",
    "Afasta-te da fixação para ficar mais difícil."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Elevação lateral com banda elástica",
+  "description": "Um exercício de isolamento para a parte lateral do ombro com uma banda presa pelos pés.",
+  "instructions": [
+   "Pisa o centro da banda e segura uma extremidade em cada mão.",
+   "De pé, braços ao lado do corpo e cotovelos ligeiramente fletidos.",
+   "Afasta os braços para os lados até à altura dos ombros.",
+   "Desce devagar sem deixar a banda perder toda a tensão."
+  ],
+  "tips": [
+   "Não balances o corpo nem encolhas os ombros.",
+   "Afasta mais os pés para aumentar a dificuldade."
+  ]
  }
 }

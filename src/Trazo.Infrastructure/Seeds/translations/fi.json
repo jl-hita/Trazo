@@ -2323,5 +2323,19 @@
    "Pidä kyynärpäät koko ajan lähes suorina.",
    "Siirry kauemmas kiinnityksestä, jos haluat lisää vastusta."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Vipunosto sivulle vastuskuminauhalla",
+  "description": "Eristävä liike olkapään sivuosalle, kuminauha jalkojen alla.",
+  "instructions": [
+   "Seiso nauhan keskellä ja pidä yhtä päätä kummassakin kädessä.",
+   "Seiso ryhdikkäästi, kädet sivuilla ja kyynärpäät hieman koukussa.",
+   "Nosta kädet sivuille hartioiden korkeudelle.",
+   "Laske hitaasti niin, ettei nauha löysty kokonaan."
+  ],
+  "tips": [
+   "Älä heilauta vartaloa äläkä kohota hartioita.",
+   "Leveämpi asento tekee liikkeestä raskaamman."
+  ]
  }
 }

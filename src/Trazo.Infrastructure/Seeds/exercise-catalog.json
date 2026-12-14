@@ -10685,5 +10685,74 @@
       "max": 30
     },
     "metadataReviewed": true
+  },
+  {
+    "id": "band-lateral-raise",
+    "version": 1,
+    "source": "trazo-curated",
+    "nameEs": "Elevación Lateral con Banda",
+    "nameEn": "Band Lateral Raise",
+    "descriptionEs": "Un ejercicio de aislamiento para la parte lateral del hombro con una banda pisada con los pies.",
+    "instructionsEs": [
+      "Pisa el centro de la banda y sujeta un extremo en cada mano.",
+      "De pie, con los brazos a los lados y los codos un poco flexionados.",
+      "Separa los brazos hacia los lados hasta que queden a la altura de los hombros.",
+      "Baja despacio sin que la banda pierda del todo la tensión."
+    ],
+    "tipsEs": [
+      "No te balancees ni encojas los hombros.",
+      "Separa los pies para que sea más duro."
+    ],
+    "forceType": "push",
+    "mechanic": "isolation",
+    "difficulty": "beginner",
+    "equipment": "resistance_band",
+    "bodyPart": "shoulders",
+    "met": 5,
+    "isUnilateral": false,
+    "isBodyweight": false,
+    "movementPattern": "Accessory",
+    "primaryMuscles": [
+      "Deltoids"
+    ],
+    "secondaryMuscles": [],
+    "minimumExperience": "Beginner",
+    "suitableGoals": [
+      "Hypertrophy",
+      "GeneralFitness"
+    ],
+    "requiredEquipment": [
+      "resistance-band"
+    ],
+    "selectionPriority": 40,
+    "isActive": true,
+    "effectiveSecondaryMuscles": [],
+    "emphasis": [
+      "LateralDeltoid"
+    ],
+    "limitationAreas": [
+      "Shoulder"
+    ],
+    "allowedTechniques": [
+      "DropSet",
+      "MyoRepMatch",
+      "MyoReps",
+      "RestPause"
+    ],
+    "muscleFunctions": {
+      "LateralDeltoid": "Direct"
+    },
+    "muscleContributions": {
+      "Deltoids": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
+    "metadataReviewed": true
   }
 ]

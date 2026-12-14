@@ -2323,5 +2323,19 @@
    "Przez cały ruch trzymaj łokcie prawie proste.",
    "Odsuń się od mocowania, aby utrudnić."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Unoszenie ramion bokiem z gumą oporową",
+  "description": "Ćwiczenie izolowane na boczną część barku z gumą pod stopami.",
+  "instructions": [
+   "Stań na środku gumy i chwyć po jednym końcu w każdą dłoń.",
+   "Stój prosto, ręce wzdłuż tułowia, łokcie lekko ugięte.",
+   "Unoś ramiona bokiem do wysokości barków.",
+   "Opuszczaj powoli, nie pozwalając gumie całkiem się poluzować."
+  ],
+  "tips": [
+   "Nie bujaj tułowiem i nie unoś barków do uszu.",
+   "Szerszy rozstaw stóp utrudni ćwiczenie."
+  ]
  }
 }

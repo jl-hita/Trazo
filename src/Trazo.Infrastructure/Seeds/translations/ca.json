@@ -2323,5 +2323,19 @@
    "Mantén els colzes gairebé rectes en tot moment.",
    "Allunya't de l'ancoratge per fer-ho més dur."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Elevació lateral amb banda",
+  "description": "Un exercici d'aïllament per a la part lateral de l'espatlla amb una banda trepitjada amb els peus.",
+  "instructions": [
+   "Trepitja el centre de la banda i agafa un extrem amb cada mà.",
+   "Dret, amb els braços als costats i els colzes una mica flexionats.",
+   "Separa els braços cap als costats fins a l'alçada de les espatlles.",
+   "Baixa a poc a poc sense que la banda perdi del tot la tensió."
+  ],
+  "tips": [
+   "No et balancegis ni arronsis les espatlles.",
+   "Separa els peus perquè sigui més dur."
+  ]
  }
 }

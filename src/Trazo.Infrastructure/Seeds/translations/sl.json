@@ -2323,5 +2323,19 @@
    "Komolci naj bodo ves čas skoraj iztegnjeni.",
    "Stopi dlje od pritrdišča, da bo težje."
   ]
+ },
+ "band-lateral-raise": {
+  "name": "Stranski dvigi z elastiko",
+  "description": "Izolacijska vaja za stranski del rame z elastiko pod stopali.",
+  "instructions": [
+   "Stopite na sredino elastike in v vsako roko primite en konec.",
+   "Stojte vzravnano, roke ob telesu, komolci rahlo pokrčeni.",
+   "Dvigujte roke vstran do višine ramen.",
+   "Počasi spuščajte, ne da bi se elastika povsem zrahljala."
+  ],
+  "tips": [
+   "Ne zibajte telesa in ne dvigujte ramen.",
+   "Za težjo izvedbo stopala razmaknite."
+  ]
  }
 }

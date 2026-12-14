@@ -1193,6 +1193,22 @@ public static partial class TrainingProgramGenerator
         var slotKinds = Enumerable.Repeat(AccessorySlot.Regular, slots).ToList();
         if (emphasized.Count > 0) slotKinds.Add(AccessorySlot.Emphasis);
         if (armSlot) slotKinds.Add(AccessorySlot.Arms);
+        // No press or row trains the side of the shoulder, and it recovers fast, so a pulling day and a full body get one
+        // more slot for a lateral raise, last: it takes no exercise from the back or the arms, only time that is left.
+        var isPull = title.Contains("tracción", StringComparison.OrdinalIgnoreCase) || title.Contains("traccion", StringComparison.OrdinalIgnoreCase);
+        var lateralSlot = request.Goal == TrainingGoal.Hypertrophy && !dense && (isPull || allowedMuscles is null);
+        // A full body then gives the rear of the shoulder the time still left, when nothing of the week trains it directly.
+        if (lateralSlot) slotKinds.Add(AccessorySlot.Lateral);
+        if (lateralSlot && allowedMuscles is null) slotKinds.Add(AccessorySlot.Rear);
+        var rearIds = catalogCandidates
+            .Where(candidate => IsShoulderIsolation(candidate) && Direct(candidate, TrainingMuscleFunction.PosteriorDeltoid))
+            .Select(candidate => candidate.ExerciseId)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var lateralIds = catalogCandidates
+            .Where(candidate => candidate.MovementPattern == TrainingMovementPattern.Accessory &&
+                Direct(candidate, TrainingMuscleFunction.LateralDeltoid))
+            .Select(candidate => candidate.ExerciseId)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
         // A new training block renews accessories; a deload keeps the previous block's exercises.
         var renewed = !request.IsDeload
             ? (request.PreviousBlockExerciseIds ?? Array.Empty<string>()).ToHashSet(StringComparer.OrdinalIgnoreCase)
@@ -1290,6 +1306,22 @@ public static partial class TrainingProgramGenerator
                     targets.GetValueOrDefault(TrainingMuscleGroup.Chest) &&
                 (allowedMuscles is null || allowedMuscles.Contains(TrainingMuscleGroup.Chest));
 
+            // Direct lateral raises so far this week: a full body aims for two sessions, a split puts them on every pushing,
+            // pulling and upper day, and neither goes past the weekly sets this product gives the side of the shoulder.
+            var earlier = previousSessions.Where(session => session.WeekNumber == week).ToArray();
+            var lateralSessions = earlier.Count(session => session.Exercises.Any(e => lateralIds.Contains(e.ExerciseId)));
+            var lateralSets = earlier.SelectMany(session => session.Exercises).Where(e => lateralIds.Contains(e.ExerciseId)).Sum(e => e.Sets);
+            var lateralHere = currentExercises.Any(e => lateralIds.Contains(e.ExerciseId));
+            var lateralWanted = !lateralHere &&
+                lateralSets + DirectLateralDeltoidSets <= MaximumWeeklyLateralSets(request.Experience) * weeksPerUnit &&
+                lateralSessions < (allowedMuscles is null ? DirectIsolationWeeklyExposures : MaximumWeeklyLateralSessions) * weeksPerUnit;
+
+            var rearWanted = !selectedThisWeek.Overlaps(rearIds);
+            bool OwnSlot(TrainingExerciseCandidate candidate) =>
+                slotKind == AccessorySlot.Lateral && lateralWanted && lateralIds.Contains(candidate.ExerciseId) ||
+                slotKind == AccessorySlot.Rear && rearWanted && rearIds.Contains(candidate.ExerciseId);
+            var shoulderSlot = slotKind is AccessorySlot.Lateral or AccessorySlot.Rear;
+
             // Remaining direct-isolation exposures needed this week (hypertrophy only).
             var directNeeds = new Dictionary<DirectIsolationGap, int>();
             // Outside its own slot a full body keeps choosing by deficit: the arms never displace a first call there.
@@ -1303,6 +1335,9 @@ public static partial class TrainingProgramGenerator
                     .ToDictionary(group => group.Key, group => group.Count());
                 foreach (var gap in new[] { DirectIsolationGap.LateralDeltoid, DirectIsolationGap.Biceps, DirectIsolationGap.Triceps })
                     directNeeds[gap] = Math.Max(0, DirectIsolationWeeklyExposures - directCounts.GetValueOrDefault(gap));
+                // Lateral raises are counted by session, not by different exercise: the same raise twice is two exposures.
+                directNeeds[DirectIsolationGap.LateralDeltoid] = !lateralWanted ? 0
+                    : Math.Max(1, DirectIsolationWeeklyExposures - lateralSessions);
             }
 
             int DirectNeed(TrainingExerciseCandidate candidate) =>
@@ -1335,7 +1370,7 @@ public static partial class TrainingProgramGenerator
                     // In a short or dense session the curl done with nothing at all would take sets from the compound lifts.
                     && !((dense || request.MaximumSessionDurationMinutes <= 35) && candidate.RequiredEquipment.Count == 0 &&
                         candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
-                    && (allowedMuscles is null || candidate.StimulatedMuscles()
+                    && (shoulderSlot || allowedMuscles is null || candidate.StimulatedMuscles()
                         .Any(allowedMuscles.Contains))
                     // By default, two direct hamstring accessories a week are enough.
                     // An explicit professional target/priority can add more.
@@ -1345,12 +1380,13 @@ public static partial class TrainingProgramGenerator
                     // duplicate prescription of the same accessory within this session.
                     && !currentExercises.Any(exercise =>
                         string.Equals(exercise.ExerciseId, candidate.ExerciseId, StringComparison.OrdinalIgnoreCase))
+                    && (!shoulderSlot || OwnSlot(candidate))
                     // Avoid spending multiple accessory slots on the same primary muscle in one
                     // session while another direct target group still has no accessory exposure.
-                    && candidate.PrimaryMuscleGroups.Any(muscle =>
+                    && (shoulderSlot || candidate.PrimaryMuscleGroups.Any(muscle =>
                         targets.ContainsKey(muscle) &&
                         (allowedMuscles is null || allowedMuscles.Contains(muscle)) &&
-                        !selectedAccessoryPrimaryMuscles.Contains(muscle)))
+                        !selectedAccessoryPrimaryMuscles.Contains(muscle))))
                 .Where(candidate => slotKind != AccessorySlot.Emphasis || candidate.PrimaryMuscleGroups.Any(muscle => emphasized.Contains(muscle) &&
                     currentEffectiveVolume.GetValueOrDefault(muscle) < targets.GetValueOrDefault(muscle)))
                 .Where(candidate => slotKind != AccessorySlot.Arms ||
@@ -1360,7 +1396,7 @@ public static partial class TrainingProgramGenerator
                     Candidate = candidate,
                     Score = AccessoryDeficitScore(candidate, currentEffectiveVolume, targets, allowedMuscles, request.MuscleVolumeTargets)
                 })
-                .Where(item => item.Score > 0m || DirectNeed(item.Candidate) > 0 || GivesSecondExposure(item.Candidate))
+                .Where(item => shoulderSlot || item.Score > 0m || DirectNeed(item.Candidate) > 0 || GivesSecondExposure(item.Candidate))
                 // Quadriceps receive first call on an accessory slot when glutes are already
                 // at target and quads remain under target. Hamstring accessories compete by
                 // their lower default target/score instead of reserving a slot unconditionally.
@@ -1406,7 +1442,11 @@ public static partial class TrainingProgramGenerator
             // A person who asked for more shoulder gets it where no press or row gives it: the lateral raise, in any slot.
             var askedForShoulder = emphasized.Contains(TrainingMuscleGroup.Deltoids);
             if (candidates.Length > 1 && IsShoulderIsolation(candidates[0].Candidate) &&
-                (askedForShoulder || slotKind != AccessorySlot.Emphasis && DirectNeed(candidates[0].Candidate) == 0))
+                (askedForShoulder || slotKind != AccessorySlot.Emphasis && !shoulderSlot && (DirectNeed(candidates[0].Candidate) == 0 ||
+                    // Past the two lateral sessions of a week, the rear of the shoulder may have its turn in the slot.
+                    lateralSessions >= DirectIsolationWeeklyExposures * weeksPerUnit &&
+                    // Never on a pushing day: its shoulder slot stays with the side.
+                    !title.Contains("empuje", StringComparison.OrdinalIgnoreCase))))
             {
                 var shoulders = candidates.Where(item => IsShoulderIsolation(item.Candidate)).ToArray();
                 var done = TrainingMuscleFunctions.Cover(
@@ -1417,6 +1457,15 @@ public static partial class TrainingProgramGenerator
                     ? Enumerable.Range(0, shoulders.Length).OrderBy(i => DeltoidPartRank(shoulders[i].Candidate))
                     : Enumerable.Range(0, shoulders.Length).OrderBy(i => ShoulderPartRank(shoulders[i].Candidate, done)));
                 candidates = candidates.Select(item => IsShoulderIsolation(item.Candidate) ? shoulders[next.Dequeue()] : item).ToArray();
+            }
+
+            // The side of the shoulder matters more than a second way to train the hamstrings: while a week still lacks its
+            // lateral raises, a leg curl waits for the next slot. Someone who asked for more hamstrings keeps the curl first.
+            if (request.Goal == TrainingGoal.Hypertrophy && lateralWanted && !hamstringsExplicitlyPrioritized && candidates.Length > 1 &&
+                candidates[0].Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
+            {
+                var raise = Array.FindIndex(candidates, item => lateralIds.Contains(item.Candidate.ExerciseId));
+                if (raise > 0) candidates = [candidates[raise], .. candidates[..raise], .. candidates[(raise + 1)..]];
             }
 
             var selected = false;
@@ -1481,7 +1530,7 @@ public static partial class TrainingProgramGenerator
         }
     }
 
-    private enum AccessorySlot { Regular, Emphasis, Arms }
+    private enum AccessorySlot { Regular, Emphasis, Arms, Lateral, Rear }
 
     // What an accessory of a session may train, read from its title; null: anything.
     private static IReadOnlySet<TrainingMuscleGroup>? AccessoryMusclesOf(string title) =>
@@ -1502,6 +1551,9 @@ public static partial class TrainingProgramGenerator
     private const int DirectIsolationWeeklyExposures = 2;
     private const int DirectLateralDeltoidSets = 3;
     private const int DirectArmSets = 2;
+    // Internal product ceilings for direct lateral-raise work.
+    private const int MaximumWeeklyLateralSessions = 4;
+    private static int MaximumWeeklyLateralSets(TrainingExperience experience) => experience == TrainingExperience.Beginner ? 9 : 12;
     private const int MaximumWeeklyHamstringAccessories = 2;
     private const int ShortSessionMinutes = 45;
 
