@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.37.0";
+    public const string EngineVersion = "0.37.1";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -1370,6 +1370,8 @@ public static class TrainingProgramGenerator
                 // Machines, cables and dumbbells all progress well on an isolation exercise (training studies find no difference in
                 // growth), so none goes first for being one of them; among equals, equipment few gyms have goes last.
                 .ThenByDescending(item => Math.Min((int)TrainingExerciseSelection.LoadTier(item.Candidate), (int)TrainingLoadTier.Loadable))
+                // Among equals, one that stays within what the session trains goes first (not a face pull on a pushing day).
+                .ThenBy(item => allowedMuscles is not null && item.Candidate.PrimaryMuscleGroups.Any(muscle => !allowedMuscles.Contains(muscle)))
                 .ThenBy(item => TrainingExerciseSelection.NeedsUncommonEquipment(item.Candidate))
                 .ThenBy(item => TrainingExerciseSelection.TieBreak(request.SelectionSeed, item.Candidate.ExerciseId))
                 .ThenBy(item => item.Candidate.ExerciseId, StringComparer.Ordinal)
@@ -1502,7 +1504,7 @@ public static class TrainingProgramGenerator
     }
 
     /// <summary>A hip extension that counts for the glutes and nothing else (hip thrust, bridge, glute drive): safe to add as accessory work.</summary>
-    private static bool IsGluteOnlyHipExtension(TrainingExerciseCandidate candidate) =>
+    internal static bool IsGluteOnlyHipExtension(TrainingExerciseCandidate candidate) =>
         candidate.MovementPattern == TrainingMovementPattern.Hinge && Direct(candidate, TrainingMuscleFunction.GluteHipExtension)
         && candidate.Contributions().Where(part => part.Value > 0m).All(part => part.Key == TrainingMuscleGroup.Glutes);
 

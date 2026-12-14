@@ -68,3 +68,7 @@ set counts, their coefficients and every selection rule are those of `0.35.0` (t
 isolations spread over the parts of the deltoids, the hinge of a hypertrophy week prefers one that trains the hamstrings directly,
 emphasized glutes may add a hip thrust or bridge, ties no longer favour machines, and each replacement says how it compares with what
 it replaces. New plans and new blocks only; stored sessions are not rewritten. The set coefficients and weekly targets are unchanged.
+
+`0.37.1`: correction of a broken rule (`patch`). Among equally good accessories, one that stays within the muscles the session trains
+goes first: a face pull no longer takes the shoulder slot of a pushing day from a lateral raise (and appears twice in the week). 
+Also: a hip thrust or bridge and a deadlift are `different` from each other in a replacement list, and each comes after its own kind.

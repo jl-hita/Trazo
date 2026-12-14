@@ -91,8 +91,16 @@ public static class TrainingExerciseAlternativeFinder
         var currentDirect = current is null ? [] : DirectOf(current);
         int LostFunctions(TrainingExerciseCandidate candidate) => currentDirect.Except(DirectOf(candidate)).Count();
 
+        // A hip thrust or a bridge and a deadlift share the hip extension of the glutes and little else: neither stands in for
+        // the other, as the generator, which only ever adds a thrust next to the hinge.
+        bool ThrustForHinge(TrainingExerciseCandidate candidate) =>
+            current is not null && current.MovementPattern == TrainingMovementPattern.Hinge
+            && candidate.MovementPattern == TrainingMovementPattern.Hinge
+            && TrainingProgramGenerator.IsGluteOnlyHipExtension(current) != TrainingProgramGenerator.IsGluteOnlyHipExtension(candidate);
+
         var ranked = matches
             .OrderByDescending(item => Overlap(item.Candidate))
+            .ThenBy(item => ThrustForHinge(item.Candidate))
             .ThenByDescending(item => item.Candidate.SelectionPriority >= usual)
             .ThenBy(item => LostFunctions(item.Candidate))
             // On an isolation exercise, one that cannot be loaded (a ball leg curl) goes after those that can.
@@ -119,7 +127,9 @@ public static class TrainingExerciseAlternativeFinder
             item.Level,
             poolIds.Contains(item.Candidate.ExerciseId))
         {
-            Similarity = current is null ? null : Compare(current, item.Candidate, primary),
+            Similarity = current is null ? null
+                : ThrustForHinge(item.Candidate) ? TrainingAlternativeSimilarity.Different
+                : Compare(current, item.Candidate, primary),
             LostMuscles = primary.Except(item.Candidate.PrimaryMuscleGroups).Select(muscle => muscle.ToString()).ToArray(),
             LostFunctions = currentDirect.Except(DirectOf(item.Candidate)).Select(function => function.ToString()).ToArray(),
             LessLoadable = current is not null && Loadability(item.Candidate) < Loadability(current)

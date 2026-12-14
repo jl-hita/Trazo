@@ -846,7 +846,8 @@ has a weekly quota and nothing adds sets for it.
 
 - **Shoulder isolations.** A shoulder isolation that is not one of the reserved lateral exposures goes first to a part the week has not
   trained: lateral, then rear, then front (the front counts the partial work of the presses). The slot of an emphasized muscle is not
-  reordered. A face pull (upper back and shoulders) is outside this rule.
+  reordered. A face pull (upper back and shoulders) is outside this rule, but on a tie it does not go into a session that does not
+  train the upper back (a pushing day).
 - **Hinge in hypertrophy.** The first hinge of a week takes one that trains the hamstrings directly (Romanian deadlift, good morning)
   over one that also extends the knee. It does not apply to a declared lift, to a plan whose previous block used another hinge (so its
   loads go on progressing), to hinges far down the usual order, or when it would cost the quadriceps three or more weekly sets.
@@ -866,7 +867,8 @@ carries how it compares:
 | `different` | A primary muscle or a direct function is lost (`lostMuscles`, `lostFunctions`): the stimulus changes. |
 
 `lessLoadable` says it takes clearly less load. `similarity` is `null` when the replaced exercise is no longer in the catalog. It
-compares what the catalog states; it says nothing about range of motion or resistance profile, which the catalog does not describe.
+compares what the catalog states. A hip thrust or bridge and a deadlift are always `different` from each other, and go after
+the exercises of their own kind, although both extend the hip. It it says nothing about range of motion or resistance profile, which the catalog does not describe.
 
 ## Load continuity when an exercise is swapped
 
