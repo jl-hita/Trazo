@@ -17,6 +17,8 @@ internal static class SessionTimeFit
     private const int FloorSets = 2;
     // Direct lateral-raise sets a hypertrophy week keeps for as long as anything else can give way.
     private const int ProtectedWeeklyLateralSets = 8;
+    // The least hamstring work a hypertrophy week keeps while anything else can give way.
+    private const decimal ProtectedWeeklyHamstringSets = 4m;
     private const int StrengthLeadFloorSets = 3;
     // Hypertrophy gains little from resting more than a minute and nothing clear from resting more than a minute and a half.
     private const int ShortIsolationRestSeconds = 60;
@@ -76,10 +78,16 @@ internal static class SessionTimeFit
                 profile.Goal == TrainingGoal.Hypertrophy && lateral.Contains(e.ExerciseId) &&
                 lateralSets - (sets == 0 ? e.Sets : sets) < ProtectedWeeklyLateralSets;
 
+            // A hip hinge looks spare for the glutes when it is what the week has for the hamstrings.
+            bool NeededForHamstrings(TrainingExercisePrescription e, int sets) =>
+                profile.Goal == TrainingGoal.Hypertrophy &&
+                e.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) is var share and >= 1m &&
+                volume.GetValueOrDefault(TrainingMuscleGroup.Hamstrings) - share * (sets == 0 ? e.Sets : sets) < ProtectedWeeklyHamstringSets;
+
             TrainingExercisePrescription? Best(Func<TrainingExercisePrescription, bool> wanted, Func<TrainingExercisePrescription, int> sets) =>
                 session.Exercises.Where(wanted)
                     .Where(e => !(sets(e) == 0 && session.SupersetGroups.ContainsKey(e.ExerciseId)))
-                    .OrderBy(e => Kept(e, sets(e))).ThenByDescending(e => Spare(e, sets(e))).ThenByDescending(Accessory)
+                    .OrderBy(e => Kept(e, sets(e)) || NeededForHamstrings(e, sets(e))).ThenByDescending(e => Spare(e, sets(e))).ThenByDescending(Accessory)
                     .ThenByDescending(e => e.Sets).ThenByDescending(e => e.Order)
                     .FirstOrDefault();
 
@@ -104,8 +112,8 @@ internal static class SessionTimeFit
                 return true;
             }
 
-            var trim = Best(e => !Lead(e) && e.Sets > FloorSets && Spare(e, 1) >= 0m, _ => 1)
-                       ?? Best(e => Accessory(e) && e.Sets > FloorSets, _ => 1)
+            var trim = Best(e => !Lead(e) && e.Sets > FloorSets && Spare(e, 1) >= 0m && !NeededForHamstrings(e, 1), _ => 1)
+                       ?? Best(e => Accessory(e) && e.Sets > FloorSets && !NeededForHamstrings(e, 1), _ => 1)
                        ?? Best(e => !Lead(e) && e.Sets > FloorSets, _ => 1);
             if (trim is not null)
             {

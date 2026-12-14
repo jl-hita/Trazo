@@ -85,7 +85,7 @@ public static partial class TrainingProgramGenerator
     /// <summary>
     /// The lateral raises cost time, and in a short session the allocator can take it from the hip hinge. A week left under
     /// its minimum of hamstring work gets the set back on a lift that already trains them; where the time does not allow it,
-    /// the rear-delt accessory of that session, the least important addition, makes room.
+    /// another accessory of that session (never a lateral raise) gives up a set.
     /// </summary>
     private static IReadOnlyList<TrainingSessionPrescription> KeepHamstringFloor(
         TrainingProgramGenerationRequest request, IReadOnlyCollection<TrainingExerciseCandidate> catalog,
@@ -98,8 +98,9 @@ public static partial class TrainingProgramGenerator
         var hinges = catalog
             .Where(c => c.MovementPattern == TrainingMovementPattern.Hinge && c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) >= 1m)
             .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var rearOnly = catalog
-            .Where(c => IsShoulderIsolation(c) && Direct(c, TrainingMuscleFunction.PosteriorDeltoid) && !Direct(c, TrainingMuscleFunction.LateralDeltoid))
+        var givingUp = catalog
+            .Where(c => c.MovementPattern == TrainingMovementPattern.Accessory && !Direct(c, TrainingMuscleFunction.LateralDeltoid) &&
+                !c.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
             .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var limit = request.MaximumSessionDurationMinutes * 60m;
         foreach (var week in result.Select(s => s.WeekNumber).Distinct().ToArray())
@@ -116,9 +117,9 @@ public static partial class TrainingProgramGenerator
                 if (hinge is null) continue;
                 var exercises = session.Exercises.Select(e => e.Order == hinge.Order ? e with { Sets = e.Sets + 1 } : e).ToArray();
                 var changed = session with { Exercises = exercises };
-                if (TrainingProgramVolumeAllocator.EstimateDurationSeconds(changed) > limit &&
-                    exercises.LastOrDefault(e => rearOnly.Contains(e.ExerciseId)) is { } rear)
-                    changed = session with { Exercises = exercises.Where(e => e.Order != rear.Order).ToArray() };
+                while (TrainingProgramVolumeAllocator.EstimateDurationSeconds(changed) > limit &&
+                    changed.Exercises.LastOrDefault(e => e.Sets > 1 && givingUp.Contains(e.ExerciseId)) is { } extra)
+                    changed = changed with { Exercises = changed.Exercises.Select(e => e.Order == extra.Order ? e with { Sets = e.Sets - 1 } : e).ToArray() };
                 var seconds = TrainingProgramVolumeAllocator.EstimateDurationSeconds(changed);
                 if (seconds <= limit)
                     result[index] = changed with { EstimatedDurationMinutes = (int)Math.Ceiling(seconds / 60m) };
@@ -129,6 +130,7 @@ public static partial class TrainingProgramGenerator
 
     private const decimal QuadricepsSetsWorthKeeping = 3m;
     private const decimal MinimumWeeklyHamstringSets = 4m;
+    private const int MinimumMinutesForRearSlot = 60;
 
     private static decimal QuadricepsSets(TrainingProgramGenerationResult result, IReadOnlyCollection<TrainingExerciseCandidate> catalog)
     {
@@ -1305,7 +1307,8 @@ public static partial class TrainingProgramGenerator
         var lateralSlot = request.Goal == TrainingGoal.Hypertrophy && lateralRules && (isPull || allowedMuscles is null);
         // A full body then gives the rear of the shoulder the time still left, when nothing of the week trains it directly.
         if (lateralSlot) slotKinds.Add(AccessorySlot.Lateral);
-        if (lateralSlot && allowedMuscles is null) slotKinds.Add(AccessorySlot.Rear);
+        // In a shorter session there is no time left over: the extra raise would take sets from the compound lifts.
+        if (lateralSlot && allowedMuscles is null && request.MaximumSessionDurationMinutes >= MinimumMinutesForRearSlot) slotKinds.Add(AccessorySlot.Rear);
         var rearIds = catalogCandidates
             .Where(candidate => IsShoulderIsolation(candidate) && Direct(candidate, TrainingMuscleFunction.PosteriorDeltoid))
             .Select(candidate => candidate.ExerciseId)
@@ -1576,6 +1579,16 @@ public static partial class TrainingProgramGenerator
             {
                 var raise = Array.FindIndex(candidates, item => lateralIds.Contains(item.Candidate.ExerciseId));
                 if (raise > 0) candidates = [candidates[raise], .. candidates[..raise], .. candidates[(raise + 1)..]];
+            }
+
+            // Lateral raises go before a second way to train the hamstrings, never before the only one: once the week has its
+            // raise, a week with no exercise for them at all gives this slot to the curl.
+            if (request.Goal == TrainingGoal.Hypertrophy && lateralRules && slotKind == AccessorySlot.Regular &&
+                lateralSessions >= 1 && !earlier.SelectMany(session => session.Exercises).Concat(currentExercises)
+                    .Any(e => e.PrimaryMuscleGroups?.Contains(TrainingMuscleGroup.Hamstrings) == true))
+            {
+                var curl = Array.FindIndex(candidates, item => item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings));
+                if (curl > 0) candidates = [candidates[curl], .. candidates[..curl], .. candidates[(curl + 1)..]];
             }
 
             var selected = false;

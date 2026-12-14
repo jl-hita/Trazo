@@ -83,9 +83,10 @@ public sealed class AdversarialRecordsTests
     public void ARaiseThatDoesNotFitIsNotARaise()
     {
         MesocycleGeneration Generate(IReadOnlyDictionary<TrainingMuscleGroup, decimal> targets) => MesocycleGenerator.Generate(
-            PlanTestCatalog.Profile(days: 2, minutes: 40), 7, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates(), learnedTargets: targets);
-        var baseline = MesocycleGenerator.Baselines(PlanTestCatalog.Profile(days: 2, minutes: 40)).Single(b => b.Muscle == TrainingMuscleGroup.Lats);
-        var raised = new Dictionary<TrainingMuscleGroup, decimal> { [baseline.Muscle] = baseline.Target + 1 };
+            PlanTestCatalog.Profile(days: 2, minutes: 30), 7, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates(), learnedTargets: targets);
+        var baseline = MesocycleGenerator.Baselines(PlanTestCatalog.Profile(days: 2, minutes: 30)).Single(b => b.Muscle == TrainingMuscleGroup.Lats);
+        // Far more than two half-hour sessions can hold.
+        var raised = new Dictionary<TrainingMuscleGroup, decimal> { [baseline.Muscle] = baseline.Target + 8 };
         Assert.Equal([baseline.Muscle], VolumeDelivery.Undelivered(raised, [(baseline.Muscle, baseline.Target, baseline.Target)], Generate));
     }
 }
