@@ -1493,3 +1493,11 @@ built without pulling. It says so, says what equipment would add it, and never c
   firm anchor, as their instructions say; without one they can be excluded and the row remains.
 A plan created before 0.41.0 keeps the days and sessions it was made with, including in the blocks generated later; the
 short week applies to new plans and to a change of training days.
+## What the person is told (generation notices)
+
+The quality report keeps detailed warnings for professionals. Three situations are also told to the person who trains, as
+short translated sentences in the plan view (`notices`): a planned movement with no compatible exercise, a movement
+without an exercise meant for the goal, and a lift priority that cannot be trained as asked (`TrainingPlanNotices`). The
+generation records their codes in the block snapshot (schema version 5); the view reads the latest generation of the
+latest block that has a record. Blocks generated before carry none. The notice about having nothing to pull with is
+still worked out from the equipment of the plan.

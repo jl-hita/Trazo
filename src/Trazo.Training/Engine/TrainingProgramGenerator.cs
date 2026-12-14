@@ -169,6 +169,7 @@ public static partial class TrainingProgramGenerator
                 .Select(NormalizeEquipmentToken),
             StringComparer.OrdinalIgnoreCase);
         var selectionWarnings = new List<string>();
+        var notices = new SortedSet<string>(StringComparer.Ordinal);
         int Score(TrainingExerciseCandidate candidate) =>
             TrainingExerciseSelection.Score(candidate, request.Goal, request.Experience);
         // Candidates of a pattern that fit the profile, best first. Ties are broken with the plan seed, never by id.
@@ -199,6 +200,7 @@ public static partial class TrainingProgramGenerator
             if (fitting.Length == 0 && usable.Length > 0)
             {
                 fitting = usable;
+                notices.Add(TrainingPlanNotices.MovementUnsuited);
                 selectionWarnings.Add($"Ningún ejercicio de patrón {pattern} pensado para este objetivo es compatible con el material y las limitaciones indicadas; se usa el mejor disponible, que puede no admitir mucha carga.");
             }
             return fittingByPattern[pattern] = fitting
@@ -247,6 +249,7 @@ public static partial class TrainingProgramGenerator
         }
         var (sessionPatterns, liftPriorities) = PlanSessionPatterns(unit.Templates, request, Compatible, Fitting);
         selectionWarnings.AddRange(liftPriorities.Warnings);
+        if (liftPriorities.Warnings.Count > 0) notices.Add(TrainingPlanNotices.LiftPriority);
         var supersetPairs = SupersetPairing(request, catalog);
         var sessions = new List<TrainingSessionPrescription>();
         // Hip extensions added as accessory work for emphasized glutes: of the hinge pattern, but not compound lifts.
@@ -318,12 +321,14 @@ public static partial class TrainingProgramGenerator
                     {
                         if (requiredPatterns.Contains(sibling))
                         {
+                            notices.Add(TrainingPlanNotices.MovementMissing);
                             selectionWarnings.Add($"'{sessionTemplate.Title}': ningún ejercicio de patrón {pattern} es compatible con el material, el nivel y las exclusiones o limitaciones indicadas; la sesión lo omite y conserva el patrón {sibling}.");
                             continue;
                         }
                     }
                     else
                     {
+                        notices.Add(TrainingPlanNotices.MovementMissing);
                         selectionWarnings.Add($"'{sessionTemplate.Title}': ningún ejercicio de patrón {pattern} es compatible con el material, el nivel y las exclusiones o limitaciones indicadas; se sustituye por un ejercicio de patrón {sibling}.");
                         compatibleCandidates = substitutes;
                     }
@@ -561,6 +566,7 @@ public static partial class TrainingProgramGenerator
             QualityReport = qualityReport with
             {
                 Warnings = qualityReport.Warnings.Concat(selectionWarnings).Concat(unit.Warnings(RefreshShortfallWarnings(request, allocation.Warnings, allocation.Sessions, filled, unit.SessionsPerPeriod, unit.WeeksPerUnit), request.DurationWeeks)).Concat(deloadWarnings).Distinct(StringComparer.Ordinal).ToArray(),
+                Notices = notices.Count > 0 ? notices.ToArray() : null,
                 // Reported next to the set counts, never added to them: a function is covered or it is not.
                 FunctionCoverage = (unit.IsSequence ? filled : plan.Sessions).GroupBy(s => s.WeekNumber).OrderBy(g => g.Key)
                     .Select(g => new TrainingWeeklyFunctionCoverage(g.Key, TrainingMuscleFunctions.Cover(g, catalog))).ToArray()

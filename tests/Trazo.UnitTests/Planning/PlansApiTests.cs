@@ -269,7 +269,7 @@ public sealed class PlansApiTests() : PlansApiBase(enforced: false)
     {
         var (_, bare, _) = await StartPlanAsync("bare@example.com", Profile(equipment: new[] { "none" }));
         var notices = (await JsonAsync(await bare.GetAsync("/api/v1/plans/current"))).GetProperty("notices").EnumerateArray().ToList();
-        Assert.Contains("tirón", Assert.Single(notices).GetString());
+        Assert.Single(notices, n => n.GetString()!.Contains("tirón"));
 
         var (_, gym, _) = await StartPlanAsync("gym@example.com");
         var view = await JsonAsync(await gym.GetAsync("/api/v1/plans/current"));

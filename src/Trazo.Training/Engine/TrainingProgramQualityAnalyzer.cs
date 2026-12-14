@@ -238,7 +238,8 @@ public sealed record TrainingProgramQualityReport(
     IReadOnlyList<string> Warnings,
     IReadOnlyList<TrainingSessionMuscleVolume>? SessionVolumes = null,
     decimal WeeksPerGroup = 1m,
-    IReadOnlyList<TrainingWeeklyFunctionCoverage>? FunctionCoverage = null);
+    IReadOnlyList<TrainingWeeklyFunctionCoverage>? FunctionCoverage = null,
+    IReadOnlyList<string>? Notices = null);
 
 public sealed record TrainingSessionMuscleVolume(
     int WeekNumber,

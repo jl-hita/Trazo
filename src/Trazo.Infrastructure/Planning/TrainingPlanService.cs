@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Trazo.Application.Localization;
@@ -732,11 +733,35 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     private async Task<IReadOnlyList<string>?> NoticesAsync(TrainingPlan plan, CancellationToken ct)
     {
-        if (plan.Origin != TrainingPlanOrigin.Generated || plan.AvailableEquipment.Length == 0 || ExperienceOf(plan) is not { } experience)
-            return null;
-        var notice = TrainingProgramGenerator.NoPullingNotice(
-            (await LoadCandidatesAsync(ct)).Candidates, plan.AvailableEquipment, experience);
-        return notice is null ? null : [T(notice)];
+        if (plan.Origin != TrainingPlanOrigin.Generated) return null;
+        var notices = new List<string>();
+        if (plan.AvailableEquipment.Length > 0 && ExperienceOf(plan) is { } experience &&
+            TrainingProgramGenerator.NoPullingNotice((await LoadCandidatesAsync(ct)).Candidates, plan.AvailableEquipment, experience) is { } noPulling)
+            notices.Add(noPulling);
+        notices.AddRange(RecordedNoticesOf(plan).Select(TrainingPlanNotices.Text).OfType<string>());
+        return notices.Count > 0 ? notices.Select(n => T(n)).ToList() : null;
+    }
+
+    /// <summary>The notices recorded by the last generation of the latest block that has a record.</summary>
+    private static IReadOnlyList<string> RecordedNoticesOf(TrainingPlan plan)
+    {
+        var block = plan.Mesocycles.Where(m => m.GenerationSnapshotJson is not null).MaxBy(m => m.Sequence);
+        if (block is null) return [];
+        try
+        {
+            using var regenerations = block.RegenerationsJson is null ? null : JsonDocument.Parse(block.RegenerationsJson);
+            using var first = JsonDocument.Parse(block.GenerationSnapshotJson!);
+            var snapshot = regenerations?.RootElement.EnumerateArray().LastOrDefault() is { ValueKind: JsonValueKind.Object } last
+                ? last.GetProperty("snapshot")
+                : first.RootElement;
+            return snapshot.TryGetProperty("notices", out var notices) && notices.ValueKind == JsonValueKind.Array
+                ? notices.EnumerateArray().Select(x => x.GetString()!).ToArray()
+                : [];
+        }
+        catch (Exception e) when (e is JsonException or KeyNotFoundException or InvalidOperationException)
+        {
+            return [];
+        }
     }
 
     /// <summary>
