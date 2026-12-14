@@ -28,10 +28,10 @@ public sealed class ExerciseSeedAuditTests
     public void SeedIsACompleteSnapshotOfTheCurrentExerciseLibrary()
     {
         var entries = Entries();
-        Assert.Equal(152, entries.Count);
-        Assert.Equal(152, entries.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
+        Assert.Equal(153, entries.Count);
+        Assert.Equal(153, entries.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
         Assert.Equal(100, entries.Count(x => x.GetProperty("source").GetString() == "repdb-free"));
-        Assert.Equal(52, entries.Count(x => x.GetProperty("source").GetString() == "trazo-curated"));
+        Assert.Equal(53, entries.Count(x => x.GetProperty("source").GetString() == "trazo-curated"));
         Assert.Equal(["standing-calf-raise"], entries.Where(x => !x.GetProperty("isActive").GetBoolean()).Select(x => x.GetProperty("id").GetString()));
     }
 
@@ -195,7 +195,7 @@ public sealed class ExerciseSeedAuditTests
         var counts = Entries().GroupBy(x => x.GetProperty("minimumExperience").GetString()!).ToDictionary(g => g.Key, g => g.Count());
         // 103 since the exercise review opened the guided hip adduction machine to beginners (docs/exercise-review.md); 104 and
         // 30 with the band pulldown and the sliding curl for home equipment.
-        Assert.Equal(104, counts["Beginner"]);
+        Assert.Equal(105, counts["Beginner"]);
         Assert.Equal(30, counts["Intermediate"]);
         Assert.Equal(18, counts["Advanced"]);
     }

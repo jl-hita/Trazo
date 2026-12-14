@@ -41,4 +41,7 @@ repository. The seed owns the rows it creates, so removing a file from `Seeds/ex
 created in the database at the next startup (only rows with source `trazo-curated` that the seed no longer ships;
 uploads and imported images are never touched). The seed directory is currently empty.
 
+Some of those figures remain stored as SVG rows that came with a library import. The user endpoints serve only WebP,
+PNG and JPEG, so they are no longer shown; the rows are not deleted.
+
 Exercise images should come from photographs or illustrations made by a person, added through the console or the seed.

@@ -41,7 +41,9 @@ public sealed record PlanView(
     // Families of lift the plan was created to get stronger at (empty = none declared). Fixed for the life of the plan.
     IReadOnlyList<string>? PriorityLifts = null,
     // Null when no lift was declared or there is no block to look at yet.
-    IReadOnlyList<PriorityLiftDeliveryView>? PriorityLiftDelivery = null);
+    IReadOnlyList<PriorityLiftDeliveryView>? PriorityLiftDelivery = null,
+    // What the person should know about the plan as a whole, such as a material that allows no pulling. Null when there is nothing.
+    IReadOnlyList<string>? Notices = null);
 
 /// <summary>
 /// What a muscle priority asked for and what the block in progress really holds, in effective weekly sets. <c>Status</c> is Met, Below or Above;
@@ -365,7 +367,12 @@ public sealed record ManualPlanInput(
 /// </summary>
 public sealed record SessionEditRequest(string? Scope, ManualExerciseInput[]? Exercises, ManualSupersetInput[]? Supersets = null);
 
-public sealed record SessionMinutesRequest(int? Minutes);
+public sealed record SessionMinutesRequest(int? Minutes, bool? ApplyToPendingWeeks = null, Guid[]? StartedSessionIds = null);
+
+/// <summary>What applying a new time to the weeks not started would do. <c>FromWeek</c> is null when no written session would change.</summary>
+public sealed record SessionMinutesPreview(
+    int Minutes, int? FromWeek, DateOnly? FromDate, int UpdatedSessions, int KeptSessions,
+    int LongestBefore, int LongestAfter, int SetsBefore, int SetsAfter);
 
 /// <summary>The weekdays wanted (English names) and the split; a null split keeps the current one if those days allow it.</summary>
 public sealed record TrainingDaysRequest(string[]? Days, string? Split = null);

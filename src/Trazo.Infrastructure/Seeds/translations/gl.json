@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Mantén a zona lumbar pegada ao acolchado durante todo o movemento.",
-   "Colocar os pés máis arriba na plataforma despraza a énfase cara a glúteos e isquiotibiais.",
+   "Colocar os pés máis arriba na plataforma despraza a énfase cara aos glúteos.",
    "Controla a baixada; non te impulses desde o punto máis baixo."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Non abras os cóbados en exceso cara aos lados.",
-   "Aperta os glúteos e o abdome durante todo o movemento.",
+   "Aperta os glúteos e o abdome durante todo o movemento. Se tes un soporte, colle a barra desde el á altura axeitada.",
    "Mira ao chan para manter o pescozo neutro."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Usa unha almofada ou toalla na barra se che molesta nos cóbados.",
-   "Mantén o abdome firme para non inclinarte cara adiante."
+   "Mantén o abdome firme para non inclinarte cara adiante. Se tes un soporte, colle a barra desde el á altura axeitada."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Usa menos peso ca de pé: o tronco fai de estabilizador.",
-   "Aperta os glúteos e o abdome durante todo o movemento."
+   "Aperta os glúteos e o abdome durante todo o movemento. Se tes un soporte, colle a barra desde el á altura axeitada."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Mantén os cóbados case rectos en todo momento.",
    "Afástate da ancoraxe para facelo máis duro."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Elevación lateral con banda",
+  "description": "Un exercicio de illamento para a parte lateral do ombreiro cunha banda pisada cos pés.",
+  "instructions": [
+   "Pisa o centro da banda e colle un extremo en cada man.",
+   "De pé, cos brazos aos lados e os cóbados un pouco flexionados.",
+   "Separa os brazos cara aos lados ata a altura dos ombreiros.",
+   "Baixa amodo sen que a banda perda de todo a tensión."
+  ],
+  "tips": [
+   "Non te abanees nin encollas os ombreiros.",
+   "Separa os pés para que sexa máis duro."
   ]
  }
 }

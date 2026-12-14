@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Mantendu gerrialdea kuxinari itsatsita mugimendu osoan.",
-   "Oinak plataforman gorago jartzeak garrantzia gluteoetara eta iskiotibialetara eramaten du.",
+   "Oinak plataforman gorago jartzeak garrantzia gluteoetara eramaten du.",
    "Kontrolatu jaitsiera; ez hartu bultzada punturik baxuenetik."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Ez ireki ukondoak gehiegi alboetara.",
-   "Estutu gluteoak eta abdomena mugimendu osoan.",
+   "Estutu gluteoak eta abdomena mugimendu osoan. Euskarririk baduzu, hartu barra bertatik altuera egokian.",
    "Begiratu lurrera lepoa neutro mantentzeko."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Erabili kuxin edo toalla bat barran ukondoetan traba egiten badizu.",
-   "Mantendu abdomena tinko aurrerantz ez okertzeko."
+   "Mantendu abdomena tinko aurrerantz ez okertzeko. Euskarririk baduzu, hartu barra bertatik altuera egokian."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Erabili zutik baino pisu gutxiago: enborrak egonkortzaile lana egiten du.",
-   "Estutu gluteoak eta abdomena mugimendu osoan."
+   "Estutu gluteoak eta abdomena mugimendu osoan. Euskarririk baduzu, hartu barra bertatik altuera egokian."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Eutsi ukondoak ia zuzen une oro.",
    "Urrundu loturatik zailagoa egiteko."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Alboko altxaketa bandarekin",
+  "description": "Sorbaldaren alboko aldea isolatzeko ariketa, banda oinen azpian dela.",
+  "instructions": [
+   "Zapaldu bandaren erdia eta heldu mutur bana esku bakoitzean.",
+   "Zutik, besoak alboetan eta ukondoak pixka bat tolestuta.",
+   "Ireki besoak alboetara sorbalden parera arte.",
+   "Jaitsi poliki, banda guztiz lasaitu gabe."
+  ],
+  "tips": [
+   "Ez kulunkatu gorputza eta ez igo sorbaldak.",
+   "Zabaldu oinak gogorragoa izateko."
   ]
  }
 }

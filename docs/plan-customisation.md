@@ -11,7 +11,8 @@ propuesta del motor.
 | Operación | Efecto |
 |---|---|
 | `PUT /api/v1/plans/current/sessions/{id}/exercises` | Reescribe una sesión pendiente de un plan generado: quitar, añadir, sustituir, reordenar, series, repeticiones, RIR, descanso, técnica y superseries. Mismo formato y validación que una rutina manual. `scope`: `session` (por defecto) o `plan` |
-| `PUT /api/v1/plans/current/session-minutes` | Cambia el tiempo por sesión (35-180) desde el próximo bloque |
+| `PUT /api/v1/plans/current/session-minutes` | Cambia el tiempo por sesión (35-180); con `applyToPendingWeeks`, también en las semanas escritas sin empezar |
+| `POST /api/v1/plans/current/session-minutes/preview` | Qué cambiaría en las semanas sin empezar; no guarda nada |
 | `POST /api/v1/plans/current/training-days/preview` | Qué cambiaría con otros días y reparto. No guarda nada |
 | `PUT /api/v1/plans/current/training-days` | Cambia los días (2-6) y el reparto desde la semana siguiente |
 | `DELETE /api/v1/plans/current/adjustments` | Olvida los cambios duraderos. Las sesiones ya escritas no cambian |
@@ -43,6 +44,26 @@ propuesta del motor.
 - Solo se fija **lo que el usuario cambió**; cada ejercicio anota esos campos en `userFixed`.
 - Con `scope: plan`, las decisiones se guardan por plan y título de sesión (`plan_session_adjustments`) y se aplican a las
   repeticiones pendientes y a cada bloque nuevo.
+
+## Duración por sesión
+
+El tiempo nuevo vale para todos los bloques que se generen después. Con `applyToPendingWeeks` llega además a las semanas ya
+escritas que no han empezado. Sin ese campo (apps anteriores) no se toca ninguna sesión escrita.
+
+**Semana empezada**: en un plan con calendario, la semana en curso y las anteriores; en cualquier plan, toda semana con una
+sesión registrada u omitida, o con una sesión que la app declare en marcha (`startedSessionIds`: entreno abierto o registro
+sin enviar), y las anteriores a ella. Se actualiza desde la semana siguiente a la última empezada.
+
+- Cada sesión pendiente se **reescribe en su sitio**: mismo identificador, fecha, título y orden. No se crean ni se borran
+  sesiones, así que un registro hecho sin conexión sigue valiendo. Todo se guarda a la vez o no se guarda nada.
+- Cada bloque se vuelve a generar con las entradas que quedaron en su traza (ejercicios del bloque anterior, rotación y lo
+  aprendido): lo que cambia es lo que exige el tiempo. No se toman decisiones de aprendizaje nuevas.
+- Se quedan como están: las sesiones editadas a mano (salvo cambios guardados para las repeticiones, que se vuelven a
+  aplicar), las aligeradas por dolor, fatiga o un parón, y aquellas a las que se quitó un ejercicio después de generarlas.
+- Se conservan la carga propuesta de cada ejercicio que sigue y las reducciones de series o de esfuerzo hechas después.
+- La prescripción original de cada sesión no cambia; el antes y el después quedan en el registro `session_duration`.
+- Los planes manuales no se modifican nunca.
+- En un bloque de un motor anterior a los roles se usan sus reglas; si con ellas no se respeta el tiempo, las actuales.
 
 ## Bloques nuevos
 

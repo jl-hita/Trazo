@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Ledveni del naj bo ves gib na blazini.",
-   "Stopala višje na plošči prenesejo poudarek na zadnjico in zadnja stegna.",
+   "Stopala višje na plošči prenesejo poudarek na zadnjico.",
    "Spust nadzoruj; iz spodnjega položaja se ne odrivaj sunkovito."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Komolcev ne razpiraj preveč vstran.",
-   "Zadnjica in trebuh naj bosta napeta ves gib.",
+   "Zadnjica in trebuh naj bosta napeta ves gib. Če imaš stojalo, vzemi drog z njega na primerni višini.",
    "Glej v tla, da vrat ostane nevtralen."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Če drog pritiska na komolce, nanj daj blazino ali brisačo.",
-   "Trebuh naj bo napet, da se ne prevrneš naprej."
+   "Trebuh naj bo napet, da se ne prevrneš naprej. Če imaš stojalo, vzemi drog z njega na primerni višini."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Uporabi manjšo težo kot stoje: trup mora stabilizirati.",
-   "Zadnjica in trebuh naj bosta napeta ves gib."
+   "Zadnjica in trebuh naj bosta napeta ves gib. Če imaš stojalo, vzemi drog z njega na primerni višini."
   ]
  },
  "sliding-leg-curl": {
@@ -2311,7 +2311,7 @@
   ]
  },
  "band-straight-arm-pulldown": {
-  "name": "Potisk z iztegnjenimi rokami navzdol z elastiko",
+  "name": "Poteg navzdol z iztegnjenimi rokami z elastiko",
   "description": "Izolacijska vaja za široko hrbtno mišico z visoko pritrjeno elastiko in iztegnjenimi rokami.",
   "instructions": [
    "Pritrdi elastiko nad glavo in preveri, da pritrdišče drži.",
@@ -2322,6 +2322,20 @@
   "tips": [
    "Komolci naj bodo ves čas skoraj iztegnjeni.",
    "Stopi dlje od pritrdišča, da bo težje."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Stranski dvigi z elastiko",
+  "description": "Izolacijska vaja za stranski del rame z elastiko pod stopali.",
+  "instructions": [
+   "Stopite na sredino elastike in v vsako roko primite en konec.",
+   "Stojte vzravnano, roke ob telesu, komolci rahlo pokrčeni.",
+   "Dvigujte roke vstran do višine ramen.",
+   "Počasi spuščajte, ne da bi se elastika povsem zrahljala."
+  ],
+  "tips": [
+   "Ne zibajte telesa in ne dvigujte ramen.",
+   "Za težjo izvedbo stopala razmaknite."
   ]
  }
 }

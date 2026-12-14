@@ -33,28 +33,6 @@ internal enum TrainingImplementClass
 /// </summary>
 internal static class TrainingExerciseSelection
 {
-    private static readonly HashSet<string> BarbellTokens = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "barbell", "trap-bar", "hex-bar", "safety-bar"
-    };
-
-    private static readonly HashSet<string> FreeWeightTokens = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "dumbbell", "dumbbells", "kettlebell", "ez-bar", "weight-plate", "plate", "medicine-ball", "sandbag"
-    };
-
-    private static readonly HashSet<string> ElasticTokens = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "resistance-band", "band", "suspension-trainer", "trx", "rings"
-    };
-
-    // Supports that hold the body or the implement but add no load by themselves.
-    private static readonly HashSet<string> SupportTokens = new(StringComparer.OrdinalIgnoreCase)
-    {
-        "bench", "pull-up-bar", "dip-station", "squat-rack", "power-rack", "rack", "stability-ball", "ab-wheel",
-        "glute-ham-developer", "box", "step", "mat", "wall", "chair"
-    };
-
     private static readonly HashSet<TrainingMovementPattern> MainPatterns =
     [
         TrainingMovementPattern.Squat, TrainingMovementPattern.Hinge, TrainingMovementPattern.HorizontalPush,
@@ -71,40 +49,42 @@ internal static class TrainingExerciseSelection
     public static bool NeedsUncommonEquipment(TrainingExerciseCandidate candidate) => Tokens(candidate).Any(UncommonTokens.Contains);
 
     /// <summary>Done with the body alone: nothing required, or only something that holds it (a bench, a ball).</summary>
-    public static bool TakesNoExternalLoad(TrainingExerciseCandidate candidate) => Tokens(candidate).All(SupportTokens.Contains);
+    public static bool TakesNoExternalLoad(TrainingExerciseCandidate candidate) => Tokens(candidate).All(NoLoad);
 
     public static bool IsMainPattern(TrainingMovementPattern pattern) => MainPatterns.Contains(pattern);
 
     private static IEnumerable<string> Tokens(TrainingExerciseCandidate candidate) =>
         candidate.RequiredEquipment.Select(TrainingProgramGenerator.NormalizeEquipmentToken).Where(token => token.Length > 0);
 
-    private static bool IsMachineToken(string token) =>
-        token.Equals("machine", StringComparison.OrdinalIgnoreCase) || token.EndsWith("-machine", StringComparison.OrdinalIgnoreCase);
+    private static bool Is(string token, TrainingImplementRole role) => TrainingImplements.RoleOf(token) == role;
+
+    private static bool NoLoad(string token) =>
+        TrainingImplements.RoleOf(token) is TrainingImplementRole.Support or TrainingImplementRole.Attachment;
 
     public static TrainingImplementClass ImplementClass(TrainingExerciseCandidate candidate)
     {
         var tokens = Tokens(candidate).ToArray();
-        if (tokens.Any(BarbellTokens.Contains)) return TrainingImplementClass.Barbell;
-        if (tokens.Any(IsMachineToken)) return TrainingImplementClass.Machine;
-        if (tokens.Any(token => token.Equals("cable", StringComparison.OrdinalIgnoreCase))) return TrainingImplementClass.Cable;
-        if (tokens.Any(FreeWeightTokens.Contains)) return TrainingImplementClass.FreeWeight;
+        if (tokens.Any(t => Is(t, TrainingImplementRole.Barbell))) return TrainingImplementClass.Barbell;
+        if (tokens.Any(t => Is(t, TrainingImplementRole.Machine))) return TrainingImplementClass.Machine;
+        if (tokens.Any(t => Is(t, TrainingImplementRole.Cable))) return TrainingImplementClass.Cable;
+        if (tokens.Any(t => Is(t, TrainingImplementRole.FreeWeight))) return TrainingImplementClass.FreeWeight;
         return TrainingImplementClass.Bodyweight;
     }
 
     public static TrainingLoadTier LoadTier(TrainingExerciseCandidate candidate)
     {
         var tokens = Tokens(candidate).ToArray();
-        if (tokens.Any(BarbellTokens.Contains) || tokens.Any(IsMachineToken))
+        if (tokens.Any(t => Is(t, TrainingImplementRole.Barbell) || Is(t, TrainingImplementRole.Machine)))
             return TrainingLoadTier.Heavy;
-        if (tokens.Any(token => token.Equals("cable", StringComparison.OrdinalIgnoreCase)))
+        if (tokens.Any(t => Is(t, TrainingImplementRole.Cable)))
             return TrainingLoadTier.Loadable;
-        if (tokens.Any(FreeWeightTokens.Contains))
+        if (tokens.Any(t => Is(t, TrainingImplementRole.FreeWeight)))
             // A weight held in the hands limits a squat long before the legs are the limit.
             return candidate.MovementPattern == TrainingMovementPattern.Squat ? TrainingLoadTier.Limited : TrainingLoadTier.Loadable;
-        if (tokens.Any(ElasticTokens.Contains))
+        if (tokens.Any(t => Is(t, TrainingImplementRole.Elastic)))
             return TrainingLoadTier.Limited;
         // An implement this table does not know is treated as a real load rather than as a regression.
-        if (tokens.Any(token => !SupportTokens.Contains(token)))
+        if (tokens.Any(token => !NoLoad(token)))
             return TrainingLoadTier.Loadable;
         // Bodyweight only. The catalog marks the demanding ones (pull-up, dip, pike push-up, pistol) as intermediate or
         // advanced; the beginner ones are the entry-level variants.

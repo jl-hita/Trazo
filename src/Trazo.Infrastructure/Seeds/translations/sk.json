@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Driek drž na polstri počas celého pohybu.",
-   "Chodidlá vyššie na plošine presunú dôraz na zadok a zadné stehná.",
+   "Chodidlá vyššie na plošine presunú dôraz na zadok.",
    "Klesanie ovládaj; neodrážaj sa zo spodnej polohy."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Lakte príliš neroztváraj do strán.",
-   "Zadok a brucho drž spevnené počas celého pohybu.",
+   "Zadok a brucho drž spevnené počas celého pohybu. Ak máš stojan, ber činku z neho vo vhodnej výške.",
    "Pozeraj sa do zeme, aby bol krk v neutrálnej polohe."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Ak tyč tlačí do lakťov, použi na ňu polster alebo uterák.",
-   "Brucho spevnené, aby si neprepadol(a) dopredu."
+   "Brucho spevnené, aby si neprepadol(a) dopredu. Ak máš stojan, ber činku z neho vo vhodnej výške."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Použi menšiu váhu než v stoji: stabilizuje stred tela.",
-   "Zadok a brucho drž spevnené počas celého pohybu."
+   "Zadok a brucho drž spevnené počas celého pohybu. Ak máš stojan, ber činku z neho vo vhodnej výške."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Lakte drž po celý čas takmer vystreté.",
    "Odstúp ďalej od úchytu, aby to bolo ťažšie."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Upažovanie s odporovou gumou",
+  "description": "Izolovaný cvik na bočnú časť ramena s gumou pod chodidlami.",
+  "instructions": [
+   "Postavte sa na stred gumy a do každej ruky chyťte jeden koniec.",
+   "Stojte vzpriamene, ruky pri tele a lakte mierne pokrčené.",
+   "Upažujte, kým ruky nie sú vo výške ramien.",
+   "Pomaly spúšťajte bez toho, aby guma úplne povolila."
+  ],
+  "tips": [
+   "Nešvihajte telom a nedvíhajte plecia k ušiam.",
+   "Širším postojom cvik sťažíte."
   ]
  }
 }

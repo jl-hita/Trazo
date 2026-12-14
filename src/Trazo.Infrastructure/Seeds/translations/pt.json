@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Mantenha a lombar na almofada durante todo o movimento.",
-   "Pés mais altos na plataforma levam a ênfase para glúteos e posteriores.",
+   "Pés mais altos na plataforma levam a ênfase para os glúteos.",
    "Controle a descida; não pegue impulso no ponto mais baixo."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Não abra demais os cotovelos para os lados.",
-   "Contraia glúteos e abdômen durante todo o movimento.",
+   "Contraia glúteos e abdômen durante todo o movimento. Se tiveres um suporte, tira a barra dele a uma altura adequada.",
    "Olhe para o chão para manter o pescoço neutro."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Use uma almofada ou toalha na barra se incomodar os cotovelos.",
-   "Mantenha o abdômen firme para não se inclinar à frente."
+   "Mantenha o abdômen firme para não se inclinar à frente. Se tiveres um suporte, tira a barra dele a uma altura adequada."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Use menos peso que em pé: o tronco é o estabilizador.",
-   "Contraia glúteos e abdômen durante todo o movimento."
+   "Contraia glúteos e abdômen durante todo o movimento. Se tiveres um suporte, tira a barra dele a uma altura adequada."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Mantém os cotovelos quase retos o tempo todo.",
    "Afasta-te da fixação para ficar mais difícil."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Elevação lateral com banda elástica",
+  "description": "Um exercício de isolamento para a parte lateral do ombro com uma banda presa pelos pés.",
+  "instructions": [
+   "Pisa o centro da banda e segura uma extremidade em cada mão.",
+   "De pé, braços ao lado do corpo e cotovelos ligeiramente fletidos.",
+   "Afasta os braços para os lados até à altura dos ombros.",
+   "Desce devagar sem deixar a banda perder toda a tensão."
+  ],
+  "tips": [
+   "Não balances o corpo nem encolhas os ombros.",
+   "Afasta mais os pés para aumentar a dificuldade."
   ]
  }
 }

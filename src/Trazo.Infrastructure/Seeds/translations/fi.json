@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Pidä alaselkä kiinni pehmusteessa koko liikkeen ajan.",
-   "Jalkojen sijoittaminen ylemmäs levylle siirtää painotusta pakaroille ja takareisille.",
+   "Jalkojen sijoittaminen ylemmäs levylle siirtää painotusta pakaroille.",
    "Hallitse lasku; älä ota vauhtia ala-asennosta."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Älä levitä kyynärpäitä liikaa sivuille.",
-   "Jännitä pakarat ja vatsa koko liikkeen ajan.",
+   "Jännitä pakarat ja vatsa koko liikkeen ajan. Jos sinulla on teline, ota tanko siitä sopivalta korkeudelta.",
    "Katso lattiaan pitääksesi niskan neutraalina."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Käytä tangossa pehmustetta tai pyyhettä, jos se painaa kyynärpäitä.",
-   "Pidä vatsa tiukkana, ettet kaadu eteen."
+   "Pidä vatsa tiukkana, ettet kaadu eteen. Jos sinulla on teline, ota tanko siitä sopivalta korkeudelta."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Käytä vähemmän painoa kuin seisten: keskivartalon on vakautettava.",
-   "Jännitä pakarat ja vatsa koko liikkeen ajan."
+   "Jännitä pakarat ja vatsa koko liikkeen ajan. Jos sinulla on teline, ota tanko siitä sopivalta korkeudelta."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Pidä kyynärpäät koko ajan lähes suorina.",
    "Siirry kauemmas kiinnityksestä, jos haluat lisää vastusta."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Vipunosto sivulle vastuskuminauhalla",
+  "description": "Eristävä liike olkapään sivuosalle, kuminauha jalkojen alla.",
+  "instructions": [
+   "Seiso nauhan keskellä ja pidä yhtä päätä kummassakin kädessä.",
+   "Seiso ryhdikkäästi, kädet sivuilla ja kyynärpäät hieman koukussa.",
+   "Nosta kädet sivuille hartioiden korkeudelle.",
+   "Laske hitaasti niin, ettei nauha löysty kokonaan."
+  ],
+  "tips": [
+   "Älä heilauta vartaloa äläkä kohota hartioita.",
+   "Leveämpi asento tekee liikkeestä raskaamman."
   ]
  }
 }

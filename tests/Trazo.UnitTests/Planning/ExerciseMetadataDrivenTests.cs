@@ -34,7 +34,8 @@ public sealed class ExerciseMetadataDrivenTests
                 !path.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}") &&
                 // Equipment keys and their labels share a few names with exercises.
                 !path.EndsWith("ExerciseCatalogVocabulary.cs", StringComparison.Ordinal) &&
-                !path.EndsWith("ExerciseCatalogEndpoints.cs", StringComparison.Ordinal))
+                !path.EndsWith("ExerciseCatalogEndpoints.cs", StringComparison.Ordinal) &&
+                !path.EndsWith("TrainingImplements.cs", StringComparison.Ordinal))
             .SelectMany(path => File.ReadLines(path).Select((line, index) => (path, line, number: index + 1)))
             .Where(x => onTheId.IsMatch(x.line) || literal.Matches(x.line).Any(m => ids.Contains(m.Groups[1].Value)))
             .Select(x => $"{Path.GetFileName(x.path)}:{x.number}: {x.line.Trim()}")

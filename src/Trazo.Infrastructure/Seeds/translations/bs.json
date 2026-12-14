@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Donja leđa drži uz jastuk tokom cijelog pokreta.",
-   "Stopala više na platformi prebacuju naglasak na gluteuse i stražnju ložu.",
+   "Stopala više na platformi prebacuju naglasak na gluteuse.",
    "Kontroliraj spuštanje; ne odbijaj se iz najniže tačke."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Ne širi laktove previše u stranu.",
-   "Stražnjicu i trbuh drži stegnutima cijelim pokretom.",
+   "Stražnjicu i trbuh drži stegnutima cijelim pokretom. Ako imaš stalak, uzmi šipku s njega na prikladnoj visini.",
    "Gledaj u pod da vrat ostane neutralan."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Stavi jastuk ili peškir na šipku ako smeta laktovima.",
-   "Trbuh drži čvrstim da se ne prevrneš naprijed."
+   "Trbuh drži čvrstim da se ne prevrneš naprijed. Ako imaš stalak, uzmi šipku s njega na prikladnoj visini."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Uzmi manju težinu nego stojeći: trup mora stabilizirati.",
-   "Stražnjicu i trbuh drži stegnutima cijelim pokretom."
+   "Stražnjicu i trbuh drži stegnutima cijelim pokretom. Ako imaš stalak, uzmi šipku s njega na prikladnoj visini."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Laktove drži gotovo ravne cijelo vrijeme.",
    "Odmakni se od oslonca da bude teže."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Lateralno podizanje s elastičnom trakom",
+  "description": "Izolacijska vježba za bočni dio ramena s trakom ispod stopala.",
+  "instructions": [
+   "Stanite na sredinu trake i držite po jedan kraj u svakoj ruci.",
+   "Stojite uspravno, ruke uz tijelo, laktovi blago savijeni.",
+   "Podižite ruke u stranu do visine ramena.",
+   "Spuštajte polako, a da se traka potpuno ne opusti."
+  ],
+  "tips": [
+   "Ne njišite tijelo i ne podižite ramena.",
+   "Raširite stopala da bude teže."
   ]
  }
 }

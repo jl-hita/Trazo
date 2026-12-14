@@ -76,8 +76,13 @@ public static class PlansEndpoints
             .WithSummary("Rewrites a pending session of a generated plan (exercises, order, dose, techniques, supersets). Scope \"plan\" keeps it for later weeks and blocks. Premium.")
             .Produces<SessionView>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status409Conflict);
         group.MapPut("/current/session-minutes", UpdateSessionMinutesAsync).WithName("UpdatePlanSessionMinutes")
-            .WithSummary("Changes the time per session of a generated plan, from the next block on. Premium.")
-            .Produces<PlanView>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status404NotFound);
+            .WithSummary("Changes the time per session of a generated plan, from the next block on; with applyToPendingWeeks, also in the weeks written that have not started. Premium.")
+            .Produces<PlanView>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+        group.MapPost("/current/session-minutes/preview", PreviewSessionMinutesAsync).WithName("PreviewPlanSessionMinutes")
+            .WithSummary("What a new time per session would change in the weeks written that have not started. Stores nothing. Premium.")
+            .Produces<SessionMinutesPreview>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status402PaymentRequired)
+            .ProducesProblem(StatusCodes.Status404NotFound);
         group.MapPost("/current/training-days/preview", PreviewTrainingDaysAsync).WithName("PreviewPlanTrainingDays")
             .WithSummary("What new training days (and split) would change in a generated calendar plan: the date they start, a typical week before and after, and what is replaced. Stores nothing. Premium.")
             .Produces<TrainingDaysPreview>().ProducesValidationProblem().ProducesProblem(StatusCodes.Status402PaymentRequired)
@@ -295,7 +300,15 @@ public static class PlansEndpoints
         SessionMinutesRequest request, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
     {
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
-        var result = await plans.UpdateSessionMinutesAsync(userId, request.Minutes ?? 0, ct);
+        var result = await plans.UpdateSessionMinutesAsync(userId, request, ct);
+        return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
+
+    private static async Task<IResult> PreviewSessionMinutesAsync(
+        SessionMinutesRequest request, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        var result = await plans.PreviewSessionMinutesAsync(userId, request, ct);
         return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
     }
 

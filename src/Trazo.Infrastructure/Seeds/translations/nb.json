@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Hold korsryggen mot puten gjennom hele bevegelsen.",
-   "Føttene høyere på plattformen flytter vekten til sete og bakside lår.",
+   "Føttene høyere på plattformen flytter vekten til setet.",
    "Styr senkingen; ikke ta fart fra bunnen."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Ikke sprik for mye med albuene.",
-   "Spenn sete og mage hele veien.",
+   "Spenn sete og mage hele veien. Har du et stativ, ta stangen fra det i passende høyde.",
    "Se ned for å holde nakken nøytral."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Bruk en pute eller et håndkle på stangen hvis den plager albuene.",
-   "Hold magen stram så du ikke tipper forover."
+   "Hold magen stram så du ikke tipper forover. Har du et stativ, ta stangen fra det i passende høyde."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Bruk mindre vekt enn stående: kjernen må stabilisere.",
-   "Spenn sete og mage hele veien."
+   "Spenn sete og mage hele veien. Har du et stativ, ta stangen fra det i passende høyde."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Hold albuene nesten strake hele veien.",
    "Stå lenger fra festet for å gjøre det tyngre."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Sidehev med strikk",
+  "description": "En isolasjonsøvelse for siden av skulderen med en strikk under føttene.",
+  "instructions": [
+   "Stå midt på strikken og hold én ende i hver hånd.",
+   "Stå oppreist med armene langs siden og lett bøyde albuer.",
+   "Løft armene ut til siden til de er i skulderhøyde.",
+   "Senk rolig uten at strikken blir helt slakk."
+  ],
+  "tips": [
+   "Ikke sving med kroppen eller trekk opp skuldrene.",
+   "Stå bredere for å gjøre det tyngre."
   ]
  }
 }

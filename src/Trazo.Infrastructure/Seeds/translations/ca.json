@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Lumbar enganxada al coixí.",
-   "Peus més amunt desplacen la feina a glutis i isquiotibials.",
+   "Peus més amunt desplacen la feina als glutis.",
    "Controla la baixada; sense rebot a baix."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "No obris massa els colzes.",
-   "Prem glutis i abdomen.",
+   "Prem glutis i abdomen. Si tens un suport, agafa la barra des d’allà a l’alçada adequada.",
    "Mira a terra per al coll neutre."
   ]
  },
@@ -1770,7 +1770,7 @@
    "Baixa a la clavícula controlant."
   ],
   "tips": [
-   "Prem glutis i abdomen.",
+   "Prem glutis i abdomen. Si tens un suport, agafa la barra des d’allà a l’alçada adequada.",
    "Mou el cap enrere per deixar passar la barra."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Fes servir un coixí si molesta.",
-   "Mantén l'abdomen ferm per no inclinar-te endavant."
+   "Mantén l'abdomen ferm per no inclinar-te endavant. Si tens un suport, agafa la barra des d’allà a l’alçada adequada."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Fes servir menys pes que dret: el tronc fa d'estabilitzador.",
-   "Prem glutis i abdomen."
+   "Prem glutis i abdomen. Si tens un suport, agafa la barra des d’allà a l’alçada adequada."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Mantén els colzes gairebé rectes en tot moment.",
    "Allunya't de l'ancoratge per fer-ho més dur."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Elevació lateral amb banda",
+  "description": "Un exercici d'aïllament per a la part lateral de l'espatlla amb una banda trepitjada amb els peus.",
+  "instructions": [
+   "Trepitja el centre de la banda i agafa un extrem amb cada mà.",
+   "Dret, amb els braços als costats i els colzes una mica flexionats.",
+   "Separa els braços cap als costats fins a l'alçada de les espatlles.",
+   "Baixa a poc a poc sense que la banda perdi del tot la tensió."
+  ],
+  "tips": [
+   "No et balancegis ni arronsis les espatlles.",
+   "Separa els peus perquè sigui més dur."
   ]
  }
 }

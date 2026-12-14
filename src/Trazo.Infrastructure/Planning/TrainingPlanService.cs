@@ -85,7 +85,8 @@ public interface ITrainingPlanService
     /// <summary>Rewrites a pending session of a generated plan with the user's choice; <paramref name="fromNowOn"/> keeps it for later weeks and blocks (Premium).</summary>
     Task<PlanResult<SessionView>> EditSessionAsync(Guid userId, Guid sessionId, ManualDay wanted, bool fromNowOn, CancellationToken ct);
     /// <summary>Changes the time per session of a generated plan, from the next block on (Premium).</summary>
-    Task<PlanResult<PlanView>> UpdateSessionMinutesAsync(Guid userId, int minutes, CancellationToken ct);
+    Task<PlanResult<PlanView>> UpdateSessionMinutesAsync(Guid userId, SessionMinutesRequest request, CancellationToken ct);
+    Task<PlanResult<SessionMinutesPreview>> PreviewSessionMinutesAsync(Guid userId, SessionMinutesRequest request, CancellationToken ct);
     /// <summary>What changing the training days (and split) of a generated calendar plan would do. Nothing is stored (Premium).</summary>
     Task<PlanResult<TrainingDaysPreview>> PreviewTrainingDaysAsync(Guid userId, TrainingDaysRequest request, CancellationToken ct);
     /// <summary>Changes the training days (and split) from next week on: the pending sessions from then are generated again (Premium).</summary>
@@ -381,7 +382,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             if (!await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.UserId == userId && p.Status == TrainingPlanStatus.Active, ct)) throw;
             return PlanResult<PlanView>.Fail(PlanFailure.ActivePlanExists, "Ya tienes un plan activo. Archívalo antes de crear otro.");
         }
-        return PlanResult<PlanView>.Ok(ToView(plan, calendar ? PlanSchedule.Position(plan.StartDate, plan.TotalWeeks, Today) : new PlanPosition(PlanTimeline.InProgress, 1)));
+        return PlanResult<PlanView>.Ok(ToView(plan, calendar ? PlanSchedule.Position(plan.StartDate, plan.TotalWeeks, Today) : new PlanPosition(PlanTimeline.InProgress, 1))
+            with { Notices = await NoticesAsync(plan, ct) });
     }
 
     public async Task<PlanResult<PlanView>> CreateManualAsync(Guid userId, ManualPlan manual, CancellationToken ct)
@@ -445,7 +447,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             if (!await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.UserId == userId && p.Status == TrainingPlanStatus.Active, ct)) throw;
             return PlanResult<PlanView>.Fail(PlanFailure.ActivePlanExists, "Ya tienes un plan activo. Archívalo antes de crear otro.");
         }
-        return PlanResult<PlanView>.Ok(ToView(plan, calendar ? PlanSchedule.Position(plan.StartDate, plan.TotalWeeks, Today) : new PlanPosition(PlanTimeline.InProgress, 1)));
+        return PlanResult<PlanView>.Ok(ToView(plan, calendar ? PlanSchedule.Position(plan.StartDate, plan.TotalWeeks, Today) : new PlanPosition(PlanTimeline.InProgress, 1)) with { Notices = await NoticesAsync(plan, ct) });
     }
 
     private const string UpdateAppMessage = "Actualiza la app para editar un plan con técnicas avanzadas.";
@@ -644,7 +646,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             }, PrescriptionSources.User, edits));
         if (!await SaveUnlessConflictAsync(ct, plan.Id, sessions))
             return PlanResult<PlanView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
-        return PlanResult<PlanView>.Ok(ToView(plan, await PositionAsync(plan, ct)));
+        return PlanResult<PlanView>.Ok(ToView(plan, await PositionAsync(plan, ct)) with { Notices = await NoticesAsync(plan, ct) });
     }
 
     /// <summary>True when the sessions replaced and the ones that took their place have the same weeks, dates, titles and prescriptions.</summary>
@@ -698,8 +700,18 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return ToView(plan, position) with
         {
             PriorityDelivery = await PriorityDeliveryAsync(plan, position, ct),
-            PriorityLiftDelivery = await PriorityLiftDeliveryAsync(plan, position, ct)
+            PriorityLiftDelivery = await PriorityLiftDeliveryAsync(plan, position, ct),
+            Notices = await NoticesAsync(plan, ct)
         };
+    }
+
+    private async Task<IReadOnlyList<string>?> NoticesAsync(TrainingPlan plan, CancellationToken ct)
+    {
+        if (plan.Origin != TrainingPlanOrigin.Generated || plan.AvailableEquipment.Length == 0 || ExperienceOf(plan) is not { } experience)
+            return null;
+        var notice = TrainingProgramGenerator.NoPullingNotice(
+            (await LoadCandidatesAsync(ct)).Candidates, plan.AvailableEquipment, experience);
+        return notice is null ? null : [T(notice)];
     }
 
     /// <summary>
@@ -1208,7 +1220,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             Explanation = "Prioridades musculares actualizadas: se aplican a los bloques que se generen a partir de ahora."
         });
         await db.SaveChangesAsync(ct);
-        return PlanResult<PlanView>.Ok(ToView(plan, await PositionAsync(plan, ct)));
+        return PlanResult<PlanView>.Ok(ToView(plan, await PositionAsync(plan, ct)) with { Notices = await NoticesAsync(plan, ct) });
     }
 
     public async Task<PlanResult<PlanView>> UpdateLimitationsAsync(Guid userId, IReadOnlyList<string>? limitations, CancellationToken ct)
@@ -1307,7 +1319,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 : string.Join(' ', done)
         }, PrescriptionSources.User, changes));
         if (!await SaveUnlessConflictAsync(ct)) return PlanResult<PlanView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
-        return PlanResult<PlanView>.Ok(ToView(plan, await PositionAsync(plan, ct)));
+        return PlanResult<PlanView>.Ok(ToView(plan, await PositionAsync(plan, ct)) with { Notices = await NoticesAsync(plan, ct) });
     }
 
     // ---------------------------------------------------------------- frequency reorganisation
@@ -3208,7 +3220,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// </summary>
     private async Task<BlockBuild> BuildBlockAsync(
         TrainingPlan plan, MesocycleSlot slot, CandidateMappingResult candidates, IReadOnlyList<string>? previousIds, bool continues,
-        int rotationPosition, bool learn, CancellationToken ct, bool rulesBeforeRoles = false)
+        int rotationPosition, bool learn, CancellationToken ct, bool rulesBeforeRoles = false,
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? recordedTargets = null)
     {
         var profile = ProfileOf(plan);
         var loadReferences = await LoadReferencesAsync(plan.UserId, ct);
@@ -3217,6 +3230,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var learning = learn
             ? await LongitudinalLearning.ProposeAsync(db, plan, slot, profile, clock.GetUtcNow(), ct)
             : LongitudinalProposal.None;
+        // A block generated again with its recorded inputs keeps what it had learned, and decides nothing new.
+        if (recordedTargets is not null) learning = learning with { LearnedTargets = recordedTargets };
         var techniques = TechniquesFor(loadReferences);
         var density = DensityFor(loadReferences);
         // Exercises the user keeps complaining about give way to an equivalent one, also when the previous block had them.

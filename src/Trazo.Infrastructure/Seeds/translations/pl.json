@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Przez cały ruch trzymaj lędźwie przy poduszce.",
-   "Wyższe ustawienie stóp przenosi akcent na pośladki i tył uda.",
+   "Wyższe ustawienie stóp przenosi akcent na pośladki.",
    "Kontroluj opuszczanie; nie wybijaj się z dolnej pozycji."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Nie rozstawiaj łokci przesadnie na boki.",
-   "Napnij pośladki i brzuch przez cały ruch.",
+   "Napnij pośladki i brzuch przez cały ruch. Jeśli masz stojak, zdejmuj z niego sztangę na odpowiedniej wysokości.",
    "Patrz w podłogę, aby szyja była neutralna."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Owiń sztangę poduszką lub ręcznikiem, jeśli uwiera w łokcie.",
-   "Trzymaj brzuch napięty, aby nie pochylać się w przód."
+   "Trzymaj brzuch napięty, aby nie pochylać się w przód. Jeśli masz stojak, zdejmuj z niego sztangę na odpowiedniej wysokości."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Użyj mniejszego ciężaru niż na stojąco: tułów pełni rolę stabilizatora.",
-   "Napnij pośladki i brzuch przez cały ruch."
+   "Napnij pośladki i brzuch przez cały ruch. Jeśli masz stojak, zdejmuj z niego sztangę na odpowiedniej wysokości."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Przez cały ruch trzymaj łokcie prawie proste.",
    "Odsuń się od mocowania, aby utrudnić."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Unoszenie ramion bokiem z gumą oporową",
+  "description": "Ćwiczenie izolowane na boczną część barku z gumą pod stopami.",
+  "instructions": [
+   "Stań na środku gumy i chwyć po jednym końcu w każdą dłoń.",
+   "Stój prosto, ręce wzdłuż tułowia, łokcie lekko ugięte.",
+   "Unoś ramiona bokiem do wysokości barków.",
+   "Opuszczaj powoli, nie pozwalając gumie całkiem się poluzować."
+  ],
+  "tips": [
+   "Nie bujaj tułowiem i nie unoś barków do uszu.",
+   "Szerszy rozstaw stóp utrudni ćwiczenie."
   ]
  }
 }

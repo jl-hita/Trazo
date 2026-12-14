@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Halte den unteren Rücken über die ganze Bewegung am Polster.",
-   "Höher auf der Plattform platzierte Füße verlagern den Schwerpunkt auf Gesäß und Beinbeuger.",
+   "Höher auf der Plattform platzierte Füße verlagern den Schwerpunkt aufs Gesäß.",
    "Kontrolliere das Absenken; hol am tiefsten Punkt keinen Schwung."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Spreize die Ellbogen nicht zu weit zur Seite.",
-   "Spanne Gesäß und Bauch während der ganzen Bewegung an.",
+   "Spanne Gesäß und Bauch während der ganzen Bewegung an. Wenn du eine Ablage hast, nimm die Stange in passender Höhe von dort.",
    "Schau zum Boden, damit der Nacken neutral bleibt."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Nimm ein Polster oder Handtuch um die Stange, wenn sie an den Ellbogen stört.",
-   "Halte den Bauch fest, damit du nicht nach vorn kippst."
+   "Halte den Bauch fest, damit du nicht nach vorn kippst. Wenn du eine Ablage hast, nimm die Stange in passender Höhe von dort."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Nimm weniger Gewicht als im Stehen: Der Rumpf stabilisiert.",
-   "Spanne Gesäß und Bauch während der ganzen Bewegung an."
+   "Spanne Gesäß und Bauch während der ganzen Bewegung an. Wenn du eine Ablage hast, nimm die Stange in passender Höhe von dort."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Halte die Ellbogen durchgehend fast gestreckt.",
    "Geh weiter von der Verankerung weg, um es schwerer zu machen."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Seitheben mit Widerstandsband",
+  "description": "Eine Isolationsübung für die seitliche Schulter mit einem Band unter den Füßen.",
+  "instructions": [
+   "Stelle dich auf die Mitte des Bandes und halte in jeder Hand ein Ende.",
+   "Steh aufrecht, die Arme an den Seiten, die Ellbogen leicht gebeugt.",
+   "Hebe die Arme seitlich bis auf Schulterhöhe.",
+   "Senke sie langsam, ohne dass das Band ganz schlaff wird."
+  ],
+  "tips": [
+   "Schwinge nicht mit dem Körper und zieh die Schultern nicht hoch.",
+   "Ein breiterer Stand macht die Übung schwerer."
   ]
  }
 }

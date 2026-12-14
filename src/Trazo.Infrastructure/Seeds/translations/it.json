@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Zona lombare aderente al cuscino.",
-   "Piedi più alti spostano il lavoro su glutei e femorali.",
+   "Piedi più alti spostano il lavoro sui glutei.",
    "Controlla la discesa; niente rimbalzo in basso."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Non aprire troppo i gomiti.",
-   "Contrai glutei e addome.",
+   "Contrai glutei e addome. Se hai un supporto, prendi il bilanciere da lì all’altezza adatta.",
    "Guarda a terra per il collo neutro."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Usa un cuscino o un asciugamano se dà fastidio.",
-   "Addome saldo per non piegarti avanti."
+   "Addome saldo per non piegarti avanti. Se hai un supporto, prendi il bilanciere da lì all’altezza adatta."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Meno peso che in piedi: il tronco stabilizza.",
-   "Contrai glutei e addome."
+   "Contrai glutei e addome. Se hai un supporto, prendi il bilanciere da lì all’altezza adatta."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Tieni i gomiti quasi tesi per tutto il movimento.",
    "Allontanati dall'ancoraggio per renderlo più duro."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Alzate laterali con elastico",
+  "description": "Un esercizio di isolamento per la parte laterale della spalla con un elastico sotto i piedi.",
+  "instructions": [
+   "Sali sul centro dell'elastico e tieni un'estremità in ogni mano.",
+   "In piedi, braccia lungo i fianchi e gomiti leggermente flessi.",
+   "Apri le braccia di lato fino all'altezza delle spalle.",
+   "Scendi lentamente senza che l'elastico perda del tutto tensione."
+  ],
+  "tips": [
+   "Non oscillare con il corpo e non sollevare le spalle.",
+   "Allarga i piedi per renderlo più impegnativo."
   ]
  }
 }

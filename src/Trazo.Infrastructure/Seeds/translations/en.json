@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Keep your lower back against the pad throughout.",
-   "Placing your feet higher on the platform shifts emphasis to the glutes and hamstrings.",
+   "Placing your feet higher on the platform shifts emphasis to the glutes.",
    "Control the descent and don't bounce out of the bottom."
   ]
  },
@@ -1169,7 +1169,7 @@
   ],
   "tips": [
    "Don't let your elbows flare too far out.",
-   "Squeeze your glutes and abs throughout.",
+   "Squeeze your glutes and abs throughout. If you have a rack, take the bar from it at a suitable height.",
    "Look at the floor to keep your neck neutral."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Use less weight than standing, since your trunk has to stabilize.",
-   "Squeeze your glutes and abs throughout."
+   "Squeeze your glutes and abs throughout. If you have a rack, take the bar from it at a suitable height."
   ]
  },
  "zercher-squat": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Use a pad or towel on the bar if it bothers your elbows.",
-   "Keep your abs tight so you don't tip forward."
+   "Keep your abs tight so you don't tip forward. If you have a rack, take the bar from it at a suitable height."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Keep your elbows almost straight throughout.",
    "Step further from the anchor to make it harder."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Band Lateral Raise",
+  "description": "An isolation exercise for the side of the shoulder with a band held under your feet.",
+  "instructions": [
+   "Stand on the middle of the band and hold one end in each hand.",
+   "Stand tall with your arms at your sides and your elbows slightly bent.",
+   "Raise your arms out to the sides until they reach shoulder height.",
+   "Lower slowly without letting the band go completely slack."
+  ],
+  "tips": [
+   "Don't swing your body or shrug your shoulders.",
+   "Place your feet wider apart to make it harder."
   ]
  }
 }

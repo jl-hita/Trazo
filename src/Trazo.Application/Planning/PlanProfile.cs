@@ -81,6 +81,8 @@ public static partial class PlanProfileParser
     public const int MinimumTotalWeeks = 4;
     public const int MaximumTotalWeeks = 52;
     public const int MaximumEquipmentItems = 30;
+    /// <summary>The equipment entry that stands for having no equipment at all.</summary>
+    public const string NoEquipment = "none";
     public const int MaximumExcludedExercises = 50;
     public const int StartDateMaxDaysInThePast = 7;
     public const int StartDateMaxDaysInTheFuture = 60;
@@ -188,6 +190,10 @@ public static partial class PlanProfileParser
             if (EquipmentToken().IsMatch(token)) { if (!equipment.Contains(token)) equipment.Add(token); }
             else Fail("availableEquipment", $"El material '{Clip(raw)}' no es válido.");
         }
+
+        // "none" is the person saying they have nothing: an empty list still means that everything can be used. Anything else
+        // ticked next to it wins.
+        if (equipment.Count > 1) equipment.Remove(NoEquipment);
 
         var excluded = new List<string>();
         if ((input.ExcludedExerciseIds?.Length ?? 0) > MaximumExcludedExercises)

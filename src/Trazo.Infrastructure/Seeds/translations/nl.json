@@ -902,7 +902,7 @@
   ],
   "tips": [
    "Houd de onderrug steeds tegen het kussen.",
-   "Hogere voeten verleggen de nadruk naar billen en hamstrings.",
+   "Hogere voeten verleggen de nadruk naar de billen.",
    "Controleer het zakken; geen vering onderin."
   ]
  },
@@ -1185,7 +1185,7 @@
   ],
   "tips": [
    "Spreid de ellebogen niet te ver.",
-   "Span billen en buik aan.",
+   "Span billen en buik aan. Heb je een rek, pak de stang dan daaruit op de juiste hoogte.",
    "Kijk naar de grond voor een neutrale nek."
   ]
  },
@@ -2279,7 +2279,7 @@
   ],
   "tips": [
    "Gebruik een pad of handdoek als het zeer doet.",
-   "Buik strak zodat je niet voorover kantelt."
+   "Buik strak zodat je niet voorover kantelt. Heb je een rek, pak de stang dan daaruit op de juiste hoogte."
   ]
  },
  "z-press": {
@@ -2293,7 +2293,7 @@
   ],
   "tips": [
    "Minder gewicht dan staand: de romp stabiliseert.",
-   "Span billen en buik aan."
+   "Span billen en buik aan. Heb je een rek, pak de stang dan daaruit op de juiste hoogte."
   ]
  },
  "sliding-leg-curl": {
@@ -2322,6 +2322,20 @@
   "tips": [
    "Houd je ellebogen steeds bijna gestrekt.",
    "Ga verder van het bevestigingspunt staan om het zwaarder te maken."
+  ]
+ },
+ "band-lateral-raise": {
+  "name": "Zijwaarts heffen met weerstandsband",
+  "description": "Een isolatieoefening voor de zijkant van de schouder met een band onder je voeten.",
+  "instructions": [
+   "Ga op het midden van de band staan en houd in elke hand een uiteinde.",
+   "Sta rechtop met je armen langs je lichaam en je ellebogen licht gebogen.",
+   "Hef je armen zijwaarts tot schouderhoogte.",
+   "Laat ze langzaam zakken zonder dat de band helemaal slap wordt."
+  ],
+  "tips": [
+   "Zwaai niet met je lichaam en trek je schouders niet op.",
+   "Zet je voeten breder om het zwaarder te maken."
   ]
  }
 }

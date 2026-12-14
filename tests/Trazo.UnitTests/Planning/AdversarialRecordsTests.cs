@@ -67,12 +67,13 @@ public sealed class AdversarialRecordsTests
     }
 
     [Fact]
-    public void EquipmentThatCannotMakeAPlanIsExplainedAndContradictoryPrioritiesAreRefused()
+    public void EquipmentWithNothingToPullWithIsExplainedAndContradictoryPrioritiesAreRefused()
     {
+        // Since engine 0.40.0 such a profile gets a plan without pulling that says so, instead of being refused.
         var none = PlanTestCatalog.Profile(equipment: ["stability-ball"]);
         var generation = MesocycleGenerator.Generate(none, 7, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates());
-        Assert.False(generation.Succeeded);
-        Assert.NotEmpty(generation.Errors);
+        Assert.True(generation.Succeeded, string.Join("; ", generation.Errors));
+        Assert.Contains(generation.Quality!.Warnings, w => w.Contains("tirón"));
 
         var everything = TrainingMusclePriorityPlanner.Configurable.Take(4).ToDictionary(m => m, _ => TrainingMusclePriority.Emphasize);
         Assert.False(TrainingMusclePriorityPlanner.Build(TrainingGoal.Hypertrophy, TrainingExperience.Intermediate, everything, 4, 60).Succeeded);
@@ -82,9 +83,10 @@ public sealed class AdversarialRecordsTests
     public void ARaiseThatDoesNotFitIsNotARaise()
     {
         MesocycleGeneration Generate(IReadOnlyDictionary<TrainingMuscleGroup, decimal> targets) => MesocycleGenerator.Generate(
-            PlanTestCatalog.Profile(days: 2, minutes: 40), 7, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates(), learnedTargets: targets);
-        var baseline = MesocycleGenerator.Baselines(PlanTestCatalog.Profile(days: 2, minutes: 40)).Single(b => b.Muscle == TrainingMuscleGroup.Lats);
-        var raised = new Dictionary<TrainingMuscleGroup, decimal> { [baseline.Muscle] = baseline.Target + 1 };
+            PlanTestCatalog.Profile(days: 2, minutes: 30), 7, new MesocycleSlot(1, 1, "accumulation", 1, 4), RealCatalog.Candidates(), learnedTargets: targets);
+        var baseline = MesocycleGenerator.Baselines(PlanTestCatalog.Profile(days: 2, minutes: 30)).Single(b => b.Muscle == TrainingMuscleGroup.Lats);
+        // Far more than two half-hour sessions can hold.
+        var raised = new Dictionary<TrainingMuscleGroup, decimal> { [baseline.Muscle] = baseline.Target + 8 };
         Assert.Equal([baseline.Muscle], VolumeDelivery.Undelivered(raised, [(baseline.Muscle, baseline.Target, baseline.Target)], Generate));
     }
 }

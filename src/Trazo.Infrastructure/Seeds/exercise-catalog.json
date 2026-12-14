@@ -4155,7 +4155,7 @@
     ],
     "tipsEs": [
       "Mantén la zona lumbar pegada al almohadillado durante todo el movimiento.",
-      "Colocar los pies más arriba en la plataforma desplaza el énfasis hacia glúteos e isquiotibiales.",
+      "Colocar los pies más arriba en la plataforma desplaza el énfasis hacia los glúteos.",
       "Controla la bajada; no te impulses desde el punto más bajo."
     ],
     "forceType": "push",
@@ -5433,7 +5433,7 @@
     ],
     "tipsEs": [
       "No abras los codos en exceso hacia los lados.",
-      "Aprieta los glúteos y el abdomen durante todo el movimiento.",
+      "Aprieta los glúteos y el abdomen durante todo el movimiento. Si tienes un soporte, toma la barra desde él a la altura adecuada.",
       "Mira al suelo para mantener el cuello neutro."
     ],
     "forceType": "push",
@@ -6540,7 +6540,7 @@
       "Mantén el torso erguido y las caderas extendidas.",
       "Baja el cuerpo hacia adelante lentamente resistiendo con los isquiotibiales.",
       "Amortigua la caída con las manos justo antes de tocar el suelo.",
-      "Empuja con las manos para volver y tírate hacia la posición inicial.",
+      "Empuja con las manos para volver a la posición inicial.",
       "Repite el número de repeticiones deseado."
     ],
     "tipsEs": [
@@ -10418,7 +10418,7 @@
     ],
     "tipsEs": [
       "Usa una almohadilla o toalla en la barra si te molesta en los codos.",
-      "Mantén el abdomen firme para no inclinarte hacia delante."
+      "Mantén el abdomen firme para no inclinarte hacia delante. Si tienes un soporte, toma la barra desde él a la altura adecuada."
     ],
     "forceType": "push",
     "mechanic": "compound",
@@ -10493,7 +10493,7 @@
     ],
     "tipsEs": [
       "Usa menos peso que de pie: el tronco hace de estabilizador.",
-      "Aprieta los glúteos y el abdomen durante todo el movimiento."
+      "Aprieta los glúteos y el abdomen durante todo el movimiento. Si tienes un soporte, toma la barra desde él a la altura adecuada."
     ],
     "forceType": "push",
     "mechanic": "compound",
@@ -10675,6 +10675,74 @@
       "Lats": 1,
       "Deltoids": 0,
       "Triceps": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
+    "metadataReviewed": true
+  },
+  {
+    "id": "band-lateral-raise",
+    "version": 1,
+    "source": "trazo-curated",
+    "nameEs": "Elevación Lateral con Banda",
+    "nameEn": "Band Lateral Raise",
+    "descriptionEs": "Un ejercicio de aislamiento para la parte lateral del hombro con una banda pisada con los pies.",
+    "instructionsEs": [
+      "Pisa el centro de la banda y sujeta un extremo en cada mano.",
+      "De pie, con los brazos a los lados y los codos un poco flexionados.",
+      "Separa los brazos hacia los lados hasta que queden a la altura de los hombros.",
+      "Baja despacio sin que la banda pierda del todo la tensión."
+    ],
+    "tipsEs": [
+      "No te balancees ni encojas los hombros.",
+      "Separa los pies para que sea más duro."
+    ],
+    "forceType": "push",
+    "mechanic": "isolation",
+    "difficulty": "beginner",
+    "equipment": "resistance_band",
+    "bodyPart": "shoulders",
+    "met": 5,
+    "isUnilateral": false,
+    "isBodyweight": false,
+    "movementPattern": "Accessory",
+    "primaryMuscles": [
+      "Deltoids"
+    ],
+    "secondaryMuscles": [],
+    "minimumExperience": "Beginner",
+    "suitableGoals": [
+      "Hypertrophy",
+      "GeneralFitness"
+    ],
+    "requiredEquipment": [
+      "resistance-band"
+    ],
+    "selectionPriority": 40,
+    "isActive": true,
+    "effectiveSecondaryMuscles": [],
+    "emphasis": [
+      "LateralDeltoid"
+    ],
+    "limitationAreas": [
+      "Shoulder"
+    ],
+    "allowedTechniques": [
+      "MyoRepMatch",
+      "MyoReps",
+      "RestPause"
+    ],
+    "muscleFunctions": {
+      "LateralDeltoid": "Direct"
+    },
+    "muscleContributions": {
+      "Deltoids": 1
     },
     "hypertrophyPreferredRepRange": {
       "min": 10,

@@ -12,10 +12,10 @@ namespace Trazo.UnitTests.Planning;
 /// </summary>
 public sealed class HomeEquipmentTests
 {
-    /// <summary>What a person ticks. "bodyweight" is what the app sends for "no equipment": nothing requires it.</summary>
+    /// <summary>What a person ticks. "none" is what the app sends for "I have no equipment": nothing requires it.</summary>
     internal static readonly (string Name, string[] Tokens)[] Materials =
     [
-        ("bodyweight", ["bodyweight"]),
+        ("none", ["none"]),
         ("bands", ["resistance-band"]),
         ("db", ["dumbbell"]),
         ("db_bench", ["dumbbell", "bench"]),
@@ -53,14 +53,6 @@ public sealed class HomeEquipmentTests
         foreach (var days in new[] { 2, 3, 4 })
         {
             var generation = Generate(tokens, goal, level, days, 60, 7);
-            // Nothing to pull against: with the body alone, or for a beginner with a barbell and no rack. No plan is
-            // invented; the message says what to add.
-            if (material == "bodyweight" || level == TrainingExperience.Beginner && material is "bb" or "bb_bench")
-            {
-                Assert.False(generation.Succeeded);
-                Assert.Contains(generation.Errors, e => e.Contains("no hay ningún ejercicio de tirón", StringComparison.Ordinal));
-                continue;
-            }
             Assert.True(generation.Succeeded, $"{material} {goal} {level} {days}: {string.Join(" ", generation.Errors)}");
             if (tokens.Length == 0) continue;
             var missing = generation.Sessions.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson))
@@ -135,6 +127,82 @@ public sealed class HomeEquipmentTests
                 new() { [TrainingMuscleGroup.Lats] = TrainingMusclePriority.Emphasize })).Contains("band-straight-arm-pulldown");
         }
         Assert.True(used);
+    }
+
+    private static TrainingMovementPattern Pattern(string id) => Catalog.Single(c => c.ExerciseId == id).MovementPattern;
+
+    private const string NoPulling = "no incluye tracción";
+
+    private static MesocycleGeneration Plan(string[] equipment, TrainingExperience level, TrainingProgramSplit split, int days,
+        TrainingGoal goal = TrainingGoal.Hypertrophy, PlanSchedulingMode mode = PlanSchedulingMode.Calendar) =>
+        MesocycleGenerator.Generate(
+            new PlanProfile(goal, level, new DateOnly(2026, 11, 16), 12,
+                mode == PlanSchedulingMode.Calendar
+                    ? [.. new[] { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday }.Take(days)]
+                    : [],
+                60, equipment, [], [], split, true, 4, mode, mode == PlanSchedulingMode.Sequence ? days : 0, null, TrainingReadiness.Regular, 0),
+            7, new MesocycleSlot(1, 1, "accumulation", 1, 4), Catalog);
+
+    [Theory]
+    [InlineData(TrainingProgramSplit.Automatic, 3)]
+    [InlineData(TrainingProgramSplit.UpperLower, 4)]
+    [InlineData(TrainingProgramSplit.PushPullLegs, 3)]
+    [InlineData(TrainingProgramSplit.PushPullLegs, 6)]
+    [InlineData(TrainingProgramSplit.Hybrid, 5)]
+    public void WithNothingAtAllThereIsAPlanWithoutPullingThatSaysSo(TrainingProgramSplit split, int days)
+    {
+        foreach (var mode in new[] { PlanSchedulingMode.Calendar, PlanSchedulingMode.Sequence })
+        foreach (var goal in new[] { TrainingGoal.Hypertrophy, TrainingGoal.Strength, TrainingGoal.GeneralFitness })
+        foreach (var level in Enum.GetValues<TrainingExperience>())
+        {
+            var generation = Plan(["none"], level, split, days, goal, mode);
+            Assert.True(generation.Succeeded, $"{mode} {goal} {level}: {string.Join(" ", generation.Errors)}");
+            Assert.Contains(generation.Quality!.Warnings, w => w.Contains(NoPulling, StringComparison.Ordinal));
+            var ids = Ids(generation).Distinct().ToList();
+            Assert.All(ids, id => Assert.Empty(Catalog.Single(c => c.ExerciseId == id).RequiredEquipment));
+            Assert.DoesNotContain(ids, id => Pattern(id) is TrainingMovementPattern.HorizontalPull or TrainingMovementPattern.VerticalPull);
+            // No day is left with nothing to train but the core.
+            Assert.All(generation.Sessions, session => Assert.Contains(PrescriptionJson.Read(session.PrescriptionJson),
+                e => Pattern(e.ExerciseId) != TrainingMovementPattern.Core));
+        }
+    }
+
+    [Theory]
+    [InlineData("bb")]
+    [InlineData("bb_bench")]
+    public void ABeginnerWithABarbellAndNoRackGetsOnlyWhatCanBeSetUp(string material)
+    {
+        var tokens = Materials.Single(m => m.Name == material).Tokens;
+        foreach (var days in new[] { 2, 3, 4 })
+        {
+            var generation = Plan(tokens, TrainingExperience.Beginner, TrainingProgramSplit.Automatic, days);
+            Assert.True(generation.Succeeded, string.Join(" ", generation.Errors));
+            Assert.Contains(generation.Quality!.Warnings, w => w.Contains(NoPulling, StringComparison.Ordinal));
+            var used = Ids(generation).Distinct().Select(id => Catalog.Single(c => c.ExerciseId == id)).ToList();
+            Assert.Contains(used, c => c.RequiredEquipment.Contains("barbell"));
+            Assert.All(used, c => Assert.DoesNotContain("squat-rack", c.RequiredEquipment));
+            // The level is not lowered to make an exercise fit.
+            Assert.All(used, c => Assert.Equal(TrainingExperience.Beginner, c.MinimumExperience));
+        }
+    }
+
+    // A barbell that has to start on the shoulders, on the back or above a bench needs something to hold it there.
+    [Fact]
+    public void EveryLiftThatStartsFromASupportAsksForTheRack()
+    {
+        foreach (var id in new[] { "squat", "front-squat", "pause-squat", "bench-press", "incline-bench-press", "close-grip-bench-press",
+                     "paused-bench-press", "ohp", "push-press", "seated-barbell-overhead-press", "good-morning", "rack-pull",
+                     "barbell-bulgarian-split-squat", "barbell-standing-calf-raise" })
+            Assert.Contains("squat-rack", Catalog.Single(c => c.ExerciseId == id).RequiredEquipment);
+    }
+
+    [Fact]
+    public void WithSomethingToPullWithNothingChanges()
+    {
+        var generation = Plan(["pull-up-bar"], TrainingExperience.Intermediate, TrainingProgramSplit.PushPullLegs, 6);
+        Assert.True(generation.Succeeded, string.Join(" ", generation.Errors));
+        Assert.DoesNotContain(generation.Quality!.Warnings, w => w.Contains(NoPulling, StringComparison.Ordinal));
+        Assert.Contains(generation.Sessions, s => s.Title.StartsWith("Tracción", StringComparison.Ordinal));
     }
 
     [Fact]

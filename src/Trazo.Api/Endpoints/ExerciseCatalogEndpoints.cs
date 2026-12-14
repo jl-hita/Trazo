@@ -448,7 +448,7 @@ public static class ExerciseVocabulary
     public static readonly IReadOnlyDictionary<string, string> Equipment = Map(
         ("barbell", "Barra"), ("dumbbell", "Mancuernas"), ("kettlebell", "Pesa rusa"), ("cable", "Polea / estación de cables"),
         ("bench", "Banco de musculación"), ("squat-rack", "Jaula o rack de sentadillas"), ("pull-up-bar", "Barra de dominadas"),
-        ("low-row-bar", "Barra baja para remo"), ("bodyweight", "Peso corporal"), ("body-only", "Peso corporal"),
+        ("low-row-bar", "Barra baja para remo"), ("bodyweight", "Peso corporal"), ("body-only", "Peso corporal"), ("none", "Sin material"),
         ("band", "Banda elástica"), ("bands", "Bandas elásticas"), ("resistance-band", "Banda elástica"),
         ("ez-bar", "Barra Z"), ("trap-bar", "Barra hexagonal"), ("smith-machine", "Máquina Smith"),
         ("leg-press-machine", "Prensa de piernas"), ("hack-squat-machine", "Máquina de sentadilla hack"),
@@ -486,7 +486,7 @@ public static class ExerciseVocabulary
     public static readonly IReadOnlyDictionary<string, string> EquipmentEn = Map(
         ("barbell", "Barbell"), ("dumbbell", "Dumbbells"), ("kettlebell", "Kettlebell"), ("cable", "Cable station"),
         ("bench", "Weight bench"), ("squat-rack", "Squat rack"), ("pull-up-bar", "Pull-up bar"),
-        ("low-row-bar", "Low horizontal row bar"), ("bodyweight", "Bodyweight"), ("body-only", "Bodyweight"),
+        ("low-row-bar", "Low horizontal row bar"), ("bodyweight", "Bodyweight"), ("body-only", "Bodyweight"), ("none", "No equipment"),
         ("band", "Resistance band"), ("bands", "Resistance bands"), ("resistance-band", "Resistance band"),
         ("ez-bar", "EZ bar"), ("trap-bar", "Trap bar / hex bar"), ("smith-machine", "Smith machine"),
         ("leg-press-machine", "Leg press machine"), ("hack-squat-machine", "Hack squat machine"),
