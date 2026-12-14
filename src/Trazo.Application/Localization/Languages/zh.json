@@ -725,5 +725,8 @@
  "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "增加负重：从你现有的最小配重开始，并回到次数范围的下限。",
  "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "将辅助降到下一个可用档位，并回到次数范围的下限。",
  "Misma carga que la última vez.": "与上次相同的重量。",
- "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla. Sin tirón, un plan nuevo usa como máximo tres días por semana.": "所选器材无法进行任何拉类动作，因此本计划不含拉类训练，背部和肱二头肌练得较少。添加弹力带、哑铃、单杠或带支架的杠铃即可加入。没有拉类动作时，新计划每周最多安排三天。"
+ "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla. Sin tirón, un plan nuevo usa como máximo tres días por semana.": "所选器材无法进行任何拉类动作，因此本计划不含拉类训练，背部和肱二头肌练得较少。添加弹力带、哑铃、单杠或带支架的杠铃即可加入。没有拉类动作时，新计划每周最多安排三天。",
+  "Con el material, el nivel y las exclusiones o limitaciones indicadas, algún movimiento previsto no tiene ejercicio compatible: el plan lo omite o lo cambia por uno parecido.": "按照所填的器材、水平以及排除项或限制，某个计划中的动作没有合适的练习：计划会省略它或换成类似动作。",
+  "Para algún movimiento no hay un ejercicio pensado para tu objetivo con lo indicado: se usa el mejor disponible, que puede no admitir mucha carga.": "按照所填条件，某个动作没有针对你目标的练习：将使用现有最好的练习，它可能无法加很大负荷。",
+  "Alguna prioridad de levantamiento no se puede trabajar como se pidió con el material, el nivel, las limitaciones o la distribución elegida.": "在所选器材、水平、限制或分化方式下，某个优先举重动作无法按要求训练。"
 }

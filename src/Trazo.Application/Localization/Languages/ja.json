@@ -725,5 +725,8 @@
  "Añade lastre: empieza con el más pequeño que tengas disponible y vuelve al extremo inferior del rango de repeticiones.": "加重を追加します。手元にある最も小さい重りから始め、回数の範囲の下限に戻ってください。",
  "Reduce la ayuda al siguiente nivel disponible y vuelve al extremo inferior del rango de repeticiones.": "補助を利用できる次の段階まで減らし、回数の範囲の下限に戻ってください。",
  "Misma carga que la última vez.": "前回と同じ重量です。",
- "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla. Sin tirón, un plan nuevo usa como máximo tres días por semana.": "選択した器具ではプル系の種目ができないため、このプログラムには引く動作がなく、背中と上腕二頭筋の刺激は少なくなります。トレーニングバンド、ダンベル、懸垂バー、またはラック付きのバーベルがあれば追加できます。引く動作がないため、新しいプランは週に最大3日までになります。"
+ "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla. Sin tirón, un plan nuevo usa como máximo tres días por semana.": "選択した器具ではプル系の種目ができないため、このプログラムには引く動作がなく、背中と上腕二頭筋の刺激は少なくなります。トレーニングバンド、ダンベル、懸垂バー、またはラック付きのバーベルがあれば追加できます。引く動作がないため、新しいプランは週に最大3日までになります。",
+  "Con el material, el nivel y las exclusiones o limitaciones indicadas, algún movimiento previsto no tiene ejercicio compatible: el plan lo omite o lo cambia por uno parecido.": "指定された器具・レベル・除外や制限では、予定している動作の一部に対応する種目がありません。プランはその動作を省くか、近い動作に置き換えます。",
+  "Para algún movimiento no hay un ejercicio pensado para tu objetivo con lo indicado: se usa el mejor disponible, que puede no admitir mucha carga.": "指定された条件では、目的に合った種目がない動作があります。利用できる中で最適な種目を使いますが、大きな負荷をかけられない場合があります。",
+  "Alguna prioridad de levantamiento no se puede trabajar como se pidió con el material, el nivel, las limitaciones o la distribución elegida.": "優先した種目の一部は、選択した器具・レベル・制限・分割ではご希望どおりにトレーニングできません。"
 }

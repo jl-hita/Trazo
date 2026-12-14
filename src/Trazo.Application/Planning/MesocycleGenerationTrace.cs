@@ -37,7 +37,7 @@ public sealed record GenerationTrace(
 public static class MesocycleGenerationTrace
 {
     /// <summary>Layout version of the snapshot JSON. Bump it when a field is added, removed or changes meaning.</summary>
-    public const int SnapshotSchemaVersion = 4;
+    public const int SnapshotSchemaVersion = 5;
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = false };
 
@@ -130,6 +130,8 @@ public static class MesocycleGenerationTrace
             },
             catalog = new { exercises = catalog.Count },
             engineVersion = generation.EngineVersion,
+            // What this generation could not do as asked (see TrainingPlanNotices); null when everything was done.
+            notices = generation.Quality?.Notices,
             // Whether the generator could add techniques, and the exercises kept out of them for pain.
             techniques = new
             {

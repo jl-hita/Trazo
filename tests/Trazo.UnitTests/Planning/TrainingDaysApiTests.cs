@@ -3,9 +3,11 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Trazo.Application.Localization;
 using Trazo.Application.Planning;
 using Trazo.Domain.Planning;
 using Trazo.Infrastructure.Persistence;
+using Trazo.Training;
 using Xunit;
 
 namespace Trazo.UnitTests.Planning;
@@ -68,6 +70,36 @@ public sealed class TrainingDaysApiTests() : PlansApiBase(enforced: false)
         Assert.Equal("Automatic", preview.GetProperty("split").GetString());
         await OkAsync(await client.PutAsJsonAsync(Url, new { days = SixDays[..5], split = "Hybrid" }));
         Assert.Equal(3, (await DbAsync(db => db.TrainingPlans.AsNoTracking().SingleAsync())).TrainingDays.Length);
+    }
+
+    // What the generation could not do is recorded with the block and told to the person, in their language.
+    [Fact]
+    public async Task APlanSaysWhatItsGenerationCouldNotDo()
+    {
+        var client = ClientFor(await AddUserAsync("notices@example.com"));
+        var created = await OkAsync(await client.PostAsJsonAsync("/api/v1/plans", new
+        {
+            goal = "Hypertrophy", experience = "Intermediate", totalWeeks = 12, trainingDays = ThreeDays, maxSessionMinutes = 60,
+            availableEquipment = Array.Empty<string>(), limitations = Array.Empty<string>(), split = "Automatic",
+            excludedExerciseIds = new[] { "ohp", "db-shoulder-press", "machine-shoulder-press" }
+        }));
+        var snapshot = (await DbAsync(db => db.TrainingMesocycles.AsNoTracking().OrderBy(m => m.Sequence).FirstAsync())).GenerationSnapshotJson!;
+        Assert.Contains(TrainingPlanNotices.MovementMissing, snapshot);
+        var missing = TrainingPlanNotices.Text(TrainingPlanNotices.MovementMissing)!;
+        Assert.Contains(missing, Strings(created, "notices"));
+
+        client.DefaultRequestHeaders.Add("Accept-Language", "en");
+        var english = await OkAsync(await client.GetAsync("/api/v1/plans/current"));
+        Assert.Contains(Localizer.Translate(missing, AppLanguage.En), Strings(english, "notices"));
+        Assert.DoesNotContain(missing, Strings(english, "notices"));
+    }
+
+    [Fact]
+    public async Task APlanWithNothingLeftOutCarriesNoNotices()
+    {
+        var client = await GeneratedAsync("no-notices@example.com");
+        var plan = await OkAsync(await client.GetAsync("/api/v1/plans/current"));
+        Assert.True(!plan.TryGetProperty("notices", out var notices) || notices.ValueKind == System.Text.Json.JsonValueKind.Null);
     }
 
     [Fact]
