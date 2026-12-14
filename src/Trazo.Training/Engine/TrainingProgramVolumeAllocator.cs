@@ -228,7 +228,7 @@ public static class TrainingProgramVolumeAllocator
                 var tolerance = GetTargetTolerance(goal, experience, preferences, muscle);
                 var minimum = Math.Max(0m, target - tolerance);
                 if (achieved + 0.001m < minimum)
-                    warnings.Add($"Semana {week}: {muscle} alcanza {achieved:0.##} series con estímulo efectivo frente al rango orientativo {minimum:0.##}–{target + tolerance:0.##}; no se fuerza más volumen porque no queda una opción compatible de ejercicio, material y tiempo que permita añadir series sin superar los límites de equilibrio muscular, series por ejercicio o duración.");
+                    warnings.Add(ShortfallWarning(week, muscle, achieved, minimum, target + tolerance));
             }
 
             for (var index = 0; index < weekKeys.Length; index++)
@@ -479,7 +479,10 @@ public static class TrainingProgramVolumeAllocator
         return targets;
     }
 
-    private static decimal GetTargetTolerance(
+    internal static string ShortfallWarning(int week, TrainingMuscleGroup muscle, decimal achieved, decimal minimum, decimal maximum) =>
+        $"Semana {week}: {muscle} alcanza {achieved:0.##} series con estímulo efectivo frente al rango orientativo {minimum:0.##}–{maximum:0.##}; no se fuerza más volumen porque no queda una opción compatible de ejercicio, material y tiempo que permita añadir series sin superar los límites de equilibrio muscular, series por ejercicio o duración.";
+
+    internal static decimal GetTargetTolerance(
         TrainingGoal goal,
         TrainingExperience experience,
         IReadOnlyList<TrainingMuscleVolumeTarget>? preferences,

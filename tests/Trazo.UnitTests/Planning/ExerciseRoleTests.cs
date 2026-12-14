@@ -93,7 +93,9 @@ public sealed class ExerciseRoleTests
                     var profile = PlanTestCatalog.Profile(TrainingGoal.Hypertrophy, experience, days, [], null, null, 12, minutes, TrainingProgramSplit.Automatic);
                     var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
                     GeneratedSession[] Generate(bool before) => MesocycleGenerator.Generate(
-                        profile, 7, slot, Catalog, techniques: TechniqueAllowance.NoPain, rulesBeforeRoles: before).Sessions.ToArray();
+                        profile, 7, slot, Catalog, techniques: TechniqueAllowance.NoPain, rulesBeforeRoles: before,
+                        // The rules of engine 0.38.0 shorten rests and add work on purpose; this is about the written rest alone.
+                        rulesBeforeWeeklyVolume: true).Sessions.ToArray();
                     var now = Generate(false);
                     var earlier = Generate(true);
                     Assert.Equal(earlier.Length, now.Length);

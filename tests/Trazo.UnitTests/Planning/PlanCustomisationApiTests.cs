@@ -152,8 +152,11 @@ public sealed class PlanCustomisationApiTests() : PlansApiBase(enforced: false)
         var client = await GeneratedAsync("minutes@example.com");
         Assert.Equal(HttpStatusCode.BadRequest,
             (await client.PutAsJsonAsync("/api/v1/plans/current/session-minutes", new { minutes = 10 })).StatusCode);
+        var written = string.Join("", (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions").EnumerateArray().Select(x => x.GetRawText()));
         var response = await client.PutAsJsonAsync("/api/v1/plans/current/session-minutes", new { minutes = 90 });
         Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync());
         Assert.Equal(90, (await JsonAsync(response)).GetProperty("maxSessionMinutes").GetInt32());
+        // The new time applies from the next block: the sessions already written stay as they are (INC-098).
+        Assert.Equal(written, string.Join("", (await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"))).GetProperty("sessions").EnumerateArray().Select(x => x.GetRawText())));
     }
 }

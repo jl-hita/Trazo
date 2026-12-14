@@ -20,13 +20,13 @@ namespace Trazo.Training;
 /// none is a figure prescribed by ACSM. Macrocycle phases are NOT built here (see
 /// <see cref="TrainingMacrocycleDraftBuilder"/>); the professional decides how blocks are chained.
 /// </summary>
-public static class TrainingProgramGenerator
+public static partial class TrainingProgramGenerator
 {
     private const decimal SecondsPerRepEstimate = 2.5m;
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.37.1";
+    public const string EngineVersion = "0.38.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -38,11 +38,14 @@ public static class TrainingProgramGenerator
         var result = Build(request, catalog, preferDirectHinge: true, out var droppedQuadricepsWork);
         if (!droppedQuadricepsWork || !result.Succeeded) return result;
         // Better hamstring work is not bought with the quadriceps: when taking out the deadlift that also trains them would
-        // cost them sets that no other exercise gives back, the plan keeps it.
-        var kept = Build(request, catalog, preferDirectHinge: false, out _);
-        return kept.Succeeded && QuadricepsSets(kept, catalog) - QuadricepsSets(result, catalog) >= QuadricepsSetsWorthKeeping
-            ? kept
-            : result;
+        // cost them sets that no other exercise gives back, the plan keeps it. Decided on the allocation alone: an exercise added
+        // afterwards for a shortfall does not change which hinge leads.
+        var alone = request with { RulesBeforeWeeklyVolume = true };
+        var preferred = request.RulesBeforeWeeklyVolume ? result : Build(alone, catalog, preferDirectHinge: true, out _);
+        var kept = Build(alone, catalog, preferDirectHinge: false, out _);
+        if (!kept.Succeeded || !preferred.Succeeded || QuadricepsSets(kept, catalog) - QuadricepsSets(preferred, catalog) < QuadricepsSetsWorthKeeping)
+            return result;
+        return request.RulesBeforeWeeklyVolume ? kept : Build(request, catalog, preferDirectHinge: false, out _);
     }
 
     private const decimal QuadricepsSetsWorthKeeping = 3m;
@@ -382,8 +385,9 @@ public static class TrainingProgramGenerator
             request.MaximumSessionDurationMinutes, accessoryIds, unit.WeeksPerUnit, unit.SessionsPerPeriod);
         if (!allocation.Succeeded)
             return new(null, allocation.Errors);
+        var filled = FillShortfalls(request, catalog, equipment, excluded, allocation.Sessions, unit.SessionsPerPeriod, unit.WeeksPerUnit);
         var balanced = TrainingProgramBalancer.Balance(
-            allocation.Sessions, catalog, request.Goal, request.MaximumSessionDurationMinutes,
+            filled, catalog, request.Goal, request.MaximumSessionDurationMinutes,
             TrainingProgramVolumeAllocator.GetWeeklyCeilings(request.Goal, request.Experience, request.MuscleVolumeTargets,
                 unit.SessionsPerPeriod, request.MaximumSessionDurationMinutes),
             TrainingProgramVolumeAllocator.GetWeeklyTargets(request.Goal, request.Experience, request.MuscleVolumeTargets,
@@ -428,7 +432,7 @@ public static class TrainingProgramGenerator
             prescribedSessions);
         // A sequence plan has no weekly groups: its report describes one pass through the rotation, normalised to seven days.
         var qualityReport = unit.IsSequence
-            ? TrainingProgramQualityAnalyzer.Analyze(plan with { DurationWeeks = 1, Sessions = allocation.Sessions }, unit.WeeksPerUnit, rotation: true)
+            ? TrainingProgramQualityAnalyzer.Analyze(plan with { DurationWeeks = 1, Sessions = filled }, unit.WeeksPerUnit, rotation: true)
             : TrainingProgramQualityAnalyzer.Analyze(plan);
         var oneSetExposures = allocatedSessions.SelectMany(session => session.Exercises)
             .Count(exercise => exercise.Sets <= 1);
@@ -445,9 +449,9 @@ public static class TrainingProgramGenerator
         {
             QualityReport = qualityReport with
             {
-                Warnings = qualityReport.Warnings.Concat(selectionWarnings).Concat(unit.Warnings(allocation.Warnings, request.DurationWeeks)).Concat(deloadWarnings).Distinct(StringComparer.Ordinal).ToArray(),
+                Warnings = qualityReport.Warnings.Concat(selectionWarnings).Concat(unit.Warnings(RefreshShortfallWarnings(request, allocation.Warnings, allocation.Sessions, filled, unit.SessionsPerPeriod, unit.WeeksPerUnit), request.DurationWeeks)).Concat(deloadWarnings).Distinct(StringComparer.Ordinal).ToArray(),
                 // Reported next to the set counts, never added to them: a function is covered or it is not.
-                FunctionCoverage = (unit.IsSequence ? allocation.Sessions : plan.Sessions).GroupBy(s => s.WeekNumber).OrderBy(g => g.Key)
+                FunctionCoverage = (unit.IsSequence ? filled : plan.Sessions).GroupBy(s => s.WeekNumber).OrderBy(g => g.Key)
                     .Select(g => new TrainingWeeklyFunctionCoverage(g.Key, TrainingMuscleFunctions.Cover(g, catalog))).ToArray()
             }
         };
@@ -1140,15 +1144,7 @@ public static class TrainingProgramGenerator
             : request.MaximumSessionDurationMinutes <= 65
                 ? 2
                 : (isFullBody ? 4 : 3);
-        IReadOnlySet<TrainingMuscleGroup>? allowedMuscles = title.Contains("superior", StringComparison.OrdinalIgnoreCase)
-            ? UpperBodyAccessoryMuscles
-            : title.Contains("inferior", StringComparison.OrdinalIgnoreCase) || title.Contains("pierna", StringComparison.OrdinalIgnoreCase)
-                ? LowerBodyAccessoryMuscles
-                : title.Contains("empuje", StringComparison.OrdinalIgnoreCase)
-                    ? new HashSet<TrainingMuscleGroup> { TrainingMuscleGroup.Chest, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Triceps }
-                    : title.Contains("tracción", StringComparison.OrdinalIgnoreCase) || title.Contains("traccion", StringComparison.OrdinalIgnoreCase)
-                        ? new HashSet<TrainingMuscleGroup> { TrainingMuscleGroup.Lats, TrainingMuscleGroup.UpperBack, TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Forearms }
-                        : null;
+        var allowedMuscles = AccessoryMusclesOf(title);
 
         // Pressing and rowing already count in full toward triceps, biceps and deltoids, so the
         // deficit-driven selection never asks for direct arm or lateral-delt work. In hypertrophy
@@ -1380,14 +1376,19 @@ public static class TrainingProgramGenerator
             // The shoulder has three parts and the set count of the group does not tell them apart: a shoulder isolation that is
             // not one of the reserved lateral exposures goes to a part nothing has trained yet, before repeating one that has
             // work. The slot of an emphasized muscle is left as it is: there the person asked for more of it.
-            if (slotKind != AccessorySlot.Emphasis && candidates.Length > 1 && IsShoulderIsolation(candidates[0].Candidate) && DirectNeed(candidates[0].Candidate) == 0)
+            // A person who asked for more shoulder gets it where no press or row gives it: the lateral raise, in any slot.
+            var askedForShoulder = emphasized.Contains(TrainingMuscleGroup.Deltoids);
+            if (candidates.Length > 1 && IsShoulderIsolation(candidates[0].Candidate) &&
+                (askedForShoulder || slotKind != AccessorySlot.Emphasis && DirectNeed(candidates[0].Candidate) == 0))
             {
                 var shoulders = candidates.Where(item => IsShoulderIsolation(item.Candidate)).ToArray();
                 var done = TrainingMuscleFunctions.Cover(
                     [new TrainingSessionPrescription(week, day, title, 0,
                         previousSessions.Where(s => s.WeekNumber == week).SelectMany(s => s.Exercises).Concat(currentExercises).ToArray())],
                     catalogCandidates).Functions.ToDictionary(f => f.Function);
-                var next = new Queue<int>(Enumerable.Range(0, shoulders.Length).OrderBy(i => ShoulderPartRank(shoulders[i].Candidate, done)));
+                var next = new Queue<int>(askedForShoulder
+                    ? Enumerable.Range(0, shoulders.Length).OrderBy(i => DeltoidPartRank(shoulders[i].Candidate))
+                    : Enumerable.Range(0, shoulders.Length).OrderBy(i => ShoulderPartRank(shoulders[i].Candidate, done)));
                 candidates = candidates.Select(item => IsShoulderIsolation(item.Candidate) ? shoulders[next.Dequeue()] : item).ToArray();
             }
 
@@ -1454,6 +1455,18 @@ public static class TrainingProgramGenerator
     }
 
     private enum AccessorySlot { Regular, Emphasis, Arms }
+
+    // What an accessory of a session may train, read from its title; null: anything.
+    private static IReadOnlySet<TrainingMuscleGroup>? AccessoryMusclesOf(string title) =>
+        title.Contains("superior", StringComparison.OrdinalIgnoreCase)
+            ? UpperBodyAccessoryMuscles
+            : title.Contains("inferior", StringComparison.OrdinalIgnoreCase) || title.Contains("pierna", StringComparison.OrdinalIgnoreCase)
+                ? LowerBodyAccessoryMuscles
+                : title.Contains("empuje", StringComparison.OrdinalIgnoreCase)
+                    ? new HashSet<TrainingMuscleGroup> { TrainingMuscleGroup.Chest, TrainingMuscleGroup.Deltoids, TrainingMuscleGroup.Triceps }
+                    : title.Contains("tracción", StringComparison.OrdinalIgnoreCase) || title.Contains("traccion", StringComparison.OrdinalIgnoreCase)
+                        ? new HashSet<TrainingMuscleGroup> { TrainingMuscleGroup.Lats, TrainingMuscleGroup.UpperBack, TrainingMuscleGroup.Biceps, TrainingMuscleGroup.Forearms }
+                        : null;
 
     private enum DirectIsolationGap { None, LateralDeltoid, Biceps, Triceps }
 
@@ -1710,6 +1723,8 @@ public sealed record TrainingProgramGenerationRequest(
     int SelectionSeed = 0,
     // Generates as engine 0.31.0 did, without roles: for a block that had already started under it when its training days change.
     bool RulesBeforeRoles = false,
+    // Leaves out the accessory added for a muscle under its range (engine 0.38.0), to compare what another rule changes on its own.
+    bool RulesBeforeWeeklyVolume = false,
     // The caller still has decisions to take with the planned rests and writes the hypertrophy ones itself (WrittenHypertrophyRest).
     bool CallerWritesRest = false,
     // Families of lift the person wants to get stronger at (see TrainingLiftPriorities). Null or empty: no specific work.

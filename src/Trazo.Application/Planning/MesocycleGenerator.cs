@@ -60,7 +60,8 @@ public static class MesocycleGenerator
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? learnedTargets = null,
         TechniqueAllowance? techniques = null,
         TrainingDensityRequest? density = null,
-        bool rulesBeforeRoles = false)
+        bool rulesBeforeRoles = false,
+        bool rulesBeforeWeeklyVolume = false)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -88,6 +89,7 @@ public static class MesocycleGenerator
             ReturnsFromLighterBlock: !continuesPreviousBlock && slot.Sequence > 1,
             SelectionSeed: seed,
             RulesBeforeRoles: rulesBeforeRoles,
+            RulesBeforeWeeklyVolume: rulesBeforeWeeklyVolume,
             CallerWritesRest: true,
             PriorityLifts: profile.PriorityLifts,
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
@@ -118,6 +120,7 @@ public static class MesocycleGenerator
             Exercises = LimitationRules.ProtectPresses(session.Exercises, profile.Limitations, presses)
         }).ToArray();
         var planned = phased.Select(Planned).ToArray();
+        var withoutTechniques = planned.ToArray();
         // Techniques belong to training weeks: never a deload, a preparation, nor the introductory week of a new block.
         if (techniques is not null && !slot.IsDeload && !slot.IsPreparation && TechniquePlanner.Applies(profile))
         {
@@ -133,8 +136,16 @@ public static class MesocycleGenerator
         }
         // Phases, techniques and supersets are decided: from here on the hypertrophy rest is the written one, in dense programs too.
         // PlanningMinutes keeps the estimate they were decided with.
-        if (profile.Goal == TrainingGoal.Hypertrophy && !rulesBeforeRoles) planned = planned.Select(WithWrittenRest).ToArray();
+        if (profile.Goal == TrainingGoal.Hypertrophy && !rulesBeforeRoles)
+        {
+            planned = planned.Select(WithWrittenRest).ToArray();
+            withoutTechniques = withoutTechniques.Select(WithWrittenRest).ToArray();
+        }
         var facts = ExerciseFacts.From(catalog);
+        // Last of all, what was decided has to fit the maximum of the person as it will be told to them.
+        // Dense programs promise their work within the estimate they plan with; what their time should be is still open (INC-062).
+        if (!rulesBeforeRoles && !rulesBeforeWeeklyVolume && !profile.Dense)
+            SessionTimeFit.Apply(profile, planned, withoutTechniques, phased.Select(session => session.Title).ToArray(), catalog, facts);
         var generated = phased.Select((session, index) =>
         {
             var week = slot.StartWeek + session.WeekNumber - 1;

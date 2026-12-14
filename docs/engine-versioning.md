@@ -72,3 +72,8 @@ it replaces. New plans and new blocks only; stored sessions are not rewritten. T
 `0.37.1`: correction of a broken rule (`patch`). Among equally good accessories, one that stays within the muscles the session trains
 goes first: a face pull no longer takes the shoulder slot of a pushing day from a lateral raise (and appears twice in the week). 
 Also: a hip thrust or bridge and a deadlift are `different` from each other in a replacement list, and each comes after its own kind.
+
+`0.38.0`: weekly volume and session time (`planning-engine.md`). Behaviour change (`minor`): a generated session is no longer shown
+longer than the person's maximum (rests are shortened first, sets and accessories only if that is not enough), a hypertrophy week
+may add an accessory for a muscle under its range when there is time, and a shoulder priority goes to lateral raises. New plans and
+new blocks only; stored sessions are not rewritten. Weekly targets, set ceilings and coefficients are unchanged.

@@ -94,11 +94,11 @@ The engine decides with one estimate of a session (work, rest, transitions, the 
 person is told another: the same one plus the approach sets that are really prescribed (the first two are covered by the fixed allowance
 of the session, each one beyond takes 90 s) and the second side of the exercises that are done one side at a time. The second one is
 what is stored (`SessionClosure`); the first one still limits the allocation, the techniques and the reorganisation of the days, until
-the allocation is changed to use the second (phase 5). So:
+the allocation is changed to use the second. Since engine 0.38.0 a last step fits every generated session to the maximum as shown (dense programs excepted, INC-062). So:
 
 - `technical.overDeclaredTime` (blocking) judges the engine's own estimate: the plan the engine builds must fit.
 - `defect.displayedOverDeclaredTime` (informative) counts the sessions whose displayed duration is over the declared maximum. It is
-  expected to be above zero until phase 5, and it is the number to watch when the duration limits the allocation.
+  expected to be zero for generated blocks since engine 0.38.0 (routes where a person adds work to a session may still exceed it).
 - `defect.storedDurationOutdated` compares the stored minutes with the displayed estimate worked out again from the stored routine,
   independently of the closure. Snapshots taken before the two durations were separated (engine 0.31.0) read as outdated on it where
   they had approach sets beyond two or one-sided exercises, because they did not count them.
