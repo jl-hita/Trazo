@@ -94,6 +94,19 @@ public sealed class ExerciseSelectionPhase4Tests
         });
     }
 
+    [Fact]
+    public void APushingDayDoesNotTakeAFacePullThatOnlyTiesWithAShoulderExerciseOfItsOwn()
+    {
+        var profile = BaselineMatrix.Profiles.Single(p => p.Id == "base|Strength|Advanced|5|gym|60");
+        Assert.All(new[] { 1, 2, 3, 7, 42 }, seed =>
+        {
+            var generation = MesocycleGenerator.Generate(
+                BaselineMatrix.PlanProfileOf(profile), seed, BaselineMatrix.SlotOf("accumulation").Slot, Catalog);
+            Assert.All(generation.Sessions.Where(s => s.Title.StartsWith("Empuje", StringComparison.Ordinal)),
+                session => Assert.DoesNotContain(PrescriptionJson.Read(session.PrescriptionJson), e => e.ExerciseId == "face-pull"));
+        });
+    }
+
     private static TrainingExerciseAlternative[] Replacements(string id, TrainingExerciseCandidate[]? catalog = null) =>
         TrainingExerciseAlternativeFinder.Find(id, (catalog ?? Catalog.ToArray()).Single(c => c.ExerciseId == id).PrimaryMuscleGroups,
             catalog ?? Catalog, new HashSet<string>(), TrainingGoal.Hypertrophy, TrainingExperience.Advanced, null, 10).Alternatives.ToArray();
@@ -130,6 +143,25 @@ public sealed class ExerciseSelectionPhase4Tests
         Assert.Equal("leg-curl", Replacements("seated-leg-curl")[0].ExerciseId);
         var ball = Replacements("leg-curl").Single(a => a.ExerciseId == "ball-leg-curl");
         Assert.Equal((TrainingAlternativeSimilarity.Similar, true), (ball.Similarity, ball.LessLoadable));
+    }
+
+    [Theory]
+    [InlineData("hip-thrust", "deadlift")]
+    [InlineData("barbell-glute-bridge", "romanian-deadlift")]
+    [InlineData("plate-loaded-glute-drive", "hex-bar-deadlift")]
+    public void AThrustAndADeadliftDoNotStandInForEachOther(string thrust, string hinge)
+    {
+        var fromThrust = Replacements(thrust);
+        // Its own kind first; the deadlifts after, and said to change the stimulus.
+        Assert.Contains(fromThrust[0].ExerciseId, Thrusts);
+        Assert.Contains(fromThrust, a => a.ExerciseId == hinge);
+        Assert.All(fromThrust.Where(a => !Thrusts.Contains(a.ExerciseId)),
+            a => Assert.Equal(TrainingAlternativeSimilarity.Different, a.Similarity));
+
+        var fromHinge = Replacements(hinge);
+        Assert.DoesNotContain(fromHinge[0].ExerciseId, Thrusts);
+        Assert.All(fromHinge.Where(a => Thrusts.Contains(a.ExerciseId)),
+            a => Assert.Equal(TrainingAlternativeSimilarity.Different, a.Similarity));
     }
 
     [Fact]
