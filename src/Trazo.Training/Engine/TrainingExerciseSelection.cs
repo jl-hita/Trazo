@@ -62,6 +62,17 @@ internal static class TrainingExerciseSelection
         TrainingMovementPattern.SingleLeg
     ];
 
+    // Equipment few gyms have. It never rules an exercise out; it only loses ties (decision D-P12).
+    private static readonly HashSet<string> UncommonTokens = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "plate-loaded-lateral-raise-machine", "glute-ham-developer"
+    };
+
+    public static bool NeedsUncommonEquipment(TrainingExerciseCandidate candidate) => Tokens(candidate).Any(UncommonTokens.Contains);
+
+    /// <summary>Done with the body alone: nothing required, or only something that holds it (a bench, a ball).</summary>
+    public static bool TakesNoExternalLoad(TrainingExerciseCandidate candidate) => Tokens(candidate).All(SupportTokens.Contains);
+
     public static bool IsMainPattern(TrainingMovementPattern pattern) => MainPatterns.Contains(pattern);
 
     private static IEnumerable<string> Tokens(TrainingExerciseCandidate candidate) =>

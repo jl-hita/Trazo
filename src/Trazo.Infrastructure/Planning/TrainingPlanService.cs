@@ -2664,7 +2664,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return PlanResult<AlternativesResult>.Ok(new AlternativesResult(
             exerciseId,
             alternatives.Alternatives.Select(a => new AlternativeView(
-                a.ExerciseId, NameOf(a.ExerciseId, a.Name), a.MovementPattern, a.PrimaryMuscleGroups, a.RequiredEquipment, a.MatchLevel)).ToList(),
+                a.ExerciseId, NameOf(a.ExerciseId, a.Name), a.MovementPattern, a.PrimaryMuscleGroups, a.RequiredEquipment, a.MatchLevel,
+                a.Similarity, a.LostMuscles, a.LostFunctions, a.LessLoadable)).ToList(),
             Tn(alternatives.Message)));
     }
 

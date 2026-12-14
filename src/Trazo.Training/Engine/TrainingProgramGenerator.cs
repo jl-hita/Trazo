@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.36.0";
+    public const string EngineVersion = "0.37.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -35,6 +35,36 @@ public static class TrainingProgramGenerator
         TrainingProgramGenerationRequest request,
         IReadOnlyCollection<TrainingExerciseCandidate> catalog)
     {
+        var result = Build(request, catalog, preferDirectHinge: true, out var droppedQuadricepsWork);
+        if (!droppedQuadricepsWork || !result.Succeeded) return result;
+        // Better hamstring work is not bought with the quadriceps: when taking out the deadlift that also trains them would
+        // cost them sets that no other exercise gives back, the plan keeps it.
+        var kept = Build(request, catalog, preferDirectHinge: false, out _);
+        return kept.Succeeded && QuadricepsSets(kept, catalog) - QuadricepsSets(result, catalog) >= QuadricepsSetsWorthKeeping
+            ? kept
+            : result;
+    }
+
+    private const decimal QuadricepsSetsWorthKeeping = 3m;
+
+    private static decimal QuadricepsSets(TrainingProgramGenerationResult result, IReadOnlyCollection<TrainingExerciseCandidate> catalog)
+    {
+        var work = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
+        foreach (var candidate in catalog)
+            work[candidate.ExerciseId] = candidate.Contributions().GetValueOrDefault(TrainingMuscleGroup.Quadriceps);
+        var sessions = result.Prescription!.Sessions;
+        var firstWeek = sessions.Min(s => s.WeekNumber);
+        return sessions.Where(s => s.WeekNumber == firstWeek).SelectMany(s => s.Exercises)
+            .Sum(e => e.Sets * work.GetValueOrDefault(e.ExerciseId));
+    }
+
+    private static TrainingProgramGenerationResult Build(
+        TrainingProgramGenerationRequest request,
+        IReadOnlyCollection<TrainingExerciseCandidate> catalog,
+        bool preferDirectHinge,
+        out bool droppedQuadricepsWork)
+    {
+        droppedQuadricepsWork = false;
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(catalog);
 
@@ -114,6 +144,8 @@ public static class TrainingProgramGenerator
         selectionWarnings.AddRange(liftPriorities.Warnings);
         var supersetPairs = SupersetPairing(request, catalog);
         var sessions = new List<TrainingSessionPrescription>();
+        // Hip extensions added as accessory work for emphasized glutes: of the hinge pattern, but not compound lifts.
+        var addedAsAccessory = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         // The sessions of ONE unit (a week of a calendar plan, one pass through the cycle of a sequence plan) are chosen here. Their
         // selection does not depend on the week: it is stable across weeks to support measurable progression, and variety is managed
         // within the unit, not across the mesocycle. The unit is allocated once and then laid out over the weeks of the block.
@@ -222,6 +254,19 @@ public static class TrainingProgramGenerator
                     if (pairable.Length > 0) compatibleCandidates = pairable;
                 }
 
+                // Deadlifts that also extend the knee count only part of their work for the hamstrings and no study measures
+                // their growth; a Romanian deadlift or a good morning trains them directly. A hypertrophy unit that has no such
+                // hinge yet takes one first; later hinges are free. A lift the person declared is not touched, and a running
+                // plan keeps the compound it was using, so that its loads go on progressing.
+                if (preferDirectHinge && request.Goal == TrainingGoal.Hypertrophy && pattern == TrainingMovementPattern.Hinge && !leads)
+                {
+                    var preferred = PreferDirectHamstringHinge(
+                        compatibleCandidates, Score, catalog, sessions.SelectMany(x => x.Exercises).Concat(prescriptions), request.PreviousBlockExerciseIds);
+                    droppedQuadricepsWork |= compatibleCandidates.Except(preferred)
+                        .Any(c => c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Quadriceps) > 0m);
+                    compatibleCandidates = preferred;
+                }
+
                 // Strength progresses by adding load to the same lifts, so its selection depends only on the
                 // profile and the plan seed: every block of the plan trains the same exercises on the same days.
                 // The other goals rotate among the few best exercises from block to block.
@@ -314,7 +359,7 @@ public static class TrainingProgramGenerator
             AddOptionalAccessoryExercises(
                 request, catalog, equipment, excluded, sessions,
                 prescriptions, week, unit.Days[dayIndex], sessionTemplate.Title, unit.SessionsPerPeriod, unit.WeeksPerUnit,
-                isLastSessionOfUnit: dayIndex > 0 && dayIndex == unit.Templates.Count - 1, supersetPairs);
+                isLastSessionOfUnit: dayIndex > 0 && dayIndex == unit.Templates.Count - 1, supersetPairs, addedAsAccessory);
 
             // Final duration is calculated after weekly sets have been allocated.
             sessions.Add(new TrainingSessionPrescription(
@@ -330,6 +375,7 @@ public static class TrainingProgramGenerator
         var accessoryIds = catalog
             .Where(x => x.MovementPattern is TrainingMovementPattern.Accessory or TrainingMovementPattern.Core)
             .Select(x => x.ExerciseId)
+            .Concat(addedAsAccessory)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var allocation = TrainingProgramVolumeAllocator.Allocate(
             sessions, request.Goal, request.Experience, request.MuscleVolumeTargets,
@@ -1071,7 +1117,8 @@ public static class TrainingProgramGenerator
         int daysPerWeek,
         decimal weeksPerUnit,
         bool isLastSessionOfUnit = false,
-        Func<IReadOnlyList<TrainingExercisePrescription>, IReadOnlyList<TrainingSupersetPair>>? supersetPairs = null)
+        Func<IReadOnlyList<TrainingExercisePrescription>, IReadOnlyList<TrainingSupersetPair>>? supersetPairs = null,
+        ISet<string>? addedAsAccessory = null)
     {
         // The deficit of a unit is judged against its share of the weekly targets (the whole week for a calendar plan).
         var targets = TrainingProgramVolumeAllocator.GetWeeklyTargets(
@@ -1256,7 +1303,9 @@ public static class TrainingProgramGenerator
             bool GivesSecondExposure(TrainingExerciseCandidate candidate) => candidate.PrimaryMuscleGroups.Any(onlyOnce.Contains);
 
             var candidates = catalogCandidates
-                .Where(candidate => candidate.MovementPattern == TrainingMovementPattern.Accessory
+                // Emphasized glutes may also take a hip thrust or a bridge in their own slot, next to the hinge and never instead of it.
+                .Where(candidate => (candidate.MovementPattern == TrainingMovementPattern.Accessory
+                        || slotKind == AccessorySlot.Emphasis && emphasized.Contains(TrainingMuscleGroup.Glutes) && IsGluteOnlyHipExtension(candidate))
                     && (HasExplicitCorePriority(request.MuscleVolumeTargets) || !IsDirectCoreExercise(candidate))
                     && (candidate.IsReviewed || candidate.IsOwnedByCurrentProfessional)
                     && IsAccessoryGoalCompatible(candidate, request.Goal)
@@ -1318,17 +1367,35 @@ public static class TrainingProgramGenerator
                 .ThenByDescending(item => item.Candidate.SelectionPriority -
                     (renewed.Contains(item.Candidate.ExerciseId) ? PoolPriorityWindow + 1 : 0))
                 // Between equally curated accessories, the one that can be loaded (a machine before a bodyweight drill).
-                .ThenByDescending(item => (int)TrainingExerciseSelection.LoadTier(item.Candidate))
+                // Machines, cables and dumbbells all progress well on an isolation exercise (training studies find no difference in
+                // growth), so none goes first for being one of them; among equals, equipment few gyms have goes last.
+                .ThenByDescending(item => Math.Min((int)TrainingExerciseSelection.LoadTier(item.Candidate), (int)TrainingLoadTier.Loadable))
+                .ThenBy(item => TrainingExerciseSelection.NeedsUncommonEquipment(item.Candidate))
                 .ThenBy(item => TrainingExerciseSelection.TieBreak(request.SelectionSeed, item.Candidate.ExerciseId))
                 .ThenBy(item => item.Candidate.ExerciseId, StringComparer.Ordinal)
                 .ToArray();
+
+            // The shoulder has three parts and the set count of the group does not tell them apart: a shoulder isolation that is
+            // not one of the reserved lateral exposures goes to a part nothing has trained yet, before repeating one that has
+            // work. The slot of an emphasized muscle is left as it is: there the person asked for more of it.
+            if (slotKind != AccessorySlot.Emphasis && candidates.Length > 1 && IsShoulderIsolation(candidates[0].Candidate) && DirectNeed(candidates[0].Candidate) == 0)
+            {
+                var shoulders = candidates.Where(item => IsShoulderIsolation(item.Candidate)).ToArray();
+                var done = TrainingMuscleFunctions.Cover(
+                    [new TrainingSessionPrescription(week, day, title, 0,
+                        previousSessions.Where(s => s.WeekNumber == week).SelectMany(s => s.Exercises).Concat(currentExercises).ToArray())],
+                    catalogCandidates).Functions.ToDictionary(f => f.Function);
+                var next = new Queue<int>(Enumerable.Range(0, shoulders.Length).OrderBy(i => ShoulderPartRank(shoulders[i].Candidate, done)));
+                candidates = candidates.Select(item => IsShoulderIsolation(item.Candidate) ? shoulders[next.Dequeue()] : item).ToArray();
+            }
 
             var selected = false;
             foreach (var item in candidates)
             {
                 var candidate = item.Candidate;
                 // A core exercise added here is prescribed as an accessory; its role is still that of core work.
-                var role = ExerciseRoles.For(request.Goal, candidate.MovementPattern, leads: false);
+                var hipExtensionAccessory = candidate.MovementPattern == TrainingMovementPattern.Hinge;
+                var role = ExerciseRoles.For(request.Goal, hipExtensionAccessory ? TrainingMovementPattern.Accessory : candidate.MovementPattern, leads: false);
                 var (sets, minReps, maxReps, rir, rest, progression) = PrescriptionFor(
                     request.Goal, request.Experience, TrainingMovementPattern.Accessory, role,
                     isSmallIsolation: candidate.PrimaryMuscleGroups.All(SmallIsolationMuscles.Contains));
@@ -1374,6 +1441,7 @@ public static class TrainingProgramGenerator
                     continue;
 
                 currentExercises.Add(prescription);
+                if (hipExtensionAccessory) addedAsAccessory?.Add(candidate.ExerciseId);
                 selected = true;
                 break;
             }
@@ -1408,6 +1476,54 @@ public static class TrainingProgramGenerator
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
         var unpaired = (density.UnpairedExerciseIds ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return exercises => TrainingSupersetPairing.Pair(exercises, candidates, unpaired);
+    }
+
+    private static bool Direct(TrainingExerciseCandidate candidate, TrainingMuscleFunction function) =>
+        candidate.Functions is { } functions && functions.TryGetValue(function, out var role) && role == TrainingFunctionRole.Direct;
+
+    private static TrainingExerciseCandidate[] PreferDirectHamstringHinge(
+        TrainingExerciseCandidate[] candidates, Func<TrainingExerciseCandidate, int> score,
+        IEnumerable<TrainingExerciseCandidate> catalog, IEnumerable<TrainingExercisePrescription> unitSoFar,
+        IReadOnlyList<string>? previousBlockExerciseIds)
+    {
+        if (candidates.Length < 2) return candidates;
+        var done = unitSoFar.Select(e => e.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (catalog.Any(c => done.Contains(c.ExerciseId) && c.MovementPattern == TrainingMovementPattern.Hinge
+                && Direct(c, TrainingMuscleFunction.HamstringHipExtension)))
+            return candidates;
+        // Only among the hinges about as good as the best one: never a niche variant just for this.
+        var best = candidates.Max(score);
+        var direct = candidates.Where(c => Direct(c, TrainingMuscleFunction.HamstringHipExtension) && best - score(c) <= PoolPriorityWindow).ToArray();
+        if (direct.Length == 0) return candidates;
+        var previous = (previousBlockExerciseIds ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (candidates.Any(c => previous.Contains(c.ExerciseId)) && !direct.Any(c => previous.Contains(c.ExerciseId)))
+            return candidates;
+        return direct;
+    }
+
+    /// <summary>A hip extension that counts for the glutes and nothing else (hip thrust, bridge, glute drive): safe to add as accessory work.</summary>
+    private static bool IsGluteOnlyHipExtension(TrainingExerciseCandidate candidate) =>
+        candidate.MovementPattern == TrainingMovementPattern.Hinge && Direct(candidate, TrainingMuscleFunction.GluteHipExtension)
+        && candidate.Contributions().Where(part => part.Value > 0m).All(part => part.Key == TrainingMuscleGroup.Glutes);
+
+    private static bool IsShoulderIsolation(TrainingExerciseCandidate candidate) =>
+        candidate.MovementPattern == TrainingMovementPattern.Accessory
+        && candidate.PrimaryMuscleGroups.Count == 1 && candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Deltoids);
+
+    /// <summary>
+    /// Lower goes first: a part without work before one with it (keeping their order), and among the first lateral, rear and
+    /// front. Presses already train the front, so for it their partial work counts too; for the others only direct work does
+    /// (a row is not enough to call the rear covered).
+    /// </summary>
+    private static (int Covered, int Part) ShoulderPartRank(
+        TrainingExerciseCandidate candidate, IReadOnlyDictionary<TrainingMuscleFunction, TrainingFunctionSets> done)
+    {
+        static (int, int) Rank(int sets, int part) => sets == 0 ? (0, part) : (1, 0);
+        if (Direct(candidate, TrainingMuscleFunction.LateralDeltoid)) return Rank(done[TrainingMuscleFunction.LateralDeltoid].DirectSets, 0);
+        if (Direct(candidate, TrainingMuscleFunction.PosteriorDeltoid)) return Rank(done[TrainingMuscleFunction.PosteriorDeltoid].DirectSets, 1);
+        if (Direct(candidate, TrainingMuscleFunction.AnteriorDeltoid))
+            return Rank(done[TrainingMuscleFunction.AnteriorDeltoid].DirectSets + done[TrainingMuscleFunction.AnteriorDeltoid].PartialSets, 2);
+        return (2, 0);
     }
 
     private static DirectIsolationGap GetDirectIsolationGap(TrainingExerciseCandidate candidate)

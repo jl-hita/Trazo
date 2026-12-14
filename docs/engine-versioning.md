@@ -63,3 +63,8 @@ change; what changes is the list offered to swap an exercise and the replacement
 `0.36.0`: the catalog states which functions of a muscle each exercise serves (the three parts of the deltoids, hip extension and
 abduction, and the two actions of the hamstrings) and the quality report of a plan says which are covered. No plan changes: the
 set counts, their coefficients and every selection rule are those of `0.35.0` (the golden changes only in its version line).
+
+`0.37.0`: selection uses the muscle functions (`planning-engine.md`, "Selection and replacements"). Behaviour change (`minor`): shoulder
+isolations spread over the parts of the deltoids, the hinge of a hypertrophy week prefers one that trains the hamstrings directly,
+emphasized glutes may add a hip thrust or bridge, ties no longer favour machines, and each replacement says how it compares with what
+it replaces. New plans and new blocks only; stored sessions are not rewritten. The set coefficients and weekly targets are unchanged.
