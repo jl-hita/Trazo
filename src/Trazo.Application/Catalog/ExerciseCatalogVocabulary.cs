@@ -15,6 +15,8 @@ public static class ExerciseCatalogVocabulary
     public static readonly IReadOnlyList<string> Experiences = Enum.GetNames<TrainingExperience>();
 
     public static readonly IReadOnlyList<string> Emphases = Enum.GetNames<TrainingExerciseEmphasis>();
+    public static readonly IReadOnlyList<string> Functions = Enum.GetNames<TrainingMuscleFunction>();
+    public static readonly IReadOnlyList<string> FunctionRoles = Enum.GetNames<TrainingFunctionRole>();
     public static readonly IReadOnlyList<string> Techniques = Enum.GetNames<TrainingTechniqueType>().Order(StringComparer.Ordinal).ToArray();
 
     /// <summary>Body areas a user can declare a limitation in; each exercise declares the ones it is avoided for.</summary>

@@ -123,7 +123,7 @@ public sealed class ExerciseMetadataValidatorTests
         SecondaryMuscles = e.SecondaryMuscles, MinimumExperience = e.MinimumExperience, SuitableGoals = e.SuitableGoals,
         RequiredEquipment = e.RequiredEquipment, SelectionPriority = e.SelectionPriority, IsActive = e.IsActive,
         EffectiveSecondaryMuscles = e.EffectiveSecondaryMuscles!, Emphasis = e.Emphasis!, LimitationAreas = e.LimitationAreas!, AllowedTechniques = e.AllowedTechniques!,
-        MetadataReviewed = e.MetadataReviewed, MuscleContributions = new(e.MuscleContributions!),
+        MetadataReviewed = e.MetadataReviewed, MuscleContributions = new(e.MuscleContributions!), MuscleFunctions = new(e.MuscleFunctions!),
         PreferredMinRepetitions = e.HypertrophyPreferredRepRange!.Min, PreferredMaxRepetitions = e.HypertrophyPreferredRepRange.Max,
         AllowedMinRepetitions = e.HypertrophyAllowedRepRange!.Min, AllowedMaxRepetitions = e.HypertrophyAllowedRepRange.Max
     };

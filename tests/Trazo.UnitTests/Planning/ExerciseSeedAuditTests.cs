@@ -86,6 +86,30 @@ public sealed class ExerciseSeedAuditTests
     }
 
     [Fact]
+    public void TheDocumentedFunctionsAreTheOnesOfTheSeed()
+    {
+        var document = File.ReadAllLines(Path.GetFullPath(Path.Combine(SeedsDirectory, "..", "..", "..", "docs", "exercise-muscle-contributions.md")));
+        // The table of functions is the only one with three columns whose first cell is an exercise id.
+        var rows = document.Where(line => line.StartsWith("| ", StringComparison.Ordinal))
+            .Select(line => line.Split('|', StringSplitOptions.TrimEntries))
+            .Where(cells => cells.Length == 5).ToDictionary(cells => cells[1]);
+
+        Assert.All(Entries(), x =>
+        {
+            var id = x.GetProperty("id").GetString()!;
+            var functions = x.GetProperty("muscleFunctions").EnumerateObject().ToList();
+            string With(string role)
+            {
+                var names = functions.Where(f => f.Value.GetString() == role).Select(f => f.Name).Order(StringComparer.Ordinal).ToList();
+                return names.Count == 0 ? "—" : string.Join(", ", names);
+            }
+            if (functions.Count == 0) { Assert.False(rows.ContainsKey(id), $"{id} states no function"); return; }
+            Assert.True(rows.TryGetValue(id, out var cells), $"{id} is not documented");
+            Assert.Equal((id, With("Direct"), With("Partial")), (id, cells![2], cells[3]));
+        });
+    }
+
+    [Fact]
     public void NoSeedExerciseRequiresAWeightBelt()
     {
         var offenders = Entries().Where(x => Names(x, "requiredEquipment").Contains("weight-belt")).Select(x => x.GetProperty("id").GetString()).ToList();

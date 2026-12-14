@@ -58,7 +58,8 @@ public sealed class ExerciseCatalogArtifactExporter(
         IReadOnlyDictionary<string, decimal> MuscleContributions,
         TrainingRepetitionRange? HypertrophyPreferredRepRange,
         TrainingRepetitionRange? HypertrophyAllowedRepRange,
-        string LiftSpecificity);
+        string LiftSpecificity,
+        IReadOnlyDictionary<string, string> MuscleFunctions);
 
     private sealed record Artifact(
         int SchemaVersion,
@@ -110,7 +111,8 @@ public sealed class ExerciseCatalogArtifactExporter(
                     ? null : new TrainingRepetitionRange(x.PreferredMinRepetitions.Value, x.PreferredMaxRepetitions.Value),
                 x.AllowedMinRepetitions == null || x.AllowedMaxRepetitions == null
                     ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value),
-                x.LiftSpecificity))
+                x.LiftSpecificity,
+                x.MuscleFunctions))
             .ToListAsync(cancellationToken);
 
         var artifact = new Artifact(

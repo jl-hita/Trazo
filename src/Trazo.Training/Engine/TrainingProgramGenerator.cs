@@ -26,7 +26,7 @@ public static class TrainingProgramGenerator
     private const int TransitionSecondsPerExercise = 45;
     private const int WarmupAndTransitionsMinutes = 5;
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
-    public const string EngineVersion = "0.35.0";
+    public const string EngineVersion = "0.36.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -399,7 +399,10 @@ public static class TrainingProgramGenerator
         {
             QualityReport = qualityReport with
             {
-                Warnings = qualityReport.Warnings.Concat(selectionWarnings).Concat(unit.Warnings(allocation.Warnings, request.DurationWeeks)).Concat(deloadWarnings).Distinct(StringComparer.Ordinal).ToArray()
+                Warnings = qualityReport.Warnings.Concat(selectionWarnings).Concat(unit.Warnings(allocation.Warnings, request.DurationWeeks)).Concat(deloadWarnings).Distinct(StringComparer.Ordinal).ToArray(),
+                // Reported next to the set counts, never added to them: a function is covered or it is not.
+                FunctionCoverage = (unit.IsSequence ? allocation.Sessions : plan.Sessions).GroupBy(s => s.WeekNumber).OrderBy(g => g.Key)
+                    .Select(g => new TrainingWeeklyFunctionCoverage(g.Key, TrainingMuscleFunctions.Cover(g, catalog))).ToArray()
             }
         };
         var validationErrors = TrainingPrescriptionValidator.Validate(plan);
@@ -1631,7 +1634,9 @@ public sealed record TrainingExerciseCandidate(
     // Only when the catalog states it; otherwise StrengthAptitudes decides.
     StrengthAptitude? StrengthAptitude = null,
     // Whether this is the lift people mean by its family, or a variation of it (catalog metadata). Null: neither.
-    LiftSpecificity? LiftSpecificity = null);
+    LiftSpecificity? LiftSpecificity = null,
+    // The functions of its muscles the exercise serves (see TrainingMuscleFunction). Null: none stated.
+    IReadOnlyDictionary<TrainingMuscleFunction, TrainingFunctionRole>? Functions = null);
 
 /// <summary>A part of a muscle group that an exercise trains and that the plan reserves direct work for.</summary>
 public enum TrainingExerciseEmphasis

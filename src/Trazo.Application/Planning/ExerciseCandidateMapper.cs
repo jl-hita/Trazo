@@ -61,7 +61,8 @@ public static class ExerciseCandidateMapper
                 IsUnilateral: item.IsUnilateral,
                 HypertrophyPreferredRepRange: Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions),
                 HypertrophyAllowedRepRange: Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions),
-                LiftSpecificity: Enum.TryParse<LiftSpecificity>(item.LiftSpecificity, out var specificity) ? specificity : null));
+                LiftSpecificity: Enum.TryParse<LiftSpecificity>(item.LiftSpecificity, out var specificity) ? specificity : null,
+                Functions: TrainingMuscleFunctions.Parse(item.MuscleFunctions)));
         }
         return new CandidateMappingResult(candidates, skipped);
     }

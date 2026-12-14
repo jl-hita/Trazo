@@ -43,6 +43,11 @@ public sealed class ExerciseCatalogItem
     /// has graded: the engine then counts 1 for primary and half for the effective secondary muscles.
     /// </summary>
     public Dictionary<string, decimal> MuscleContributions { get; set; } = [];
+    /// <summary>
+    /// The functions of its muscles the exercise serves ("LateralDeltoid": "Direct"; names of <c>TrainingMuscleFunction</c> and
+    /// <c>TrainingFunctionRole</c>). Used to judge coverage; it never adds sets. Empty when nobody has stated any.
+    /// </summary>
+    public Dictionary<string, string> MuscleFunctions { get; set; } = [];
     /// <summary>Where hypertrophy prescriptions start (a programming preference, not a demonstrated optimum). Null when not stated.</summary>
     public int? PreferredMinRepetitions { get; set; }
     public int? PreferredMaxRepetitions { get; set; }

@@ -41,6 +41,7 @@ public sealed class ExerciseSeedEntry
     public string[]? AllowedTechniques { get; init; }
     public bool MetadataReviewed { get; init; }
     public Dictionary<string, decimal>? MuscleContributions { get; init; }
+    public Dictionary<string, string>? MuscleFunctions { get; init; }
     public TrainingRepetitionRange? HypertrophyPreferredRepRange { get; init; }
     public TrainingRepetitionRange? HypertrophyAllowedRepRange { get; init; }
 
@@ -49,7 +50,7 @@ public sealed class ExerciseSeedEntry
         Id, NameEs, NameEn, DescriptionEs, InstructionsEs, TipsEs, ForceType, Mechanic, Difficulty, Equipment, BodyPart, Met,
         IsUnilateral, IsBodyweight, MovementPattern, PrimaryMuscles, SecondaryMuscles, MinimumExperience, SuitableGoals,
         RequiredEquipment, SelectionPriority, EffectiveSecondaryMuscles, Emphasis, LimitationAreas, MetadataReviewed, AllowedTechniques,
-        MuscleContributions, HypertrophyPreferredRepRange, HypertrophyAllowedRepRange, LoadMode, LiftSpecificity);
+        MuscleContributions, HypertrophyPreferredRepRange, HypertrophyAllowedRepRange, LoadMode, LiftSpecificity, MuscleFunctions);
 }
 
 /// <summary>The versioned exercise library shipped with the application: the exercises and their translations.</summary>
@@ -114,6 +115,7 @@ public sealed record ExerciseSeed(
                 problems.Add($"{entry.Id}: the seed states muscleContributions and both hypertrophy repetition ranges.");
             else if (!entry.PrimaryMuscles.Concat(entry.SecondaryMuscles).All(entry.MuscleContributions.ContainsKey))
                 problems.Add($"{entry.Id}: every listed muscle has a contribution, even if zero.");
+            if (entry.MuscleFunctions is null) problems.Add($"{entry.Id}: the seed states muscleFunctions, even when empty.");
             var validation = ExerciseMetadataValidator.Validate(entry.Metadata());
             if (!validation.IsValid) problems.Add($"{entry.Id}: {validation.Describe()}");
         }

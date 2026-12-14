@@ -91,12 +91,17 @@ public sealed class ExerciseCatalogSeeder(
         row.EffectiveSecondaryMuscles.SequenceEqual(m.EffectiveSecondaryMuscles ?? []) && row.Emphasis.SequenceEqual(m.Emphasis ?? []) &&
         row.LimitationAreas.SequenceEqual(m.LimitationAreas ?? []) && row.MetadataReviewed == m.MetadataReviewed &&
         row.AllowedTechniques.SequenceEqual(m.AllowedTechniques ?? []) && SameContributions(row.MuscleContributions, m.MuscleContributions) &&
+        SameFunctions(row.MuscleFunctions, m.MuscleFunctions) &&
         row.PreferredMinRepetitions == m.HypertrophyPreferredRepRange?.Min && row.PreferredMaxRepetitions == m.HypertrophyPreferredRepRange?.Max &&
         row.AllowedMinRepetitions == m.HypertrophyAllowedRepRange?.Min && row.AllowedMaxRepetitions == m.HypertrophyAllowedRepRange?.Max;
 
     public static bool SameContributions(IReadOnlyDictionary<string, decimal> stored, IReadOnlyDictionary<string, decimal>? expected) =>
         stored.Count == (expected?.Count ?? 0) &&
         (expected ?? new Dictionary<string, decimal>()).All(pair => stored.TryGetValue(pair.Key, out var value) && value == pair.Value);
+
+    public static bool SameFunctions(IReadOnlyDictionary<string, string> stored, IReadOnlyDictionary<string, string>? expected) =>
+        stored.Count == (expected?.Count ?? 0) &&
+        (expected ?? new Dictionary<string, string>()).All(pair => stored.TryGetValue(pair.Key, out var value) && value == pair.Value);
 
     private static void Apply(ExerciseCatalogItem row, ExerciseSeedEntry entry, ExerciseMetadata m)
     {
@@ -114,6 +119,7 @@ public sealed class ExerciseCatalogSeeder(
         row.LimitationAreas = m.LimitationAreas ?? []; row.MetadataReviewed = m.MetadataReviewed;
         row.AllowedTechniques = m.AllowedTechniques ?? [];
         row.MuscleContributions = new Dictionary<string, decimal>(m.MuscleContributions ?? new Dictionary<string, decimal>());
+        row.MuscleFunctions = new Dictionary<string, string>(m.MuscleFunctions ?? new Dictionary<string, string>());
         row.PreferredMinRepetitions = m.HypertrophyPreferredRepRange?.Min; row.PreferredMaxRepetitions = m.HypertrophyPreferredRepRange?.Max;
         row.AllowedMinRepetitions = m.HypertrophyAllowedRepRange?.Min; row.AllowedMaxRepetitions = m.HypertrophyAllowedRepRange?.Max;
     }

@@ -20,6 +20,7 @@ internal static class RealCatalog
         public string[]? AllowedTechniques { get; init; }
         public string? LiftSpecificity { get; init; }
         public Dictionary<string, decimal> MuscleContributions { get; init; } = [];
+        public Dictionary<string, string> MuscleFunctions { get; init; } = [];
         public TrainingRepetitionRange? HypertrophyPreferredRepRange { get; init; }
         public TrainingRepetitionRange? HypertrophyAllowedRepRange { get; init; }
     }
@@ -40,7 +41,7 @@ internal static class RealCatalog
             PrimaryMuscles = s.PrimaryMuscles, SecondaryMuscles = s.SecondaryMuscles, RequiredEquipment = s.RequiredEquipment,
             SelectionPriority = s.SelectionPriority, IsActive = s.IsActive, SeedVersion = 1, EffectiveSecondaryMuscles = s.EffectiveSecondaryMuscles,
             Emphasis = s.Emphasis, LimitationAreas = s.LimitationAreas, MetadataReviewed = s.MetadataReviewed, IsUnilateral = s.IsUnilateral, AllowedTechniques = s.AllowedTechniques ?? [], LiftSpecificity = s.LiftSpecificity ?? "",
-            MuscleContributions = s.MuscleContributions,
+            MuscleContributions = s.MuscleContributions, MuscleFunctions = s.MuscleFunctions,
             PreferredMinRepetitions = s.HypertrophyPreferredRepRange?.Min, PreferredMaxRepetitions = s.HypertrophyPreferredRepRange?.Max,
             AllowedMinRepetitions = s.HypertrophyAllowedRepRange?.Min, AllowedMaxRepetitions = s.HypertrophyAllowedRepRange?.Max
         }).Where(i => i.IsActive).ToList();
