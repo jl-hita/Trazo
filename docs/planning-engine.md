@@ -839,6 +839,35 @@ before accepting are the ones received. They can still differ when what the pers
 is drawn at the program's lowest level and shows week 3, after the introductory weeks with fewer sets. Plans created before this keep their
 own seed.
 
+## Selection and replacements (engine 0.37.0)
+
+Selection reads the muscle functions of the catalog only where the set count of a muscle cannot tell two exercises apart. No function
+has a weekly quota and nothing adds sets for it.
+
+- **Shoulder isolations.** A shoulder isolation that is not one of the reserved lateral exposures goes first to a part the week has not
+  trained: lateral, then rear, then front (the front counts the partial work of the presses). The slot of an emphasized muscle is not
+  reordered. A face pull (upper back and shoulders) is outside this rule.
+- **Hinge in hypertrophy.** The first hinge of a week takes one that trains the hamstrings directly (Romanian deadlift, good morning)
+  over one that also extends the knee. It does not apply to a declared lift, to a plan whose previous block used another hinge (so its
+  loads go on progressing), to hinges far down the usual order, or when it would cost the quadriceps three or more weekly sets.
+- **Hip thrust and bridge.** With glutes emphasized they may enter as an accessory in the slot of the emphasis, next to the hinge and
+  never in its place. They are not mandatory and no other plan takes them there.
+- **Equipment among equals.** Machines, cables and dumbbells tie on an isolation exercise; equipment few gyms have (plate-loaded
+  lateral raise, GHD) loses ties. It is never ruled out.
+- **Strength.** Selection of the lifts is unchanged.
+
+A replacement is ordered by muscle overlap, then usual exercises, then the fewest direct functions lost, then (on an isolation exercise) those that take as much load, then the work kept. Each one
+carries how it compares:
+
+| `similarity` | Meaning |
+|---|---|
+| `same` | Same pattern, primary muscles, counted sets and functions, and it can be loaded as far. The loads still do not carry over. |
+| `similar` | An acceptable alternative: no primary muscle and no direct function is lost, but something differs. |
+| `different` | A primary muscle or a direct function is lost (`lostMuscles`, `lostFunctions`): the stimulus changes. |
+
+`lessLoadable` says it takes clearly less load. `similarity` is `null` when the replaced exercise is no longer in the catalog. It
+compares what the catalog states; it says nothing about range of motion or resistance profile, which the catalog does not describe.
+
 ## Load continuity when an exercise is swapped
 
 TRAZO does not convert a load between two different exercises: a fixed ratio (dumbbell press = x% of barbell press) would be an arbitrary

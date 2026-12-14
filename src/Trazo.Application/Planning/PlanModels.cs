@@ -189,7 +189,10 @@ public sealed record LogResult(SessionView Session, AdaptationReport Adaptation,
 
 public sealed record AlternativeView(
     string ExerciseId, string Name, string MovementPattern, IReadOnlyList<string> PrimaryMuscles,
-    IReadOnlyList<string> RequiredEquipment, string MatchLevel);
+    IReadOnlyList<string> RequiredEquipment, string MatchLevel,
+    // How it compares with the replaced exercise: "same", "similar" or "different" (see TrainingExerciseAlternativeFinder).
+    string? Similarity = null, IReadOnlyList<string>? LostMuscles = null, IReadOnlyList<string>? LostFunctions = null,
+    bool LessLoadable = false);
 
 public sealed record AlternativesResult(string ExerciseId, IReadOnlyList<AlternativeView> Alternatives, string? Message);
 

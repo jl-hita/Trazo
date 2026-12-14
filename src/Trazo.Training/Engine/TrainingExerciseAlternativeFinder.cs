@@ -85,9 +85,19 @@ public static class TrainingExerciseAlternativeFinder
         // Keeping more of the work never lifts a niche exercise (a deficit deadlift) over the usual ones.
         var usual = matches.Max(item => item.Candidate.SelectionPriority) - PoolPriorityWindow;
 
+        // The direct functions of the current exercise the alternative does not serve directly (a rear fly for a lateral raise).
+        static TrainingMuscleFunction[] DirectOf(TrainingExerciseCandidate exercise) =>
+            exercise.Functions?.Where(f => f.Value == TrainingFunctionRole.Direct).Select(f => f.Key).Order().ToArray() ?? [];
+        var currentDirect = current is null ? [] : DirectOf(current);
+        int LostFunctions(TrainingExerciseCandidate candidate) => currentDirect.Except(DirectOf(candidate)).Count();
+
         var ranked = matches
             .OrderByDescending(item => Overlap(item.Candidate))
             .ThenByDescending(item => item.Candidate.SelectionPriority >= usual)
+            .ThenBy(item => LostFunctions(item.Candidate))
+            // On an isolation exercise, one that cannot be loaded (a ball leg curl) goes after those that can.
+            .ThenBy(item => current?.MovementPattern == TrainingMovementPattern.Accessory
+                && Loadability(item.Candidate) < Loadability(current))
             .ThenByDescending(item => Kept(item.Candidate))
             .ThenByDescending(item => item.Candidate.SelectionPriority)
             .ThenBy(item => item.Candidate.ExerciseId, StringComparer.Ordinal)
@@ -107,7 +117,51 @@ public static class TrainingExerciseAlternativeFinder
             item.Candidate.SecondaryMuscleGroups.Select(muscle => muscle.ToString()).ToArray(),
             item.Candidate.RequiredEquipment.ToArray(),
             item.Level,
-            poolIds.Contains(item.Candidate.ExerciseId))).ToArray(), null);
+            poolIds.Contains(item.Candidate.ExerciseId))
+        {
+            Similarity = current is null ? null : Compare(current, item.Candidate, primary),
+            LostMuscles = primary.Except(item.Candidate.PrimaryMuscleGroups).Select(muscle => muscle.ToString()).ToArray(),
+            LostFunctions = currentDirect.Except(DirectOf(item.Candidate)).Select(function => function.ToString()).ToArray(),
+            LessLoadable = current is not null && Loadability(item.Candidate) < Loadability(current)
+        }).ToArray(), null);
+    }
+
+    // On an isolation exercise a machine, a cable and a dumbbell all take the load it needs, and one done with the body alone (a
+    // ball leg curl) takes less than any of them; on a compound lift a barbell or a machine takes clearly more than a dumbbell.
+    private static TrainingLoadTier Loadability(TrainingExerciseCandidate exercise)
+    {
+        var tier = TrainingExerciseSelection.LoadTier(exercise);
+        if (exercise.MovementPattern != TrainingMovementPattern.Accessory) return tier;
+        var most = TrainingExerciseSelection.TakesNoExternalLoad(exercise)
+            ? TrainingLoadTier.Limited : TrainingLoadTier.Loadable;
+        return tier < most ? tier : most;
+    }
+
+    /// <summary>
+    /// How the replacement compares with what it replaces (docs/planning-engine.md). <see cref="TrainingAlternativeSimilarity.Same"/>
+    /// only when everything the catalog can compare is equal: pattern, primary muscles, the sets each muscle is counted, the
+    /// functions served and how far it can be loaded. It never means the loads carry over. Losing a primary muscle or a direct
+    /// function changes the stimulus; anything in between is an acceptable alternative.
+    /// </summary>
+    private static string Compare(
+        TrainingExerciseCandidate current, TrainingExerciseCandidate candidate, IReadOnlyList<TrainingMuscleGroup> primary)
+    {
+        static IEnumerable<(TrainingMuscleFunction, TrainingFunctionRole)> Functions(TrainingExerciseCandidate exercise) =>
+            (exercise.Functions ?? new Dictionary<TrainingMuscleFunction, TrainingFunctionRole>())
+            .Select(f => (f.Key, f.Value)).OrderBy(f => f.Key);
+        static IEnumerable<(TrainingMuscleGroup, decimal)> Work(TrainingExerciseCandidate exercise) =>
+            exercise.Contributions().Where(part => part.Value > 0m).Select(part => (part.Key, part.Value)).OrderBy(part => part.Key);
+
+        var losesMuscle = primary.Except(candidate.PrimaryMuscleGroups).Any();
+        var losesFunction = Functions(current).Any(f => f.Item2 == TrainingFunctionRole.Direct && !Functions(candidate).Contains(f));
+        if (losesMuscle || losesFunction) return TrainingAlternativeSimilarity.Different;
+        return current.MovementPattern == candidate.MovementPattern
+            && current.PrimaryMuscleGroups.Order().SequenceEqual(candidate.PrimaryMuscleGroups.Order())
+            && Work(current).SequenceEqual(Work(candidate))
+            && Functions(current).SequenceEqual(Functions(candidate))
+            && Loadability(candidate) >= Loadability(current)
+                ? TrainingAlternativeSimilarity.Same
+                : TrainingAlternativeSimilarity.Similar;
     }
 }
 
@@ -120,7 +174,24 @@ public sealed record TrainingExerciseAlternative(
     IReadOnlyList<string> SecondaryMuscleGroups,
     IReadOnlyList<string> RequiredEquipment,
     string MatchLevel,
-    bool InRotationPool);
+    bool InRotationPool)
+{
+    /// <summary>One of <see cref="TrainingAlternativeSimilarity"/>; null when the replaced exercise is no longer in the catalog.</summary>
+    public string? Similarity { get; init; }
+    /// <summary>Primary muscles of the replaced exercise that this one does not have as primary.</summary>
+    public IReadOnlyList<string> LostMuscles { get; init; } = [];
+    /// <summary>Functions the replaced exercise serves directly that this one does not.</summary>
+    public IReadOnlyList<string> LostFunctions { get; init; } = [];
+    /// <summary>It can take clearly less load than the replaced exercise (a bodyweight squat for a barbell squat).</summary>
+    public bool LessLoadable { get; init; }
+}
+
+public static class TrainingAlternativeSimilarity
+{
+    public const string Same = "same";
+    public const string Similar = "similar";
+    public const string Different = "different";
+}
 
 public sealed record TrainingAlternativeResult(
     IReadOnlyList<TrainingExerciseAlternative> Alternatives, string? Message);
