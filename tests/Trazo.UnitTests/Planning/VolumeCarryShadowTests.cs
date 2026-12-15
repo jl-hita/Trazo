@@ -24,7 +24,7 @@ public sealed class VolumeCarryShadowTests : PlansApiBase
         var carry = VolumeCarryShadow.Compute(1, [new(new Dictionary<string, decimal> { ["Chest"] = 1m, ["Triceps"] = 0.5m }, 1)], []);
 
         Assert.Equal([("Chest", 1m, 1m), ("Triceps", 0.5m, 0.5m)], carry.Muscles.Select(m => (m.Muscle, m.NetSets, m.ProposedSets)));
-        Assert.Equal("carry-shadow-2", carry.PolicyVersion);
+        Assert.Equal("carry-shadow-3", carry.PolicyVersion);
     }
 
     [Fact]
