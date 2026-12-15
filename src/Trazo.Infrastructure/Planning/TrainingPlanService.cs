@@ -3400,9 +3400,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
         // The longitudinal layer has just refreshed these rows for this block: the ones it built are tracked and not saved yet.
         await db.MuscleWeekObservations.Where(o => o.PlanId == plan.Id && o.MesocycleSequence == from.Sequence).LoadAsync(ct);
-        var results = db.MuscleWeekObservations.Local.Where(o => o.PlanId == plan.Id && o.MesocycleSequence == from.Sequence)
-            .Select(o => new BlockMuscleResult(o.Muscle,
-                o.PerformanceChangePercent < LongitudinalPolicy.DecliningPercent ? 1 : 0, o.PainSessions)).ToList();
+        var results = VolumeCarryShadow.ResultsOf(
+            db.MuscleWeekObservations.Local.Where(o => o.PlanId == plan.Id && o.MesocycleSequence == from.Sequence));
         return VolumeCarryShadow.Compute(from.Sequence, changes, results);
     }
 

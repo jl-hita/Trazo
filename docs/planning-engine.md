@@ -565,6 +565,11 @@ schema 2) what the last training block would hand on: per muscle, the net sets t
 most two, zero when performance fell in two or more weeks or pain was recorded. **Nothing reads it to build a plan.** It travels with
 the engine data export.
 
+From `carry-shadow-3` a fall is counted as the longitudinal layer counts it (`BlockAssessor.IsDeclining`: a change of -3 % is a fall) and only in valid, non-deload
+periods (`BlockAssessor.ValidPeriods`); pain is still counted in every period. `carry-shadow-2` used '< -3' and counted every period, so its
+`decliningPeriods` differ from the new ones exactly at -3.00 % and where partial or excluded weeks fell. Each stored trace names its own
+`policyVersion` and is not recomputed. Only this stored figure changed: no decision of the plan reads it.
+
 ## Exercise roles (engine 0.32.0)
 
 Every exercise of a generated session stores its `role`: `PrimaryLift` (the lift a strength session is built around, at most one),
@@ -1197,7 +1202,7 @@ how sets are counted, about the repetition ranges of hypertrophy and about the b
 
 Decisions that are product heuristics, not findings: the 20-set weekly and 12-set session ceilings, the muscle targets, both
 proportions, the 50 % share of tired work that marks a session as not recovered (`SessionRecovery`), the corroboration rule
-and every load cap. The volume carried between blocks stays in shadow (`carry-shadow-2`, now in effective sets).
+and every load cap. The volume carried between blocks stays in shadow (`carry-shadow-3`; `carry-shadow-2` was the one in effective sets).
 
 API: `muscleContributions`, `hypertrophyPreferredRepRange` and `hypertrophyAllowedRepRange` in the exercise detail and in the
 admin editor (an editor that omits them keeps the stored ones); `directSetsByWeek` in the progress view; `directSets` and

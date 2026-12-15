@@ -1,3 +1,5 @@
+using Trazo.Domain.Planning;
+
 namespace Trazo.Application.Planning.Longitudinal;
 
 /// <summary>
@@ -24,8 +26,22 @@ public sealed record ShadowCarry(string PolicyVersion, int FromSequence, IReadOn
 public static class VolumeCarryShadow
 {
     // 2: effective sets (a set counts by the exercise's coefficient), where 1 counted a whole set for the primary muscles only.
-    public const string Version = "carry-shadow-2";
+    // 3: a fall is read like the longitudinal layer reads it (BlockAssessor.IsDeclining: -3 % counts) and only in valid, non-deload
+    //    periods; 2 used "< -3" and counted every period. Blocks stored with 2 keep that meaning in their own policyVersion.
+    public const string Version = "carry-shadow-3";
     public const int MaximumCarriedSets = 2;
+
+    /// <summary>
+    /// What a block showed about each muscle, from its stored weekly observations: falls are counted as the longitudinal layer counts
+    /// them (same limit, same valid periods); pain is counted in every period, because it holds a carry back whatever the quality.
+    /// </summary>
+    public static IReadOnlyList<BlockMuscleResult> ResultsOf(IEnumerable<MuscleWeekObservation> observations)
+    {
+        ArgumentNullException.ThrowIfNull(observations);
+        var all = observations.ToList();
+        var valid = BlockAssessor.ValidPeriods(all).ToHashSet();
+        return all.Select(o => new BlockMuscleResult(o.Muscle, valid.Contains(o) && BlockAssessor.IsDeclining(o) ? 1 : 0, o.PainSessions)).ToList();
+    }
 
     public static ShadowCarry Compute(
         int fromSequence, IReadOnlyList<BlockSetChange> changes, IReadOnlyList<BlockMuscleResult> results)

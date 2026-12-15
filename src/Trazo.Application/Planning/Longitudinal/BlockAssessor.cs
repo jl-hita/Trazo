@@ -20,7 +20,7 @@ public static class BlockAssessor
     public static BlockSummary Summarize(BlockEvidence block)
     {
         var periods = block.Periods.Where(p => !p.IsDeload).OrderBy(p => p.Period).ToList();
-        var valid = periods.Where(p => p.Quality == "valid").ToList();
+        var valid = ValidPeriods(periods);
         var counted = periods.Where(p => p.Quality is "valid" or "partial").ToList();
         var unfavorable = valid.Count(IsUnfavorable);
         var verdict = BlockVerdict.Insufficient;
@@ -59,6 +59,10 @@ public static class BlockAssessor
             ? tired ? ResponseState.ProgressingWithFatigue : ResponseState.ProgressingWellTolerated
             : tired ? ResponseState.StalledWithFatigue : ResponseState.StalledWellTolerated;
     }
+
+    /// <summary>The periods a reading may rest on: valid ones, never a deload. The shadow carry reads the same population.</summary>
+    public static List<MuscleWeekObservation> ValidPeriods(IEnumerable<MuscleWeekObservation> periods) =>
+        periods.Where(p => !p.IsDeload && p.Quality == "valid").ToList();
 
     public static bool IsDeclining(MuscleWeekObservation p) => p.PerformanceChangePercent is { } c && c <= LongitudinalPolicy.DecliningPercent;
 
