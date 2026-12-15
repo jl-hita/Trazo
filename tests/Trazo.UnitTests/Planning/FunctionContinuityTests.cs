@@ -1,3 +1,4 @@
+using Trazo.Training;
 using Xunit;
 
 namespace Trazo.UnitTests.Planning;
@@ -74,4 +75,58 @@ public sealed class FunctionContinuityTests
 
     [Fact]
     public void Sufficiency_is_never_decided() => Assert.Equal("not determined", FunctionChange.Sufficiency);
+
+    private static FunctionCell Cell(TrainingMuscleFunction f, int d0, int p0, int d1, int p1, string key = "x") => new(key, f, d0, p0, d1, p1);
+    private const TrainingMuscleFunction Rear = TrainingMuscleFunction.PosteriorDeltoid;
+
+    [Fact]
+    public void F_a_direct_loss_with_the_partial_work_identical_in_the_rear_shoulder_is_admitted()
+    {
+        var cell = Cell(Rear, 2, 6, 0, 6);
+        Assert.True(FunctionContinuityRule.IsAdmittedDirectLoss(cell));
+        Assert.Empty(FunctionContinuityRule.Violations([cell]));
+    }
+
+    [Theory]
+    [InlineData(2, 6, 0, 4)] // the partial work drops as well
+    [InlineData(2, 6, 0, 8)] // the partial work changes: not "unchanged", so not covered either
+    public void G_a_direct_loss_with_a_change_in_the_partial_work_is_not_covered_by_the_exception(int d0, int p0, int d1, int p1)
+    {
+        var cell = Cell(Rear, d0, p0, d1, p1);
+        Assert.False(FunctionContinuityRule.IsAdmittedDirectLoss(cell));
+        Assert.Single(FunctionContinuityRule.Violations([cell]));
+    }
+
+    [Theory]
+    [InlineData(TrainingMuscleFunction.LateralDeltoid)]
+    [InlineData(TrainingMuscleFunction.AnteriorDeltoid)]
+    [InlineData(TrainingMuscleFunction.HipAbduction)]
+    [InlineData(TrainingMuscleFunction.KneeFlexion)]
+    public void H_a_direct_loss_in_another_function_is_not_covered_even_with_the_partial_work_unchanged(TrainingMuscleFunction function)
+    {
+        var cell = Cell(function, 2, 6, 0, 6);
+        Assert.False(FunctionContinuityRule.IsAdmittedDirectLoss(cell));
+        Assert.Single(FunctionContinuityRule.Violations([cell]));
+    }
+
+    [Fact]
+    public void I_losing_every_direct_and_partial_contribution_is_still_a_violation_in_any_function()
+    {
+        Assert.Single(FunctionContinuityRule.Violations([Cell(Rear, 2, 0, 0, 0)]));
+        Assert.Single(FunctionContinuityRule.Violations([Cell(TrainingMuscleFunction.LateralDeltoid, 0, 4, 0, 0)]));
+        // It is reported once, as a lost contribution, not also as an unadmitted direct loss.
+        Assert.Single(FunctionContinuityRule.Violations([Cell(Rear, 2, 6, 0, 0)]));
+    }
+
+    [Fact]
+    public void J_the_ceiling_of_eight_is_a_maximum_not_a_number_of_cases_to_reach()
+    {
+        Assert.Equal(8, FunctionContinuityRule.MaxDirectLosses);
+        Assert.Empty(FunctionContinuityRule.Violations([]));
+        Assert.Empty(FunctionContinuityRule.Violations(Enumerable.Range(0, 3).Select(i => Cell(Rear, 2, 6, 0, 6, $"p{i}")).ToList()));
+        Assert.Empty(FunctionContinuityRule.Violations(Enumerable.Range(0, 8).Select(i => Cell(Rear, 2, 6, 0, 6, $"p{i}")).ToList()));
+        var nine = Enumerable.Range(0, 9).Select(i => Cell(Rear, 2, 6, 0, 6, $"p{i}")).ToList();
+        Assert.All(nine, c => Assert.True(FunctionContinuityRule.IsAdmittedDirectLoss(c)));
+        Assert.Single(FunctionContinuityRule.Violations(nine));
+    }
 }

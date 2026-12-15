@@ -47,6 +47,7 @@ public sealed class BlockVarietyTests(ITestOutputHelper output)
         var pairs = Pairs().ToList();
         Assert.True(pairs.Count > 100, $"{pairs.Count} pairs");
         int kept = 0, mainLifts = 0, renewed = 0, accessories = 0, volumeDrift = 0, volumeCells = 0, directLost = 0, directLostPartialUnchanged = 0, contributionLost = 0, functionCells = 0;
+        var cells = new List<FunctionCell>();
         var byGoal = new Dictionary<string, (int Kept, int Total)>();
         foreach (var pair in pairs)
         {
@@ -78,7 +79,9 @@ public sealed class BlockVarietyTests(ITestOutputHelper output)
             {
                 functionCells++;
                 var after = coverageTwo.Single(x => x.Function == before.Function);
-                var change = FunctionChange.Between(before.DirectSets, before.PartialSets, after.DirectSets, after.PartialSets);
+                var cell = new FunctionCell(pair.Key, before.Function, before.DirectSets, before.PartialSets, after.DirectSets, after.PartialSets);
+                cells.Add(cell);
+                var change = cell.Change;
                 if (change.Direct == DirectWork.Lost)
                 {
                     directLost++;
@@ -101,7 +104,12 @@ public sealed class BlockVarietyTests(ITestOutputHelper output)
         // no function loses everything the model records for it, and the loss of direct work stays at the measured ceiling (8 pairs of 108; in all of them the
         // partial work is unchanged, which is printed). Whether the partial work is enough is not decided anywhere.
         Assert.True(contributionLost == 0, $"functions that lost every recorded contribution: {contributionLost}");
-        Assert.True(directLost <= 8, $"direct work lost between blocks: {directLost}");
+        Assert.True(directLost <= FunctionContinuityRule.MaxDirectLosses, $"direct work lost between blocks: {directLost}");
+        // Every direct loss must be the reviewed one: rear of the shoulder with the partial work unchanged. The ceiling alone would let a
+        // different regression (a lower partial work, another function) use the room left by the eight.
+        Assert.True(directLost == cells.Count(FunctionContinuityRule.IsAdmittedDirectLoss), $"direct losses outside the reviewed exception: {directLost - cells.Count(FunctionContinuityRule.IsAdmittedDirectLoss)}");
+        Assert.Equal(directLost, directLostPartialUnchanged);
+        Assert.Empty(FunctionContinuityRule.Violations(cells));
         Assert.True(volumeDrift == 0, $"weekly volume per muscle moved by more than 3 sets in {volumeDrift}/{volumeCells} cells");
         Assert.True(kept >= 0.9 * mainLifts, $"main lifts kept {kept}/{mainLifts}");
     }
