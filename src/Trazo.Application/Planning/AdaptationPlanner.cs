@@ -97,14 +97,15 @@ public static class AdaptationPlanner
         var notes = new List<string>();
         var recent = input.RecentlyApplied.ToList();
 
-        // Session-level reading (recovery, effort, completion, pain).
-        var sessionDecision = TrainingAdaptationPolicy.Evaluate(input.SessionHistory.TakeLast(5).Select(ToFeedback).ToArray());
+        // Session-level reading (recovery, effort, completion, pain). A session left out for the agenda and one from before a long
+        // break say nothing about how the person is coping now (SessionEvidence).
+        var sessionDecision = TrainingAdaptationPolicy.Evaluate(SessionEvidence.Readable(input.SessionHistory).TakeLast(5).Select(ToFeedback).ToArray());
 
         // Exercise-level volume reading, only for the exercises of the session just logged.
         var volume = TrainingExerciseVolumeAdapter.Evaluate(
                 input.ExerciseHistory.Where(e => input.ExercisesInLoggedSession.Contains(e.ExerciseId, StringComparer.Ordinal))
                     .GroupBy(e => e.ExerciseId, StringComparer.Ordinal)
-                    .SelectMany(group => VolumeExposures(group.OrderBy(e => e.At).ToArray()))
+                    .SelectMany(group => VolumeExposures(SessionEvidence.Practised(group.OrderBy(e => e.At).ToArray())))
                     .OrderBy(e => e.ExerciseId, StringComparer.Ordinal)
                     .ToArray())
             .ToDictionary(r => r.ExerciseId, StringComparer.Ordinal);
@@ -233,7 +234,7 @@ public static class AdaptationPlanner
         var pauses = new List<TrainingAutoAdaptationRecord>();
         for (var i = 0; i < history.Count; i++)
         {
-            var action = TrainingAdaptationPolicy.Evaluate(history.Take(i + 1).TakeLast(5).Select(ToFeedback).ToArray()).Action;
+            var action = TrainingAdaptationPolicy.Evaluate(SessionEvidence.Readable(history.Take(i + 1).ToList()).TakeLast(5).Select(ToFeedback).ToArray()).Action;
             var kind = action switch
             {
                 TrainingAdaptationAction.HoldProgressionAndReview => TrainingAutoAdaptationKind.HoldProgression,
@@ -264,8 +265,9 @@ public static class AdaptationPlanner
 
     private static ExerciseAdvice AdviseExercise(IReadOnlyList<ExerciseExposureRecord> history, bool holdActive, bool painPending)
     {
-        // Exposures from before a long break are not evidence of what the user can do now.
-        history = StaleHistory.SinceLastBreak(history, e => e.At);
+        // Exposures from before a long break are not evidence of what the user can do now, and a session that was left out is no exposure:
+        // it neither confirms nor interrupts the run of sessions the progression waits for.
+        history = SessionEvidence.Practised(history);
         var latest = history[^1];
         var lastLoad = WorkingLoad(latest);
         // The only source of a step: loads known to be available. Without them there is no number to go to.
@@ -455,5 +457,6 @@ public static class AdaptationPlanner
         Recovery: Enum.TryParse<TrainingRecoveryRating>(s.Recovery, true, out var recovery) ? recovery : TrainingRecoveryRating.Unknown,
         PainSignal: s.Pain ? TrainingPainSignal.NewOrWorsening : TrainingPainSignal.None,
         SessionRpe: s.Rpe,
-        SetCompletionRatio: s.CompletionRatio);
+        // Sets left undone for a reason of the agenda (time, equipment, motivation) are no sign of stress.
+        SetCompletionRatio: SessionEvidence.ShortfallSaysNothing(s.Reason) ? null : s.CompletionRatio);
 }

@@ -73,6 +73,11 @@ it replaces. New plans and new blocks only; stored sessions are not rewritten. T
 goes first: a face pull no longer takes the shoulder slot of a pushing day from a lateral raise (and appears twice in the week). 
 Also: a hip thrust or bridge and a deadlift are `different` from each other in a replacement list, and each comes after its own kind.
 
+`0.42.0`: what the adaptation reads as evidence (`planning-engine.md`). Behaviour change (`minor`): a session left out for a reason of the
+agenda, sets left undone for the agenda and sessions from before a break of six weeks no longer count as stress or as an exposure;
+a deload is not lightened a second time by a reserve increase; the longitudinal performance indicator reads the reserve when it is
+written down and a fall counts from one repetition (`longitudinal-3.1`). Only the adaptation changes: no plan is generated differently.
+
 `0.41.0`: nothing to pull with (`planning-engine.md`). Behaviour change (`minor`): such a plan is full body on at most three
 days, instead of pushing on every upper day. Plans with something to pull with are unchanged. New plans and new blocks only.
 

@@ -2264,6 +2264,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// pending sessions after the furthest resolved <c>SequenceIndex</c>, so completed or skipped work is never rewritten.
     /// Cooldowns are anchored to the evidence instant rather than request time, making retries and delayed registration safe.
     /// </summary>
+    /// <summary>The sessions an extra repetition in reserve reaches: the next ones, leaving out a deload, which already asks for a far larger reserve.</summary>
+    internal static IReadOnlyList<PlannedSession> ReserveWindow(IEnumerable<PlannedSession> upcoming, Func<PlannedSession, bool> isLight, int count) =>
+        upcoming.Where(s => !isLight(s)).Take(count).ToList();
+
     private async Task<AdaptationReport> AdaptAsync(
         TrainingPlan plan, PlannedSession logged, WorkoutLog workout, IReadOnlyList<TrainingExercisePrescription> prescribed,
         DateTimeOffset now, CancellationToken ct)
@@ -2345,7 +2349,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             if (action.Kind == TrainingAutoAdaptationKind.Deload)
                 window = window.Where(s => !(mesocycles.TryGetValue(s.MesocycleId, out var planned) && planned.IsDeload));
             else if (action.Kind == TrainingAutoAdaptationKind.RaiseReserve)
-                window = upcoming.Take(MaximumFutureSessionsToAdapt);
+                // A deload already asks for a reserve far above any block's: it is not made lighter a second time.
+                window = ReserveWindow(upcoming, IsLightSession, MaximumFutureSessionsToAdapt);
             else if (action.Kind == TrainingAutoAdaptationKind.HoldProgression)
                 window = []; // nothing to rewrite: the pause is read from its record
             foreach (var future in window)
