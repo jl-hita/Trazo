@@ -46,7 +46,7 @@ public sealed class BlockVarietyTests(ITestOutputHelper output)
     {
         var pairs = Pairs().ToList();
         Assert.True(pairs.Count > 100, $"{pairs.Count} pairs");
-        int kept = 0, mainLifts = 0, renewed = 0, accessories = 0, volumeDrift = 0, volumeCells = 0, functionLost = 0, functionCells = 0;
+        int kept = 0, mainLifts = 0, renewed = 0, accessories = 0, volumeDrift = 0, volumeCells = 0, directLost = 0, directLostPartialUnchanged = 0, contributionLost = 0, functionCells = 0;
         var byGoal = new Dictionary<string, (int Kept, int Total)>();
         foreach (var pair in pairs)
         {
@@ -72,22 +72,36 @@ public sealed class BlockVarietyTests(ITestOutputHelper output)
             }
             var coverageOne = pair.First.Quality!.FunctionCoverage!.Single(c => c.WeekNumber == 3).Coverage.Functions;
             var coverageTwo = pair.Second.Quality!.FunctionCoverage!.Single(c => c.WeekNumber == 3).Coverage.Functions;
-            foreach (var f in coverageOne.Where(f => f.DirectSets > 0))
+            // Each function is read with what the model records for it: direct and partial work are kept apart, a partial set is never
+            // read as direct, and whether what remains is enough is not decided (FunctionChange.Sufficiency).
+            foreach (var before in coverageOne.Where(f => f.DirectSets + f.PartialSets > 0))
             {
                 functionCells++;
-                if (coverageTwo.Single(x => x.Function == f.Function).DirectSets == 0)
+                var after = coverageTwo.Single(x => x.Function == before.Function);
+                var change = FunctionChange.Between(before.DirectSets, before.PartialSets, after.DirectSets, after.PartialSets);
+                if (change.Direct == DirectWork.Lost)
                 {
-                    functionLost++;
-                    output.WriteLine($"LOST {pair.Key} {f.Function} ({f.DirectSets} sets): block1 {string.Join(",", pair.First.Sessions.Where(x => x.WeekNumber == 3).SelectMany(x => PrescriptionJson.Read(x.PrescriptionJson)).Select(e => e.ExerciseId).Distinct())} || block2 {string.Join(",", pair.Second.Sessions.Where(x => x.WeekNumber == 7).SelectMany(x => PrescriptionJson.Read(x.PrescriptionJson)).Select(e => e.ExerciseId).Distinct())}");
+                    directLost++;
+                    if (change.Partial == PartialWork.Unchanged) directLostPartialUnchanged++;
+                    output.WriteLine($"DIRECT WORK LOST {pair.Key} {before.Function}: direct {before.DirectSets} -> {after.DirectSets}, partial {before.PartialSets} -> {after.PartialSets} ({change.Partial}); sufficiency {FunctionChange.Sufficiency}");
+                }
+                if (change.RegisteredContributionLost)
+                {
+                    contributionLost++;
+                    output.WriteLine($"RECORDED CONTRIBUTION LOST {pair.Key} {before.Function}: {before.DirectSets}/{before.PartialSets} -> {after.DirectSets}/{after.PartialSets}");
                 }
             }
         }
         output.WriteLine($"pairs {pairs.Count}; main lifts kept {kept}/{mainLifts} ({100.0 * kept / mainLifts:0.0} %); accessories renewed {renewed}/{accessories} ({100.0 * renewed / accessories:0.0} %)");
         foreach (var (goal, value) in byGoal.OrderBy(p => p.Key)) output.WriteLine($"  {goal}: main lifts kept {value.Kept}/{value.Total}");
-        output.WriteLine($"weekly primary sets per muscle differing by more than 3 between blocks: {volumeDrift}/{volumeCells}; functions trained directly in block 1 and not in block 2: {functionLost}/{functionCells}");
-        // Measured, not yet solved (INC-112): in a few 3-4 day gym plans the rear of the shoulder is trained directly in one block and not in the next.
-        // The ceiling is the measured rate (8/585 in Phase 7): the test fails if variety gets worse, and must be tightened when it is fixed.
-        Assert.True(functionLost <= 8, $"functions lost between blocks: {functionLost}/{functionCells}");
+        output.WriteLine($"weekly primary sets per muscle differing by more than 3 between blocks: {volumeDrift}/{volumeCells}; functions with recorded work in block 1: {functionCells}; direct work lost: {directLost} (partial unchanged in {directLostPartialUnchanged}); recorded contribution (direct or partial) lost: {contributionLost}");
+        // INC-112. The renewal can drop an isolation exercise (the face pull, the only one classified Direct for the rear of the shoulder)
+        // and leave the rows, which the catalog classifies Partial, as they were. That is a loss of direct work, not of recorded contribution,
+        // and TRAZO does not ask for isolation of a part of the shoulder that the compound lifts already work. What is asserted:
+        // no function loses everything the model records for it, and the loss of direct work stays at the measured ceiling (8 pairs of 108; in all of them the
+        // partial work is unchanged, which is printed). Whether the partial work is enough is not decided anywhere.
+        Assert.True(contributionLost == 0, $"functions that lost every recorded contribution: {contributionLost}");
+        Assert.True(directLost <= 8, $"direct work lost between blocks: {directLost}");
         Assert.True(volumeDrift == 0, $"weekly volume per muscle moved by more than 3 sets in {volumeDrift}/{volumeCells} cells");
         Assert.True(kept >= 0.9 * mainLifts, $"main lifts kept {kept}/{mainLifts}");
     }

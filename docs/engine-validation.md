@@ -52,3 +52,21 @@ frequent exercise swaps and sessions sent twice with different identifiers were 
    population. Each raise is now checked against the block generated without it and recorded as a hold otherwise.
 2. A single mistyped load became the next target and the reference of the next block.
 3. The test simulator did not store the baseline with each decision, so it could never show a second increase.
+
+## Comparing two blocks for a muscle function
+
+`BlockVarietyTests` compares consecutive blocks of the real generator. For each muscle function it keeps apart what the catalog records:
+work classified `Direct` and work classified `Partial`. Losing the `Direct` work is reported as such; it is **not** read as losing the
+function. Only the case where nothing direct or partial remains is reported as a loss of recorded contribution, and the test requires none.
+
+- A `Partial` set is never read as direct, and direct and partial sets are never added to each other.
+- Whether the partial work that remains is enough is **not decided**: the catalog states no criterion of sufficiency, and the test does not
+  invent one. A change in the number of partial sets is reported as a change in recorded contribution, not as a loss of stimulus.
+- TRAZO does not require isolation work for the front or the rear of the shoulder: presses and rows already work them, and only the side of
+  the shoulder is given its own exercise. That a block drops an isolation exercise (for example the face pull) while the rows stay as they
+  were is therefore not a deficiency by itself.
+
+What the eight pairs that triggered the review show (108 pairs of consecutive gym and home blocks): the face pull (2 sets a week) disappears,
+the rows classified `Partial` for the rear of the shoulder stay identical (6 to 8 sets a week), and no function loses every recorded
+contribution. What they do not show is that the remaining work is enough; the catalog has no data on elbow position or path that would
+allow it to be judged.
