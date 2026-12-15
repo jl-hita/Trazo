@@ -931,7 +931,32 @@ their level contradicted siblings that were already Beginner (for example `seate
 `cable-lateral-raise`, `cable-reverse-fly`, `dumbbell-reverse-fly`, `cable-overhead-tricep-extension` and `straight-arm-pulldown`.
 `ExerciseSeedAuditTests` pins the families that must share a level and the exercises that must NOT be relaxed.
 
-## Longitudinal learning (policy `longitudinal-3.0`)
+## Engine 0.42.0: what the adaptation reads as evidence
+
+The adaptation learns from what the person did, so it must not read as evidence what they did not do. The rules, in one place
+(`SessionEvidence`):
+
+- **A session left out is not a session.** A workout logged as not done for a reason of the agenda (time, equipment, motivation, other) has
+  no sets and says nothing about recovery or effort: it is neither stress nor progress, and it does not make up for volume later. Before
+  0.42.0 it counted as a session completed at 0 %, so two skipped sessions and one with insufficient recovery proposed a deload. A session
+  left out because of fatigue or illness still counts: that is the body speaking.
+- **A shortfall for the agenda is not stress.** Sets left undone for time, equipment or motivation do not count towards the completion
+  that is read as stress; a session that ends short for another reason, or for none, is read as before.
+- **Evidence has an age.** Sessions and exposures from before a break of six weeks (the same cut the exercise progression already used)
+  do not decide what happens today; the first session back is read on its own.
+- **An omission does not interrupt a progression.** Exposures of an exercise that were left out are removed before the run of sessions
+  the load increase waits for is counted, so a skipped session between two good ones neither delays the increase nor invents a failure.
+  If every exposure was left out, the exercise is read as before.
+- **A deload is not lightened twice.** An extra repetition in reserve reaches the next sessions that are not light.
+- **The longitudinal indicator** (`longitudinal-3.1`) counts the repetitions left in reserve when both exposures wrote them down
+  (repetitions plus reserve in the Epley form); if either lacks it, the repetitions alone, as before. A fall is a fall from -3 %, about one
+  repetition of the indicator between 1 and 12 repetitions: it is the resolution of the measurement, not a physiological threshold.
+
+Limits, stated: the six-week cut and the -3 % are conventions of measurement, not validated cut-offs; deload criteria in the literature
+are consensus-based and no direct evidence says when to deload. Nothing here changes pain, safety or manual-plan rules: a manual plan is
+still never modified without acceptance.
+
+## Longitudinal learning (policy `longitudinal-3.1`)
 
 Since `longitudinal-3.0` (engine 0.26.0) a target can also be raised above the plan's own, by one set and at most two, under the
 conditions of [engine-individualisation-spec.md](engine-individualisation-spec.md), section 2.2. That section replaces every

@@ -21,7 +21,7 @@ namespace Trazo.Application.Planning.Longitudinal;
 /// </summary>
 public static class LongitudinalPolicy
 {
-    public const string Version = "longitudinal-3.0";
+    public const string Version = "longitudinal-3.1";
 
     // ---- Quality of an exposure
     /// <summary>A muscle worked with fewer effective sets than this in a session did not get a real exposure (same limit as <c>LoadMetrics</c>).</summary>
@@ -36,7 +36,13 @@ public static class LongitudinalPolicy
     public const decimal PartialCompletionRatio = 0.6m;
 
     // ---- Reading a period
-    public const decimal DecliningPercent = -2m;
+    /// <summary>
+    /// A fall counts only from about one repetition of the indicator (Epley: one repetition is 2.4 % to 3.3 % of the estimate between 1
+    /// and 12 repetitions). Below it the repetitions, the reserve written down and the day itself explain the difference. It is the
+    /// resolution of the measurement, not a physiological threshold; a rise is read with the same caution elsewhere (<see cref="ProgressingPercent"/>
+    /// is the average of a whole block, which smooths the noise of single weeks).
+    /// </summary>
+    public const decimal DecliningPercent = -3m;
     public const decimal HighSessionRpe = 9m;
     public const int FatigueSignalsForFatiguedPeriod = 2;
     public const decimal BelowRangeShareForStruggle = 0.3m;

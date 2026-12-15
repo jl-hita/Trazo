@@ -228,24 +228,37 @@ public static class MuscleWeekObserver
 
     /// <summary>
     /// A simple, transparent indicator of how much the user lifted: the best completed set as load x (1 + repetitions / 30) (the Epley form),
-    /// or the best repetitions when no load is logged. It is only ever compared with the same exercise, in the same unit, and it is a
-    /// signal of performance, not a measure of muscle growth.
+    /// or the best repetitions when no load is logged. When the reserve was written down in every set, the repetitions that were left count
+    /// as done (repetitions plus reserve): two sessions with the same load and repetitions but another reserve are not the same performance.
+    /// It is only ever compared with the same exercise, in the same unit, and it is a signal of performance, not a measure of muscle growth.
     /// </summary>
     private static Indicator? IndicatorOf(IEnumerable<WorkoutSetLog> sets)
     {
         var done = sets.Main().Where(s => s.Completed && !IsPain(s) && s.Repetitions is > 0).ToList();
         if (done.Count == 0) return null;
         var weighted = done.Where(s => s.WeightKg is > 0).ToList();
-        return weighted.Count > 0
-            ? new Indicator(weighted.Max(s => s.WeightKg!.Value * (1m + s.Repetitions!.Value / 30m)), true)
-            : new Indicator(done.Max(s => s.Repetitions!.Value), false);
+        if (weighted.Count > 0)
+        {
+            var reserve = weighted.All(s => s.Rir is >= 0);
+            return new Indicator(weighted.Max(s => s.WeightKg!.Value * (1m + s.Repetitions!.Value / 30m)), true,
+                reserve ? weighted.Max(s => s.WeightKg!.Value * (1m + (s.Repetitions!.Value + s.Rir!.Value) / 30m)) : null);
+        }
+        return new Indicator(done.Max(s => s.Repetitions!.Value), false,
+            done.All(s => s.Rir is >= 0) ? done.Max(s => s.Repetitions!.Value + s.Rir!.Value) : null);
     }
 
+    /// <summary>
+    /// The change between two exposures, as a percentage. With the reserve known at both times it is read with it; if either lacks it, with the
+    /// repetitions alone, as before: a number is never made up for the missing reserve.
+    /// </summary>
     private static decimal? Change(Indicator? current, (DateTimeOffset At, Indicator Value) previous, DateTimeOffset at)
     {
-        if (current is null || current.Weighted != previous.Value.Weighted || previous.Value.Value <= 0m) return null;
+        if (current is null || current.Weighted != previous.Value.Weighted) return null;
         if ((at - previous.At).TotalDays > LongitudinalPolicy.ComparableGapDays) return null;
-        return (current.Value - previous.Value.Value) / previous.Value.Value * 100m;
+        var withReserve = current.WithReserve is not null && previous.Value.WithReserve is not null;
+        var now = withReserve ? current.WithReserve!.Value : current.Value;
+        var before = withReserve ? previous.Value.WithReserve!.Value : previous.Value.Value;
+        return before <= 0m ? null : (now - before) / before * 100m;
     }
 
     private static Dictionary<string, (string? Stimulus, string? Discomfort, string? PreFatigue)> Feedback(string? json)
@@ -271,7 +284,7 @@ public static class MuscleWeekObserver
         element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
 
     private sealed record LogFlags(bool Pain, bool Late, bool Returning);
-    private sealed record Indicator(decimal Value, bool Weighted);
+    private sealed record Indicator(decimal Value, bool Weighted, decimal? WithReserve);
 
     private sealed class SessionAcc
     {

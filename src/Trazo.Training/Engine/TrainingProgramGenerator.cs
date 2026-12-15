@@ -28,7 +28,7 @@ public static partial class TrainingProgramGenerator
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
     internal const string NoPullingWarning = "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla. Sin tirón, un plan nuevo usa como máximo tres días por semana.";
 
-    public const string EngineVersion = "0.41.0";
+    public const string EngineVersion = "0.42.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
