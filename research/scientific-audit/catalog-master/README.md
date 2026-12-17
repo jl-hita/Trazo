@@ -39,6 +39,7 @@ El sistema que permitirá investigar de forma trazable las contribuciones muscul
 | [16-CORRESPONDENCIA-F23.csv](16-CORRESPONDENCIA-F23.csv) | Correspondencia explícita de las 23 estructuras de F23 con la taxonomía (sin importar resultados) |
 | [17-REFERENCIAS-ANATOMICAS.csv](17-REFERENCIAS-ANATOMICAS.csv) | Referencias anatómicas comprobadas (resumen o metadatos) que respaldan subdivisiones concretas |
 | [18-SUBDIVISIONES-DISCUTIDAS.csv](18-SUBDIVISIONES-DISCUTIDAS.csv) | Subdivisiones discutidas, regiones de medición y agrupaciones de registro: evidencia, incertidumbre y decisión pendiente |
+| [19-REVISION-HUMANA-PENDIENTE.md](19-REVISION-HUMANA-PENDIENTE.md) | Lista cerrada de cuestiones que necesitan revisión humana independiente |
 | [SNAPSHOT.json](SNAPSHOT.json) | Commit, hash del seed y conteos de referencia |
 | [validate_dossier.py](validate_dossier.py) | Validador (Python estándar, solo lectura) |
 | [test_validator.py](test_validator.py) | Pruebas del validador: caso correcto y copias temporales alteradas a propósito (nunca toca los archivos reales) |
@@ -53,6 +54,18 @@ python research/scientific-audit/catalog-master/validate_dossier.py
 ```
 
 Comprueba que el inventario coincide con el seed, que las relaciones y los dos cribados están completos y sin duplicados, que la taxonomía anatómica es una jerarquía sin ciclos con tipos compatibles y correspondencias válidas, que las candidatas de anclaje son coherentes con el seed, que las referencias y subdivisiones discutidas están documentadas, que cada ejercicio tiene una sola familia, que las referencias existen, que los valores pertenecen al diccionario, que F23 figura como investigación provisional y que el panel se regenera idéntico desde los CSV. Termina con código distinto de cero si hay errores. Para regenerar el panel: `python validate_dossier.py --write-panel`. Las pruebas del propio validador (caso correcto y copias alteradas a propósito) se ejecutan con `python research/scientific-audit/catalog-master/test_validator.py`.
+
+## Límites del expediente
+
+- La taxonomía anatómica, las 39 familias y los 22 casos ambiguos **no tienen revisión independiente**; ninguna estructura, correspondencia ni decisión está validada.
+- Las obras generales de nomenclatura no sustituyen a fuentes anatómicas específicas; su edición no se ha podido comprobar.
+- Las 9 referencias específicas comprobadas (6 con resumen leído, 3 solo con metadatos; 3 son de EMG) **no se han leído a texto completo**.
+- Las subdivisiones discutidas y las regiones de medición necesitan revisión; no son unidades anatómicas reconocidas de forma definitiva.
+- La composición real de varios grupos del motor **no está documentada** en el seed ni en el motor; las correspondencias que dependen de ella son `pending_review`, que no indica ausencia de evidencia.
+- No se han asignado coeficientes de contribución muscular y no se ha aprobado ninguna modificación del catálogo ni del motor.
+- Un cribado o una candidata de anclaje no son evidencia ni una relación demostrada.
+- F23 sigue pendiente de cierre y revisión crítica en la PR #377.
+- Esta consolidación es documental y metodológica, **no una validación científica**; la lista cerrada de cuestiones para el profesional está en [19](19-REVISION-HUMANA-PENDIENTE.md).
 
 ## Familias
 

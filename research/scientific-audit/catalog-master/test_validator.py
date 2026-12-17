@@ -116,6 +116,12 @@ NEGATIVE = [
     ("F23  figura entre las familias nuevas del plan", plan_with_f23, "no debe figurar entre las familias nuevas"),
     ("F23  otro ejercicio con investigación provisional", set_cell(INV, "exercise_id", "band-lat-pulldown", "research_status", "provisional_dossier"), "investigación existente"),
     ("Relaciones  evidencia en un dominio sin fuente", set_cell(REL, "relation_id", "REL-ab-wheel-rollout-Abdominals", "status_emg", "direct_limited"), "no lo declara en evidence_types"),
+    ("Anclas  combinación de candidata desaparecida del cribado anatómico", set_cell(SCRA, "exercise_id", "barbell-curl", "screening_status", "not_screened", key2=("structure_id", "AN-BIC")), "no coinciden con las reconstruidas"),
+    ("Anclas  candidata duplicada en una relación", set_cell(REL, "relation_id", "REL-barbell-curl-Biceps", "anchor_candidate_structure_ids", "AN-BIC;AN-BIC"), "duplicadas"),
+    ("Anclas  recuento de combinaciones del snapshot alterado", sub_text("SNAPSHOT.json", '"anchor_combinations": 522', '"anchor_combinations": 521'), "Combinaciones de candidatas de anclaje"),
+    ("Plan  recuento de familias nuevas incoherente con los estados", sub_text("10-PLAN-DE-INVESTIGACION.md", "38 familias nuevas", "37 familias nuevas"), "familias nuevas"),
+    ("Panel  contador alterado a mano", sub_text("09-PANEL-DE-COBERTURA.md", "| UpperBack | 53 | 2 | 106 | 53 |", "| UpperBack | 53 | 2 | 106 | 59 |"), "no coincide con los contadores"),
+    ("F23  estado de un ejercicio de F23 devuelto a no iniciado", set_cell(INV, "exercise_id", "good-morning", "research_status", "not_started"), "investigación existente"),
     ("Inventario  ejercicio del seed ausente", remove_row(INV, "exercise_id", "band-pull-apart"), "faltan ejercicios del seed"),
 ]
 

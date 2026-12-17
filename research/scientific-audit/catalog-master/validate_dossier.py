@@ -171,6 +171,24 @@ def render_panel(base, dic):
           f"| Relaciones del seed en grupos con varias candidatas | {len(seed_rel) - one} |",
           f"| Combinaciones no cribadas (`not_screened`) | {sc.get('not_screened', 0)} |", "",
           "Un grupo del motor puede tener varias estructuras candidatas de anclaje, por lo que las combinaciones del concepto 2 pueden superar a las relaciones del concepto 1. El anclaje solo permite localizar una relación declarada que necesita revisión: no demuestra que todas las candidatas participen en el ejercicio, no es una relación anatómica confirmada y no permite inferir la contribución de ninguna estructura individual.", "",
+          ]
+    by_g = collections.defaultdict(int)
+    for r in seed_rel:
+        by_g[r["engine_group"]] += 1
+    L += ["### Reconciliación de las relaciones del seed con las combinaciones de candidatas", "",
+          "Fórmulas: combinaciones del grupo = relaciones × candidatas; combinaciones adicionales = relaciones × (candidatas − 1); total = relaciones + adicionales. "
+          "Las combinaciones son parejas únicas ejercicio-estructura, sin duplicados.", "",
+          "| Grupo del motor | Relaciones del seed | Candidatas de anclaje | Combinaciones | Adicionales |", "|---|---|---|---|---|"]
+    tot_c = tot_x = 0
+    for gname in sorted(by_g):
+        n, k = by_g[gname], cand[gname]
+        tot_c += n * k
+        tot_x += n * (k - 1)
+        L.append(f"| {gname} | {n} | {k} | {n * k} | {n * (k - 1)} |")
+    multi_rel = sum(by_g[gname] for gname in by_g if cand[gname] > 1)
+    L += [f"| **Total** | **{len(seed_rel)}** | | **{tot_c}** | **{tot_x}** |", "",
+          f"Las {multi_rel} relaciones de los grupos con varias candidatas producen {multi_rel + tot_x} combinaciones, {tot_x} más que relaciones; "
+          f"por eso {len(seed_rel)} + {tot_x} = {tot_c}. Son dos magnitudes distintas: {multi_rel} cuenta relaciones y {tot_x} cuenta combinaciones adicionales.", "",
           "### Naturaleza de las entradas y referencias", "", "| Contador | Valor |", "|---|---|"]
     for k in dic["enums"]["subdivision_nature"]:
         L.append(f"| Entradas de naturaleza `{k}` | {sum(1 for x in tax if x['subdivision_nature'] == k)} |")
@@ -518,6 +536,15 @@ def main():
                 err(f"{F_SCRA}: {k} enlaza con una relación de otro ejercicio o estructura.")
         if r["screening_status"] in ("screened_not_relevant", "insufficient_information") and not r["rationale"].strip():
             err(f"{F_SCRA}: {k} con estado {r['screening_status']} sin justificación.")
+    # reconstrucción de las combinaciones generadas por candidatas de anclaje: una por relación del seed y candidata
+    gen = [(r["exercise_id"], s) for r in rel if r["relation_origin"] == "seed" for s in split(r["anchor_candidate_structure_ids"])]
+    got_anchor = [(r["exercise_id"], r["structure_id"]) for r in scrA if r["screening_status"] == "seed_anchor_candidate_pending_review"]
+    if len(gen) != len(set(gen)):
+        err("Combinaciones generadas por candidatas de anclaje duplicadas (una misma pareja ejercicio-estructura sale de dos relaciones).")
+    if set(gen) != set(got_anchor) or len(got_anchor) != len(set(got_anchor)):
+        err(f"{F_SCRA}: las combinaciones seed_anchor_candidate_pending_review ({len(got_anchor)}) no coinciden con las reconstruidas desde la matriz 03 ({len(gen)}).")
+    if same and len(got_anchor) != snap["anchor_combinations"]:
+        err(f"Combinaciones de candidatas de anclaje: {len(got_anchor)}, esperado {snap['anchor_combinations']}.")
     linked = {r["linked_relation_id"] for r in scrA if r["linked_relation_id"]}
     for r in rel:
         if r["relation_origin"] == "new_identification" and r["relation_id"] not in linked:
@@ -664,6 +691,9 @@ def main():
         err("F23: no debe figurar entre las familias nuevas pendientes del orden propuesto en el plan.")
     states = fam_states(inv, fam)
     n_new = sum(1 for s in states.values() if s == "not_started")
+    wrong = sorted({int(x) for x in re.findall(r"(\d+) familias nuevas", plan)} - {n_new})
+    if wrong:
+        err(f"{PLAN}: indica {wrong} familias nuevas, pero los estados de los ejercicios dan {n_new}.")
     if f"{n_new} familias nuevas" not in plan:
         err(f"{PLAN}: debe indicar «{n_new} familias nuevas» pendientes (F23 excluida).")
     if sum(1 for s in states.values() if s == "provisional") != 1 or states.get("F23") != "provisional":

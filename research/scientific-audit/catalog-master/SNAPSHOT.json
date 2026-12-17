@@ -15,6 +15,7 @@
   "ambiguous_cases": 22,
   "anatomical_structures": 93,
   "anatomical_screenable": 85,
+  "anchor_combinations": 522,
   "anatomical_screening_rows": 13005,
   "note": "El SHA-256 se calcula sobre el seed con saltos de línea normalizados a LF. Los demás conteos son los esperados del expediente para ese seed."
 }

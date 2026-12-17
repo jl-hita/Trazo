@@ -121,6 +121,36 @@ Cuatro conceptos distintos que no deben sumarse ni confundirse:
 
 Un grupo del motor puede tener varias estructuras candidatas de anclaje, por lo que las combinaciones del concepto 2 pueden superar a las relaciones del concepto 1. El anclaje solo permite localizar una relación declarada que necesita revisión: no demuestra que todas las candidatas participen en el ejercicio, no es una relación anatómica confirmada y no permite inferir la contribución de ninguna estructura individual.
 
+### Reconciliación de las relaciones del seed con las combinaciones de candidatas
+
+Fórmulas: combinaciones del grupo = relaciones × candidatas; combinaciones adicionales = relaciones × (candidatas − 1); total = relaciones + adicionales. Las combinaciones son parejas únicas ejercicio-estructura, sin duplicados.
+
+| Grupo del motor | Relaciones del seed | Candidatas de anclaje | Combinaciones | Adicionales |
+|---|---|---|---|---|
+| Abdominals | 20 | 1 | 20 | 0 |
+| Abductors | 3 | 3 | 9 | 6 |
+| Adductors | 14 | 1 | 14 | 0 |
+| Biceps | 32 | 1 | 32 | 0 |
+| Calves | 19 | 1 | 19 | 0 |
+| Chest | 18 | 1 | 18 | 0 |
+| Deltoids | 69 | 1 | 69 | 0 |
+| ErectorSpinae | 22 | 1 | 22 | 0 |
+| Forearms | 13 | 1 | 13 | 0 |
+| Glutes | 44 | 1 | 44 | 0 |
+| Hamstrings | 39 | 1 | 39 | 0 |
+| HipFlexors | 7 | 1 | 7 | 0 |
+| Lats | 31 | 1 | 31 | 0 |
+| Obliques | 13 | 1 | 13 | 0 |
+| Quadriceps | 28 | 1 | 28 | 0 |
+| RotatorCuff | 2 | 1 | 2 | 0 |
+| Serratus | 4 | 1 | 4 | 0 |
+| TibialisAnterior | 1 | 1 | 1 | 0 |
+| Triceps | 31 | 1 | 31 | 0 |
+| UpperBack | 53 | 2 | 106 | 53 |
+| **Total** | **463** | | **522** | **59** |
+
+Las 56 relaciones de los grupos con varias candidatas producen 115 combinaciones, 59 más que relaciones; por eso 463 + 59 = 522. Son dos magnitudes distintas: 56 cuenta relaciones y 59 cuenta combinaciones adicionales.
+
 ### Naturaleza de las entradas y referencias
 
 | Contador | Valor |
