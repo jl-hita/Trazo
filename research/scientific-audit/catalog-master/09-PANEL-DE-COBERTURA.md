@@ -75,20 +75,20 @@ Taxonomía anatómica de investigación (propuesta, sin validación independient
 | Estructuras registradas (todas) | 93 |
 | Estructuras cribables (excluye contenedores regionales) | 85 |
 | Niveles jerárquicos | 5 (0 a 4) |
-| Estructuras de tipo `region` | 10 |
+| Estructuras de tipo `region` | 14 |
 | Estructuras de tipo `group` | 15 |
 | Estructuras de tipo `muscle` | 42 |
 | Estructuras de tipo `head` | 9 |
-| Estructuras de tipo `portion` | 17 |
+| Estructuras de tipo `portion` | 13 |
 
 Correspondencia **primaria** con los 20 grupos del motor, entre las estructuras cribables:
 
 | Tipo de correspondencia | Estructuras |
 |---|---|
-| `exact` | 16 |
-| `aggregate` | 46 |
-| `partial` | 1 |
-| `pending_review` | 21 |
+| `exact` | 11 |
+| `aggregate` | 28 |
+| `partial` | 0 |
+| `pending_review` | 45 |
 | `none` | 1 |
 
 Filas de correspondencia (puede haber varias por estructura): 98.
@@ -99,13 +99,46 @@ Filas de correspondencia (puede haber varias por estructura): 98.
 |---|---|
 | Combinaciones ejercicio × estructura cribable | 13005 |
 | Estado `not_screened` | 12483 |
-| Estado `declared_or_identified_pending_review` | 522 |
+| Estado `seed_anchor_candidate_pending_review` | 522 |
+| Estado `identified_pending_review` | 0 |
 | Estado `screened_relevant` | 0 |
 | Estado `screened_not_relevant` | 0 |
 | Estado `insufficient_information` | 0 |
-| Relaciones anatómicas identificadas (declaradas o identificadas, o relevantes) | 522 |
-| Relaciones anatómicas pendientes de evaluación (`declared_or_identified_pending_review`) | 522 |
+
+### Qué cuentan estas cifras
+
+Cuatro conceptos distintos que no deben sumarse ni confundirse:
+
+| Concepto | Valor |
+|---|---|
+| 1. Relaciones declaradas por el seed (a nivel de grupo del motor) | 463 |
+| 2. Combinaciones generadas por candidatas de anclaje (`seed_anchor_candidate_pending_review`) | 522 |
+| 3. Relaciones anatómicas identificadas mediante investigación (`identified_pending_review` o `screened_relevant`) | 0 |
+| 4. Relaciones científicamente revisadas (matriz 03 con revisión crítica) | 0 |
+| Relaciones del seed en grupos con una sola candidata de anclaje | 407 |
+| Relaciones del seed en grupos con varias candidatas | 56 |
 | Combinaciones no cribadas (`not_screened`) | 12483 |
+
+Un grupo del motor puede tener varias estructuras candidatas de anclaje, por lo que las combinaciones del concepto 2 pueden superar a las relaciones del concepto 1. El anclaje solo permite localizar una relación declarada que necesita revisión: no demuestra que todas las candidatas participen en el ejercicio, no es una relación anatómica confirmada y no permite inferir la contribución de ninguna estructura individual.
+
+### Naturaleza de las entradas y referencias
+
+| Contador | Valor |
+|---|---|
+| Entradas de naturaleza `muscle` | 42 |
+| Entradas de naturaleza `muscle_head` | 9 |
+| Entradas de naturaleza `recognized_portion` | 10 |
+| Entradas de naturaleza `discussed_subdivision` | 3 |
+| Entradas de naturaleza `measurement_region` | 6 |
+| Entradas de naturaleza `nomenclature_group` | 8 |
+| Entradas de naturaleza `registration_group` | 7 |
+| Entradas de naturaleza `container` | 8 |
+| Subdivisiones, regiones y agrupaciones documentadas en el archivo 18 | 26 |
+| Referencias anatómicas específicas comprobadas | 9 |
+| De ellas, con resumen leído | 6 |
+| De ellas, solo metadatos | 3 |
+| De ellas, estudios de EMG (no evidencia anatómica) | 3 |
+| Estructuras sin referencia específica (obras generales sin comprobar la edición) | 64 |
 
 ## Investigación científica
 

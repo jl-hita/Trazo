@@ -36,7 +36,7 @@ Técnica, posición, agarre, amplitud, carga y tempo **según el seed y la fuent
 
 ## 4. Grupos musculares declarados por el seed
 
-| Grupo del motor | Estructura anatómica ancla (14) | Primario/secundario | Contribución del seed | Función del seed | ID de relación |
+| Grupo del motor | Estructuras candidatas de anclaje (14) | Primario/secundario | Contribución del seed | Función del seed | ID de relación |
 |---|---|---|---|---|---|
 
 Los valores de contribución son parámetros del modelo, **no** evidencia.

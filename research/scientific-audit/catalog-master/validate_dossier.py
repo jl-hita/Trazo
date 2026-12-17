@@ -22,11 +22,11 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 DEFAULT_SEED = BASE.parents[2] / "src" / "Trazo.Infrastructure" / "Seeds" / "exercise-catalog.json"
-F_INV, F_FAM, F_REL, F_SCR, F_SCRA, F_SRC, F_TAX, F_MAP, F_F23 = (
+F_INV, F_FAM, F_REL, F_SCR, F_SCRA, F_SRC, F_TAX, F_MAP, F_F23, F_REF, F_DISC = (
     "01-INVENTARIO-MAESTRO.csv", "02-ASIGNACION-DE-FAMILIAS.csv", "03-MATRIZ-RELACIONES-MUSCULARES.csv", "04-MATRIZ-CRIBADO-MUSCULAR.csv",
     "04-MATRIZ-CRIBADO-ANATOMICO.csv", "05-REGISTRO-FUENTES.csv", "13-TAXONOMIA-ANATOMICA.csv", "14-CORRESPONDENCIA-ANATOMIA-MOTOR.csv",
-    "16-CORRESPONDENCIA-F23.csv")
-ALL_CSV = (F_INV, F_FAM, F_REL, F_SCR, F_SCRA, F_SRC, F_TAX, F_MAP, F_F23)
+    "16-CORRESPONDENCIA-F23.csv", "17-REFERENCIAS-ANATOMICAS.csv", "18-SUBDIVISIONES-DISCUTIDAS.csv")
+ALL_CSV = (F_INV, F_FAM, F_REL, F_SCR, F_SCRA, F_SRC, F_TAX, F_MAP, F_F23, F_REF, F_DISC)
 PANEL, PLAN, TAXFAM = "09-PANEL-DE-COBERTURA.md", "10-PLAN-DE-INVESTIGACION.md", "02-TAXONOMIA-Y-FAMILIAS.md"
 FORBIDDEN = ("cla" + "ude", "anth" + "ropic", "chat" + "gpt", "gem" + "ini", "copi" + "lot")
 DOMAINS = {"status_hypertrophy": "hypertrophy", "status_emg": "emg", "status_biomechanics": "biomechanics",
@@ -35,6 +35,18 @@ DOMAINS = {"status_hypertrophy": "hypertrophy", "status_emg": "emg", "status_bio
 NEEDS_STUDY = ("direct_limited", "direct_consistent", "indirect", "contradictory")
 CORR_ORDER = {"exact": 0, "aggregate": 1, "partial": 2, "pending_review": 3, "none": 4}
 F23_EXERCISES = {"romanian-deadlift", "dumbbell-romanian-deadlift", "good-morning"}
+# Las 23 estructuras que usó el expediente F23 (PR #377), fijadas aquí para detectar omisiones.
+F23_STRUCTURES = {"ISQ-BFL", "ISQ-BFC", "ISQ-ST", "ISQ-SM", "GLU-MAX", "GLU-MED", "GLU-MIN", "ADD-MAG", "ADD-OTR", "QUA-RF", "QUA-VAS", "GAS", "SOL",
+                  "ERE-LUM", "ERE-TOR", "MUL", "CUAD-LUM", "RA", "OBL", "TVA", "LAT", "TRAP", "ANT"}
+BOOL_COLS = {F_INV: ("is_active", "is_unilateral", "is_bodyweight"), F_FAM: ("ambiguous",), F_SCR: ("already_declared_in_seed",),
+             F_TAX: ("screenable",), F_MAP: ("is_anchor_candidate", "is_primary_mapping"), F_DISC: ("independent_review_required",)}
+# Tipos de padre permitidos por tipo de entidad (la raíz es una región sin padre).
+PARENT_TYPES = {"muscle": ("region", "group"), "head": ("muscle",), "portion": ("muscle", "head", "portion"), "region": ("muscle", "group"),
+                "group": ("region", "group")}
+NATURE_OF_TYPE = {"muscle": ("muscle",), "head": ("muscle_head",), "portion": ("recognized_portion", "discussed_subdivision"),
+                  "group": ("nomenclature_group", "registration_group")}
+EXACT_NATURES = ("muscle", "nomenclature_group")
+NEEDS_DISC = ("discussed_subdivision", "measurement_region", "registration_group", "recognized_portion")
 
 
 def read_csv(base, name):
@@ -101,7 +113,7 @@ def pattern_table(inv, fam):
 
 def render_panel(base, dic):
     d = load(base)
-    inv, fam, rel, scrA, src, tax, mp = (d[n] for n in (F_INV, F_FAM, F_REL, F_SCRA, F_SRC, F_TAX, F_MAP))
+    inv, fam, rel, scrA, src, tax, mp, refs, disc = (d[n] for n in (F_INV, F_FAM, F_REL, F_SCRA, F_SRC, F_TAX, F_MAP, F_REF, F_DISC))
     fam_of = {r["exercise_id"]: r["family_id"] for r in fam}
     by_fam = collections.defaultdict(list)
     for r in inv:
@@ -143,10 +155,31 @@ def render_panel(base, dic):
           "| Contador | Valor |", "|---|---|", f"| Combinaciones ejercicio × estructura cribable | {len(scrA)} |"]
     for k in dic["enums"]["anatomical_screening_status"]:
         L.append(f"| Estado `{k}` | {sc.get(k, 0)} |")
-    ident = sc.get("declared_or_identified_pending_review", 0) + sc.get("screened_relevant", 0)
-    L += [f"| Relaciones anatómicas identificadas (declaradas o identificadas, o relevantes) | {ident} |",
-          f"| Relaciones anatómicas pendientes de evaluación (`declared_or_identified_pending_review`) | {sc.get('declared_or_identified_pending_review', 0)} |",
-          f"| Combinaciones no cribadas (`not_screened`) | {sc.get('not_screened', 0)} |", ""]
+    cand = collections.Counter(r["engine_group"] for r in mp if r["is_anchor_candidate"] == "true")
+    seed_rel = [r for r in rel if r["relation_origin"] == "seed"]
+    one = sum(1 for r in seed_rel if cand[r["engine_group"]] == 1)
+    identified = sc.get("identified_pending_review", 0) + sc.get("screened_relevant", 0)
+    reviewed = sum(1 for r in rel if r["review_status"] in ("critically_reviewed", "closed"))
+    L += ["", "### Qué cuentan estas cifras", "",
+          "Cuatro conceptos distintos que no deben sumarse ni confundirse:", "",
+          "| Concepto | Valor |", "|---|---|",
+          f"| 1. Relaciones declaradas por el seed (a nivel de grupo del motor) | {len(seed_rel)} |",
+          f"| 2. Combinaciones generadas por candidatas de anclaje (`seed_anchor_candidate_pending_review`) | {sc.get('seed_anchor_candidate_pending_review', 0)} |",
+          f"| 3. Relaciones anatómicas identificadas mediante investigación (`identified_pending_review` o `screened_relevant`) | {identified} |",
+          f"| 4. Relaciones científicamente revisadas (matriz 03 con revisión crítica) | {reviewed} |",
+          f"| Relaciones del seed en grupos con una sola candidata de anclaje | {one} |",
+          f"| Relaciones del seed en grupos con varias candidatas | {len(seed_rel) - one} |",
+          f"| Combinaciones no cribadas (`not_screened`) | {sc.get('not_screened', 0)} |", "",
+          "Un grupo del motor puede tener varias estructuras candidatas de anclaje, por lo que las combinaciones del concepto 2 pueden superar a las relaciones del concepto 1. El anclaje solo permite localizar una relación declarada que necesita revisión: no demuestra que todas las candidatas participen en el ejercicio, no es una relación anatómica confirmada y no permite inferir la contribución de ninguna estructura individual.", "",
+          "### Naturaleza de las entradas y referencias", "", "| Contador | Valor |", "|---|---|"]
+    for k in dic["enums"]["subdivision_nature"]:
+        L.append(f"| Entradas de naturaleza `{k}` | {sum(1 for x in tax if x['subdivision_nature'] == k)} |")
+    L += [f"| Subdivisiones, regiones y agrupaciones documentadas en el archivo 18 | {len(disc)} |",
+          f"| Referencias anatómicas específicas comprobadas | {len(refs)} |",
+          f"| De ellas, con resumen leído | {sum(1 for x in refs if x['verification_level'] == 'abstract_read')} |",
+          f"| De ellas, solo metadatos | {sum(1 for x in refs if x['verification_level'] == 'metadata_only')} |",
+          f"| De ellas, estudios de EMG (no evidencia anatómica) | {sum(1 for x in refs if x['reference_kind'] == 'emg_study')} |",
+          f"| Estructuras sin referencia específica (obras generales sin comprobar la edición) | {sum(1 for x in tax if x['reference_check_status'] == 'general_works_edition_unverified')} |", ""]
     pend = sum(1 for r in rel if r["review_status"] not in ("critically_reviewed", "closed"))
     L += ["## Investigación científica", "", "| Contador | Valor |", "|---|---|", f"| Relaciones de la matriz 03 | {len(rel)} |",
           f"| De origen `seed` | {sum(1 for r in rel if r['relation_origin'] == 'seed')} |",
@@ -219,7 +252,12 @@ def main():
     if len(data) < len(ALL_CSV):
         print("\n".join(f"ERROR: {e}" for e in errors))
         return 1
-    inv, fam, rel, scr, scrA, src, tax, mp, f23 = (data[n] for n in ALL_CSV)
+    inv, fam, rel, scr, scrA, src, tax, mp, f23, refs, disc = (data[n] for n in ALL_CSV)
+    for fname, cols in BOOL_COLS.items():
+        for c in cols:
+            badv = sorted({r[c] for r in data[fname] if r[c] not in ("true", "false")})
+            if badv:
+                err(f"{fname}: valores booleanos inválidos en {c}: {badv} (solo «true» o «false»).")
 
     # --- inventario y snapshot
     seed_ids = [e["id"] for e in entries]
@@ -353,8 +391,21 @@ def main():
             err(f"{F_TAX}: tipo de entidad fuera del diccionario en {t['structure_id']}.")
         if t["validation_status"] not in enums["anatomical_validation_status"]:
             err(f"{F_TAX}: validation_status fuera del diccionario en {t['structure_id']}.")
-        if t["entity_type"] in ("head", "portion") and p in tax_by and tax_by[p]["entity_type"] not in ("muscle", "portion", "head"):
-            err(f"{F_TAX}: {t['structure_id']} ({t['entity_type']}) debe colgar de un músculo.")
+        if p and t["entity_type"] in PARENT_TYPES and p in tax_by and tax_by[p]["entity_type"] not in PARENT_TYPES[t["entity_type"]]:
+            err(f"{F_TAX}: {t['structure_id']} ({t['entity_type']}) no puede colgar de {p} ({tax_by[p]['entity_type']}); padres permitidos: {PARENT_TYPES[t['entity_type']]}.")
+        if not p and t["entity_type"] in ("head", "portion", "muscle"):
+            err(f"{F_TAX}: {t['structure_id']} ({t['entity_type']}) debe tener un padre válido.")
+        for fld, key in (("subdivision_nature", "subdivision_nature"), ("justification_level", "justification_level"),
+                         ("reference_check_status", "reference_check_status")):
+            if t[fld] not in enums[key]:
+                err(f"{F_TAX}: {fld} fuera del diccionario en {t['structure_id']}.")
+        if t["entity_type"] in NATURE_OF_TYPE and t["subdivision_nature"] not in NATURE_OF_TYPE[t["entity_type"]]:
+            err(f"{F_TAX}: {t['structure_id']} es de tipo {t['entity_type']} pero su naturaleza es {t['subdivision_nature']}.")
+        if t["entity_type"] == "region" and t["subdivision_nature"] != ("measurement_region" if p else "container"):
+            err(f"{F_TAX}: la región {t['structure_id']} debe ser contenedor (raíz) o región de medición.")
+        for rid_ in split(t["specific_reference_ids"]):
+            if rid_ not in {x["reference_id"] for x in refs}:
+                err(f"{F_TAX}: {t['structure_id']} cita {rid_}, inexistente en {F_REF}.")
         for fld in ("name_en", "name_es", "granularity_rationale", "reference_sources"):
             if not t[fld].strip():
                 err(f"{F_TAX}: {t['structure_id']} sin {fld}.")
@@ -385,8 +436,22 @@ def main():
                 err(f"{F_MAP}: {r['structure_id']} es «none» pero indica un grupo del motor.")
         elif r["engine_group"] not in groups:
             err(f"{F_MAP}: {r['structure_id']} corresponde a un grupo del motor inexistente («{r['engine_group']}»).")
-        if r["anchor_for_seed_relations"] == "true" and r["correspondence_type"] not in ("exact", "pending_review"):
-            err(f"{F_MAP}: ancla con tipo {r['correspondence_type']} en {r['structure_id']}.")
+        if r["is_anchor_candidate"] == "true" and r["correspondence_type"] not in ("exact", "pending_review"):
+            err(f"{F_MAP}: candidata de anclaje con tipo {r['correspondence_type']} en {r['structure_id']}.")
+        tr = tax_by.get(r["structure_id"])
+        if r["correspondence_type"] == "exact" and tr:
+            if r["is_anchor_candidate"] != "true" or tr["subdivision_nature"] not in EXACT_NATURES:
+                err(f"{F_MAP}: correspondencia exact incompatible con la estructura {r['structure_id']} "
+                    f"(debe ser un músculo o una agrupación con denominación establecida y candidata de anclaje).")
+        if r["correspondence_type"] == "aggregate" and tr:
+            cur, ok_parent = tr["parent_id"], False
+            while cur in tax_by:
+                if any(x["structure_id"] == cur and x["engine_group"] == r["engine_group"] and x["correspondence_type"] == "exact" for x in mp):
+                    ok_parent = True
+                    break
+                cur = tax_by[cur]["parent_id"]
+            if not ok_parent:
+                err(f"{F_MAP}: {r['structure_id']} es aggregate de {r['engine_group']} sin un ascendiente exact del mismo grupo.")
     if len({(r["structure_id"], r["engine_group"]) for r in mp}) != len(mp):
         err(f"{F_MAP}: filas duplicadas estructura-grupo.")
     for sid in tids:
@@ -402,11 +467,20 @@ def main():
             err(f"{F_MAP}: la correspondencia primaria de {sid} no es la más fuerte.")
     anchors = collections.defaultdict(list)
     for r in mp:
-        if r["anchor_for_seed_relations"] == "true":
+        if r["is_anchor_candidate"] == "true":
             anchors[r["engine_group"]].append(r["structure_id"])
     for g in groups:
         if not anchors.get(g):
-            err(f"{F_MAP}: el grupo del motor {g} no tiene ninguna estructura ancla.")
+            err(f"{F_MAP}: el grupo del motor {g} no tiene ninguna candidata de anclaje.")
+    prim_type = {(r["structure_id"], r["engine_group"]): r["correspondence_type"] for r in mp}
+    for r in rel:
+        cands = sorted(anchors.get(r["engine_group"], []))
+        if r["relation_origin"] == "seed":
+            if sorted(split(r["anchor_candidate_structure_ids"])) != cands:
+                err(f"{F_REL}: {r['relation_id']} tiene candidatas de anclaje distintas de las de la correspondencia ({cands}).")
+            want_sid = cands[0] if len(cands) == 1 and prim_type.get((cands[0], r["engine_group"])) == "exact" else ""
+            if r["anatomical_structure_id"] != want_sid:
+                err(f"{F_REL}: {r['relation_id']} asigna la estructura «{r['anatomical_structure_id']}» sin justificarla por las correspondencias (se esperaba «{want_sid}»).")
     if len(errors) == n0:
         ok(f"Taxonomía anatómica: {nstruct} estructuras únicas, padres existentes, sin ciclos; correspondencias válidas con los {len(groups)} grupos del motor.")
 
@@ -427,12 +501,16 @@ def main():
         if r["relevance_assessment"] not in enums["relevance_assessment"] or r["review_status"] not in enums["review_status"]:
             err(f"{F_SCRA}: valor fuera del diccionario en {k}.")
         if set(split(r["declared_via_engine_group"])) != exp_via.get(k, set()):
-            err(f"{F_SCRA}: {k} tiene declared_via_engine_group distinto del esperado por el seed y las anclas.")
+            err(f"{F_SCRA}: {k} tiene declared_via_engine_group distinto del esperado por el seed y las candidatas de anclaje.")
         if exp_via.get(k) and r["screening_status"] == "not_screened":
             err(f"{F_SCRA}: {k} está declarada por el seed y figura not_screened.")
         if r["screening_status"] == "not_screened" and r["linked_relation_id"]:
             err(f"{F_SCRA}: {k} está not_screened pero enlaza una relación.")
-        if r["screening_status"] in ("declared_or_identified_pending_review", "screened_relevant"):
+        if r["screening_status"] == "seed_anchor_candidate_pending_review" and not exp_via.get(k):
+            err(f"{F_SCRA}: {k} figura como candidata de anclaje del seed pero ningún grupo declarado la ancla.")
+        if r["screening_status"] == "identified_pending_review" and not (rel_by_id.get(r["linked_relation_id"]) or {}).get("relation_origin") == "new_identification":
+            err(f"{F_SCRA}: {k} figura como identificada pero no enlaza con una relación new_identification.")
+        if r["screening_status"] in ("seed_anchor_candidate_pending_review", "identified_pending_review", "screened_relevant"):
             lr = rel_by_id.get(r["linked_relation_id"])
             if not lr:
                 err(f"{F_SCRA}: {k} necesita una relación enlazada existente.")
@@ -445,7 +523,60 @@ def main():
         if r["relation_origin"] == "new_identification" and r["relation_id"] not in linked:
             err(f"{F_REL}: la relación nueva {r['relation_id']} no está vinculada desde el cribado anatómico.")
     if len(errors) == n0:
-        ok(f"Cribado anatómico: {len(sa)} = {len(seed_ids)} × {len(scrbl)} combinaciones, sin repeticiones; declaradas coherentes con las anclas.")
+        ok(f"Cribado anatómico: {len(sa)} = {len(seed_ids)} × {len(scrbl)} combinaciones, sin repeticiones; coherente con el seed y las candidatas de anclaje.")
+
+    # --- referencias anatómicas y subdivisiones discutidas
+    n0 = len(errors)
+    ref_ids = [r["reference_id"] for r in refs]
+    if len(set(ref_ids)) != len(ref_ids):
+        err(f"{F_REF}: reference_id duplicados.")
+    for r in refs:
+        for fld in ("reference_kind", "verification_level"):
+            if r[fld] not in enums[fld]:
+                err(f"{F_REF}: {fld} fuera del diccionario en {r['reference_id']}.")
+        if not (r["doi"] or r["pmid"]):
+            err(f"{F_REF}: {r['reference_id']} no tiene DOI ni PMID para verificarla.")
+        if r["verification_level"] == "metadata_only" and "no se ha le" not in r["what_it_does_not_support"].lower():
+            err(f"{F_REF}: {r['reference_id']} es solo de metadatos y debe indicar que no se ha leído.")
+        for s in split(r["linked_structure_ids"]):
+            if s not in tax_by:
+                err(f"{F_REF}: {r['reference_id']} enlaza con una estructura inexistente: {s}.")
+    kind_of = {r["reference_id"]: r["reference_kind"] for r in refs}
+    lvl_of = {r["reference_id"]: r["verification_level"] for r in refs}
+    for t in tax:
+        ids_ = split(t["specific_reference_ids"])
+        an = [x for x in ids_ if kind_of.get(x) != "emg_study"]
+        if ids_:
+            want_st = ("specific_reference_emg_only" if not an else
+                       "specific_reference_abstract_checked" if any(lvl_of.get(x) == "abstract_read" for x in an) else "specific_reference_metadata_only")
+        elif t["subdivision_nature"] in ("container", "registration_group") or t["justification_level"] == "dossier_convention":
+            want_st = "not_applicable"
+        else:
+            want_st = "general_works_edition_unverified"
+        if t["reference_check_status"] != want_st:
+            err(f"{F_TAX}: {t['structure_id']} tiene reference_check_status {t['reference_check_status']}, esperado {want_st}.")
+    disc_by = {r["structure_id"]: r for r in disc}
+    if len(disc_by) != len(disc):
+        err(f"{F_DISC}: estructuras repetidas.")
+    for t in tax:
+        if t["subdivision_nature"] in NEEDS_DISC and t["structure_id"] not in disc_by:
+            err(f"{F_DISC}: falta la entrada de {t['structure_id']} (naturaleza {t['subdivision_nature']}).")
+    for r in disc:
+        t = tax_by.get(r["structure_id"])
+        if not t:
+            err(f"{F_DISC}: estructura inexistente {r['structure_id']}.")
+            continue
+        if r["subdivision_nature"] != t["subdivision_nature"] or r["entity_type"] != t["entity_type"]:
+            err(f"{F_DISC}: {r['structure_id']} no coincide con la taxonomía (naturaleza o tipo).")
+        for fld in ("anatomical_evidence", "measurement_region_evidence", "remaining_uncertainty", "pending_decision"):
+            if not r[fld].strip():
+                err(f"{F_DISC}: {r['structure_id']} sin {fld}.")
+        if split(r["reference_ids"]) != split(t["specific_reference_ids"]):
+            err(f"{F_DISC}: {r['structure_id']} cita referencias distintas de las de la taxonomía.")
+        if r["independent_review_required"] != "true":
+            err(f"{F_DISC}: {r['structure_id']} debe exigir revisión independiente.")
+    if len(errors) == n0:
+        ok(f"Referencias anatómicas ({len(refs)}) y subdivisiones discutidas ({len(disc)}): coherentes con la taxonomía; estado de comprobación calculado.")
 
     # --- familias
     n0 = len(errors)
@@ -537,11 +668,25 @@ def main():
         err(f"{PLAN}: debe indicar «{n_new} familias nuevas» pendientes (F23 excluida).")
     if sum(1 for s in states.values() if s == "provisional") != 1 or states.get("F23") != "provisional":
         err("F23: debe ser la única familia en estado provisional.")
-    if len(f23) != 23 or len({r["f23_structure_id"] for r in f23}) != 23:
-        err(f"{F_F23}: debe contener las 23 estructuras de F23, una vez cada una.")
+    f23_ids = [r["f23_structure_id"] for r in f23]
+    dup = sorted(k for k, v in collections.Counter(f23_ids).items() if v > 1)
+    if dup:
+        err(f"{F_F23}: estructuras de F23 duplicadas: {dup}.")
+    if set(f23_ids) - F23_STRUCTURES:
+        err(f"{F_F23}: estructuras que no son de F23: {sorted(set(f23_ids) - F23_STRUCTURES)}.")
+    if F23_STRUCTURES - set(f23_ids):
+        err(f"{F_F23}: faltan estructuras de F23 por asignar: {sorted(F23_STRUCTURES - set(f23_ids))}.")
     for r in f23:
+        if r["mapping_type"] not in enums["f23_mapping_type"]:
+            err(f"{F_F23}: tipo de correspondencia inexistente «{r['mapping_type']}» en {r['f23_structure_id']}.")
         if r["new_structure_id"] not in tax_by:
-            err(f"{F_F23}: {r['f23_structure_id']} se asigna a una estructura inexistente.")
+            err(f"{F_F23}: {r['f23_structure_id']} se asigna a una estructura inexistente ({r['new_structure_id']}).")
+        elif tax_by[r["new_structure_id"]]["screenable"] != "true":
+            err(f"{F_F23}: {r['f23_structure_id']} se asigna a un contenedor regional.")
+        if "no se importan" not in r["note"].lower() and r["mapping_type"] == "exact":
+            err(f"{F_F23}: la nota de {r['f23_structure_id']} debe aclarar que la asignación no importa resultados ni es evidencia.")
+    if any(c.startswith(("status_", "evidence", "study", "confidence")) for c in dic["csv_columns"][F_F23]):
+        err(f"{F_F23}: la correspondencia de F23 no puede contener columnas de evidencia.")
     if len(errors) == n0:
         ok("F23: investigación provisional existente (PR #377), fuera del recuento de familias nuevas; sus 23 estructuras tienen correspondencia explícita.")
 

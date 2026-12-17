@@ -268,7 +268,8 @@
     ],
     "anatomical_screening_status": [
       "not_screened",
-      "declared_or_identified_pending_review",
+      "seed_anchor_candidate_pending_review",
+      "identified_pending_review",
       "screened_relevant",
       "screened_not_relevant",
       "insufficient_information"
@@ -365,6 +366,43 @@
       "proposed_pending_independent_review",
       "validated"
     ],
+    "subdivision_nature": [
+      "muscle",
+      "muscle_head",
+      "recognized_portion",
+      "discussed_subdivision",
+      "measurement_region",
+      "nomenclature_group",
+      "registration_group",
+      "container"
+    ],
+    "justification_level": [
+      "nomenclature_recognized",
+      "anatomical_description_supported",
+      "functional_interpretation",
+      "discussed_subdivision",
+      "dossier_convention"
+    ],
+    "reference_check_status": [
+      "not_applicable",
+      "general_works_edition_unverified",
+      "specific_reference_emg_only",
+      "specific_reference_metadata_only",
+      "specific_reference_abstract_checked"
+    ],
+    "reference_kind": [
+      "anatomical_study",
+      "anatomical_review",
+      "emg_study"
+    ],
+    "verification_level": [
+      "abstract_read",
+      "metadata_only"
+    ],
+    "f23_mapping_type": [
+      "exact",
+      "pending_review"
+    ],
     "correspondence_type": [
       "exact",
       "aggregate",
@@ -379,7 +417,13 @@
     "anatomical_resolution": "structure: la relación se registra a nivel de una estructura de la taxonomía; engine_group_only: el seed declara solo el grupo del motor y su correspondencia anatómica tiene varios candidatos.",
     "entity_type": "region: contenedor regional o región de un músculo; group: agrupación anatómica; muscle: músculo; head: cabeza; portion: porción.",
     "correspondence_type": "exact: la estructura coincide con lo que representa el grupo del motor; aggregate: el grupo agrega esta estructura contenida por completo; partial: solapamiento incompleto; pending_review: correspondencia ambigua o dependiente de la composición del grupo, no definida por el seed; none: sin correspondencia.",
-    "anchor_for_seed_relations": "La estructura marca el cribado anatómico de una relación declarada en el seed para ese grupo. Una relación declarada identifica como máximo la estructura ancla, nunca sus subdivisiones.",
+    "is_anchor_candidate": "La estructura es una candidata de anclaje del grupo del motor: permite marcar para revisión las relaciones que el seed declara para el grupo. Un grupo puede tener varias candidatas. El anclaje no demuestra que la estructura participe en el ejercicio, no equivale a una relación anatómica confirmada ni permite inferir una contribución individual.",
+    "anchor_candidate_structure_ids": "Todas las estructuras candidatas de anclaje del grupo del motor de la relación (separadas por ;). Es un dato de gestión del cribado, no una afirmación de participación muscular.",
+    "anatomical_structure_id": "Solo se rellena cuando el grupo tiene una única candidata y su correspondencia es exact. En los demás casos queda vacío y la relación se registra a nivel de grupo del motor.",
+    "subdivision_nature": "Naturaleza de la entrada: muscle y muscle_head (denominación anatómica), recognized_portion (porción descrita), discussed_subdivision (separación anatómica discutida), measurement_region (región definida por la medición, no estructura anatómica), nomenclature_group (agrupación con denominación establecida), registration_group (agrupación de este expediente para registrar resultados) y container (contenedor regional).",
+    "justification_level": "Base de la entrada: nomenclature_recognized (denominación reconocida), anatomical_description_supported (descripción respaldada por un estudio comprobado), functional_interpretation (interpretación funcional), discussed_subdivision (subdivisión discutida), dossier_convention (convención de este expediente). Ninguna implica validación independiente.",
+    "reference_check_status": "Estado de comprobación de las referencias de la estructura, según su referencia anatómica más fuerte: specific_reference_abstract_checked (estudio anatómico con resumen leído), specific_reference_metadata_only (solo metadatos), specific_reference_emg_only (solo estudios de EMG, que no son evidencia anatómica), general_works_edition_unverified (solo obras generales sin comprobar la edición) o not_applicable (convención del expediente).",
+    "f23_mapping_type": "Tipo de correspondencia de una estructura de F23. Es una asignación de nombres y resolución, no un resultado científico ni evidencia.",
     "status_*": "Estado de evidencia por dominio: hypertrophy, emg, biomechanics, kinematics_kinetics, strength_performance, anatomy_context. Mismos valores que evidence_status.",
     "global_provisional_status": "Conclusión global provisional; no sustituye al estado por dominio. Vacío o not_evaluated hasta que exista alguna evidencia evaluada.",
     "seed_contribution": "Valor del motor (convención de conteo). No es evidencia ni coeficiente propuesto."
@@ -446,6 +490,7 @@
       "exercise_id",
       "anatomical_structure_id",
       "anatomical_resolution",
+      "anchor_candidate_structure_ids",
       "engine_group",
       "relation_origin",
       "seed_primary_or_secondary",
@@ -527,9 +572,13 @@
       "parent_id",
       "hierarchy_level",
       "screenable",
+      "subdivision_nature",
+      "justification_level",
       "anatomical_description",
       "granularity_rationale",
       "reference_sources",
+      "reference_check_status",
+      "specific_reference_ids",
       "validation_status",
       "measurement_limitations"
     ],
@@ -537,7 +586,7 @@
       "structure_id",
       "engine_group",
       "correspondence_type",
-      "anchor_for_seed_relations",
+      "is_anchor_candidate",
       "is_primary_mapping",
       "justification",
       "validation_status"
@@ -548,6 +597,35 @@
       "new_structure_id",
       "mapping_type",
       "note"
+    ],
+    "17-REFERENCIAS-ANATOMICAS.csv": [
+      "reference_id",
+      "authors",
+      "year",
+      "title",
+      "journal",
+      "volume_pages",
+      "doi",
+      "pmid",
+      "reference_kind",
+      "verification_level",
+      "verified_on",
+      "what_it_supports",
+      "what_it_does_not_support",
+      "linked_structure_ids"
+    ],
+    "18-SUBDIVISIONES-DISCUTIDAS.csv": [
+      "structure_id",
+      "structure_name",
+      "entity_type",
+      "subdivision_nature",
+      "what_is_classified",
+      "anatomical_evidence",
+      "measurement_region_evidence",
+      "remaining_uncertainty",
+      "pending_decision",
+      "reference_ids",
+      "independent_review_required"
     ]
   },
   "multivalued": {
