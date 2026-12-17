@@ -57,8 +57,6 @@ Las preguntas de este bloque necesitan criterio especializado en anatomía, entr
 |---|---|---|
 | R-15 | Los DOI, la clasificación de evidencia, la interpretación de algunos resultados, las cohortes compartidas y la disponibilidad de textos completos de F23 | Si se corrige y se cierra F23, y si sus fuentes y conclusiones pasan a las matrices 03 y 05 |
 
-| R-15 | Los DOI, la clasificación de evidencia, la interpretación de algunos resultados, las cohortes compartidas y la disponibilidad de textos completos de F23 | Si se corrige y se cierra F23, y si sus fuentes y conclusiones pasan a las matrices 03 y 05 |
-
 
 ### A7. Fuentes anatómicas, referencias y ediciones
 

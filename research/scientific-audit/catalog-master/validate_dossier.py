@@ -721,6 +721,19 @@ def main():
     if len(errors) == n0:
         ok("F23: investigación provisional existente (PR #377), fuera del recuento de familias nuevas; sus 23 estructuras tienen correspondencia explícita.")
 
+    # --- lista de revisión humana: identificadores R-01 a R-22, una vez cada uno, 18 en el bloque A y 4 en el bloque B
+    n0 = len(errors)
+    rv = (base / "19-REVISION-HUMANA-PENDIENTE.md").read_text(encoding="utf-8")
+    if "## Bloque B" not in rv:
+        err("19-REVISION-HUMANA-PENDIENTE.md: falta el bloque B.")
+    else:
+        ra, rb = rv.split("## Bloque B", 1)
+        ids_a, ids_b = re.findall(r"^\| (R-\d\d) \|", ra, re.M), re.findall(r"^\| (R-\d\d) \|", rb, re.M)
+        if sorted(ids_a + ids_b) != [f"R-{i:02d}" for i in range(1, 23)] or len(ids_a) != 18 or len(ids_b) != 4:
+            err(f"19-REVISION-HUMANA-PENDIENTE.md: deben existir R-01 a R-22 una sola vez (18 en el bloque A y 4 en el B); hay {len(ids_a)} y {len(ids_b)}.")
+    if len(errors) == n0:
+        ok("Lista de revisión humana: R-01 a R-22 una sola vez (18 científicas y profesionales, 4 técnicas y editoriales).")
+
     # --- fuentes
     sid = [r["study_id"] for r in src]
     if len(set(sid)) != len(sid):

@@ -123,6 +123,7 @@ NEGATIVE = [
     ("Plan  recuento de familias nuevas incoherente con los estados", sub_text("10-PLAN-DE-INVESTIGACION.md", "38 familias nuevas", "37 familias nuevas"), "familias nuevas"),
     ("Panel  contador alterado a mano", sub_text("09-PANEL-DE-COBERTURA.md", "| UpperBack | 53 | 2 | 106 | 53 |", "| UpperBack | 53 | 2 | 106 | 59 |"), "no coincide con los contadores"),
     ("F23  estado de un ejercicio de F23 devuelto a no iniciado", set_cell(INV, "exercise_id", "good-morning", "research_status", "not_started"), "investigación existente"),
+    ("Revisión humana  identificador repetido en la lista de cuestiones", sub_text("19-REVISION-HUMANA-PENDIENTE.md", "| R-14 |", "| R-15 |"), "R-01 a R-22 una sola vez"),
     ("Inventario  ejercicio del seed ausente", remove_row(INV, "exercise_id", "band-pull-apart"), "faltan ejercicios del seed"),
 ]
 
