@@ -1,0 +1,40 @@
+# MANIFEST
+
+Relación completa de archivos incorporados (excluidos `README.md` y este `MANIFEST.md`). Las rutas originales son relativas a `Trazo-auditoria-cientifica/`. SHA-256 abreviado (12 caracteres) del original y de la copia; son distintos solo cuando se sustituyó la denominación del revisor.
+
+| # | Ruta original | Ruta de destino (relativa a `f23-independent-review/`) | Bytes copia | SHA original | SHA copia | Sustituciones de denominación |
+|---|---|---|---|---|---|---|
+| 1 | `investigacion-contribuciones-musculares/P1-F23-RESUMEN-EJECUTIVO.md` | `f23/P1-F23-RESUMEN-EJECUTIVO.md` | 2432 | 5f553d769365 | 5f553d769365 | 0 |
+| 2 | `investigacion-contribuciones-musculares/P1-F23-INFORME-GENERAL.md` | `f23/P1-F23-INFORME-GENERAL.md` | 20626 | c3677eda67b6 | c3677eda67b6 | 0 |
+| 3 | `investigacion-contribuciones-musculares/P1-F23-HISTORIAL-DE-CAMBIOS.md` | `f23/P1-F23-HISTORIAL-DE-CAMBIOS.md` | 5490 | f08d2bc3fe1d | f08d2bc3fe1d | 0 |
+| 4 | `investigacion-contribuciones-musculares/P1-F23-COMPARACION-VARIANTES.md` | `f23/P1-F23-COMPARACION-VARIANTES.md` | 6221 | 61fe4b503f83 | 61fe4b503f83 | 0 |
+| 5 | `investigacion-contribuciones-musculares/P1-F23-MATRIZ-COBERTURA.csv` | `f23/P1-F23-MATRIZ-COBERTURA.csv` | 57745 | 128320c725e1 | 128320c725e1 | 0 |
+| 6 | `investigacion-contribuciones-musculares/P1-F23-FICHAS-EJERCICIO-MUSCULO.md` | `f23/P1-F23-FICHAS-EJERCICIO-MUSCULO.md` | 159964 | bc95c2de18ca | bc95c2de18ca | 0 |
+| 7 | `investigacion-contribuciones-musculares/P1-F23-REGISTRO-BUSQUEDAS.md` | `f23/P1-F23-REGISTRO-BUSQUEDAS.md` | 13169 | 82bfaa9fd58f | 82bfaa9fd58f | 0 |
+| 8 | `investigacion-contribuciones-musculares/P1-F23-COTEJOS-ESTUDIOS-PRIORITARIOS.md` | `f23/P1-F23-COTEJOS-ESTUDIOS-PRIORITARIOS.md` | 11780 | 5d76d3e1642e | 5d76d3e1642e | 0 |
+| 9 | `investigacion-contribuciones-musculares/P1-F23-COTEJOS-PLANTILLA.csv` | `f23/P1-F23-COTEJOS-PLANTILLA.csv` | 53117 | 8eb41353f443 | 8eb41353f443 | 0 |
+| 10 | `investigacion-contribuciones-musculares/P1-F23-DECISIONES-Y-EXCLUSIONES.md` | `f23/P1-F23-DECISIONES-Y-EXCLUSIONES.md` | 4831 | e72a90f6e2a7 | e72a90f6e2a7 | 0 |
+| 11 | `investigacion-contribuciones-musculares/P1-F23-LIMITACIONES-Y-PENDIENTES.md` | `f23/P1-F23-LIMITACIONES-Y-PENDIENTES.md` | 4333 | 68234881f88f | 68234881f88f | 0 |
+| 12 | `investigacion-contribuciones-musculares/REGISTRO-FUENTES-CIENTIFICAS.csv` | `sources/REGISTRO-FUENTES-CIENTIFICAS.csv` | 166911 | abe30a34f9d0 | 896b4d7ef232 | 38 |
+| 13 | `investigacion-contribuciones-musculares/PROTOCOLO-INVESTIGACION-CONTRIBUCIONES-MUSCULARES.md` | `methodology/PROTOCOLO-INVESTIGACION-CONTRIBUCIONES-MUSCULARES.md` | 26649 | f8b169845c11 | f8b169845c11 | 0 |
+| 14 | `investigacion-contribuciones-musculares/LISTA-COTEJO-CALIDAD-ESTUDIOS.md` | `methodology/LISTA-COTEJO-CALIDAD-ESTUDIOS.md` | 6380 | 94270c09a191 | 94270c09a191 | 0 |
+| 15 | `investigacion-contribuciones-musculares/PLANTILLA-COTEJO-ESTUDIO.csv` | `methodology/PLANTILLA-COTEJO-ESTUDIO.csv` | 2425 | d0a0f98018e4 | d0a0f98018e4 | 0 |
+| 16 | `investigacion-contribuciones-musculares/ESTRATEGIA-BUSQUEDA-BIBLIOGRAFICA.md` | `methodology/ESTRATEGIA-BUSQUEDA-BIBLIOGRAFICA.md` | 6168 | 2540e42920c5 | 2540e42920c5 | 0 |
+| 17 | `investigacion-contribuciones-musculares/FICHA-CIENTIFICA-EJERCICIO-MUSCULO.md` | `methodology/FICHA-CIENTIFICA-EJERCICIO-MUSCULO.md` | 7549 | 53db34f305ee | 53db34f305ee | 0 |
+| 18 | `investigacion-contribuciones-musculares/PROCEDIMIENTO-DOBLE-REVISION.md` | `methodology/PROCEDIMIENTO-DOBLE-REVISION.md` | 6402 | 0777fcf0545a | 0777fcf0545a | 0 |
+| 19 | `investigacion-contribuciones-musculares/PRIORIZACION-INVESTIGACION.md` | `methodology/PRIORIZACION-INVESTIGACION.md` | 6570 | c5e0ac6c3cd4 | c5e0ac6c3cd4 | 0 |
+| 20 | `investigacion-contribuciones-musculares/DECISIONES-PENDIENTES-INVESTIGACION.md` | `methodology/DECISIONES-PENDIENTES-INVESTIGACION.md` | 7397 | ef287be0d5aa | ef287be0d5aa | 0 |
+| 21 | `investigacion-contribuciones-musculares/TAXONOMIA-MUSCULAR-PROPUESTA.csv` | `methodology/TAXONOMIA-MUSCULAR-PROPUESTA.csv` | 48345 | 8e8ccd9791f3 | 8e8ccd9791f3 | 0 |
+| 22 | `investigacion-contribuciones-musculares/MAPA-FAMILIAS-EJERCICIOS-INVESTIGACION.csv` | `methodology/MAPA-FAMILIAS-EJERCICIOS-INVESTIGACION.csv` | 70626 | 6b0033a87e5c | 6b0033a87e5c | 0 |
+| 23 | `investigacion-contribuciones-musculares/MATRIZ-COBERTURA-INVESTIGACION.csv` | `methodology/MATRIZ-COBERTURA-INVESTIGACION.csv` | 105945 | 3efdab341654 | 67763e46ac58 | 15 |
+| 24 | `investigacion-contribuciones-musculares/PILOTO-ELEVACIONES-LATERALES.md` | `pilots-and-verification/PILOTO-ELEVACIONES-LATERALES.md` | 15483 | 19c5b8d22f36 | 19c5b8d22f36 | 0 |
+| 25 | `investigacion-contribuciones-musculares/PILOTO-ADUCCION.md` | `pilots-and-verification/PILOTO-ADUCCION.md` | 12647 | 20381754ee20 | 20381754ee20 | 0 |
+| 26 | `investigacion-contribuciones-musculares/PILOTO-SENTADILLA-PRENSA.md` | `pilots-and-verification/PILOTO-SENTADILLA-PRENSA.md` | 23401 | bcc846ee478f | bcc846ee478f | 0 |
+| 27 | `investigacion-contribuciones-musculares/RESULTADO-PILOTO-Y-VALIDACION-METODOLOGIA.md` | `pilots-and-verification/RESULTADO-PILOTO-Y-VALIDACION-METODOLOGIA.md` | 16331 | bcfb4b31feb0 | bcfb4b31feb0 | 0 |
+| 28 | `investigacion-contribuciones-musculares/COTEJOS-ESTUDIOS-PRIORITARIOS.md` | `pilots-and-verification/COTEJOS-ESTUDIOS-PRIORITARIOS.md` | 11581 | fd73e66f6f37 | fd73e66f6f37 | 0 |
+| 29 | `investigacion-contribuciones-musculares/VERIFICACION-ESTADISTICA-PILOTOS.md` | `pilots-and-verification/VERIFICACION-ESTADISTICA-PILOTOS.md` | 25724 | 6fd21fc8b0e5 | 6fd21fc8b0e5 | 0 |
+| 30 | `investigacion-contribuciones-musculares/VERIFICACION-AUDITORIA-CATALOGO-2026-12-16.md` | `pilots-and-verification/VERIFICACION-AUDITORIA-CATALOGO-2026-12-16.md` | 8079 | 7ca49026530b | 7ca49026530b | 0 |
+
+Total: 30 archivos, 914321 bytes (sin contar README.md y MANIFEST.md).
+
+No incorporado: copias de seguridad (`_copias-seguridad/`), duplicados y archivos temporales. No hay artículos ni suplementos de terceros.
