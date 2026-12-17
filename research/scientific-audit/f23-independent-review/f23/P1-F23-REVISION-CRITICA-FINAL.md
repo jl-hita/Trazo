@@ -15,14 +15,14 @@ Cada relación se revisó en `P1-F23-REVISION-69-RELACIONES.csv` con cinco colum
 | Estado | Rumano con barra | Rumano con mancuernas | Buenos días con barra | Total |
 |---|---|---|---|---|
 | Evidencia directa consistente | 0 | 0 | 0 | 0 |
-| Evidencia directa limitada | 8 | 0 | 7 | 15 |
+| Evidencia directa limitada | 8 | 0 | 6 | 14 |
 | Evidencia indirecta | 1 | 0 | 1 | 2 |
 | Evidencia insuficiente | 5 | 0 | 5 | 10 |
 | Resultados contradictorios o dependientes de la técnica | 0 | 0 | 1 | 1 |
 | Sin estudios directos localizados | 9 | 23 | 9 | 41 |
 | **Total** | 23 | 23 | 23 | 69 |
 
-45 relaciones muestran una etiqueta de estado distinta de la entrega anterior, casi todas por la unificación del vocabulario (por ejemplo, «Evidencia insuficiente» sin datos pasa a «Sin estudios directos localizados»); una relación (buenos días × bíceps femoral, cabeza corta) sube de «Evidencia insuficiente» a «Evidencia directa limitada» solo de modelado en el cierre definitivo (C-29). El resto conserva el estado y solo se revisaron su justificación y sus referencias. Impacto elevado: 16 relaciones, revisadas de nuevo:
+45 relaciones muestran una etiqueta de estado distinta de la entrega anterior, casi todas por la unificación del vocabulario (por ejemplo, «Evidencia insuficiente» sin datos pasa a «Sin estudios directos localizados»); una relación (buenos días × bíceps femoral, cabeza corta) pasa de «Evidencia insuficiente» a «Evidencia biomecánica/modelizada específica, de confianza muy baja» en el cierre definitivo (C-29 y C-32). El resto conserva el estado y solo se revisaron su justificación y sus referencias. Impacto elevado: 16 relaciones, revisadas de nuevo:
 
 | Ejercicio | taxId | Estado anterior | Estado final | Cambio |
 |---|---|---|---|---|

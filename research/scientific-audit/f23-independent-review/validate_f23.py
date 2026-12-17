@@ -18,11 +18,12 @@ STATES = {
     "Evidencia insuficiente",
     "Resultados contradictorios o dependientes de la técnica",
     "Sin estudios directos localizados",
+    "Evidencia biomecánica/modelizada específica, de confianza muy baja",
 }
 CORR_TYPES = {"exact", "aggregate", "partial", "pending_review", "none"}
 ACCESS_PREFIX = ("1 Texto completo", "2 Texto parcial", "3 Solo resumen")
 RETRACTED = {"REF-0038"}
-REQUIRED_CHANGES = [f"C-{n}" for n in range(10, 32)]
+REQUIRED_CHANGES = [f"C-{n}" for n in range(10, 33)]
 REF_RE = re.compile(r"REF-\d{4}")
 COHORT_PAIRS = [("REF-0012", "REF-0039"), ("REF-0064", "REF-0073")]
 

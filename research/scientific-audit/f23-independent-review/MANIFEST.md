@@ -88,3 +88,21 @@ Modificados o añadidos tras la sección anterior (SHA-256 abreviado de la versi
 | `validate_f23.py` | modificado | 10756 | 0e308bbfe38b |
 | `f23/P1-F23-CIERRE-FINAL.md` | nuevo | 10209 | d32ae8434780 |
 | `methodology/F01-PREPARACION.md` | nuevo | 4418 | cfdf97a5deca |
+
+
+## Corrección terminológica R-IND-02 (17-12-2026)
+
+Archivos modificados (SHA-256 abreviado de la versión actual).
+
+| Archivo | Bytes | SHA-256 (12) |
+|---|---|---|
+| `f23/P1-F23-CIERRE-FINAL.md` | 11716 | e7b44e30e37f |
+| `f23/P1-F23-HISTORIAL-DE-CAMBIOS.md` | 16929 | efdf71134ac5 |
+| `f23/P1-F23-MATRIZ-COBERTURA.csv` | 76686 | ef7a27fcfa78 |
+| `f23/P1-F23-REVISION-69-RELACIONES.csv` | 69372 | 0c8943fb7a86 |
+| `f23/P1-F23-REVISION-CRITICA-FINAL.md` | 9752 | 319dec4decdf |
+| `f23/P1-F23-FICHAS-EJERCICIO-MUSCULO.md` | 174058 | 5aa1aa17ef01 |
+| `f23/P1-F23-INFORME-GENERAL.md` | 27314 | a5ef9dc0527c |
+| `f23/P1-F23-RESUMEN-EJECUTIVO.md` | 3516 | 590872b7ad94 |
+| `methodology/MATRIZ-COBERTURA-INVESTIGACION.csv` | 107672 | 30fbdc728c45 |
+| `validate_f23.py` | 10832 | 82b9d613f730 |
