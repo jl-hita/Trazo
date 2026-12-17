@@ -36,22 +36,24 @@ Técnica, posición, agarre, amplitud, carga y tempo **según el seed y la fuent
 
 ## 4. Grupos musculares declarados por el seed
 
-| Grupo | Primario/secundario | Contribución del seed | Función del seed | ID de relación |
-|---|---|---|---|---|
+| Grupo del motor | Estructura anatómica ancla (14) | Primario/secundario | Contribución del seed | Función del seed | ID de relación |
+|---|---|---|---|---|---|
 
 Los valores de contribución son parámetros del modelo, **no** evidencia.
 
-## 5. Cribado de posibles músculos omitidos
+## 5. Cribado de posibles estructuras omitidas
 
-| Grupo | Estado de cribado | Relevancia evaluada | Justificación | ID de relación nueva (si procede) |
+| Estructura (`structure_id`) | Estado de cribado | Relevancia evaluada | Justificación | ID de relación nueva (si procede) |
 |---|---|---|---|---|
 
-Se examinan los 20 grupos. Los descartados se justifican; los no examinados siguen como `not_screened`.
+Se examinan las estructuras de [13-TAXONOMIA-ANATOMICA.csv](13-TAXONOMIA-ANATOMICA.csv) (cribado anatómico) y, por continuidad, los 20 grupos del motor. Los descartados se justifican; los no examinados siguen como `not_screened`.
 
-## 6. Evidencia por grupo muscular
+## 6. Evidencia por estructura anatómica y dominio
 
-| Grupo | Estado de evidencia | Tipos de evidencia | Aplicabilidad | Confianza | Estudios (`study_id`) |
-|---|---|---|---|---|---|
+Se registra a la resolución que informa cada estudio. Un resultado de una agrupación no se atribuye a sus componentes.
+
+| Estructura | Hipertrofia | EMG | Biomecánica | Cinemática y cinética | Fuerza y rendimiento | Anatomía (contexto) | Aplicabilidad | Confianza | Estudios (`study_id`) |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## 7. Resultados de hipertrofia
 
@@ -85,7 +87,7 @@ Búsqueda (bases, fechas, límites), acceso a textos, calidad de los estudios, c
 
 ## 13. Conclusiones provisionales
 
-Una por grupo muscular, con su estado de evidencia, su confianza y la extrapolación realizada. **Provisional, sin revisión independiente.** Sin coeficientes.
+Una por estructura anatómica, con sus estados de evidencia por dominio, su confianza y la extrapolación realizada. **Provisional, sin revisión independiente.** Sin coeficientes.
 
 ## 14. Pendientes
 

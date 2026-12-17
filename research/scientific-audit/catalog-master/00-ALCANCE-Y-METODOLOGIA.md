@@ -52,7 +52,9 @@ Cada vez que un estudio se usa para una relación, se declara su nivel de aplica
 
 **La extrapolación se declara siempre**: qué se traslada, de qué estudio a qué ejercicio, y qué diferencias podrían invalidarla. Compartir nombre, equipo o patrón de movimiento no basta para equiparar dos ejercicios.
 
-## 5. Estados de evidencia (por relación ejercicio-músculo)
+## 5. Estados de evidencia (por relación y por dominio)
+
+El estado se registra **por dominio de evidencia** (sección 3). Una relación puede estar `direct_limited` en EMG e `insufficient` en hipertrofia; no se fuerza un único estado.
 
 | Código | Estado | Uso |
 |---|---|---|
@@ -64,47 +66,67 @@ Cada vez que un estudio se usa para una relación, se declara su nivel de aplica
 | `insufficient` | Evidencia insuficiente | Se buscó y no hay estudios que permitan concluir. **No implica ausencia de participación** |
 | `not_pertinent` | No pertinente | Solo con justificación documentada tras examinar la relación |
 
+La tabla de estados se aplica a cada dominio.
+
 La **confianza** de la conclusión (`very_low`, `low`, `moderate`, `high`) es un campo **independiente** del estado de evidencia. No se asigna confianza alta por el mero número de publicaciones: varias publicaciones de una misma cohorte, método o grupo cuentan como una sola línea de evidencia (`cohort_group_id`).
 
-## 6. Dos matrices distintas
+## 6. Granularidad anatómica
 
-- **[03-MATRIZ-RELACIONES-MUSCULARES.csv](03-MATRIZ-RELACIONES-MUSCULARES.csv):** una fila por relación ejercicio-músculo **declarada por el seed**. Los coeficientes actuales figuran como valores del modelo, no como evidencia. Las relaciones nuevas que aparezcan durante la investigación se añaden aquí con `relation_origin = new_candidate` y se enlazan con su fila de cribado.
-- **[04-MATRIZ-CRIBADO-MUSCULAR.csv](04-MATRIZ-CRIBADO-MUSCULAR.csv):** una fila por cada combinación de los ejercicios con los 20 grupos del modelo vigente. **No afirma que todas sean relaciones reales.** Sirve para que la investigación no se limite a los músculos ya declarados.
+Los 20 grupos del motor de TRAZO **no son el universo anatómico de la investigación**: son parámetros del producto que agregan estructuras distintas. La investigación registra la evidencia en una taxonomía anatómica propia ([13-TAXONOMIA-ANATOMICA.csv](13-TAXONOMIA-ANATOMICA.csv), descrita en [15](15-TAXONOMIA-ANATOMICA.md)), independiente del producto y de la taxonomía de familias de ejercicios.
 
-Estado inicial del cribado: `declared_pending_review` si la relación existe en el seed y `not_screened` si no. Una combinación no cribada no se marca como no pertinente: para ello debe examinarse, y su justificación se registra en `rationale`. Una combinación cribada y considerada relevante pasa a `screened_relevant` y se vincula con una fila nueva de la matriz 03.
+Reglas:
 
-Limitación estructural: el cribado usa los 20 grupos actuales. Un músculo que no pertenezca a ninguno (por ejemplo, un músculo concreto que el modelo agrupa con otros) se registra en `notes` como hallazgo; no se inventan grupos nuevos aquí.
+1. **Se registra al nivel anatómico que el estudio informa, ni más ni menos.** Un estudio que informa «isquiotibiales» se registra en la agrupación `AN-HAMS`; no se reparte entre bíceps femoral, semitendinoso y semimembranoso. Un estudio que informa «bíceps femoral» sin especificar la cabeza se registra en `AN-BF`, no en `AN-BF-LH` ni en `AN-BF-SH`.
+2. **Un resultado de una agrupación no es evidencia de sus componentes**, ni un resultado de un músculo lo es de sus cabezas o porciones. La inversa tampoco: un resultado de una cabeza no se generaliza al músculo completo.
+3. **Cada fuente registra su resolución anatómica** (`reported_structures` y `anatomical_resolution_note` en [05](05-REGISTRO-FUENTES.csv)): qué estructuras midió, con qué electrodos o modelo, y qué quedó sin separar.
+4. **Las subdivisiones propuestas no se asumen funcionalmente independientes.** Existen para poder registrar resultados que las separan, no porque la biomecánica las distinga.
+5. **No se inventan subdivisiones.** Si la literatura de un ejercicio separa una estructura que la taxonomía no contiene, se añade como hallazgo, con su referencia, y se anota en [08](08-REGISTRO-DECISIONES-Y-CAMBIOS.md).
+6. **La correspondencia con los grupos del motor** ([14](14-CORRESPONDENCIA-ANATOMIA-MOTOR.csv)) es solo de investigación y no autoriza cambios en la taxonomía del producto.
 
-## 7. Procedimiento de búsqueda bibliográfica
+## 7. Matrices
+
+| Matriz | Qué contiene | Qué no afirma |
+|---|---|---|
+| [03-MATRIZ-RELACIONES-MUSCULARES.csv](03-MATRIZ-RELACIONES-MUSCULARES.csv) | Relaciones ejercicio-estructura-grupo del motor: las **463 declaradas por el seed** más las que se identifiquen (`new_identification`) | Los valores `seed_contribution` son parámetros del motor, no evidencia ni coeficientes propuestos |
+| [04-MATRIZ-CRIBADO-MUSCULAR.csv](04-MATRIZ-CRIBADO-MUSCULAR.csv) | Cribado de los ejercicios × **20 grupos del motor** (3.060 combinaciones) | Que cada combinación sea una relación real |
+| [04-MATRIZ-CRIBADO-ANATOMICO.csv](04-MATRIZ-CRIBADO-ANATOMICO.csv) | Cribado de los ejercicios × estructuras anatómicas cribables | Que cada combinación sea una relación real |
+
+El cribado de los grupos del motor se conserva por continuidad. El cribado anatómico es el que debe guiar la investigación.
+
+**Estado inicial del cribado anatómico.** Una relación declarada por el seed para un grupo del motor identifica, como máximo, la estructura **ancla** de ese grupo ([14](14-CORRESPONDENCIA-ANATOMIA-MOTOR.csv)), que pasa a `declared_or_identified_pending_review`. Las subdivisiones de esa estructura y el resto de combinaciones quedan `not_screened`. Una combinación no se marca `screened_not_relevant` sin justificación escrita. Cuando se identifica una relación relevante, se añade a la matriz 03 con `relation_origin = new_identification` y se vincula desde el cribado.
+
+**No se confunden** relación anatómica, función biomecánica, actividad EMG, fuerza muscular estimada, hipertrofia y coeficiente del motor. Cada dominio de evidencia tiene su propia columna de estado en la matriz 03 (`status_hypertrophy`, `status_emg`, `status_biomechanics`, `status_kinematics_kinetics`, `status_strength_performance`, `status_anatomy_context`) y la conclusión global (`global_provisional_status`) es una síntesis provisional que no sustituye a los estados por dominio. Una relación puede tener varios estudios de distinto tipo.
+
+## 8. Procedimiento de búsqueda bibliográfica
 
 1. **Bases:** PubMed, Europe PMC, OpenAlex; Crossref para verificar la referencia (DOI, título, autores, año).
 2. **Cadenas:** se registran literalmente, con la fecha, la base, los límites aplicados, la paginación recorrida y el número de resultados. Ninguna cadena se reutiliza sin registrar su ejecución.
 3. **Criterios de inclusión y exclusión** definidos antes de cribar y registrados con el motivo de cada exclusión relevante.
 4. **Búsqueda de referencias** (hacia atrás) de los estudios relevantes y **de citas posteriores** (hacia delante) cuando la base lo permita.
-5. **Cohortes:** se comprueba si varias publicaciones proceden de la misma cohorte y se les asigna el mismo `cohort_group_id`.
+5. **Cohortes:** se comprueba si varias publicaciones proceden de la misma cohorte y se les asigna el mismo `cohort_group_id`; las publicaciones de una misma cohorte cuentan como una línea de evidencia para evitar el doble conteo.
 6. **Nivel de lectura** (`reading_level`): `full_text` (leído el texto completo), `partial_text`, `abstract` o `metadata`. Una referencia de la que solo se consultaron título o metadatos **no se considera leída**.
 7. **Acceso:** se respeta la licencia y el acceso de cada fuente. No se evitan restricciones de acceso. Solo se redistribuye texto con licencia que lo permita; en el resto se guarda la referencia, el identificador y el estado de acceso.
 8. **Verificación** (`verification_status`): cada DOI y PMID se comprueba antes de darlo por válido.
 9. **Exhaustividad:** una búsqueda se describe como exhaustiva solo si se puede demostrar; en otro caso se describe como «sistemática pero no exhaustiva» y se enumeran sus límites.
 
-## 8. Calidad de los estudios
+## 9. Calidad de los estudios
 
 Se valora cada estudio con la lista de cotejo del protocolo vigente (diseño, muestra, población, control de variables, medidas, estadística, comparaciones múltiples, conflictos de interés, aplicabilidad). Los resultados significativos se contrastan con sus intervalos de confianza y el número de comparaciones.
 
-## 9. Flujo de trabajo por familia
+## 10. Flujo de trabajo por familia
 
 1. Preparar el inventario de la familia y su criterio de agrupación.
-2. Cribar los 20 grupos para cada ejercicio de la familia.
+2. Cribar las estructuras anatómicas (y, por continuidad, los 20 grupos del motor) para cada ejercicio de la familia.
 3. Buscar y cribar bibliografía; registrar las cadenas.
 4. Leer y cotejar los estudios; registrar fuentes en [05-REGISTRO-FUENTES.csv](05-REGISTRO-FUENTES.csv).
 5. Completar las filas de la matriz 03 y las fichas ([06](06-PLANTILLA-FICHA-EJERCICIO.md)) y el informe de familia ([07](07-PLANTILLA-INFORME-FAMILIA.md)).
 6. Revisión crítica independiente (por una persona distinta de quien investigó) y registro de las correcciones en [08](08-REGISTRO-DECISIONES-Y-CAMBIOS.md).
 7. Solo entonces la familia puede pasar a `critical_review_completed` y, tras decisión expresa, a `closed`.
 
-## 10. Datos y validación
+## 11. Datos y validación
 
-Los valores permitidos de cada campo están en [12-DICCIONARIO-DE-DATOS.json](12-DICCIONARIO-DE-DATOS.json). El script [validate_dossier.py](validate_dossier.py) comprueba la coherencia del expediente con el seed. El panel [09-PANEL-DE-COBERTURA.md](09-PANEL-DE-COBERTURA.md) se regenera desde los CSV; los porcentajes de cobertura no se usan como indicador de calidad científica.
+Los valores permitidos de cada campo están en [12-DICCIONARIO-DE-DATOS.json](12-DICCIONARIO-DE-DATOS.json). El diccionario describe la taxonomía anatómica, su correspondencia con el motor, el cribado anatómico, las relaciones, los estados de evidencia y de revisión y la aplicabilidad de las variantes. El script [validate_dossier.py](validate_dossier.py) comprueba la coherencia del expediente con el seed. El panel [09-PANEL-DE-COBERTURA.md](09-PANEL-DE-COBERTURA.md) se regenera desde los CSV; los porcentajes de cobertura no se usan como indicador de calidad científica.
 
-## 11. Fuera de alcance de esta metodología
+## 12. Fuera de alcance de esta metodología
 
 La revisión del campo `selectionPriority` (incluida su posible diferenciación entre hipertrofia y fuerza) es una fase posterior e independiente. No se desarrolla aquí.

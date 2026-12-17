@@ -29,6 +29,6 @@ Este inventario es un punto de partida: la pertenencia a una familia **no implic
 
 ## Estado de la investigación
 
-El expediente provisional de F23 está en la rama `research/f23-independent-review-package` (PR #377, no fusionada). Tiene correcciones pendientes (DOI, clasificación de evidencia, interpretación de algunos resultados, cohortes compartidas y disponibilidad de textos completos). **No se ha importado ninguna conclusión a las matrices de este expediente.** F23 usó 23 músculos o agrupaciones, frente a los 20 grupos del modelo vigente: la correspondencia está pendiente.
+El expediente provisional de F23 está en la rama `research/f23-independent-review-package` (PR #377, no fusionada). Tiene correcciones pendientes (DOI, clasificación de evidencia, interpretación de algunos resultados, cohortes compartidas y disponibilidad de textos completos). **No se ha importado ninguna conclusión a las matrices de este expediente.** La correspondencia explícita de las 23 estructuras que usó F23 con la taxonomía anatómica de investigación está en [16-CORRESPONDENCIA-F23.csv](../../16-CORRESPONDENCIA-F23.csv).
 
 Plantillas: [ficha de ejercicio](../../06-PLANTILLA-FICHA-EJERCICIO.md) · [informe de familia](../../07-PLANTILLA-INFORME-FAMILIA.md).

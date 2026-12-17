@@ -1,4 +1,4 @@
-exercise_id,muscle_group,already_declared_in_seed,screening_status,relevance_assessment,rationale,linked_relation_id,review_status
+exercise_id,engine_group,already_declared_in_seed,screening_status,relevance_assessment,rationale,linked_relation_id,review_status
 ab-wheel-rollout,Chest,false,not_screened,not_assessed,,,not_started
 ab-wheel-rollout,Lats,true,declared_pending_review,not_assessed,,REL-ab-wheel-rollout-Lats,not_started
 ab-wheel-rollout,UpperBack,false,not_screened,not_assessed,,,not_started

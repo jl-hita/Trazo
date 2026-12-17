@@ -22,7 +22,7 @@ Estado de investigación, ficha y revisión crítica por ejercicio.
 
 ## 5. Matriz de relaciones
 
-Extracto de [03](03-MATRIZ-RELACIONES-MUSCULARES.csv) y de [04](04-MATRIZ-CRIBADO-MUSCULAR.csv) para la familia: estado de evidencia, confianza y aplicabilidad por ejercicio y grupo. Se citan los `study_id`.
+Extracto de [03](03-MATRIZ-RELACIONES-MUSCULARES.csv) y de los cribados [anatómico](04-MATRIZ-CRIBADO-ANATOMICO.csv) y [de grupos del motor](04-MATRIZ-CRIBADO-MUSCULAR.csv) para la familia: estados de evidencia por dominio, confianza y aplicabilidad por ejercicio y estructura. Se citan los `study_id`.
 
 ## 6. Hallazgos comunes
 

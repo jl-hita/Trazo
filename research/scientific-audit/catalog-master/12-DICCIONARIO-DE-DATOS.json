@@ -1,6 +1,6 @@
 {
   "description": "Diccionario de datos del expediente maestro. Fuente de los valores permitidos que comprueba validate_dossier.py.",
-  "muscle_groups": [
+  "engine_groups": [
     "Chest",
     "Lats",
     "UpperBack",
@@ -249,7 +249,11 @@
     ],
     "relation_origin": [
       "seed",
-      "new_candidate"
+      "new_identification"
+    ],
+    "anatomical_resolution": [
+      "structure",
+      "engine_group_only"
     ],
     "seed_primary_or_secondary": [
       "primary",
@@ -261,6 +265,13 @@
       "screened_relevant",
       "screened_uncertain",
       "screened_not_relevant"
+    ],
+    "anatomical_screening_status": [
+      "not_screened",
+      "declared_or_identified_pending_review",
+      "screened_relevant",
+      "screened_not_relevant",
+      "insufficient_information"
     ],
     "relevance_assessment": [
       "not_assessed",
@@ -342,7 +353,36 @@
       "verified_doi",
       "verified_pmid",
       "discrepancy_found"
+    ],
+    "entity_type": [
+      "region",
+      "group",
+      "muscle",
+      "head",
+      "portion"
+    ],
+    "anatomical_validation_status": [
+      "proposed_pending_independent_review",
+      "validated"
+    ],
+    "correspondence_type": [
+      "exact",
+      "aggregate",
+      "partial",
+      "pending_review",
+      "none"
     ]
+  },
+  "field_notes": {
+    "engine_group": "Uno de los 20 grupos musculares del motor de TRAZO (parámetro del producto, no estructura anatómica).",
+    "structure_id": "Identificador estable de la taxonomía anatómica de investigación (13-TAXONOMIA-ANATOMICA.csv).",
+    "anatomical_resolution": "structure: la relación se registra a nivel de una estructura de la taxonomía; engine_group_only: el seed declara solo el grupo del motor y su correspondencia anatómica tiene varios candidatos.",
+    "entity_type": "region: contenedor regional o región de un músculo; group: agrupación anatómica; muscle: músculo; head: cabeza; portion: porción.",
+    "correspondence_type": "exact: la estructura coincide con lo que representa el grupo del motor; aggregate: el grupo agrega esta estructura contenida por completo; partial: solapamiento incompleto; pending_review: correspondencia ambigua o dependiente de la composición del grupo, no definida por el seed; none: sin correspondencia.",
+    "anchor_for_seed_relations": "La estructura marca el cribado anatómico de una relación declarada en el seed para ese grupo. Una relación declarada identifica como máximo la estructura ancla, nunca sus subdivisiones.",
+    "status_*": "Estado de evidencia por dominio: hypertrophy, emg, biomechanics, kinematics_kinetics, strength_performance, anatomy_context. Mismos valores que evidence_status.",
+    "global_provisional_status": "Conclusión global provisional; no sustituye al estado por dominio. Vacío o not_evaluated hasta que exista alguna evidencia evaluada.",
+    "seed_contribution": "Valor del motor (convención de conteo). No es evidencia ni coeficiente propuesto."
   },
   "csv_columns": {
     "01-INVENTARIO-MAESTRO.csv": [
@@ -404,14 +444,22 @@
     "03-MATRIZ-RELACIONES-MUSCULARES.csv": [
       "relation_id",
       "exercise_id",
-      "muscle_group",
+      "anatomical_structure_id",
+      "anatomical_resolution",
+      "engine_group",
       "relation_origin",
       "seed_primary_or_secondary",
       "seed_contribution",
       "seed_function",
       "seed_effective_secondary",
-      "screening_status",
-      "evidence_status",
+      "engine_screening_status",
+      "status_hypertrophy",
+      "status_emg",
+      "status_biomechanics",
+      "status_kinematics_kinetics",
+      "status_strength_performance",
+      "status_anatomy_context",
+      "global_provisional_status",
       "evidence_types",
       "functional_role",
       "study_ids",
@@ -424,8 +472,18 @@
     ],
     "04-MATRIZ-CRIBADO-MUSCULAR.csv": [
       "exercise_id",
-      "muscle_group",
+      "engine_group",
       "already_declared_in_seed",
+      "screening_status",
+      "relevance_assessment",
+      "rationale",
+      "linked_relation_id",
+      "review_status"
+    ],
+    "04-MATRIZ-CRIBADO-ANATOMICO.csv": [
+      "exercise_id",
+      "structure_id",
+      "declared_via_engine_group",
       "screening_status",
       "relevance_assessment",
       "rationale",
@@ -449,20 +507,55 @@
       "exercise_variants",
       "methods",
       "relevant_outcomes",
+      "reported_structures",
+      "anatomical_resolution_note",
+      "linked_structure_ids",
       "full_text_availability",
       "reading_level",
       "cohort_group_id",
       "limitations",
       "linked_exercise_ids",
-      "linked_muscle_groups",
+      "linked_engine_groups",
       "verification_status",
       "notes"
+    ],
+    "13-TAXONOMIA-ANATOMICA.csv": [
+      "structure_id",
+      "name_en",
+      "name_es",
+      "entity_type",
+      "parent_id",
+      "hierarchy_level",
+      "screenable",
+      "anatomical_description",
+      "granularity_rationale",
+      "reference_sources",
+      "validation_status",
+      "measurement_limitations"
+    ],
+    "14-CORRESPONDENCIA-ANATOMIA-MOTOR.csv": [
+      "structure_id",
+      "engine_group",
+      "correspondence_type",
+      "anchor_for_seed_relations",
+      "is_primary_mapping",
+      "justification",
+      "validation_status"
+    ],
+    "16-CORRESPONDENCIA-F23.csv": [
+      "f23_structure_id",
+      "f23_structure_name",
+      "new_structure_id",
+      "mapping_type",
+      "note"
     ]
   },
   "multivalued": {
     "evidence_types": "separado por ;",
     "study_ids": "separado por ;",
     "linked_exercise_ids": "separado por ;",
-    "linked_muscle_groups": "separado por ;"
+    "linked_engine_groups": "separado por ;",
+    "linked_structure_ids": "separado por ;",
+    "declared_via_engine_group": "separado por ;"
   }
 }

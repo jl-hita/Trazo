@@ -1,0 +1,24 @@
+f23_structure_id,f23_structure_name,new_structure_id,mapping_type,note
+ISQ-BFL,"Biceps femoris, long head",AN-BF-LH,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+ISQ-BFC,"Biceps femoris, short head",AN-BF-SH,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+ISQ-ST,Semitendinosus,AN-ST,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+ISQ-SM,Semimembranosus,AN-SM,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+GLU-MAX,Gluteus maximus,AN-GMAX,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+GLU-MED,Gluteus medius,AN-GMED,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+GLU-MIN,Gluteus minimus,AN-GMIN,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+ADD-MAG,Adductor magnus,AN-ADD-MAG,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+ADD-OTR,Other adductors (excluding adductor magnus),AN-ADD-OTHERS,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+QUA-RF,Rectus femoris,AN-RF,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+QUA-VAS,Vasti (aggregate),AN-VASTI,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+GAS,Gastrocnemius,AN-GAS,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+SOL,Soleus,AN-SOL,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+ERE-LUM,"Erector spinae, lumbar",AN-ERE-LUM,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+ERE-TOR,"Erector spinae, thoracic",AN-ERE-THO,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+MUL,Multifidus,AN-MULT,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+CUAD-LUM,Quadratus lumborum,AN-QL,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+RA,Rectus abdominis,AN-RA,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+OBL,Abdominal obliques (aggregate),AN-OBL,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+TVA,Transversus abdominis,AN-TVA,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+LAT,Latissimus dorsi,AN-LAT,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+TRAP,Trapezius (without portions),AN-TRAP,exact,Correspondencia de nombres y resolución; no se importan resultados de F23.
+ANT,Forearm muscles (composition to verify in the F23 dossier),AN-FOREARM,pending_review,La composición de la agrupación de F23 debe comprobarse en su expediente antes de fijar la correspondencia.

@@ -79,7 +79,7 @@ Cada celda es el número de ejercicios del seed con ese patrón asignados a cada
 
 ### Descomposición de `Accessory` (57 ejercicios)
 
-Los ejercicios `Accessory` se reparten en las familias siguientes. Cada una agrupa una acción articular y un conjunto de variantes comparable:
+Los 57 ejercicios `Accessory` se reparten en 16 familias; las otras 23 familias contienen solo ejercicios de otros patrones. Cada familia siguiente agrupa una acción articular y un conjunto de variantes comparable:
 
 | Familia | Nombre | Ejercicios Accessory |
 |---|---|---|
@@ -182,7 +182,11 @@ Conjuntos de ejercicios próximos que pueden parecer equivalentes y no lo son. C
 
 Dentro de cada familia, los ejercicios con rol `reference` y `variant` comparten contexto científico **potencial**; esa posibilidad solo se acepta cuando una ficha demuestre que las condiciones del estudio coinciden con las de la variante (ver aplicabilidad en [00](00-ALCANCE-Y-METODOLOGIA.md)). Los ejercicios con rol `independent` se investigan por separado.
 
-## 8. Limitaciones de esta clasificación
+## 8. Dos dimensiones distintas
+
+La taxonomía de **familias de ejercicios** (este documento) y la taxonomía **anatómica** ([15-TAXONOMIA-ANATOMICA.md](15-TAXONOMIA-ANATOMICA.md)) son independientes: una clasifica ejercicios, la otra estructuras musculares. Las etiquetas secundarias de [02-ASIGNACION-DE-FAMILIAS.csv](02-ASIGNACION-DE-FAMILIAS.csv) describen rasgos del ejercicio (patrón, equipo, mecánica, unilateralidad) y **nunca** son familias principales; la familia alternativa de un caso ambiguo está en su columna propia.
+
+## 9. Limitaciones de esta clasificación
 
 - La clasificación usa los datos del seed y su descripción; el seed no tiene campos de agarre, ancho de postura, inclinación exacta, amplitud ni tempo (ver [11](11-AUDITORIA-INICIAL-DEL-CATALOGO.md)). Las diferencias de técnica proceden de los nombres y de las instrucciones en texto libre.
 - Los cuatro rasgos que se tienen en cuenta (acción, resistencia, posición, unilateralidad) pueden entrar en conflicto; en esos casos prevalece la acción articular, y el caso se registra como ambiguo.

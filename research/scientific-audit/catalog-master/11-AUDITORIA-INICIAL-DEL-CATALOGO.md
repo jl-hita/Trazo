@@ -100,7 +100,7 @@ Nombres: el test `EveryExerciseNameIsUniqueAndPresentInBothLanguages` impone nom
 
 ## 8. Limitaciones del modelo de 20 grupos musculares
 
-El seed solo puede expresar una participación a nivel de grupo. Las limitaciones siguientes son estructurales y deben tenerse en cuenta antes de usar el cribado:
+El seed solo puede expresar una participación a nivel de grupo. Las limitaciones siguientes son estructurales. Por ellas, la investigación no usa los 20 grupos como universo anatómico: dispone de una taxonomía anatómica propia ([15](15-TAXONOMIA-ANATOMICA.md)) y conserva el cribado de los 20 grupos solo por continuidad.
 
 | Grupo del modelo | Lo que el grupo no distingue |
 |---|---|
@@ -141,7 +141,8 @@ Las 7 funciones cubren solo deltoides (3), glúteos (extensión de cadera), abdu
 - Revisión de `selectionPriority` y su posible diferenciación entre hipertrofia y fuerza (fase posterior e independiente).
 - Corrección de la documentación oficial desactualizada (H-01, H-04, H-05).
 - Normalización de vocabulario y nomenclatura de ids (los ids no se renombran sin una decisión explícita).
-- Cierre documental de F23 y correspondencia entre sus 23 músculos y los 20 grupos.
+- Cierre documental de F23 y revisión de la correspondencia explícita de sus 23 estructuras con la taxonomía anatómica ([16](16-CORRESPONDENCIA-F23.csv)).
+- Revisión independiente de la taxonomía anatómica propuesta y de su correspondencia con el motor.
 - Diseño de licencias y redistribución de textos científicos.
 
 ## 12. Qué no se ha hecho

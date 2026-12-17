@@ -1,0 +1,99 @@
+structure_id,engine_group,correspondence_type,anchor_for_seed_relations,is_primary_mapping,justification,validation_status
+AN-R-SHOULDER,,none,false,true,Contenedor regional sin correspondencia con grupos del motor.,proposed_pending_independent_review
+AN-R-THORAX-BACK,,none,false,true,Contenedor regional sin correspondencia con grupos del motor.,proposed_pending_independent_review
+AN-R-ARM,,none,false,true,Contenedor regional sin correspondencia con grupos del motor.,proposed_pending_independent_review
+AN-R-ABDOMEN,,none,false,true,Contenedor regional sin correspondencia con grupos del motor.,proposed_pending_independent_review
+AN-R-SPINE,,none,false,true,Contenedor regional sin correspondencia con grupos del motor.,proposed_pending_independent_review
+AN-R-HIP,,none,false,true,Contenedor regional sin correspondencia con grupos del motor.,proposed_pending_independent_review
+AN-R-THIGH,,none,false,true,Contenedor regional sin correspondencia con grupos del motor.,proposed_pending_independent_review
+AN-R-LEG,,none,false,true,Contenedor regional sin correspondencia con grupos del motor.,proposed_pending_independent_review
+AN-DELT,Deltoids,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-DELT-ANT,Deltoids,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-DELT-LAT,Deltoids,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-DELT-POST,Deltoids,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-RC,RotatorCuff,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-SSP,RotatorCuff,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ISP,RotatorCuff,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-TMI,RotatorCuff,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-SSC,RotatorCuff,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-TMA,Lats,pending_review,false,true,"El redondo mayor acompaña al dorsal ancho, pero no se sabe si el grupo Lats lo incluye.",proposed_pending_independent_review
+AN-PEC-MAJ,Chest,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-PEC-MAJ-CLAV,Chest,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-PEC-MAJ-STCO,Chest,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-PEC-MAJ-ABD,Chest,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-PEC-MIN,Chest,pending_review,false,true,El seed no define si Chest incluye el pectoral menor.,proposed_pending_independent_review
+AN-SERR,Serratus,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-LAT,Lats,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-TRAP,UpperBack,pending_review,true,true,El seed no define la composición anatómica de este grupo; se toma esta estructura como candidata (anclaje) y debe revisarse.,proposed_pending_independent_review
+AN-TRAP-UP,UpperBack,pending_review,false,true,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-TRAP-MID,UpperBack,pending_review,false,true,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-TRAP-LOW,UpperBack,pending_review,false,true,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-RHOM,UpperBack,pending_review,true,true,El seed no define la composición anatómica de este grupo; se toma esta estructura como candidata (anclaje) y debe revisarse.,proposed_pending_independent_review
+AN-BIC,Biceps,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-BIC-LH,Biceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-BIC-SH,Biceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-BRA,Biceps,pending_review,false,true,No se sabe si el grupo Biceps incluye el braquial.,proposed_pending_independent_review
+AN-BRR,Biceps,pending_review,false,true,No se sabe si el grupo Biceps incluye el braquiorradial.,proposed_pending_independent_review
+AN-BRR,Forearms,pending_review,false,false,El braquiorradial está en el antebrazo pero actúa sobre el codo.,proposed_pending_independent_review
+AN-TRI,Triceps,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-TRI-LONG,Triceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-TRI-LAT,Triceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-TRI-MED,Triceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-FOREARM,Forearms,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-FA-FLEX,Forearms,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-FA-EXT,Forearms,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-RA,Abdominals,pending_review,true,true,El seed no define la composición anatómica de este grupo; se toma esta estructura como candidata (anclaje) y debe revisarse.,proposed_pending_independent_review
+AN-RA-UP,Abdominals,pending_review,false,true,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-RA-LOW,Abdominals,pending_review,false,true,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-OBL,Obliques,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-EO,Obliques,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-IO,Obliques,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-TVA,Abdominals,pending_review,false,true,El seed no define si Abdominals incluye el transverso.,proposed_pending_independent_review
+AN-ERE,ErectorSpinae,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-ERE-LUM,ErectorSpinae,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ERE-THO,ErectorSpinae,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-MULT,ErectorSpinae,pending_review,false,true,No se sabe si ErectorSpinae incluye los músculos profundos paravertebrales.,proposed_pending_independent_review
+AN-QL,,none,false,true,Ningún grupo del motor corresponde a esta estructura.,proposed_pending_independent_review
+AN-GLUT,Glutes,pending_review,true,true,El seed no define la composición anatómica de este grupo; se toma esta estructura como candidata (anclaje) y debe revisarse.,proposed_pending_independent_review
+AN-GMAX,Glutes,pending_review,false,true,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-GMAX-SUP,Glutes,pending_review,false,true,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-GMAX-INF,Glutes,pending_review,false,true,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-GMED,Abductors,pending_review,true,true,El seed no define la composición anatómica de este grupo; se toma esta estructura como candidata (anclaje) y debe revisarse.,proposed_pending_independent_review
+AN-GMED,Glutes,pending_review,false,false,No se sabe si Glutes incluye el glúteo medio (ya incluido como descendiente del anclaje).,proposed_pending_independent_review
+AN-GMIN,Abductors,pending_review,true,true,El seed no define la composición anatómica de este grupo; se toma esta estructura como candidata (anclaje) y debe revisarse.,proposed_pending_independent_review
+AN-GMIN,Glutes,pending_review,false,false,Depende de la composición de un grupo cuya correspondencia está pendiente de revisión.,proposed_pending_independent_review
+AN-TFL,Abductors,pending_review,true,true,El seed no define la composición anatómica de este grupo; se toma esta estructura como candidata (anclaje) y debe revisarse.,proposed_pending_independent_review
+AN-HIPFLEX,HipFlexors,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-ILIOP,HipFlexors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-SART,HipFlexors,partial,false,true,El sartorio flexiona la cadera pero también la rodilla.,proposed_pending_independent_review
+AN-QUAD,Quadriceps,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-RF,Quadriceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-RF,HipFlexors,partial,false,false,"El recto femoral flexiona la cadera, pero pertenece al cuádriceps.",proposed_pending_independent_review
+AN-VASTI,Quadriceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-VL,Quadriceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-VM,Quadriceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-VM-OBL,Quadriceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-VM-LONG,Quadriceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-VI,Quadriceps,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-HAMS,Hamstrings,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-BF,Hamstrings,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-BF-LH,Hamstrings,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-BF-SH,Hamstrings,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ST,Hamstrings,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-SM,Hamstrings,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ADDUCTORS,Adductors,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-ADD-MAG,Adductors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ADD-MAG-ADDP,Adductors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ADD-MAG-HAMP,Adductors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ADD-MAG-HAMP,Hamstrings,partial,false,false,Solo la parte isquiotibial del aductor mayor tiene acción extensora de cadera comparable a la de los isquiotibiales; el grupo Hamstrings no la incluye de forma explícita.,proposed_pending_independent_review
+AN-ADD-OTHERS,Adductors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ADD-LONG,Adductors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-ADD-BREV,Adductors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-GRAC,Adductors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-PECT,Adductors,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-SURAE,Calves,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
+AN-GAS,Calves,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-GAS-MED,Calves,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-GAS-LAT,Calves,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-SOL,Calves,aggregate,false,true,"La estructura está contenida por completo en el grupo del motor, que agrupa esta y otras estructuras.",proposed_pending_independent_review
+AN-TA,TibialisAnterior,exact,true,true,La estructura coincide con el conjunto que el grupo del motor representa.,proposed_pending_independent_review
