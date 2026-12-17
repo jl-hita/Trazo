@@ -1,0 +1,468 @@
+{
+  "description": "Diccionario de datos del expediente maestro. Fuente de los valores permitidos que comprueba validate_dossier.py.",
+  "muscle_groups": [
+    "Chest",
+    "Lats",
+    "UpperBack",
+    "Deltoids",
+    "Biceps",
+    "Triceps",
+    "Forearms",
+    "Abdominals",
+    "Obliques",
+    "ErectorSpinae",
+    "Glutes",
+    "Quadriceps",
+    "Hamstrings",
+    "Calves",
+    "Adductors",
+    "Abductors",
+    "HipFlexors",
+    "Serratus",
+    "TibialisAnterior",
+    "RotatorCuff"
+  ],
+  "families": {
+    "F01": {
+      "name": "Press de pecho en banco (barra, mancuernas, máquina)",
+      "priority": "P1",
+      "folder": "F01-press-pecho-banco"
+    },
+    "F02": {
+      "name": "Flexiones (peso corporal)",
+      "priority": "P2",
+      "folder": "F02-flexiones-peso-corporal"
+    },
+    "F03": {
+      "name": "Fondos en paralelas",
+      "priority": "P1",
+      "folder": "F03-fondos-paralelas"
+    },
+    "F04": {
+      "name": "Aperturas de pecho",
+      "priority": "P3",
+      "folder": "F04-aperturas-pecho"
+    },
+    "F05": {
+      "name": "Press vertical de hombro",
+      "priority": "P1",
+      "folder": "F05-press-vertical-hombro"
+    },
+    "F06": {
+      "name": "Press vertical con peso corporal",
+      "priority": "P3",
+      "folder": "F06-press-vertical-peso-corporal"
+    },
+    "F07": {
+      "name": "Elevaciones laterales",
+      "priority": "P1",
+      "folder": "F07-elevaciones-laterales"
+    },
+    "F08": {
+      "name": "Elevaciones frontales",
+      "priority": "P3",
+      "folder": "F08-elevaciones-frontales"
+    },
+    "F09": {
+      "name": "Deltoides posterior y escápulas",
+      "priority": "P1",
+      "folder": "F09-deltoides-posterior-escapulas"
+    },
+    "F10": {
+      "name": "Encogimientos",
+      "priority": "P3",
+      "folder": "F10-encogimientos"
+    },
+    "F11": {
+      "name": "Remo horizontal con el tronco libre",
+      "priority": "P2",
+      "folder": "F11-remo-tronco-libre"
+    },
+    "F12": {
+      "name": "Remo con apoyo del torso",
+      "priority": "P2",
+      "folder": "F12-remo-apoyo-torso"
+    },
+    "F13": {
+      "name": "Remo en polea y unilateral",
+      "priority": "P2",
+      "folder": "F13-remo-polea-unilateral"
+    },
+    "F14": {
+      "name": "Remo invertido",
+      "priority": "P3",
+      "folder": "F14-remo-invertido"
+    },
+    "F15": {
+      "name": "Dominadas",
+      "priority": "P2",
+      "folder": "F15-dominadas"
+    },
+    "F16": {
+      "name": "Jalón en polea",
+      "priority": "P2",
+      "folder": "F16-jalon-polea"
+    },
+    "F17": {
+      "name": "Pullover de brazos rectos",
+      "priority": "P3",
+      "folder": "F17-pullover-brazos-rectos"
+    },
+    "F18": {
+      "name": "Sentadilla bilateral",
+      "priority": "P1",
+      "folder": "F18-sentadilla-bilateral"
+    },
+    "F19": {
+      "name": "Prensa y hack",
+      "priority": "P1",
+      "folder": "F19-prensa-y-hack"
+    },
+    "F20": {
+      "name": "Zancadas y trabajo unilateral de pierna",
+      "priority": "P1",
+      "folder": "F20-zancadas-unilateral-pierna"
+    },
+    "F21": {
+      "name": "Extensión de rodilla",
+      "priority": "P2",
+      "folder": "F21-extension-de-rodilla"
+    },
+    "F22": {
+      "name": "Peso muerto",
+      "priority": "P1",
+      "folder": "F22-peso-muerto"
+    },
+    "F23": {
+      "name": "Bisagras de cadera con rodilla casi extendida",
+      "priority": "P1",
+      "folder": "F23-bisagras-cadera-rodilla-casi-extendida"
+    },
+    "F24": {
+      "name": "Puentes y empuje de cadera",
+      "priority": "P2",
+      "folder": "F24-puentes-empuje-cadera"
+    },
+    "F25": {
+      "name": "Extensión lumbar",
+      "priority": "P3",
+      "folder": "F25-extension-lumbar"
+    },
+    "F26": {
+      "name": "Curl femoral y flexión de rodilla",
+      "priority": "P1",
+      "folder": "F26-curl-femoral-flexion-rodilla"
+    },
+    "F27": {
+      "name": "Gemelos con rodilla extendida",
+      "priority": "P2",
+      "folder": "F27-gemelos-rodilla-extendida"
+    },
+    "F28": {
+      "name": "Gemelos con rodilla flexionada",
+      "priority": "P2",
+      "folder": "F28-gemelos-rodilla-flexionada"
+    },
+    "F29": {
+      "name": "Aducción de cadera",
+      "priority": "P2",
+      "folder": "F29-aduccion-cadera"
+    },
+    "F30": {
+      "name": "Abducción de cadera",
+      "priority": "P2",
+      "folder": "F30-abduccion-cadera"
+    },
+    "F31": {
+      "name": "Curl de bíceps",
+      "priority": "P3",
+      "folder": "F31-curl-biceps"
+    },
+    "F32": {
+      "name": "Extensiones de tríceps",
+      "priority": "P2",
+      "folder": "F32-extensiones-triceps"
+    },
+    "F33": {
+      "name": "Core: flexión de tronco y anti-extensión",
+      "priority": "P3",
+      "folder": "F33-core-flexion-antiextension"
+    },
+    "F34": {
+      "name": "Elevaciones de piernas",
+      "priority": "P3",
+      "folder": "F34-elevaciones-de-piernas"
+    },
+    "F35": {
+      "name": "Core: anti-rotación y lateral",
+      "priority": "P3",
+      "folder": "F35-core-antirrotacion-lateral"
+    },
+    "F36": {
+      "name": "Manguito rotador",
+      "priority": "P3",
+      "folder": "F36-manguito-rotador"
+    },
+    "F37": {
+      "name": "Tibial anterior",
+      "priority": "P4",
+      "folder": "F37-tibial-anterior"
+    },
+    "F38": {
+      "name": "Cardio",
+      "priority": "P4",
+      "folder": "F38-cardio"
+    },
+    "F39": {
+      "name": "Cargas de agarre",
+      "priority": "P4",
+      "folder": "F39-cargas-de-agarre"
+    }
+  },
+  "enums": {
+    "source": [
+      "repdb-free",
+      "trazo-curated"
+    ],
+    "is_active": [
+      "true",
+      "false"
+    ],
+    "research_status": [
+      "not_started",
+      "in_research",
+      "provisional_dossier",
+      "critical_review_completed",
+      "closed"
+    ],
+    "movement_pattern": [
+      "Accessory",
+      "Cardio",
+      "Core",
+      "Hinge",
+      "HorizontalPull",
+      "HorizontalPush",
+      "SingleLeg",
+      "Squat",
+      "VerticalPull",
+      "VerticalPush"
+    ],
+    "relation_origin": [
+      "seed",
+      "new_candidate"
+    ],
+    "seed_primary_or_secondary": [
+      "primary",
+      "secondary"
+    ],
+    "screening_status": [
+      "declared_pending_review",
+      "not_screened",
+      "screened_relevant",
+      "screened_uncertain",
+      "screened_not_relevant"
+    ],
+    "relevance_assessment": [
+      "not_assessed",
+      "relevant",
+      "uncertain",
+      "not_relevant"
+    ],
+    "evidence_status": [
+      "not_evaluated",
+      "direct_limited",
+      "direct_consistent",
+      "indirect",
+      "contradictory",
+      "insufficient",
+      "not_pertinent"
+    ],
+    "evidence_types": [
+      "hypertrophy",
+      "emg",
+      "biomechanics",
+      "kinematics_kinetics",
+      "strength_performance",
+      "anatomy_physiology"
+    ],
+    "functional_role": [
+      "not_assessed",
+      "agonist",
+      "synergist",
+      "stabilizer",
+      "other"
+    ],
+    "variant_applicability": [
+      "not_assessed",
+      "exact",
+      "close",
+      "contextual",
+      "anatomical_theoretical"
+    ],
+    "confidence": [
+      "not_assessed",
+      "very_low",
+      "low",
+      "moderate",
+      "high"
+    ],
+    "review_status": [
+      "not_started",
+      "in_progress",
+      "provisional",
+      "critically_reviewed",
+      "closed"
+    ],
+    "role_in_family": [
+      "reference",
+      "variant",
+      "independent"
+    ],
+    "ambiguous": [
+      "true",
+      "false"
+    ],
+    "already_declared_in_seed": [
+      "true",
+      "false"
+    ],
+    "reading_level": [
+      "full_text",
+      "partial_text",
+      "abstract",
+      "metadata"
+    ],
+    "full_text_availability": [
+      "open_access",
+      "restricted",
+      "unknown"
+    ],
+    "verification_status": [
+      "unverified",
+      "verified_doi",
+      "verified_pmid",
+      "discrepancy_found"
+    ]
+  },
+  "csv_columns": {
+    "01-INVENTARIO-MAESTRO.csv": [
+      "exercise_id",
+      "name_es",
+      "name_en",
+      "source",
+      "is_active",
+      "seed_version",
+      "movement_pattern",
+      "body_part",
+      "force_type",
+      "mechanic",
+      "difficulty",
+      "minimum_experience",
+      "equipment",
+      "required_equipment",
+      "is_unilateral",
+      "is_bodyweight",
+      "load_mode",
+      "lift_specificity",
+      "primary_muscles",
+      "secondary_muscles",
+      "effective_secondary_muscles",
+      "muscle_contributions",
+      "muscle_functions",
+      "emphasis",
+      "suitable_goals",
+      "limitation_areas",
+      "allowed_techniques",
+      "selection_priority",
+      "hypertrophy_preferred_rep_range",
+      "hypertrophy_allowed_rep_range",
+      "met",
+      "metadata_reviewed",
+      "declared_relations",
+      "instruction_steps",
+      "description_es",
+      "research_status"
+    ],
+    "02-ASIGNACION-DE-FAMILIAS.csv": [
+      "exercise_id",
+      "family_id",
+      "family_name",
+      "role_in_family",
+      "reference_exercise",
+      "primary_tags",
+      "secondary_tags",
+      "joint_action",
+      "resistance_type",
+      "body_position",
+      "ambiguous",
+      "alternative_family",
+      "close_variants",
+      "do_not_group_with",
+      "justification",
+      "variant_care_note"
+    ],
+    "03-MATRIZ-RELACIONES-MUSCULARES.csv": [
+      "relation_id",
+      "exercise_id",
+      "muscle_group",
+      "relation_origin",
+      "seed_primary_or_secondary",
+      "seed_contribution",
+      "seed_function",
+      "seed_effective_secondary",
+      "screening_status",
+      "evidence_status",
+      "evidence_types",
+      "functional_role",
+      "study_ids",
+      "finding_summary",
+      "variant_applicability",
+      "limitations",
+      "confidence",
+      "review_status",
+      "notes"
+    ],
+    "04-MATRIZ-CRIBADO-MUSCULAR.csv": [
+      "exercise_id",
+      "muscle_group",
+      "already_declared_in_seed",
+      "screening_status",
+      "relevance_assessment",
+      "rationale",
+      "linked_relation_id",
+      "review_status"
+    ],
+    "05-REGISTRO-FUENTES.csv": [
+      "study_id",
+      "authors",
+      "year",
+      "title",
+      "journal_or_repository",
+      "doi",
+      "pmid",
+      "stable_url",
+      "publication_type",
+      "study_design",
+      "population",
+      "sample_size",
+      "training_experience",
+      "exercise_variants",
+      "methods",
+      "relevant_outcomes",
+      "full_text_availability",
+      "reading_level",
+      "cohort_group_id",
+      "limitations",
+      "linked_exercise_ids",
+      "linked_muscle_groups",
+      "verification_status",
+      "notes"
+    ]
+  },
+  "multivalued": {
+    "evidence_types": "separado por ;",
+    "study_ids": "separado por ;",
+    "linked_exercise_ids": "separado por ;",
+    "linked_muscle_groups": "separado por ;"
+  }
+}
