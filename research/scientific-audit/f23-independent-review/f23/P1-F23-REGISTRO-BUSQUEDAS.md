@@ -127,7 +127,28 @@ La cadena que falló por tiempo de espera en la primera ronda se repitió y devo
 ## A.6 Herramientas no utilizadas
 - Semantic Scholar: no se utilizó.
 - Google Scholar: no se utilizó.
-- Citaciones de Schellenberg 2017 y Vigotsky 2015 (hacia delante): no realizadas.
+- Citaciones de Schellenberg 2017 y Vigotsky 2015 (hacia delante): no realizadas en la primera ronda; realizadas en la ronda de cierre (apéndice B).
 
 ## A.7 Estudios leídos en la ronda de cierre
 Texto completo en PMC: Schellenberg 2013 (REF-0073; tablas 1 y 2). Resumen: el resto. Acceso restringido sin versión abierta: Marchiori 2021 (REF-0085; solo metadatos), Collings 2026 (REF-0020; resumen), Breed 2026 (REF-0065; resumen), Morin 2025 y 2026 (resúmenes). No se consultaron los textos disponibles en repositorios de las tesis (REF-0086).
+
+---
+
+# Apéndice B · Ronda de cierre científico (17-12-2026)
+
+Todas las consultas son de la fecha indicada, con las API públicas sin autenticación y un agente genérico; ninguna se repitió para obtener otro resultado. No convierten la búsqueda en exhaustiva ni en revisión sistemática.
+
+| Id | Base | Consulta exacta o criterio | Filtros | Resultados | Selección | Incorporado o descartado |
+|---|---|---|---|---|---|---|
+| CB-1 | Crossref | `GET /works/{DOI}` para los 83 DOI de las 91 referencias previas a REF-0092 | Ninguno | 83 respuestas | Comparar título del registro con el de Crossref | Discrepancias: REF-0073, REF-0079 y REF-0058 (DOI erróneos, corregidos); REF-0038 figura como retractada (ya registrada) |
+| CB-2 | PubMed (E-utilities `esummary`) | Una petición con los 81 PMID del registro | `retmode=json` | 81 registros | Comparar título y DOI de PubMed con el registro | Coinciden todos los títulos; el DOI de PubMed de REF-0073 y REF-0079 difiere del registrado (corregido) |
+| CB-3 | Europe PMC REST | `EXT_ID:{PMID} AND SRC:MED` para REF-0012, 0020, 0026, 0039, 0040, 0041, 0042, 0065, 0067, 0075, 0077 y 0090; `DOI:"10.21598/jkpnfa.2025.23.2.283"` para REF-0082 | `resultType=core` | 12 con registro; REF-0082: 0 | Lectura de resúmenes | REF-0082 no está en Europe PMC (resumen obtenido por OpenAlex) |
+| CB-4 | OpenAlex | `GET /works/doi:10.21598/jkpnfa.2025.23.2.283` y de siete DOI candidatos | Ninguno | 8 obras | Lectura del resumen | Ver CB-6 |
+| CB-5 | OpenAlex (citas hacia delante) | `filter=cites:{id}` para Schellenberg 2017 (W2734697288), Vigotsky 2015 (W2141710923), Schellenberg 2013 (W2073941154), Jaeggi 2024 (W4394563716) y Ju 2025 (W7118979205) | `per-page=200`, paginación completa | 31, 30, 30, 7 y 0 citantes (todos recuperados) | Cribado por título con los términos good morning, romanian, stiff, deadlift, hip hinge, hip extension, gluteus maximus y hamstring: 9, 17, 17, 1 y 0 candidatos | Ver CB-6 |
+| CB-6 | Lectura de candidatos de CB-5 | Resumen de 7 candidatos | — | 7 | Aplicabilidad a F23 | **Incorporada:** REF-0092 (EMG del rumano frente al convencional, n = 15). **Ya registradas:** Sahinis 2025, Beyond Exercise Labels 2026, Biceps Femoris Activation 2021, Jaeggi 2024, Ju 2025, Schellenberg 2017 y Vigotsky 2015. **Descartadas:** artículo técnico de buenos días de Strength and Conditioning Journal 2023 (narrativo, sin datos); EMG de alta densidad de isquios (Hegyi 2018; el resumen no confirma rumano ni buenos días, sin comprobar); peso muerto unilateral frente a convencional 2021 (otro ejercicio); evaluación visual de movimientos lumbopélvicos 2021 (no mide contribución); tesis de ETH 2015 (mismos datos que REF-0073). Los demás candidatos de CB-5 se descartaron por título (peso muerto convencional, lesiones, rehabilitación u otros temas) sin leer su resumen |
+| CB-7 | PubMed Central (`efetch`, texto) | PMC13588141, PMC11036218, PMC5513080 y PMC4304869 | Ninguno | 4 textos | Lectura dirigida | Crawford 2025, Jaeggi 2024, Schellenberg 2017 y Vigotsky 2015 (acceso abierto legal) |
+| CB-8 | Crossref (búsqueda bibliográfica) | `query.bibliographic = «Exercises for the torso performed in a standing posture: spine and hip motion and motor patterns and spine load McGill 2009»`, 3 filas | `rows=3` | 3 | Primer resultado con título y autores coincidentes | DOI de REF-0058 |
+| CB-9 | Repositorio de TRAZO (solo lectura) | `exercise-catalog.json` (tres ejercicios), enumeración `TrainingMuscleGroup`, documentos de contribuciones musculares y del motor | — | — | Composición de los grupos del motor | Sin definición de Forearms ni de otros grupos más allá del nombre |
+
+## B.1 Limitaciones que permanecen
+Semantic Scholar y Google Scholar siguen sin usarse. OpenAlex cubre solo las obras que indexa; el cribado de citantes fue por título. Quedan sin comprobar en texto completo: los resultados excéntricos de Ju 2025, el solapamiento de cohortes de Morin 2026 y de Collings 2023 y 2025, y la porción anterior-proximal del aductor mayor.

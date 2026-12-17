@@ -1,33 +1,36 @@
 # P1-F23 · Limitaciones, contradicciones y cuestiones pendientes
 
-Versión 2.0 (cierre) · 17-12-2026 · Revisor 1.
+Versión 2.1 (ronda de cierre científico) · 17-12-2026 · Revisor 1.
 
 ## 1. Limitaciones de la búsqueda
 - No es exhaustiva ni sistemática: una persona, sin protocolo registrado ni cribado doble.
 - OpenAlex devuelve los 50 resultados más relevantes por cadena; no se paginó más. La primera ronda sufrió HTTP 429 (no eludido); la ronda de cierre se completó.
 - Semantic Scholar y Google Scholar no se utilizaron.
-- Citaciones hacia delante de Schellenberg 2017 y Vigotsky 2015: no realizadas (no resueltas por PMID en OpenAlex).
+- Citaciones hacia delante de Schellenberg 2013 y 2017, Vigotsky 2015, Jaeggi 2024 y Ju 2025: realizadas en la ronda de cierre mediante OpenAlex por DOI (apéndice B del registro de búsquedas); cribado por título y lectura de resumen solo de los candidatos seleccionados; el resto no se leyó. No se consultaron otras bases de citas.
 - Europe PMC: la tercera cadena de la ronda de cierre no devolvió contador y no se repitió.
 - Preprints y literatura gris solo ocasionales (resúmenes de congreso y una tesis).
 - No se leyó el texto de Collings 2025 (REF-0075) más allá del resumen.
 
 ## 2. Limitaciones de acceso
-- Referencias nuevas desde REF-0039: **53**; texto completo **3** (Crawford 2025, Coratella 2022, Schellenberg 2013), parcial **5**, solo resumen o metadatos **45**. Kinoshita 2026 se leyó completo en la fase previa.
-- Sin acceso legal localizado: Marchiori 2021 (REF-0085; ni resumen), Collings 2026 (REF-0020), Breed 2026 (REF-0065), Morin 2025 y 2026 (solo resumen), McGill 2009 (solo resumen).
+- Referencias nuevas desde REF-0039: **54**; texto completo **3** (Crawford 2025, Coratella 2022, Schellenberg 2013), parcial **5**, solo resumen o metadatos **46**. Kinoshita 2026 se leyó completo en la fase previa.
+- Sin acceso legal localizado: Marchiori 2021 (REF-0085; ni resumen), Collings 2026 (REF-0020), Breed 2026 (REF-0065), Morin 2025 y 2026 (solo resumen), McGill 2009 (solo resumen), Takahashi 2025 (REF-0077) y Ju 2025 (REF-0082; solo resumen).
 - Algunos textos abiertos de PubMed Central o de repositorios existen y no se leyeron (Arin-Bal 2026, Jurik 2025 y otros): la conclusión que dependa de ellos queda limitada.
 - Para los estudios de solo resumen no se leyeron tablas, figuras ni suplementos: no se pueden comprobar IC, ajustes por multiplicidad ni datos por región.
 
 ## 3. Contradicciones y discrepancias
 | Ítem | Detalle | Tratamiento |
 |---|---|---|
-| Glúteo mayor en buenos días | Dos modelos musculoesqueléticos discrepan (REF-0064 y REF-0026) | Evidencia contradictoria; no se promedia (E8) |
+| Glúteo mayor en buenos días | Dos modelos musculoesqueléticos discrepan (REF-0064 y REF-0026) | Resultados contradictorios o dependientes de la técnica; no se promedian (E8) |
 | Semitendinoso frente a bíceps femoral | Estudios individuales y un metaanálisis (REF-0074) no coinciden | Sin orden fiable de activación entre cabezas |
 | EMG frente a hipertrofia selectiva | Mayor activación del semitendinoso con hipertrofia selectiva del semimembranoso en el peso muerto con piernas rígidas | No se pasa de EMG a hipertrofia (E4) |
 | Kinoshita 2026 | Texto (P < 0,001 en recto femoral, aductor mayor, aductores y total) frente a IC del suplemento que incluyen cero | Registrada; aductor mayor en confianza baja |
 | Coratella 2022 | ηp² publicadas inconsistentes con las F | Anotada en el cotejo |
 | Morin 2025 (JSCR) | «Sin diferencia» con p = 0,06 e IC que no incluye cero | Anotada en el cotejo |
 | Delgado 2019 | Interpreta p = 0,285 (n = 8) como equivalencia | Rechazada |
-| REF-0058 McGill 2009 | DOI de PubMed no coincide con Crossref | Identificada solo por PMID |
+| REF-0058 McGill 2009 | DOI de PubMed no coincide con Crossref | Corregido en la ronda de cierre (C-12) por coincidencia de título y autores en Crossref; identificada además por PMID |
+| REF-0073 y REF-0079 | DOI del registro pertenecían a otros artículos | Corregidos (C-10 y C-11) |
+| Ju 2025 (REF-0082) frente a las fichas de buenos días | Las fichas decían «sin EMG de glúteo mayor»; el estudio lo midió | Corregido (C-13); la cifra de la fase excéntrica no figura en el resumen y no se ha podido comprobar |
+| Cohortes duplicadas | REF-0012 y REF-0039 (mismo ensayo); REF-0064 y REF-0073 (mismos datos); REF-0040 (probable); REF-0067 y REF-0075 (posible) | No se cuentan como estudios independientes (C-16 a C-18) |
 
 ## 4. Limitaciones de la evidencia
 - **Hipertrofia:** solo isquios y con variantes (peso muerto con piernas rígidas en no entrenados; rumano excéntrico sin control). Cero estudios para glúteo mayor, aductor mayor, erectores, cuádriceps, gemelos y resto.
@@ -39,9 +42,11 @@ Versión 2.0 (cierre) · 17-12-2026 · Revisor 1.
 - La mayoría de los estudios EMG tienen n entre 8 y 20 y normalización por MVIC en una sola posición.
 
 ## 5. Cuestiones pendientes
-1. Revisión independiente de las 16 relaciones de impacto elevado y de los estudios leídos solo en resumen.
+1. Revisión independiente de las 16 relaciones de impacto elevado y de los estudios leídos solo en resumen (no realizada).
 2. Lectura de los textos completos pendientes (Morin 2025 y 2026, Breed 2026, Collings 2025 y 2026, Jurik 2025, Yona 2026, Krause Neto 2025, McGill 2009, tesis QUT).
 3. Obtener Marchiori 2021 (rugby, peso muerto con piernas rígidas) por vía legal.
 4. Ejecutar Semantic Scholar y las citaciones hacia delante pendientes.
 5. Comprobar la errata de Bourne 2017.
 6. Decisiones de producto (coeficientes, catálogo, motor): fuera del alcance y no tomadas.
+7. Confirmar en texto completo: resultado excéntrico del glúteo mayor en Ju 2025; procedencia de los datos crónicos de Morin 2026 (REF-0040); solapamiento de las muestras de Collings 2023 y 2025; porción anterior-proximal del aductor mayor en Takahashi 2025.
+8. Decisión del responsable del producto sobre la composición de los grupos del motor (Forearms, Glutes, Adductors, Calves, Abdominals, UpperBack) y revisión anatómica independiente de las correspondencias (`P1-F23-CORRESPONDENCIAS-ANATOMICAS.csv`).

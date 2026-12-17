@@ -23,6 +23,11 @@ Versión 1.0 · 17-12-2026 · Revisor 1. Son decisiones **metodológicas de la i
 | P1F23-D16 | No usar los valores de fuerza modelada para ordenar músculos | Comparados dentro de cada músculo y entre tareas |
 | P1F23-D17 | Etiquetar siempre «peso muerto con piernas rígidas» (no rumano) los resultados de Morin | Variante con rodilla extendida |
 | P1F23-D13 | Usar «Revisor 1» en los nuevos documentos | Los documentos pueden pasar a documentación oficial del producto; se usa una denominación neutra del autor |
+| P1F23-D18 | Unificar el vocabulario de estados en seis términos (directa consistente, directa limitada, indirecta, insuficiente, contradictoria o dependiente de la técnica y sin estudios directos localizados) | «No investigado» y «insuficiente» mezclaban «no hay estudios» con «hay datos inconclusos»; sustituye parcialmente a P1F23-D08 y P1F23-D14 (historial conservado) |
+| P1F23-D19 | Corregir el DOI de McGill 2009 por coincidencia de título y autores en Crossref y mantener el PMID como ancla | Sustituye a P1F23-D12 (C-12) |
+| P1F23-D20 | No contar como independientes las publicaciones que comparten cohorte (Morin; Schellenberg; posible Collings) | Evitar contar dos veces la misma muestra (C-16 a C-18) |
+| P1F23-D21 | Tratar «ANT» como etiqueta de F23 y no como grupo motor; dejar su correspondencia con Forearms pendiente de definición | El seed y la documentación revisada no definen la composición de Forearms |
+| P1F23-D22 | Registrar la relación completa con las 20 categorías del motor en un archivo propio, sin asignar coeficientes | `P1-F23-CORRESPONDENCIAS-ANATOMICAS.csv`; la contención no es participación |
 
 ## 2. Exclusiones por frontera de familia
 

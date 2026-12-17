@@ -38,3 +38,30 @@ Relación completa de archivos incorporados (excluidos `README.md` y este `MANIF
 Total: 30 archivos, 914321 bytes (sin contar README.md y MANIFEST.md).
 
 No incorporado: copias de seguridad (`_copias-seguridad/`), duplicados y archivos temporales. No hay artículos ni suplementos de terceros.
+
+## Ronda de cierre científico y documental (17-12-2026)
+
+La tabla anterior describe la incorporación inicial y se conserva sin cambios. En esta ronda se modificaron los archivos siguientes (SHA-256 abreviado de la versión actual) y se añadieron los nuevos. Las tablas de los archivos modificados ya no coinciden con la columna «SHA copia» de arriba.
+
+| Archivo | Acción | Bytes | SHA-256 (12) |
+|---|---|---|---|
+| `f23/P1-F23-RESUMEN-EJECUTIVO.md` | modificado | 3275 | bf70cb65af52 |
+| `f23/P1-F23-INFORME-GENERAL.md` | modificado | 26867 | 9eca71761be2 |
+| `f23/P1-F23-HISTORIAL-DE-CAMBIOS.md` | modificado | 14254 | 223d844920e7 |
+| `f23/P1-F23-COMPARACION-VARIANTES.md` | modificado | 6612 | b6d57ff5185d |
+| `f23/P1-F23-MATRIZ-COBERTURA.csv` | modificado | 67676 | d1bc5ea745dd |
+| `f23/P1-F23-FICHAS-EJERCICIO-MUSCULO.md` | modificado | 172436 | 15e6c0b3a95e |
+| `f23/P1-F23-REGISTRO-BUSQUEDAS.md` | modificado | 17156 | c50ca9508618 |
+| `f23/P1-F23-COTEJOS-ESTUDIOS-PRIORITARIOS.md` | modificado | 11813 | 332ce44951f2 |
+| `f23/P1-F23-COTEJOS-PLANTILLA.csv` | modificado | 52814 | 796a673078cf |
+| `f23/P1-F23-DECISIONES-Y-EXCLUSIONES.md` | modificado | 5927 | 3001272dfa47 |
+| `f23/P1-F23-LIMITACIONES-Y-PENDIENTES.md` | modificado | 5839 | 19ec48d90221 |
+| `sources/REGISTRO-FUENTES-CIENTIFICAS.csv` | modificado | 178360 | 2700b6848b4b |
+| `methodology/MATRIZ-COBERTURA-INVESTIGACION.csv` | modificado | 106920 | 471a9f01585f |
+| `f23/P1-F23-REVISION-69-RELACIONES.csv` | nuevo | 66180 | e582a6faa3bb |
+| `f23/P1-F23-CORRESPONDENCIAS-ANATOMICAS.csv` | nuevo | 27047 | 6bc034606daa |
+| `f23/P1-F23-REVISION-CRITICA-FINAL.md` | nuevo | 9559 | ea7232601c2d |
+| `validate_f23.py` | nuevo | 10756 | 127cac8bf935 |
+| `test_validate_f23.py` | nuevo | 7455 | 888e2797461a |
+
+`README.md` y este `MANIFEST.md` se excluyen de la lista, como antes. No se modificó ningún archivo fuera de esta carpeta.
