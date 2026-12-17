@@ -35,13 +35,13 @@ Una búsqueda principal con nueve consultas en PubMed (342 PMID únicos; 337 men
 | Estudio | Diseño y muestra | Qué aporta | Límite principal |
 |---|---|---|---|
 | REF-0095 (Escamilla 2002) | EMG cruzado, 13 futbolistas, 16 músculos, 12RM | Única comparación EMG amplia sumo-convencional; vastos y tibial anterior mayores en sumo, gastrocnemio medial en convencional | n = 13; resumen; «aductor de cadera» sin precisar músculo |
-| REF-0105 (Hanen 2025) | Biomecánica y EMG, 30 varones, 85 % 1RM | Convencional: más bíceps femoral y erector torácico; sumo: más vasto lateral | Resumen; solo varones |
-| REF-0099 (Andersen 2018) | EMG cruzado, 13 varones, 1RM | Barra recta frente a hexagonal en glúteo mayor, bíceps femoral y erectores | n = 13; tres músculos |
-| REF-0103 (Jo 2022) | EMG cruzado, 20 sujetos | Efecto de la flexión inicial de rodilla en barra hexagonal | Tres músculos |
-| REF-0100, REF-0101, REF-0102 | EMG con n de 10 a 20 | Isquios, erector, vastos y gastrocnemio según posición o comparación con una pierna | Isométrico (REF-0101/0102); n pequeña |
-| REF-0093 / REF-0094 / REF-0097 / REF-0104 / REF-0106 | Biomecánica | Momentos articulares por estilo y barra | Sin EMG; momento articular no es contribución muscular |
+| REF-0104 (Hanen 2025) | Biomecánica y EMG, 30 varones, 85 % 1RM | Convencional: más bíceps femoral y erector torácico; sumo: más vasto lateral | Resumen; solo varones |
+| REF-0098 (Andersen 2018) | EMG cruzado, 13 varones, 1RM | Barra recta frente a hexagonal en glúteo mayor, bíceps femoral y erectores | n = 13; tres músculos |
+| REF-0102 (Jo 2022) | EMG cruzado, 20 sujetos | Efecto de la flexión inicial de rodilla en barra hexagonal | Tres músculos |
+| REF-0099, REF-0100, REF-0101 | EMG con n de 10 a 20 | Isquios, erector, vastos y gastrocnemio según posición o comparación con una pierna | Isométrico (REF-0100/0102); n pequeña |
+| REF-0093 / REF-0094 / REF-0096 / REF-0103 / REF-0105 | Biomecánica | Momentos articulares por estilo y barra | Sin EMG; momento articular no es contribución muscular |
 | REF-0020 y REF-0046 (F23) | Modelo con EMG asistido; revisión | Aductor mayor isquiocondíleo y grácil en el nivel alto de fuerza modelada | Modelado; resumen; relativo entre ocho ejercicios |
-| REF-0108 (Neto 2020) | Revisión sistemática de EMG | Activación muy alta del glúteo mayor | No mide hipertrofia; no independiente de los estudios revisados |
+| REF-0107 (Neto 2020) | Revisión sistemática de EMG | Activación muy alta del glúteo mayor | No mide hipertrofia; no independiente de los estudios revisados |
 
 **Observado / interpretación de los autores / interpretación propia.** Lo observado son las diferencias de EMG o momentos citadas; los autores de los biomecánicos interpretan los momentos como demanda muscular (REF-0093, REF-0094), lo cual aquí se trata como inferencia; la lectura propia es solo la matriz. **Cohortes:** las tres publicaciones de Escamilla provienen de muestras distintas del mismo grupo (campeonato nacional, Special Olympics, universitarios) y no se cuentan como un mismo estudio ni como independientes entre sí en autoría.
 
