@@ -60,6 +60,14 @@ class Tests(Base):
         self.mutate(f)
         self.assertTrue(any("sin estudios" in x for x in self.errors()))
 
+    def test_superior_falta_un_musculo(self):
+        self.mutate(lambda r: r.pop(1), fam="F05")
+        self.assertTrue(any("no cubre los 8 músculos" in x for x in self.errors("F05")))
+
+    def test_superior_musculo_de_la_parte_inferior(self):
+        self.mutate(lambda r: r[1].__setitem__(2, "GLU-MAX"), fam="F07")
+        self.assertTrue(any("taxId desconocido" in x for x in self.errors("F07")))
+
     def test_relacion_duplicada(self):
         self.mutate(lambda r: r.append(list(r[1])))
         self.assertTrue(any("duplicada" in x for x in self.errors()))

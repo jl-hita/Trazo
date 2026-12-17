@@ -8,6 +8,13 @@ import csv, os, re, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 F23 = os.path.join(HERE, "..", "f23-independent-review")
+TAX_SUPERIOR = {
+    "F01": ["PEC-MAYOR", "PEC-CLAV", "PEC-ESTCOS", "DEL-ANT", "TRI", "TRI-LARGA", "TRI-LAT", "TRI-MED", "SER"],
+    "F03": ["PEC-MAYOR", "PEC-CLAV", "PEC-ESTCOS", "PEC-COST", "DEL-ANT", "TRI", "TRI-LARGA", "TRI-LAT", "TRI-MED"],
+    "F05": ["DEL-ANT", "DEL-LAT", "DEL-POST", "TRI", "TRI-LARGA", "TRI-LAT", "TRI-MED", "TRAP-SUP"],
+    "F07": ["DEL-ANT", "DEL-LAT", "DEL-POST", "TRAP-SUP"],
+    "F09": ["DEL-POST", "TRAP-SUP", "TRAP-MED", "TRAP-INF", "ROMB", "MR-INF"],
+}
 TAX = ["ISQ-BFL", "ISQ-BFC", "ISQ-ST", "ISQ-SM", "GLU-MAX", "GLU-MED", "GLU-MIN", "ADD-MAG", "ADD-OTR", "QUA-RF", "QUA-VAS", "GAS", "SOL", "ERE-LUM", "ERE-TOR", "MUL", "CUAD-LUM", "RA", "OBL", "TVA", "LAT", "TRAP", "ANT"]
 STATES = {"Evidencia directa consistente", "Evidencia directa limitada", "Evidencia biomecánica/modelizada específica", "Evidencia indirecta", "Evidencia insuficiente", "Resultados contradictorios o dependientes de la técnica", "Sin estudios directos localizados"}
 CLOSE = {"1": "A", "2": "B", "3": "B", "4": "C", "5": "C"}
@@ -57,7 +64,17 @@ def check_new_register(errs):
     return len(rows)
 
 
+def muscles_for(fam):
+    return TAX_SUPERIOR.get(fam, TAX)
+
+
+def taxonomy_ids():
+    return {r["taxId"] for r in read(os.path.join(F23, "methodology", "TAXONOMIA-MUSCULAR-PROPUESTA.csv"))}
+
+
 def check_family(fam, errs):
+    for t in (muscles_for(fam) if fam in TAX_SUPERIOR else []):
+        if t not in taxonomy_ids(): errs.append(f"{fam}: taxId {t} no está en la taxonomía propuesta")
     d = os.path.join(HERE, fam)
     rows = read(os.path.join(d, f"{fam}-MATRIZ-RELACIONES.csv"))
     ids = refs_known()
@@ -68,7 +85,7 @@ def check_family(fam, errs):
         k = (r["exerciseId"], r["taxId"])
         if k in seen: errs.append(f"{fam}: relación duplicada {k}")
         seen.add(k)
-        if r["taxId"] not in TAX: errs.append(f"{fam}: taxId desconocido {r['taxId']}")
+        if r["taxId"] not in muscles_for(fam): errs.append(f"{fam}: taxId desconocido o fuera del conjunto de la familia {r['taxId']}")
         if r["estadoGlobal"] not in STATES: errs.append(f"{fam}: estado no válido {k}: {r['estadoGlobal']}")
         if r["escenarioCierre"] not in CLOSE: errs.append(f"{fam}: escenario no válido {k}")
         elif CLOSE[r["escenarioCierre"]] != r["estadoCierre"]: errs.append(f"{fam}: A/B/C incoherente con el escenario {k}")
@@ -89,7 +106,7 @@ def check_family(fam, errs):
             if not str(r[c]).strip(): errs.append(f"{fam}: vacío {c} en {k}")
     for e in exs:
         got = {r["taxId"] for r in rows if r["exerciseId"] == e}
-        if got != set(TAX): errs.append(f"{fam}: {e} no cubre los 23 músculos")
+        if got != set(muscles_for(fam)): errs.append(f"{fam}: {e} no cubre los {len(muscles_for(fam))} músculos de la familia")
     rev = read(os.path.join(d, f"{fam}-REVISION-RELACIONES.csv"))
     if len(rev) != len(rows): errs.append(f"{fam}: revisión y matriz con distinto número de filas")
     if [(r["exerciseId"], r["taxId"], r["estadoCierre"]) for r in rev] != [(r["exerciseId"], r["taxId"], r["estadoCierre"]) for r in rows]: errs.append(f"{fam}: revisión incoherente con la matriz")
