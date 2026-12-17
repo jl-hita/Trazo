@@ -50,3 +50,6 @@ Versión 2.1 (ronda de cierre científico) · 17-12-2026 · Revisor 1.
 6. Decisiones de producto (coeficientes, catálogo, motor): fuera del alcance y no tomadas.
 7. Confirmar en texto completo: resultado excéntrico del glúteo mayor en Ju 2025; procedencia de los datos crónicos de Morin 2026 (REF-0040); solapamiento de las muestras de Collings 2023 y 2025; porción anterior-proximal del aductor mayor en Takahashi 2025.
 8. Decisión del responsable del producto sobre la composición de los grupos del motor (Forearms, Glutes, Adductors, Calves, Abdominals, UpperBack) y revisión anatómica independiente de las correspondencias (`P1-F23-CORRESPONDENCIAS-ANATOMICAS.csv`).
+9. **Búsqueda del rumano con mancuernas (R-IND-01):** no se agotó (consulta de Europe PMC con «barbell» obligatorio; sin cadena específica en PubMed). No bloquea el cierre.
+10. **Cabezas del bíceps femoral (R-IND-02 y R-IND-03):** el EMG de superficie disponible no aísla la cabeza larga; la cabeza corta solo tiene modelado.
+11. **Glúteo medio en buenos días (R-IND-04):** sin cifras extraídas; no se traduce en contribución.

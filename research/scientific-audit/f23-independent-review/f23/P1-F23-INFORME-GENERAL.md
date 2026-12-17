@@ -24,7 +24,7 @@ Referencias nuevas respecto a antes de F23: **54** (REF-0039 a REF-0092); texto 
 ## 4. Resultados por ejercicio
 Escenarios: **1** valoración cualitativa razonablemente defendible; **2** evidencia que solo permite conclusión provisional; **3** contradictoria; **4** la evidencia disponible no permite valorar la contribución; **5** no se ha podido investigar suficientemente. Los estados A / B / C son biomecánica o modelización, EMG o actividad aguda e hipertrofia longitudinal.
 
-Escenarios por ejercicio: rumano con barra {1: 4, 2: 5, 4: 11, 5: 3}; rumano con mancuernas {4: 23}; buenos días {2: 7, 3: 1, 4: 12, 5: 3}. Estados globales (vocabulario de la ronda de cierre): Sin estudios directos localizados: 41, Evidencia directa limitada: 14, Evidencia insuficiente: 11, Evidencia indirecta: 2, Resultados contradictorios o dependientes de la técnica: 1. Impacto elevado: 16 relaciones. Ninguna relación queda sin buscar: «Sin estudios directos localizados» significa que las búsquedas no localizaron estudios directos y no es evidencia de ausencia de contribución.
+Escenarios por ejercicio: rumano con barra {1: 4, 2: 5, 4: 11, 5: 3}; rumano con mancuernas {4: 23}; buenos días {2: 8, 3: 1, 4: 11, 5: 3}. Estados globales (vocabulario de la ronda de cierre): Sin estudios directos localizados: 41, Evidencia directa limitada: 15, Evidencia insuficiente: 10, Evidencia indirecta: 2, Resultados contradictorios o dependientes de la técnica: 1. Impacto elevado: 16 relaciones. Ninguna relación queda sin buscar: «Sin estudios directos localizados» significa que las búsquedas realizadas no localizaron estudios directos y no es evidencia de ausencia de contribución; para el rumano con mancuernas la búsqueda específica no se agotó (R-IND-01).
 
 ### 4.1 Peso muerto rumano con barra
 | taxId | Músculo | Estado global | A / B / C | Esc. | Confianza | Impacto elevado |
@@ -57,7 +57,7 @@ Escenarios por ejercicio: rumano con barra {1: 4, 2: 5, 4: 11, 5: 3}; rumano con
 | taxId | Músculo | Estado global | A / B / C | Esc. | Confianza | Impacto elevado |
 |---|---|---|---|---|---|---|
 | ISQ-BFL | Bíceps femoral, cabeza larga | Evidencia directa limitada | directa limitada / directa limitada / Sin estudios directos localizados | 2 | Baja | Sí |
-| ISQ-BFC | Bíceps femoral, cabeza corta | Evidencia insuficiente | insuficiente / Sin estudios directos localizados / Sin estudios directos localizados | 4 | Muy baja | No |
+| ISQ-BFC | Bíceps femoral, cabeza corta | Evidencia directa limitada | directa limitada (solo modelado) / Sin estudios directos localizados / Sin estudios directos localizados | 2 | Muy baja | No |
 | ISQ-ST | Semitendinoso | Evidencia directa limitada | directa limitada / directa limitada / Sin estudios directos localizados | 2 | Baja | No |
 | ISQ-SM | Semimembranoso | Evidencia insuficiente | directa limitada / insuficiente / Sin estudios directos localizados | 5 | Muy baja | No |
 | GLU-MAX | Glúteo mayor | Resultados contradictorios o dependientes de la técnica | Resultados contradictorios o dependientes de la técnica / directa limitada / Sin estudios directos localizados | 3 | Muy baja | Sí |
@@ -157,3 +157,6 @@ Detalle en `P1-F23-REVISION-CRITICA-FINAL.md`, `P1-F23-HISTORIAL-DE-CAMBIOS.md` 
 - **ANT:** no es un grupo motor de TRAZO, sino la etiqueta de F23 para antebrazo y agarre; el grupo del motor es Forearms, sin composición documentada: correspondencia pendiente de definición del responsable del producto.
 - **Las 69 relaciones** se revisaron una a una; resultado: rumano con barra {'Evidencia directa limitada': 8, 'Sin estudios directos localizados': 9, 'Evidencia insuficiente': 5, 'Evidencia indirecta': 1}; rumano con mancuernas {'Sin estudios directos localizados': 23}; buenos días {'Evidencia directa limitada': 6, 'Evidencia insuficiente': 6, 'Resultados contradictorios o dependientes de la técnica': 1, 'Sin estudios directos localizados': 9, 'Evidencia indirecta': 1}.
 - **Sin cambios** en el catálogo, el motor, el seed, la base de datos, Android, coeficientes ni documentación oficial; no se propone ningún coeficiente.
+
+## 11. Cierre de F23 (observaciones independientes)
+Véase `P1-F23-CIERRE-FINAL.md`: criterio A/B/C, tratamiento de R-IND-01 a R-IND-04 (C-28 a C-31) y conclusiones por relación.

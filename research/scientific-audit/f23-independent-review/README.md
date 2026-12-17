@@ -28,7 +28,7 @@ Los documentos conservan sus nombres originales y se citan entre sí por nombre 
 |---|---|---|---|
 | `f23/` | `P1-F23-RESUMEN-EJECUTIVO.md` | Resumen de una página de lo investigado, cambios, calidad por ejercicio, límites y decisiones posibles | Punto de entrada rápido |
 | `f23/` | `P1-F23-INFORME-GENERAL.md` | Informe completo: alcance, auditoría del trabajo previo, resultados de las 69 relaciones, suficiencia, control de calidad | Documento principal con conclusiones y justificación |
-| `f23/` | `P1-F23-HISTORIAL-DE-CAMBIOS.md` | Correcciones (C-01 a C-27) y confirmaciones (K-01 a K-10) frente a la primera entrega y en la ronda de cierre | Ver qué se corrigió y por qué |
+| `f23/` | `P1-F23-HISTORIAL-DE-CAMBIOS.md` | Correcciones (C-01 a C-31) y confirmaciones (K-01 a K-10) frente a la primera entrega y en la ronda de cierre | Ver qué se corrigió y por qué |
 | `f23/` | `P1-F23-COMPARACION-VARIANTES.md` | Comparación entre rumano con barra, rumano con mancuernas y buenos días, con etiqueta de certeza | Evaluar las extrapolaciones entre variantes |
 | `f23/` | `P1-F23-MATRIZ-COBERTURA.csv` | Matriz de 69 relaciones ejercicio-músculo: estados, escenario, confianza, referencias, extrapolación | Datos estructurados para comprobar cada conclusión |
 | `f23/` | `P1-F23-FICHAS-EJERCICIO-MUSCULO.md` | Fichas científicas por ejercicio y músculo con evidencia, limitaciones y referencias completas | Detalle y trazabilidad de cada relación |
@@ -37,12 +37,13 @@ Los documentos conservan sus nombres originales y se citan entre sí por nombre 
 | `f23/` | `P1-F23-COTEJOS-PLANTILLA.csv` | Cotejo ítem por ítem de esos estudios en formato de plantilla | Comprobar cada ítem de calidad |
 | `f23/` | `P1-F23-DECISIONES-Y-EXCLUSIONES.md` | Decisiones metodológicas, exclusiones de frontera de familia y estudios excluidos | Valorar los criterios aplicados |
 | `f23/` | `P1-F23-LIMITACIONES-Y-PENDIENTES.md` | Limitaciones de búsqueda, acceso y evidencia; contradicciones; pendientes | Conocer lo que no se pudo comprobar |
+| `f23/` | `P1-F23-CIERRE-FINAL.md` | Cierre de F23: estado A/B/C de las 69 relaciones, tratamiento de R-IND-01 a R-IND-04, limitaciones y declaraciones | Documento de cierre de la familia |
 | `f23/` | `P1-F23-REVISION-CRITICA-FINAL.md` | Revisión crítica final de la ronda de cierre: categorías de evidencia, ANT, cohortes, acceso, búsquedas y control cruzado | Entender qué cambió en la ronda de cierre y qué sigue abierto |
 | `f23/` | `P1-F23-REVISION-69-RELACIONES.csv` | Revisión individual de las 69 relaciones: estado anterior y final, cinco categorías de evidencia separadas, directividad, consistencia, cohortes y conclusión respaldada | Comprobar cada relación sin leer toda la ficha |
 | `f23/` | `P1-F23-CORRESPONDENCIAS-ANATOMICAS.csv` | Correspondencia de las estructuras de F23 con los 20 grupos del motor (exacta, agregada, pendiente o ninguna), con justificación y consecuencia | Revisar las decisiones anatómicas y de producto pendientes |
 | `/` (raíz) | `validate_f23.py` y `test_validate_f23.py` | Validador de coherencia del expediente y pruebas negativas sobre copias temporales (solo biblioteca estándar) | Reejecutar las comprobaciones |
 | `sources/` | `REGISTRO-FUENTES-CIENTIFICAS.csv` | Registro de 92 referencias: DOI, PMID, nivel de acceso, estado de verificación, resultados extraídos, limitaciones | Verificar cada fuente citada y su nivel de lectura |
-| `methodology/` | `PROTOCOLO-INVESTIGACION-CONTRIBUCIONES-MUSCULARES.md` | Protocolo científico (v0.4): reglas estadísticas, niveles de evidencia, extrapolación E1–E8 | Marco metodológico aplicado |
+| `methodology/` | `PROTOCOLO-INVESTIGACION-CONTRIBUCIONES-MUSCULARES.md` | Protocolo científico (v0.5; §17: criterio de finalización A/B/C): reglas estadísticas, niveles de evidencia, extrapolación E1–E8 | Marco metodológico aplicado |
 | `methodology/` | `LISTA-COTEJO-CALIDAD-ESTUDIOS.md` | Lista de cotejo de calidad de estudios (38 ítems) | Criterios de evaluación |
 | `methodology/` | `PLANTILLA-COTEJO-ESTUDIO.csv` | Plantilla del cotejo | Estructura de los cotejos |
 | `methodology/` | `ESTRATEGIA-BUSQUEDA-BIBLIOGRAFICA.md` | Estrategia de búsqueda definida en el protocolo | Contraste con la búsqueda real |
@@ -53,6 +54,7 @@ Los documentos conservan sus nombres originales y se citan entre sí por nombre 
 | `methodology/` | `TAXONOMIA-MUSCULAR-PROPUESTA.csv` | Taxonomía muscular de referencia (taxId) | Significado de los identificadores de músculo |
 | `methodology/` | `MAPA-FAMILIAS-EJERCICIOS-INVESTIGACION.csv` | Mapa de 153 ejercicios en familias; F23 con estado actual | Verificar la pertenencia a F23 y las exclusiones de frontera |
 | `methodology/` | `MATRIZ-COBERTURA-INVESTIGACION.csv` | Matriz general de cobertura por familia (F23 actualizada) | Contexto y valores actuales del catálogo como referencia, no evidencia |
+| `methodology/` | `F01-PREPARACION.md` | Alcance, ejercicios y planificación de F01; investigación no iniciada | Preparar la autorización de la siguiente familia |
 | `pilots-and-verification/` | `PILOTO-ELEVACIONES-LATERALES.md` | Piloto metodológico previo (elevaciones laterales) | Ejemplo de aplicación del protocolo |
 | `pilots-and-verification/` | `PILOTO-ADUCCION.md` | Piloto metodológico previo (aducción) | Antecedente del aductor mayor |
 | `pilots-and-verification/` | `PILOTO-SENTADILLA-PRENSA.md` | Piloto metodológico previo (sentadilla y prensa) | Antecedente de Kinoshita 2026 |
@@ -74,3 +76,5 @@ Los archivos son copias fieles de los originales. Única modificación: en las c
 
 ## Estado tras la ronda de cierre (17-12-2026)
 Todas las conclusiones siguen siendo **provisionales** y **ninguna cuenta con revisión independiente humana**. No se han modificado catálogo, motor, seed, base de datos, Android ni documentación oficial, y no se propone ningún coeficiente. Para reejecutar las comprobaciones: `python validate_f23.py` y `python test_validate_f23.py` desde esta carpeta.
+
+Cierre definitivo de F23 (17-12-2026): ver `f23/P1-F23-CIERRE-FINAL.md`. Sigue sin haber revisión independiente humana ni coeficientes; F01 está preparada (`methodology/F01-PREPARACION.md`) y no iniciada.

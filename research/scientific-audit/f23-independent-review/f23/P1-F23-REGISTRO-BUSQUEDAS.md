@@ -152,3 +152,9 @@ Todas las consultas son de la fecha indicada, con las API públicas sin autentic
 
 ## B.1 Limitaciones que permanecen
 Semantic Scholar y Google Scholar siguen sin usarse. OpenAlex cubre solo las obras que indexa; el cribado de citantes fue por título. Quedan sin comprobar en texto completo: los resultados excéntricos de Ju 2025, el solapamiento de cohortes de Morin 2026 y de Collings 2023 y 2025, y la porción anterior-proximal del aductor mayor.
+
+---
+
+# Apéndice C · Cierre definitivo (17-12-2026)
+
+No se realizó ninguna búsqueda nueva. Se registra una limitación (R-IND-01): para el rumano bilateral con mancuernas, la única consulta específica de la variante fue en Europe PMC, `("romanian deadlift") AND (dumbbell OR kettlebell) AND (barbell)` (54 resultados), que exige también el término «barbell» y pudo excluir estudios que solo usaron mancuernas. Ninguna cadena de PubMed incluye el término «dumbbell». Por tanto, la búsqueda específica de esta variante no se agotó y «Sin estudios directos localizados» no equivale a ausencia de estudios. Se asume como limitación documentada, no como tarea bloqueante.

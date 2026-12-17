@@ -1,6 +1,6 @@
 # Protocolo de investigación de las contribuciones musculares del catálogo de TRAZO
 
-**Versión 0.4** · 17-12-2026 (verificación estadística y cierre previo a P1; la v0.3 del mismo día está en `_copias-seguridad/2026-12-17-previa-a-la-verificacion-estadistica/`). Sustituye a la 0.2 (16-12-2026), conservada en `_copias-seguridad/2026-12-16-previa-al-cierre-metodologico/`; la 0.1 está en `_copias-seguridad/2026-12-16-previa-al-piloto/`. **Borrador de método. No autoriza cambios en el catálogo, el seed, el modelo de datos ni el motor. No contiene ni propone coeficientes.** La Fase 8 sigue «No iniciada técnicamente».
+**Versión 0.5** · 17-12-2026 (criterio de finalización por familia, §17; la versión 0.4 era la de verificación estadística y cierre previo a P1; la v0.3 del mismo día está en `_copias-seguridad/2026-12-17-previa-a-la-verificacion-estadistica/`). Sustituye a la 0.2 (16-12-2026), conservada en `_copias-seguridad/2026-12-16-previa-al-cierre-metodologico/`; la 0.1 está en `_copias-seguridad/2026-12-16-previa-al-piloto/`. **Borrador de método. No autoriza cambios en el catálogo, el seed, el modelo de datos ni el motor. No contiene ni propone coeficientes.** La Fase 8 sigue «No iniciada técnicamente».
 
 Etiquetas: **[H]** hecho comprobado · **[EV]** lo que muestra una fuente citada (según lo leído: casi siempre el resumen) · **[I]** interpretación técnica · **[R]** recomendación pendiente de aprobación.
 
@@ -203,3 +203,32 @@ Identificadores de ficha `FX-<idEjercicio>-<músculoActual>` (`MATRIZ-COBERTURA-
 5. Las conclusiones de impacto elevado permanecen **provisionales** hasta la doble revisión (`PROCEDIMIENTO-DOBLE-REVISION.md`).
 6. **No** se asignan coeficientes definitivos, **no** se actualiza el seed y **no** se modifica el motor.
 7. Antes de pasar a otra familia: informe de resultados, campos que faltaron y ajustes del protocolo.
+
+## 17. Criterio de finalización por familia (v0.5)
+**Esta sección prevalece sobre las condiciones de avance de los apartados 9, 10 y 16** (entrega para revisión antes de pasar a la siguiente familia; conclusiones de impacto elevado provisionales hasta la doble revisión). Esas condiciones siguen describiendo el procedimiento de revisión, pero ya no impiden avanzar.
+
+### 17.1 Estados de cierre de cada relación
+| Estado | Significado |
+|---|---|
+| A. Suficientemente respaldada | Evidencia adecuada para sostener una conclusión cualitativa. |
+| B. Provisional | Evidencia limitada, indirecta o contradictoria; se conserva la incertidumbre. |
+| C. Sin evidencia suficiente | No permite establecer una conclusión fiable; se documenta la laguna. |
+
+Los tres estados permiten cerrar una familia. **Una relación no bloquea el cierre de una familia por carecer de evidencia concluyente.** La investigación debe identificar qué se sabe, qué puede sostenerse provisionalmente y qué se desconoce. Asignación de referencia a partir del escenario de cierre: 1 → A; 2 y 3 → B; 4 y 5 → C. No sustituye al estado de evidencia ni a la confianza, que se registran aparte.
+
+### 17.2 Reglas de trabajo por familia
+1. Una investigación bibliográfica principal por familia.
+2. Una revisión crítica de calidad y coherencia.
+3. Corrección de los errores materiales detectados.
+4. Registro de incertidumbres y limitaciones.
+5. Cierre documental y avance a la siguiente familia.
+
+### 17.3 Qué no se exige
+- Exhaustividad bibliográfica absoluta.
+- Repetir búsquedas por cada reserva menor (una limitación de búsqueda se registra, no se repite).
+- Resolución definitiva de cada relación.
+- Revisión humana previa para continuar investigando otras familias.
+- Reabrir relaciones ya revisadas sin evidencia nueva relevante o error material.
+
+### 17.4 Qué se mantiene
+La revisión profesional humana sigue siendo necesaria antes de decisiones importantes que afecten al producto (coeficientes, seed, motor, funciones musculares, prioridades). No es requisito para avanzar en la investigación documental del catálogo. No se asignan coeficientes en la investigación. La investigación no se presenta como revisión sistemática.

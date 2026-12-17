@@ -68,3 +68,14 @@ Corrección de calidad con contraste directo de fuentes (Crossref, PubMed, Europ
 | K-08 | Vigotsky 2015: EMG de isquios medial y lateral y erectores lumbar y torácico; 15 hombres; el glúteo mayor no se midió | Confirmado en texto parcial |
 | K-09 | Crawford 2025: longitud de fascículo +0,80 cm (9 %), ángulo de peniación −1,2°, grosor sin cambio (p = 0,29) | Confirmado en texto completo |
 | K-10 | Jaeggi 2024: 8 mujeres; 25 % del peso corporal; Gait2392_Simbody con optimización estática; flexión de rodilla ≈ 39,8° en buenos días | Confirmado en texto parcial |
+
+## 5. Cierre definitivo de F23: observaciones de la revisión científica independiente (17-12-2026)
+
+Sin nuevas búsquedas bibliográficas. Se usan las referencias ya registradas. Los cambios son de redacción y, en un caso, de clasificación.
+
+| Id | Observación | Relación o referencia | Estado anterior | Estado nuevo | Modificación y justificación | Fuentes | Incertidumbres | Tipo |
+|---|---|---|---|---|---|---|---|---|
+| C-28 | R-IND-01 | Rumano con mancuernas, 23 relaciones | «Sin estudios directos localizados» sin matiz de búsqueda | Igual, con la limitación declarada | Una consulta de Europe PMC exigía también «barbell» y pudo excluir estudios exclusivos con mancuernas; no hubo cadena específica en PubMed. No se repite la búsqueda; las 23 relaciones no cambian de estado | Registro de búsquedas, tabla 3 | La existencia de estudios con mancuernas no está descartada | IN |
+| C-29 | R-IND-02 | Buenos días × bíceps femoral, cabeza corta | «Evidencia insuficiente» (escenario 4) | «Evidencia directa limitada» solo de modelado (escenario 2; confianza muy baja) | Dos modelos específicos del ejercicio (REF-0064 y REF-0026) incluyen la cabeza corta; es modelado genérico escalado y no validado, no EMG ni hipertrofia ni contribución elevada | REF-0064; REF-0026 | Sin medición in vivo; REF-0064 comparte cohorte con REF-0073 | CC |
+| C-30 | R-IND-03 | Buenos días × bíceps femoral, cabeza larga | Redacción sin precisión anatómica | Estado igual; se precisa que el EMG de superficie no aísla la cabeza larga | Las mediciones se refieren a isquios laterales o bíceps femoral en conjunto | REF-0057; REF-0049; REF-0082; REF-0026 | Atribución a la cabeza larga convencional | CI |
+| C-31 | R-IND-04 | Buenos días × glúteo medio | «Evidencia insuficiente» | Igual, con cautela explícita | EMG y modelo no se traducen en contribución relevante ni hipertrofia; la incertidumbre se conserva | REF-0049; REF-0026 | Cifras no extraídas | IN |

@@ -65,3 +65,26 @@ La tabla anterior describe la incorporación inicial y se conserva sin cambios. 
 | `test_validate_f23.py` | nuevo | 7455 | 888e2797461a |
 
 `README.md` y este `MANIFEST.md` se excluyen de la lista, como antes. No se modificó ningún archivo fuera de esta carpeta.
+
+
+## Cierre definitivo de F23 (17-12-2026)
+
+Modificados o añadidos tras la sección anterior (SHA-256 abreviado de la versión actual; los archivos modificados en la ronda anterior que no figuran aquí no cambiaron).
+
+| Archivo | Acción | Bytes | SHA-256 (12) |
+|---|---|---|---|
+| `f23/P1-F23-RESUMEN-EJECUTIVO.md` | modificado | 3444 | 5b10deeacff7 |
+| `f23/P1-F23-INFORME-GENERAL.md` | modificado | 27163 | 1caa0f0065a1 |
+| `f23/P1-F23-HISTORIAL-DE-CAMBIOS.md` | modificado | 16247 | 627e2e1a32d4 |
+| `f23/P1-F23-MATRIZ-COBERTURA.csv` | modificado | 76542 | 4f88f2cceb70 |
+| `f23/P1-F23-FICHAS-EJERCICIO-MUSCULO.md` | modificado | 173910 | 12142e5bcdec |
+| `f23/P1-F23-REGISTRO-BUSQUEDAS.md` | modificado | 17842 | a421423b70a9 |
+| `f23/P1-F23-LIMITACIONES-Y-PENDIENTES.md` | modificado | 6277 | 3c918dcd83b7 |
+| `f23/P1-F23-REVISION-69-RELACIONES.csv` | modificado | 69233 | 1b79ed251620 |
+| `f23/P1-F23-REVISION-CRITICA-FINAL.md` | modificado | 9720 | 8b3392ae6f21 |
+| `methodology/MATRIZ-COBERTURA-INVESTIGACION.csv` | modificado | 107588 | 8e78f3f80537 |
+| `methodology/MAPA-FAMILIAS-EJERCICIOS-INVESTIGACION.csv` | modificado | 70782 | afb79066d41d |
+| `methodology/PROTOCOLO-INVESTIGACION-CONTRIBUCIONES-MUSCULARES.md` | modificado | 28752 | 1307b5d4df32 |
+| `validate_f23.py` | modificado | 10756 | 0e308bbfe38b |
+| `f23/P1-F23-CIERRE-FINAL.md` | nuevo | 10209 | d32ae8434780 |
+| `methodology/F01-PREPARACION.md` | nuevo | 4418 | cfdf97a5deca |

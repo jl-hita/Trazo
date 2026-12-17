@@ -15,14 +15,14 @@ Cada relación se revisó en `P1-F23-REVISION-69-RELACIONES.csv` con cinco colum
 | Estado | Rumano con barra | Rumano con mancuernas | Buenos días con barra | Total |
 |---|---|---|---|---|
 | Evidencia directa consistente | 0 | 0 | 0 | 0 |
-| Evidencia directa limitada | 8 | 0 | 6 | 14 |
+| Evidencia directa limitada | 8 | 0 | 7 | 15 |
 | Evidencia indirecta | 1 | 0 | 1 | 2 |
-| Evidencia insuficiente | 5 | 0 | 6 | 11 |
+| Evidencia insuficiente | 5 | 0 | 5 | 10 |
 | Resultados contradictorios o dependientes de la técnica | 0 | 0 | 1 | 1 |
 | Sin estudios directos localizados | 9 | 23 | 9 | 41 |
 | **Total** | 23 | 23 | 23 | 69 |
 
-44 relaciones muestran una etiqueta de estado distinta de la entrega anterior, casi todas por la unificación del vocabulario (por ejemplo, «Evidencia insuficiente» sin datos pasa a «Sin estudios directos localizados»); ninguna relación sube de nivel de evidencia en esta ronda. El resto conserva el estado y solo se revisaron su justificación y sus referencias. Impacto elevado: 16 relaciones, revisadas de nuevo:
+45 relaciones muestran una etiqueta de estado distinta de la entrega anterior, casi todas por la unificación del vocabulario (por ejemplo, «Evidencia insuficiente» sin datos pasa a «Sin estudios directos localizados»); una relación (buenos días × bíceps femoral, cabeza corta) sube de «Evidencia insuficiente» a «Evidencia directa limitada» solo de modelado en el cierre definitivo (C-29). El resto conserva el estado y solo se revisaron su justificación y sus referencias. Impacto elevado: 16 relaciones, revisadas de nuevo:
 
 | Ejercicio | taxId | Estado anterior | Estado final | Cambio |
 |---|---|---|---|---|
@@ -32,13 +32,13 @@ Cada relación se revisó en `P1-F23-REVISION-69-RELACIONES.csv` con cinco colum
 | Rumano con barra | GLU-MAX | Evidencia directa limitada | Evidencia directa limitada | C-24 |
 | Rumano con barra | ADD-MAG | Evidencia indirecta razonable | Evidencia indirecta | C-24; C-20 |
 | Rumano con barra | ERE-LUM | Evidencia directa limitada | Evidencia directa limitada | C-24 |
-| Rumano con mancuernas | ISQ-BFL | Evidencia insuficiente | Sin estudios directos localizados | C-24 |
-| Rumano con mancuernas | ISQ-ST | Evidencia insuficiente | Sin estudios directos localizados | C-24 |
-| Rumano con mancuernas | ISQ-SM | Evidencia insuficiente | Sin estudios directos localizados | C-24 |
-| Rumano con mancuernas | GLU-MAX | Evidencia insuficiente | Sin estudios directos localizados | C-24 |
-| Rumano con mancuernas | ADD-MAG | Evidencia insuficiente | Sin estudios directos localizados | C-24 |
-| Rumano con mancuernas | ERE-LUM | Evidencia insuficiente | Sin estudios directos localizados | C-24 |
-| Buenos días con barra | ISQ-BFL | Evidencia directa limitada | Evidencia directa limitada | C-24 |
+| Rumano con mancuernas | ISQ-BFL | Evidencia insuficiente | Sin estudios directos localizados | C-24; C-28 |
+| Rumano con mancuernas | ISQ-ST | Evidencia insuficiente | Sin estudios directos localizados | C-24; C-28 |
+| Rumano con mancuernas | ISQ-SM | Evidencia insuficiente | Sin estudios directos localizados | C-24; C-28 |
+| Rumano con mancuernas | GLU-MAX | Evidencia insuficiente | Sin estudios directos localizados | C-24; C-28 |
+| Rumano con mancuernas | ADD-MAG | Evidencia insuficiente | Sin estudios directos localizados | C-24; C-28 |
+| Rumano con mancuernas | ERE-LUM | Evidencia insuficiente | Sin estudios directos localizados | C-24; C-28 |
+| Buenos días con barra | ISQ-BFL | Evidencia directa limitada | Evidencia directa limitada | C-24; C-30 |
 | Buenos días con barra | GLU-MAX | Evidencia contradictoria | Resultados contradictorios o dependientes de la técnica | C-24; C-13; C-14 |
 | Buenos días con barra | ADD-MAG | Evidencia indirecta razonable | Evidencia indirecta | C-24; C-20 |
 | Buenos días con barra | ERE-LUM | Evidencia directa limitada | Evidencia directa limitada | C-24; C-27 |
