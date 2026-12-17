@@ -3,7 +3,8 @@
 
 Comprueba que validate_dossier.py:
   1. aprueba el expediente real (caso correcto), y
-  2. falla con un código de salida distinto de cero y un mensaje identificable cuando se altera a propósito una copia.
+  2. falla con exactamente el código de salida 1 y un mensaje identificable cuando se altera a propósito una copia, y
+  3. distingue un error de validación (código 1) de un error de ejecución (cualquier otro código o excepción).
 
 Las alteraciones se hacen siempre sobre copias temporales; nunca se modifica ningún archivo real del expediente.
 Solo Python estándar. Código de salida: 0 si todas las pruebas se cumplen, 1 si alguna falla.
@@ -126,23 +127,45 @@ NEGATIVE = [
 ]
 
 
-def run(base):
-    r = subprocess.run([sys.executable, "-I", str(VALIDATOR), "--base", str(base), "--seed", str(SEED)], capture_output=True, text=True, encoding="utf-8")
-    return r.returncode, r.stdout
+def run(base, seed=SEED):
+    r = subprocess.run([sys.executable, "-I", str(VALIDATOR), "--base", str(base), "--seed", str(seed)], capture_output=True, text=True, encoding="utf-8")
+    return r.returncode, r.stdout + r.stderr
+
+
+def snapshot(base):
+    """Huella de todos los archivos reales del expediente, para comprobar que las pruebas no los alteran."""
+    import hashlib
+    return {str(p.relative_to(base)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(base.rglob("*")) if p.is_file() and "__pycache__" not in p.parts}
+
+
+def classify(code, out):
+    """0 = válido; 1 = error de validación esperado; cualquier otro resultado o excepción = error inesperado de ejecución."""
+    if "Traceback" in out:
+        return "inesperado"
+    return {0: "valido", 1: "validacion"}.get(code, "inesperado")
 
 
 def main():
     if not SEED.exists():
         print(f"No se puede ejecutar: no existe el seed en {SEED}")
         return 2
+    before = snapshot(BASE)
     failures, total = [], 0
     code, out = run(BASE)
     total += 1
-    ok = code == 0
-    print(f"[{'OK ' if ok else 'FALLA'}] Caso correcto: el expediente real pasa (código {code}).")
+    ok = code == 0 and classify(code, out) == "valido"
+    print(f"[{'OK ' if ok else 'FALLA'}] Caso correcto: el expediente real pasa (código {code}, se exige 0).")
     if not ok:
         failures.append("caso correcto")
         print(out)
+    # Un error de ejecución (seed inexistente) debe distinguirse de un error de validación: código 2, no 1.
+    total += 1
+    code, out = run(BASE, seed=BASE / "no-existe.json")
+    good = code == 2 and classify(code, out) == "inesperado"
+    print(f"[{'OK ' if good else 'FALLA'}] Error de ejecución (seed inexistente): código {code}, se exige 2 y se clasifica como inesperado, no como fallo de validación.")
+    if not good:
+        failures.append("distinción de errores de ejecución")
     for desc, mutate, expected in NEGATIVE:
         total += 1
         tmp = Path(tempfile.mkdtemp(prefix="dossier-test-"))
@@ -156,14 +179,21 @@ def main():
                 failures.append(desc)
                 continue
             code, out = run(copy)
+            kind = classify(code, out)
             found = expected.lower() in out.lower()
-            good = code != 0 and found
+            good = code == 1 and kind == "validacion" and found
             first = next((ln.strip() for ln in out.splitlines() if "ERROR" in ln and expected.lower() in ln.lower()), "")
-            print(f"[{'OK ' if good else 'FALLA'}] {desc}: código {code}; mensaje esperado «{expected}»" + (f"; detectado: {first[:110]}" if good else "; NO detectado"))
+            why = "" if good else ("; ERROR INESPERADO DE EJECUCIÓN" if kind == "inesperado" else "; mensaje esperado NO detectado" if code == 1 else "; se exige código 1")
+            print(f"[{'OK ' if good else 'FALLA'}] {desc}: código {code} (se exige 1); mensaje esperado «{expected}»" + (f"; detectado: {first[:100]}" if good else why))
             if not good:
                 failures.append(desc)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+    total += 1
+    unchanged = snapshot(BASE) == before
+    print(f"[{'OK ' if unchanged else 'FALLA'}] Los archivos reales del expediente no se han modificado durante las pruebas.")
+    if not unchanged:
+        failures.append("archivos reales modificados")
     print(f"Resultado: {total - len(failures)} de {total} pruebas correctas.")
     return 1 if failures else 0
 

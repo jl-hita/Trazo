@@ -164,11 +164,12 @@ Las 56 relaciones de los grupos con varias candidatas producen 115 combinaciones
 | Entradas de naturaleza `registration_group` | 7 |
 | Entradas de naturaleza `container` | 8 |
 | Subdivisiones, regiones y agrupaciones documentadas en el archivo 18 | 26 |
-| Referencias anatómicas específicas comprobadas | 9 |
-| De ellas, con resumen leído | 6 |
-| De ellas, solo metadatos | 3 |
+| Referencias específicas registradas y verificadas bibliográficamente | 9 |
+| De ellas, con resumen consultado | 6 |
+| De ellas, comprobadas solo mediante metadatos | 3 |
 | De ellas, estudios de EMG (no evidencia anatómica) | 3 |
-| Estructuras sin referencia específica (obras generales sin comprobar la edición) | 64 |
+| Referencias leídas a texto completo (el registro solo admite resumen o metadatos) | 0 |
+| Estructuras sin referencia específica (solo obras generales, edición sin comprobar) | 64 |
 
 ## Investigación científica
 

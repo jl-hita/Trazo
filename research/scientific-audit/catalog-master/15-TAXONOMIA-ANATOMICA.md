@@ -158,7 +158,7 @@ En las regiones de medición, `entity_type` es `region` y no `portion`: el cambi
 
 Las obras generales de terminología y anatomía (`Terminologia Anatomica`, `Gray's Anatomy`) pueden respaldar la nomenclatura, pero no demuestran por sí solas cada subdivisión. En esta revisión **no se pudo comprobar la edición, el año ni la paginación** de las obras indicadas en las bases consultadas (PubMed y Crossref): Crossref devolvió la 41.ª edición de Gray's Anatomy (2015) y no se localizó la 42.ª; Terminologia Anatomica no pudo consultarse directamente. Esto no significa que no existan: significa que no están comprobadas. Por eso el estado de comprobación de la mayoría de las estructuras es `general_works_edition_unverified`.
 
-Se comprobaron 9 referencias específicas ([17-REFERENCIAS-ANATOMICAS.csv](17-REFERENCIAS-ANATOMICAS.csv)): 6 con el resumen leído y 3 solo con metadatos. Tres son estudios de EMG, que no son evidencia anatómica. No se ha leído ningún texto completo. Quedan sin referencia específica comprobada, entre otras, las porciones del trapecio, las partes del aductor mayor y los compartimentos del glúteo mayor.
+9 referencias específicas registradas y verificadas bibliográficamente ([17-REFERENCIAS-ANATOMICAS.csv](17-REFERENCIAS-ANATOMICAS.csv)): 6 con resumen consultado y 3 comprobadas únicamente mediante metadatos; 3 corresponden a estudios de EMG, que no son evidencia anatómica. Ninguna se ha leído a texto completo y la comprobación de su adecuación para cada subdivisión sigue pendiente. Quedan sin referencia específica, entre otras, las porciones del trapecio, las partes del aductor mayor y los compartimentos del glúteo mayor.
 
 ## 6. Limitaciones de medición
 

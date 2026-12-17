@@ -37,9 +37,9 @@ El sistema que permitirá investigar de forma trazable las contribuciones muscul
 | [14-CORRESPONDENCIA-ANATOMIA-MOTOR.csv](14-CORRESPONDENCIA-ANATOMIA-MOTOR.csv) | Correspondencia con los 20 grupos del motor (solo investigación) |
 | [15-TAXONOMIA-ANATOMICA.md](15-TAXONOMIA-ANATOMICA.md) | Criterios, jerarquía y limitaciones de la taxonomía anatómica |
 | [16-CORRESPONDENCIA-F23.csv](16-CORRESPONDENCIA-F23.csv) | Correspondencia explícita de las 23 estructuras de F23 con la taxonomía (sin importar resultados) |
-| [17-REFERENCIAS-ANATOMICAS.csv](17-REFERENCIAS-ANATOMICAS.csv) | Referencias anatómicas comprobadas (resumen o metadatos) que respaldan subdivisiones concretas |
+| [17-REFERENCIAS-ANATOMICAS.csv](17-REFERENCIAS-ANATOMICAS.csv) | Nueve referencias específicas registradas y verificadas bibliográficamente (6 con resumen consultado, 3 solo con metadatos; 3 son estudios de EMG, no anatómicos), sin lectura a texto completo |
 | [18-SUBDIVISIONES-DISCUTIDAS.csv](18-SUBDIVISIONES-DISCUTIDAS.csv) | Subdivisiones discutidas, regiones de medición y agrupaciones de registro: evidencia, incertidumbre y decisión pendiente |
-| [19-REVISION-HUMANA-PENDIENTE.md](19-REVISION-HUMANA-PENDIENTE.md) | Lista cerrada de cuestiones que necesitan revisión humana independiente |
+| [19-REVISION-HUMANA-PENDIENTE.md](19-REVISION-HUMANA-PENDIENTE.md) | Lista cerrada de 22 cuestiones: bloque A (18, revisión científica y profesional independiente) y bloque B (4, pendientes técnicos y editoriales internos) |
 | [SNAPSHOT.json](SNAPSHOT.json) | Commit, hash del seed y conteos de referencia |
 | [validate_dossier.py](validate_dossier.py) | Validador (Python estándar, solo lectura) |
 | [test_validator.py](test_validator.py) | Pruebas del validador: caso correcto y copias temporales alteradas a propósito (nunca toca los archivos reales) |
@@ -59,13 +59,13 @@ Comprueba que el inventario coincide con el seed, que las relaciones y los dos c
 
 - La taxonomía anatómica, las 39 familias y los 22 casos ambiguos **no tienen revisión independiente**; ninguna estructura, correspondencia ni decisión está validada.
 - Las obras generales de nomenclatura no sustituyen a fuentes anatómicas específicas; su edición no se ha podido comprobar.
-- Las 9 referencias específicas comprobadas (6 con resumen leído, 3 solo con metadatos; 3 son de EMG) **no se han leído a texto completo**.
+- Nueve referencias específicas registradas y verificadas bibliográficamente: seis con resumen consultado y tres comprobadas únicamente mediante metadatos; tres corresponden a estudios de EMG, que no son evidencia anatómica. Ninguna se ha leído a texto completo; la comprobación de su adecuación para cada subdivisión sigue pendiente. Las obras generales de nomenclatura se registran aparte y su edición, año y paginación siguen sin comprobar.
 - Las subdivisiones discutidas y las regiones de medición necesitan revisión; no son unidades anatómicas reconocidas de forma definitiva.
 - La composición real de varios grupos del motor **no está documentada** en el seed ni en el motor; las correspondencias que dependen de ella son `pending_review`, que no indica ausencia de evidencia.
 - No se han asignado coeficientes de contribución muscular y no se ha aprobado ninguna modificación del catálogo ni del motor.
 - Un cribado o una candidata de anclaje no son evidencia ni una relación demostrada.
 - F23 sigue pendiente de cierre y revisión crítica en la PR #377.
-- Esta consolidación es documental y metodológica, **no una validación científica**; la lista cerrada de cuestiones para el profesional está en [19](19-REVISION-HUMANA-PENDIENTE.md).
+- Esta consolidación es documental y metodológica, **no una validación científica**; la lista cerrada de cuestiones está en [19](19-REVISION-HUMANA-PENDIENTE.md): 18 son de revisión científica y profesional independiente (bloque A, **aún no realizada**) y 4 son pendientes técnicos y editoriales internos (bloque B).
 
 ## Familias
 

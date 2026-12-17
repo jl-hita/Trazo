@@ -193,11 +193,12 @@ def render_panel(base, dic):
     for k in dic["enums"]["subdivision_nature"]:
         L.append(f"| Entradas de naturaleza `{k}` | {sum(1 for x in tax if x['subdivision_nature'] == k)} |")
     L += [f"| Subdivisiones, regiones y agrupaciones documentadas en el archivo 18 | {len(disc)} |",
-          f"| Referencias anatómicas específicas comprobadas | {len(refs)} |",
-          f"| De ellas, con resumen leído | {sum(1 for x in refs if x['verification_level'] == 'abstract_read')} |",
-          f"| De ellas, solo metadatos | {sum(1 for x in refs if x['verification_level'] == 'metadata_only')} |",
+          f"| Referencias específicas registradas y verificadas bibliográficamente | {len(refs)} |",
+          f"| De ellas, con resumen consultado | {sum(1 for x in refs if x['verification_level'] == 'abstract_read')} |",
+          f"| De ellas, comprobadas solo mediante metadatos | {sum(1 for x in refs if x['verification_level'] == 'metadata_only')} |",
           f"| De ellas, estudios de EMG (no evidencia anatómica) | {sum(1 for x in refs if x['reference_kind'] == 'emg_study')} |",
-          f"| Estructuras sin referencia específica (obras generales sin comprobar la edición) | {sum(1 for x in tax if x['reference_check_status'] == 'general_works_edition_unverified')} |", ""]
+          f"| Referencias leídas a texto completo (el registro solo admite resumen o metadatos) | {sum(1 for x in refs if x['verification_level'] not in ('abstract_read', 'metadata_only'))} |",
+          f"| Estructuras sin referencia específica (solo obras generales, edición sin comprobar) | {sum(1 for x in tax if x['reference_check_status'] == 'general_works_edition_unverified')} |", ""]
     pend = sum(1 for r in rel if r["review_status"] not in ("critically_reviewed", "closed"))
     L += ["## Investigación científica", "", "| Contador | Valor |", "|---|---|", f"| Relaciones de la matriz 03 | {len(rel)} |",
           f"| De origen `seed` | {sum(1 for r in rel if r['relation_origin'] == 'seed')} |",
