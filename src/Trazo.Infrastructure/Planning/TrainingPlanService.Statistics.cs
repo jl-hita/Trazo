@@ -16,9 +16,11 @@ public sealed partial class TrainingPlanService
                           where log.UserId == userId && set.Completed
                           select new { set.ExerciseId, LogId = log.Id, LoggedAt = log.PerformedAt, set.WeightKg, set.Repetitions, set.SetNumber, set.SegmentIndex }).ToListAsync(ct);
         var ids = rows.Select(r => r.ExerciseId).Distinct().ToList();
-        var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct);
         var context = await CurrentEngineContextAsync(ct);
+        // An exercise the configuration in force does not know has no coefficients: it is unknown, not zero, so it is left out.
+        var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
+            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
+            .Where(e => context.Contributions.Covers(e.Id)).ToList();
         var info = catalog.ToDictionary(e => e.Id, e => new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles,
             context.Contributions.Contributions(e.Id, e.MuscleContributions)));
         var plan = await ActivePlanAsync(userId, ct);
@@ -62,11 +64,11 @@ public sealed partial class TrainingPlanService
         var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.PlanId == plan.Id).ToListAsync(ct);
         var logOfSession = logs.ToDictionary(l => l.PlannedSessionId);
         var ids = logs.SelectMany(l => l.Sets).Select(s => s.ExerciseId).Distinct().ToList();
-        var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-                .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
-            .ToDictionary(e => e.Id);
         var stored = await StoredStimulusAsync(ct);
         var context = await CurrentEngineContextAsync(ct);
+        var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
+                .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
+            .Where(e => context.Contributions.Covers(e.Id)).ToDictionary(e => e.Id);
 
         var facts = blocks.Select(block =>
         {
