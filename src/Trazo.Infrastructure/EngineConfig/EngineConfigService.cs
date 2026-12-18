@@ -1,0 +1,43 @@
+using Microsoft.Extensions.Logging;
+using Trazo.Application.EngineConfig;
+using Trazo.Training;
+
+namespace Trazo.Infrastructure.EngineConfig;
+
+/// <summary>The configuration found, with how it was found.</summary>
+public sealed record ResolvedEngineConfig(EngineConfigManifest? Manifest, ConfigResolution Resolution);
+
+/// <summary>Resolves which engine configuration applies, now or to a stored record. It only reads; nothing here activates anything.</summary>
+public sealed class EngineConfigService(EngineConfigStore store, TimeProvider clock, ILogger<EngineConfigService> logger)
+{
+    /// <summary>The configuration for a generation now. With an empty or unusable log it is the legacy one, and says so.</summary>
+    public async Task<ResolvedEngineConfig> CurrentAsync(string scope = EngineConfigResolver.Global, CancellationToken ct = default)
+    {
+        var known = await store.ConfigIdsAsync(ct);
+        var resolution = EngineConfigResolver.At(await store.LoadLogAsync(ct), scope, clock.GetUtcNow(), known);
+        if (resolution.Source == ConfigSource.LegacyFallback)
+            logger.LogWarning("The engine configuration log has no usable line: the legacy configuration {ConfigId} is used.", resolution.ConfigId);
+        return await WithManifestAsync(resolution, ct);
+    }
+
+    /// <summary>The configuration of a record: its own id if it has one, else its date, else none (never another configuration).</summary>
+    public async Task<ResolvedEngineConfig> ForRecordAsync(
+        int? storedConfigId, DateTimeOffset? recordDate, string scope = EngineConfigResolver.Global, CancellationToken ct = default)
+    {
+        var known = await store.ConfigIdsAsync(ct);
+        var resolution = EngineConfigResolver.ForRecord(storedConfigId, recordDate, await store.LoadLogAsync(ct), scope, known);
+        if (!resolution.Reconstructible)
+            logger.LogWarning("The engine configuration of a record cannot be reconstructed (stored id {ConfigId}).", storedConfigId);
+        return await WithManifestAsync(resolution, ct);
+    }
+
+    private async Task<ResolvedEngineConfig> WithManifestAsync(ConfigResolution resolution, CancellationToken ct)
+    {
+        if (resolution.ConfigId is not { } id) return new(null, resolution);
+        var row = await store.GetConfigAsync(id, ct);
+        var manifest = row is null
+            ? (id == EngineConfigManifest.LegacyConfigId ? EngineConfigManifest.Legacy(TrainingProgramGenerator.EngineVersion) : null)
+            : new EngineConfigManifest(row.ConfigId, row.SchemaVersion, row.ContributionSet, row.PriorityModel, row.SelectionRule, row.EngineMin, row.ParentConfigId, row.ChangeKind);
+        return new(manifest, manifest is null ? new(null, ConfigSource.NotReconstructible) : resolution);
+    }
+}

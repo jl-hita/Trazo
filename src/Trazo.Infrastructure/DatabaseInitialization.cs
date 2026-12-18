@@ -23,9 +23,13 @@ public static class DatabaseInitialization
 
         await db.Database.MigrateAsync();
 
+        // Before the exercise seed: what is published here is never rewritten, so the seeder cannot change it.
+        await PublishEngineConfigurationAsync(scope.ServiceProvider);
+
         var seeder = scope.ServiceProvider.GetRequiredService<ExerciseCatalogSeeder>();
         await seeder.SeedAsync();
         await LogSeedDifferencesAsync(scope.ServiceProvider);
+        await LogEngineConfigurationDriftAsync(scope.ServiceProvider);
         await scope.ServiceProvider.GetRequiredService<ExerciseImageSeeder>().SeedAsync();
 
         // What pain was already holding back keeps holding until the person says it is gone.
@@ -75,6 +79,38 @@ public static class DatabaseInitialization
                 await db.SaveChangesAsync();
             }
         }
+    }
+
+    /// <summary>
+    /// Publishes the legacy engine configuration. It never stops the API: if it cannot, the engine keeps the behaviour it had, which is
+    /// the legacy configuration, and the error is logged.
+    /// </summary>
+    private static async Task PublishEngineConfigurationAsync(IServiceProvider services)
+    {
+        var logger = services.GetRequiredService<ILogger<EngineConfig.EngineConfigPublisher>>();
+        try { await services.GetRequiredService<EngineConfig.EngineConfigPublisher>().PublishLegacyAsync(); }
+        catch (Exception exception) { logger.LogError(exception, "The engine configuration could not be published; the legacy behaviour is used."); }
+    }
+
+    /// <summary>Says on startup when the catalog table no longer matches the sealed legacy configuration. A diagnosis only.</summary>
+    private static async Task LogEngineConfigurationDriftAsync(IServiceProvider services)
+    {
+        var logger = services.GetRequiredService<ILogger<EngineConfig.EngineConfigPublisher>>();
+        try
+        {
+            var store = services.GetRequiredService<EngineConfig.EngineConfigStore>();
+            var set = await store.GetContributionSetAsync(1);
+            var model = await store.GetPriorityModelAsync(0);
+            if (set is null || model is null) return;
+            var rows = await services.GetRequiredService<TrazoDbContext>().ExerciseCatalog.AsNoTracking()
+                .Select(e => new { e.Id, e.MuscleContributions, e.SelectionPriority, e.LiftSpecificity }).ToListAsync();
+            var differences = Trazo.Application.EngineConfig.EngineLegacyParity.Differences(set, model, rows.Select(r =>
+                new Trazo.Application.EngineConfig.CatalogEngineFields(r.Id, r.MuscleContributions, r.SelectionPriority, r.LiftSpecificity)));
+            if (differences.Count > 0)
+                logger.LogWarning("The catalog differs from the sealed legacy engine configuration in {Count} places, for example: {First}",
+                    differences.Count, string.Join("; ", differences.Take(5)));
+        }
+        catch (Exception exception) { logger.LogError(exception, "The catalog could not be compared with the engine configuration."); }
     }
 
     /// <summary>Says on startup that the catalog is not what the seed holds. It is a diagnosis: it never stops the API from starting.</summary>

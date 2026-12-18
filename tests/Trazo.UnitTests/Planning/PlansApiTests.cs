@@ -39,7 +39,7 @@ public sealed class PlanSqliteCustomizer(ModelCustomizerDependencies dependencie
 /// <summary>SQLite stand-ins for the planning tables, generated from the EF model.</summary>
 internal static class PlanTestSchema
 {
-    private static readonly string[] Tables = ["training_plans", "training_plan_phases", "training_mesocycles", "planned_sessions", "workout_logs", "workout_set_logs", "plan_adaptations", "muscle_week_observations", "longitudinal_decisions", "engine_research_observations", "engine_research_decisions", "frequency_proposals", "plan_review_requests", "plan_review_messages", "plan_session_adjustments", "pain_holds"];
+    private static readonly string[] Tables = ["training_plans", "training_plan_phases", "training_mesocycles", "planned_sessions", "workout_logs", "workout_set_logs", "plan_adaptations", "muscle_week_observations", "longitudinal_decisions", "engine_research_observations", "engine_research_decisions", "frequency_proposals", "plan_review_requests", "plan_review_messages", "plan_session_adjustments", "engine_contribution_sets", "engine_priority_models", "engine_selection_rules", "engine_configs", "engine_activations", "pain_holds"];
 
     public static void Create(SetupFixture fixture)
     {
