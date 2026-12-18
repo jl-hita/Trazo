@@ -7,8 +7,8 @@ internal static class EngineConfigTestSupport
 {
     /// <summary>SQLite stand-ins for the five PostgreSQL tables (the real ones are created by the migration).</summary>
     public static void CreateTables(TrazoDbContext db) => db.Database.ExecuteSqlRaw("""
-        CREATE TABLE engine_contribution_sets ("Version" INTEGER PRIMARY KEY, "ContentJson" TEXT NOT NULL, "ContentHash" TEXT NOT NULL, "ParentVersion" INTEGER NULL, "Basis" TEXT NOT NULL, "PublishedAt" TEXT NOT NULL, "Note" TEXT NOT NULL);
-        CREATE TABLE engine_priority_models ("Version" INTEGER PRIMARY KEY, "ContentJson" TEXT NOT NULL, "ContentHash" TEXT NOT NULL, "ParentVersion" INTEGER NULL, "Basis" TEXT NOT NULL, "PublishedAt" TEXT NOT NULL, "Note" TEXT NOT NULL);
+        CREATE TABLE engine_contribution_sets ("Version" INTEGER PRIMARY KEY, "ContentJson" TEXT NOT NULL, "ContentHash" TEXT NOT NULL, "ParentVersion" INTEGER NULL, "Basis" TEXT NOT NULL, "PublishedAt" TEXT NOT NULL, "Note" TEXT NOT NULL, "ProvenanceJson" TEXT NULL);
+        CREATE TABLE engine_priority_models ("Version" INTEGER PRIMARY KEY, "ContentJson" TEXT NOT NULL, "ContentHash" TEXT NOT NULL, "ParentVersion" INTEGER NULL, "Basis" TEXT NOT NULL, "PublishedAt" TEXT NOT NULL, "Note" TEXT NOT NULL, "ProvenanceJson" TEXT NULL);
         CREATE TABLE engine_selection_rules ("Version" INTEGER PRIMARY KEY, "ContentJson" TEXT NOT NULL, "ContentHash" TEXT NOT NULL, "PublishedAt" TEXT NOT NULL, "Note" TEXT NOT NULL);
         CREATE TABLE engine_configs ("ConfigId" INTEGER PRIMARY KEY, "SchemaVersion" INTEGER NOT NULL, "ContributionSet" INTEGER NOT NULL, "PriorityModel" INTEGER NOT NULL, "SelectionRule" INTEGER NOT NULL, "EngineMin" TEXT NOT NULL, "ParentConfigId" INTEGER NULL, "ChangeKind" TEXT NOT NULL, "ConfigHash" TEXT NOT NULL, "CreatedAt" TEXT NOT NULL, "AuthorRole" TEXT NOT NULL, "Note" TEXT NOT NULL);
         CREATE TABLE engine_activations ("Id" INTEGER PRIMARY KEY AUTOINCREMENT, "ActivationId" TEXT NOT NULL, "ConfigId" INTEGER NOT NULL, "Scope" TEXT NOT NULL, "ActivatedAt" TEXT NOT NULL, "ActorRole" TEXT NOT NULL, "Reason" TEXT NOT NULL, "Shadow" INTEGER NOT NULL);

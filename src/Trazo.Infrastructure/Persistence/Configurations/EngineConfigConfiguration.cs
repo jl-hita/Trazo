@@ -15,6 +15,7 @@ public sealed class EngineContributionSetConfiguration : IEntityTypeConfiguratio
         b.Property(x => x.ContentHash).IsRequired().HasMaxLength(64);
         b.Property(x => x.Basis).IsRequired().HasMaxLength(30);
         b.Property(x => x.Note).IsRequired().HasMaxLength(500);
+        b.Property(x => x.ProvenanceJson).HasColumnType("text");
     }
 }
 
@@ -29,6 +30,7 @@ public sealed class EnginePriorityModelConfiguration : IEntityTypeConfiguration<
         b.Property(x => x.ContentHash).IsRequired().HasMaxLength(64);
         b.Property(x => x.Basis).IsRequired().HasMaxLength(30);
         b.Property(x => x.Note).IsRequired().HasMaxLength(500);
+        b.Property(x => x.ProvenanceJson).HasColumnType("text");
     }
 }
 

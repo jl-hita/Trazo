@@ -257,6 +257,17 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = 
 
 var app = builder.Build();
 
+// Read-only rehearsal of what the engine configuration would seal from the catalog this instance points at:
+//   dotnet Trazo.Api.dll --engine-capture-dry-run
+// It prints the hashes, the provenance and the rejections, writes nothing, applies no migration and starts no server.
+if (args.Contains("--engine-capture-dry-run"))
+{
+    await using var captureScope = app.Services.CreateAsyncScope();
+    var capture = await captureScope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.EngineConfig.EngineConfigPublisher>().CaptureAsync();
+    Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(capture, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+    return capture.Accepted ? 0 : 1;
+}
+
 // Apply all pending EF Core migrations before accepting HTTP traffic.
 // This makes first deployment and subsequent upgrades use the same safe path.
 // Integration tests use the "Testing" environment with their own (non-PostgreSQL) database.
@@ -497,6 +508,7 @@ app.MapGet("/api/v1/exercises/{id}/images/{slot:int}", async (
 .WithName("GetExerciseImage");
 
 app.Run();
+return 0;
 
 public partial class Program
 {

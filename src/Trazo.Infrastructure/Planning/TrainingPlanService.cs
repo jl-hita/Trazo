@@ -821,8 +821,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var sessions = planned.Where(s => s.WeekNumber == lastWeek).Select(s => s.PrescriptionJson).ToList();
         var leads = sessions.SelectMany(json => PrescriptionJson.Read(json).Where(e => e.Role == ExerciseRole.PrimaryLift)).ToList();
         var ids = leads.Select(l => l.ExerciseId).Distinct().ToList();
-        var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-            .Select(e => new { e.Id, e.MovementPattern, e.LiftSpecificity }).ToDictionaryAsync(e => e.Id, ct);
+        var engine = await CurrentEngineContextAsync(ct);
+        var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
+            .Select(e => new { e.Id, e.MovementPattern, e.LiftSpecificity }).ToListAsync(ct))
+            .Where(e => engine.Priorities.Covers(e.Id))
+            .ToDictionary(e => e.Id, e => new { e.MovementPattern, LiftSpecificity = engine.Priorities.LiftSpecificity(e.Id, e.LiftSpecificity) });
         return plan.PriorityLifts.Select(family =>
         {
             var found = leads.Where(l => catalog.TryGetValue(l.ExerciseId, out var item) && item.LiftSpecificity.Length > 0
@@ -2056,6 +2059,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var context = await CurrentEngineContextAsync(ct);
         var muscles = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
                 .Select(e => new { e.Id, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
+            .Where(e => context.Contributions.Covers(e.Id))
             .ToDictionary(e => e.Id, e => (Primary: (IReadOnlyList<string>)e.PrimaryMuscles, Secondary: (IReadOnlyList<string>)e.EffectiveSecondaryMuscles,
                 Coefficients: context.Contributions.Contributions(e.Id, e.MuscleContributions)));
 
@@ -3715,7 +3719,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// <summary>The engine configuration in force, resolved once per request. Without the service (a test that builds this class by hand) it is the legacy one.</summary>
     private Task<Trazo.Application.EngineConfig.EngineContext> CurrentEngineContextAsync(CancellationToken ct) =>
         engineContext ??= engineConfig is null
-            ? Task.FromResult(Trazo.Application.EngineConfig.EngineContext.Legacy)
+            ? Task.FromResult(Trazo.Application.EngineConfig.EngineContext.Live)
             : engineConfig.CurrentContextAsync(ct: ct);
 
     private Task<Trazo.Application.EngineConfig.EngineConfigStamp?>? engineStamp;

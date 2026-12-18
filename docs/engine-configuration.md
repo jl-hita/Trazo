@@ -37,17 +37,45 @@ activated in the same step.
 publisher writes when the log is empty (`legacy-1-initial`, actor `system`), and the policy of this stage (`EngineConfigPolicy.F3`) refuses any other
 configuration or scope (`V-E11`).
 
-## The seeder cannot change it
+## The legacy configuration is captured, not typed
 
-* `EngineConfigPublisher` runs after the migrations and before the exercise seeder. For each row it inserts if absent, verifies the hash if present and
-  **never updates**. A difference is logged as drift and the stored row stays.
-* `ExerciseCatalogSeeder` does not reference these entities (a test reads its source) and only the publisher writes the log (a test scans the source).
-* While the legacy configuration is the one in force, the engine still reads the catalog columns the seeder writes. The sealed content is the
-  reference: after seeding, a startup check (`EngineLegacyParity`) compares the catalog with it and logs any difference, and a test fails the build
-  if the seed's coefficients, priorities or lift specificity no longer give the sealed hashes. Changing any of them therefore needs a **new**
-  configuration, not an edit of seed 1.
-* From the first configuration other than the legacy one, the engine reads only sealed content, never the catalog columns, so restarting the API or
-  deploying cannot overwrite what is active.
+Configuration 1 is what the engine **was consuming** the first time this version started, not what a file says it should have consumed.
+
+* **Source.** `EngineConfigPublisher` reads the effective `exercise_catalog` table (every row, the three columns the engine reads: `MuscleContributions`,
+  `SelectionPriority`, `LiftSpecificity`) right after the migrations and **before** the seeder, so exercises the seed does not have (made in the
+  administration panel, imported) and values the seed no longer says are part of it. On a new installation the catalog is empty: the publication is
+  *deferred* and repeated once the seeder has written the catalog.
+* **Values are raw.** The engine's normalisation (priority clamped to 0–100, lift specificity parsed, stimulus parsing) stays where it was, in the
+  mapper, so the same input gives the same output. What the engine would normalise is recorded as a *finding* in the provenance, not corrected.
+* **Rejected, not repaired.** An empty catalog, a repeated or empty id, a negative or missing coefficient, or a coefficient that the canonical form
+  (4 decimals) cannot represent exactly rejects the capture: nothing is published, an error is logged and the engine goes on with the live columns.
+* **Canonical and hashed.** Set and model are written in the canonical form of `EngineCanonical` and hashed with SHA-256; the same values give the same
+  hash whatever the order or the spelling of the numbers.
+* **Provenance** (`ProvenanceJson`, outside the hash): source `catalog-table`, capture time, engine version, rows, hashes, SHA-256 of the seed file,
+  how many rows differ from the seed (with a sample and a digest) and the findings.
+* **Controlled import.** `EngineConfig:ExpectedLegacySetHash` and `EngineConfig:ExpectedLegacyModelHash`, when set, must equal the captured hashes or the
+  capture is refused. `dotnet Trazo.Api.dll --engine-capture-dry-run` prints what would be sealed (hashes, provenance, rejections) and writes nothing.
+  See `engine-legacy-capture-procedure.md`.
+
+## Sealed content is what the engine reads
+
+* For configuration 1, as for any other, the engine reads **only** the sealed content: coefficients, priorities and lift specificity (including the
+  delivery of priority lifts). The catalog columns are a cache the API and the panel show; they are not read for an exercise the configuration knows.
+* An exercise the configuration does not contain is *unknown*, not zero: it is not a candidate (the mapper skips it with the reason) and it is left out of the
+  statistics and the rolling load. It becomes a candidate with a **new** configuration that contains it.
+* The publisher never updates a row: it inserts if absent, verifies the hash if present and logs drift. Rows of the legacy configuration and its
+  activation are written only when absent, under an advisory lock, so two instances starting together, restarts and redeploys change nothing.
+
+## What may and may not change the live columns
+
+`IEngineFieldGuard` (`EngineConfigService.ProtectedExerciseIdsAsync`) tells the writers which exercises are sealed; `null` (it cannot be known) means every
+existing row. For a sealed exercise:
+
+* `ExerciseCatalogSeeder` does not rewrite the three columns (it still writes everything else) and logs how many seed rows differ.
+* The administration panel answers `409` when an edit changes any of them (other metadata edits go through; seed-owned exercises were already read-only).
+* The library import (`ExerciseLibraryImportService`) keeps the stored values for them in its upsert.
+
+New rows (not in the configuration) are written as before. A test pins the three writers and that each asks the guard.
 
 ## Which configuration applies
 
@@ -82,15 +110,24 @@ Every calculation that used to read the coefficients or the priority from a cata
 * the candidate mapper (`ExerciseCandidateMapper.Map`, which feeds the generator, the substitutions and every adjustment of a plan),
 * the statistics of progress and of the active plan, and the rolling load.
 
-With the legacy configuration the providers return the catalog value itself, so every result is the same as before (a test compares the candidates
-and a grid of generated plans with and without them, and with the sealed legacy content read as a configuration). A configuration other than the
-legacy one is read only from its sealed content: restarting the API, which rewrites the catalog columns from the seed, cannot change it (tested with
-a second activated set). An exercise that sealed content does not contain is *unknown*, never zero (`UnknownExerciseInConfigurationException`).
+Every configuration, the legacy one included, is read from its sealed content: restarting the API, which rewrites catalog columns from the seed,
+cannot change it. An exercise that sealed content does not contain is *unknown*, never zero (`UnknownExerciseInConfigurationException`, or skipped by the mapper).
+A test compares the candidates and a grid of generated plans (goal × experience × split × equipment × seed) between the live columns and the sealed legacy
+content: they are identical.
 
-`EngineConfigService.CurrentContextAsync` resolves the configuration once per request. If the configuration cannot be read, the engine goes on with
-the legacy one and the error is logged.
+`EngineConfigService.CurrentContextAsync` resolves the configuration once per request. If it cannot be read or has not been sealed yet, the engine goes on
+with the live columns (`EngineContext.Live`) and it is logged.
 
-Two tests pin who may read `MuscleContributions` and `SelectionPriority` in `src`; each list can only shrink, so a new reader has to use the provider.
+### Where the live columns are still read
+
+A test pins these, so a new one cannot appear unnoticed (they are follow-ups, not part of the legacy configuration):
+
+* the fallback above (nothing sealed can be read);
+* `ExerciseCandidateMapper.Map` called without a context by the administration planning previews, the admin overview and the shoulder-press repair;
+* the other catalog fields (effective secondary muscles, load mode…), covered only by the catalog fingerprint, not by a configuration;
+* the context and the trace stamp of a request are resolved separately.
+
+Tests pin who may read `MuscleContributions` and `SelectionPriority` in `src`; each list can only shrink, so a new reader has to use the provider.
 `selectionPriority` stays what the API, the administration panel and Android know: a cache with the legacy meaning and values.
 
 ## Trace and shadow comparison

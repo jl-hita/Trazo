@@ -37,7 +37,8 @@ of the database, not the source of the seed.
 
 ## The seed and the engine configuration
 
-The seed's coefficients (`muscleContributions`), `selectionPriority` and `liftSpecificity` are sealed, as they were when versioning began, in
-the legacy engine configuration (see `engine-configuration.md`). The seeder keeps writing them to the catalog columns, but it can no longer change
-the sealed configuration, and a test fails if the seed stops giving the sealed hashes. Changing any of those three fields of the seed is therefore a
-change of configuration: it needs a new contribution set or priority model, not an edit of the seed alone.
+The engine configuration (see `engine-configuration.md`) is captured from the catalog table as it stands the first time that version starts, not from this
+seed. From then on the three fields `muscleContributions`, `selectionPriority` and `liftSpecificity` of an exercise in that configuration belong to it:
+the seeder does **not** rewrite them (it still writes everything else), and says in the log how many seed rows differ. Changing any of them in the seed is
+therefore a change of configuration: it needs a new contribution set or priority model. Exercises the configuration does not contain (new in the seed) are
+written in full but are not engine candidates until a new configuration contains them.

@@ -43,9 +43,9 @@ public sealed class EngineProvidersTests : IDisposable
     public void TheLegacyProviderReturnsTheCatalogValueItself()
     {
         var value = new Dictionary<string, decimal> { ["Chest"] = 1m };
-        Assert.Same(value, LegacyContributionProvider.Instance.Contributions("bench", value));
-        Assert.Equal(37, LegacyContributionProvider.Instance.LegacyPriority("bench", 37));
-        Assert.Same(LegacyContributionProvider.Instance, EngineContext.Legacy.Contributions);
+        Assert.Same(value, LiveCatalogProvider.Instance.Contributions("bench", value));
+        Assert.Equal(37, LiveCatalogProvider.Instance.LegacyPriority("bench", 37));
+        Assert.Same(LiveCatalogProvider.Instance, EngineContext.Live.Contributions);
     }
 
     [Fact]
@@ -121,27 +121,35 @@ public sealed class EngineProvidersTests : IDisposable
     }
 
     [Fact]
-    public async Task WithTheLegacyConfigurationInForceTheContextIsTheLegacyOne()
+    public async Task WithTheLegacyConfigurationInForceTheContextIsItsSealedContent()
     {
         using var db = _fixture.NewContext();
+        await SeedCatalogAsync(db);
         await new EngineConfigPublisher(db, TimeProvider.System, NullLogger<EngineConfigPublisher>.Instance).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
         var service = new EngineConfigService(new EngineConfigStore(db), TimeProvider.System, NullLogger<EngineConfigService>.Instance);
-        Assert.Same(EngineContext.Legacy.Contributions, (await service.CurrentContextAsync()).Contributions);
+        var context = await service.CurrentContextAsync();
+        Assert.IsType<SealedContributionProvider>(context.Contributions);
+        Assert.IsType<SealedPriorityProvider>(context.Priorities);
     }
 
+    private static Task SeedCatalogAsync(TrazoDbContext db) =>
+        new ExerciseCatalogSeeder(db, NullLogger<ExerciseCatalogSeeder>.Instance).SeedAsync(folder: EngineConfigTestSupport.SeedFolder());
+
     [Fact]
-    public async Task IfTheConfigurationCannotBeReadTheEngineGoesOnWithTheLegacyOne()
+    public async Task IfTheConfigurationCannotBeReadTheEngineGoesOnWithTheLiveColumns()
     {
         using var db = _fixture.NewContext();
         await db.Database.ExecuteSqlRawAsync("DROP TABLE engine_activations");     // as in a database that has not been migrated yet
         var service = new EngineConfigService(new EngineConfigStore(db), TimeProvider.System, NullLogger<EngineConfigService>.Instance);
-        Assert.Same(EngineContext.Legacy, await service.CurrentContextAsync());
+        Assert.Same(EngineContext.Live, await service.CurrentContextAsync());
     }
 
     [Fact]
     public async Task AnActiveConfigurationOtherThanTheLegacyOneIsNotAffectedByTheSeederRewritingTheCatalog()
     {
         var seedFolder = EngineConfigTestSupport.SeedFolder();
+        using (var db = _fixture.NewContext())
+            await SeedCatalogAsync(db);
         using (var db = _fixture.NewContext())
             await new EngineConfigPublisher(db, TimeProvider.System, NullLogger<EngineConfigPublisher>.Instance).PublishLegacyAsync(seedFolder);
         var (set1, model0) = await SealedLegacyAsync();
@@ -195,7 +203,7 @@ public sealed class EngineProvidersTests : IDisposable
     private static readonly string[] MayReadPriority =
     [
         "Trazo.Api/Endpoints/AdminExercisesEndpoints.cs", "Trazo.Api/Endpoints/ExerciseCatalogEndpoints.cs", "Trazo.Application/Catalog/ExerciseMetadataValidator.cs",
-        "Trazo.Application/EngineConfig/EngineLegacyParity.cs", "Trazo.Application/Planning/ExerciseCandidateMapper.cs", "Trazo.Application/Planning/ExerciseTolerance.cs",
+        "Trazo.Application/EngineConfig/EngineLegacyCapture.cs", "Trazo.Application/EngineConfig/EngineLegacyParity.cs", "Trazo.Application/Planning/ExerciseCandidateMapper.cs", "Trazo.Application/Planning/ExerciseTolerance.cs",
         "Trazo.Application/Planning/MesocycleGenerationTrace.cs", "Trazo.Infrastructure/DatabaseInitialization.cs", "Trazo.Infrastructure/EngineConfig/EngineConfigPublisher.cs",
         "Trazo.Infrastructure/Seeding/ExerciseCatalogArtifactExporter.cs", "Trazo.Infrastructure/Seeding/ExerciseCatalogSeeder.cs", "Trazo.Infrastructure/Seeding/ExerciseLibraryExporter.cs",
         "Trazo.Infrastructure/Seeding/ExerciseLibraryImportService.cs", "Trazo.Infrastructure/Seeding/ExerciseSeedReportService.cs",

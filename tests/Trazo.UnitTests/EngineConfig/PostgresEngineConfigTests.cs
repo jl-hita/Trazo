@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Npgsql;
 using Trazo.Infrastructure.EngineConfig;
 using Trazo.Infrastructure.Persistence;
+using Trazo.Infrastructure.Seeding;
 using Xunit;
 
 namespace Trazo.UnitTests.EngineConfig;
@@ -44,14 +45,22 @@ public sealed class PostgresEngineConfigTests : IDisposable
         drop.ExecuteNonQuery();
     }
 
+    /// <summary>The catalog as an installation that has been running has it (the configuration is captured from it), then the publication.</summary>
+    private static async Task<EnginePublishReport> PublishAsync(TrazoDbContext db, EngineConfigPublisher? publisher = null)
+    {
+        if (!await db.ExerciseCatalog.AnyAsync())
+            await new ExerciseCatalogSeeder(db, NullLogger<ExerciseCatalogSeeder>.Instance).SeedAsync(folder: EngineConfigTestSupport.SeedFolder());
+        return await (publisher ?? new EngineConfigPublisher(db, TimeProvider.System, NullLogger<EngineConfigPublisher>.Instance)).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+    }
+
     [ScenarioFact]
     public async Task TheMigrationCreatesTheTablesAndPublishingTwiceWritesOnce()
     {
         await using var db = await NewDatabaseAsync();
         await db.Database.MigrateAsync();                                         // a second run changes nothing
         var publisher = new EngineConfigPublisher(db, TimeProvider.System, NullLogger<EngineConfigPublisher>.Instance);
-        var first = await publisher.PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
-        var second = await publisher.PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        var first = await PublishAsync(db, publisher);
+        var second = await PublishAsync(db, publisher);
         Assert.Equal(5, first.Inserted.Count);
         Assert.Empty(second.Inserted);
         Assert.False(second.HasDrift);
@@ -71,7 +80,7 @@ public sealed class PostgresEngineConfigTests : IDisposable
     public async Task TheDatabaseRefusesToChangeOrRemovePublishedRows(string statement)
     {
         await using var db = await NewDatabaseAsync();
-        await new EngineConfigPublisher(db, TimeProvider.System, NullLogger<EngineConfigPublisher>.Instance).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        await PublishAsync(db);
 
         var failure = await Assert.ThrowsAnyAsync<Exception>(() => db.Database.ExecuteSqlRawAsync(statement));
         Assert.Contains("append-only", failure.ToString());
@@ -83,7 +92,7 @@ public sealed class PostgresEngineConfigTests : IDisposable
     public async Task AnActivationCanStillBeAppendedAndTheLogKeepsItsOrder()
     {
         await using var db = await NewDatabaseAsync();
-        await new EngineConfigPublisher(db, TimeProvider.System, NullLogger<EngineConfigPublisher>.Instance).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        await PublishAsync(db);
         db.EngineActivations.Add(new Trazo.Domain.Engine.EngineActivation
         {
             ActivationId = "a2", ConfigId = 1, Scope = "global", ActivatedAt = DateTimeOffset.UtcNow.AddMinutes(1), ActorRole = "superadmin", Reason = "test", Shadow = true

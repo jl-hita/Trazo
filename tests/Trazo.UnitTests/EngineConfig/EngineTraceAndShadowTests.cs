@@ -95,7 +95,9 @@ public sealed class EngineTraceAndShadowTests
 
     private sealed class SkewedPriorities : IExercisePriorityProvider
     {
+        public bool Covers(string exerciseId) => true;
         public int LegacyPriority(string exerciseId, int catalogValue) => string.CompareOrdinal(exerciseId, "m") < 0 ? 100 : 0;
+        public string LiftSpecificity(string exerciseId, string catalogValue) => catalogValue;
     }
 
     [Fact]
@@ -104,7 +106,7 @@ public sealed class EngineTraceAndShadowTests
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
         var items = RealCatalog.Items();
         var current = ExerciseCandidateMapper.Map(items).Candidates;
-        var alternative = ExerciseCandidateMapper.Map(items, new EngineContext(LegacyContributionProvider.Instance, Skewed())).Candidates;
+        var alternative = ExerciseCandidateMapper.Map(items, new EngineContext(LiveCatalogProvider.Instance, Skewed())).Candidates;
         var report = EngineShadow.Compare(Cases(), current, alternative);
 
         Assert.True(report.Changed > 0, "the test model must change something or it proves nothing");
@@ -123,7 +125,7 @@ public sealed class EngineTraceAndShadowTests
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
         var items = RealCatalog.Items();
         var current = ExerciseCandidateMapper.Map(items).Candidates;
-        var alternative = ExerciseCandidateMapper.Map(items, new EngineContext(LegacyContributionProvider.Instance, Skewed())).Candidates;
+        var alternative = ExerciseCandidateMapper.Map(items, new EngineContext(LiveCatalogProvider.Instance, Skewed())).Candidates;
         var profile = PlanTestCatalog.Profile(TrainingGoal.Hypertrophy, TrainingExperience.Intermediate, 4, ["barbell", "bench", "dumbbell", "cable", "machine"],
             null, null, 12, 75, TrainingProgramSplit.UpperLower);
         var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);

@@ -17,6 +17,8 @@ public sealed class EngineContributionSet
     public required string Basis { get; set; }
     public DateTimeOffset PublishedAt { get; set; }
     public string Note { get; set; } = "";
+    /// <summary>Where the values were read from and how they were checked (see <c>CaptureProvenance</c>); outside the hash. Null for a set published without capture.</summary>
+    public string? ProvenanceJson { get; set; }
 }
 
 /// <summary>An immutable priority model: the legacy <c>selectionPriority</c> of each exercise and its lift specificity.</summary>
@@ -29,6 +31,8 @@ public sealed class EnginePriorityModel
     public required string Basis { get; set; }
     public DateTimeOffset PublishedAt { get; set; }
     public string Note { get; set; } = "";
+    /// <summary>As in <see cref="EngineContributionSet.ProvenanceJson"/>.</summary>
+    public string? ProvenanceJson { get; set; }
 }
 
 /// <summary>An immutable record of the selection rule: its parameters. Rule 0 is the code of the engine itself.</summary>

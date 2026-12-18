@@ -166,7 +166,7 @@ public static partial class AdminExercisesEndpoints
 
     private static async Task<IResult> UpdateAsync(
         string id, AdminExerciseInput input, ClaimsPrincipal principal, TrazoDbContext db, ExerciseSeedIndex seedIndex,
-        ILoggerFactory loggerFactory, CancellationToken cancellationToken)
+        Trazo.Application.EngineConfig.IEngineFieldGuard engineFields, ILoggerFactory loggerFactory, CancellationToken cancellationToken)
     {
         var item = await db.ExerciseCatalog.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
         if (item is null) return Results.NotFound();
@@ -174,6 +174,23 @@ public static partial class AdminExercisesEndpoints
         var validation = ExerciseMetadataValidator.Validate(KeepGrading(item, ToMetadata(id, input)));
         if (!validation.IsValid) return Results.ValidationProblem(validation.Errors);
         var clean = validation.Metadata;
+
+        // The coefficients, the priority and the lift specificity of an exercise the engine configuration in force knows belong to that
+        // configuration; changing them here would change what the engine does without changing the configuration. Everything else is editable.
+        var sealedIds = await engineFields.ProtectedExerciseIdsAsync(cancellationToken);
+        if (sealedIds is null || sealedIds.Contains(id))
+        {
+            var changed = new List<string>();
+            if (!ExerciseCatalogSeeder.SameContributions(item.MuscleContributions, clean.MuscleContributions)) changed.Add("muscleContributions");
+            if (item.SelectionPriority != clean.SelectionPriority) changed.Add("selectionPriority");
+            if (item.LiftSpecificity != (clean.LiftSpecificity ?? "")) changed.Add("liftSpecificity");
+            if (changed.Count > 0)
+                return Results.Conflict(new
+                {
+                    error = "These fields belong to the engine configuration in force and cannot be changed here; changing them needs a new configuration.",
+                    fields = changed
+                });
+        }
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         item.NameEn = clean.NameEn; item.NameEs = clean.NameEs; item.DescriptionEs = clean.DescriptionEs;

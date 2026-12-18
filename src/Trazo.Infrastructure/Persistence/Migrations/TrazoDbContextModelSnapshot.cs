@@ -276,6 +276,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<string>("Basis").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
             b.Property<DateTimeOffset>("PublishedAt").HasColumnType("timestamp with time zone");
             b.Property<string>("Note").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+            b.Property<string>("ProvenanceJson").HasColumnType("text");
             b.HasKey("Version");
             b.ToTable("engine_contribution_sets");
         });
@@ -289,6 +290,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<string>("Basis").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
             b.Property<DateTimeOffset>("PublishedAt").HasColumnType("timestamp with time zone");
             b.Property<string>("Note").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+            b.Property<string>("ProvenanceJson").HasColumnType("text");
             b.HasKey("Version");
             b.ToTable("engine_priority_models");
         });

@@ -28,4 +28,25 @@ public static class EngineLegacyParity
         }
         return lines;
     }
+
+    /// <summary>
+    /// How two contents differ (the captured one against the one the seed gives). Exercises only on one side, and the values that differ,
+    /// are listed in id order; an empty list means the two are the same content.
+    /// </summary>
+    public static IReadOnlyList<string> Between(
+        ContributionSetContent set, PriorityModelContent model, ContributionSetContent otherSet, PriorityModelContent otherModel, string otherName)
+    {
+        var lines = new List<string>();
+        foreach (var id in set.Exercises.Keys.Union(otherSet.Exercises.Keys).Order(StringComparer.Ordinal))
+        {
+            var here = set.Exercises.TryGetValue(id, out var a);
+            var there = otherSet.Exercises.TryGetValue(id, out var b);
+            if (here && !there) { lines.Add($"{id}: not in {otherName}"); continue; }
+            if (!here && there) { lines.Add($"{id}: only in {otherName}"); continue; }
+            if (a!.Count != b!.Count || a.Any(p => !b.TryGetValue(p.Key, out var v) || v != p.Value)) lines.Add($"{id}: contributions differ from {otherName}");
+            if (model.LegacyPriority.GetValueOrDefault(id, -1) != otherModel.LegacyPriority.GetValueOrDefault(id, -1)) lines.Add($"{id}: selectionPriority differs from {otherName}");
+            if (model.LiftSpecificity.GetValueOrDefault(id, "") != otherModel.LiftSpecificity.GetValueOrDefault(id, "")) lines.Add($"{id}: lift specificity differs from {otherName}");
+        }
+        return lines;
+    }
 }

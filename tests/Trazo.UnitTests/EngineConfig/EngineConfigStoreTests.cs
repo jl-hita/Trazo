@@ -39,16 +39,21 @@ public sealed class EngineConfigStoreTests : IDisposable
         public override DateTimeOffset GetUtcNow() => Now;
     }
 
+    /// <summary>What a first start does: the catalog is there (an installation that has been running; a new one is seeded first), then it is captured.</summary>
     private async Task<EnginePublishReport> PublishAsync(string? folder = null)
     {
+        using (var probe = _fixture.NewContext())
+            if (!await probe.ExerciseCatalog.AnyAsync()) await SeedCatalogAsync(folder);
         using var db = _fixture.NewContext();
         return await new EngineConfigPublisher(db, _clock, NullLogger<EngineConfigPublisher>.Instance).PublishLegacyAsync(folder ?? _seed);
     }
 
+    /// <summary>The seeder as the application builds it: with the guard that protects what the configuration in force knows.</summary>
     private async Task SeedCatalogAsync(string? folder = null)
     {
         using var db = _fixture.NewContext();
-        await new ExerciseCatalogSeeder(db, NullLogger<ExerciseCatalogSeeder>.Instance).SeedAsync(folder: folder ?? _seed);
+        var guard = new EngineConfigService(new EngineConfigStore(db), _clock, NullLogger<EngineConfigService>.Instance);
+        await new ExerciseCatalogSeeder(db, NullLogger<ExerciseCatalogSeeder>.Instance, guard).SeedAsync(folder: folder ?? _seed);
     }
 
     /// <summary>A copy of the seed with one coefficient and one priority changed; nothing else.</summary>
@@ -180,29 +185,30 @@ public sealed class EngineConfigStoreTests : IDisposable
     }
 
     [Fact]
-    public async Task ASeedWithAChangedCoefficientDoesNotChangeTheSealedConfigurationAndShowsAsDrift()
+    public async Task ASeedWithAChangedCoefficientChangesNeitherTheSealedConfigurationNorTheColumnsItCaches()
     {
         await PublishAsync();
         await SeedCatalogAsync();
         var sealedBefore = await SnapshotAsync();
+        var columnsBefore = await EngineColumnsAsync();
 
         var altered = AlteredSeed();
         try
         {
-            await SeedCatalogAsync(altered);                                  // the seeder wins on the catalog columns, as it always did
-            var report = await PublishAsync(altered);                         // a restart with the altered seed
-            Assert.Equal(["contribution set 1", "priority model 0"], report.Drift.Order().ToList());
+            await SeedCatalogAsync(altered);                                  // a restart with a seed that says other numbers
+            await PublishAsync(altered);
             Assert.Equal(sealedBefore, await SnapshotAsync());                // the sealed rows are exactly as they were
-
-            using var db = _fixture.NewContext();
-            var store = new EngineConfigStore(db);
-            var differences = EngineLegacyParity.Differences((await store.GetContributionSetAsync(1))!, (await store.GetPriorityModelAsync(0))!,
-                (await db.ExerciseCatalog.AsNoTracking().ToListAsync()).Select(r => new CatalogEngineFields(r.Id, r.MuscleContributions, r.SelectionPriority, r.LiftSpecificity)));
-            Assert.Equal(2, differences.Count);                               // one coefficient and one priority: the table drifted, the sealed set did not
-            Assert.Contains(differences, d => d.Contains("contributions differ"));
-            Assert.Contains(differences, d => d.Contains("selectionPriority differs"));
+            Assert.Equal(columnsBefore, await EngineColumnsAsync());          // and so are the columns that cache them: the seeder held back
         }
         finally { Directory.Delete(altered, true); }
+    }
+
+    /// <summary>The three catalog columns the configuration governs, for every exercise.</summary>
+    private async Task<string> EngineColumnsAsync()
+    {
+        using var db = _fixture.NewContext();
+        return string.Join("|", (await db.ExerciseCatalog.AsNoTracking().OrderBy(e => e.Id).ToListAsync()).Select(e =>
+            $"{e.Id}:{e.SelectionPriority}:{e.LiftSpecificity}:{string.Join(',', e.MuscleContributions.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + "=" + p.Value))}"));
     }
 
     [Fact]
@@ -218,11 +224,12 @@ public sealed class EngineConfigStoreTests : IDisposable
     }
 
     [Fact]
-    public void TheSeederDoesNotKnowTheEngineConfigurationAndOnlyThePublisherWritesTheLog()
+    public void TheSeederOnlyKnowsTheGuardAndOnlyThePublisherWritesTheLog()
     {
         var root = EngineConfigTestSupport.RepositoryRoot();
         var seeder = File.ReadAllText(Path.Combine(root, "src", "Trazo.Infrastructure", "Seeding", "ExerciseCatalogSeeder.cs"));
-        Assert.DoesNotContain("Engine", seeder.Replace("EngineFields", ""));
+        // It may ask which rows are protected; it knows nothing of the store, the log or the publisher.
+        Assert.DoesNotContain("Engine", seeder.Replace("IEngineFieldGuard", "").Replace("EngineFields", "").Replace("engineFields", "").Replace("EngineConfig;", ""));
         var writers = Directory.EnumerateFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}Migrations{Path.DirectorySeparatorChar}") && File.ReadAllText(f).Contains("EngineActivations.Add"))
             .Select(Path.GetFileName).ToList();

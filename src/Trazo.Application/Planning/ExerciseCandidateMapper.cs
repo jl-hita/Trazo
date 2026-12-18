@@ -18,17 +18,18 @@ public sealed record CandidateMappingResult(
 /// </summary>
 public static class ExerciseCandidateMapper
 {
-    /// <param name="context">The engine configuration to apply; none means the legacy one (engine 0.42.0), which returns the catalog values untouched.</param>
+    /// <param name="context">The engine configuration to apply; none means the live catalog columns (see <see cref="EngineContext.Live"/>).</param>
     public static CandidateMappingResult Map(IEnumerable<ExerciseCatalogItem> catalog, EngineContext? context = null)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        context ??= EngineContext.Legacy;
+        context ??= EngineContext.Live;
         var candidates = new List<TrainingExerciseCandidate>();
         var skipped = new List<SkippedExercise>();
 
         foreach (var item in catalog)
         {
             if (!item.IsActive) { skipped.Add(new(item.Id, "Hidden from the catalog.")); continue; }
+            if (!context.Covers(item.Id)) { skipped.Add(new(item.Id, "Not part of the engine configuration in force; it needs a new configuration.")); continue; }
             if (item.RequiredEquipment.Any(value => string.Equals(value?.Trim(), "machine", StringComparison.OrdinalIgnoreCase)))
             { skipped.Add(new(item.Id, "Generic machine equipment is ambiguous; specify the exact machine type.")); continue; }
 
@@ -64,7 +65,7 @@ public static class ExerciseCandidateMapper
                 IsUnilateral: item.IsUnilateral,
                 HypertrophyPreferredRepRange: Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions),
                 HypertrophyAllowedRepRange: Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions),
-                LiftSpecificity: Enum.TryParse<LiftSpecificity>(item.LiftSpecificity, out var specificity) ? specificity : null,
+                LiftSpecificity: Enum.TryParse<LiftSpecificity>(context.Priorities.LiftSpecificity(item.Id, item.LiftSpecificity), out var specificity) ? specificity : null,
                 Functions: TrainingMuscleFunctions.Parse(item.MuscleFunctions)));
         }
         return new CandidateMappingResult(candidates, skipped);
