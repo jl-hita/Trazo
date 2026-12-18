@@ -73,3 +73,22 @@ legacy configuration and reported as approximate; no earlier catalog is rebuilt 
 
 No new configuration can be activated; the selection and the coefficients are exactly those of engine 0.42.0; administration of configurations has no
 panel; historical statistics are not yet resolved per period.
+
+## Providers
+
+Every calculation that used to read the coefficients or the priority from a catalog row now asks a provider
+(`IMuscleContributionProvider`, `IExercisePriorityProvider`, together an `EngineContext`):
+
+* the candidate mapper (`ExerciseCandidateMapper.Map`, which feeds the generator, the substitutions and every adjustment of a plan),
+* the statistics of progress and of the active plan, and the rolling load.
+
+With the legacy configuration the providers return the catalog value itself, so every result is the same as before (a test compares the candidates
+and a grid of generated plans with and without them, and with the sealed legacy content read as a configuration). A configuration other than the
+legacy one is read only from its sealed content: restarting the API, which rewrites the catalog columns from the seed, cannot change it (tested with
+a second activated set). An exercise that sealed content does not contain is *unknown*, never zero (`UnknownExerciseInConfigurationException`).
+
+`EngineConfigService.CurrentContextAsync` resolves the configuration once per request. If the configuration cannot be read, the engine goes on with
+the legacy one and the error is logged.
+
+Two tests pin who may read `MuscleContributions` and `SelectionPriority` in `src`; each list can only shrink, so a new reader has to use the provider.
+`selectionPriority` stays what the API, the administration panel and Android know: a cache with the legacy meaning and values.

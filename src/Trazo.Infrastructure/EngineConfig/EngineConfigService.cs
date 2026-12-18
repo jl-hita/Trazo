@@ -31,6 +31,35 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
         return await WithManifestAsync(resolution, ct);
     }
 
+    /// <summary>
+    /// The providers of the configuration in force now. The legacy set and model are read from the catalog columns (parity with engine 0.42.0);
+    /// any other one is read only from its sealed content. If the configuration cannot be read at all, the engine goes on with the legacy one and
+    /// the error is logged: no request is lost because the log is unreadable (and in this stage the legacy one is the only one that exists).
+    /// </summary>
+    public async Task<EngineContext> CurrentContextAsync(string scope = EngineConfigResolver.Global, CancellationToken ct = default)
+    {
+        try { return await ContextAsync(await CurrentAsync(scope, ct), ct); }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.LogError(exception, "The engine configuration in force could not be read; the legacy configuration is used.");
+            return EngineContext.Legacy;
+        }
+    }
+
+    public async Task<EngineContext> ContextAsync(ResolvedEngineConfig config, CancellationToken ct = default)
+    {
+        var manifest = config.Manifest ?? throw new InvalidOperationException("There is no engine configuration to apply: it cannot be reconstructed.");
+        IMuscleContributionProvider contributions = manifest.ContributionSet == 1
+            ? LegacyContributionProvider.Instance
+            : new SealedContributionProvider(await store.GetContributionSetAsync(manifest.ContributionSet, ct)
+                ?? throw new InvalidOperationException($"Contribution set {manifest.ContributionSet} does not exist."));
+        IExercisePriorityProvider priorities = manifest.PriorityModel == 0
+            ? LegacyContributionProvider.Instance
+            : new SealedPriorityProvider(await store.GetPriorityModelAsync(manifest.PriorityModel, ct)
+                ?? throw new InvalidOperationException($"Priority model {manifest.PriorityModel} does not exist."));
+        return new EngineContext(contributions, priorities);
+    }
+
     private async Task<ResolvedEngineConfig> WithManifestAsync(ConfigResolution resolution, CancellationToken ct)
     {
         if (resolution.ConfigId is not { } id) return new(null, resolution);

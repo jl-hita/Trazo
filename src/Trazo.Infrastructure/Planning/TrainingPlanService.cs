@@ -102,7 +102,7 @@ public interface ITrainingPlanService
 /// training history without pre-generating the whole macrocycle. A period is a calendar week in calendar mode and a group
 /// of consecutive sessions in sequence mode. Every method is scoped to the supplied user and their active plan.
 /// </summary>
-public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILoadAvailabilitySource loadSource, ILogger<TrainingPlanService>? logger = null) : ITrainingPlanService
+public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILoadAvailabilitySource loadSource, ILogger<TrainingPlanService>? logger = null, Trazo.Infrastructure.EngineConfig.EngineConfigService? engineConfig = null) : ITrainingPlanService
 {
     public const string LockedMessage = "Este plan se generó automáticamente: para usarlo necesitas Premium.";
     /// <summary>
@@ -2052,10 +2052,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var prescribed = sessions.Where(s => s.Week >= 1).ToList();
         var ids = recent.SelectMany(l => l.Sets.Select(s => s.ExerciseId)).Concat(prescribed.SelectMany(s => PrescriptionJson.Read(s.Json).Select(e => e.ExerciseId)))
             .Distinct().ToList();
+        var context = await CurrentEngineContextAsync(ct);
         var muscles = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
                 .Select(e => new { e.Id, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
             .ToDictionary(e => e.Id, e => (Primary: (IReadOnlyList<string>)e.PrimaryMuscles, Secondary: (IReadOnlyList<string>)e.EffectiveSecondaryMuscles,
-                Coefficients: (IReadOnlyDictionary<string, decimal>)e.MuscleContributions));
+                Coefficients: context.Contributions.Contributions(e.Id, e.MuscleContributions)));
 
         var windowStart = now.AddDays(-7);
         var workouts = recent.Where(l => l.PerformedAt > windowStart).Select(l => new DoseWorkout(l.PerformedAt,
@@ -3707,8 +3708,16 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return result;
     }
 
+    private Task<Trazo.Application.EngineConfig.EngineContext>? engineContext;
+
+    /// <summary>The engine configuration in force, resolved once per request. Without the service (a test that builds this class by hand) it is the legacy one.</summary>
+    private Task<Trazo.Application.EngineConfig.EngineContext> CurrentEngineContextAsync(CancellationToken ct) =>
+        engineContext ??= engineConfig is null
+            ? Task.FromResult(Trazo.Application.EngineConfig.EngineContext.Legacy)
+            : engineConfig.CurrentContextAsync(ct: ct);
+
     private async Task<CandidateMappingResult> LoadCandidatesAsync(CancellationToken ct) =>
-        ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct));
+        ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct), await CurrentEngineContextAsync(ct));
 
     /// <summary>Sessions can be used in the current week and the one before (to log a late workout).</summary>
     private string? WindowCheck(TrainingPlan plan, PlannedSession session)
