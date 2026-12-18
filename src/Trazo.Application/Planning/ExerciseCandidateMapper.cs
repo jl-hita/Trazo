@@ -1,3 +1,4 @@
+using Trazo.Application.EngineConfig;
 using Trazo.Domain.Training;
 using Trazo.Training;
 
@@ -17,9 +18,11 @@ public sealed record CandidateMappingResult(
 /// </summary>
 public static class ExerciseCandidateMapper
 {
-    public static CandidateMappingResult Map(IEnumerable<ExerciseCatalogItem> catalog)
+    /// <param name="context">The engine configuration to apply; none means the legacy one (engine 0.42.0), which returns the catalog values untouched.</param>
+    public static CandidateMappingResult Map(IEnumerable<ExerciseCatalogItem> catalog, EngineContext? context = null)
     {
         ArgumentNullException.ThrowIfNull(catalog);
+        context ??= EngineContext.Legacy;
         var candidates = new List<TrainingExerciseCandidate>();
         var skipped = new List<SkippedExercise>();
 
@@ -48,7 +51,7 @@ public static class ExerciseCandidateMapper
                 RequiredEquipment: item.RequiredEquipment.Where(e => !string.IsNullOrWhiteSpace(e)).Select(e => e.Trim()).ToList(),
                 SuitableGoals: goals,
                 MinimumExperience: experience,
-                SelectionPriority: Math.Clamp(item.SelectionPriority, 0, 100),
+                SelectionPriority: Math.Clamp(context.Priorities.LegacyPriority(item.Id, item.SelectionPriority), 0, 100),
                 // Only an exercise whose metadata somebody reviewed is planned automatically.
                 IsReviewed: item.MetadataReviewed,
                 PrimaryMuscleGroups: primary,
@@ -57,7 +60,7 @@ public static class ExerciseCandidateMapper
                 Emphasis: ParseAll<TrainingExerciseEmphasis>(item.Emphasis),
                 LimitationAreas: item.LimitationAreas.ToList(),
                 AllowedTechniques: ParseAll<TrainingTechniqueType>(item.AllowedTechniques),
-                MuscleContributions: TrainingStimulus.Parse(item.MuscleContributions),
+                MuscleContributions: TrainingStimulus.Parse(context.Contributions.Contributions(item.Id, item.MuscleContributions)),
                 IsUnilateral: item.IsUnilateral,
                 HypertrophyPreferredRepRange: Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions),
                 HypertrophyAllowedRepRange: Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions),

@@ -18,7 +18,9 @@ public sealed partial class TrainingPlanService
         var ids = rows.Select(r => r.ExerciseId).Distinct().ToList();
         var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
             .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct);
-        var info = catalog.ToDictionary(e => e.Id, e => new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions));
+        var context = await CurrentEngineContextAsync(ct);
+        var info = catalog.ToDictionary(e => e.Id, e => new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles,
+            context.Contributions.Contributions(e.Id, e.MuscleContributions)));
         var plan = await ActivePlanAsync(userId, ct);
         return ProgressCalculator.Build(
             rows.Select(r => new ProgressSetRow(r.ExerciseId, r.LogId, r.LoggedAt, r.WeightKg, r.Repetitions, r.SetNumber, r.SegmentIndex)).ToList(),
@@ -64,6 +66,7 @@ public sealed partial class TrainingPlanService
                 .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
             .ToDictionary(e => e.Id);
         var stored = await StoredStimulusAsync(ct);
+        var context = await CurrentEngineContextAsync(ct);
 
         var facts = blocks.Select(block =>
         {
@@ -73,7 +76,7 @@ public sealed partial class TrainingPlanService
             var performed = done.Select(log => (IReadOnlyList<DoseExercise>)log.Sets.Where(s => s.Completed && catalog.ContainsKey(s.ExerciseId))
                 .GroupBy(s => s.ExerciseId)
                 .Select(g => new DoseExercise(g.Key, catalog[g.Key].PrimaryMuscles, catalog[g.Key].EffectiveSecondaryMuscles, LoggedSets.EffectiveCount(g),
-                    catalog[g.Key].MuscleContributions))
+                    context.Contributions.Contributions(g.Key, catalog[g.Key].MuscleContributions)))
                 .ToList()).ToList();
             var sets = done.SelectMany(log => log.Sets.Where(s => s.Completed)
                 .Select(s => new ProgressSetRow(s.ExerciseId, log.Id, log.PerformedAt, s.WeightKg, s.Repetitions, s.SetNumber, s.SegmentIndex))).ToList();

@@ -27,9 +27,11 @@ internal static class RealCatalog
 
     private static IReadOnlyCollection<TrainingExerciseCandidate>? cached;
 
-    public static IReadOnlyCollection<TrainingExerciseCandidate> Candidates()
+    public static IReadOnlyCollection<TrainingExerciseCandidate> Candidates() => cached ??= ExerciseCandidateMapper.Map(Items()).Candidates;
+
+    /// <summary>The active exercises of the production seed as catalog rows.</summary>
+    public static IReadOnlyList<ExerciseCatalogItem> Items()
     {
-        if (cached is not null) return cached;
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "src", "Trazo.Infrastructure", "Seeds", "exercise-catalog.json"))) dir = dir.Parent;
         var json = File.ReadAllText(Path.Combine(dir!.FullName, "src", "Trazo.Infrastructure", "Seeds", "exercise-catalog.json"));
@@ -45,6 +47,6 @@ internal static class RealCatalog
             PreferredMinRepetitions = s.HypertrophyPreferredRepRange?.Min, PreferredMaxRepetitions = s.HypertrophyPreferredRepRange?.Max,
             AllowedMinRepetitions = s.HypertrophyAllowedRepRange?.Min, AllowedMaxRepetitions = s.HypertrophyAllowedRepRange?.Max
         }).Where(i => i.IsActive).ToList();
-        return cached = ExerciseCandidateMapper.Map(items).Candidates;
+        return items;
     }
 }
