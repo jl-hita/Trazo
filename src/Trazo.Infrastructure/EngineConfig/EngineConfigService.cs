@@ -46,6 +46,23 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
         }
     }
 
+    /// <summary>The configuration in force, as the trace of a block records it; null when it cannot be resolved (the block is then traced without it).</summary>
+    public async Task<EngineConfigStamp?> CurrentStampAsync(string scope = EngineConfigResolver.Global, CancellationToken ct = default)
+    {
+        try
+        {
+            var current = await CurrentAsync(scope, ct);
+            return current.Manifest is { } m && current.Resolution.ConfigId is not null
+                ? new EngineConfigStamp(m.ConfigId, m.ContributionSet, m.PriorityModel, m.SelectionRule, m.Hash(), current.Resolution.Source.ToString())
+                : null;
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.LogError(exception, "The engine configuration could not be resolved for the trace of a block.");
+            return null;
+        }
+    }
+
     public async Task<EngineContext> ContextAsync(ResolvedEngineConfig config, CancellationToken ct = default)
     {
         var manifest = config.Manifest ?? throw new InvalidOperationException("There is no engine configuration to apply: it cannot be reconstructed.");

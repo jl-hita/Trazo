@@ -579,6 +579,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<string>("EngineVersion").HasMaxLength(40).HasColumnType("character varying(40)");
             b.Property<string>("CatalogFingerprint").HasMaxLength(64).HasColumnType("character varying(64)");
             b.Property<DateTimeOffset?>("GeneratedAt").HasColumnType("timestamp with time zone");
+            b.Property<int?>("EngineConfigId").HasColumnType("integer");
             b.Property<string>("RegenerationsJson").HasColumnType("text");
             b.HasKey("Id");
             b.HasIndex("PlanId", "Sequence").IsUnique();
