@@ -371,7 +371,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         plan.EngineVersion = generation.EngineVersion;
         AddMesocycle(plan, firstSlot, generation, now, 1, MesocycleGenerationTrace.Capture(
             profile, planSeed, firstSlot, candidates.Candidates, generation, rotationPosition: 0, continuesPreviousBlock: false,
-            previousBlockExerciseIds: null, loadReferences: loads, learnedTargets: null, now, techniques, density: density));
+            previousBlockExerciseIds: null, loadReferences: loads, learnedTargets: null, now, techniques, density: density,
+            engineConfig: await CurrentEngineStampAsync(ct)));
 
         db.TrainingPlans.Add(plan);
         try
@@ -3309,7 +3310,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // The trace records the inputs this block was really generated from, read now: the plan may have changed since it was created.
         var trace = MesocycleGenerationTrace.Capture(
             profile, plan.Seed, slot, candidates.Candidates, generation, rotationPosition, continues, previousIds, loadReferences, usedTargets,
-            clock.GetUtcNow(), techniques, await ShadowCarryAsync(plan, slot, profile, ct), density);
+            clock.GetUtcNow(), techniques, await ShadowCarryAsync(plan, slot, profile, ct), density, await CurrentEngineStampAsync(ct));
         return new(generation, trace, usedTargets is null ? [] : learning.Decisions);
     }
 
@@ -3446,7 +3447,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             Id = Guid.NewGuid(), PlanId = plan.Id, Sequence = slot.Sequence, PhaseSequenceNumber = slot.PhaseSequenceNumber,
             PhaseType = slot.PhaseType, IsDeload = slot.IsDeload, StartWeek = slot.StartWeek, Weeks = slot.Weeks, CreatedAt = now,
             GenerationSnapshotJson = trace.SnapshotJson, SnapshotSchemaVersion = trace.SnapshotSchemaVersion,
-            EngineVersion = trace.EngineVersion, CatalogFingerprint = trace.CatalogFingerprint, GeneratedAt = trace.GeneratedAt
+            EngineVersion = trace.EngineVersion, CatalogFingerprint = trace.CatalogFingerprint, GeneratedAt = trace.GeneratedAt,
+            EngineConfigId = trace.EngineConfigId
         };
         foreach (var session in generation.Sessions)
             mesocycle.Sessions.Add(NewSession(plan.Id, mesocycle.Id, session, now));
@@ -3715,6 +3717,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         engineContext ??= engineConfig is null
             ? Task.FromResult(Trazo.Application.EngineConfig.EngineContext.Legacy)
             : engineConfig.CurrentContextAsync(ct: ct);
+
+    private Task<Trazo.Application.EngineConfig.EngineConfigStamp?>? engineStamp;
+
+    /// <summary>The engine configuration to write into the trace of a block, resolved once per request; none without the service.</summary>
+    private Task<Trazo.Application.EngineConfig.EngineConfigStamp?> CurrentEngineStampAsync(CancellationToken ct) =>
+        engineStamp ??= engineConfig is null ? Task.FromResult<Trazo.Application.EngineConfig.EngineConfigStamp?>(null) : engineConfig.CurrentStampAsync(ct: ct);
 
     private async Task<CandidateMappingResult> LoadCandidatesAsync(CancellationToken ct) =>
         ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct), await CurrentEngineContextAsync(ct));

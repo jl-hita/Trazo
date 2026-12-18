@@ -92,3 +92,16 @@ the legacy one and the error is logged.
 
 Two tests pin who may read `MuscleContributions` and `SelectionPriority` in `src`; each list can only shrink, so a new reader has to use the provider.
 `selectionPriority` stays what the API, the administration panel and Android know: a cache with the legacy meaning and values.
+
+## Trace and shadow comparison
+
+* The generation trace is layout **6**: it adds `engineConfig` (`configId`, `contributionSet`, `priorityModel`, `selectionRule`, `manifestHash`,
+  `source` — how the configuration was found). Blocks of layout 5 stay readable and are never rewritten; nothing is invented for them. When the
+  configuration cannot be resolved the field is `null` (a missing configuration never stops a plan from being generated).
+* `training_mesocycles.EngineConfigId` (nullable, additive migration `MesocycleEngineConfigId`) holds the same identifier for new blocks. Existing
+  rows stay null; their configuration is found by date through the resolver and is reported as approximate.
+* `EngineShadow.Compare` generates the same cases under two candidate sets and reports, per position of the plan (week, session, place), whether the
+  exercise is the same. It is a pure function with no database, clock or state, so it cannot alter a real plan, and the report holds identifiers
+  only. Comparing the legacy configuration with itself must give **zero** differences (tested over the whole catalog and a grid of 36 cases).
+  A failed generation is reported as *not evaluable*, never as unchanged. The finer classification of a difference needs the selection rule to
+  expose its candidate lists and arrives with that rule, not here.

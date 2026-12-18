@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Trazo.Application.EngineConfig;
 using Trazo.Application.Planning.Longitudinal;
 using Trazo.Training;
 
@@ -26,7 +27,7 @@ public sealed record LoadReferenceSelection(
 
 /// <summary>What is stored on a mesocycle to explain, later, how it was generated. See <see cref="MesocycleGenerationTrace.Capture"/>.</summary>
 public sealed record GenerationTrace(
-    string SnapshotJson, int SnapshotSchemaVersion, string EngineVersion, string CatalogFingerprint, DateTimeOffset GeneratedAt);
+    string SnapshotJson, int SnapshotSchemaVersion, string EngineVersion, string CatalogFingerprint, DateTimeOffset GeneratedAt, int? EngineConfigId = null);
 
 /// <summary>
 /// The traceability of one generated block: the context the generator was given, the engine version that produced it, and a
@@ -37,7 +38,7 @@ public sealed record GenerationTrace(
 public static class MesocycleGenerationTrace
 {
     /// <summary>Layout version of the snapshot JSON. Bump it when a field is added, removed or changes meaning.</summary>
-    public const int SnapshotSchemaVersion = 5;
+    public const int SnapshotSchemaVersion = 6;
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = false };
 
@@ -48,7 +49,7 @@ public static class MesocycleGenerationTrace
         MesocycleGeneration generation, int rotationPosition, bool continuesPreviousBlock,
         IReadOnlyList<string>? previousBlockExerciseIds, LoadReferenceSelection loadReferences,
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? learnedTargets, DateTimeOffset now, TechniqueAllowance? techniques = null,
-        ShadowCarry? shadowCarry = null, TrainingDensityRequest? density = null)
+        ShadowCarry? shadowCarry = null, TrainingDensityRequest? density = null, EngineConfigStamp? engineConfig = null)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -130,6 +131,13 @@ public static class MesocycleGenerationTrace
             },
             catalog = new { exercises = catalog.Count },
             engineVersion = generation.EngineVersion,
+            // The engine configuration (contribution set, priority model, selection rule) that conditioned this block, and how it was found.
+            // Null when it could not be resolved; blocks of earlier layouts have no such field, and nothing is invented for them.
+            engineConfig = engineConfig is null ? null : new
+            {
+                configId = engineConfig.ConfigId, contributionSet = engineConfig.ContributionSet, priorityModel = engineConfig.PriorityModel,
+                selectionRule = engineConfig.SelectionRule, manifestHash = engineConfig.ManifestHash, source = engineConfig.Source
+            },
             // What this generation could not do as asked (see TrainingPlanNotices); null when everything was done.
             notices = generation.Quality?.Notices,
             // Whether the generator could add techniques, and the exercises kept out of them for pain.
@@ -140,7 +148,7 @@ public static class MesocycleGenerationTrace
             }
         };
         return new GenerationTrace(
-            JsonSerializer.Serialize(snapshot, Json), SnapshotSchemaVersion, generation.EngineVersion, CatalogFingerprint.Compute(catalog), now);
+            JsonSerializer.Serialize(snapshot, Json), SnapshotSchemaVersion, generation.EngineVersion, CatalogFingerprint.Compute(catalog), now, engineConfig?.ConfigId);
     }
 
     /// <summary>

@@ -93,7 +93,8 @@ public sealed class TrainingMesocycleConfiguration : IEntityTypeConfiguration<Tr
         builder.Property(x => x.RegenerationsJson).HasColumnType("text");
         // Immutable: once written, EF throws if code tries to change any of them.
         foreach (var trace in new[] { nameof(TrainingMesocycle.GenerationSnapshotJson), nameof(TrainingMesocycle.SnapshotSchemaVersion),
-                     nameof(TrainingMesocycle.EngineVersion), nameof(TrainingMesocycle.CatalogFingerprint), nameof(TrainingMesocycle.GeneratedAt) })
+                     nameof(TrainingMesocycle.EngineVersion), nameof(TrainingMesocycle.CatalogFingerprint), nameof(TrainingMesocycle.GeneratedAt),
+                     nameof(TrainingMesocycle.EngineConfigId) })
             builder.Property(trace).Metadata.SetAfterSaveBehavior(Microsoft.EntityFrameworkCore.Metadata.PropertySaveBehavior.Throw);
         builder.HasIndex(x => new { x.PlanId, x.Sequence }).IsUnique();
         builder.HasMany(x => x.Sessions).WithOne().HasForeignKey(x => x.MesocycleId).OnDelete(DeleteBehavior.Cascade);
