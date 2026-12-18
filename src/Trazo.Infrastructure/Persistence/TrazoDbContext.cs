@@ -58,19 +58,41 @@ public sealed class TrazoDbContext(DbContextOptions<TrazoDbContext> options) : D
     public DbSet<Trazo.Domain.Fiscal.FiscalClosure> FiscalClosures => Set<Trazo.Domain.Fiscal.FiscalClosure>();
     public DbSet<Trazo.Domain.Fiscal.FiscalAuditEntry> FiscalAudit => Set<Trazo.Domain.Fiscal.FiscalAuditEntry>();
 
+    public DbSet<Trazo.Domain.Engine.EngineContributionSet> EngineContributionSets => Set<Trazo.Domain.Engine.EngineContributionSet>();
+    public DbSet<Trazo.Domain.Engine.EnginePriorityModel> EnginePriorityModels => Set<Trazo.Domain.Engine.EnginePriorityModel>();
+    public DbSet<Trazo.Domain.Engine.EngineSelectionRule> EngineSelectionRules => Set<Trazo.Domain.Engine.EngineSelectionRule>();
+    public DbSet<Trazo.Domain.Engine.EngineConfigRow> EngineConfigs => Set<Trazo.Domain.Engine.EngineConfigRow>();
+    public DbSet<Trazo.Domain.Engine.EngineActivation> EngineActivations => Set<Trazo.Domain.Engine.EngineActivation>();
+
     // Marking a property as a concurrency token only makes EF compare it; it never advances it. The counter of a planned session is advanced here,
     // in the one place every save goes through (every SaveChanges overload ends in one of these two), so no write
     // path can modify a session without bumping it, and nothing has to remember to do it.
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
         AdvanceSessionVersions();
+        RejectEngineConfigChanges();
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
     {
         AdvanceSessionVersions();
+        RejectEngineConfigChanges();
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    /// <summary>
+    /// The engine configuration is append-only: rows are added and never changed or removed. This stops it in the application for every
+    /// provider; on PostgreSQL the same rule is also enforced by triggers, so a statement outside the application cannot break it either.
+    /// </summary>
+    private void RejectEngineConfigChanges()
+    {
+        ChangeTracker.DetectChanges();
+        var changed = ChangeTracker.Entries().FirstOrDefault(e => e.State is EntityState.Modified or EntityState.Deleted && e.Entity is
+            Trazo.Domain.Engine.EngineContributionSet or Trazo.Domain.Engine.EnginePriorityModel or Trazo.Domain.Engine.EngineSelectionRule
+            or Trazo.Domain.Engine.EngineConfigRow or Trazo.Domain.Engine.EngineActivation);
+        if (changed is not null)
+            throw new InvalidOperationException($"The engine configuration is append-only: a {changed.Entity.GetType().Name} cannot be {changed.State.ToString().ToLowerInvariant()}.");
     }
 
     private void AdvanceSessionVersions()

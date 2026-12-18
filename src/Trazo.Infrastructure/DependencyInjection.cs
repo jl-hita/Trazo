@@ -67,6 +67,10 @@ public static class DependencyInjection
         services.AddScoped<Trazo.Infrastructure.Accounts.IAccountService, Trazo.Infrastructure.Accounts.AccountService>();
         services.AddScoped<Trazo.Infrastructure.Planning.ILoadAvailabilitySource, Trazo.Infrastructure.Planning.AnsweredLoadAvailability>();
         services.AddScoped<Trazo.Infrastructure.Planning.ITrainingPlanService, Trazo.Infrastructure.Planning.TrainingPlanService>();
+        services.AddSingleton<EngineConfig.EngineConfigCache>();
+        services.AddScoped<EngineConfig.EngineConfigStore>();
+        services.AddScoped<EngineConfig.EngineConfigService>();
+        services.AddScoped<EngineConfig.EngineConfigPublisher>();
         services.AddScoped<ExerciseCatalogSeeder>();
         services.AddScoped<ExerciseSeedReportService>();
         services.AddSingleton<ExerciseSeedIndex>();

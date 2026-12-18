@@ -34,3 +34,10 @@ Before the API starts accepting requests, startup runs these steps in order:
 Edit the JSON files and review the diff, especially planning metadata and `requiredEquipment`. Raise the entry's `version` when
 its content changes (it is recorded in plans as part of the catalog version). The artifact published by a deployment is a view
 of the database, not the source of the seed.
+
+## The seed and the engine configuration
+
+The seed's coefficients (`muscleContributions`), `selectionPriority` and `liftSpecificity` are sealed, as they were when versioning began, in
+the legacy engine configuration (see `engine-configuration.md`). The seeder keeps writing them to the catalog columns, but it can no longer change
+the sealed configuration, and a test fails if the seed stops giving the sealed hashes. Changing any of those three fields of the seed is therefore a
+change of configuration: it needs a new contribution set or priority model, not an edit of the seed alone.
