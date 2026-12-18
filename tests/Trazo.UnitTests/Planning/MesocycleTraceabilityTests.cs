@@ -48,8 +48,6 @@ public abstract class MesocycleTraceabilityScenarios(string? postgres) : PlansAp
         // What the application does at startup, before the first plan: publish the legacy configuration and activate it.
         using (var scope = _factory.Services.CreateScope())
         {
-            // On SQLite the schema of these tests has no engine tables; on PostgreSQL the migrations created them.
-            if (scope.ServiceProvider.GetRequiredService<TrazoDbContext>() is { } db && db.Database.IsSqlite()) UnitTests.EngineConfig.EngineConfigTestSupport.CreateTables(db);
             await scope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.EngineConfig.EngineConfigPublisher>().PublishLegacyAsync();
         }
         await StartPlanAsync("trace1@example.com");
