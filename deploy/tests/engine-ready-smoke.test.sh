@@ -32,7 +32,7 @@ expect fail "cuerpo vacío" ''
 
 # El smoke estricto solo se exige a la versión recién desplegada; el rollback a la anterior usa el smoke histórico.
 strict_calls="$(grep -c 'smoke_test strict' "$script")"
-plain_calls="$(grep -cE '^\s*if smoke_test; then' "$script")"
+plain_calls="$(grep -cE '^\s*if smoke_test "" ' "$script")"
 [[ "$strict_calls" -ge 1 ]] && echo "ok   - el despliegue nuevo usa smoke_test strict" || { echo "FAIL - el despliegue nuevo no usa smoke_test strict"; failures=$((failures + 1)); }
 [[ "$plain_calls" -eq 1 ]] && echo "ok   - el rollback usa el smoke histórico (no exige el bloque engine a la versión anterior)" || { echo "FAIL - el rollback no usa smoke_test sin modo"; failures=$((failures + 1)); }
 # Un smoke fallido del despliegue nuevo debe terminar en rollback (que sale con 1).
@@ -42,7 +42,7 @@ grep -Eq 'smoke_test strict \|\| \{.*rollback ' "$script" && echo "ok   - un smo
 # shellcheck disable=SC1090
 source <(sed -n '/# BEGIN engine-functional-smoke/,/# END engine-functional-smoke/p' "$script" | tr -d '\r')
 declare -F engine_functional_smoke_ok >/dev/null || { echo "FAIL: no se encontró engine_functional_smoke_ok entre los marcadores"; exit 1; }
-SERVICE_USER=trazo; CURRENT=/opt/trazo/current
+SERVICE_USER=trazo; CURRENT=/opt/trazo/current; ENV_FILE=/etc/trazo/trazo.env; DOTNET_BIN=/usr/bin/dotnet
 functional() { # functional ok|fail "nombre" exit_code 'salida'
   local want="$1" name="$2" code="$3" body="$4"
   systemd-run() { printf '%s' "$body"; return "$code"; }
@@ -60,7 +60,7 @@ grep -Eq 'engine_functional_smoke_ok .* \|\| \{.*rollback ' "$script" && echo "o
 func_calls="$(grep -c 'engine_functional_smoke_ok "' "$script")"
 [[ "$func_calls" -eq 1 ]] && echo "ok   - el smoke funcional se invoca una sola vez (solo versión nueva)" || { echo "FAIL - el smoke funcional se invoca $func_calls veces"; failures=$((failures + 1)); }
 # Orden: primero el smoke estricto de despliegue y después el funcional; el rollback sigue usando solo el smoke histórico.
-strict_line="$(grep -n '^smoke_test strict' "$script" | head -1 | cut -d: -f1)"; func_line="$(grep -n '^engine_functional_smoke_ok "' "$script" | head -1 | cut -d: -f1)"
+strict_line="$(grep -n '^\s*smoke_test strict' "$script" | head -1 | cut -d: -f1)"; func_line="$(grep -n '^\s*engine_functional_smoke_ok "' "$script" | head -1 | cut -d: -f1)"
 [[ -n "$strict_line" && -n "$func_line" && "$strict_line" -lt "$func_line" ]] && echo "ok   - el funcional va después del smoke estricto" || { echo "FAIL - orden smoke estricto/funcional"; failures=$((failures + 1)); }
 # No debe poder ejecutar nada con permisos ampliados ni tocar el entorno de producción.
 grep -Eq -- '-p NoNewPrivileges=true' "$script" && grep -Eq -- '-p User="\$SERVICE_USER"' "$script" && echo "ok   - corre como el usuario del servicio y con NoNewPrivileges" || { echo "FAIL - el funcional no corre como el usuario del servicio"; failures=$((failures + 1)); }

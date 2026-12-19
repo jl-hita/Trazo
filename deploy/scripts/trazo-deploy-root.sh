@@ -29,6 +29,7 @@ PUBLIC_HOST="trazostrength.duckdns.org"      # Host que acepta AllowedHosts
 LOCAL_URL="http://127.0.0.1:5001"
 KEEP_RELEASES=5
 LOCK_FILE="/run/lock/trazo-deploy.lock"
+DOTNET_BIN="/usr/bin/dotnet"
 VERSION="$1"
 
 fail() { echo "ERROR: $*" >&2; exit 1; }
@@ -58,6 +59,85 @@ install -d -m 0755 /run/lock
 exec 9>"$LOCK_FILE"
 flock -n 9 || fail "ya hay otro despliegue activo."
 
+# BEGIN deploy-journal
+# Diario del despliegue: dice SIEMPRE en qué punto está la transición de versión, aunque el helper muera (kill -9, corte de luz).
+# Fases: activating -> verifying -> done | rolling-back -> rolled-back | failed.  Un diario en activating/verifying/rolling-back que
+# nadie ha cerrado significa "transición interrumpida": el siguiente arranque del helper (bajo el mismo flock) la deshace antes que nada.
+STATE_DIR="/var/lib/trazo-deploy"
+STATE_FILE="$STATE_DIR/state"
+LOG_FILE="$STATE_DIR/deploy.log"
+
+# say: al terminal (que puede haber desaparecido) y al log persistente; nunca aborta el helper.
+say() {
+  printf '%s\n' "$*" >&2 || true
+  printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >> "$LOG_FILE" 2>/dev/null || true
+}
+
+# journal_write FASE: escritura atómica (fichero temporal + rename) con la versión y los destinos de recuperación.
+journal_write() {
+  local phase="$1" tmp="$STATE_FILE.tmp.$$"
+  {
+    printf 'phase=%s\n' "$phase"
+    printf 'updated=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    printf 'version=%s\n' "$VERSION"
+    printf 'previous=%s\n' "$PREVIOUS"
+    printf 'previous_web=%s\n' "$PREVIOUS_WEB"
+  } > "$tmp" && mv -Tf "$tmp" "$STATE_FILE"
+}
+
+# journal_field CLAVE: lee un campo sin ejecutar nada del fichero.
+journal_field() { sed -n "s/^$1=//p" "$STATE_FILE" 2>/dev/null | head -n 1; }
+# END deploy-journal
+
+# BEGIN startup-wait
+# Ventanas de tiempo, separadas por etapa (las migraciones y el arranque NO comparten la ventana del smoke):
+#   STARTUP_MAX_SECONDS  proceso vivo que aún no responde (migraciones + captura + arranque de Kestrel): por defecto 300 s, 60..1800.
+#   READY_POLLS          tras responder /health, readiness/catálogo: 12 intentos de 5 s (60 s).
+#   ROLLBACK_START_SECONDS  arranque de la versión anterior tras un rollback: 120 s.
+# Un proceso en bucle de reinicios o fallido NO espera: es un fallo definitivo. Un proceso vivo que sigue arrancando no es un fallo.
+POLL_SECONDS=5
+STARTUP_MAX_SECONDS=300
+READY_POLLS=12
+ROLLBACK_START_SECONDS=120
+CRASH_RESTARTS=3
+SMOKE_FAILURE=""
+
+# Fichero opcional de root con el único ajuste operativo: el tiempo máximo de arranque (entero, 60..1800).
+load_timeouts() {
+  local file="$1" value
+  [[ -f "$file" && ! -L "$file" && "$(stat -c '%u' "$file")" == "0" ]] || return 0
+  value="$(sed -n 's/^STARTUP_MAX_SECONDS=//p' "$file" | head -n 1)"
+  if [[ "$value" =~ ^[0-9]{2,4}$ ]] && (( value >= 60 && value <= 1800 )); then STARTUP_MAX_SECONDS="$value"
+  elif [[ -n "$value" ]]; then say "AVISO: STARTUP_MAX_SECONDS inválido en $file (se usa $STARTUP_MAX_SECONDS)."; fi
+}
+
+# wait_for_start SEGUNDOS: 0 = responde; 1 = fallo definitivo (fallido, parado, bucle de reinicios); 2 = sigue vivo pero agotó la ventana.
+wait_for_start() {
+  local polls=$(( ${1:-$STARTUP_MAX_SECONDS} / POLL_SECONDS )) i state restarts
+  (( polls >= 1 )) || polls=1
+  for (( i = 1; i <= polls; i++ )); do
+    state="$(systemctl show -p ActiveState --value "$SERVICE" 2>/dev/null || true)"
+    restarts="$(systemctl show -p NRestarts --value "$SERVICE" 2>/dev/null || true)"
+    [[ "$restarts" =~ ^[0-9]+$ ]] || restarts=0
+    if [[ "$state" == "failed" || "$state" == "inactive" || "$state" == "deactivating" ]] || (( restarts >= CRASH_RESTARTS )); then
+      SMOKE_FAILURE="el servicio no arranca (estado $state, $restarts reinicios automáticos)"
+      return 1
+    fi
+    if [[ "$state" == "active" ]] && curl --fail --silent --show-error --max-time 5 \
+         -H "Host: $PUBLIC_HOST" -H "X-Forwarded-Proto: https" "$LOCAL_URL/health" -o "$SMOKE_DIR/health.json" 2>/dev/null &&
+       grep -Fq "trazo-api" "$SMOKE_DIR/health.json"; then
+      return 0
+    fi
+    (( i == polls )) || sleep "$POLL_SECONDS"
+  done
+  SMOKE_FAILURE="el proceso sigue arrancando tras $(( polls * POLL_SECONDS )) s (migraciones o arranque lentos)"
+  return 2
+}
+# END startup-wait
+
+install -d -o root -g root -m 0700 "$STATE_DIR"
+load_timeouts "/etc/trazo/deploy-timeouts.env"
+
 TARGET="$RELEASES/$VERSION"
 WEB_TARGET="$WEB_RELEASES/$VERSION"
 NEXT="$APP_ROOT/.current-$VERSION"
@@ -65,8 +145,16 @@ WEB_NEXT="/var/www/.trazo-$VERSION"
 ACTIVATION_STARTED=0
 SMOKE_DIR="$(mktemp -d /run/trazo-deploy-smoke.XXXXXX)"
 
+# BEGIN deploy-cleanup
+VERIFIED=0
+IN_ROLLBACK=0
 cleanup() {
   local status=$?
+  # Salida inesperada (set -e, error de un comando) con la versión nueva activa y sin verificar: nunca queda sin deshacer.
+  if (( status != 0 && ACTIVATION_STARTED == 1 && VERIFIED == 0 && IN_ROLLBACK == 0 )); then
+    trap '' INT TERM HUP PIPE
+    rollback "salida inesperada del helper (código $status) con la versión nueva activa y sin verificar" || true
+  fi
   if (( status != 0 && ACTIVATION_STARTED == 0 )); then
     rm -rf -- "$TARGET" "$WEB_TARGET" 2>/dev/null || true
     rm -f -- "$NEXT" "$WEB_NEXT" 2>/dev/null || true
@@ -74,6 +162,7 @@ cleanup() {
   rm -rf -- "$SMOKE_DIR" 2>/dev/null || true
   return "$status"
 }
+# END deploy-cleanup
 trap cleanup EXIT
 
 PREVIOUS=""
@@ -127,28 +216,28 @@ engine_ready_ok() {
 # genera/cuenta con perfiles sintéticos (sin escrituras, sin migraciones, sin servidor; ver `--engine-functional-smoke` en Program.cs).
 # Se ejecuta con el mismo usuario, entorno y endurecimiento que el servicio (systemd-run), no como root. Sale 0 solo si la salida
 # declara passed=true; cualquier otra cosa (check fallido, no se pudo ejecutar, tiempo agotado) cuenta como fallo.
+FUNC_SMOKE_TIMEOUT=120
 engine_functional_smoke_ok() {
   local out="$1"
-  systemd-run --quiet --wait --pipe --collect \
-    -p User="$SERVICE_USER" -p Group="$SERVICE_USER" -p EnvironmentFile=/etc/trazo/trazo.env \
+  systemd-run --quiet --wait --pipe --collect --unit="trazo-functional-smoke-$$-$RANDOM" \
+    -p User="$SERVICE_USER" -p Group="$SERVICE_USER" -p EnvironmentFile="$ENV_FILE" \
     -p WorkingDirectory="$CURRENT" -p NoNewPrivileges=true -p PrivateTmp=true -p ProtectSystem=strict -p ProtectHome=true \
-    -p TimeoutStartSec=120 -p RuntimeMaxSec=120 \
-    /usr/bin/dotnet "$CURRENT/Trazo.Api.dll" --engine-functional-smoke > "$out" 2>&1 || return 1
+    -p TimeoutStartSec="$FUNC_SMOKE_TIMEOUT" -p RuntimeMaxSec="$FUNC_SMOKE_TIMEOUT" \
+    "$DOTNET_BIN" "$CURRENT/Trazo.Api.dll" --engine-functional-smoke > "$out" 2>&1 || return 1
   grep -Eq '"passed":[[:space:]]*true' "$out"
 }
 # END engine-functional-smoke
 
-# smoke_test [strict]: sin argumento, el smoke histórico (vivo, preparado, catálogo, frontend). Con "strict", además la identidad
-# de la configuración del motor y los hashes esperados (solo para la versión recién desplegada).
+# BEGIN deploy-transition
+# smoke_test [strict] [SEGUNDOS_DE_ARRANQUE]: sin modo, el smoke histórico (vivo, preparado, catálogo, frontend). Con "strict", además la
+# identidad de la configuración del motor y los hashes esperados (solo para la versión recién desplegada). Primero espera al arranque
+# (wait_for_start, ventana propia); después aplica la ventana corta de readiness. Deja el motivo en SMOKE_FAILURE.
 smoke_test() {
-  local mode="${1:-}"
-  local attempt
-  for attempt in $(seq 1 12); do
+  local mode="${1:-}" start_seconds="${2:-$STARTUP_MAX_SECONDS}" attempt code=0
+  wait_for_start "$start_seconds" || code=$?
+  (( code == 0 )) || return "$code"
+  for attempt in $(seq 1 "$READY_POLLS"); do
     if systemctl is-active --quiet "$SERVICE" &&
-       curl --fail --silent --show-error --max-time 5 \
-         -H "Host: $PUBLIC_HOST" -H "X-Forwarded-Proto: https" \
-         "$LOCAL_URL/health" -o "$SMOKE_DIR/health.json" 2>/dev/null &&
-       grep -Fq "trazo-api" "$SMOKE_DIR/health.json" &&
        curl --fail --silent --show-error --max-time 5 \
          -H "Host: $PUBLIC_HOST" -H "X-Forwarded-Proto: https" \
          "$LOCAL_URL/health/ready" -o "$SMOKE_DIR/ready.json" 2>/dev/null &&
@@ -160,54 +249,98 @@ smoke_test() {
        grep -Fq "totalCount" "$SMOKE_DIR/exercises.json"; then
       break
     fi
-    [[ "$attempt" -lt 12 ]] || return 1
-    sleep 5
+    if [[ "$attempt" -ge "$READY_POLLS" ]]; then SMOKE_FAILURE="el servicio responde pero no está preparado (readiness, configuración del motor, hashes o catálogo)"; return 1; fi
+    sleep "$POLL_SECONDS"
   done
   # Frontend servido por Nginx, fallback SPA en rutas profundas y proxy al API.
-  web_curl "http://$PUBLIC_HOST/" -o "$SMOKE_DIR/index.html" 2>/dev/null || return 1
-  grep -Fqi "<trazo-root" "$SMOKE_DIR/index.html" || return 1
-  web_curl "http://$PUBLIC_HOST/setup" -o /dev/null 2>/dev/null || return 1
-  web_curl "http://$PUBLIC_HOST/api/v1/setup/status" -o "$SMOKE_DIR/setup.json" 2>/dev/null || return 1
-  grep -Fq "setupRequired" "$SMOKE_DIR/setup.json" || return 1
+  web_curl "http://$PUBLIC_HOST/" -o "$SMOKE_DIR/index.html" 2>/dev/null || { SMOKE_FAILURE="Nginx no sirve el frontend"; return 1; }
+  grep -Fqi "<trazo-root" "$SMOKE_DIR/index.html" || { SMOKE_FAILURE="el frontend servido no es el esperado"; return 1; }
+  web_curl "http://$PUBLIC_HOST/setup" -o /dev/null 2>/dev/null || { SMOKE_FAILURE="fallback SPA roto"; return 1; }
+  web_curl "http://$PUBLIC_HOST/api/v1/setup/status" -o "$SMOKE_DIR/setup.json" 2>/dev/null || { SMOKE_FAILURE="el proxy al API falla"; return 1; }
+  grep -Fq "setupRequired" "$SMOKE_DIR/setup.json" || { SMOKE_FAILURE="el proxy al API no devuelve lo esperado"; return 1; }
   return 0
 }
 
+# rollback MOTIVO: solo de código (el esquema y el registro de activaciones NO se revierten). Siempre termina en exit 1, y deja el diario
+# en rolled-back (la versión anterior responde) o failed (requiere intervención). Idempotente: no se anida (IN_ROLLBACK) y el flock impide
+# dos a la vez.
 rollback() {
-  echo "ERROR: $1. Iniciando rollback de código (el esquema de BD NO se revierte)." >&2
+  (( IN_ROLLBACK == 0 )) || return 0
+  IN_ROLLBACK=1
+  trap '' INT TERM HUP PIPE
+  journal_write rolling-back || true
+  say "ERROR: $1. Iniciando rollback de código (el esquema de BD NO se revierte)."
   if [[ -n "$PREVIOUS" && -d "$PREVIOUS" ]]; then
     rm -f -- "$NEXT" "$WEB_NEXT"
     if ln -s "$PREVIOUS" "$NEXT" && mv -Tf "$NEXT" "$CURRENT" &&
        { [[ -z "$PREVIOUS_WEB" ]] || { ln -s "$PREVIOUS_WEB" "$WEB_NEXT" && mv -Tf "$WEB_NEXT" "$WEB_ROOT"; }; }; then
       systemctl restart "$SERVICE" || true
-      if smoke_test; then
-        echo "Rollback completado; vuelve a estar activa la versión anterior."
+      if smoke_test "" "$ROLLBACK_START_SECONDS"; then
+        say "Rollback completado; vuelve a estar activa la versión anterior."
+        journal_write rolled-back || true
       else
-        echo "CRITICAL: la versión anterior tampoco supera el smoke test; se detiene el servicio." >&2
+        say "CRITICAL: la versión anterior tampoco supera el smoke test ($SMOKE_FAILURE); se detiene el servicio. REQUIERE INTERVENCIÓN."
         systemctl stop "$SERVICE" || true
+        journal_write failed || true
       fi
     else
-      echo "CRITICAL: no se pudo restaurar el enlace; se detiene el servicio." >&2
+      say "CRITICAL: no se pudo restaurar el enlace; se detiene el servicio. REQUIERE INTERVENCIÓN."
       systemctl stop "$SERVICE" || true
+      journal_write failed || true
     fi
   else
-    echo "CRITICAL: no hay versión anterior (primer despliegue). Se detiene el servicio." >&2
+    say "CRITICAL: no hay versión anterior (primer despliegue o diario sin versión previa). Se detiene el servicio. REQUIERE INTERVENCIÓN."
     systemctl stop "$SERVICE" || true
+    journal_write failed || true
   fi
   journalctl -u "$SERVICE" -n 80 --no-pager || true
   exit 1
 }
 
-rm -f -- "$NEXT" "$WEB_NEXT"
-ln -s "$TARGET" "$NEXT"
-ln -s "$WEB_TARGET" "$WEB_NEXT"
-ACTIVATION_STARTED=1
-mv -Tf "$NEXT" "$CURRENT" || rollback "no se pudo activar el enlace current"
-mv -Tf "$WEB_NEXT" "$WEB_ROOT" || rollback "no se pudo activar el enlace del frontend"
+# Una transición anterior que nadie cerró (el helper murió: kill -9, corte de luz, reinicio): se deshace ANTES de aceptar otra versión.
+# El diario dice a qué versión volver. No se despliega encima de un estado ambiguo: tras deshacerla el helper sale con 1.
+recover_interrupted() {
+  local PHASE
+  PHASE="$(journal_field phase)"
+if [[ "$PHASE" == "activating" || "$PHASE" == "verifying" || "$PHASE" == "rolling-back" ]]; then
+  say "AVISO: el despliegue de $(journal_field version) quedó interrumpido en la fase '$PHASE'. Se deshace antes de continuar."
+  PREVIOUS="$(journal_field previous)"; PREVIOUS_WEB="$(journal_field previous_web)"
+  [[ "$PREVIOUS" == "$RELEASES/"* && -d "$PREVIOUS" ]] || PREVIOUS=""
+  [[ "$PREVIOUS_WEB" == "$WEB_RELEASES/"* && -d "$PREVIOUS_WEB" ]] || PREVIOUS_WEB=""
+  VERSION="$(journal_field version)"; NEXT="$APP_ROOT/.current-recovery"; WEB_NEXT="/var/www/.trazo-recovery"
+  rollback "transición interrumpida en la fase $PHASE (se vuelve a la versión anterior registrada en el diario)"
+elif [[ "$PHASE" == "failed" ]]; then
+  say "AVISO: el último despliegue ($(journal_field version)) terminó en 'failed' y requería intervención; este despliegue continúa."
+fi
+}
 
-systemctl enable "$SERVICE" >/dev/null 2>&1 || true
-systemctl restart "$SERVICE" || rollback "no se pudo reiniciar $SERVICE"
-smoke_test strict || { systemctl status "$SERVICE" --no-pager || true; rollback "falló el smoke test (health, readiness, configuración del motor y hashes esperados, catálogo o frontend)"; }
-engine_functional_smoke_ok "$SMOKE_DIR/functional.json" || { cat "$SMOKE_DIR/functional.json" >&2 || true; rollback "falló el smoke funcional del motor (configuración, selección, contribuciones, prioridades o dosis)"; }
+activate_and_verify() {
+  rm -f -- "$NEXT" "$WEB_NEXT"
+  ln -s "$TARGET" "$NEXT"
+  ln -s "$WEB_TARGET" "$WEB_NEXT"
+
+  # PUNTO SIN RETORNO. Desde aquí una cancelación del job (SIGINT/SIGTERM del runner), el cierre del terminal (SIGHUP) o una tubería rota no
+  # pueden dejar la versión nueva activa y sin verificar: se ignoran (la disposición "ignorada" la heredan los procesos hijos: curl, systemctl,
+  # systemd-run) y el helper sigue hasta cerrar el diario en done, rolled-back o failed. Lo que no se puede ignorar (SIGKILL, corte de luz,
+  # caída del kernel) deja el diario en activating/verifying: el siguiente arranque del helper lo deshace (ver más arriba).
+  trap '' INT TERM HUP PIPE
+  journal_write activating
+  ACTIVATION_STARTED=1
+  mv -Tf "$NEXT" "$CURRENT" || rollback "no se pudo activar el enlace current"
+  mv -Tf "$WEB_NEXT" "$WEB_ROOT" || rollback "no se pudo activar el enlace del frontend"
+
+  systemctl enable "$SERVICE" >/dev/null 2>&1 || true
+  journal_write verifying
+  systemctl restart "$SERVICE" || rollback "no se pudo reiniciar $SERVICE"
+  smoke_test strict || { systemctl status "$SERVICE" --no-pager || true; rollback "falló el smoke test: ${SMOKE_FAILURE:-sin detalle}"; }
+  engine_functional_smoke_ok "$SMOKE_DIR/functional.json" || { cat "$SMOKE_DIR/functional.json" >&2 || true; rollback "falló el smoke funcional del motor (configuración, selección, contribuciones, prioridades o dosis)"; }
+  VERIFIED=1
+  journal_write done
+}
+# END deploy-transition
+
+recover_interrupted
+activate_and_verify
 
 # La versión anterior se conserva siempre.
 prune() {
@@ -222,6 +355,6 @@ prune() {
 prune "$RELEASES" "$TARGET"
 prune "$WEB_RELEASES" "$WEB_TARGET"
 
-echo "Despliegue correcto: $VERSION"
-echo "Backend activo:  $(readlink -f "$CURRENT")"
-echo "Frontend activo: $(readlink -f "$WEB_ROOT")"
+say "Despliegue correcto: $VERSION"
+say "Backend activo:  $(readlink -f "$CURRENT")"
+say "Frontend activo: $(readlink -f "$WEB_ROOT")"
