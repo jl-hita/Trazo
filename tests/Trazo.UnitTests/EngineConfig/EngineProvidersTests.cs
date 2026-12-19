@@ -191,6 +191,8 @@ public sealed class EngineProvidersTests : IDisposable
     private static readonly string[] MayReadContributions =
     [
         "Trazo.Api/Endpoints/AdminExercisesEndpoints.cs", "Trazo.Api/Endpoints/ExerciseCatalogEndpoints.cs", "Trazo.Application/Catalog/ExerciseMetadataValidator.cs",
+        // EngineFunctionalCheck only reads the coefficients the mapper already took from the provider (those of the candidates), never the catalog's.
+        "Trazo.Application/EngineConfig/EngineFunctionalCheck.cs",
         "Trazo.Application/Planning/ExerciseCandidateMapper.cs", "Trazo.Application/Planning/LoadMetrics.cs", "Trazo.Application/Planning/ProgressCalculator.cs",
         "Trazo.Application/Planning/RecoveryAdvisor.cs", "Trazo.Application/Planning/UserAdjustments.cs", "Trazo.Infrastructure/DatabaseInitialization.cs",
         "Trazo.Infrastructure/EngineConfig/EngineConfigPublisher.cs", "Trazo.Infrastructure/Persistence/Configurations/ExerciseCatalogItemConfiguration.cs",

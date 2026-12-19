@@ -73,6 +73,7 @@ public static class DependencyInjection
         services.AddScoped<Trazo.Application.EngineConfig.IEngineFieldGuard>(sp => sp.GetRequiredService<EngineConfig.EngineConfigService>());
         services.AddScoped<EngineConfig.EngineConfigPublisher>();
         services.AddScoped<EngineConfig.EngineReadinessService>();
+        services.AddScoped<EngineConfig.EngineFunctionalSmokeService>();
         services.AddScoped<ExerciseCatalogSeeder>();
         services.AddScoped<ExerciseSeedReportService>();
         services.AddSingleton<ExerciseSeedIndex>();

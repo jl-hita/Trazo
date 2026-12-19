@@ -122,6 +122,22 @@ engine_ready_ok() {
 }
 # END engine-ready-check
 
+# BEGIN engine-functional-smoke
+# Smoke funcional mínimo del motor, solo para la versión recién desplegada: resuelve la configuración en vigor, lee el catálogo y
+# genera/cuenta con perfiles sintéticos (sin escrituras, sin migraciones, sin servidor; ver `--engine-functional-smoke` en Program.cs).
+# Se ejecuta con el mismo usuario, entorno y endurecimiento que el servicio (systemd-run), no como root. Sale 0 solo si la salida
+# declara passed=true; cualquier otra cosa (check fallido, no se pudo ejecutar, tiempo agotado) cuenta como fallo.
+engine_functional_smoke_ok() {
+  local out="$1"
+  systemd-run --quiet --wait --pipe --collect \
+    -p User="$SERVICE_USER" -p Group="$SERVICE_USER" -p EnvironmentFile=/etc/trazo/trazo.env \
+    -p WorkingDirectory="$CURRENT" -p NoNewPrivileges=true -p PrivateTmp=true -p ProtectSystem=strict -p ProtectHome=true \
+    -p TimeoutStartSec=120 -p RuntimeMaxSec=120 \
+    /usr/bin/dotnet "$CURRENT/Trazo.Api.dll" --engine-functional-smoke > "$out" 2>&1 || return 1
+  grep -Eq '"passed":[[:space:]]*true' "$out"
+}
+# END engine-functional-smoke
+
 # smoke_test [strict]: sin argumento, el smoke histórico (vivo, preparado, catálogo, frontend). Con "strict", además la identidad
 # de la configuración del motor y los hashes esperados (solo para la versión recién desplegada).
 smoke_test() {
@@ -191,6 +207,7 @@ mv -Tf "$WEB_NEXT" "$WEB_ROOT" || rollback "no se pudo activar el enlace del fro
 systemctl enable "$SERVICE" >/dev/null 2>&1 || true
 systemctl restart "$SERVICE" || rollback "no se pudo reiniciar $SERVICE"
 smoke_test strict || { systemctl status "$SERVICE" --no-pager || true; rollback "falló el smoke test (health, readiness, configuración del motor y hashes esperados, catálogo o frontend)"; }
+engine_functional_smoke_ok "$SMOKE_DIR/functional.json" || { cat "$SMOKE_DIR/functional.json" >&2 || true; rollback "falló el smoke funcional del motor (configuración, selección, contribuciones, prioridades o dosis)"; }
 
 # La versión anterior se conserva siempre.
 prune() {
