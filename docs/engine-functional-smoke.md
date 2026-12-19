@@ -34,7 +34,7 @@ It runs in a separate process (the same way as `--engine-capture-dry-run`: the w
 
 Failures that roll back: any failed check, the command not running (database down, configuration unavailable, time out, `systemd-run` missing). Failures that only alert: none yet; there is no alerting channel in the helper, which is why every failure is treated as a rollback.
 
-The helper is a root-owned copy: this only takes effect after it is reprovisioned (see the G3 dossier). The `systemd-run` invocation is covered by a shell test with a simulated `systemd-run`; **it has not been run against a real systemd** and must be rehearsed on an isolated copy before G3.
+The helper is a root-owned copy: this only takes effect after it is reprovisioned (see the G3 dossier). The `systemd-run` invocation is covered by a shell test with a simulated `systemd-run`; it is also run against a **real systemd** in a throw-away CI runner (`deploy/tests/systemd-run-real.test.sh`: user, environment file, hardening, exit codes, timeout, a missing binary or user, cancellation of the caller, cleanup of the transient unit, no persistent writes, no interference with another service). That test uses a fake `dotnet`: it proves the invocation, not the engine on the production database; the engine on a restored copy is still part of the G3 rehearsal.
 
 ## By hand
 
