@@ -9,6 +9,7 @@ failures=0; pass() { echo "ok   - $1"; }; fail() { echo "FAIL - $1"; failures=$(
 STATE_DIR="$work/state"; mkdir -p "$STATE_DIR"; STATE_FILE="$STATE_DIR/state"; LOG_FILE="$STATE_DIR/log"
 source <(sed -n '/# BEGIN deploy-journal/,/# END deploy-journal/p' "$script" | tr -d '\r')
 source <(sed -n '/# BEGIN startup-wait/,/# END startup-wait/p' "$script" | tr -d '\r')
+STATE_DIR="$work/state"; STATE_FILE="$STATE_DIR/state"; LOG_FILE="$STATE_DIR/log"   # el bloque fija rutas de producción: se reasignan al sandbox
 declare -F load_timeouts >/dev/null || { echo "FAIL: no se encontró load_timeouts"; exit 1; }
 DEFAULT="$STARTUP_MAX_SECONDS"
 try() { # try CONTENIDO MODO -> imprime el valor resultante y guarda el aviso
