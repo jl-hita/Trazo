@@ -104,7 +104,8 @@ public sealed class EngineSnapshotTests : LegacyCaptureBase
         var production = Directory.EnumerateFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
             .Where(f => File.ReadAllText(f).Contains(".SnapshotAsync(")).Select(Path.GetFileName).Order().ToList();
-        Assert.Equal(["AdminOverviewService.cs", "AdminPlanningEndpoints.cs", "TrainingPlanService.cs"], production);
+        // EngineReadinessService is the readiness probe: it resolves the configuration once per probe and applies nothing (it only reports).
+        Assert.Equal(["AdminOverviewService.cs", "AdminPlanningEndpoints.cs", "EngineReadinessService.cs", "TrainingPlanService.cs"], production);
         await Task.CompletedTask;
     }
 
