@@ -102,13 +102,22 @@ ROLLBACK_START_SECONDS=120
 CRASH_RESTARTS=3
 SMOKE_FAILURE=""
 
-# Fichero opcional de root con el único ajuste operativo: el tiempo máximo de arranque (entero, 60..1800).
+# Fichero opcional de root con el único ajuste operativo: el tiempo máximo de arranque (entero decimal sin ceros a la izquierda, 60..1800).
+#   - sin fichero: se usan los valores por defecto (silencioso, es el caso normal);
+#   - fichero presente pero inseguro (enlace simbólico, no es de root, escribible por grupo u otros) o con un valor inválido: se IGNORA con aviso;
+#   - fichero seguro con valor válido: se aplica.
 load_timeouts() {
-  local file="$1" value
-  [[ -f "$file" && ! -L "$file" && "$(stat -c '%u' "$file")" == "0" ]] || return 0
+  local file="$1" value mode
+  [[ -e "$file" || -L "$file" ]] || return 0
+  if [[ -L "$file" || ! -f "$file" || "$(stat -c '%u' "$file")" != "0" ]]; then
+    say "AVISO: $file se ignora (debe ser un fichero regular, no un enlace, propiedad de root)."; return 0
+  fi
+  mode="$(stat -c '%a' "$file")"
+  if (( (8#$mode & 8#022) != 0 )); then say "AVISO: $file se ignora (permisos $mode: no puede ser escribible por grupo ni otros)."; return 0; fi
   value="$(sed -n 's/^STARTUP_MAX_SECONDS=//p' "$file" | head -n 1)"
-  if [[ "$value" =~ ^[0-9]{2,4}$ ]] && (( value >= 60 && value <= 1800 )); then STARTUP_MAX_SECONDS="$value"
-  elif [[ -n "$value" ]]; then say "AVISO: STARTUP_MAX_SECONDS inválido en $file (se usa $STARTUP_MAX_SECONDS)."; fi
+  if [[ "$value" =~ ^[1-9][0-9]{1,3}$ ]] && (( value >= 60 && value <= 1800 )); then STARTUP_MAX_SECONDS="$value"
+  elif [[ -n "$value" ]]; then say "AVISO: STARTUP_MAX_SECONDS inválido en $file (se usa $STARTUP_MAX_SECONDS)."
+  else say "AVISO: $file no define STARTUP_MAX_SECONDS (se usa $STARTUP_MAX_SECONDS)."; fi
 }
 
 # wait_for_start SEGUNDOS: 0 = responde; 1 = fallo definitivo (fallido, parado, bucle de reinicios); 2 = sigue vivo pero agotó la ventana.

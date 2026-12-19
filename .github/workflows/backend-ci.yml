@@ -218,6 +218,8 @@ jobs:
         run: for f in deploy/scripts/*.sh deploy/tests/*.sh; do bash -n "$f"; done
       - name: Version transition, windows, journal and interruptions
         run: bash deploy/tests/deploy-transition.test.sh
+      - name: Optional timeouts file of the helper (needs root)
+        run: sudo REQUIRE_ROOT=1 bash deploy/tests/deploy-timeouts.test.sh
       - name: Atomic and recoverable installation of the helper
         run: bash deploy/tests/helper-install.test.sh
       - name: Real systemd-run invocation of the functional smoke
