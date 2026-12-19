@@ -268,6 +268,26 @@ if (args.Contains("--engine-capture-dry-run"))
     return capture.Accepted ? 0 : 1;
 }
 
+// Minimal functional check of the engine after a deployment (run by the deploy helper, or by hand):
+//   dotnet Trazo.Api.dll --engine-functional-smoke
+// It resolves the configuration in force, reads the catalog and runs the engine on a few synthetic profiles. It writes nothing, applies no
+// migration, starts no server and exposes nothing over HTTP. Exit code: 0 all checks passed, 1 a check failed, 2 it could not run.
+if (args.Contains("--engine-functional-smoke"))
+{
+    try
+    {
+        await using var smokeScope = app.Services.CreateAsyncScope();
+        var smoke = await smokeScope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.EngineConfig.EngineFunctionalSmokeService>().RunAsync();
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { passed = smoke.Passed, checks = smoke.Results }, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+        return smoke.Passed ? 0 : 1;
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { passed = false, error = ex.GetType().Name }));
+        return 2;
+    }
+}
+
 // Apply all pending EF Core migrations before accepting HTTP traffic.
 // This makes first deployment and subsequent upgrades use the same safe path.
 // Integration tests use the "Testing" environment with their own (non-PostgreSQL) database.

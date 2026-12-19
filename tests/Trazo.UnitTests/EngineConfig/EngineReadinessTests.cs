@@ -458,4 +458,80 @@ public sealed class ExpectedHashesCaptureTests : LegacyCaptureBase
         Assert.False(report.Rejected);
         Assert.Equal(1, await db.EngineActivations.CountAsync());
     }
+
+    private static IConfiguration Config(params (string Key, string? Value)[] values) =>
+        new ConfigurationBuilder().AddInMemoryCollection(values.ToDictionary(v => v.Key, v => v.Value)).Build();
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    public async Task WhenEitherHashIsMissingNothingIsSealedAndNothingIsLeftBehind(bool setHash, bool modelHash)
+    {
+        await SeedAndDivergeAsync();
+        var dry = await Publisher(Fixture.NewContext()).CaptureAsync(EngineConfigTestSupport.SeedFolder());
+        var configuration = Config((EngineConfigPublisher.RequireExpectedHashesKey, "true"),
+            (EngineConfigPublisher.ExpectedSetHashKey, setHash ? dry.SetHash : null), (EngineConfigPublisher.ExpectedModelHashKey, modelHash ? dry.ModelHash : "  "));
+        using var db = Fixture.NewContext();
+        var report = await Publisher(db, configuration).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.True(report.Rejected);
+        Assert.Empty(report.Inserted);
+        Assert.Equal(0, await db.EngineActivations.CountAsync());
+        Assert.Equal(0, await db.EngineContributionSets.CountAsync());
+        Assert.Equal(0, await db.EnginePriorityModels.CountAsync());
+        Assert.Equal(0, await db.EngineConfigs.CountAsync());
+    }
+
+    [Fact]
+    public async Task ARejectedCaptureCanBeRepeatedOnceTheHashesAreCorrected()
+    {
+        await SeedAndDivergeAsync();
+        var dry = await Publisher(Fixture.NewContext()).CaptureAsync(EngineConfigTestSupport.SeedFolder());
+        var without = Config((EngineConfigPublisher.RequireExpectedHashesKey, "true"));
+        using (var first = Fixture.NewContext())
+            Assert.True((await Publisher(first, without).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder())).Rejected);
+        var corrected = Config((EngineConfigPublisher.RequireExpectedHashesKey, "true"),
+            (EngineConfigPublisher.ExpectedSetHashKey, dry.SetHash), (EngineConfigPublisher.ExpectedModelHashKey, dry.ModelHash));
+        using var second = Fixture.NewContext();
+        var report = await Publisher(second, corrected).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.False(report.Rejected);
+        Assert.Equal(1, await second.EngineActivations.CountAsync());
+    }
+
+    [Fact]
+    public async Task AWrongHashIsRejectedAlsoWhenTheEnvironmentRequiresThem()
+    {
+        await SeedAndDivergeAsync();
+        var wrong = new string('a', 64);
+        var configuration = Config((EngineConfigPublisher.RequireExpectedHashesKey, "true"),
+            (EngineConfigPublisher.ExpectedSetHashKey, wrong), (EngineConfigPublisher.ExpectedModelHashKey, wrong));
+        using var db = Fixture.NewContext();
+        var report = await Publisher(db, configuration).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.True(report.Rejected);
+        Assert.Equal(0, await db.EngineActivations.CountAsync());
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("false")]
+    [InlineData("1")]
+    [InlineData("yes")]
+    public async Task OnlyTheWordTrueEnforcesTheHashes(string? value)
+    {
+        // Documented pitfall: "1" or "yes" do NOT enforce (readiness reads the same way). Without enforcement the capture seals as it always did.
+        await SeedAndDivergeAsync();
+        using var db = Fixture.NewContext();
+        var report = await Publisher(db, Config((EngineConfigPublisher.RequireExpectedHashesKey, value))).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.False(report.Rejected);
+        Assert.Equal(1, await db.EngineActivations.CountAsync());
+    }
+
+    [Fact]
+    public async Task TrueIsReadWithoutRegardToCase()
+    {
+        await SeedAndDivergeAsync();
+        using var db = Fixture.NewContext();
+        var report = await Publisher(db, Config((EngineConfigPublisher.RequireExpectedHashesKey, "TRUE"))).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.True(report.Rejected);
+    }
 }

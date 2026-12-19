@@ -38,4 +38,31 @@ plain_calls="$(grep -cE '^\s*if smoke_test; then' "$script")"
 # Un smoke fallido del despliegue nuevo debe terminar en rollback (que sale con 1).
 grep -Eq 'smoke_test strict \|\| \{.*rollback ' "$script" && echo "ok   - un smoke estricto fallido invoca rollback" || { echo "FAIL - el smoke estricto fallido no invoca rollback"; failures=$((failures + 1)); }
 
+# ---- smoke funcional del motor (engine_functional_smoke_ok), con systemd-run SIMULADO: nada se ejecuta de verdad.
+# shellcheck disable=SC1090
+source <(sed -n '/# BEGIN engine-functional-smoke/,/# END engine-functional-smoke/p' "$script" | tr -d '\r')
+declare -F engine_functional_smoke_ok >/dev/null || { echo "FAIL: no se encontró engine_functional_smoke_ok entre los marcadores"; exit 1; }
+SERVICE_USER=trazo; CURRENT=/opt/trazo/current
+functional() { # functional ok|fail "nombre" exit_code 'salida'
+  local want="$1" name="$2" code="$3" body="$4"
+  systemd-run() { printf '%s' "$body"; return "$code"; }
+  if engine_functional_smoke_ok "$work/functional.json" >/dev/null 2>&1; then got=ok; else got=fail; fi
+  if [[ "$got" == "$want" ]]; then echo "ok   - $name"; else echo "FAIL - $name (esperado $want, obtenido $got)"; failures=$((failures + 1)); fi
+}
+functional ok   "smoke funcional correcto (exit 0 y passed=true)" 0 '{ "passed": true, "checks": [] }'
+functional fail "un check fallido (exit 1, passed=false)" 1 '{ "passed": false, "checks": [] }'
+functional fail "no pudo ejecutarse (exit 2)" 2 '{"passed":false,"error":"SqlException"}'
+functional fail "exit 0 pero sin passed=true (salida inesperada)" 0 'Hello'
+functional fail "exit 0 con passed=false" 0 '{ "passed": false }'
+functional fail "systemd-run agotado o ausente (exit 1, sin salida)" 1 ''
+# El smoke funcional se exige a la versión nueva y NUNCA al rollback; un fallo termina en rollback.
+grep -Eq 'engine_functional_smoke_ok .* \|\| \{.*rollback ' "$script" && echo "ok   - un smoke funcional fallido invoca rollback" || { echo "FAIL - el smoke funcional fallido no invoca rollback"; failures=$((failures + 1)); }
+func_calls="$(grep -c 'engine_functional_smoke_ok "' "$script")"
+[[ "$func_calls" -eq 1 ]] && echo "ok   - el smoke funcional se invoca una sola vez (solo versión nueva)" || { echo "FAIL - el smoke funcional se invoca $func_calls veces"; failures=$((failures + 1)); }
+# Orden: primero el smoke estricto de despliegue y después el funcional; el rollback sigue usando solo el smoke histórico.
+strict_line="$(grep -n '^smoke_test strict' "$script" | head -1 | cut -d: -f1)"; func_line="$(grep -n '^engine_functional_smoke_ok "' "$script" | head -1 | cut -d: -f1)"
+[[ -n "$strict_line" && -n "$func_line" && "$strict_line" -lt "$func_line" ]] && echo "ok   - el funcional va después del smoke estricto" || { echo "FAIL - orden smoke estricto/funcional"; failures=$((failures + 1)); }
+# No debe poder ejecutar nada con permisos ampliados ni tocar el entorno de producción.
+grep -Eq -- '-p NoNewPrivileges=true' "$script" && grep -Eq -- '-p User="\$SERVICE_USER"' "$script" && echo "ok   - corre como el usuario del servicio y con NoNewPrivileges" || { echo "FAIL - el funcional no corre como el usuario del servicio"; failures=$((failures + 1)); }
+
 [[ "$failures" -eq 0 ]] && echo "TODO CORRECTO" || { echo "$failures fallo(s)"; exit 1; }
