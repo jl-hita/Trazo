@@ -86,7 +86,7 @@ journal_write() {
 }
 
 # journal_field CLAVE: lee un campo sin ejecutar nada del fichero.
-journal_field() { [[ -f "$STATE_FILE" ]] || return 0; sed -n "s/^$1=//{p;q}" "$STATE_FILE" || true; }
+journal_field() { [[ -f "$STATE_FILE" ]] || return 0; sed -n "/^$1=/{s///;p;q;}" "$STATE_FILE" || true; }
 # END deploy-journal
 
 # BEGIN startup-wait
