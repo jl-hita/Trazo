@@ -108,7 +108,24 @@ web_curl() {
     --resolve "$PUBLIC_HOST:80:127.0.0.1" --resolve "$PUBLIC_HOST:443:127.0.0.1" "$@"
 }
 
+# BEGIN engine-ready-check
+# Readiness de la configuración del motor, leída del cuerpo de /health/ready (JSON compacto de la API).
+# Exige: proceso preparado, configuración en vigor válida e identificada (configId numérico) y hashes esperados COINCIDENTES.
+# "not-configured" o "partial" NO son una verificación: sin hashes esperados en el entorno el despliegue no se da por bueno.
+# Solo se aplica a la versión nueva (modo strict); un rollback a una versión anterior, que no expone este bloque, no lo exige.
+engine_ready_ok() {
+  local body_file="$1"
+  grep -Fq '"status":"ready"' "$body_file" &&
+    grep -Fq '"engine":{"status":"valid"' "$body_file" &&
+    grep -Eq '"configId":[0-9]+' "$body_file" &&
+    grep -Fq '"expectedHashes":"matched"' "$body_file"
+}
+# END engine-ready-check
+
+# smoke_test [strict]: sin argumento, el smoke histórico (vivo, preparado, catálogo, frontend). Con "strict", además la identidad
+# de la configuración del motor y los hashes esperados (solo para la versión recién desplegada).
 smoke_test() {
+  local mode="${1:-}"
   local attempt
   for attempt in $(seq 1 12); do
     if systemctl is-active --quiet "$SERVICE" &&
@@ -120,6 +137,7 @@ smoke_test() {
          -H "Host: $PUBLIC_HOST" -H "X-Forwarded-Proto: https" \
          "$LOCAL_URL/health/ready" -o "$SMOKE_DIR/ready.json" 2>/dev/null &&
        grep -Fq "ready" "$SMOKE_DIR/ready.json" &&
+       { [[ "$mode" != "strict" ]] || engine_ready_ok "$SMOKE_DIR/ready.json"; } &&
        curl --fail --silent --show-error --max-time 5 \
          -H "Host: $PUBLIC_HOST" -H "X-Forwarded-Proto: https" \
          "$LOCAL_URL/api/v1/exercises?pageSize=1" -o "$SMOKE_DIR/exercises.json" 2>/dev/null &&
@@ -172,7 +190,7 @@ mv -Tf "$WEB_NEXT" "$WEB_ROOT" || rollback "no se pudo activar el enlace del fro
 
 systemctl enable "$SERVICE" >/dev/null 2>&1 || true
 systemctl restart "$SERVICE" || rollback "no se pudo reiniciar $SERVICE"
-smoke_test || { systemctl status "$SERVICE" --no-pager || true; rollback "falló el smoke test (health, readiness, catálogo o frontend)"; }
+smoke_test strict || { systemctl status "$SERVICE" --no-pager || true; rollback "falló el smoke test (health, readiness, configuración del motor y hashes esperados, catálogo o frontend)"; }
 
 # La versión anterior se conserva siempre.
 prune() {

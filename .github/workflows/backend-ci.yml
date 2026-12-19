@@ -81,6 +81,8 @@ jobs:
           dotnet-version: "10.0.x"
       - name: Validate deployment shell scripts
         run: for f in deploy/scripts/*.sh deploy/tests/*.sh; do bash -n "$f"; done
+      - name: Test the engine readiness check of the deploy smoke
+        run: bash deploy/tests/engine-ready-smoke.test.sh
       - name: Restore
         run: dotnet restore Trazo.sln
       - name: Build

@@ -1,0 +1,52 @@
+using System.Collections.Concurrent;
+using Microsoft.EntityFrameworkCore;
+using Trazo.Application.EngineConfig;
+using Trazo.Domain.Engine;
+using Trazo.Infrastructure.Persistence;
+
+namespace Trazo.Infrastructure.EngineConfig;
+
+/// <summary>Sealed content by version. It never changes, so it is read once and kept for the life of the process (register it as a singleton).</summary>
+public sealed class EngineConfigCache
+{
+    internal ConcurrentDictionary<int, ContributionSetContent> Sets { get; } = new();
+    internal ConcurrentDictionary<int, PriorityModelContent> Models { get; } = new();
+}
+
+/// <summary>Reads the stored engine configuration. Sealed content never changes, so it is read once per version and kept.</summary>
+public sealed class EngineConfigStore(TrazoDbContext db, EngineConfigCache? cache = null)
+{
+    private readonly EngineConfigCache cache = cache ?? new();
+
+    public async Task<IReadOnlyList<ActivationRecord>> LoadLogAsync(CancellationToken ct = default) =>
+        // Ordered by position in the log (the log is small); the resolver orders by instant itself.
+        (await db.EngineActivations.AsNoTracking().OrderBy(a => a.Id).ToListAsync(ct))
+        .Select(a => new ActivationRecord(a.Id, a.ActivationId, a.ConfigId, a.Scope, a.ActivatedAt, a.Shadow)).ToList();
+
+    public async Task<IReadOnlySet<int>> ConfigIdsAsync(CancellationToken ct = default) =>
+        (await db.EngineConfigs.AsNoTracking().Select(c => c.ConfigId).ToListAsync(ct)).ToHashSet();
+
+    public Task<EngineConfigRow?> GetConfigAsync(int configId, CancellationToken ct = default) =>
+        db.EngineConfigs.AsNoTracking().SingleOrDefaultAsync(c => c.ConfigId == configId, ct);
+
+    /// <summary>The content of a set, checked against its hash the first time it is read; a stored set that does not match is never used.</summary>
+    public async Task<ContributionSetContent?> GetContributionSetAsync(int version, CancellationToken ct = default)
+    {
+        if (cache.Sets.TryGetValue(version, out var cached)) return cached;
+        var row = await db.EngineContributionSets.AsNoTracking().SingleOrDefaultAsync(s => s.Version == version, ct);
+        if (row is null) return null;
+        if (EngineCanonical.Sha256Hex(row.ContentJson) != row.ContentHash)
+            throw new InvalidDataException($"The stored contribution set {version} does not match its hash.");
+        return cache.Sets.GetOrAdd(version, ContributionSetContent.Parse(row.ContentJson, out _));
+    }
+
+    public async Task<PriorityModelContent?> GetPriorityModelAsync(int version, CancellationToken ct = default)
+    {
+        if (cache.Models.TryGetValue(version, out var cached)) return cached;
+        var row = await db.EnginePriorityModels.AsNoTracking().SingleOrDefaultAsync(s => s.Version == version, ct);
+        if (row is null) return null;
+        if (EngineCanonical.Sha256Hex(row.ContentJson) != row.ContentHash)
+            throw new InvalidDataException($"The stored priority model {version} does not match its hash.");
+        return cache.Models.GetOrAdd(version, PriorityModelContent.Parse(row.ContentJson));
+    }
+}

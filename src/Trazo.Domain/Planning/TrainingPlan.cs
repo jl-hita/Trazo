@@ -196,6 +196,11 @@ public sealed class TrainingMesocycle
     /// <summary>When the block was generated.</summary>
     public DateTimeOffset? GeneratedAt { get; set; }
     /// <summary>
+    /// The engine configuration (<c>engine_configs</c>) in force when the block was generated. Null for a block generated before the
+    /// configuration existed and for a manual block: its configuration is then found by the date of the block, and says so. Never rewritten.
+    /// </summary>
+    public int? EngineConfigId { get; set; }
+    /// <summary>
     /// One entry for every time the pending part of the block was generated again (the user changed the training days), with the first
     /// week replaced and the trace of that generation. The trace above stays the one of the original sessions. Null: never regenerated.
     /// </summary>

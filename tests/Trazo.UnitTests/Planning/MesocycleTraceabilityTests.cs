@@ -45,6 +45,11 @@ public abstract class MesocycleTraceabilityScenarios(string? postgres) : PlansAp
     [ScenarioFact]
     public async Task A_new_block_keeps_the_context_engine_catalog_and_time_it_was_generated_with()
     {
+        // What the application does at startup, before the first plan: publish the legacy configuration and activate it.
+        using (var scope = _factory.Services.CreateScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.EngineConfig.EngineConfigPublisher>().PublishLegacyAsync();
+        }
         await StartPlanAsync("trace1@example.com");
         var block = (await BlocksAsync()).Single();
 
@@ -55,7 +60,9 @@ public abstract class MesocycleTraceabilityScenarios(string? postgres) : PlansAp
         Assert.Equal(CatalogFingerprint.Compute(PlanTestCatalog.Candidates()), block.CatalogFingerprint);
 
         var snapshot = Snapshot(block);
-        Assert.Equal(5, snapshot.GetProperty("schemaVersion").GetInt32());
+        Assert.Equal(6, snapshot.GetProperty("schemaVersion").GetInt32());
+        Assert.Equal(1, block.EngineConfigId);                                  // the legacy configuration, activated by the publisher at startup
+        Assert.Equal(1, snapshot.GetProperty("engineConfig").GetProperty("configId").GetInt32());
         // The first block has nothing to carry from.
         Assert.Equal(JsonValueKind.Null, snapshot.GetProperty("shadowCarry").ValueKind);
         var profile = snapshot.GetProperty("profile");

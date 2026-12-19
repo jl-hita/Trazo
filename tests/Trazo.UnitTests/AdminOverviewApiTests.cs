@@ -149,6 +149,16 @@ public sealed class AdminOverviewApiTests : IDisposable
     private static string[] AlertIds(JsonElement body) =>
         body.GetProperty("alerts").EnumerateArray().Select(a => a.GetProperty("id").GetString()!).ToArray();
 
+    [Fact]
+    public async Task WhenTheEngineConfigurationCannotBeAppliedTheOverviewStillRendersAndSaysSo()
+    {
+        // This host has no engine tables: the configuration cannot be resolved. The page is where an administrator looks first, so it renders.
+        var body = await ReadAsync(await (await SuperadminAsync()).GetAsync("/api/v1/admin/overview?refresh=true"));
+        Assert.Contains("engine-configuration", AlertIds(body));
+        var alert = body.GetProperty("alerts").EnumerateArray().Single(a => a.GetProperty("id").GetString() == "engine-configuration");
+        Assert.Equal("critical", alert.GetProperty("severity").GetString());
+    }
+
     // ------------------------------------------------------------------ access
 
     [Fact]

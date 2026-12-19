@@ -63,6 +63,7 @@ public sealed class AccountApiTests : IDisposable
             db.SaveChanges();
         }
         PlanTestSchema.Create(_fixture);
+        using (var db = _fixture.NewContext()) Trazo.UnitTests.EngineConfig.EngineConfigTestSupport.PublishLegacy(db);
         CreateIdentityTables();
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {

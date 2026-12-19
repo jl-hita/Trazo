@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Trazo.Infrastructure.Persistence;
 using Trazo.Domain.Identity;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -266,6 +267,80 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.ToTable("feedback_entries");
         });
 
+        modelBuilder.Entity("Trazo.Domain.Engine.EngineContributionSet", b =>
+        {
+            b.Property<int>("Version").HasColumnType("integer");
+            b.Property<string>("ContentJson").IsRequired().HasColumnType("text");
+            b.Property<string>("ContentHash").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)");
+            b.Property<int?>("ParentVersion").HasColumnType("integer");
+            b.Property<string>("Basis").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<DateTimeOffset>("PublishedAt").HasColumnType("timestamp with time zone");
+            b.Property<string>("Note").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+            b.Property<string>("ProvenanceJson").HasColumnType("text");
+            b.HasKey("Version");
+            b.ToTable("engine_contribution_sets");
+        });
+
+        modelBuilder.Entity("Trazo.Domain.Engine.EnginePriorityModel", b =>
+        {
+            b.Property<int>("Version").HasColumnType("integer");
+            b.Property<string>("ContentJson").IsRequired().HasColumnType("text");
+            b.Property<string>("ContentHash").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)");
+            b.Property<int?>("ParentVersion").HasColumnType("integer");
+            b.Property<string>("Basis").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<DateTimeOffset>("PublishedAt").HasColumnType("timestamp with time zone");
+            b.Property<string>("Note").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+            b.Property<string>("ProvenanceJson").HasColumnType("text");
+            b.HasKey("Version");
+            b.ToTable("engine_priority_models");
+        });
+
+        modelBuilder.Entity("Trazo.Domain.Engine.EngineSelectionRule", b =>
+        {
+            b.Property<int>("Version").HasColumnType("integer");
+            b.Property<string>("ContentJson").IsRequired().HasColumnType("text");
+            b.Property<string>("ContentHash").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)");
+            b.Property<DateTimeOffset>("PublishedAt").HasColumnType("timestamp with time zone");
+            b.Property<string>("Note").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+            b.HasKey("Version");
+            b.ToTable("engine_selection_rules");
+        });
+
+        modelBuilder.Entity("Trazo.Domain.Engine.EngineConfigRow", b =>
+        {
+            b.Property<int>("ConfigId").HasColumnType("integer");
+            b.Property<int>("SchemaVersion").HasColumnType("integer");
+            b.Property<int>("ContributionSet").HasColumnType("integer");
+            b.Property<int>("PriorityModel").HasColumnType("integer");
+            b.Property<int>("SelectionRule").HasColumnType("integer");
+            b.Property<string>("EngineMin").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)");
+            b.Property<int?>("ParentConfigId").HasColumnType("integer");
+            b.Property<string>("ChangeKind").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<string>("ConfigHash").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<string>("AuthorRole").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<string>("Note").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+            b.HasKey("ConfigId");
+            b.ToTable("engine_configs");
+        });
+
+        modelBuilder.Entity("Trazo.Domain.Engine.EngineActivation", b =>
+        {
+            b.Property<long>("Id").ValueGeneratedOnAdd().HasColumnType("bigint")
+                .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+            b.Property<string>("ActivationId").IsRequired().HasMaxLength(60).HasColumnType("character varying(60)");
+            b.Property<int>("ConfigId").HasColumnType("integer");
+            b.Property<string>("Scope").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<DateTimeOffset>("ActivatedAt").HasColumnType("timestamp with time zone");
+            b.Property<string>("ActorRole").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<string>("Reason").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+            b.Property<bool>("Shadow").HasColumnType("boolean");
+            b.HasKey("Id");
+            b.HasIndex("ActivationId").IsUnique();
+            b.HasIndex("Scope", "ActivatedAt");
+            b.ToTable("engine_activations");
+        });
+
         modelBuilder.Entity("Trazo.Domain.Settings.AppSetting", b =>
         {
             b.Property<string>("Key").HasMaxLength(100).HasColumnType("character varying(100)");
@@ -506,6 +581,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<string>("EngineVersion").HasMaxLength(40).HasColumnType("character varying(40)");
             b.Property<string>("CatalogFingerprint").HasMaxLength(64).HasColumnType("character varying(64)");
             b.Property<DateTimeOffset?>("GeneratedAt").HasColumnType("timestamp with time zone");
+            b.Property<int?>("EngineConfigId").HasColumnType("integer");
             b.Property<string>("RegenerationsJson").HasColumnType("text");
             b.HasKey("Id");
             b.HasIndex("PlanId", "Sequence").IsUnique();
