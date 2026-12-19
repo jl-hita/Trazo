@@ -93,7 +93,7 @@ public static class DatabaseInitialization
         try { return await services.GetRequiredService<EngineConfig.EngineConfigPublisher>().PublishLegacyAsync(); }
         catch (Exception exception)
         {
-            logger.LogError(exception, "The engine configuration could not be published; the live catalog columns are used.");
+            logger.LogError(exception, "The engine configuration could not be published. The engine does not fall back to the live catalog columns: plans, statistics and /health/ready fail until it is.");
             return null;
         }
     }
