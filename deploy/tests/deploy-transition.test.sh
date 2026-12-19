@@ -173,4 +173,7 @@ check "el diario no se ejecuta con source (journal_field lo lee con sed)" bash -
 check "una sola instancia a la vez: flock no bloqueante sobre el fichero de bloqueo" grep -Fq 'flock -n 9' "$script"
 check "ventana de arranque: máximo configurable solo por un fichero de root con rango 60..1800" grep -Fq 'value >= 60 && value <= 1800' "$script"
 
+if [[ "$failures" -ne 0 ]]; then   # diagnóstico: lo que dijeron los primeros arneses
+  for d in normal slow timeout kill9; do echo "--- $d: $(cat "$work/$d/code" 2>/dev/null) phase=$(phase_of $d)"; head -25 "$work/$d/out.txt" 2>/dev/null; done
+fi
 [[ "$failures" -eq 0 ]] && echo "TODO CORRECTO" || { echo "$failures fallo(s)"; exit 1; }
