@@ -174,6 +174,6 @@ check "una sola instancia a la vez: flock no bloqueante sobre el fichero de bloq
 check "ventana de arranque: máximo configurable solo por un fichero de root con rango 60..1800" grep -Fq 'value >= 60 && value <= 1800' "$script"
 
 if [[ "$failures" -ne 0 ]]; then   # diagnóstico: lo que dijeron los primeros arneses
-  for d in normal slow timeout kill9; do echo "--- $d: $(cat "$work/$d/code" 2>/dev/null) phase=$(phase_of $d)"; head -25 "$work/$d/out.txt" 2>/dev/null; done
+  for d in normal slow timeout kill9; do echo "--- $d: $(cat "$work/$d/code" 2>/dev/null) phase=$(phase_of $d)"; head -25 "$work/$d/out.txt" 2>/dev/null; done; echo "--- kill9 recovery: code=$(cat "$work/kill9/code2" 2>/dev/null)"; cat "$work/kill9/out2.txt" 2>/dev/null | head -30; cat "$work/kill9/state/deploy.log" 2>/dev/null | head -10
 fi
 [[ "$failures" -eq 0 ]] && echo "TODO CORRECTO" || { echo "$failures fallo(s)"; exit 1; }
