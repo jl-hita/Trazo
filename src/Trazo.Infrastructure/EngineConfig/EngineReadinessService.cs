@@ -18,9 +18,11 @@ public sealed class EngineReadinessService(EngineConfigService config, EngineCon
 
     public async Task<EngineReadinessReport> CheckAsync(CancellationToken ct = default)
     {
+        var setting = ExpectedHashesPolicy.Parse(configuration[RequireExpectedHashesKey]);
+        if (setting == RequireHashesSetting.Invalid)
+            return Log(new(EngineReadinessReason.ExpectedHashesSettingInvalid, null, "the setting EngineConfig:RequireExpectedHashes is neither 'true' nor 'false'."));
         var expected = new ExpectedHashes(
-            configuration[EngineConfigPublisher.ExpectedSetHashKey], configuration[EngineConfigPublisher.ExpectedModelHashKey],
-            string.Equals(configuration[RequireExpectedHashesKey], "true", StringComparison.OrdinalIgnoreCase));
+            configuration[EngineConfigPublisher.ExpectedSetHashKey], configuration[EngineConfigPublisher.ExpectedModelHashKey], setting == RequireHashesSetting.Required);
         try
         {
             var snapshot = await config.SnapshotAsync(ct: ct);

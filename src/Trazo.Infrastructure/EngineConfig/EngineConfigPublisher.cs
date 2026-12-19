@@ -67,6 +67,13 @@ public sealed class EngineConfigPublisher(TrazoDbContext db, TimeProvider clock,
         var drift = new List<string>();
         var now = clock.GetUtcNow();
 
+        // Before any read or write: an unreadable setting is an error of the configuration, not a reason to defer or to seal.
+        if (ExpectedHashesPolicy.Parse(configuration?[RequireExpectedHashesKey]) == RequireHashesSetting.Invalid)
+        {
+            logger.LogError("The engine configuration was not sealed: {Rejection}", ExpectedHashesPolicy.InvalidMessage);
+            return new(inserted, verified, drift, Rejections: [ExpectedHashesPolicy.InvalidMessage]);
+        }
+
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         if (db.Database.IsNpgsql())
             await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(731904222)", ct);
@@ -162,6 +169,8 @@ public sealed class EngineConfigPublisher(TrazoDbContext db, TimeProvider clock,
             .Select(e => new CapturedRow(e.Id, e.IsActive, e.MuscleContributions, e.SelectionPriority, e.LiftSpecificity)).ToList();
         var capture = EngineLegacyCapture.From(rows);
         var rejections = capture.Rejections.ToList();
+        if (ExpectedHashesPolicy.Parse(configuration?[RequireExpectedHashesKey]) == RequireHashesSetting.Invalid)
+            rejections.Add(ExpectedHashesPolicy.InvalidMessage);
 
         // How the effective catalog differs from the seed: recorded, never used as a source.
         string? seedSha = null; int? differences = null; var sample = new List<string>(); string? digest = null;
@@ -187,7 +196,7 @@ public sealed class EngineConfigPublisher(TrazoDbContext db, TimeProvider clock,
             // The controlled import: when the owner fixed the hashes they reviewed in the dry run, anything else is not published.
             var expectedSet = configuration?[ExpectedSetHashKey];
             var expectedModel = configuration?[ExpectedModelHashKey];
-            if (string.Equals(configuration?[RequireExpectedHashesKey], "true", StringComparison.OrdinalIgnoreCase)
+            if (ExpectedHashesPolicy.Parse(configuration?[RequireExpectedHashesKey]) == RequireHashesSetting.Required
                 && (string.IsNullOrWhiteSpace(expectedSet) || string.IsNullOrWhiteSpace(expectedModel)))
                 rejections.Add("Both expected hashes are required in this environment (EngineConfig:RequireExpectedHashes) and they are not both set: nothing is sealed.");
             if (!string.IsNullOrWhiteSpace(expectedSet) && !string.Equals(expectedSet, capture.Set.Hash(), StringComparison.OrdinalIgnoreCase))

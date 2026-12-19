@@ -83,6 +83,35 @@ public sealed class EngineReadinessTests : LegacyCaptureBase
         Assert.Equal(ExpectedHashesState.NotConfigured, (await CheckAsync((SetKey, " "), (ModelKey, ""))).Engine!.ExpectedHashes);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("  ")]
+    [InlineData("1")]
+    [InlineData("yes")]
+    [InlineData("on")]
+    [InlineData("tru")]
+    public async Task AnInvalidRequireSettingMakesReadinessFailEvenWithTheHashesConfigured(string value)
+    {
+        await PublishedAsync();
+        var (set, model) = await LegacyHashesAsync();
+        var report = await CheckAsync((EngineReadinessService.RequireExpectedHashesKey, value), (SetKey, set), (ModelKey, model));
+        Assert.Equal(EngineReadinessReason.ExpectedHashesSettingInvalid, report.Reason);
+        Assert.Equal("engine-configuration-expected-hashes-setting-invalid", report.Code);
+        Assert.False(report.Ready);
+    }
+
+    [Theory]
+    [InlineData("true", EngineReadinessReason.ExpectedHashesRequired)]
+    [InlineData("TRUE", EngineReadinessReason.ExpectedHashesRequired)]
+    [InlineData("True", EngineReadinessReason.ExpectedHashesRequired)]
+    [InlineData("false", EngineReadinessReason.Ready)]
+    [InlineData("FALSE", EngineReadinessReason.Ready)]
+    public async Task EveryValidSpellingIsReadTheSameWay(string spelling, EngineReadinessReason expected)
+    {
+        await PublishedAsync();
+        Assert.Equal(expected, (await CheckAsync((EngineReadinessService.RequireExpectedHashesKey, spelling))).Reason);
+    }
+
     [Fact]
     public async Task AnEnvironmentThatRequiresTheHashesDoesNotAcceptTheirAbsenceNorHalfOfThem()
     {
@@ -514,16 +543,68 @@ public sealed class ExpectedHashesCaptureTests : LegacyCaptureBase
     [Theory]
     [InlineData(null)]
     [InlineData("false")]
-    [InlineData("1")]
-    [InlineData("yes")]
-    public async Task OnlyTheWordTrueEnforcesTheHashes(string? value)
+    [InlineData("FALSE")]
+    [InlineData("False")]
+    public async Task WhenTheSettingIsAbsentOrFalseTheCaptureSealsAsItAlwaysDid(string? value)
     {
-        // Documented pitfall: "1" or "yes" do NOT enforce (readiness reads the same way). Without enforcement the capture seals as it always did.
+        // A missing setting is "not required" (the policy before the setting existed); the protection is turning it on.
         await SeedAndDivergeAsync();
         using var db = Fixture.NewContext();
         var report = await Publisher(db, Config((EngineConfigPublisher.RequireExpectedHashesKey, value))).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
         Assert.False(report.Rejected);
         Assert.Equal(1, await db.EngineActivations.CountAsync());
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" ")]
+    [InlineData(" true")]
+    [InlineData("true ")]
+    [InlineData("1")]
+    [InlineData("0")]
+    [InlineData("yes")]
+    [InlineData("no")]
+    [InlineData("on")]
+    [InlineData("off")]
+    [InlineData("tru")]
+    [InlineData("verdadero")]
+    public async Task AnInvalidSettingStopsTheCaptureBeforeAnythingIsSealedAndIsNeverReadAsFalse(string value)
+    {
+        await SeedAndDivergeAsync();
+        using var db = Fixture.NewContext();
+        var configuration = Config((EngineConfigPublisher.RequireExpectedHashesKey, value));
+        var report = await Publisher(db, configuration).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.True(report.Rejected);
+        Assert.False(report.Deferred);
+        Assert.Contains(ExpectedHashesPolicy.InvalidMessage, report.Rejections!);
+        Assert.Equal(0, await db.EngineActivations.CountAsync());
+        Assert.Equal(0, await db.EngineContributionSets.CountAsync());
+        Assert.Equal(0, await db.EngineConfigs.CountAsync());
+        // The dry run says it too, and nothing in the message repeats the value.
+        var dry = await Publisher(Fixture.NewContext(), configuration).CaptureAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.False(dry.Accepted);
+        Assert.Contains(ExpectedHashesPolicy.InvalidMessage, dry.Rejections);
+    }
+
+    [Fact]
+    public async Task AnInvalidSettingIsNotADeferralEitherWhenTheCatalogIsStillEmpty()
+    {
+        using var db = Fixture.NewContext();      // nothing seeded: a new installation
+        var report = await Publisher(db, Config((EngineConfigPublisher.RequireExpectedHashesKey, "yes"))).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.True(report.Rejected);
+        Assert.False(report.Deferred);
+    }
+
+    [Fact]
+    public async Task ACorrectedSettingLetsTheCaptureComplete()
+    {
+        await SeedAndDivergeAsync();
+        using (var first = Fixture.NewContext())
+            Assert.True((await Publisher(first, Config((EngineConfigPublisher.RequireExpectedHashesKey, "1"))).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder())).Rejected);
+        using var second = Fixture.NewContext();
+        var report = await Publisher(second, Config((EngineConfigPublisher.RequireExpectedHashesKey, "false"))).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.False(report.Rejected);
+        Assert.Equal(1, await second.EngineActivations.CountAsync());
     }
 
     [Fact]

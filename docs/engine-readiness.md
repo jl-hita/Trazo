@@ -36,7 +36,7 @@ The sealed legacy contribution set and priority model are compared with the valu
 |---|---|
 | `EngineConfig:ExpectedLegacySetHash` (`EngineConfig__ExpectedLegacySetHash`) | SHA-256 of the canonical legacy contribution set |
 | `EngineConfig:ExpectedLegacyModelHash` (`EngineConfig__ExpectedLegacyModelHash`) | SHA-256 of the canonical legacy priority model |
-| `EngineConfig:RequireExpectedHashes` (`EngineConfig__RequireExpectedHashes`) | `true` makes absent hashes a failure |
+| `EngineConfig:RequireExpectedHashes` (`EngineConfig__RequireExpectedHashes`) | exactly `true` or `false` (any case, no spaces). `true` makes absent hashes a failure. Missing = not required. **Any other value** (empty, `1`, `0`, `yes`, `no`, `on`, `off`, a typo, surrounding spaces) is an error: the capture refuses to seal anything and readiness answers 503 `engine-configuration-expected-hashes-setting-invalid`. It is never read as `false`. |
 
 They are compared against the sealed legacy content whichever configuration is in force (it is immutable), case-insensitively.
 
@@ -67,3 +67,9 @@ The rollback re-checks the **previous** version with the historical smoke (no en
 2. Set `EngineConfig__ExpectedLegacySetHash`, `EngineConfig__ExpectedLegacyModelHash` and `EngineConfig__RequireExpectedHashes=true` in the service environment, before the first start of the new version.
 3. Have `trazo-deploy` re-provisioned from this script, and confirm the installed helper contains `smoke_test strict`.
 4. After the deployment: `GET /health/ready` must be 200 with `expectedHashes: matched`.
+
+## The three names
+
+The environment variables are exactly `EngineConfig__ExpectedLegacySetHash`, `EngineConfig__ExpectedLegacyModelHash` and `EngineConfig__RequireExpectedHashes`
+(not `…ExpectedModelHash`: a wrong name leaves the hash unconfigured without an error; with `RequireExpectedHashes=true` that stops the capture and
+readiness).

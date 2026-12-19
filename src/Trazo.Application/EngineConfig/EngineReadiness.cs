@@ -22,6 +22,8 @@ public enum EngineReadinessReason
     PriorityHashMismatch,
     /// <summary>The environment demands expected hashes (<c>EngineConfig:RequireExpectedHashes</c>) and they are not configured.</summary>
     ExpectedHashesRequired,
+    /// <summary><c>EngineConfig:RequireExpectedHashes</c> holds something that is neither <c>true</c> nor <c>false</c>.</summary>
+    ExpectedHashesSettingInvalid,
     /// <summary>The store could not be read at all.</summary>
     Unavailable
 }
@@ -57,6 +59,7 @@ public sealed record EngineReadinessReport(EngineReadinessReason Reason, EngineR
         EngineReadinessReason.ContributionHashMismatch => "engine-configuration-contribution-hash-mismatch",
         EngineReadinessReason.PriorityHashMismatch => "engine-configuration-priority-hash-mismatch",
         EngineReadinessReason.ExpectedHashesRequired => "engine-configuration-expected-hashes-required",
+        EngineReadinessReason.ExpectedHashesSettingInvalid => "engine-configuration-expected-hashes-setting-invalid",
         _ => "engine-configuration-unavailable"
     };
 }
