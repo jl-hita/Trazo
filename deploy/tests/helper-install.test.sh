@@ -55,7 +55,7 @@ check "fallo de chmod: falla, destino intacto, sin temporales" bash -c "[[ $rc !
 
 # 6. la comprobación posterior no coincide: se restaura la versión anterior
 new_case mismatch; before="$(sha "$dest")"
-( mv() { command mv "$@" && echo CORRUPT > "$dest"; }; atomic_install "$src" "$dest" 0750 "" "$c/backups" bash -n 2>/dev/null ); rc=$?
+( mv() { command mv "$@"; [[ -e "$c/corrupted" ]] || { : > "$c/corrupted"; echo CORRUPT > "$dest"; }; }; atomic_install "$src" "$dest" 0750 "" "$c/backups" bash -n 2>/dev/null ); rc=$?
 check "verificación posterior fallida: devuelve 1 y restaura la versión anterior (mismo hash que antes)" bash -c "[[ $rc != 0 && '$(sha "$dest")' == '$before' ]]"
 
 # 7. muerte (SIGKILL) justo ANTES del rename: el destino sigue siendo el anterior completo
