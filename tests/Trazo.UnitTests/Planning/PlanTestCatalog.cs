@@ -65,7 +65,7 @@ internal static class PlanTestCatalog
         I("rowing-machine", "Cardio", ["Quadriceps"], [], ["rowing-machine"])
     ];
 
-    public static IReadOnlyList<TrainingExerciseCandidate> Candidates() => ExerciseCandidateMapper.Map(Items()).Candidates;
+    public static IReadOnlyList<TrainingExerciseCandidate> Candidates() => ExerciseCandidateMapper.MapCatalogFacts(Items()).Candidates;
 
     public static PlanProfile Profile(
         TrainingGoal goal = TrainingGoal.Hypertrophy, TrainingExperience experience = TrainingExperience.Intermediate,

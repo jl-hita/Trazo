@@ -80,8 +80,8 @@ public sealed class EngineTraceAndShadowTests
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
         var items = RealCatalog.Items();
-        var current = ExerciseCandidateMapper.Map(items, EngineContext.Legacy).Candidates;
-        var alternative = ExerciseCandidateMapper.Map(items).Candidates;
+        var current = ExerciseCandidateMapper.Map(items, EngineContext.CatalogFacts).Candidates;
+        var alternative = ExerciseCandidateMapper.MapCatalogFacts(items).Candidates;
         var report = EngineShadow.Compare(Cases(), current, alternative);
         Assert.Equal(0, report.Changed);
         Assert.Equal(0, report.NotEvaluable);
@@ -105,8 +105,8 @@ public sealed class EngineTraceAndShadowTests
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
         var items = RealCatalog.Items();
-        var current = ExerciseCandidateMapper.Map(items).Candidates;
-        var alternative = ExerciseCandidateMapper.Map(items, new EngineContext(LiveCatalogProvider.Instance, Skewed())).Candidates;
+        var current = ExerciseCandidateMapper.MapCatalogFacts(items).Candidates;
+        var alternative = ExerciseCandidateMapper.Map(items, new EngineContext(CatalogFactsProvider.Instance, Skewed())).Candidates;
         var report = EngineShadow.Compare(Cases(), current, alternative);
 
         Assert.True(report.Changed > 0, "the test model must change something or it proves nothing");
@@ -124,8 +124,8 @@ public sealed class EngineTraceAndShadowTests
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
         var items = RealCatalog.Items();
-        var current = ExerciseCandidateMapper.Map(items).Candidates;
-        var alternative = ExerciseCandidateMapper.Map(items, new EngineContext(LiveCatalogProvider.Instance, Skewed())).Candidates;
+        var current = ExerciseCandidateMapper.MapCatalogFacts(items).Candidates;
+        var alternative = ExerciseCandidateMapper.Map(items, new EngineContext(CatalogFactsProvider.Instance, Skewed())).Candidates;
         var profile = PlanTestCatalog.Profile(TrainingGoal.Hypertrophy, TrainingExperience.Intermediate, 4, ["barbell", "bench", "dumbbell", "cable", "machine"],
             null, null, 12, 75, TrainingProgramSplit.UpperLower);
         var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
@@ -140,7 +140,7 @@ public sealed class EngineTraceAndShadowTests
     public void AGenerationThatFailsIsNeverReportedAsUnchanged()
     {
         var items = RealCatalog.Items();
-        var current = ExerciseCandidateMapper.Map(items).Candidates;
+        var current = ExerciseCandidateMapper.MapCatalogFacts(items).Candidates;
         var none = new List<TrainingExerciseCandidate>();                      // a catalog nothing can be generated from
         var profile = PlanTestCatalog.Profile(TrainingGoal.Hypertrophy, TrainingExperience.Beginner, 3, [], null, null, 12, 75, TrainingProgramSplit.FullBody);
         var report = EngineShadow.Compare([new("empty", profile, 7, new MesocycleSlot(1, 1, "accumulation", 1, 4))], current, none);

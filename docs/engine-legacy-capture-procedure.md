@@ -10,8 +10,8 @@ changed over time). The capture reads the production catalog table, so it has to
 2. **Review.** Compare the rows that differ from the seed and the findings (priorities out of range, unknown lift specificity) with what is expected. They are
    kept as they are: the engine normalises them the same way it always did.
 3. **Pin the hashes.** Set `EngineConfig:ExpectedLegacySetHash` and `EngineConfig:ExpectedLegacyModelHash` to the printed values for the deployment. If the
-   catalog changes between the rehearsal and the first start, the capture is refused (nothing is published, the engine keeps using the live columns, an
-   error is logged) instead of sealing something nobody reviewed.
+   catalog changes between the rehearsal and the first start, the capture is refused (nothing is published and an error is logged; plan generation, statistics and the
+   administration previews then fail with a 500 and an error ticket until the capture is repeated, they do not use the live columns) instead of sealing something nobody reviewed.
 4. **Deploy.** The first start captures before the seeder runs. A second instance starting at the same time waits on the advisory lock and finds it done.
 5. **Verify.** `engine_contribution_sets` (version 1) and `engine_priority_models` (version 0) have `ContentHash` equal to the pinned hashes and a
    `ProvenanceJson`; `engine_activations` has `legacy-1-initial`.

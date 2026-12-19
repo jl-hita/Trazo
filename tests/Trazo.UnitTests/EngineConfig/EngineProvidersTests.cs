@@ -43,9 +43,9 @@ public sealed class EngineProvidersTests : IDisposable
     public void TheLegacyProviderReturnsTheCatalogValueItself()
     {
         var value = new Dictionary<string, decimal> { ["Chest"] = 1m };
-        Assert.Same(value, LiveCatalogProvider.Instance.Contributions("bench", value));
-        Assert.Equal(37, LiveCatalogProvider.Instance.LegacyPriority("bench", 37));
-        Assert.Same(LiveCatalogProvider.Instance, EngineContext.Live.Contributions);
+        Assert.Same(value, CatalogFactsProvider.Instance.Contributions("bench", value));
+        Assert.Equal(37, CatalogFactsProvider.Instance.LegacyPriority("bench", 37));
+        Assert.Same(CatalogFactsProvider.Instance, EngineContext.CatalogFacts.Contributions);
     }
 
     [Fact]
@@ -69,8 +69,8 @@ public sealed class EngineProvidersTests : IDisposable
     {
         var items = RealCatalog.Items();
         var (set, model) = await SealedLegacyAsync();
-        var implicitLegacy = Fingerprint(ExerciseCandidateMapper.Map(items).Candidates);
-        var explicitLegacy = Fingerprint(ExerciseCandidateMapper.Map(items, EngineContext.Legacy).Candidates);
+        var implicitLegacy = Fingerprint(ExerciseCandidateMapper.MapCatalogFacts(items).Candidates);
+        var explicitLegacy = Fingerprint(ExerciseCandidateMapper.Map(items, EngineContext.CatalogFacts).Candidates);
         var sealedLegacy = Fingerprint(ExerciseCandidateMapper.Map(items, new EngineContext(new SealedContributionProvider(set), new SealedPriorityProvider(model))).Candidates);
 
         Assert.Equal(implicitLegacy, explicitLegacy);
@@ -83,7 +83,7 @@ public sealed class EngineProvidersTests : IDisposable
     {
         var items = RealCatalog.Items();
         var (set, model) = await SealedLegacyAsync();
-        var plain = ExerciseCandidateMapper.Map(items).Candidates;
+        var plain = ExerciseCandidateMapper.MapCatalogFacts(items).Candidates;
         var viaSealed = ExerciseCandidateMapper.Map(items, new EngineContext(new SealedContributionProvider(set), new SealedPriorityProvider(model))).Candidates;
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
 
@@ -127,7 +127,7 @@ public sealed class EngineProvidersTests : IDisposable
         await SeedCatalogAsync(db);
         await new EngineConfigPublisher(db, TimeProvider.System, NullLogger<EngineConfigPublisher>.Instance).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
         var service = new EngineConfigService(new EngineConfigStore(db), TimeProvider.System, NullLogger<EngineConfigService>.Instance);
-        var context = await service.CurrentContextAsync();
+        var context = (await service.SnapshotAsync()).Context;
         Assert.IsType<SealedContributionProvider>(context.Contributions);
         Assert.IsType<SealedPriorityProvider>(context.Priorities);
     }
@@ -136,12 +136,13 @@ public sealed class EngineProvidersTests : IDisposable
         new ExerciseCatalogSeeder(db, NullLogger<ExerciseCatalogSeeder>.Instance).SeedAsync(folder: EngineConfigTestSupport.SeedFolder());
 
     [Fact]
-    public async Task IfTheConfigurationCannotBeReadTheEngineGoesOnWithTheLiveColumns()
+    public async Task IfTheConfigurationCannotBeReadTheOperationFailsAndNeverUsesTheLiveColumns()
     {
         using var db = _fixture.NewContext();
         await db.Database.ExecuteSqlRawAsync("DROP TABLE engine_activations");     // as in a database that has not been migrated yet
         var service = new EngineConfigService(new EngineConfigStore(db), TimeProvider.System, NullLogger<EngineConfigService>.Instance);
-        Assert.Same(EngineContext.Live, await service.CurrentContextAsync());
+        var failure = await Assert.ThrowsAsync<EngineConfigurationUnavailableException>(() => service.SnapshotAsync());
+        Assert.Equal(EngineConfigFailure.Technical, failure.Failure);
     }
 
     [Fact]
@@ -178,7 +179,7 @@ public sealed class EngineProvidersTests : IDisposable
 
         using var check = _fixture.NewContext();
         var service = new EngineConfigService(new EngineConfigStore(check), new FakeClock(DateTimeOffset.UtcNow.AddMinutes(5)), NullLogger<EngineConfigService>.Instance);
-        var context = await service.CurrentContextAsync();
+        var context = (await service.SnapshotAsync()).Context;
         var row = await check.ExerciseCatalog.AsNoTracking().SingleAsync(e => e.Id == exercise);
         Assert.Equal(1m, row.MuscleContributions["Chest"]);                                          // the catalog says what the seed says...
         Assert.Equal(0.5m, context.Contributions.Contributions(exercise, row.MuscleContributions)["Chest"]);   // ...and the engine in force says what was activated

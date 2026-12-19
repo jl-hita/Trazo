@@ -58,7 +58,7 @@ public abstract class LegacyCaptureBase : IDisposable
     {
         using var db = Fixture.NewContext();
         var service = new EngineConfigService(new EngineConfigStore(db, new EngineConfigCache()), TimeProvider.System, NullLogger<EngineConfigService>.Instance);
-        return await service.CurrentContextAsync();
+        return (await service.SnapshotAsync()).Context;
     }
 }
 
@@ -141,7 +141,7 @@ public sealed class LegacyCaptureTests : LegacyCaptureBase
         using (var db = Fixture.NewContext())
             await db.Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"SelectionPriority\" = 150 WHERE exercise_id = 'hack-squat'; UPDATE exercise_catalog SET \"LiftSpecificity\" = 'Bogus' WHERE exercise_id = 'front-squat'");
         var rows = await RowsAsync();
-        var live = ExerciseCandidateMapper.Map(rows).Candidates.ToDictionary(c => c.ExerciseId);
+        var live = ExerciseCandidateMapper.MapCatalogFacts(rows).Candidates.ToDictionary(c => c.ExerciseId);
         using (var db = Fixture.NewContext())
             await Publisher(db).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
 
@@ -259,7 +259,7 @@ public sealed class LegacyCaptureTests : LegacyCaptureBase
         var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
         Assert.Equal(Render(MesocycleGenerator.Generate(profile, 7, slot, before)), Render(MesocycleGenerator.Generate(profile, 7, slot, after)));
         // The live columns, read the old way, would now give another candidate set: the difference the sealing removes.
-        Assert.NotEqual(CatalogFingerprint.Canonicalize(before), CatalogFingerprint.Canonicalize(ExerciseCandidateMapper.Map(await RowsAsync()).Candidates));
+        Assert.NotEqual(CatalogFingerprint.Canonicalize(before), CatalogFingerprint.Canonicalize(ExerciseCandidateMapper.MapCatalogFacts(await RowsAsync()).Candidates));
     }
 
     [Fact]
@@ -335,16 +335,8 @@ public sealed class LegacyCaptureTests : LegacyCaptureBase
         Assert.Contains("context.Priorities.LiftSpecificity(item.Id, item.LiftSpecificity)", mapper);
         Assert.Contains("!context.Covers(item.Id)", mapper);
         // Nothing in the service reads the live LiftSpecificity or the live priority of the catalog on its own.
-        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(service, @"EngineContext\.Live").Count);       // the one fallback
-
-        // The callers that ask for candidates without a configuration (the live columns): the administration previews and one repair.
-        // They do not shape plans. Listing them here is what keeps a new one from appearing unnoticed; the follow-up is R4.
-        var withoutContext = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
-            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.Contains($"{Path.DirectorySeparatorChar}Migrations{Path.DirectorySeparatorChar}"))
-            .SelectMany(f => System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), @"ExerciseCandidateMapper\.Map\((?<args>[^;]*)\);")
-                .Where(m => !m.Groups["args"].Value.Contains("Context") && !m.Groups["args"].Value.Contains("context"))
-                .Select(_ => Path.GetFileName(f))).Order().ToList();
-        Assert.Equal(["AdminOverviewService.cs", "AdminPlanningEndpoints.cs", "AdminPlanningEndpoints.cs", "ShoulderPressRepair.cs"], withoutContext);
+        Assert.DoesNotContain("EngineContext.Live", service);                        // no fallback to the live columns any more (F4)
+        Assert.DoesNotContain("EngineContext.Legacy", service);
     }
 
     [Fact]
@@ -367,7 +359,7 @@ public sealed class LegacyCaptureTests : LegacyCaptureBase
     {
         await SeedAndDivergeAsync();                                              // includes a priority off the seed's and a row the seed lacks
         var rows = await RowsAsync();
-        var baseline = ExerciseCandidateMapper.Map(rows).Candidates;               // the engine as it was: live columns
+        var baseline = ExerciseCandidateMapper.MapCatalogFacts(rows).Candidates;               // the engine as it was: live columns
         using (var db = Fixture.NewContext())
             await Publisher(db).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
         var sealedResult = ExerciseCandidateMapper.Map(rows, await SealedContextAsync());

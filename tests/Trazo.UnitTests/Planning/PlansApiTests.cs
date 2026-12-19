@@ -103,6 +103,10 @@ public abstract class PlansApiBase : IDisposable
 
     protected bool OnPostgres => _postgresDatabase is not null;
 
+    /// <summary>What the application does at startup once the catalog is there: the engine configuration is captured, sealed and activated. Plans need it.</summary>
+    private static void PublishEngineConfiguration(TrazoDbContext db) =>
+        Trazo.UnitTests.EngineConfig.EngineConfigTestSupport.PublishLegacy(db);
+
     /// <param name="postgres">A PostgreSQL connection string: the host then runs on a fresh database with the real migrations instead of SQLite.</param>
     protected PlansApiBase(bool enforced, string? postgres = null, TimeProvider? clock = null)
     {
@@ -116,6 +120,7 @@ public abstract class PlansApiBase : IDisposable
                 db.SaveChanges();
             }
             PlanTestSchema.Create(_fixture);
+            using (var db = _fixture.NewContext()) PublishEngineConfiguration(db);
         }
         else
         {
@@ -134,6 +139,7 @@ public abstract class PlansApiBase : IDisposable
             db.Database.Migrate();
             db.ExerciseCatalog.AddRange(PlanTestCatalog.Items());
             db.SaveChanges();
+            PublishEngineConfiguration(db);
         }
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {

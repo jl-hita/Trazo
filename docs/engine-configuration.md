@@ -48,7 +48,7 @@ Configuration 1 is what the engine **was consuming** the first time this version
 * **Values are raw.** The engine's normalisation (priority clamped to 0–100, lift specificity parsed, stimulus parsing) stays where it was, in the
   mapper, so the same input gives the same output. What the engine would normalise is recorded as a *finding* in the provenance, not corrected.
 * **Rejected, not repaired.** An empty catalog, a repeated or empty id, a negative or missing coefficient, or a coefficient that the canonical form
-  (4 decimals) cannot represent exactly rejects the capture: nothing is published, an error is logged and the engine goes on with the live columns.
+  (4 decimals) cannot represent exactly rejects the capture: nothing is published and an error is logged. Until it is resolved, operations that need the configuration fail (`Missing`, see "One snapshot, and no silent fallback"): the engine does not go on with the live columns.
 * **Canonical and hashed.** Set and model are written in the canonical form of `EngineCanonical` and hashed with SHA-256; the same values give the same
   hash whatever the order or the spelling of the numbers.
 * **Provenance** (`ProvenanceJson`, outside the hash): source `catalog-table`, capture time, engine version, rows, hashes, SHA-256 of the seed file,
@@ -115,17 +115,43 @@ cannot change it. An exercise that sealed content does not contain is *unknown*,
 A test compares the candidates and a grid of generated plans (goal × experience × split × equipment × seed) between the live columns and the sealed legacy
 content: they are identical.
 
-`EngineConfigService.CurrentContextAsync` resolves the configuration once per request. If it cannot be read or has not been sealed yet, the engine goes on
-with the live columns (`EngineContext.Live`) and it is logged.
+## One snapshot, and no silent fallback
 
-### Where the live columns are still read
+`EngineConfigService.SnapshotAsync` resolves the configuration **once** and returns an `EngineSnapshot`: the context (sealed providers) the calculation
+applies and the stamp (`engineConfig` of the trace, `EngineConfigId` of the block) are built from the same manifest and the same stored content, so they
+cannot name different configurations. `TrainingPlanService` keeps one snapshot per request (it is scoped), which is the unit of an operation: generating a
+block, reading statistics or the rolling load. An activation that happens while a request runs affects the next request.
 
-A test pins these, so a new one cannot appear unnoticed (they are follow-ups, not part of the legacy configuration):
+What it answers, and what it never answers:
 
-* the fallback above (nothing sealed can be read);
-* `ExerciseCandidateMapper.Map` called without a context by the administration planning previews, the admin overview and the shoulder-press repair;
-* the other catalog fields (effective secondary muscles, load mode…), covered only by the catalog fingerprint, not by a configuration;
-* the context and the trace stamp of a request are resolved separately.
+| Situation | Result |
+|---|---|
+| Sealed configuration in force (activation log) | snapshot, source `Activation` |
+| Empty log, legacy content sealed | snapshot of the legacy configuration, source `LegacyFallback` (the documented policy for a log without lines; logged as a warning) |
+| Log in force points at a configuration that does not exist, no manifest, sealed content not published | `EngineConfigurationUnavailableException` (`Missing`) |
+| Stored content or manifest that does not match its hash | `Corrupt` |
+| Schema version or minimum engine version this build does not support | `Incompatible` (checked before the hash: another schema cannot be hashed with these rules) |
+| Database or deserialization failure | `Technical` |
+
+Every failure is logged at error level with its kind and then thrown. It is not an "expected" condition: it reaches the error handler (a ticket and a 500
+with a trace id), so it is diagnosed. Nothing is substituted: not the catalog columns, not the legacy configuration, not an older line of the log. A
+block is never written with a trace that hides the failure. Sealed content, once verified, is cached by the process (it is immutable and the tables are
+append-only); the log and the manifest are read at every request.
+
+History is unchanged: `ForRecordAsync` still resolves a record by its stored id, else by its date, else not at all (`NotReconstructible`), and never
+substitutes another configuration.
+
+### Consumers without an explicit configuration
+
+`ExerciseCandidateMapper.Map` requires a context; there is no default. Two named modes exist for consumers with no snapshot of their own:
+
+* **The snapshot in force**, for everything that describes what the engine does: plans, statistics, rolling load, priority-lift delivery, the
+  administration plan preview and the catalog readiness (they fail like a plan would if the configuration cannot be applied).
+* **`EngineContext.CatalogFacts`** (`ExerciseCandidateMapper.MapCatalogFacts`), the catalog rows as they are, only for consumers that read *facts about an
+  exercise* and never a coefficient, a priority or a specificity. Allowed: `ShoulderPressRepair` (demanding and one-sided lifts for closing stored sessions,
+  independent of the configuration; a test shows the facts do not change when priorities, coefficients and specificities do) and the administration
+  overview **only while the configuration cannot be applied** (the page still renders, the counts then describe metadata, and a critical alert
+  `engine-configuration` says what failed). A test pins this list.
 
 Tests pin who may read `MuscleContributions` and `SelectionPriority` in `src`; each list can only shrink, so a new reader has to use the provider.
 `selectionPriority` stays what the API, the administration panel and Android know: a cache with the legacy meaning and values.

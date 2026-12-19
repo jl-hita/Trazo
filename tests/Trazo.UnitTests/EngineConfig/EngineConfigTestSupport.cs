@@ -6,6 +6,11 @@ namespace Trazo.UnitTests.EngineConfig;
 internal static class EngineConfigTestSupport
 {
     /// <summary>SQLite stand-ins for the five PostgreSQL tables (the real ones are created by the migration).</summary>
+    /// <summary>What the application does at startup once the catalog is there: the engine configuration is captured, sealed and activated.</summary>
+    public static void PublishLegacy(TrazoDbContext db) =>
+        new Trazo.Infrastructure.EngineConfig.EngineConfigPublisher(db, TimeProvider.System,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<Trazo.Infrastructure.EngineConfig.EngineConfigPublisher>.Instance).PublishLegacyAsync().GetAwaiter().GetResult();
+
     public static void CreateTables(TrazoDbContext db) => db.Database.ExecuteSqlRaw("""
         CREATE TABLE engine_contribution_sets ("Version" INTEGER PRIMARY KEY, "ContentJson" TEXT NOT NULL, "ContentHash" TEXT NOT NULL, "ParentVersion" INTEGER NULL, "Basis" TEXT NOT NULL, "PublishedAt" TEXT NOT NULL, "Note" TEXT NOT NULL, "ProvenanceJson" TEXT NULL);
         CREATE TABLE engine_priority_models ("Version" INTEGER PRIMARY KEY, "ContentJson" TEXT NOT NULL, "ContentHash" TEXT NOT NULL, "ParentVersion" INTEGER NULL, "Basis" TEXT NOT NULL, "PublishedAt" TEXT NOT NULL, "Note" TEXT NOT NULL, "ProvenanceJson" TEXT NULL);

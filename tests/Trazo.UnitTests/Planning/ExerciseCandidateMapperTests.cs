@@ -23,7 +23,7 @@ public sealed class ExerciseCandidateMapperTests
     [Fact]
     public void MapsTheCatalogVocabularyOntoTheEngineCandidate()
     {
-        var result = ExerciseCandidateMapper.Map([Item(goals: ["Hypertrophy", "Strength"])]);
+        var result = ExerciseCandidateMapper.MapCatalogFacts([Item(goals: ["Hypertrophy", "Strength"])]);
 
         var candidate = Assert.Single(result.Candidates);
         Assert.Empty(result.Skipped);
@@ -42,7 +42,7 @@ public sealed class ExerciseCandidateMapperTests
     [Fact]
     public void SkipsExercisesTheEngineCannotUse_AndSaysWhy()
     {
-        var result = ExerciseCandidateMapper.Map([
+        var result = ExerciseCandidateMapper.MapCatalogFacts([
             Item("hidden", active: false),
             Item("rowing", pattern: "Cardio"),
             Item("odd-level", experience: "Elite"),
@@ -58,7 +58,7 @@ public sealed class ExerciseCandidateMapperTests
     [Fact]
     public void RejectsGenericMachineInsteadOfTreatingItAsUniversalEquipment()
     {
-        var result = ExerciseCandidateMapper.Map([
+        var result = ExerciseCandidateMapper.MapCatalogFacts([
             Item("generic-machine", equipment: ["machine"]),
             Item("specific-machine", equipment: ["leg-press-machine"])
         ]);
@@ -70,7 +70,7 @@ public sealed class ExerciseCandidateMapperTests
     [Fact]
     public void DropsUnknownValuesInsteadOfGuessing()
     {
-        var candidate = Assert.Single(ExerciseCandidateMapper.Map([Item(
+        var candidate = Assert.Single(ExerciseCandidateMapper.MapCatalogFacts([Item(
             goals: ["Strength", "Endurance"], primary: ["Chest", "Wings"], secondary: ["Chest", "Triceps", "Gills"])]).Candidates);
 
         Assert.Equal([TrainingGoal.Strength], candidate.SuitableGoals);
@@ -81,7 +81,7 @@ public sealed class ExerciseCandidateMapperTests
     [Fact]
     public void IgnoresNumericStringsThatWouldParseAsEnumValues()
     {
-        var result = ExerciseCandidateMapper.Map([Item(pattern: "1"), Item("goal-number", goals: ["2"])]);
+        var result = ExerciseCandidateMapper.MapCatalogFacts([Item(pattern: "1"), Item("goal-number", goals: ["2"])]);
 
         Assert.Empty(result.Candidates);
         Assert.Equal(2, result.Skipped.Count);

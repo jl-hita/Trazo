@@ -51,7 +51,7 @@ public sealed class ExerciseMetadataDrivenTests
         item.EffectiveSecondaryMuscles = effective;
         item.LimitationAreas = areas ?? [];
         item.Emphasis = emphasis ?? [];
-        return ExerciseCandidateMapper.Map([item]).Candidates.Single();
+        return ExerciseCandidateMapper.MapCatalogFacts([item]).Candidates.Single();
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public sealed class ExerciseMetadataDrivenTests
     {
         var item = ExerciseCandidateMapperTests.Item("unreviewed-movement");
         item.MetadataReviewed = false;
-        var candidate = ExerciseCandidateMapper.Map([item]).Candidates.Single();
+        var candidate = ExerciseCandidateMapper.MapCatalogFacts([item]).Candidates.Single();
 
         Assert.False(candidate.IsReviewed);
         Assert.Equal(["unreviewed-movement"], LimitationRules.ExcludedExerciseIds(["Wrist"], [candidate]));
