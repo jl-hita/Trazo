@@ -102,7 +102,7 @@ public interface ITrainingPlanService
 /// training history without pre-generating the whole macrocycle. A period is a calendar week in calendar mode and a group
 /// of consecutive sessions in sequence mode. Every method is scoped to the supplied user and their active plan.
 /// </summary>
-public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILoadAvailabilitySource loadSource, ILogger<TrainingPlanService>? logger = null, Trazo.Infrastructure.EngineConfig.EngineConfigService? engineConfig = null) : ITrainingPlanService
+public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILoadAvailabilitySource loadSource, Trazo.Infrastructure.EngineConfig.EngineConfigService engineConfig, ILogger<TrainingPlanService>? logger = null) : ITrainingPlanService
 {
     public const string LockedMessage = "Este plan se generó automáticamente: para usarlo necesitas Premium.";
     /// <summary>
@@ -3714,19 +3714,20 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return result;
     }
 
-    private Task<Trazo.Application.EngineConfig.EngineContext>? engineContext;
+    private Task<Trazo.Application.EngineConfig.EngineSnapshot>? engineSnapshot;
 
-    /// <summary>The engine configuration in force, resolved once per request. Without the service (a test that builds this class by hand) it is the legacy one.</summary>
-    private Task<Trazo.Application.EngineConfig.EngineContext> CurrentEngineContextAsync(CancellationToken ct) =>
-        engineContext ??= engineConfig is null
-            ? Task.FromResult(Trazo.Application.EngineConfig.EngineContext.Live)
-            : engineConfig.CurrentContextAsync(ct: ct);
+    /// <summary>
+    /// The engine configuration in force, resolved once per request: the calculation and the trace of the block both read it from this one
+    /// snapshot. If it cannot be resolved the operation fails (<see cref="Trazo.Application.EngineConfig.EngineConfigurationUnavailableException"/>).
+    /// </summary>
+    private Task<Trazo.Application.EngineConfig.EngineSnapshot> CurrentEngineSnapshotAsync(CancellationToken ct) =>
+        engineSnapshot ??= engineConfig.SnapshotAsync(ct: ct);
 
-    private Task<Trazo.Application.EngineConfig.EngineConfigStamp?>? engineStamp;
+    private async Task<Trazo.Application.EngineConfig.EngineContext> CurrentEngineContextAsync(CancellationToken ct) =>
+        (await CurrentEngineSnapshotAsync(ct)).Context;
 
-    /// <summary>The engine configuration to write into the trace of a block, resolved once per request; none without the service.</summary>
-    private Task<Trazo.Application.EngineConfig.EngineConfigStamp?> CurrentEngineStampAsync(CancellationToken ct) =>
-        engineStamp ??= engineConfig is null ? Task.FromResult<Trazo.Application.EngineConfig.EngineConfigStamp?>(null) : engineConfig.CurrentStampAsync(ct: ct);
+    private async Task<Trazo.Application.EngineConfig.EngineConfigStamp> CurrentEngineStampAsync(CancellationToken ct) =>
+        (await CurrentEngineSnapshotAsync(ct)).Stamp;
 
     private async Task<CandidateMappingResult> LoadCandidatesAsync(CancellationToken ct) =>
         ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct), await CurrentEngineContextAsync(ct));

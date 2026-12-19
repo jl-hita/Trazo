@@ -27,7 +27,7 @@ internal static class RealCatalog
 
     private static IReadOnlyCollection<TrainingExerciseCandidate>? cached;
 
-    public static IReadOnlyCollection<TrainingExerciseCandidate> Candidates() => cached ??= ExerciseCandidateMapper.Map(Items()).Candidates;
+    public static IReadOnlyCollection<TrainingExerciseCandidate> Candidates() => cached ??= ExerciseCandidateMapper.MapCatalogFacts(Items()).Candidates;
 
     /// <summary>The active exercises of the production seed as catalog rows.</summary>
     public static IReadOnlyList<ExerciseCatalogItem> Items()

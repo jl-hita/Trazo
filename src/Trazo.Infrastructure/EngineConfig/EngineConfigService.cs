@@ -32,57 +32,78 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
     }
 
     /// <summary>
-    /// The providers of the configuration in force now, from its sealed content. If it cannot be read (it has not been sealed yet, or the
-    /// store fails) the engine goes on with the live catalog columns, as it did before the configuration existed, and the error is logged.
+    /// The configuration in force now, resolved ONCE: its context (the sealed providers) and its stamp (what the trace records) are built from the same
+    /// manifest and the same stored content. Whatever cannot be resolved or applied is an <see cref="EngineConfigurationUnavailableException"/> that says
+    /// which of four things failed; no other configuration, and not the catalog columns, is ever put in its place.
     /// </summary>
-    public async Task<EngineContext> CurrentContextAsync(string scope = EngineConfigResolver.Global, CancellationToken ct = default)
+    public async Task<EngineSnapshot> SnapshotAsync(string scope = EngineConfigResolver.Global, CancellationToken ct = default)
     {
-        try
+        try { return await ResolveSnapshotAsync(scope, ct); }
+        catch (OperationCanceledException) { throw; }
+        catch (EngineConfigurationUnavailableException failure)
         {
-            var context = await TryContextAsync(await CurrentAsync(scope, ct), ct);
-            if (context is not null) return context;
-            // Nothing sealed yet (before the first capture, for instance a new installation that has not been seeded): the live catalog columns
-            // are what the engine used before the configuration existed. Logged each time (docs/engine-configuration.md, "Where the live columns are still read").
-            logger.LogWarning("The engine configuration in force has not been sealed yet; the live catalog columns are used.");
-            return EngineContext.Live;
+            logger.LogError(failure, "The engine configuration in force cannot be applied: {Failure}.", failure.Failure);
+            throw;
         }
-        catch (Exception exception) when (exception is not OperationCanceledException)
+        catch (InvalidDataException exception)
         {
-            logger.LogError(exception, "The engine configuration in force could not be read; the live catalog columns are used.");
-            return EngineContext.Live;
+            var failure = new EngineConfigurationUnavailableException(EngineConfigFailure.Corrupt, exception.Message, null, exception);
+            logger.LogError(failure, "The engine configuration in force cannot be applied: {Failure}.", failure.Failure);
+            throw failure;
+        }
+        catch (Exception exception)
+        {
+            var failure = new EngineConfigurationUnavailableException(EngineConfigFailure.Technical, exception.Message, null, exception);
+            logger.LogError(failure, "The engine configuration in force cannot be applied: {Failure}.", failure.Failure);
+            throw failure;
         }
     }
 
-    /// <summary>The configuration in force, as the trace of a block records it; null when it cannot be resolved (the block is then traced without it).</summary>
-    public async Task<EngineConfigStamp?> CurrentStampAsync(string scope = EngineConfigResolver.Global, CancellationToken ct = default)
+    private async Task<EngineSnapshot> ResolveSnapshotAsync(string scope, CancellationToken ct)
     {
-        try
-        {
-            var current = await CurrentAsync(scope, ct);
-            return current.Manifest is { } m && current.Resolution.ConfigId is not null
-                ? new EngineConfigStamp(m.ConfigId, m.ContributionSet, m.PriorityModel, m.SelectionRule, m.Hash(), current.Resolution.Source.ToString())
-                : null;
-        }
-        catch (Exception exception) when (exception is not OperationCanceledException)
-        {
-            logger.LogError(exception, "The engine configuration could not be resolved for the trace of a block.");
-            return null;
-        }
-    }
+        var log = await store.LoadLogAsync(ct);
+        var known = await store.ConfigIdsAsync(ct);
+        var now = clock.GetUtcNow();
 
-    /// <summary>
-    /// The providers of a configuration, from its sealed content only: the catalog columns are not read for an exercise the configuration knows.
-    /// Throws when the sealed content is not there (for instance before the first capture); callers decide what to do then.
-    /// </summary>
-    public async Task<EngineContext> ContextAsync(ResolvedEngineConfig config, CancellationToken ct = default) =>
-        await TryContextAsync(config, ct) ?? throw new InvalidOperationException("The engine configuration has not been sealed yet.");
+        // The line in force, even if its configuration does not exist: filtering such a line out (as a record's history does) would silently
+        // answer with an older configuration, or the legacy one, for something that is broken.
+        var line = EngineConfigResolver.At(log, scope, now);
+        if (line.Source == ConfigSource.Activation && line.ConfigId is { } active && !known.Contains(active))
+            throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, "the activation log points at a configuration that does not exist.", active);
+        var resolution = EngineConfigResolver.At(log, scope, now, known);
+        if (resolution.Source == ConfigSource.LegacyFallback)
+            logger.LogWarning("The engine configuration log has no usable line: the legacy configuration {ConfigId} is used.", resolution.ConfigId);
 
-    private async Task<EngineContext?> TryContextAsync(ResolvedEngineConfig config, CancellationToken ct)
-    {
-        var manifest = config.Manifest ?? throw new InvalidOperationException("There is no engine configuration to apply: it cannot be reconstructed.");
-        var set = await store.GetContributionSetAsync(manifest.ContributionSet, ct);
-        var model = await store.GetPriorityModelAsync(manifest.PriorityModel, ct);
-        return set is null || model is null ? null : new EngineContext(new SealedContributionProvider(set), new SealedPriorityProvider(model));
+        var id = resolution.ConfigId ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, "no configuration could be resolved.");
+        var row = await store.GetConfigAsync(id, ct);
+        EngineConfigManifest manifest;
+        if (row is null)
+        {
+            // Only the legacy configuration before anything was published has no row; its sealed content is checked below.
+            if (id != EngineConfigManifest.LegacyConfigId)
+                throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, "the configuration has no manifest.", id);
+            manifest = EngineConfigManifest.Legacy(TrainingProgramGenerator.EngineVersion);
+        }
+        else
+        {
+            manifest = new EngineConfigManifest(row.ConfigId, row.SchemaVersion, row.ContributionSet, row.PriorityModel, row.SelectionRule, row.EngineMin, row.ParentConfigId, row.ChangeKind);
+            if (row.SchemaVersion != EngineConfigManifest.CurrentSchemaVersion)
+                throw new EngineConfigurationUnavailableException(EngineConfigFailure.Incompatible, $"schema version {row.SchemaVersion} is not supported (this build reads {EngineConfigManifest.CurrentSchemaVersion}).", id);
+            if (Version.TryParse(row.EngineMin, out var minimum) && Version.TryParse(TrainingProgramGenerator.EngineVersion, out var engine) && minimum > engine)
+                throw new EngineConfigurationUnavailableException(EngineConfigFailure.Incompatible, $"it needs engine {row.EngineMin} and this is {TrainingProgramGenerator.EngineVersion}.", id);
+            // After the compatibility checks: a manifest of another schema cannot be hashed with this build's rules, so its hash says nothing.
+            if (!string.Equals(row.ConfigHash, manifest.Hash(), StringComparison.Ordinal))
+                throw new EngineConfigurationUnavailableException(EngineConfigFailure.Corrupt, "the manifest does not match its hash.", id);
+        }
+
+        var set = await store.GetContributionSetAsync(manifest.ContributionSet, ct)
+            ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, $"contribution set {manifest.ContributionSet} has not been sealed.", id);
+        var model = await store.GetPriorityModelAsync(manifest.PriorityModel, ct)
+            ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, $"priority model {manifest.PriorityModel} has not been sealed.", id);
+        return new EngineSnapshot(
+            new EngineContext(new SealedContributionProvider(set), new SealedPriorityProvider(model)),
+            new EngineConfigStamp(manifest.ConfigId, manifest.ContributionSet, manifest.PriorityModel, manifest.SelectionRule, manifest.Hash(), resolution.Source.ToString()),
+            resolution);
     }
 
     /// <summary>

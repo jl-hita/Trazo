@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Trazo.Application.Planning;
+using Trazo.Infrastructure.EngineConfig;
 using Trazo.Infrastructure.Persistence;
 using Trazo.Training;
 
@@ -22,7 +23,7 @@ public static class AdminPlanningEndpoints
     }
 
     private static async Task<IResult> PreviewAsync(
-        PlanPreviewRequest request, TrazoDbContext db, CancellationToken cancellationToken)
+        PlanPreviewRequest request, TrazoDbContext db, EngineConfigService engineConfig, CancellationToken cancellationToken)
     {
         var errors = new List<string>();
         if (!Enum.TryParse<TrainingGoal>(request.Goal, true, out var goal) || !Enum.IsDefined(goal)) errors.Add("El objetivo no es válido.");
@@ -39,7 +40,9 @@ public static class AdminPlanningEndpoints
         if (errors.Count > 0) return Results.BadRequest(new { errors });
 
         var items = await db.ExerciseCatalog.AsNoTracking().ToListAsync(cancellationToken);
-        var mapping = ExerciseCandidateMapper.Map(items);
+        // The configuration in force, as a real plan would use it; if it cannot be applied the preview fails instead of showing another engine.
+        var snapshot = await engineConfig.SnapshotAsync(ct: cancellationToken);
+        var mapping = ExerciseCandidateMapper.Map(items, snapshot.Context);
         var start = request.StartDate ?? DateOnly.FromDateTime(DateTime.UtcNow.Date);
         var weeks = request.DurationWeeks ?? 4;
 
@@ -63,9 +66,10 @@ public static class AdminPlanningEndpoints
     }
 
     /// <summary>How many catalog exercises the engine can use, by pattern, level and goal.</summary>
-    private static async Task<IResult> ReadinessAsync(TrazoDbContext db, CancellationToken cancellationToken)
+    private static async Task<IResult> ReadinessAsync(TrazoDbContext db, EngineConfigService engineConfig, CancellationToken cancellationToken)
     {
-        var mapping = ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(cancellationToken));
+        var snapshot = await engineConfig.SnapshotAsync(ct: cancellationToken);
+        var mapping = ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(cancellationToken), snapshot.Context);
         return Results.Ok(new CatalogReadiness(
             mapping.Candidates.Count,
             mapping.Skipped,

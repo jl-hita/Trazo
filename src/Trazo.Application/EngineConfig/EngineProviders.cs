@@ -30,12 +30,13 @@ public sealed class UnknownExerciseInConfigurationException(string exerciseId, s
     : InvalidOperationException($"The engine configuration in force has no {what} for '{exerciseId}'; it is unknown, not zero.");
 
 /// <summary>
-/// The catalog columns as they are, returned untouched. It is NOT a configuration: it is what the engine did before the configuration
-/// existed, and it is used only where no sealed configuration can be read (see docs/engine-configuration.md, "Where the live columns are still read").
+/// The catalog columns as they are, returned untouched. It is NOT a configuration. It exists for the consumers that read **facts about an
+/// exercise** (its pattern, its equipment, whether it is done one side at a time) and never a coefficient, a priority or a specificity;
+/// see <see cref="EngineContext.CatalogFacts"/>. Nothing that selects, ranks or counts may use it.
 /// </summary>
-public sealed class LiveCatalogProvider : IMuscleContributionProvider, IExercisePriorityProvider
+public sealed class CatalogFactsProvider : IMuscleContributionProvider, IExercisePriorityProvider
 {
-    public static LiveCatalogProvider Instance { get; } = new();
+    public static CatalogFactsProvider Instance { get; } = new();
     public bool Covers(string exerciseId) => true;
     public IReadOnlyDictionary<string, decimal> Contributions(string exerciseId, IReadOnlyDictionary<string, decimal> catalogValue) => catalogValue;
     public int LegacyPriority(string exerciseId, int catalogValue) => catalogValue;
@@ -68,11 +69,13 @@ public sealed class SealedPriorityProvider(PriorityModelContent model) : IExerci
 /// <summary>What a calculation needs to apply one engine configuration: its two providers.</summary>
 public sealed record EngineContext(IMuscleContributionProvider Contributions, IExercisePriorityProvider Priorities)
 {
-    /// <summary>The live catalog columns: only for callers that have no configuration to ask and for the fallback when none can be read.</summary>
-    public static EngineContext Live { get; } = new(LiveCatalogProvider.Instance, LiveCatalogProvider.Instance);
-
-    /// <summary>Kept for the callers written before the capture existed; the same as <see cref="Live"/>.</summary>
-    public static EngineContext Legacy => Live;
+    /// <summary>
+    /// The one mode that works without a configuration, by name: the catalog rows as they are, every active exercise covered. For consumers
+    /// that only read facts about an exercise (the closure of a stored session: demanding and one-sided lifts). Its candidates carry catalog
+    /// priorities and coefficients that must never be used to select, rank or count (a test pins that the facts do not depend on them).
+    /// It is never the answer to a configuration that could not be read: that is an <see cref="EngineConfigurationUnavailableException"/>.
+    /// </summary>
+    public static EngineContext CatalogFacts { get; } = new(CatalogFactsProvider.Instance, CatalogFactsProvider.Instance);
 
     /// <summary>An exercise the configuration does not know is not a candidate.</summary>
     public bool Covers(string exerciseId) => Contributions.Covers(exerciseId) && Priorities.Covers(exerciseId);

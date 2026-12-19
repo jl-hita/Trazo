@@ -18,11 +18,14 @@ public sealed record CandidateMappingResult(
 /// </summary>
 public static class ExerciseCandidateMapper
 {
-    /// <param name="context">The engine configuration to apply; none means the live catalog columns (see <see cref="EngineContext.Live"/>).</param>
-    public static CandidateMappingResult Map(IEnumerable<ExerciseCatalogItem> catalog, EngineContext? context = null)
+    /// <summary>
+    /// Maps the catalog with the context of the snapshot in force. The context is required: there is no default configuration. A consumer that
+    /// only needs facts about the exercises uses <see cref="MapCatalogFacts"/>.
+    /// </summary>
+    public static CandidateMappingResult Map(IEnumerable<ExerciseCatalogItem> catalog, EngineContext context)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        context ??= EngineContext.Live;
+        ArgumentNullException.ThrowIfNull(context);
         var candidates = new List<TrainingExerciseCandidate>();
         var skipped = new List<SkippedExercise>();
 
@@ -70,6 +73,12 @@ public static class ExerciseCandidateMapper
         }
         return new CandidateMappingResult(candidates, skipped);
     }
+
+    /// <summary>
+    /// For consumers that read facts about an exercise and never a coefficient, a priority or a specificity (<see cref="EngineContext.CatalogFacts"/>);
+    /// also for the metadata checks of the tests. Not for selecting, ranking or counting.
+    /// </summary>
+    public static CandidateMappingResult MapCatalogFacts(IEnumerable<ExerciseCatalogItem> catalog) => Map(catalog, EngineContext.CatalogFacts);
 
     /// <summary>A range only when both ends are stored and make sense; anything else counts as not stated.</summary>
     private static TrainingRepetitionRange? Range(int? min, int? max) =>
