@@ -14,7 +14,7 @@ namespace Trazo.Infrastructure.EngineConfig;
 /// </summary>
 public sealed class EngineReadinessService(EngineConfigService config, EngineConfigStore store, IConfiguration configuration, ILogger<EngineReadinessService> logger)
 {
-    public const string RequireExpectedHashesKey = "EngineConfig:RequireExpectedHashes";
+    public const string RequireExpectedHashesKey = EngineConfigPublisher.RequireExpectedHashesKey;
 
     public async Task<EngineReadinessReport> CheckAsync(CancellationToken ct = default)
     {

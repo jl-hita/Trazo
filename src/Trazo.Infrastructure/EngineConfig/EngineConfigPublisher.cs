@@ -36,6 +36,8 @@ public sealed class EngineConfigPublisher(TrazoDbContext db, TimeProvider clock,
     public const string BootstrapActivationId = "legacy-1-initial";
     public const string ExpectedSetHashKey = "EngineConfig:ExpectedLegacySetHash";
     public const string ExpectedModelHashKey = "EngineConfig:ExpectedLegacyModelHash";
+    /// <summary>When "true", the capture refuses to seal anything unless both expected hashes are set (what readiness also demands): sealing is irreversible.</summary>
+    public const string RequireExpectedHashesKey = "EngineConfig:RequireExpectedHashes";
 
     /// <summary>The content the seed gives for the legacy configuration. Used to describe how the catalog differs from the seed, never to publish.</summary>
     public static (ContributionSetContent Set, PriorityModelContent Model, SelectionRuleContent Rule) LegacyContent(IEnumerable<ExerciseSeedEntry> entries)
@@ -185,6 +187,9 @@ public sealed class EngineConfigPublisher(TrazoDbContext db, TimeProvider clock,
             // The controlled import: when the owner fixed the hashes they reviewed in the dry run, anything else is not published.
             var expectedSet = configuration?[ExpectedSetHashKey];
             var expectedModel = configuration?[ExpectedModelHashKey];
+            if (string.Equals(configuration?[RequireExpectedHashesKey], "true", StringComparison.OrdinalIgnoreCase)
+                && (string.IsNullOrWhiteSpace(expectedSet) || string.IsNullOrWhiteSpace(expectedModel)))
+                rejections.Add("Both expected hashes are required in this environment (EngineConfig:RequireExpectedHashes) and they are not both set: nothing is sealed.");
             if (!string.IsNullOrWhiteSpace(expectedSet) && !string.Equals(expectedSet, capture.Set.Hash(), StringComparison.OrdinalIgnoreCase))
                 rejections.Add($"The captured contribution set ({capture.Set.Hash()}) is not the one expected ({expectedSet}).");
             if (!string.IsNullOrWhiteSpace(expectedModel) && !string.Equals(expectedModel, capture.Model.Hash(), StringComparison.OrdinalIgnoreCase))

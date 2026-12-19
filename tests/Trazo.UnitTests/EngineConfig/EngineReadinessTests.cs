@@ -415,3 +415,47 @@ public sealed class EngineReadinessTests : LegacyCaptureBase
         }
     }
 }
+
+/// <summary>Integration audit: the capture and readiness read the same three settings, and an environment that requires the hashes never seals without them.</summary>
+public sealed class ExpectedHashesCaptureTests : LegacyCaptureBase
+{
+    [Fact]
+    public async Task TheCaptureAndReadinessShareTheNamesOfTheThreeSettings()
+    {
+        Assert.Equal("EngineConfig:ExpectedLegacySetHash", EngineConfigPublisher.ExpectedSetHashKey);
+        Assert.Equal("EngineConfig:ExpectedLegacyModelHash", EngineConfigPublisher.ExpectedModelHashKey);
+        Assert.Equal("EngineConfig:RequireExpectedHashes", EngineConfigPublisher.RequireExpectedHashesKey);
+        Assert.Equal(EngineConfigPublisher.RequireExpectedHashesKey, EngineReadinessService.RequireExpectedHashesKey);
+        await Task.CompletedTask;
+    }
+
+    [Fact]
+    public async Task WhenTheEnvironmentRequiresTheHashesNothingIsSealedWithoutThemAndNothingIsActivated()
+    {
+        await SeedAndDivergeAsync();
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?> { [EngineConfigPublisher.RequireExpectedHashesKey] = "true" }).Build();
+        using var db = Fixture.NewContext();
+        var report = await Publisher(db, configuration).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.True(report.Rejected);
+        Assert.Empty(report.Inserted);
+        Assert.Equal(0, await db.EngineActivations.CountAsync());
+        Assert.Equal(0, await db.EngineContributionSets.CountAsync());
+    }
+
+    [Fact]
+    public async Task WhenTheEnvironmentRequiresTheHashesAndTheyAreSetTheCaptureSealsAsBefore()
+    {
+        await SeedAndDivergeAsync();
+        var dry = await Publisher(Fixture.NewContext()).CaptureAsync(EngineConfigTestSupport.SeedFolder());
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            [EngineConfigPublisher.RequireExpectedHashesKey] = "true",
+            [EngineConfigPublisher.ExpectedSetHashKey] = dry.SetHash,
+            [EngineConfigPublisher.ExpectedModelHashKey] = dry.ModelHash
+        }).Build();
+        using var db = Fixture.NewContext();
+        var report = await Publisher(db, configuration).PublishLegacyAsync(EngineConfigTestSupport.SeedFolder());
+        Assert.False(report.Rejected);
+        Assert.Equal(1, await db.EngineActivations.CountAsync());
+    }
+}
