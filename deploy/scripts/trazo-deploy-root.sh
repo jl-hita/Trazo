@@ -307,7 +307,7 @@ if [[ "$PHASE" == "activating" || "$PHASE" == "verifying" || "$PHASE" == "rollin
   PREVIOUS="$(journal_field previous)"; PREVIOUS_WEB="$(journal_field previous_web)"
   [[ "$PREVIOUS" == "$RELEASES/"* && -d "$PREVIOUS" ]] || PREVIOUS=""
   [[ "$PREVIOUS_WEB" == "$WEB_RELEASES/"* && -d "$PREVIOUS_WEB" ]] || PREVIOUS_WEB=""
-  VERSION="$(journal_field version)"; NEXT="$APP_ROOT/.current-recovery"; WEB_NEXT="/var/www/.trazo-recovery"
+  VERSION="$(journal_field version)"; NEXT="$APP_ROOT/.current-recovery"; WEB_NEXT="$(dirname "$WEB_ROOT")/.trazo-recovery"
   rollback "transición interrumpida en la fase $PHASE (se vuelve a la versión anterior registrada en el diario)"
 elif [[ "$PHASE" == "failed" ]]; then
   say "AVISO: el último despliegue ($(journal_field version)) terminó en 'failed' y requería intervención; este despliegue continúa."
