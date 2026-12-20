@@ -66,7 +66,9 @@ emphasis, dense sessions, no material to pull, no valid candidate):
 - **Coverage:** the events include material restrictions, level and exclusion discards, goal fallback, every narrowing step above,
   substitutions, tie-breaks, the failure with no candidate, accessory slots, shortfalls and the second build of the hinge decision.
 - **What these tests do not prove:** parity shows that observing does not change the plan; it does not show that the *content* of an event
-  (scores, discard reasons, `Considered`) is what the generator really saw. That fidelity is covered separately (F5.2, delivery 1).
+  (scores, discard reasons, `Considered`) is what the generator really saw. `SelectionObservationFidelityTests` (F5.2, delivery 1) checks part of it against independent oracles on a hand-built squat pool: the score a pool
+  entry reports, the discard reason (`MissingEquipment` / `Excluded`) and the list a slot chose among (the 20-point priority window, with its edge).
+  Each of those tests fails when the corresponding event content is altered (see the mutation evidence in the delivery's pull request).
   Coverage of the generator's decisions is also partial, as listed above.
 - The existing generator, golden and engine-configuration tests pass without regenerating any golden file.
 
