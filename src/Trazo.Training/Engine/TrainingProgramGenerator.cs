@@ -1529,9 +1529,24 @@ public static partial class TrainingProgramGenerator
             : new HashSet<string>();
 
         var regularExhausted = false;
+        var slotPlace = -1;
         foreach (var slotKind in slotKinds)
         {
-            if (slotKind == AccessorySlot.Regular && regularExhausted) continue;
+            slotPlace++;
+            // Why the slot exists (A-01): the kind the generator built it as. A slot of the regular kind comes from the duration (and an extra isolation slot is one more of them).
+            var slotReason = slotKind switch
+            {
+                AccessorySlot.Regular => "SlotsByDuration", AccessorySlot.Emphasis => "EmphasizedMuscle", AccessorySlot.Arms => "ArmSlot",
+                AccessorySlot.Lateral => "LateralSlot", _ => "RearSlot"
+            };
+            var trace = watch is null ? null : new AccessoryTrace(watch, sessionIndex, title, slotPlace);
+            if (slotKind == AccessorySlot.Regular && regularExhausted)
+            {
+                // A slot the generator opened and did not evaluate: nothing before it left room. Its pool was never built, so its size is 0.
+                trace?.Open(slotKind.ToString(), 0, slotReason);
+                trace?.SkippedUnevaluated("RegularSlotsExhausted");
+                continue;
+            }
             var currentEffectiveVolume = TrainingStimulus.Volume(previousSessions.Where(session => session.WeekNumber == week)
                 .SelectMany(session => session.Exercises).Concat(currentExercises));
 
@@ -1669,90 +1684,122 @@ public static partial class TrainingProgramGenerator
                         onlyOnce.Add(muscle);
             bool GivesSecondExposure(TrainingExerciseCandidate candidate) => candidate.PrimaryMuscleGroups.Any(onlyOnce.Contains);
 
-            var candidates = catalogCandidates
-                // Emphasized glutes may also take a hip thrust or a bridge in their own slot, next to the hinge and never instead of it.
-                .Where(candidate => (candidate.MovementPattern == TrainingMovementPattern.Accessory
-                        || slotKind == AccessorySlot.Emphasis && emphasized.Contains(TrainingMuscleGroup.Glutes) && IsGluteOnlyHipExtension(candidate))
-                    && (HasExplicitCorePriority(request.MuscleVolumeTargets) || !IsDirectCoreExercise(candidate))
-                    && (candidate.IsReviewed || candidate.IsOwnedByCurrentProfessional)
-                    && IsAccessoryGoalCompatible(candidate, request.Goal)
-                    && (int)candidate.MinimumExperience <= (int)request.Experience
-                    && (equipment.Count == 0 || HasRequiredEquipment(candidate.RequiredEquipment, equipment))
-                    && !excluded.Contains(candidate.ExerciseId)
-                    // A band isolation for the lats is only a lever for someone who prioritizes them: rows and pulldowns
-                    // already train them, and it would take the place of work nothing else covers.
-                    && !(IsBandLatIsolation(candidate) && !emphasized.Contains(TrainingMuscleGroup.Lats))
-                    // In a short or dense session the curl done with nothing at all would take sets from the compound lifts.
-                    && !((dense || request.MaximumSessionDurationMinutes <= 35) && candidate.RequiredEquipment.Count == 0 &&
-                        candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
-                    && (shoulderSlot || allowedMuscles is null || candidate.StimulatedMuscles()
-                        .Any(allowedMuscles.Contains))
-                    // By default, two direct hamstring accessories a week are enough.
-                    // An explicit professional target/priority can add more.
-                    && !(hasDirectHamstringAccessory && !hamstringsExplicitlyPrioritized &&
-                         candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
-                    // Other accessory exercises may repeat on different training days. Only prevent
-                    // duplicate prescription of the same accessory within this session.
-                    && !currentExercises.Any(exercise =>
-                        string.Equals(exercise.ExerciseId, candidate.ExerciseId, StringComparison.OrdinalIgnoreCase))
-                    && (!shoulderSlot || OwnSlot(candidate))
-                    // The same raise is not written more than twice in a week: a third pushing or pulling day takes another one.
-                    && !(lateralRules && lateralIds.Contains(candidate.ExerciseId) && earlier.Count(session => session.Exercises.Any(e =>
-                        string.Equals(e.ExerciseId, candidate.ExerciseId, StringComparison.OrdinalIgnoreCase))) >= 2)
-                    // Avoid spending multiple accessory slots on the same primary muscle in one
-                    // session while another direct target group still has no accessory exposure.
-                    && (shoulderSlot || candidate.PrimaryMuscleGroups.Any(muscle =>
+            // The accessory filter, one condition per step (A-F02..A-F14). Every condition is the one the single conjunction always had, in the same order; without an
+            // observer each step is a plain Where. A candidate is reported at the first step that removed it.
+            IEnumerable<TrainingExerciseCandidate> pool = catalogCandidates
+                .Where(candidate => candidate.MovementPattern == TrainingMovementPattern.Accessory
+                    // Emphasized glutes may also take a hip thrust or a bridge in their own slot, next to the hinge and never instead of it.
+                    || slotKind == AccessorySlot.Emphasis && emphasized.Contains(TrainingMuscleGroup.Glutes) && IsGluteOnlyHipExtension(candidate));
+            if (trace is not null) pool = pool.ToArray();
+            trace?.Open(slotKind.ToString(), ((TrainingExerciseCandidate[])pool).Length, slotReason);
+            // The first condition of the old single predicate that a candidate fails among the five that decide whether it can be offered at all.
+            (string Code, string? Qualifier)? BasicFailure(TrainingExerciseCandidate candidate) =>
+                !(candidate.IsReviewed || candidate.IsOwnedByCurrentProfessional) ? ("NotReviewed", null)
+                : !IsAccessoryGoalCompatible(candidate, request.Goal) ? ("GoalMismatch", null)
+                : !((int)candidate.MinimumExperience <= (int)request.Experience) ? ("ExperienceTooHigh", candidate.MinimumExperience.ToString())
+                : !(equipment.Count == 0 || HasRequiredEquipment(candidate.RequiredEquipment, equipment))
+                    ? ("MissingEquipment", candidate.RequiredEquipment.Select(NormalizeEquipmentToken).FirstOrDefault(token => !equipment.Contains(token)))
+                : excluded.Contains(candidate.ExerciseId) ? ("Excluded", null)
+                : null;
+            string IdOf(TrainingExerciseCandidate candidate) => candidate.ExerciseId;
+            var staged = pool
+                .Stage(trace, "A-F02", SelectionDisposition.ExcludedByHardFilter, IdOf,
+                    candidate => HasExplicitCorePriority(request.MuscleVolumeTargets) || !IsDirectCoreExercise(candidate))
+                .Stage(trace, "A-F03", SelectionDisposition.ExcludedByHardFilter, IdOf, candidate => BasicFailure(candidate) is null, BasicFailure)
+                // A band isolation for the lats is only a lever for someone who prioritizes them: rows and pulldowns
+                // already train them, and it would take the place of work nothing else covers.
+                .Stage(trace, "A-F04", SelectionDisposition.ExcludedByHardFilter, IdOf,
+                    candidate => !(IsBandLatIsolation(candidate) && !emphasized.Contains(TrainingMuscleGroup.Lats)))
+                // In a short or dense session the curl done with nothing at all would take sets from the compound lifts.
+                .Stage(trace, "A-F05", SelectionDisposition.ExcludedByHardFilter, IdOf,
+                    candidate => !((dense || request.MaximumSessionDurationMinutes <= 35) && candidate.RequiredEquipment.Count == 0 &&
+                        candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings)))
+                .Stage(trace, "A-F06", SelectionDisposition.NotConsideredForFunction, IdOf,
+                    candidate => shoulderSlot || allowedMuscles is null || candidate.StimulatedMuscles().Any(allowedMuscles.Contains))
+                // By default, two direct hamstring accessories a week are enough.
+                // An explicit professional target/priority can add more.
+                .Stage(trace, "A-F07", SelectionDisposition.ExcludedByHardFilter, IdOf,
+                    candidate => !(hasDirectHamstringAccessory && !hamstringsExplicitlyPrioritized &&
+                         candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings)))
+                // Other accessory exercises may repeat on different training days. Only prevent
+                // duplicate prescription of the same accessory within this session.
+                .Stage(trace, "A-F08", SelectionDisposition.ExcludedByHardFilter, IdOf,
+                    candidate => !currentExercises.Any(exercise =>
+                        string.Equals(exercise.ExerciseId, candidate.ExerciseId, StringComparison.OrdinalIgnoreCase)))
+                .Stage(trace, "A-F09", SelectionDisposition.NotConsideredForFunction, IdOf, candidate => !shoulderSlot || OwnSlot(candidate))
+                // The same raise is not written more than twice in a week: a third pushing or pulling day takes another one.
+                .Stage(trace, "A-F10", SelectionDisposition.NotConsideredForFunction, IdOf,
+                    candidate => !(lateralRules && lateralIds.Contains(candidate.ExerciseId) && earlier.Count(session => session.Exercises.Any(e =>
+                        string.Equals(e.ExerciseId, candidate.ExerciseId, StringComparison.OrdinalIgnoreCase))) >= 2))
+                // Avoid spending multiple accessory slots on the same primary muscle in one
+                // session while another direct target group still has no accessory exposure.
+                .Stage(trace, "A-F11", SelectionDisposition.CannotCoverGap, IdOf,
+                    candidate => shoulderSlot || candidate.PrimaryMuscleGroups.Any(muscle =>
                         targets.ContainsKey(muscle) &&
                         (allowedMuscles is null || allowedMuscles.Contains(muscle)) &&
-                        !selectedAccessoryPrimaryMuscles.Contains(muscle))))
-                .Where(candidate => slotKind != AccessorySlot.Emphasis || candidate.PrimaryMuscleGroups.Any(muscle => emphasized.Contains(muscle) &&
-                    currentEffectiveVolume.GetValueOrDefault(muscle) < targets.GetValueOrDefault(muscle)))
-                .Where(candidate => slotKind != AccessorySlot.Arms ||
-                    (GetDirectIsolationGap(candidate) is DirectIsolationGap.Biceps or DirectIsolationGap.Triceps && DirectNeed(candidate) > 0))
-                .Select(candidate => new
-                {
-                    Candidate = candidate,
-                    Score = AccessoryDeficitScore(candidate, currentEffectiveVolume, targets, allowedMuscles, request.MuscleVolumeTargets)
-                })
-                .Where(item => shoulderSlot || item.Score > 0m || DirectNeed(item.Candidate) > 0 || GivesSecondExposure(item.Candidate))
-                // Quadriceps receive first call on an accessory slot when glutes are already
-                // at target and quads remain under target. Hamstring accessories compete by
-                // their lower default target/score instead of reserving a slot unconditionally.
-                .OrderByDescending(item => GivesSecondExposure(item.Candidate))
-                .ThenByDescending(item =>
-                    prioritizeHamstringAccessory &&
-                    item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
-                .ThenByDescending(item =>
-                    prioritizeQuadricepsAccessory &&
-                    item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Quadriceps))
-                .ThenByDescending(item =>
-                    prioritizeLatAccessory &&
-                    item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Lats))
-                .ThenByDescending(item =>
-                    prioritizeChestAccessory &&
-                    item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Chest))
-                .ThenByDescending(item => DirectNeed(item.Candidate))
-                // On equal need the arm slot goes to the biceps: presses leave the triceps ahead once the sets are allocated.
-                .ThenByDescending(item => slotKind == AccessorySlot.Arms &&
-                    item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Biceps))
-                .ThenByDescending(item =>
-                    prioritizeCalfAccessory &&
-                    item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Calves))
+                        !selectedAccessoryPrimaryMuscles.Contains(muscle)))
+                .Stage(trace, "A-F12", SelectionDisposition.CannotCoverGap, IdOf,
+                    candidate => slotKind != AccessorySlot.Emphasis || candidate.PrimaryMuscleGroups.Any(muscle => emphasized.Contains(muscle) &&
+                        currentEffectiveVolume.GetValueOrDefault(muscle) < targets.GetValueOrDefault(muscle)))
+                .Stage(trace, "A-F13", SelectionDisposition.CannotCoverGap, IdOf,
+                    candidate => slotKind != AccessorySlot.Arms ||
+                        (GetDirectIsolationGap(candidate) is DirectIsolationGap.Biceps or DirectIsolationGap.Triceps && DirectNeed(candidate) > 0))
+                .Select(candidate => new ScoredAccessory(
+                    candidate, AccessoryDeficitScore(candidate, currentEffectiveVolume, targets, allowedMuscles, request.MuscleVolumeTargets)))
+                .Stage(trace, "A-F14", SelectionDisposition.CannotCoverGap, item => item.Candidate.ExerciseId,
+                    item => shoulderSlot || item.Score > 0m || DirectNeed(item.Candidate) > 0 || GivesSecondExposure(item.Candidate));
+
+            // The fifteen keys of the chain, named once: the sort below and the trace read the same functions.
+            bool Reserve(ScoredAccessory item, bool prioritized, TrainingMuscleGroup muscle) => prioritized && item.Candidate.PrimaryMuscleGroups.Contains(muscle);
+            bool K1(ScoredAccessory item) => GivesSecondExposure(item.Candidate);
+            bool K2(ScoredAccessory item) => Reserve(item, prioritizeHamstringAccessory, TrainingMuscleGroup.Hamstrings);
+            bool K3(ScoredAccessory item) => Reserve(item, prioritizeQuadricepsAccessory, TrainingMuscleGroup.Quadriceps);
+            bool K4(ScoredAccessory item) => Reserve(item, prioritizeLatAccessory, TrainingMuscleGroup.Lats);
+            bool K5(ScoredAccessory item) => Reserve(item, prioritizeChestAccessory, TrainingMuscleGroup.Chest);
+            int K6(ScoredAccessory item) => DirectNeed(item.Candidate);
+            // On equal need the arm slot goes to the biceps: presses leave the triceps ahead once the sets are allocated.
+            bool K7(ScoredAccessory item) => slotKind == AccessorySlot.Arms && item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Biceps);
+            bool K8(ScoredAccessory item) => Reserve(item, prioritizeCalfAccessory, TrainingMuscleGroup.Calves);
+            // A new training block renews accessories: one the previous block used gives
+            // way to an equally useful one that is about as well curated (the same window as the other rotations).
+            int K10(ScoredAccessory item) => item.Candidate.SelectionPriority - (renewed.Contains(item.Candidate.ExerciseId) ? PoolPriorityWindow + 1 : 0);
+            // Between equally curated accessories, the one that can be loaded (a machine before a bodyweight drill).
+            // Machines, cables and dumbbells all progress well on an isolation exercise (training studies find no difference in
+            // growth), so none goes first for being one of them; among equals, equipment few gyms have goes last.
+            int K11(ScoredAccessory item) => Math.Min((int)TrainingExerciseSelection.LoadTier(item.Candidate), (int)TrainingLoadTier.Loadable);
+            // Among equals, one that stays within what the session trains goes first (not a face pull on a pushing day).
+            bool K12(ScoredAccessory item) => allowedMuscles is not null && item.Candidate.PrimaryMuscleGroups.Any(muscle => !allowedMuscles.Contains(muscle));
+            bool K13(ScoredAccessory item) => TrainingExerciseSelection.NeedsUncommonEquipment(item.Candidate);
+            uint K14(ScoredAccessory item) => TrainingExerciseSelection.TieBreak(request.SelectionSeed, item.Candidate.ExerciseId);
+
+            // Quadriceps receive first call on an accessory slot when glutes are already
+            // at target and quads remain under target. Hamstring accessories compete by
+            // their lower default target/score instead of reserving a slot unconditionally.
+            var ranked = staged
+                .OrderByDescending(K1)
+                .ThenByDescending(K2)
+                .ThenByDescending(K3)
+                .ThenByDescending(K4)
+                .ThenByDescending(K5)
+                .ThenByDescending(K6)
+                .ThenByDescending(K7)
+                .ThenByDescending(K8)
                 .ThenByDescending(item => item.Score)
-                // A new training block renews accessories: one the previous block used gives
-                // way to an equally useful one that is about as well curated (the same window as the other rotations).
-                .ThenByDescending(item => item.Candidate.SelectionPriority -
-                    (renewed.Contains(item.Candidate.ExerciseId) ? PoolPriorityWindow + 1 : 0))
-                // Between equally curated accessories, the one that can be loaded (a machine before a bodyweight drill).
-                // Machines, cables and dumbbells all progress well on an isolation exercise (training studies find no difference in
-                // growth), so none goes first for being one of them; among equals, equipment few gyms have goes last.
-                .ThenByDescending(item => Math.Min((int)TrainingExerciseSelection.LoadTier(item.Candidate), (int)TrainingLoadTier.Loadable))
-                // Among equals, one that stays within what the session trains goes first (not a face pull on a pushing day).
-                .ThenBy(item => allowedMuscles is not null && item.Candidate.PrimaryMuscleGroups.Any(muscle => !allowedMuscles.Contains(muscle)))
-                .ThenBy(item => TrainingExerciseSelection.NeedsUncommonEquipment(item.Candidate))
-                .ThenBy(item => TrainingExerciseSelection.TieBreak(request.SelectionSeed, item.Candidate.ExerciseId))
+                .ThenByDescending(K10)
+                .ThenByDescending(K11)
+                .ThenBy(K12)
+                .ThenBy(K13)
+                .ThenBy(K14)
                 .ThenBy(item => item.Candidate.ExerciseId, StringComparer.Ordinal)
                 .ToArray();
+            trace?.Ordered(ranked.Select(item => (item.Candidate.ExerciseId, new[]
+            {
+                AccessoryTrace.Text(K1(item)), AccessoryTrace.Text(K2(item)), AccessoryTrace.Text(K3(item)), AccessoryTrace.Text(K4(item)), AccessoryTrace.Text(K5(item)),
+                AccessoryTrace.Text(K6(item)), AccessoryTrace.Text(K7(item)), AccessoryTrace.Text(K8(item)), AccessoryTrace.Text(item.Score), AccessoryTrace.Text(K10(item)),
+                AccessoryTrace.Text(K11(item)), AccessoryTrace.Text(K12(item)), AccessoryTrace.Text(K13(item)), AccessoryTrace.Text(K14(item)), item.Candidate.ExerciseId
+            })).ToArray());
+            // The reorderings below change the list after the chain; the tuples keep their anonymous shape for the code that reads them.
+            var candidates = ranked.Select(item => new { item.Candidate, item.Score }).ToArray();
 
             // The shoulder has three parts and the set count of the group does not tell them apart: a shoulder isolation that is
             // not one of the reserved lateral exposures goes to a part nothing has trained yet, before repeating one that has
@@ -1774,7 +1821,9 @@ public static partial class TrainingProgramGenerator
                 var next = new Queue<int>(askedForShoulder
                     ? Enumerable.Range(0, shoulders.Length).OrderBy(i => DeltoidPartRank(shoulders[i].Candidate))
                     : Enumerable.Range(0, shoulders.Length).OrderBy(i => ShoulderPartRank(shoulders[i].Candidate, done)));
+                var beforeShoulders = trace is null ? null : candidates.Select(item => item.Candidate.ExerciseId).ToArray();
                 candidates = candidates.Select(item => IsShoulderIsolation(item.Candidate) ? shoulders[next.Dequeue()] : item).ToArray();
+                trace?.Reorder("A-R01", beforeShoulders!, candidates.Select(item => item.Candidate.ExerciseId).ToArray());
             }
 
             // The side of the shoulder matters more than a second way to train the hamstrings: while a week still lacks its
@@ -1783,7 +1832,12 @@ public static partial class TrainingProgramGenerator
                 candidates[0].Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
             {
                 var raise = Array.FindIndex(candidates, item => lateralIds.Contains(item.Candidate.ExerciseId));
-                if (raise > 0) candidates = [candidates[raise], .. candidates[..raise], .. candidates[(raise + 1)..]];
+                if (raise > 0)
+                {
+                    var beforeRaise = trace is null ? null : candidates.Select(item => item.Candidate.ExerciseId).ToArray();
+                    candidates = [candidates[raise], .. candidates[..raise], .. candidates[(raise + 1)..]];
+                    trace?.Reorder("A-R02", beforeRaise!, candidates.Select(item => item.Candidate.ExerciseId).ToArray(), movedToFront: true);
+                }
             }
 
             // Lateral raises go before a second way to train the hamstrings, never before the only one: once the week has its
@@ -1793,7 +1847,12 @@ public static partial class TrainingProgramGenerator
                     .Any(e => e.PrimaryMuscleGroups?.Contains(TrainingMuscleGroup.Hamstrings) == true))
             {
                 var curl = Array.FindIndex(candidates, item => item.Candidate.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings));
-                if (curl > 0) candidates = [candidates[curl], .. candidates[..curl], .. candidates[(curl + 1)..]];
+                if (curl > 0)
+                {
+                    var beforeCurl = trace is null ? null : candidates.Select(item => item.Candidate.ExerciseId).ToArray();
+                    candidates = [candidates[curl], .. candidates[..curl], .. candidates[(curl + 1)..]];
+                    trace?.Reorder("A-R03", beforeCurl!, candidates.Select(item => item.Candidate.ExerciseId).ToArray(), movedToFront: true);
+                }
             }
 
             var selected = false;
@@ -1858,6 +1917,7 @@ public static partial class TrainingProgramGenerator
                 break;
             }
             watch?.Emit(a => new AccessoryChosen(a, sessionIndex, title, slotName, chosenAccessory, candidates.Length));
+            trace?.Resolve(candidates.Select(item => item.Candidate.ExerciseId).ToArray(), chosenAccessory, renewed.Contains);
 
             // When the regular slots run out of candidates the emphasis and arm slots still have their turn.
             if (!selected && slotKind == AccessorySlot.Regular) regularExhausted = true;
@@ -1865,6 +1925,9 @@ public static partial class TrainingProgramGenerator
     }
 
     private enum AccessorySlot { Regular, Emphasis, Arms, Lateral, Rear }
+
+    // A candidate with the deficit score the ranking read (the same two values the chain always carried as an anonymous pair).
+    private sealed record ScoredAccessory(TrainingExerciseCandidate Candidate, decimal Score);
 
     // What an accessory of a session may train, read from its title; null: anything.
     private static IReadOnlySet<TrainingMuscleGroup>? AccessoryMusclesOf(string title) =>

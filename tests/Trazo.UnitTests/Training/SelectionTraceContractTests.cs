@@ -429,9 +429,9 @@ public sealed class SelectionTraceContractTests
         Assert.Equal(3, byNature[RuleNature.InheritedDecision]);
 
         var byCoverage = SelectionRuleCatalog.All.GroupBy(r => r.CurrentCoverage).ToDictionary(g => g.Key, g => g.Count());
-        Assert.Equal(27, byCoverage[RuleCoverage.Observed]);
-        Assert.Equal(14, byCoverage[RuleCoverage.PartiallyObserved]);
-        Assert.Equal(28, byCoverage[RuleCoverage.NotObserved]);
+        Assert.Equal(50, byCoverage[RuleCoverage.Observed]);
+        Assert.Equal(12, byCoverage[RuleCoverage.PartiallyObserved]);
+        Assert.Equal(7, byCoverage[RuleCoverage.NotObserved]);
     }
 
     [Fact]

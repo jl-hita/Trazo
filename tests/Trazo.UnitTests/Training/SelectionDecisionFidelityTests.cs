@@ -93,8 +93,8 @@ public sealed class SelectionDecisionFidelityTests
     {
         var run = Observe(Four(), Request());
         var a = run.Attempt;
-        var opened = run.Events.OfType<GapOpened>().Where(e => e.Attempt == a).ToArray();
-        var resolved = run.Events.OfType<GapResolved>().Where(e => e.Attempt == a).ToArray();
+        var opened = run.Events.OfType<GapOpened>().Where(e => e.Attempt == a && e.Kind == GapKind.Main).ToArray();
+        var resolved = run.Events.OfType<GapResolved>().Where(e => e.Attempt == a && e.GapId.Contains("/main")).ToArray();
 
         Assert.NotEmpty(opened);
         Assert.Equal(opened.Select(o => o.GapId), resolved.Select(r => r.GapId));
@@ -456,7 +456,7 @@ public sealed class SelectionDecisionFidelityTests
                     Assert.Contains(end.SelectedId!, window.Members);
                 }
                 foreach (var ordering in inGap.OfType<OrderingApplied>())
-                    Assert.All(ordering.Rows.Skip(1), r => Assert.True(r.SeparatedBy is >= 0 and <= 2));
+                    Assert.All(ordering.Rows.Skip(1), r => Assert.True(r.SeparatedBy >= 0 && r.SeparatedBy <= (ordering.OrderingId == "ORD.POOL" ? 2 : 14)));
             }
             foreach (var c in events.OfType<AttemptsCompared>().Where(e => e.Attempt == attempt))
                 Assert.Equal(c.KeptQuadricepsSets - c.PreferredQuadricepsSets >= c.Threshold, c.Kept);
