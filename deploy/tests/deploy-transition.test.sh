@@ -39,6 +39,7 @@ source <(sed -n '/# BEGIN engine-ready-check/,/# END engine-ready-check/p' "$SCR
 source <(sed -n '/# BEGIN engine-functional-smoke/,/# END engine-functional-smoke/p' "$SCRIPT" | tr -d '\r')
 source <(sed -n '/# BEGIN deploy-transition/,/# END deploy-transition/p' "$SCRIPT" | tr -d '\r')
 STATE_DIR="$SB/state"; STATE_FILE="$STATE_DIR/state"; LOG_FILE="$STATE_DIR/deploy.log"
+TARGET_CREATED="${T_TARGET_CREATED:-0}"; FUNC_SMOKE_RETRY_SECONDS=0
 POLL_SECONDS=1; STARTUP_MAX_SECONDS=${T_STARTUP:-30}; READY_POLLS=3; ROLLBACK_START_SECONDS=${T_ROLLBACK_START:-10}
 
 # ---- simulados
@@ -138,6 +139,25 @@ check "smoke funcional fallido: rollback a v1 y diario rolled-back" bash -c "[[ 
 
 start_case unexpected deploy FUNC_EXIT=7; finish unexpected
 check "salida inesperada (exit 7) con la versión nueva activa y sin verificar: rollback automático" bash -c "[[ $(code_of unexpected) == 1 && '$(phase_of unexpected)' == rolled-back && '$(link_of unexpected)' == v1 ]]"
+
+# ---- 7b. la release fallida se retira tras un rollback correcto (para poder redesplegar el mismo SHA); la anterior no se toca
+start_case rmfail deploy FUNC_CODE=1 T_TARGET_CREATED=1; finish rmfail
+check "rollback correcto: la release fallida (v2) se retira y la anterior (v1) se conserva" bash -c "[[ $(code_of rmfail) == 1 && '$(phase_of rmfail)' == rolled-back && ! -e '$work/rmfail/opt/releases/v2' && ! -e '$work/rmfail/www/releases/v2' && -d '$work/rmfail/opt/releases/v1' && -d '$work/rmfail/www/releases/v1' ]]"
+start_case keepfail deploy FUNC_CODE=1; finish keepfail
+check "sin TARGET_CREATED (carpeta no creada por este despliegue) el rollback no borra nada" bash -c "[[ -d '$work/keepfail/opt/releases/v2' ]]"
+
+# ---- 7c. limpieza de una salida con error ANTES de activar: solo borra lo que este despliegue creó
+cleanup_case() { # cleanup_case NOMBRE TARGET_CREATED  -> deja en $work/NOMBRE si la carpeta sigue
+  local d="$work/$1"; mkdir -p "$d/rel/v9" "$d/web/v9"
+  bash -c '
+    set +e; source <(sed -n "/# BEGIN deploy-cleanup/,/# END deploy-cleanup/p" "$1" | tr -d "\r")
+    TARGET="$2/rel/v9"; WEB_TARGET="$2/web/v9"; NEXT="$2/.n"; WEB_NEXT="$2/.w"; SMOKE_DIR="$2/smoke"; ACTIVATION_STARTED=0; TARGET_CREATED="$3"
+    (exit 1); cleanup' _ "$script" "$d" "$2" >/dev/null 2>&1
+}
+cleanup_case cl0 0; cleanup_case cl1 1
+check "salida con error por \"la versión ya existe\" (TARGET_CREATED=0): NO se borra la release existente" bash -c "[[ -d '$work/cl0/rel/v9' && -d '$work/cl0/web/v9' ]]"
+check "salida con error tras crear la release (TARGET_CREATED=1): se limpia lo creado" bash -c "[[ ! -e '$work/cl1/rel/v9' && ! -e '$work/cl1/web/v9' ]]"
+check "TARGET_CREATED=1 se fija solo después de comprobar que la versión no existe" bash -c "l1=\$(grep -n 'ya existe; no se sobrescriben' '$script' | head -1 | cut -d: -f1); l2=\$(grep -n '^TARGET_CREATED=1' '$script' | head -1 | cut -d: -f1); [[ -n \"\$l1\" && -n \"\$l2\" && \$l1 -lt \$l2 ]]"
 
 # ---- 8. señales durante la verificación: el helper las ignora y termina el trabajo (done)
 for sig in INT TERM HUP; do

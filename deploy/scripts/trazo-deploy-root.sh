@@ -157,6 +157,7 @@ SMOKE_DIR="$(mktemp -d /run/trazo-deploy-smoke.XXXXXX)"
 # BEGIN deploy-cleanup
 VERIFIED=0
 IN_ROLLBACK=0
+TARGET_CREATED=0
 cleanup() {
   local status=$?
   # Salida inesperada (set -e, error de un comando) con la versión nueva activa y sin verificar: nunca queda sin deshacer.
@@ -165,7 +166,9 @@ cleanup() {
     rollback "salida inesperada del helper (código $status) con la versión nueva activa y sin verificar" || true
   fi
   if (( status != 0 && ACTIVATION_STARTED == 0 )); then
-    rm -rf -- "$TARGET" "$WEB_TARGET" 2>/dev/null || true
+    # Solo se borran las carpetas que este despliegue creó (TARGET_CREATED=1, tras comprobar que no existían): una salida con error por
+    # "la versión ya existe" no puede borrar una release anterior, y menos la activa.
+    if [[ "${TARGET_CREATED:-0}" == 1 ]]; then rm -rf -- "$TARGET" "$WEB_TARGET" 2>/dev/null || true; fi
     rm -f -- "$NEXT" "$WEB_NEXT" 2>/dev/null || true
   fi
   rm -rf -- "$SMOKE_DIR" 2>/dev/null || true
@@ -187,6 +190,7 @@ fi
 [[ ! -e "$TARGET" && ! -L "$TARGET" && ! -e "$WEB_TARGET" && ! -L "$WEB_TARGET" ]] || fail "la versión $VERSION ya existe; no se sobrescriben releases."
 
 # El runner nunca puede escribir en /opt/trazo ni en /var/www/trazo*.
+TARGET_CREATED=1
 install -d -o root -g root -m 0755 "$APP_ROOT" "$RELEASES" "$WEB_RELEASES" "$TARGET" "$WEB_TARGET"
 rsync -a --delete "$STAGE/" "$TARGET/"
 rsync -a --delete "$WEB_STAGE/" "$WEB_TARGET/"
@@ -226,14 +230,66 @@ engine_ready_ok() {
 # Se ejecuta con el mismo usuario, entorno y endurecimiento que el servicio (systemd-run), no como root. Sale 0 solo si la salida
 # declara passed=true; cualquier otra cosa (check fallido, no se pudo ejecutar, tiempo agotado) cuenta como fallo.
 FUNC_SMOKE_TIMEOUT=120
+FUNC_SMOKE_ATTEMPTS="${FUNC_SMOKE_ATTEMPTS:-3}"
+FUNC_SMOKE_RETRY_SECONDS="${FUNC_SMOKE_RETRY_SECONDS:-3}"
+FUNC_SMOKE_LAUNCH_MAX_SECONDS="${FUNC_SMOKE_LAUNCH_MAX_SECONDS:-10}"   # un intento que dura más ya llegó a ejecutarse: no es un fallo de lanzamiento
+
+# Una sola llamada a systemd-run. Estilo "pipe": --pipe reenvía la salida estándar (mecanismo original). Estilo "file": sin --pipe, la
+# salida va directa a un fichero (StandardOutput=truncate:), el mismo mecanismo que funcionó en el dry-run de captura; el fichero se crea
+# antes con modo 0666 para que PID 1 pueda abrirlo sea cual sea el usuario del servicio.
+engine_functional_smoke_run() {
+  local out="$1" style="$2" common
+  common=(--quiet --wait --collect --unit="trazo-functional-smoke-$$-$RANDOM"
+    -p User="$SERVICE_USER" -p Group="$SERVICE_USER" -p EnvironmentFile="$ENV_FILE"
+    -p WorkingDirectory="$CURRENT" -p NoNewPrivileges=true -p PrivateTmp=true -p ProtectSystem=strict -p ProtectHome=true
+    -p TimeoutStartSec="$FUNC_SMOKE_TIMEOUT" -p RuntimeMaxSec="$FUNC_SMOKE_TIMEOUT")
+  if [[ "$style" == file ]]; then
+    : > "$out"; chmod 0666 "$out" 2>/dev/null || true
+    systemd-run "${common[@]}" -p StandardOutput="truncate:$out" -p StandardError="truncate:$out" \
+      "$DOTNET_BIN" "$CURRENT/Trazo.Api.dll" --engine-functional-smoke < /dev/null > /dev/null 2>&1
+  else
+    systemd-run --pipe "${common[@]}" \
+      "$DOTNET_BIN" "$CURRENT/Trazo.Api.dll" --engine-functional-smoke > "$out" 2>&1
+  fi
+}
+
+# Datos NO sensibles del contexto en el que corre el helper, para entender un fallo de systemd-run que no se reproduce a mano (solo nombres y
+# valores de sesión; nunca el contenido del entorno completo ni de $ENV_FILE). Nunca aborta ni bloquea el helper.
+engine_smoke_diagnostics() {
+  local v fd
+  say "DIAGNÓSTICO systemd-run: uid=$(id -u) euid=$(id -u) gid=$(id -g) SELinux=$(id -Z 2>/dev/null || echo n/d) pid=$$ ppid=$PPID"
+  say "DIAGNÓSTICO systemd-run: is-system-running=$(timeout 5 systemctl is-system-running 2>&1 | head -1) systemd=$(systemctl --version 2>/dev/null | head -1)"
+  say "DIAGNÓSTICO systemd-run: cgroup=$(tr '\n' ' ' < /proc/$$/cgroup 2>/dev/null | cut -c1-200)"
+  for v in XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS XDG_SESSION_ID XDG_SESSION_TYPE SUDO_USER SUDO_UID SUDO_GID LANG HOME TERM; do
+    say "DIAGNÓSTICO systemd-run: $v=${!v-<sin definir>}"
+  done
+  for fd in 0 1 2; do say "DIAGNÓSTICO systemd-run: fd$fd -> $(readlink "/proc/$$/fd/$fd" 2>/dev/null || echo n/d)"; done
+  say "DIAGNÓSTICO systemd-run: bus system_bus_socket=$(ls -lZ /run/dbus/system_bus_socket 2>&1 | head -1 | cut -c1-120)"
+  say "DIAGNÓSTICO systemd-run: sesiones logind: $(timeout 5 loginctl list-sessions --no-legend 2>&1 | tr '\n' ';' | cut -c1-300)"
+  say "DIAGNÓSTICO systemd-run: unidad transitoria previa: $(systemctl list-units --all --no-legend 'trazo-functional-smoke-*' 2>/dev/null | wc -l)"
+  return 0
+}
+
+# Éxito solo si la salida declara passed=true. Si el motor llegó a ejecutarse y respondió (la salida contiene "passed", correcta o no) el
+# resultado es definitivo y NO se reintenta (un check fallido es un fallo real). Si systemd-run no llegó a lanzar la unidad (sin respuesta del
+# motor) se registra el diagnóstico y se reintenta: los intentos 1..N-1 con --pipe y el último en estilo "file".
 engine_functional_smoke_ok() {
-  local out="$1"
-  systemd-run --quiet --wait --pipe --collect --unit="trazo-functional-smoke-$$-$RANDOM" \
-    -p User="$SERVICE_USER" -p Group="$SERVICE_USER" -p EnvironmentFile="$ENV_FILE" \
-    -p WorkingDirectory="$CURRENT" -p NoNewPrivileges=true -p PrivateTmp=true -p ProtectSystem=strict -p ProtectHome=true \
-    -p TimeoutStartSec="$FUNC_SMOKE_TIMEOUT" -p RuntimeMaxSec="$FUNC_SMOKE_TIMEOUT" \
-    "$DOTNET_BIN" "$CURRENT/Trazo.Api.dll" --engine-functional-smoke > "$out" 2>&1 || return 1
-  grep -Eq '"passed":[[:space:]]*true' "$out"
+  local out="$1" attempt=1 style rc started elapsed
+  while (( attempt <= FUNC_SMOKE_ATTEMPTS )); do
+    if (( attempt < FUNC_SMOKE_ATTEMPTS )); then style=pipe; else style=file; fi
+    started=$SECONDS; rc=0; engine_functional_smoke_run "$out" "$style" || rc=$?; elapsed=$(( SECONDS - started ))
+    if (( rc == 0 )) && grep -Eq '"passed":[[:space:]]*true' "$out" 2>/dev/null; then
+      (( attempt == 1 )) || say "AVISO: el smoke funcional pasó en el intento $attempt/$FUNC_SMOKE_ATTEMPTS (estilo $style) tras fallos de lanzamiento de systemd-run."
+      return 0
+    fi
+    if grep -Eq '"passed"[[:space:]]*:' "$out" 2>/dev/null; then return 1; fi
+    if (( elapsed > FUNC_SMOKE_LAUNCH_MAX_SECONDS )); then say "ERROR: el smoke funcional se ejecutó $elapsed s sin dar un resultado (tiempo agotado o proceso muerto); no se reintenta."; return 1; fi
+    say "AVISO: systemd-run no lanzó el smoke funcional en el intento $attempt/$FUNC_SMOKE_ATTEMPTS (estilo $style, código $rc): $(head -c 300 "$out" 2>/dev/null | tr '\n' ' ')"
+    engine_smoke_diagnostics
+    (( attempt >= FUNC_SMOKE_ATTEMPTS )) || sleep "$FUNC_SMOKE_RETRY_SECONDS"
+    attempt=$(( attempt + 1 ))
+  done
+  return 1
 }
 # END engine-functional-smoke
 
@@ -287,6 +343,10 @@ rollback() {
       if smoke_test "" "$ROLLBACK_START_SECONDS"; then
         say "Rollback completado; vuelve a estar activa la versión anterior."
         journal_write rolled-back || true
+        # La release fallida (creada por este despliegue, nunca la anterior ni la activa) se retira: si no, bloquearía redesplegar el mismo SHA.
+        if [[ "${TARGET_CREATED:-0}" == 1 && "$TARGET" != "$PREVIOUS" && "$WEB_TARGET" != "$PREVIOUS_WEB" ]]; then
+          rm -rf -- "$TARGET" "$WEB_TARGET" 2>/dev/null || true
+        fi
       else
         say "CRITICAL: la versión anterior tampoco supera el smoke test ($SMOKE_FAILURE); se detiene el servicio. REQUIERE INTERVENCIÓN."
         systemctl stop "$SERVICE" || true
