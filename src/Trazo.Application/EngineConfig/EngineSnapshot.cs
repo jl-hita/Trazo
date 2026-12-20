@@ -29,3 +29,14 @@ public sealed class EngineConfigurationUnavailableException(EngineConfigFailure 
 /// (<see cref="Stamp"/>) come from the same manifest, read once, so they cannot name different configurations.
 /// </summary>
 public sealed record EngineSnapshot(EngineContext Context, EngineConfigStamp Stamp, ConfigResolution Resolution);
+
+/// <summary>
+/// The two configurations of a shadow comparison (F5.3), resolved together: <see cref="Active"/> is the one in force (what is applied) and
+/// <see cref="Candidate"/> a published one that is only compared. They are ordinary snapshots; the candidate's stamp says
+/// <see cref="ConfigSource.Shadow"/> as its source, so a trace can never take it for the configuration in force.
+/// </summary>
+public sealed record ShadowSnapshotPair(EngineSnapshot Active, EngineSnapshot Candidate)
+{
+    /// <summary>The candidate is the configuration in force itself (the comparison of a configuration with itself).</summary>
+    public bool SameConfiguration => Active.Stamp.ConfigId == Candidate.Stamp.ConfigId && Active.Stamp.ManifestHash == Candidate.Stamp.ManifestHash;
+}

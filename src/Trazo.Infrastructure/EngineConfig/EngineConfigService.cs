@@ -36,25 +36,43 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
     /// manifest and the same stored content. Whatever cannot be resolved or applied is an <see cref="EngineConfigurationUnavailableException"/> that says
     /// which of four things failed; no other configuration, and not the catalog columns, is ever put in its place.
     /// </summary>
-    public async Task<EngineSnapshot> SnapshotAsync(string scope = EngineConfigResolver.Global, CancellationToken ct = default)
+    public async Task<EngineSnapshot> SnapshotAsync(string scope = EngineConfigResolver.Global, CancellationToken ct = default) =>
+        await GuardedAsync(() => ResolveSnapshotAsync(scope, ct), "in force");
+
+    /// <summary>
+    /// F5.3: the configuration in force (A) and a published configuration named by the caller (B), resolved together for a comparison in shadow
+    /// mode. A is what <see cref="SnapshotAsync"/> answers; B is built by the same code from the id given, which may be A's own (then the two
+    /// contexts are the same). A candidate that does not exist, is incompatible, does not match its hash or has unsealed sets is an
+    /// <see cref="EngineConfigurationUnavailableException"/>: it is never answered with A, with the legacy configuration or with the catalog
+    /// columns. It reads only; it writes nothing, activates nothing and takes no lock.
+    /// </summary>
+    public async Task<ShadowSnapshotPair> ShadowSnapshotsAsync(int candidateConfigId, string scope = EngineConfigResolver.Global, CancellationToken ct = default)
     {
-        try { return await ResolveSnapshotAsync(scope, ct); }
+        var active = await GuardedAsync(() => ResolveSnapshotAsync(scope, ct), "in force");
+        // An id with no manifest is Missing inside the build; there is no earlier "is it known" read that could disagree with it.
+        var candidate = await GuardedAsync(() => BuildSnapshotAsync(new ConfigResolution(candidateConfigId, ConfigSource.Shadow), ct), "chosen as the shadow candidate");
+        return new ShadowSnapshotPair(active, candidate);
+    }
+
+    private async Task<EngineSnapshot> GuardedAsync(Func<Task<EngineSnapshot>> resolve, string which)
+    {
+        try { return await resolve(); }
         catch (OperationCanceledException) { throw; }
         catch (EngineConfigurationUnavailableException failure)
         {
-            logger.LogError(failure, "The engine configuration in force cannot be applied: {Failure}.", failure.Failure);
+            logger.LogError(failure, "The engine configuration {Which} cannot be applied: {Failure}.", which, failure.Failure);
             throw;
         }
         catch (InvalidDataException exception)
         {
             var failure = new EngineConfigurationUnavailableException(EngineConfigFailure.Corrupt, exception.Message, null, exception);
-            logger.LogError(failure, "The engine configuration in force cannot be applied: {Failure}.", failure.Failure);
+            logger.LogError(failure, "The engine configuration {Which} cannot be applied: {Failure}.", which, failure.Failure);
             throw failure;
         }
         catch (Exception exception)
         {
             var failure = new EngineConfigurationUnavailableException(EngineConfigFailure.Technical, exception.Message, null, exception);
-            logger.LogError(failure, "The engine configuration in force cannot be applied: {Failure}.", failure.Failure);
+            logger.LogError(failure, "The engine configuration {Which} cannot be applied: {Failure}.", which, failure.Failure);
             throw failure;
         }
     }
@@ -74,6 +92,16 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
         if (resolution.Source == ConfigSource.LegacyFallback)
             logger.LogWarning("The engine configuration log has no usable line: the legacy configuration {ConfigId} is used.", resolution.ConfigId);
 
+        return await BuildSnapshotAsync(resolution, ct);
+    }
+
+    /// <summary>
+    /// Everything that turns a resolved configuration id into a snapshot: its manifest, the compatibility and hash checks and the sealed content of
+    /// its two sets. The configuration in force and a shadow candidate go through exactly this code, so that two snapshots of the same configuration
+    /// cannot differ in how they were built.
+    /// </summary>
+    private async Task<EngineSnapshot> BuildSnapshotAsync(ConfigResolution resolution, CancellationToken ct)
+    {
         var id = resolution.ConfigId ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, "no configuration could be resolved.");
         var row = await store.GetConfigAsync(id, ct);
         EngineConfigManifest manifest;

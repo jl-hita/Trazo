@@ -122,6 +122,8 @@ applies and the stamp (`engineConfig` of the trace, `EngineConfigId` of the bloc
 cannot name different configurations. `TrainingPlanService` keeps one snapshot per request (it is scoped), which is the unit of an operation: generating a
 block, reading statistics or the rolling load. An activation that happens while a request runs affects the next request.
 
+A shadow comparison asks for two snapshots at once (`ShadowSnapshotsAsync`, F5.3; see `engine-shadow-comparison.md`): the one in force and a published candidate named by id, built by the same code.
+
 What it answers, and what it never answers:
 
 | Situation | Result |

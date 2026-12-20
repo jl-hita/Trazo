@@ -205,8 +205,11 @@ public sealed class EngineSnapshotTests : LegacyCaptureBase
         Assert.DoesNotContain("CatalogFacts", service);
         Assert.DoesNotContain("EngineContext.Live", service);
         // Every catch of the resolution either rethrows or wraps; none returns a value.
-        var resolve = service[service.IndexOf("public async Task<EngineSnapshot> SnapshotAsync", StringComparison.Ordinal)..service.IndexOf("private async Task<EngineSnapshot> ResolveSnapshotAsync", StringComparison.Ordinal)];
-        Assert.DoesNotContain("return", Regex.Replace(resolve, @"try \{ return await ResolveSnapshotAsync\(scope, ct\); \}", ""));
+        // The guard (shared since F5.3 by the configuration in force and the shadow candidate) is the only place that catches: it returns what the
+        // resolution returned, and every catch rethrows or wraps; none returns a value.
+        var guard = service[service.IndexOf("private async Task<EngineSnapshot> GuardedAsync", StringComparison.Ordinal)..service.IndexOf("private async Task<EngineSnapshot> ResolveSnapshotAsync", StringComparison.Ordinal)];
+        Assert.DoesNotContain("return", Regex.Replace(guard, @"try \{ return await resolve\(\); \}", ""));
+        Assert.Contains("await GuardedAsync(() => ResolveSnapshotAsync(scope, ct), \"in force\");", service);
         await Task.CompletedTask;
     }
 
