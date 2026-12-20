@@ -191,6 +191,10 @@ public sealed class SelectionIntegratedAuditTests
         var end = recorder.Events.OfType<GapResolved>().Single(e => e.Attempt == attempt && e.GapId == $"a{attempt}/u0/s2/main3");
         Assert.Equal(("deadlift", "DeclaredLiftSecondExposure", "M-09", "LiftSpecificity"), (end.SelectedId, end.Via, end.DecisiveRuleId, end.DecisiveCriterion));
         Assert.Equal(["deadlift"], end.Considered);
+        // F5.1 says the same choice with the whole list the slot held, as it always did.
+        var f51 = recorder.Events.OfType<SlotChosen>().Single(e => e.Attempt == attempt && e.Session == 2 && e.Pattern == TrainingMovementPattern.Hinge);
+        Assert.Equal(("DeclaredLiftSecondExposure", "deadlift"), (f51.Via, f51.ExerciseId));
+        Assert.Equal(["deadlift", "romanian-deadlift", "dumbbell-romanian-deadlift"], f51.Considered);
         Assert.Equal(
             [("romanian-deadlift", SelectionDisposition.ExcludedByReduction, "M-09"), ("dumbbell-romanian-deadlift", SelectionDisposition.ExcludedByReduction, "M-09")],
             end.Losers.Select(l => (l.ExerciseId, l.Disposition, l.RuleId)));
