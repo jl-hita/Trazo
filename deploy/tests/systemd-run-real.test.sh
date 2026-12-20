@@ -50,6 +50,8 @@ chmod 0755 "$base/fake-dotnet"; chmod 0644 "$base/trazo.env"
 source <(sed -n '/# BEGIN engine-functional-smoke/,/# END engine-functional-smoke/p' "$script" | tr -d '\r')
 declare -F engine_functional_smoke_ok >/dev/null || { echo "FAIL: no se encontró engine_functional_smoke_ok"; exit 1; }
 SERVICE_USER="$user"; CURRENT="$base/current"; DOTNET_BIN="$base/fake-dotnet"; ENV_FILE="$base/trazo.env"; FUNC_SMOKE_TIMEOUT=120
+FUNC_SMOKE_RETRY_SECONDS=1
+say() { printf '%s\n' "$*" >> "$base/say.log"; }
 mode() { printf 'FAKE_FOO=bar\nFAKE_MODE=%s\n' "$1" > "$base/trazo.env"; }
 out="$base/out.json"
 
@@ -64,6 +66,16 @@ check "corre como el usuario del servicio (no como root)" grep -Fq "\"uid\": \"$
 check "carga el EnvironmentFile (FAKE_FOO=bar)" grep -Fq '"env": "bar"' "$out"
 check "el comando recibido es --engine-functional-smoke" grep -Fq -- '--engine-functional-smoke' "$out"
 
+# 1b. el estilo "fichero" (sin --pipe; salida directa a un fichero por StandardOutput=truncate:) también funciona con systemd real
+mode ok; engine_functional_smoke_run "$out" file; rc=$?
+check "estilo fichero: exit 0 y passed=true" bash -c "[[ $rc == 0 ]] && grep -Eq '\"passed\":[[:space:]]*true' '$out'"
+check "estilo fichero: corre como el usuario del servicio con el EnvironmentFile" bash -c "grep -Fq '\"uid\": \"$user\"' '$out' && grep -Fq '\"env\": \"bar\"' '$out'"
+mode write; engine_functional_smoke_run "$out" file
+check "estilo fichero: mismo endurecimiento (no escribe en /etc, /usr/local ni HOME)" grep -Fq '"wrote": "nonono"' "$out"
+mode fail; engine_functional_smoke_run "$out" file; rc=$?
+check "estilo fichero: un check fallido da exit distinto de 0 y passed=false" bash -c "[[ $rc != 0 ]] && grep -Fq 'passed\": false' '$out'"
+mode ok
+
 # 2. propagación del código de salida y fallos
 mode fail; engine_functional_smoke_ok "$out"; check "comando que falla (exit 1, passed=false): la función devuelve fallo" bash -c "[[ $? != 0 ]]"
 mode crash; engine_functional_smoke_ok "$out"; check "comando que muere (exit 2): la función devuelve fallo" bash -c "[[ $? != 0 ]]"
@@ -71,7 +83,7 @@ systemd-run --quiet --wait --pipe --collect -p User="$user" /bin/bash -c 'exit 3
 check "systemd-run propaga el código de salida real del comando (3)" bash -c "[[ $? == 3 ]]"
 
 # 3. timeout: el comando que no acaba se mata y es un fallo (no una espera indefinida)
-mode hang; FUNC_SMOKE_TIMEOUT=4; start=$SECONDS; engine_functional_smoke_ok "$out"; rc=$?; took=$((SECONDS - start)); FUNC_SMOKE_TIMEOUT=120
+mode hang; FUNC_SMOKE_TIMEOUT=4; FUNC_SMOKE_LAUNCH_MAX_SECONDS=2; start=$SECONDS; engine_functional_smoke_ok "$out"; rc=$?; took=$((SECONDS - start)); FUNC_SMOKE_TIMEOUT=120; FUNC_SMOKE_LAUNCH_MAX_SECONDS=10
 check "timeout: un comando colgado se corta (fallo) en el tiempo fijado, no antes ni indefinidamente" bash -c "[[ $rc != 0 && $took -ge 3 && $took -le 30 ]]"
 check "timeout: no queda unidad viva" bash -c "[[ -z \"\$(systemctl list-units --all --plain --no-legend 'trazo-functional-smoke-*' | awk '{print \$1}')\" ]]"
 
