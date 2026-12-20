@@ -200,7 +200,9 @@ public sealed class EngineProvidersTests : IDisposable
         "Trazo.Infrastructure/Seeding/ExerciseCatalogArtifactExporter.cs", "Trazo.Infrastructure/Seeding/ExerciseCatalogSeeder.cs", "Trazo.Infrastructure/Seeding/ExerciseSeed.cs",
         "Trazo.Infrastructure/Seeding/ExerciseSeedReportService.cs", "Trazo.Training/Engine/TrainingAdaptationPrescriptionAdjuster.cs",
         "Trazo.Training/Engine/TrainingPrescription.cs", "Trazo.Training/Engine/TrainingProgramGenerator.NeedSlots.cs", "Trazo.Training/Engine/TrainingProgramGenerator.cs",
-        "Trazo.Training/Engine/TrainingProgramQualityAnalyzer.cs"
+        "Trazo.Training/Engine/TrainingProgramQualityAnalyzer.cs",
+        // The trace fingerprint hashes the coefficients as input data (to tell whether two runs had the same inputs); it calculates nothing with them.
+        "Trazo.Training/Engine/TrainingSelectionFingerprint.cs"
     ];
 
     private static readonly string[] MayReadPriority =
@@ -211,7 +213,9 @@ public sealed class EngineProvidersTests : IDisposable
         "Trazo.Infrastructure/Seeding/ExerciseCatalogArtifactExporter.cs", "Trazo.Infrastructure/Seeding/ExerciseCatalogSeeder.cs", "Trazo.Infrastructure/Seeding/ExerciseLibraryExporter.cs",
         "Trazo.Infrastructure/Seeding/ExerciseLibraryImportService.cs", "Trazo.Infrastructure/Seeding/ExerciseSeedReportService.cs",
         "Trazo.Training/Engine/TrainingExerciseAlternativeFinder.cs", "Trazo.Training/Engine/TrainingExerciseSelection.cs",
-        "Trazo.Training/Engine/TrainingProgramGenerator.NeedSlots.cs", "Trazo.Training/Engine/TrainingProgramGenerator.cs"
+        "Trazo.Training/Engine/TrainingProgramGenerator.NeedSlots.cs", "Trazo.Training/Engine/TrainingProgramGenerator.cs",
+        // The trace fingerprint hashes the priority as input data; it ranks nothing with it.
+        "Trazo.Training/Engine/TrainingSelectionFingerprint.cs"
     ];
 
     private static IEnumerable<string> FilesReading(string property) =>

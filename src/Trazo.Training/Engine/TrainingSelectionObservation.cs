@@ -11,10 +11,23 @@ namespace Trazo.Training;
 public interface ISelectionObserver
 {
     void Observe(SelectionEvent selectionEvent);
+
+    /// <summary>
+    /// What the caller can tell about the generations this observer watches (F5.2): correlation id, engine configuration received, what it had
+    /// already decided. Read ONCE at the start of a run. The default, null, declares nothing, so implementations written for F5.1 are unaffected.
+    /// </summary>
+    SelectionRunContext? Context => null;
 }
 
-/// <summary>Something the generator did while selecting. Events of one generation arrive in the order the generator produced them.</summary>
-public abstract record SelectionEvent(int Attempt);
+/// <summary>
+/// Something the generator did while selecting. Events of one generation arrive in the order the generator produced them.
+/// <see cref="Seq"/> is that order made explicit: 1, 2, 3 ... within a run, assigned when the event is delivered (0 only on an event nobody delivered).
+/// Events are immutable: their collections are read-only copies owned by the event, never lists the generator still holds.
+/// </summary>
+public abstract record SelectionEvent(int Attempt)
+{
+    public int Seq { get; init; }
+}
 
 /// <summary>
 /// One call of the internal build. <see cref="TrainingProgramGenerator.Generate"/> may build the plan more than once (to decide a hamstring
@@ -69,19 +82,3 @@ public sealed record ShortfallRanked(int Attempt, string Muscle, IReadOnlyList<s
 
 /// <summary>The order the alternative finder gave for a replacement. Attempt is always 0.</summary>
 public sealed record AlternativesRanked(string CurrentExerciseId, IReadOnlyList<string> Eligible, IReadOnlyList<string> Ranked, IReadOnlyList<string> InRotationPool) : SelectionEvent(0);
-
-/// <summary>Guards every call to the observer: events are built lazily and only when someone observes, and nothing an observer does can reach the generator.</summary>
-internal sealed class SelectionWatch(ISelectionObserver observer, int attempt)
-{
-    public int Attempt { get; } = attempt;
-
-    public static SelectionWatch? For(ISelectionObserver? observer, int attempt) => observer is null ? null : new SelectionWatch(observer, attempt);
-
-    public void Emit(Func<int, SelectionEvent> build)
-    {
-        try { observer.Observe(build(Attempt)); }
-        catch { /* observation must never change the plan: a failing observer is ignored */ }
-    }
-
-    public static string[] Ids(IEnumerable<TrainingExerciseCandidate> candidates) => candidates.Select(c => c.ExerciseId).ToArray();
-}
