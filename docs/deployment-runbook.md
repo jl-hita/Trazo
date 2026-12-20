@@ -1,9 +1,9 @@
 # Runbook de despliegue de TRAZO en weirdfish
 
-Despliegue continuo del backend con el mismo patrón que DietoExpress: un runner self-hosted de GitHub Actions compila, prueba y publica; un helper root con sudoers acotado activa la release de forma atómica y hace rollback automático si falla el smoke test.
+Despliegue del backend, **solicitado de forma explícita** (ver [ci-and-deployment.md](ci-and-deployment.md)), con el mismo patrón que DietoExpress: un runner self-hosted de GitHub Actions compila, prueba y publica; un helper root con sudoers acotado activa la release de forma atómica y hace rollback automático si falla el smoke test.
 
 ```
-git push main → Actions (runner en weirdfish) → /tmp/trazo-backend + /tmp/trazo-frontend (Angular)
+Run workflow «Deploy TRAZO» (commit de main validado por Backend CI) → Actions (runner en weirdfish) → /tmp/trazo-backend + /tmp/trazo-frontend (Angular)
    → sudo trazo-deploy <sha> → /opt/trazo/releases/<sha> ← /opt/trazo/current
    → systemd trazo.service (127.0.0.1:5001) ← Nginx :80/:443 (sirve /var/www/trazo; envía a la API /api, /health y sus páginas públicas) ← Internet
 ```
@@ -52,7 +52,7 @@ Es un runner **por repositorio**: el de DietoExpress no sirve para TRAZO. Instal
 4. Requisitos: `git`, `curl`, `rsync`, `python3` y salida a Internet (descarga el SDK .NET).
 
 ### 6. Primer despliegue
-Con todo lo anterior, cualquier push a `main` que toque `src/`, `tests/` o `deploy/` despliega, o ejecuta manualmente **Actions → Deploy TRAZO API → Run workflow**. El despliegue aplica las migraciones EF y el seed al arrancar y solo se da por bueno si responden `/health`, `/health/ready` y `/api/v1/exercises`.
+Con todo lo anterior, el primer despliegue se solicita a mano: **Actions → Deploy TRAZO → Run workflow** con el id completo (40 caracteres) de un commit de `main` cuyo Backend CI haya terminado en verde. Fusionar en `main` ya **no** despliega. El despliegue aplica las migraciones EF y el seed al arrancar y solo se da por bueno si responden `/health`, `/health/ready` y `/api/v1/exercises`.
 
 ### 7. HTTPS
 Con el DNS resuelto y el 80 abierto:
@@ -110,7 +110,7 @@ Backups diarios cifrados de la BD y los secretos a Google Drive, y cómo restaur
 - El servicio corre como `trazo`, sin shell, con `ProtectSystem=strict` y escritura solo en `/var/lib/trazo`.
 - Los secretos viven únicamente en `/etc/trazo/trazo.env` (0640 root:trazo); nada en el repositorio ni en el runner.
 - Kestrel escucha solo en `127.0.0.1:5001`; Nginx es la única entrada pública.
-- Los workflows se ejecutan en tu servidor: no permitas que PRs de terceros disparen jobs en el runner (el workflow solo se activa con push a `main` y manualmente).
+- Los workflows se ejecutan en tu servidor: no permitas que PRs de terceros disparen jobs en el runner (el workflow de despliegue solo se activa de forma manual, desde la definición de `main`, y valida el commit antes de tocar nada).
 
 ## Monitor externo
 El workflow `Uptime monitor` consulta cada 10 minutos, desde los runners de GitHub, `https://<host>/health/ready` (tres intentos) y la caducidad del certificado (aviso con menos de 14 días). Si falla, el trabajo queda en rojo y GitHub avisa por correo y en su app móvil. Para un aviso propio al móvil, crea el secret `MONITOR_NOTIFY_URL` (una URL a la que se hace POST, p. ej. un tema secreto de ntfy): solo se avisa al caer y al recuperarse. El host se cambia con la variable de repositorio `MONITOR_HOST` (por defecto `trazostrength.duckdns.org`). GitHub desactiva los workflows programados tras 60 días sin actividad en el repositorio.
