@@ -27,7 +27,25 @@ selection rule, priority or coefficient is defined or changed by it.
 - Legacy against legacy proves nothing about two different rules. A run whose sides are the same rule and configuration is reported as an invalid comparison.
 - It stores nothing and handles no user data: gaps and candidates are identifiers.
 
-## Pending for the next step (F5.4 and beyond)
+## Context of both sides (F5.3)
+
+`EngineConfigService.ShadowSnapshotsAsync(candidateConfigId)` returns a `ShadowSnapshotPair(Active, Candidate)`: the configuration in force (A) and a
+published configuration named by the caller (B), each an ordinary `EngineSnapshot` (context + stamp). It is the only way a shadow comparison obtains
+its two contexts, so neither side can be built from the catalog columns or from a second source of truth.
+
+- A is exactly what `SnapshotAsync` answers (same resolution, same checks).
+- B goes through the same build as A (`BuildSnapshotAsync`: manifest, schema and minimum-engine checks, hash, sealed contribution set and priority
+  model). Its stamp says `ConfigSource.Shadow`, so a trace cannot take it for the configuration in force. A shadow line in the activation log does
+  not make a configuration the one in force.
+- B may be A's own id (`SameConfiguration`): the two contexts then give the same coefficients, priorities and lift specificities.
+- A candidate that does not exist, does not match its hash, is of another schema or needs a newer engine, or whose sets are not sealed, is an
+  `EngineConfigurationUnavailableException` with the failure (`Missing`, `Corrupt`, `Incompatible`) and the candidate's id. It is never answered with A,
+  with the legacy configuration or with the catalog. A failure of A is an error too, whatever B is.
+- It only reads: no activation, no publication, no lock, no write. It has no caller in production code yet (a test pins it); F5.4 is the first.
+
+It resolves **configurations**, not selection rules: nothing here decides an exercise, and `selectionRule` is still only recorded in the stamp.
+
+## Pending for the next step (F5.4 onward)
 
 - The generator now exposes its candidate lists, discards and choices through an optional, passive observer with proved parity (`selection-observation.md`). Still pending: a decider for the current engine that turns those events into `ShadowDecision`, and the decisive criterion, which the generator does not record.
 - A synthetic candidate rule, used only in tests, to exercise every class.

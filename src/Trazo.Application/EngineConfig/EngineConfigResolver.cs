@@ -14,7 +14,9 @@ public enum ConfigSource
     /// <summary>The log is empty or has no valid line: legacy configuration, with an alert.</summary>
     LegacyFallback,
     /// <summary>The id stored does not exist, or the record has neither an id nor a date. Nothing is substituted.</summary>
-    NotReconstructible
+    NotReconstructible,
+    /// <summary>A published configuration named by the caller for a comparison in shadow mode. It is not the one in force and nothing marks it as such.</summary>
+    Shadow
 }
 
 /// <param name="ConfigId">Null only when the source is <see cref="ConfigSource.NotReconstructible"/>.</param>
