@@ -23,9 +23,15 @@ public static class DatabaseInitialization
 
         await db.Database.MigrateAsync();
 
+        // Before the exercise seed: the catalog is read as the engine has been using it, and what is published here is never rewritten.
+        var published = await PublishEngineConfigurationAsync(scope.ServiceProvider);
+
         var seeder = scope.ServiceProvider.GetRequiredService<ExerciseCatalogSeeder>();
         await seeder.SeedAsync();
+        // A new installation has no catalog before the seed: the configuration is captured from what the seed has just written.
+        if (published?.Deferred == true) await PublishEngineConfigurationAsync(scope.ServiceProvider);
         await LogSeedDifferencesAsync(scope.ServiceProvider);
+        await LogEngineConfigurationDriftAsync(scope.ServiceProvider);
         await scope.ServiceProvider.GetRequiredService<ExerciseImageSeeder>().SeedAsync();
 
         // What pain was already holding back keeps holding until the person says it is gone.
@@ -75,6 +81,45 @@ public static class DatabaseInitialization
                 await db.SaveChangesAsync();
             }
         }
+    }
+
+    /// <summary>
+    /// Publishes the legacy engine configuration. It never stops the API: if it cannot, the engine keeps the behaviour it had, which is
+    /// the legacy configuration, and the error is logged.
+    /// </summary>
+    private static async Task<EngineConfig.EnginePublishReport?> PublishEngineConfigurationAsync(IServiceProvider services)
+    {
+        var logger = services.GetRequiredService<ILogger<EngineConfig.EngineConfigPublisher>>();
+        try { return await services.GetRequiredService<EngineConfig.EngineConfigPublisher>().PublishLegacyAsync(); }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "The engine configuration could not be published. The engine does not fall back to the live catalog columns: plans, statistics and /health/ready fail until it is.");
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Says on startup when the three catalog columns (a cache of the sealed configuration) no longer match it. The engine does not read them for
+    /// exercises the configuration knows, so this changes nothing it does; it says that the cache the API shows is not the configuration.
+    /// </summary>
+    private static async Task LogEngineConfigurationDriftAsync(IServiceProvider services)
+    {
+        var logger = services.GetRequiredService<ILogger<EngineConfig.EngineConfigPublisher>>();
+        try
+        {
+            var store = services.GetRequiredService<EngineConfig.EngineConfigStore>();
+            var set = await store.GetContributionSetAsync(1);
+            var model = await store.GetPriorityModelAsync(0);
+            if (set is null || model is null) return;
+            var rows = await services.GetRequiredService<TrazoDbContext>().ExerciseCatalog.AsNoTracking()
+                .Select(e => new { e.Id, e.MuscleContributions, e.SelectionPriority, e.LiftSpecificity }).ToListAsync();
+            var differences = Trazo.Application.EngineConfig.EngineLegacyParity.Differences(set, model, rows.Select(r =>
+                new Trazo.Application.EngineConfig.CatalogEngineFields(r.Id, r.MuscleContributions, r.SelectionPriority, r.LiftSpecificity)));
+            if (differences.Count > 0)
+                logger.LogWarning("The catalog columns differ from the sealed engine configuration in {Count} places (the engine uses the sealed values), for example: {First}",
+                    differences.Count, string.Join("; ", differences.Take(5)));
+        }
+        catch (Exception exception) { logger.LogError(exception, "The catalog could not be compared with the engine configuration."); }
     }
 
     /// <summary>Says on startup that the catalog is not what the seed holds. It is a diagnosis: it never stops the API from starting.</summary>

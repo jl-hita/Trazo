@@ -1,3 +1,4 @@
+using Trazo.Application.EngineConfig;
 using Trazo.Domain.Training;
 using Trazo.Training;
 
@@ -17,15 +18,21 @@ public sealed record CandidateMappingResult(
 /// </summary>
 public static class ExerciseCandidateMapper
 {
-    public static CandidateMappingResult Map(IEnumerable<ExerciseCatalogItem> catalog)
+    /// <summary>
+    /// Maps the catalog with the context of the snapshot in force. The context is required: there is no default configuration. A consumer that
+    /// only needs facts about the exercises uses <see cref="MapCatalogFacts"/>.
+    /// </summary>
+    public static CandidateMappingResult Map(IEnumerable<ExerciseCatalogItem> catalog, EngineContext context)
     {
         ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(context);
         var candidates = new List<TrainingExerciseCandidate>();
         var skipped = new List<SkippedExercise>();
 
         foreach (var item in catalog)
         {
             if (!item.IsActive) { skipped.Add(new(item.Id, "Hidden from the catalog.")); continue; }
+            if (!context.Covers(item.Id)) { skipped.Add(new(item.Id, "Not part of the engine configuration in force; it needs a new configuration.")); continue; }
             if (item.RequiredEquipment.Any(value => string.Equals(value?.Trim(), "machine", StringComparison.OrdinalIgnoreCase)))
             { skipped.Add(new(item.Id, "Generic machine equipment is ambiguous; specify the exact machine type.")); continue; }
 
@@ -48,7 +55,7 @@ public static class ExerciseCandidateMapper
                 RequiredEquipment: item.RequiredEquipment.Where(e => !string.IsNullOrWhiteSpace(e)).Select(e => e.Trim()).ToList(),
                 SuitableGoals: goals,
                 MinimumExperience: experience,
-                SelectionPriority: Math.Clamp(item.SelectionPriority, 0, 100),
+                SelectionPriority: Math.Clamp(context.Priorities.LegacyPriority(item.Id, item.SelectionPriority), 0, 100),
                 // Only an exercise whose metadata somebody reviewed is planned automatically.
                 IsReviewed: item.MetadataReviewed,
                 PrimaryMuscleGroups: primary,
@@ -57,15 +64,21 @@ public static class ExerciseCandidateMapper
                 Emphasis: ParseAll<TrainingExerciseEmphasis>(item.Emphasis),
                 LimitationAreas: item.LimitationAreas.ToList(),
                 AllowedTechniques: ParseAll<TrainingTechniqueType>(item.AllowedTechniques),
-                MuscleContributions: TrainingStimulus.Parse(item.MuscleContributions),
+                MuscleContributions: TrainingStimulus.Parse(context.Contributions.Contributions(item.Id, item.MuscleContributions)),
                 IsUnilateral: item.IsUnilateral,
                 HypertrophyPreferredRepRange: Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions),
                 HypertrophyAllowedRepRange: Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions),
-                LiftSpecificity: Enum.TryParse<LiftSpecificity>(item.LiftSpecificity, out var specificity) ? specificity : null,
+                LiftSpecificity: Enum.TryParse<LiftSpecificity>(context.Priorities.LiftSpecificity(item.Id, item.LiftSpecificity), out var specificity) ? specificity : null,
                 Functions: TrainingMuscleFunctions.Parse(item.MuscleFunctions)));
         }
         return new CandidateMappingResult(candidates, skipped);
     }
+
+    /// <summary>
+    /// For consumers that read facts about an exercise and never a coefficient, a priority or a specificity (<see cref="EngineContext.CatalogFacts"/>);
+    /// also for the metadata checks of the tests. Not for selecting, ranking or counting.
+    /// </summary>
+    public static CandidateMappingResult MapCatalogFacts(IEnumerable<ExerciseCatalogItem> catalog) => Map(catalog, EngineContext.CatalogFacts);
 
     /// <summary>A range only when both ends are stored and make sense; anything else counts as not stated.</summary>
     private static TrainingRepetitionRange? Range(int? min, int? max) =>

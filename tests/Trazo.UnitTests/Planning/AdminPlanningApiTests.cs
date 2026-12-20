@@ -27,8 +27,10 @@ public sealed class AdminPlanningApiTests : IDisposable
         using (var db = _fixture.NewContext())
         {
             ExerciseTestSchema.Create(db);
+            Trazo.UnitTests.EngineConfig.EngineConfigTestSupport.CreateTables(db);
             db.ExerciseCatalog.AddRange(Catalog());
             db.SaveChanges();
+            Trazo.UnitTests.EngineConfig.EngineConfigTestSupport.PublishLegacy(db);
         }
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
@@ -115,6 +117,18 @@ public sealed class AdminPlanningApiTests : IDisposable
         Assert.Equal(HttpStatusCode.Unauthorized, (await (await ClientAsync(null)).PostAsJsonAsync("/api/v1/admin/planning/preview", Profile())).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await (await ClientAsync("user")).PostAsJsonAsync("/api/v1/admin/planning/preview", Profile())).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await (await ClientAsync("admin")).GetAsync("/api/v1/admin/planning/catalog-readiness")).StatusCode);
+    }
+
+    [Fact]
+    public async Task WhenTheEngineConfigurationCannotBeAppliedThePreviewAndTheReadinessFailInsteadOfShowingAnotherEngine()
+    {
+        using (var db = _fixture.NewContext())
+            db.Database.ExecuteSqlRaw("UPDATE engine_contribution_sets SET \"ContentHash\" = 'tampered' WHERE \"Version\" = 1");
+        var client = await ClientAsync("superadmin");
+        var preview = await client.PostAsJsonAsync("/api/v1/admin/planning/preview", Profile());
+        Assert.Equal(HttpStatusCode.InternalServerError, preview.StatusCode);
+        Assert.Equal("server_error", (await JsonAsync(preview)).GetProperty("code").GetString());
+        Assert.Equal(HttpStatusCode.InternalServerError, (await client.GetAsync("/api/v1/admin/planning/catalog-readiness")).StatusCode);
     }
 
     [Fact]

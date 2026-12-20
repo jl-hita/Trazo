@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
+using Trazo.Application.EngineConfig;
 using Trazo.Application.Planning;
 using Trazo.Domain.Billing;
 using Trazo.Infrastructure.Billing;
@@ -26,7 +27,7 @@ public sealed class OverviewCache
 /// </summary>
 public sealed class AdminOverviewService(
     TrazoDbContext db, AppLogReader logs, IRuntimeSettings settings, OverviewCache cache, TimeProvider clock,
-    IHostEnvironment environment, OverviewInsightsBuilder insightsBuilder)
+    IHostEnvironment environment, OverviewInsightsBuilder insightsBuilder, Trazo.Infrastructure.EngineConfig.EngineConfigService engineConfig)
 {
     public static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(90);
     public static readonly TimeSpan MinimumRefreshAge = TimeSpan.FromSeconds(10);
@@ -77,10 +78,10 @@ public sealed class AdminOverviewService(
             !string.IsNullOrWhiteSpace(google.ClientId), play.Configured, play.RtdnConfigured, enforced,
             MissingSettings(email, google, play, enforced));
 
-        var summary = await BuildSummaryAsync(now, enforced, ct);
+        var (summary, engineProblem) = await BuildSummaryAsync(now, enforced, ct);
         var insights = await insightsBuilder.BuildAsync(now, ct);
         return new AdminOverview(now, (int)CacheTtl.TotalSeconds, health, logSummary, configuration, summary,
-            BuildAlerts(health, logSummary, configuration, summary, insights), insights);
+            BuildAlerts(health, logSummary, configuration, summary, insights, engineProblem), insights);
     }
 
     private async Task<OverviewHealth> BuildHealthAsync(CancellationToken ct)
@@ -98,7 +99,7 @@ public sealed class AdminOverviewService(
             all.Count - pending.Count, all.Count, pending);
     }
 
-    private async Task<OverviewSummary> BuildSummaryAsync(DateTimeOffset now, bool enforced, CancellationToken ct)
+    private async Task<(OverviewSummary Summary, string? EngineProblem)> BuildSummaryAsync(DateTimeOffset now, bool enforced, CancellationToken ct)
     {
         var since7 = now.AddDays(-7);
         var usersTotal = await db.Users.AsNoTracking().CountAsync(ct);
@@ -114,15 +115,25 @@ public sealed class AdminOverviewService(
 
         // Same rules as the planning engine: only active exercises count, and the mapper decides which are usable.
         var active = await db.ExerciseCatalog.AsNoTracking().Where(x => x.IsActive).ToListAsync(ct);
-        var mapping = ExerciseCandidateMapper.Map(active);
+        // What the engine can use is counted with the configuration in force. If it cannot be applied the page still renders (it is where an
+        // administrator looks first): the counts then describe the metadata only (catalog-facts mode) and an alert says what failed.
+        string? engineProblem = null;
+        EngineContext context;
+        try { context = (await engineConfig.SnapshotAsync(ct: ct)).Context; }
+        catch (EngineConfigurationUnavailableException failure)
+        {
+            engineProblem = $"{failure.Failure}: {failure.Message}";
+            context = EngineContext.CatalogFacts;
+        }
+        var mapping = ExerciseCandidateMapper.Map(active, context);
         var withoutImages = (await db.Database.SqlQueryRaw<int>(
             """
             SELECT CAST(COUNT(*) AS INTEGER) AS "Value" FROM exercise_catalog c
             WHERE c."IsActive" AND NOT EXISTS (SELECT 1 FROM exercise_catalog_images i WHERE i.exercise_id = c.exercise_id)
             """).ToListAsync(ct)).FirstOrDefault();
 
-        return new OverviewSummary(usersTotal, usersNew, plans, workouts, statuses.Sum(x => x.Count), statuses, enforced,
-            active.Count, withoutImages, mapping.Skipped.Count, mapping.Candidates.Count);
+        return (new OverviewSummary(usersTotal, usersNew, plans, workouts, statuses.Sum(x => x.Count), statuses, enforced,
+            active.Count, withoutImages, mapping.Skipped.Count, mapping.Candidates.Count), engineProblem);
     }
 
     private static IReadOnlyList<OverviewMissingSetting> MissingSettings(
@@ -142,11 +153,15 @@ public sealed class AdminOverviewService(
 
     public static IReadOnlyList<OverviewAlert> BuildAlerts(
         OverviewHealth health, OverviewLogs logs, OverviewConfiguration config, OverviewSummary summary,
-        OverviewInsights? insights = null)
+        OverviewInsights? insights = null, string? engineProblem = null)
     {
         var alerts = new List<OverviewAlert>();
         void Add(string id, string severity, string title, string detail, string link) =>
             alerts.Add(new OverviewAlert(id, severity, title, detail, link));
+
+        if (engineProblem is not null)
+            Add("engine-configuration", "critical", "La configuración del motor no se puede aplicar",
+                $"Los planes y las estadísticas fallan hasta que se corrija ({engineProblem}). Los contadores de ejercicios solo reflejan los metadatos.", ErrorsLink);
 
         if (health.PendingMigrations.Count > 0)
             Add("migrations-pending", "critical", "Migraciones de base de datos pendientes",

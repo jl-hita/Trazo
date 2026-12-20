@@ -257,6 +257,37 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = 
 
 var app = builder.Build();
 
+// Read-only rehearsal of what the engine configuration would seal from the catalog this instance points at:
+//   dotnet Trazo.Api.dll --engine-capture-dry-run
+// It prints the hashes, the provenance and the rejections, writes nothing, applies no migration and starts no server.
+if (args.Contains("--engine-capture-dry-run"))
+{
+    await using var captureScope = app.Services.CreateAsyncScope();
+    var capture = await captureScope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.EngineConfig.EngineConfigPublisher>().CaptureAsync();
+    Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(capture, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+    return capture.Accepted ? 0 : 1;
+}
+
+// Minimal functional check of the engine after a deployment (run by the deploy helper, or by hand):
+//   dotnet Trazo.Api.dll --engine-functional-smoke
+// It resolves the configuration in force, reads the catalog and runs the engine on a few synthetic profiles. It writes nothing, applies no
+// migration, starts no server and exposes nothing over HTTP. Exit code: 0 all checks passed, 1 a check failed, 2 it could not run.
+if (args.Contains("--engine-functional-smoke"))
+{
+    try
+    {
+        await using var smokeScope = app.Services.CreateAsyncScope();
+        var smoke = await smokeScope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.EngineConfig.EngineFunctionalSmokeService>().RunAsync();
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { passed = smoke.Passed, checks = smoke.Results }, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+        return smoke.Passed ? 0 : 1;
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { passed = false, error = ex.GetType().Name }));
+        return 2;
+    }
+}
+
 // Apply all pending EF Core migrations before accepting HTTP traffic.
 // This makes first deployment and subsequent upgrades use the same safe path.
 // Integration tests use the "Testing" environment with their own (non-PostgreSQL) database.
@@ -324,12 +355,36 @@ app.MapGet("/health", () => Results.Ok(new
 }))
 .WithName("Health");
 
-app.MapGet("/health/ready", async (TrazoDbContext db, CancellationToken cancellationToken) =>
+// Liveness (/health) says the process answers. Readiness says the service can do its work: the database answers AND the engine configuration in
+// force is present, intact, compatible, complete and, when the environment fixes them, the sealed legacy hashes are the expected ones.
+// A failure is a 503 whose body carries only a stable code; the detail is in the log.
+app.MapGet("/health/ready", async (TrazoDbContext db, Trazo.Infrastructure.EngineConfig.EngineReadinessService readiness, CancellationToken cancellationToken) =>
 {
-    var canConnect = await db.Database.CanConnectAsync(cancellationToken);
-    return canConnect
-        ? Results.Ok(new { status = "ready", database = "available" })
-        : Results.Problem("Database is not available.", statusCode: StatusCodes.Status503ServiceUnavailable);
+    var canConnect = false;
+    try { canConnect = await db.Database.CanConnectAsync(cancellationToken); } catch (Exception) when (!cancellationToken.IsCancellationRequested) { }
+    if (!canConnect)
+        return Results.Problem("Database is not available.", statusCode: StatusCodes.Status503ServiceUnavailable);
+
+    var report = await readiness.CheckAsync(cancellationToken);
+    if (!report.Ready)
+        return Results.Json(new { status = "unavailable", database = "available", reason = report.Code }, statusCode: StatusCodes.Status503ServiceUnavailable);
+
+    var engine = report.Engine!;
+    return Results.Ok(new
+    {
+        status = "ready",
+        database = "available",
+        engine = new
+        {
+            status = "valid",
+            configId = engine.ConfigId,
+            source = engine.Source,
+            contributionSet = engine.ContributionSet,
+            priorityModel = engine.PriorityModel,
+            selectionRule = engine.SelectionRule,
+            expectedHashes = engine.ExpectedHashes.ToString().ToLowerInvariant()
+        }
+    });
 })
 .WithName("Readiness");
 
@@ -497,6 +552,7 @@ app.MapGet("/api/v1/exercises/{id}/images/{slot:int}", async (
 .WithName("GetExerciseImage");
 
 app.Run();
+return 0;
 
 public partial class Program
 {

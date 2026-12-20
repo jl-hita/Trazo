@@ -196,7 +196,7 @@ internal static class FixtureMetadata
 
     public static ExerciseCatalogItem Described(this ExerciseCatalogItem item)
     {
-        var candidate = ExerciseCandidateMapper.Map([item]).Candidates.SingleOrDefault();
+        var candidate = ExerciseCandidateMapper.MapCatalogFacts([item]).Candidates.SingleOrDefault();
         if (candidate is null) return item;
         var described = candidate.Described();
         item.EffectiveSecondaryMuscles = described.EffectiveSecondaryMuscleGroups!.Select(m => m.ToString()).ToArray();

@@ -81,6 +81,8 @@ jobs:
           dotnet-version: "10.0.x"
       - name: Validate deployment shell scripts
         run: for f in deploy/scripts/*.sh deploy/tests/*.sh; do bash -n "$f"; done
+      - name: Test the engine readiness check of the deploy smoke
+        run: bash deploy/tests/engine-ready-smoke.test.sh
       - name: Restore
         run: dotnet restore Trazo.sln
       - name: Build
@@ -204,14 +206,33 @@ jobs:
       - name: Test the installer and the public routes
         run: sudo CI=true bash deploy/tests/nginx-site.test.sh
 
+  # El helper de despliegue y su instalación: transición de versión con señales reales, instalación atómica y la invocación REAL de systemd-run
+  # (el runner es desechable, con systemd como PID 1: solo se crean unidades y un usuario de prueba, nunca nada de TRAZO).
+  deploy-scripts:
+    needs: reuse
+    if: needs.reuse.outputs.tested != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Syntax of the deployment scripts
+        run: for f in deploy/scripts/*.sh deploy/tests/*.sh; do bash -n "$f"; done
+      - name: Version transition, windows, journal and interruptions
+        run: bash deploy/tests/deploy-transition.test.sh
+      - name: Optional timeouts file of the helper (needs root)
+        run: sudo REQUIRE_ROOT=1 bash deploy/tests/deploy-timeouts.test.sh
+      - name: Atomic and recoverable installation of the helper
+        run: bash deploy/tests/helper-install.test.sh
+      - name: Real systemd-run invocation of the functional smoke
+        run: sudo REQUIRE_SYSTEMD=1 bash deploy/tests/systemd-run-real.test.sh
+
   # Un único check estable para el resto del repositorio: falla si cualquier reparto falla o se cancela.
   build-and-test:
     if: always()
-    needs: [reuse, test, scorecard-verdict, postgres, nginx]
+    needs: [reuse, test, scorecard-verdict, postgres, nginx, deploy-scripts]
     runs-on: ubuntu-latest
     steps:
       - if: needs.reuse.outputs.tested != 'true'
-        run: test "${{ needs.test.result }}" = "success" && test "${{ needs.scorecard-verdict.result }}" = "success" && test "${{ needs.postgres.result }}" = "success" && test "${{ needs.nginx.result }}" = "success"
+        run: test "${{ needs.test.result }}" = "success" && test "${{ needs.scorecard-verdict.result }}" = "success" && test "${{ needs.postgres.result }}" = "success" && test "${{ needs.nginx.result }}" = "success" && test "${{ needs.deploy-scripts.result }}" = "success"
       - if: needs.reuse.outputs.tested == 'true'
         run: echo "Este código ya pasó la batería completa en su pull request."
 

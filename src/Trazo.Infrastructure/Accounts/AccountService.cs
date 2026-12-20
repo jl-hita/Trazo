@@ -87,6 +87,10 @@ public static class AccountData
         // is generalised (closed vocabularies, plan length in bands of four, no limitations, equipment, priorities, seed or dates).
         // SampleGroupId is a new random value, filled only with the user's research consent. See docs/account-deletion.md.
         typeof(EngineResearchObservation), typeof(EngineResearchDecision),
+        // The engine configuration: coefficients, priorities, rules, manifests and the log of which one was activated when. Content of the engine
+        // and the role (never the person) that activated it; no user in any of them.
+        typeof(Trazo.Domain.Engine.EngineContributionSet), typeof(Trazo.Domain.Engine.EnginePriorityModel), typeof(Trazo.Domain.Engine.EngineSelectionRule),
+        typeof(Trazo.Domain.Engine.EngineConfigRow), typeof(Trazo.Domain.Engine.EngineActivation),
         // Business books of the owner: they refer to suppliers and customers, never to app users.
         typeof(Trazo.Domain.Fiscal.FiscalEntry), typeof(Trazo.Domain.Fiscal.FiscalClosure), typeof(Trazo.Domain.Fiscal.FiscalAuditEntry)
     };

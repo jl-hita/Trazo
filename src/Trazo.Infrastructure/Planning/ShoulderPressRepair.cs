@@ -27,7 +27,9 @@ public static class ShoulderPressRepair
         string[] patterns = [nameof(TrainingMovementPattern.HorizontalPush), nameof(TrainingMovementPattern.VerticalPush)];
         var presses = (await db.ExerciseCatalog.AsNoTracking().Where(x => patterns.Contains(x.MovementPattern)).Select(x => x.Id).ToListAsync())
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var facts = ExerciseFacts.From(ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates);
+        // Facts about the exercises (demanding and one-sided lifts), not coefficients or priorities: the named catalog-facts mode, which does not
+        // depend on the engine configuration (and so also covers exercises a configuration does not know yet).
+        var facts = ExerciseFacts.From(ExerciseCandidateMapper.MapCatalogFacts(await db.ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates);
         var ids = plans.Keys.ToList();
         var sessions = await db.PlannedSessions.Where(s => ids.Contains(s.PlanId) && s.Status == PlannedSessionStatus.Planned).ToListAsync();
         var wrong = sessions.Where(s => LimitationRules.ProtectStored(s.PrescriptionJson, plans[s.PlanId], presses) != s.PrescriptionJson)

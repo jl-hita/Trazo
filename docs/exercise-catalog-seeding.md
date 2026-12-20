@@ -34,3 +34,11 @@ Before the API starts accepting requests, startup runs these steps in order:
 Edit the JSON files and review the diff, especially planning metadata and `requiredEquipment`. Raise the entry's `version` when
 its content changes (it is recorded in plans as part of the catalog version). The artifact published by a deployment is a view
 of the database, not the source of the seed.
+
+## The seed and the engine configuration
+
+The engine configuration (see `engine-configuration.md`) is captured from the catalog table as it stands the first time that version starts, not from this
+seed. From then on the three fields `muscleContributions`, `selectionPriority` and `liftSpecificity` of an exercise in that configuration belong to it:
+the seeder does **not** rewrite them (it still writes everything else), and says in the log how many seed rows differ. Changing any of them in the seed is
+therefore a change of configuration: it needs a new contribution set or priority model. Exercises the configuration does not contain (new in the seed) are
+written in full but are not engine candidates until a new configuration contains them.

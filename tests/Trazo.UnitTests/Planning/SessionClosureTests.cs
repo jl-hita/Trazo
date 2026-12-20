@@ -53,7 +53,7 @@ public sealed class SessionClosureTests : PlansApiBase
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
         var plans = await db.TrainingPlans.AsNoTracking().ToDictionaryAsync(p => p.Id);
-        var facts = ExerciseFacts.From(ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates);
+        var facts = ExerciseFacts.From(ExerciseCandidateMapper.MapCatalogFacts(await db.ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates);
         var pending = await db.PlannedSessions.AsNoTracking().Where(s => s.Status == PlannedSessionStatus.Planned).ToListAsync();
         Assert.NotEmpty(pending);
         foreach (var session in pending)
@@ -87,7 +87,7 @@ public sealed class SessionClosureTests : PlansApiBase
         Assert.NotEmpty(withOneSided);
         await AssertClosedAsync("generation with one-sided exercises");
         using var check = _factory.Services.CreateScope();
-        var catalog = ExerciseCandidateMapper.Map(await check.ServiceProvider.GetRequiredService<TrazoDbContext>().ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates;
+        var catalog = ExerciseCandidateMapper.MapCatalogFacts(await check.ServiceProvider.GetRequiredService<TrazoDbContext>().ExerciseCatalog.AsNoTracking().ToListAsync()).Candidates;
         Assert.All(withOneSided, s =>
             Assert.True(s.EstimatedDurationMinutes > SessionClosure.Minutes(s.PrescriptionJson, SessionModel.Generated),
                 $"{s.Title}: the second side is not in the minutes"));

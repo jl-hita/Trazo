@@ -8,6 +8,7 @@ using Npgsql;
 using Trazo.Infrastructure.Persistence;
 using Trazo.Domain.Training;
 using Trazo.Application.Catalog;
+using Trazo.Application.EngineConfig;
 
 namespace Trazo.Infrastructure.Seeding;
 
@@ -17,7 +18,7 @@ namespace Trazo.Infrastructure.Seeding;
 /// records/images that have been locally curated in TRAZO. Exercises of the seed are never changed (their images still are).
 /// </summary>
 public sealed class ExerciseLibraryImportService(
-    TrazoDbContext db, ExerciseSeedIndex seedIndex, ILogger<ExerciseLibraryImportService> logger)
+    TrazoDbContext db, ExerciseSeedIndex seedIndex, ILogger<ExerciseLibraryImportService> logger, IEngineFieldGuard? engineFields = null)
 {
     private const int MaxArchiveBytes = 512 * 1024 * 1024;
     private const int MaxImageBytes = 2 * 1024 * 1024;
@@ -100,6 +101,11 @@ public sealed class ExerciseLibraryImportService(
             throw new InvalidDataException($"{invalid.Count} exercise(s) have invalid metadata; nothing was imported. " + string.Join(" ",
                 invalid.Take(20).Select(r => $"'{r.Parsed.Validation.Metadata.Id}' — {r.Parsed.Validation.Describe()}")));
 
+        // The coefficients, priority and lift specificity of an exercise the engine configuration in force knows are not rewritten by an
+        // import (null: it cannot be known, so every existing row is kept as it is).
+        IReadOnlySet<string>? sealedIds = engineFields is null ? new HashSet<string>() : await engineFields.ProtectedExerciseIdsAsync(cancellationToken);
+        var protection = new EngineProtection(sealedIds is null, sealedIds?.ToArray() ?? []);
+
         var connection = (NpgsqlConnection)db.Database.GetDbConnection();
         var shouldClose = connection.State != System.Data.ConnectionState.Open;
         if (shouldClose) await connection.OpenAsync(cancellationToken);
@@ -116,7 +122,7 @@ public sealed class ExerciseLibraryImportService(
             foreach (var (record, (source, validation)) in records)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                var changed = await UpsertExerciseAsync(connection, transaction, record, source, validation.Metadata, manifest, cancellationToken);
+                var changed = await UpsertExerciseAsync(connection, transaction, record, source, validation.Metadata, manifest, protection, cancellationToken);
                 if (changed == 0) { preserved++; continue; }
                 if (changed == 1) inserted++; else updated++;
             }
@@ -178,8 +184,10 @@ public sealed class ExerciseLibraryImportService(
         return (source, ExerciseMetadataValidator.Validate(metadata));
     }
 
+    private sealed record EngineProtection(bool All, string[] Ids);
+
     private static async Task<int> UpsertExerciseAsync(NpgsqlConnection connection, NpgsqlTransaction transaction,
-        JsonElement record, string source, ExerciseMetadata e, Manifest manifest, CancellationToken ct)
+        JsonElement record, string source, ExerciseMetadata e, Manifest manifest, EngineProtection protection, CancellationToken ct)
     {
         const string sql = """
             INSERT INTO exercise_catalog
@@ -202,10 +210,16 @@ public sealed class ExerciseLibraryImportService(
                 "MovementPattern" = EXCLUDED."MovementPattern", "PrimaryMuscles" = EXCLUDED."PrimaryMuscles",
                 "SecondaryMuscles" = EXCLUDED."SecondaryMuscles", "MinimumExperience" = EXCLUDED."MinimumExperience",
                 "SuitableGoals" = EXCLUDED."SuitableGoals", "RequiredEquipment" = EXCLUDED."RequiredEquipment",
-                "SelectionPriority" = EXCLUDED."SelectionPriority", "UpdatedAt" = NOW(),
+                "SelectionPriority" = CASE WHEN @protect_all OR exercise_catalog.exercise_id = ANY(@protected_ids)
+                                           THEN exercise_catalog."SelectionPriority" ELSE EXCLUDED."SelectionPriority" END,
+                "UpdatedAt" = NOW(),
                 -- The archive does not carry the planning metadata, so changed content has to be reviewed again.
                 "EffectiveSecondaryMuscles" = '{}', "Emphasis" = '{}', "LimitationAreas" = '{}', "AllowedTechniques" = '{}', "MetadataReviewed" = FALSE,
-                "LiftSpecificity" = '', "MuscleContributions" = '{}', "MuscleFunctions" = '{}', "PreferredMinRepetitions" = NULL, "PreferredMaxRepetitions" = NULL,
+                "LiftSpecificity" = CASE WHEN @protect_all OR exercise_catalog.exercise_id = ANY(@protected_ids)
+                                         THEN exercise_catalog."LiftSpecificity" ELSE '' END,
+                "MuscleContributions" = CASE WHEN @protect_all OR exercise_catalog.exercise_id = ANY(@protected_ids)
+                                              THEN exercise_catalog."MuscleContributions" ELSE '{}' END,
+                "MuscleFunctions" = '{}', "PreferredMinRepetitions" = NULL, "PreferredMaxRepetitions" = NULL,
                 "AllowedMinRepetitions" = NULL, "AllowedMaxRepetitions" = NULL
             WHERE EXISTS (SELECT 1 FROM exercise_catalog_import_metadata m
                           WHERE m.exercise_id = EXCLUDED.exercise_id AND m.is_locally_curated = FALSE)
@@ -234,6 +248,8 @@ public sealed class ExerciseLibraryImportService(
         command.Parameters.AddWithValue("goals", e.SuitableGoals);
         command.Parameters.AddWithValue("required_equipment", e.RequiredEquipment);
         command.Parameters.AddWithValue("priority", e.SelectionPriority);
+        command.Parameters.AddWithValue("protect_all", protection.All);
+        command.Parameters.AddWithValue("protected_ids", protection.Ids);
         var scalar = await command.ExecuteScalarAsync(ct);
         if (scalar is null) return 0;
 

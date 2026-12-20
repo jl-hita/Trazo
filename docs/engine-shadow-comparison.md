@@ -1,0 +1,34 @@
+# Shadow comparison (stage F5): types, decision port and offline runner
+
+Status: infrastructure only. Nothing here is connected to plan generation, to the database, to Android or to the admin panel, and no
+selection rule, priority or coefficient is defined or changed by it.
+
+## What exists
+
+| Piece | File | Role |
+|---|---|---|
+| Types and classifier (F5.1) | `Application/EngineConfig/ShadowComparison.cs` | Describes one decision (`ShadowDecision`) and classifies how two decisions for the same gap differ (`ShadowComparer`): a `DifferenceKind`, a structural `DifferenceSeverity` (informational, relevant, potentially critical), a `Comparability` (comparable, incomplete, not comparable) and stable note codes. |
+| Decision port (F5.2) | `Application/EngineConfig/ShadowRunner.cs` | `IShadowCandidateSource` obtains the candidates of a gap (hard filters included); `IShadowDecider` decides from them. They are separate, so both sides always receive the same facts. `RecordedDecisions` replays exported decisions and contains no rule. |
+| Offline runner (F5.3) | `Application/EngineConfig/ShadowRunner.cs` | `ShadowRunner.Run` runs two deciders over a set of gaps and returns an identified, deterministic result (`ShadowRunResult`): run id, rule, configuration and engine version of both sides, a hash of every input, the issues found, and the comparison. |
+
+## Guarantees (tested)
+
+- Pure: no database, clock, randomness, file, logger or `Trazo.Infrastructure` reference in either file (a source scan test pins it).
+- Deterministic: the same inputs give the same bytes whatever the order of the gaps and of the candidates.
+- A failing decider or source is a technical error for that gap; the run goes on; the exception message never reaches the report.
+- Unknown data (`Evaluated = false`) is carried and reported, never read as zero.
+- A difference without a declared decisive criterion stays `Unexplained`; nothing is forced into a class.
+- Two engine versions, or a decision with no configuration id, make the comparison `NotComparable` (excluded from the change counts, counted apart).
+
+## What it does not do
+
+- It does not decide whether an alternative is better. Severity is about how much human attention a difference deserves, from structure only.
+- It contains no selection rule. A decider is whatever implements `IShadowDecider`; the tests use synthetic doubles, so their results are not engine output.
+- Legacy against legacy proves nothing about two different rules. A run whose sides are the same rule and configuration is reported as an invalid comparison.
+- It stores nothing and handles no user data: gaps and candidates are identifiers.
+
+## Pending for the next step (F5.4 and beyond)
+
+- A real decider for the current engine, which needs the generator to expose its candidate lists and its decisive criterion without changing its result (observer in the generator; parity to be proved with the golden unchanged).
+- A synthetic candidate rule, used only in tests, to exercise every class.
+- Everything that depends on professional content (real alternative rule, curated priorities) and on the owner's decisions.

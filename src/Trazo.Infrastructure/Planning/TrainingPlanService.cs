@@ -102,7 +102,7 @@ public interface ITrainingPlanService
 /// training history without pre-generating the whole macrocycle. A period is a calendar week in calendar mode and a group
 /// of consecutive sessions in sequence mode. Every method is scoped to the supplied user and their active plan.
 /// </summary>
-public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILoadAvailabilitySource loadSource, ILogger<TrainingPlanService>? logger = null) : ITrainingPlanService
+public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider clock, IUserTimeZone zones, ISubscriptionService subscriptions, RequestLanguage language, ClientCapabilities client, ILoadAvailabilitySource loadSource, Trazo.Infrastructure.EngineConfig.EngineConfigService engineConfig, ILogger<TrainingPlanService>? logger = null) : ITrainingPlanService
 {
     public const string LockedMessage = "Este plan se generó automáticamente: para usarlo necesitas Premium.";
     /// <summary>
@@ -371,7 +371,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         plan.EngineVersion = generation.EngineVersion;
         AddMesocycle(plan, firstSlot, generation, now, 1, MesocycleGenerationTrace.Capture(
             profile, planSeed, firstSlot, candidates.Candidates, generation, rotationPosition: 0, continuesPreviousBlock: false,
-            previousBlockExerciseIds: null, loadReferences: loads, learnedTargets: null, now, techniques, density: density));
+            previousBlockExerciseIds: null, loadReferences: loads, learnedTargets: null, now, techniques, density: density,
+            engineConfig: await CurrentEngineStampAsync(ct)));
 
         db.TrainingPlans.Add(plan);
         try
@@ -820,8 +821,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var sessions = planned.Where(s => s.WeekNumber == lastWeek).Select(s => s.PrescriptionJson).ToList();
         var leads = sessions.SelectMany(json => PrescriptionJson.Read(json).Where(e => e.Role == ExerciseRole.PrimaryLift)).ToList();
         var ids = leads.Select(l => l.ExerciseId).Distinct().ToList();
-        var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-            .Select(e => new { e.Id, e.MovementPattern, e.LiftSpecificity }).ToDictionaryAsync(e => e.Id, ct);
+        var engine = await CurrentEngineContextAsync(ct);
+        var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
+            .Select(e => new { e.Id, e.MovementPattern, e.LiftSpecificity }).ToListAsync(ct))
+            .Where(e => engine.Priorities.Covers(e.Id))
+            .ToDictionary(e => e.Id, e => new { e.MovementPattern, LiftSpecificity = engine.Priorities.LiftSpecificity(e.Id, e.LiftSpecificity) });
         return plan.PriorityLifts.Select(family =>
         {
             var found = leads.Where(l => catalog.TryGetValue(l.ExerciseId, out var item) && item.LiftSpecificity.Length > 0
@@ -2052,10 +2056,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var prescribed = sessions.Where(s => s.Week >= 1).ToList();
         var ids = recent.SelectMany(l => l.Sets.Select(s => s.ExerciseId)).Concat(prescribed.SelectMany(s => PrescriptionJson.Read(s.Json).Select(e => e.ExerciseId)))
             .Distinct().ToList();
+        var context = await CurrentEngineContextAsync(ct);
         var muscles = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
                 .Select(e => new { e.Id, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
+            .Where(e => context.Contributions.Covers(e.Id))
             .ToDictionary(e => e.Id, e => (Primary: (IReadOnlyList<string>)e.PrimaryMuscles, Secondary: (IReadOnlyList<string>)e.EffectiveSecondaryMuscles,
-                Coefficients: (IReadOnlyDictionary<string, decimal>)e.MuscleContributions));
+                Coefficients: context.Contributions.Contributions(e.Id, e.MuscleContributions)));
 
         var windowStart = now.AddDays(-7);
         var workouts = recent.Where(l => l.PerformedAt > windowStart).Select(l => new DoseWorkout(l.PerformedAt,
@@ -3308,7 +3314,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         // The trace records the inputs this block was really generated from, read now: the plan may have changed since it was created.
         var trace = MesocycleGenerationTrace.Capture(
             profile, plan.Seed, slot, candidates.Candidates, generation, rotationPosition, continues, previousIds, loadReferences, usedTargets,
-            clock.GetUtcNow(), techniques, await ShadowCarryAsync(plan, slot, profile, ct), density);
+            clock.GetUtcNow(), techniques, await ShadowCarryAsync(plan, slot, profile, ct), density, await CurrentEngineStampAsync(ct));
         return new(generation, trace, usedTargets is null ? [] : learning.Decisions);
     }
 
@@ -3445,7 +3451,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             Id = Guid.NewGuid(), PlanId = plan.Id, Sequence = slot.Sequence, PhaseSequenceNumber = slot.PhaseSequenceNumber,
             PhaseType = slot.PhaseType, IsDeload = slot.IsDeload, StartWeek = slot.StartWeek, Weeks = slot.Weeks, CreatedAt = now,
             GenerationSnapshotJson = trace.SnapshotJson, SnapshotSchemaVersion = trace.SnapshotSchemaVersion,
-            EngineVersion = trace.EngineVersion, CatalogFingerprint = trace.CatalogFingerprint, GeneratedAt = trace.GeneratedAt
+            EngineVersion = trace.EngineVersion, CatalogFingerprint = trace.CatalogFingerprint, GeneratedAt = trace.GeneratedAt,
+            EngineConfigId = trace.EngineConfigId
         };
         foreach (var session in generation.Sessions)
             mesocycle.Sessions.Add(NewSession(plan.Id, mesocycle.Id, session, now));
@@ -3707,8 +3714,23 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         return result;
     }
 
+    private Task<Trazo.Application.EngineConfig.EngineSnapshot>? engineSnapshot;
+
+    /// <summary>
+    /// The engine configuration in force, resolved once per request: the calculation and the trace of the block both read it from this one
+    /// snapshot. If it cannot be resolved the operation fails (<see cref="Trazo.Application.EngineConfig.EngineConfigurationUnavailableException"/>).
+    /// </summary>
+    private Task<Trazo.Application.EngineConfig.EngineSnapshot> CurrentEngineSnapshotAsync(CancellationToken ct) =>
+        engineSnapshot ??= engineConfig.SnapshotAsync(ct: ct);
+
+    private async Task<Trazo.Application.EngineConfig.EngineContext> CurrentEngineContextAsync(CancellationToken ct) =>
+        (await CurrentEngineSnapshotAsync(ct)).Context;
+
+    private async Task<Trazo.Application.EngineConfig.EngineConfigStamp> CurrentEngineStampAsync(CancellationToken ct) =>
+        (await CurrentEngineSnapshotAsync(ct)).Stamp;
+
     private async Task<CandidateMappingResult> LoadCandidatesAsync(CancellationToken ct) =>
-        ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct));
+        ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct), await CurrentEngineContextAsync(ct));
 
     /// <summary>Sessions can be used in the current week and the one before (to log a late workout).</summary>
     private string? WindowCheck(TrainingPlan plan, PlannedSession session)
