@@ -299,7 +299,22 @@ public sealed record ShortfallEffect(
     int Attempt, string GapId, string Muscle, decimal ShortfallBefore, decimal ShortfallAfter, bool Persists, bool Exhausted, int? Session, int? Sets) : SelectionEvent(Attempt);
 
 /// <summary>The alternatives returned and why (delivery 7).</summary>
-public sealed record AlternativesCut(int Attempt, string GapId, string MatchLevel, IReadOnlyList<string> PoolIds, int Limit, IReadOnlyList<string> ReturnedIds) : SelectionEvent(Attempt);
+public sealed record AlternativesCut(int Attempt, string GapId, string MatchLevel, IReadOnlyList<string> PoolIds, int Limit, IReadOnlyList<string> ReturnedIds) : SelectionEvent(Attempt)
+{
+    /// <summary>What the finder says of each returned alternative, as it returns it (delivery 7); null for a trace of an earlier delivery.</summary>
+    public IReadOnlyList<ReturnedAlternative>? Details { get; init; }
+}
+
+/// <summary>One alternative as the finder hands it back (delivery 7). <see cref="Similarity"/> is null when the replaced exercise is no longer in the catalog.</summary>
+public sealed record ReturnedAlternative(
+    string ExerciseId, string MatchLevel, string? Similarity, IReadOnlyList<string> LostMuscles, IReadOnlyList<string> LostFunctions, bool LessLoadable, bool InRotationPool);
+
+/// <summary>
+/// What a request for alternatives asked (delivery 7): the exercise to replace, what the caller said about the person (null / empty when it said nothing, which filters nothing),
+/// the primary muscles used for the comparison and the limit actually applied (1 to 10).
+/// </summary>
+public sealed record AlternativesRequested(
+    int Attempt, string GapId, string? Goal, string? Experience, IReadOnlyList<string> Equipment, IReadOnlyList<string> PrimaryMuscles, int Excluded, int Limit) : SelectionEvent(Attempt);
 
 /// <summary>The lead of each session of the plan (delivery 4).</summary>
 public sealed record SessionLead(int Session, string? LeadFamily, string? OpeningPattern, IReadOnlyList<string> Warnings);

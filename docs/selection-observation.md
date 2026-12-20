@@ -42,7 +42,7 @@ and a test checks that equal scores are ordered by it.
 - **A decisive criterion.** The generator orders accessories with about fifteen chained keys and main slots by successive narrowing; it
   does not record which key decided. The events give the order and the intermediate lists, not a verdict. Naming the deciding rule is the
   work of the candidate decider (next stage), not something this stage invents.
-- **Discard reasons for accessory and shortfall candidates, and in the alternative finder.** Their filters are single boolean
+- **Discard reasons for accessory and shortfall candidates, and in the alternative finder.** (Since F5.2 deliveries 5-7 they are reported; see those sections.) Their filters are single boolean
   conjunctions; only the survivors are reported. Reporting reasons would require restructuring those filters, which this stage does not do.
 - **Tolerance, novelty, continuity.** They do not exist as rules inside the generator: tolerance reaches it as exclusions
   (`Excluded` discards), continuity and novelty as the previous block's exercises and the rotation index (visible in `OrderedOrRotated`).
@@ -157,7 +157,7 @@ place where immutability is enforced.
 ### Still not covered (belongs to later deliveries)
 
 Caller-side declaration of inherited constraints (delivery 3); the main slot's gaps, candidates, orderings, window, rotation, weekly use, losers and decisive criterion (delivery 4,
-below); the accessory slots (delivery 5, below); the shortfall step (delivery 6, below); alternatives (7); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
+below); the accessory slots (delivery 5, below); the shortfall step (delivery 6, below); the alternative finder (delivery 7, below); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
 
 ## F5.2 delivery 3: constraints the caller applied before the generator
 
@@ -368,3 +368,47 @@ and without an observer, a throwing observer, concurrent runs equal to solo runs
 candidate invented/omitted, wrong detection magnitude/order/omission, wrong cause, wrong ordering values/sort, wrong decisive criterion/rule, wrong choice, wrong effect, wrong exhausted flag, wrong session/sets, ahead candidates not
 marked, another attempt, observer altering the result, observer adding a filter, shoulder step survivors/disposition/key) are each caught. Cost on the real catalog (40 requests x 3): without an observer 5.76 MB per request
 (delivery 5: 5.78 MB, unchanged); with one 6.73 MB, 212 events per request on average (+7 KB and +12 events over delivery 5); the largest run of a 1 620-request sweep emitted 901 events (limit 5 000).
+
+## F5.2 delivery 7: the alternative finder
+
+`TrainingExerciseAlternativeFinder.Find` (the "exercise swap") now emits F5.2 events when an observer is passed. The finder only proposes a ranked list: it never changes a plan, so
+there is no "incorporation" event. The caller (the plan service) decides what to do with the list, and that happens outside the generator, so it is outside this trace. Each request is its own run (no header, no summary),
+attempt 0, gap `alt:{currentExerciseId}`, numbered from 1. The F5.1 `AlternativesRanked` event is emitted as before, in the same place, and its shape did not change.
+
+### The real flow, and what is observed at each point
+
+| Step | What the finder does | Event |
+|---|---|---|
+| Request | Takes the exercise to replace, the primary muscles (the caller's, or the exercise's own), goal, experience, equipment, exclusions and the limit (clamped to 1-10) | `AlternativesRequested` (what was asked and the limit actually applied) |
+| Pool | The catalog less the exercise being replaced | `GapOpened(Alternatives, Origin "AlternativesPool")`, `PoolSize`, `Reason "CurrentExerciseNotInCatalog"` when the exercise is unknown |
+| No muscles | Nothing to compare: early return | `GapResolved(NoneAvailable, DetailCode "NoPrimaryMuscles")` |
+| Eligibility (X-01) | One conjunction: reviewed or owned, not excluded, experience, goal, equipment | `CandidatesEvaluated` with survivors and each removal as `ExcludedByHardFilter` with `DetailCode` `NotReviewed`, `Excluded`, `ExperienceTooHigh` (+ level), `GoalMismatch` or `MissingEquipment` (+ first missing token), the first condition in that order that fails |
+| Match level (X-02) | Same movement pattern and a shared primary muscle; only if nobody matches, any exercise sharing a primary muscle (not core) | `CandidatesEvaluated` with `CannotCoverGap` for the eligible exercises that did not match; the level is the reason |
+| Nobody matches | Early return | `GapResolved(NoneAvailable, DetailCode "NoMatch")` |
+| Ranking (X-03) | Eight keys: overlap, thrust-for-hinge, priority at least the usual one, lost functions, less loadable on an isolation exercise, share kept, priority, id | `OrderingApplied(ORD.ALT)` with the eight values of every candidate and the key that separated each from the previous one (`SeparatedBy`) |
+| Rotation pool and limit (X-04) | First three within 20 priority points of the best; the first `limit` are returned | `AlternativesRanked` (F5.1) and `AlternativesCut` (match level, pool, applied limit, returned ids, and `Details` per returned alternative: level, similarity (X-05), lost muscles, lost functions, less loadable, in rotation pool) |
+| End | The first alternative is the one the finder puts forward | `GapResolved(Chosen, SelectedId = first returned, Via "FirstReturned")`; losers are the rest of the ranking: `LostByOrdering` by X-03 with `DecidedByKey` for those returned, by X-04 (no key) for those past the limit |
+
+### Decisive criterion
+
+It is the first key separating the first from the second in the ranking, as recomputed from the values: overlap, thrust, lost functions and share kept are `MuscleCoverage`; the usual-priority flag and the priority are
+`IntrinsicPriority`; the loadability key is `Equipment`; the id is `TieBreak`. With one candidate nothing is compared and the state is `NotApplicable`.
+
+### Contract changes (additive)
+
+New event `AlternativesRequested`; `AlternativesCut` (defined, never emitted before) gets an optional `Details` list of `ReturnedAlternative`; the `ORD.ALT` ordering has its eight keys; X-02 and X-05 move from
+not observed to observed. No existing event changed shape.
+
+### Not covered
+
+A "chosen" alternative is only the first of the returned list: whether the caller shows it, lets the person pick another or swaps it into a plan is not visible to the finder and is not traced here. The pre-filters of the
+caller (what it passes as exclusions and equipment) are reported as received, not explained.
+
+### Guarantees (executed by the tests)
+
+`SelectionAlternativesFidelityTests` (21 tests): literal runs on the real catalog checked against facts of the catalog (discard causes, match level, priorities), a missing-equipment token oracle, an excluded-exercise
+counterfactual, limits 0/2/25, no-match and no-muscle early returns, an unknown exercise, an invariant sweep over every catalog exercise in three contexts (conservation between steps, the F5.1 event, the returned
+list, ordering recomputed from the values), a direct trace test of every key's criterion, parity of the result, inputs and errors with and without an observer, a throwing observer, concurrent runs equal to solo runs and
+re-entrancy. Twenty-four mutants (gap omitted, wrong limit, pool size, reason, qualifier, survivors, rule, comparison value, ordering, criterion, alternative put forward, cut losers, level, similarity, detail codes,
+another attempt, observer altering the result, observer adding a filter, missing token, excluded cause, details dropped) are each caught. Cost per request on the real catalog: without an observer 46.7 KB, identical to
+before; with one 109 KB and 8 events.

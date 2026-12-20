@@ -35,7 +35,8 @@ public static class SelectionOrderings
         SelectionOrderingIds.Pool => Pool,
         SelectionOrderingIds.Accessories => Accessories,
         SelectionOrderingIds.Shortfall => Shortfall,
-        SelectionOrderingIds.Rotation or SelectionOrderingIds.Alternatives => [],
+        SelectionOrderingIds.Alternatives => Alternatives,
+        SelectionOrderingIds.Rotation => [],
         _ => null
     };
 
@@ -48,6 +49,19 @@ public static class SelectionOrderings
         new("Score", true, "P-07", true),
         new("TieBreak", false, "T-02", true),
         new("ExerciseId", false, "P-08", false)
+    });
+
+    /// <summary>The eight keys of the alternatives, in the order the finder sorts by them (F5.2 delivery 7).</summary>
+    private static readonly IReadOnlyList<OrderingKey> Alternatives = Array.AsReadOnly(new OrderingKey[]
+    {
+        new("Overlap", true, "X-03", true),
+        new("ThrustForHinge", false, "X-03", true),
+        new("UsualPriority", true, "X-03", true),
+        new("LostFunctions", false, "X-03", true),
+        new("LessLoadable", false, "X-03", true),
+        new("Kept", true, "X-03", true),
+        new("SelectionPriority", true, "X-03", false),
+        new("ExerciseId", false, "X-03", false)
     });
 
     /// <summary>The seven keys of the shortfall candidates, in the order <c>FillShortfalls</c> sorts by them (F5.2 delivery 6).</summary>
@@ -161,10 +175,10 @@ public static class SelectionRuleCatalog
         new("H-02", RuleNature.OrderingOrChoice, RuleStage.Shortfall, "Candidates for the shortfall", RuleCoverage.Observed, 6, [SelectionDisposition.NotConsideredForFunction, SelectionDisposition.LostByOrdering], SelectionOrderingIds.Shortfall, true, false, true),
         new("H-03", RuleNature.OrderingOrChoice, RuleStage.Shortfall, "Placement: first candidate that fits, in the shortest session", RuleCoverage.Observed, 6, [SelectionDisposition.DidNotFit], null, false, true, false),
         new("X-01", RuleNature.FilterOrReduction, RuleStage.Alternatives, "Eligible alternatives", RuleCoverage.Observed, 7, [SelectionDisposition.ExcludedByHardFilter], null, false, false, false),
-        new("X-02", RuleNature.DefinitionOrLabel, RuleStage.Alternatives, "Match level of the alternatives", RuleCoverage.NotObserved, 7, [], null, false, false, false),
+        new("X-02", RuleNature.DefinitionOrLabel, RuleStage.Alternatives, "Match level of the alternatives", RuleCoverage.Observed, 7, [SelectionDisposition.CannotCoverGap], null, false, false, false),
         new("X-03", RuleNature.OrderingOrChoice, RuleStage.Alternatives, "Ranking of the alternatives", RuleCoverage.Observed, 7, [SelectionDisposition.LostByOrdering], SelectionOrderingIds.Alternatives, true, true, false),
         new("X-04", RuleNature.OrderingOrChoice, RuleStage.Alternatives, "Rotation group and limit", RuleCoverage.Observed, 7, [SelectionDisposition.LostByOrdering], null, false, false, false),
-        new("X-05", RuleNature.DefinitionOrLabel, RuleStage.Alternatives, "Similarity classification", RuleCoverage.NotObserved, 7, [], null, false, false, false),
+        new("X-05", RuleNature.DefinitionOrLabel, RuleStage.Alternatives, "Similarity classification", RuleCoverage.Observed, 7, [], null, false, false, false),
     ];
 
     private static readonly IReadOnlyDictionary<string, SelectionRule> ById = Rules.ToDictionary(r => r.Id, StringComparer.Ordinal);
