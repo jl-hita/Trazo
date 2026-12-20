@@ -41,6 +41,7 @@ public static partial class TrainingProgramGenerator
             .Where(p => p.Priority > 0 && !p.Maintenance && !p.Learned).Select(p => p.MuscleGroup).ToHashSet();
         var sessions = allocated.ToArray();
         var exhausted = new HashSet<TrainingMuscleGroup>();
+        var ordinal = 0;
 
         while (true)
         {
@@ -55,20 +56,46 @@ public static partial class TrainingProgramGenerator
             if (lacking.Length == 0) return sessions;
 
             var (muscle, shortfall) = lacking[0];
+            var trace = watch is null ? null : new ShortfallTrace(watch, ordinal++, muscle.ToString());
+            trace?.Detected(ShortfallThatJustifiesAnotherExercise, lacking.Select(x => new ShortfallEntry(
+                x.Muscle.ToString(), targets[x.Muscle], tolerance, volume.GetValueOrDefault(x.Muscle), x.Shortfall, priorities.Contains(x.Muscle))).ToArray());
             var inWeek = sessions.SelectMany(s => s.Exercises).ToArray();
             var functions = TrainingMuscleFunctions.Cover(
                 [new TrainingSessionPrescription(1, DayOfWeek.Monday, "-", 1, inWeek)], catalog).Functions.ToDictionary(f => f.Function);
-            var candidates = usable
-                .Where(c => c.PrimaryMuscleGroups.Contains(muscle) && ShoulderCandidateAllowed(c, muscle, functions))
-                // A movement that trains nothing of the week yet, then the best curated and the easiest to load.
-                .OrderBy(c => muscle == TrainingMuscleGroup.Deltoids ? DeltoidPartRank(c) : 0)
-                .ThenBy(c => inWeek.Any(e => string.Equals(e.ExerciseId, c.ExerciseId, StringComparison.OrdinalIgnoreCase)))
+            // The pool is the usable accessories that train the muscle as a primary one; the shoulder keeps the parts a press does not already train.
+            IEnumerable<TrainingExerciseCandidate> pool = usable.Where(c => c.PrimaryMuscleGroups.Contains(muscle));
+            if (trace is not null)
+            {
+                pool = pool.ToArray();
+                trace.Open(shortfall, pool.Count(), priorities.Contains(muscle) ? "PrioritizedMuscle" : "LargestShortfall");
+            }
+            var allowedByShoulder = pool.Where(c => ShoulderCandidateAllowed(c, muscle, functions));
+            if (trace is not null)
+            {
+                var kept = allowedByShoulder.ToArray();
+                var taken = pool.Where(c => !ShoulderCandidateAllowed(c, muscle, functions)).Select(c => new RemovedCandidate(c.ExerciseId, SelectionDisposition.NotConsideredForFunction, "H-02", null)).ToArray();
+                if (taken.Length > 0) trace.Removed("H-02", SelectionDisposition.NotConsideredForFunction, SelectionWatch.Ids(kept), taken);
+                allowedByShoulder = kept;
+            }
+            // The sort keys are named once: the sort and the trace read the same values. A movement that trains nothing of the week yet, then the best curated and the easiest to load.
+            int DeltoidPart(TrainingExerciseCandidate c) => muscle == TrainingMuscleGroup.Deltoids ? DeltoidPartRank(c) : 0;
+            bool AlreadyInWeek(TrainingExerciseCandidate c) => inWeek.Any(e => string.Equals(e.ExerciseId, c.ExerciseId, StringComparison.OrdinalIgnoreCase));
+            int LoadTierKey(TrainingExerciseCandidate c) => Math.Min((int)TrainingExerciseSelection.LoadTier(c), (int)TrainingLoadTier.Loadable);
+            uint TieBreakKey(TrainingExerciseCandidate c) => TrainingExerciseSelection.TieBreak(request.SelectionSeed, c.ExerciseId);
+            var candidates = allowedByShoulder
+                .OrderBy(DeltoidPart)
+                .ThenBy(AlreadyInWeek)
                 .ThenByDescending(c => c.SelectionPriority)
-                .ThenByDescending(c => Math.Min((int)TrainingExerciseSelection.LoadTier(c), (int)TrainingLoadTier.Loadable))
+                .ThenByDescending(LoadTierKey)
                 .ThenBy(c => TrainingExerciseSelection.NeedsUncommonEquipment(c))
-                .ThenBy(c => TrainingExerciseSelection.TieBreak(request.SelectionSeed, c.ExerciseId))
+                .ThenBy(TieBreakKey)
                 .ThenBy(c => c.ExerciseId, StringComparer.Ordinal)
                 .ToArray();
+            trace?.Ordered(candidates.Select(c => (c.ExerciseId, new[]
+            {
+                ShortfallTrace.Text(DeltoidPart(c)), ShortfallTrace.Text(AlreadyInWeek(c)), ShortfallTrace.Text(c.SelectionPriority), ShortfallTrace.Text(LoadTierKey(c)),
+                ShortfallTrace.Text(TrainingExerciseSelection.NeedsUncommonEquipment(c)), ShortfallTrace.Text(TieBreakKey(c)), c.ExerciseId
+            })).ToArray());
 
             (int Index, TrainingSessionPrescription Session, decimal Seconds)? best = null;
             foreach (var candidate in candidates)
@@ -77,31 +104,38 @@ public static partial class TrainingProgramGenerator
                 {
                     var session = sessions[index];
                     var allowed = AccessoryMusclesOf(session.Title);
-                    if (session.Exercises.Count >= MaximumExercisesPerSession ||
-                        (allowed is not null && !allowed.Contains(muscle)) ||
-                        session.Exercises.Any(e => string.Equals(e.ExerciseId, candidate.ExerciseId, StringComparison.OrdinalIgnoreCase)) ||
+                    // The first condition that fails, in the order the original disjunction tested them.
+                    var blocked =
+                        session.Exercises.Count >= MaximumExercisesPerSession ? "MaxExercises" :
+                        allowed is not null && !allowed.Contains(muscle) ? "Scope" :
+                        session.Exercises.Any(e => string.Equals(e.ExerciseId, candidate.ExerciseId, StringComparison.OrdinalIgnoreCase)) ? "Duplicate" :
                         // One accessory per primary muscle and session, as in the slots.
                         session.Exercises.Any(e => e.PrimaryMuscleGroups.Contains(muscle) &&
-                            usable.Any(u => string.Equals(u.ExerciseId, e.ExerciseId, StringComparison.OrdinalIgnoreCase))))
-                        continue;
+                            usable.Any(u => string.Equals(u.ExerciseId, e.ExerciseId, StringComparison.OrdinalIgnoreCase))) ? "PrimaryMuscleCovered" : null;
+                    if (blocked is not null) { trace?.Placement(candidate.ExerciseId, index, false, blocked, null, null); continue; }
 
                     var wanted = Math.Clamp((int)Math.Ceiling(shortfall * weeksPerUnit), 2, MaximumSetsOfAnAddedExercise);
+                    string? lastCause = null;
+                    var placed = false;
                     for (var sets = wanted; sets >= 2; sets--)
                     {
                         var added = AccessoryPrescription(request, candidate, session.Exercises.Count + 1, sets, muscle);
                         if (added.Contributions().Any(pair =>
                                 ceilings.TryGetValue(pair.Key, out var ceiling) && volume.GetValueOrDefault(pair.Key) + pair.Value * sets / weeksPerUnit > ceiling))
-                            continue;
+                        { lastCause = "WeeklyCeiling"; continue; }
                         var changed = session with { Exercises = session.Exercises.Append(added).ToArray() };
                         if (TrainingStimulus.Volume(changed.Exercises).Any(pair =>
                                 added.Contributions().ContainsKey(pair.Key) && pair.Value > TrainingProgramVolumeAllocator.MaximumSessionSetsPerMuscle))
-                            continue;
+                        { lastCause = "SessionDose"; continue; }
                         var seconds = TrainingSessionTime.PlanningSeconds(WithShortRests(changed, usable), unilateral, demanding);
                         // Both estimates fit: the one the plan is decided with, and the one the person is told once rests are shortened.
-                        if (seconds > limit || TrainingProgramVolumeAllocator.EstimateDurationSeconds(changed) > limit) continue;
+                        if (seconds > limit || TrainingProgramVolumeAllocator.EstimateDurationSeconds(changed) > limit) { lastCause = "Time"; continue; }
                         if (best is null || seconds < best.Value.Seconds) best = (index, changed, seconds);
+                        trace?.Placement(candidate.ExerciseId, index, true, null, seconds, sets);
+                        placed = true;
                         break;
                     }
+                    if (!placed) trace?.Placement(candidate.ExerciseId, index, false, lastCause, null, null);
                 }
                 if (best is not null) break;
             }
@@ -114,6 +148,15 @@ public static partial class TrainingProgramGenerator
                 EstimatedDurationMinutes = (int)Math.Ceiling(
                     TrainingProgramVolumeAllocator.EstimateDurationSeconds(best.Value.Session) / 60m)
             };
+            if (trace is not null)
+            {
+                // The shortfall is recomputed the way the loop will see it next: effective sets of the week as they now stand.
+                var added = best?.Session.Exercises[^1];
+                var after = best is null ? shortfall
+                    : targets[muscle] - tolerance - TrainingProgramVolumeAllocator.CalculateEffectiveVolume(sessions).GetValueOrDefault(muscle) / weeksPerUnit;
+                trace.Resolve(SelectionWatch.Ids(candidates), added?.ExerciseId);
+                trace.Effect(shortfall, after, ShortfallThatJustifiesAnotherExercise, best is null, best?.Index, added?.Sets);
+            }
         }
     }
 

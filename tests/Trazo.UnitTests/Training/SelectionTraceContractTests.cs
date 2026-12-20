@@ -429,8 +429,8 @@ public sealed class SelectionTraceContractTests
         Assert.Equal(3, byNature[RuleNature.InheritedDecision]);
 
         var byCoverage = SelectionRuleCatalog.All.GroupBy(r => r.CurrentCoverage).ToDictionary(g => g.Key, g => g.Count());
-        Assert.Equal(50, byCoverage[RuleCoverage.Observed]);
-        Assert.Equal(12, byCoverage[RuleCoverage.PartiallyObserved]);
+        Assert.Equal(53, byCoverage[RuleCoverage.Observed]);
+        Assert.Equal(9, byCoverage[RuleCoverage.PartiallyObserved]);
         Assert.Equal(7, byCoverage[RuleCoverage.NotObserved]);
     }
 
@@ -492,7 +492,7 @@ public sealed class SelectionTraceContractTests
             SelectionOrderings.KeysOf("ORD.ACC")!.Select(k => k.RuleId));
         // Orderings not read line by line yet are identified with no keys: nothing is invented.
         Assert.Empty(SelectionOrderings.KeysOf("ORD.ROTATION")!);
-        Assert.Empty(SelectionOrderings.KeysOf("ORD.SHORT")!);
+        Assert.Equal(["DeltoidPart", "AlreadyInWeek", "SelectionPriority", "LoadTier", "UncommonEquipment", "TieBreak", "ExerciseId"], SelectionOrderings.KeysOf("ORD.SHORT")!.Select(k => k.Name));
         Assert.Empty(SelectionOrderings.KeysOf("ORD.ALT")!);
         Assert.Null(SelectionOrderings.KeysOf("ORD.NOPE"));
 
@@ -515,7 +515,8 @@ public sealed class SelectionTraceContractTests
     private static readonly string[] F52Events =
     [
         "RunDeclared", "InheritedConstraintDeclared", "RunRejected", "RunSummary", "GapOpened", "CandidatesEvaluated", "OrderingApplied", "Reordered",
-        "WindowApplied", "RotationApplied", "WeeklyUseObserved", "PlacementAttempted", "AlternativesCut", "PlanLeadsDeclared", "AttemptsCompared", "GapResolved"
+        "WindowApplied", "RotationApplied", "WeeklyUseObserved", "PlacementAttempted", "AlternativesCut", "PlanLeadsDeclared", "AttemptsCompared", "GapResolved",
+        "ShortfallsDetected", "ShortfallEffect"
     ];
 
     private static Type[] EventTypes() => typeof(SelectionEvent).Assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(SelectionEvent))).ToArray();
@@ -578,6 +579,8 @@ public sealed class SelectionTraceContractTests
         new RotationApplied(1, "a1/u0/s0/main0", RotationMode.IndexRotation, ["a", "b"], ["machine", "barbell"], 1, []),
         new WeeklyUseObserved(1, "a1/u0/s0/main0", [new WeeklyUse("a", 0), new WeeklyUse("b", 2)]),
         new PlacementAttempted(1, "a1/short:Chest#0", "x", 0, false, "Time", 90),
+        new ShortfallsDetected(1, "a1/short:Chest#0", 2m, [new ShortfallEntry("Chest", 12m, 2m, 8m, 2m, true)]),
+        new ShortfallEffect(1, "a1/short:Chest#0", "Chest", 2m, 0m, false, false, 1, 2),
         new AlternativesCut(0, "alt:squat", "pattern", ["a"], 3, ["a"]),
         new PlanLeadsDeclared(1, [new SessionLead(0, "Squat", "Squat", ["w"])]),
         new AttemptsCompared(1, 12m, 9m, 6m, false),
