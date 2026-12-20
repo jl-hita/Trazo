@@ -43,11 +43,14 @@ public static partial class TrainingProgramGenerator
         ISelectionObserver? observer = null)
     {
         // Generate may build the plan up to four times; the observation numbers the builds and says which one is returned.
+        // One observed run: its numbering, limit and counters live in this object and nowhere else (see SelectionRun).
+        var run = SelectionRun.Start(observer);
+        run?.Declare(request, catalog);
         var attempts = 0;
-        var attemptOf = observer is null ? null : new Dictionary<object, int>(ReferenceEqualityComparer.Instance);
+        var attemptOf = run is null ? null : new Dictionary<object, int>(ReferenceEqualityComparer.Instance);
         TrainingProgramGenerationResult Run(TrainingProgramGenerationRequest built, bool preferDirectHinge, out bool dropped)
         {
-            var watch = SelectionWatch.For(observer, ++attempts);
+            var watch = run is null ? null : new SelectionWatch(run, ++attempts);
             watch?.Emit(a => new BuildStarted(a, preferDirectHinge, built.RulesBeforeWeeklyVolume, built.SelectionSeed, built.Goal.ToString(), built.Experience.ToString()));
             var outcome = Build(built, catalog, preferDirectHinge, out dropped, watch);
             var attempt = attempts;
@@ -58,8 +61,12 @@ public static partial class TrainingProgramGenerator
         }
         TrainingProgramGenerationResult Return(TrainingProgramGenerationResult returned)
         {
-            if (observer is not null && attemptOf!.TryGetValue(returned, out var attempt))
-                SelectionWatch.For(observer, attempt)!.Emit(a => new ResultReturned(a));
+            if (run is not null)
+            {
+                var returnedAttempt = attemptOf!.TryGetValue(returned, out var attempt) ? attempt : 0;
+                if (returnedAttempt > 0) new SelectionWatch(run, returnedAttempt).Emit(a => new ResultReturned(a));
+                run.Finish(returned.Succeeded, returnedAttempt);
+            }
             return returned;
         }
 
@@ -182,11 +189,17 @@ public static partial class TrainingProgramGenerator
 
         var inputErrors = ValidateRequest(request);
         if (inputErrors.Count > 0)
+        {
+            watch?.Emit(a => new RunRejected(a, RunRejectionGate.Request, inputErrors.Count));
             return new(null, inputErrors);
+        }
 
         var candidateErrors = ValidateCatalog(catalog);
         if (candidateErrors.Count > 0)
+        {
+            watch?.Emit(a => new RunRejected(a, RunRejectionGate.Catalog, candidateErrors.Count));
             return new(null, candidateErrors);
+        }
 
         var unit = GenerationUnit.For(request);
         var excluded = new HashSet<string>(request.ExcludedExerciseIds, StringComparer.OrdinalIgnoreCase);
