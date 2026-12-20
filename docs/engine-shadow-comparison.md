@@ -45,8 +45,20 @@ its two contexts, so neither side can be built from the catalog columns or from 
 
 It resolves **configurations**, not selection rules: nothing here decides an exercise, and `selectionRule` is still only recorded in the stamp.
 
-## Pending for the next step (F5.4 onward)
+## Offline execution over the synthetic grid (F5.4)
 
-- The generator now exposes its candidate lists, discards and choices through an optional, passive observer with proved parity (`selection-observation.md`). Still pending: a decider for the current engine that turns those events into `ShadowDecision`, and the decisive criterion, which the generator does not record.
+`OfflineShadowService.RunAsync(candidateConfigId, runId, grid?)` is the first consumer of `EngineConfigService.ShadowSnapshotsAsync`: it resolves the configuration in force (A) and a published candidate (B) together, reads the catalog without tracking and hands everything to `OfflineShadowEvaluator.Run`, which is pure (no database, clock, randomness, file or network).
+
+- **Grid.** `ShadowGrid.Standard()` (`standard-v1`): goal (2) x experience (3) x schedule (3 days / 4 days upper-lower) x equipment (full gym / dumbbells and bench / none) x seed (2) = 72 synthetic profiles, fixed order, unique stable names. No user, history, limitation, exclusion or priority lift.
+- **What runs.** For each scenario and each side, two consecutive 4-week blocks with the real `MesocycleGenerator` and a recording observer carrying the scenario as correlation id and the stamp of the side. The traces are projected with `DecisionProjector` and replayed by the offline runner under the roles `active` and `candidate`, so a candidate that is the configuration in force is a valid comparison that must show zero differences instead of the runner's "same rule and configuration" refusal.
+- **Isolation.** Each side maps the catalog once with ITS context and generates only from that. The scenarios are processed in name order whatever the order of the grid. Tests prove that what A does next to B is what A does next to itself, and the same for B.
+- **Errors.** An invalid candidate (missing, tampered, another schema, a later engine, sealed content that is not there) is answered with the F5.3 failure class and no report; it is never replaced by A. Inside a run a scenario that cannot be generated on a side is reported with a class and code (`Configuration` = the side could not supply candidates or its mapping failed; `Evaluation` = the generator refused the request; `Infrastructure` = something unexpected threw) and is counted as compared, one-sided or generated on neither side. The second block is not attempted after a failed first one and says so. Cancellation throws; there is no partial report.
+- **Report.** `OfflineShadowReport.ToText()` is deterministic (no date, user or path) and `Hash()` its SHA-256. It names both configurations (ids, sets, model, rule, hash prefix, source), the engine version, the number of catalog items, candidates and skipped exercises of each side, every scenario with its outcome, descriptive program metrics (sessions, slots, distinct exercises and patterns, muscles with primary work, repeats, and the continuity between block 1 and 2), the runner's comparison and the limitations. It always says its evidence: an offline execution over a synthetic grid, not an observation of production.
+- **No writes, no activation, no callers.** The service writes nothing, takes no lock and is reachable from no route or job; a test pins that no other production file mentions the evaluator or the service.
+- **Not part of F5.4.** A synthetic candidate rule for tests (F5.5), persistence and real shadow observation (F5.6), real content (F5.7), any activation, and any decision about what a difference means.
+
+## Pending for the next steps (F5.5 onward)
+
+- The decider for the current engine (trace projection) and the offline execution over the grid exist (F5.2 delivery 8 and F5.4). Still pending: the grid beyond the two-block, history-free profiles, and a decider for any rule other than the engine's own.
 - A synthetic candidate rule, used only in tests, to exercise every class.
 - Everything that depends on professional content (real alternative rule, curated priorities) and on the owner's decisions.

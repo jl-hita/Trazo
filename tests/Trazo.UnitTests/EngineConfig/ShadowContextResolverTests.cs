@@ -248,8 +248,8 @@ public sealed class ShadowContextResolverTests : LegacyCaptureBase
         var root = EngineConfigTestSupport.RepositoryRoot();
         var users = Directory.EnumerateFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
-            .Where(f => File.ReadAllText(f).Contains(".ShadowSnapshotsAsync(")).ToList();
-        Assert.Empty(users);                                    // F5.3 adds the resolver; F5.4 will be its first caller
+            .Where(f => File.ReadAllText(f).Contains(".ShadowSnapshotsAsync(")).Select(Path.GetFileName).ToList();
+        Assert.Equal(["OfflineShadowService.cs"], users);       // F5.3 adds the resolver; its only caller is the offline adapter of F5.4
 
         var service = File.ReadAllText(Path.Combine(root, "src", "Trazo.Infrastructure", "EngineConfig", "EngineConfigService.cs"));
         var body = service[service.IndexOf("public async Task<ShadowSnapshotPair>", StringComparison.Ordinal)..];
