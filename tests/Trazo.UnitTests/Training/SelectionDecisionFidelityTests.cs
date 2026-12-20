@@ -228,7 +228,7 @@ public sealed class SelectionDecisionFidelityTests
         Assert.Equal(0, uses["sq-b"]);
         Assert.Equal("sq-b", run.PlannedSquat(1, Ids));                        // the plan agrees: the least used within the window
         Assert.Equal("sq-b", end.SelectedId);
-        Assert.Equal(("M-13", "Rotation"), (end.DecisiveRuleId, end.DecisiveCriterion));
+        Assert.Equal(("M-13", "WeeklyVariety"), (end.DecisiveRuleId, end.DecisiveCriterion));
         var loser = end.Losers.Single(l => l.ExerciseId == "sq-a");
         Assert.Equal((SelectionDisposition.LostByWeeklyUse, "M-13"), (loser.Disposition, loser.RuleId));
         Assert.Equal("sq-a", first.SelectedId);

@@ -340,5 +340,5 @@ public sealed record GapResolved(
 public static class SelectionDecisiveCriteria
 {
     public static readonly IReadOnlyList<string> Names = Array.AsReadOnly(
-        ["Undeclared", "IntrinsicPriority", "MuscleCoverage", "LiftSpecificity", "Tolerance", "Continuity", "Rotation", "Equipment", "TieBreak", "UnevaluatedData"]);
+        ["Undeclared", "IntrinsicPriority", "MuscleCoverage", "LiftSpecificity", "Tolerance", "Continuity", "Rotation", "Equipment", "TieBreak", "UnevaluatedData", "WeeklyVariety"]);
 }
