@@ -111,7 +111,7 @@ Gap ids (`SelectionIds`): `a{attempt}/u{unit}/s{session}/main{place}`, `.../acc{
 
 The types for the decision events of later deliveries (`GapOpened`, `CandidatesEvaluated`, `OrderingApplied`, `Reordered`, `WindowApplied`,
 `RotationApplied`, `WeeklyUseObserved`, `PlacementAttempted`, `AlternativesCut`, `PlanLeadsDeclared`, `AttemptsCompared`, `GapResolved`)
-are defined and tested for shape and serialisation, **but nothing emits them yet**. A type existing says nothing about what the trace observes.
+were defined and tested for shape and serialisation in this delivery **without being emitted**; deliveries 4 to 7 emit them, as their sections say. A type existing says nothing about what the trace observes.
 
 ### Versioning
 
@@ -154,7 +154,7 @@ this delivery about 212 KB (about 126 KB more: the input fingerprint, about 61 K
 Time per request was the same within noise (3.6 to 3.8 ms). Freezing uses cached reflection; it was not optimised further because it would trade away the single
 place where immutability is enforced.
 
-### Still not covered (belongs to later deliveries)
+### Still not covered at the end of delivery 2 (every item below was taken up by the delivery named)
 
 Caller-side declaration of inherited constraints (delivery 3); the main slot's gaps, candidates, orderings, window, rotation, weekly use, losers and decisive criterion (delivery 4,
 below); the accessory slots (delivery 5, below); the shortfall step (delivery 6, below); the alternative finder (delivery 7, below); weekly variety and the projection to the shadow comparison (delivery 8, below). The F5.1 limitations listed above stand.
@@ -231,7 +231,7 @@ with `SubstitutedByHorizontalPull` / `SubstitutedBySibling`: it replaces the lis
 - M-10 mixes the priority window with superset eligibility in one predicate: no finer cause is invented and no `WindowApplied` is emitted for it.
 - `ScoreParts` of the pool ordering are not recorded (the generator does not expose the parts of the score).
 - `ORD.ROTATION` still has no key list: the rotation is a sequence of arrangements, not a sort, so it is reported by `RotationApplied`.
-- Accessories, shortfalls and alternatives (deliveries 5-7).
+- Accessories, shortfalls and alternatives (observed by deliveries 5-7, below).
 
 ### Decisive criterion (from the real logic of the slot)
 
@@ -459,3 +459,21 @@ not-applicable, unresolved, failed, substituted, not-recorded, truncated and dup
 classified or still `Rotation`, wrong attempt, inapplicable gap included, unresolved gap invented, window or stage discard lost or misnamed, positions shifted, criterion from a state not observed, configuration without
 hash, places not ordinal, wrong alternatives pattern, completeness inverted, failure dropped, selection from the wrong list, equipment or seed dropped, other attempts included, duplicates not collapsed, names list
 without the new member, rule dropped) are each caught. Cost: the generator and the finder do not change, so the cost without an observer is the one of delivery 7; the projection runs only when a caller asks for it.
+
+## F5.2 integrated audit (closing)
+
+The audit ran on the integrated `main` after delivery 8, not on the branches. It added `SelectionIntegratedAuditTests`, which run the real generator over a grid of 36 requests (goal, level, days, seed, rotation)
+and check what no single delivery states: the F5.1 events and the F5.2 events of the same run say the same thing (the slot choice and its considered list, the accessory choice and ranking, the shortfall ranking and choice),
+every chosen exercise is in the plan of its session, every trace is numbered and every gap opens once and ends at most once, every discard and loser uses a catalog rule with a disposition that rule allows, the projection
+to the shadow comparison agrees with the events it reads, and plans are identical with no observer, with a recording one and with a throwing one, also under concurrency.
+
+What the audit found, and did not change:
+
+- Differences that are by design, now written down: F5.1 `SlotChosen.Considered` is the window's members while F5.2 lists every compatible candidate and who stayed outside the window; F5.1 `AccessoryRanked` is the
+  list after the reorderings while `ORD.ACC` is the chain before them (each move is a `Reordered` event); F5.1 is silent about an accessory slot that was skipped because the regular slots are exhausted, while F5.2 declares it
+  as `Skipped`.
+- The contract text of delivery 2 said that nothing emitted the decision events; every one of those types is emitted now (checked by search and by the sweep).
+- Rules: 69 in the catalog, 55 observed, 9 partially observed, 5 not observed. Not observed: U-01 (the tolerance penalty reaches the generator already applied), S-01, S-03, S-04 and S-05 (plan structure, outside selection).
+  Partially observed: U-02, G-01, G-02, T-01, S-02, M-01, M-12, M-13, A-01 (each with the part that is missing written in its delivery). Every observed rule is named by at least one selection test.
+- Limitations that remain and are not defects: `ScoreParts` of the pool ordering, the keys of `ORD.ROTATION`, M-10, the warnings of `PlanLeadsDeclared`, G-03, `Rotation` against `Continuity` (delivery 5),
+  A-01 partial, the pre-pool accessory filters not itemised, and the `WeeklyCeiling` and `SessionDose` causes of a shortfall that no real request reaches (INC-127).
