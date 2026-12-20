@@ -33,21 +33,47 @@ public static partial class TrainingProgramGenerator
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
 
+    /// <param name="observer">
+    /// Optional, passive (F5.1, see <see cref="ISelectionObserver"/>): it is told how the exercises were chosen and can neither change nor
+    /// see back into the generation. Null, the default, observes nothing.
+    /// </param>
     public static TrainingProgramGenerationResult Generate(
         TrainingProgramGenerationRequest request,
-        IReadOnlyCollection<TrainingExerciseCandidate> catalog)
+        IReadOnlyCollection<TrainingExerciseCandidate> catalog,
+        ISelectionObserver? observer = null)
     {
-        var result = Build(request, catalog, preferDirectHinge: true, out var droppedQuadricepsWork);
-        if (!droppedQuadricepsWork || !result.Succeeded) return result;
+        // Generate may build the plan up to four times; the observation numbers the builds and says which one is returned.
+        var attempts = 0;
+        var attemptOf = observer is null ? null : new Dictionary<object, int>(ReferenceEqualityComparer.Instance);
+        TrainingProgramGenerationResult Run(TrainingProgramGenerationRequest built, bool preferDirectHinge, out bool dropped)
+        {
+            var watch = SelectionWatch.For(observer, ++attempts);
+            watch?.Emit(a => new BuildStarted(a, preferDirectHinge, built.RulesBeforeWeeklyVolume, built.SelectionSeed, built.Goal.ToString(), built.Experience.ToString()));
+            var outcome = Build(built, catalog, preferDirectHinge, out dropped, watch);
+            var attempt = attempts;
+            watch?.Emit(a => new BuildFinished(a, outcome.Succeeded,
+                outcome.Prescription?.Sessions.SelectMany(session => session.Exercises).Select(e => e.ExerciseId).ToArray() ?? [], outcome.Errors.ToArray()));
+            attemptOf?.TryAdd(outcome, attempt);
+            return outcome;
+        }
+        TrainingProgramGenerationResult Return(TrainingProgramGenerationResult returned)
+        {
+            if (observer is not null && attemptOf!.TryGetValue(returned, out var attempt))
+                SelectionWatch.For(observer, attempt)!.Emit(a => new ResultReturned(a));
+            return returned;
+        }
+
+        var result = Run(request, preferDirectHinge: true, out var droppedQuadricepsWork);
+        if (!droppedQuadricepsWork || !result.Succeeded) return Return(result);
         // Better hamstring work is not bought with the quadriceps: when taking out the deadlift that also trains them would
         // cost them sets that no other exercise gives back, the plan keeps it. Decided on the allocation alone: an exercise added
         // afterwards for a shortfall does not change which hinge leads.
         var alone = request with { RulesBeforeWeeklyVolume = true };
-        var preferred = request.RulesBeforeWeeklyVolume ? result : Build(alone, catalog, preferDirectHinge: true, out _);
-        var kept = Build(alone, catalog, preferDirectHinge: false, out _);
+        var preferred = request.RulesBeforeWeeklyVolume ? result : Run(alone, preferDirectHinge: true, out _);
+        var kept = Run(alone, preferDirectHinge: false, out _);
         if (!kept.Succeeded || !preferred.Succeeded || QuadricepsSets(kept, catalog) - QuadricepsSets(preferred, catalog) < QuadricepsSetsWorthKeeping)
-            return result;
-        return request.RulesBeforeWeeklyVolume ? kept : Build(request, catalog, preferDirectHinge: false, out _);
+            return Return(result);
+        return Return(request.RulesBeforeWeeklyVolume ? kept : Run(request, preferDirectHinge: false, out _));
     }
 
     /// <summary>
@@ -147,7 +173,8 @@ public static partial class TrainingProgramGenerator
         TrainingProgramGenerationRequest request,
         IReadOnlyCollection<TrainingExerciseCandidate> catalog,
         bool preferDirectHinge,
-        out bool droppedQuadricepsWork)
+        out bool droppedQuadricepsWork,
+        SelectionWatch? watch = null)
     {
         droppedQuadricepsWork = false;
         ArgumentNullException.ThrowIfNull(request);
@@ -184,30 +211,45 @@ public static partial class TrainingProgramGenerator
         // What a pattern can be trained with: what the profile can do, preferably marked for its goal, best first. The lift a
         // person declared is looked for here, before the preferences that shape the ordinary slots (see Compatible).
         var fittingByPattern = new Dictionary<TrainingMovementPattern, TrainingExerciseCandidate[]>();
+        // The first hard filter that rules an exercise out of its pattern's pool; null when it can be used. The pool is built with it,
+        // so what the observation reports as discarded is exactly what the generator discards.
+        string? PoolDiscard(TrainingExerciseCandidate x) =>
+            !(x.IsReviewed || x.IsOwnedByCurrentProfessional) ? "NotReviewed"
+            : (int)x.MinimumExperience > (int)request.Experience ? "ExperienceTooHigh"
+            : !(equipment.Count == 0 || HasRequiredEquipment(x.RequiredEquipment, equipment)) ? "MissingEquipment"
+            : excluded.Contains(x.ExerciseId) ? "Excluded"
+            : null;
         TrainingExerciseCandidate[] Fitting(TrainingMovementPattern pattern)
         {
             if (fittingByPattern.TryGetValue(pattern, out var cached)) return cached;
             var usable = catalog
-                .Where(x => (x.IsReviewed || x.IsOwnedByCurrentProfessional)
-                    && x.MovementPattern == pattern
-                    && (int)x.MinimumExperience <= (int)request.Experience
-                    && (equipment.Count == 0 || HasRequiredEquipment(x.RequiredEquipment, equipment))
-                    && !excluded.Contains(x.ExerciseId))
+                .Where(x => x.MovementPattern == pattern && PoolDiscard(x) is null)
                 .ToArray();
+            var goalFallback = false;
             var fitting = usable.Where(x => x.SuitableGoals.Contains(request.Goal)).ToArray();
             // With little material nothing of a pattern may be marked for the goal (a bodyweight squat in a strength plan).
             // The pattern is then trained with what there is, and the plan says so, instead of not being generated at all.
             if (fitting.Length == 0 && usable.Length > 0)
             {
                 fitting = usable;
+                goalFallback = true;
                 notices.Add(TrainingPlanNotices.MovementUnsuited);
                 selectionWarnings.Add($"Ningún ejercicio de patrón {pattern} pensado para este objetivo es compatible con el material y las limitaciones indicadas; se usa el mejor disponible, que puede no admitir mucha carga.");
             }
-            return fittingByPattern[pattern] = fitting
+            var ranked = fitting
                 .OrderByDescending(Score)
                 .ThenBy(x => TrainingExerciseSelection.TieBreak(request.SelectionSeed, x.ExerciseId))
                 .ThenBy(x => x.ExerciseId, StringComparer.Ordinal)
                 .ToArray();
+            watch?.Emit(a => new PatternPoolObserved(a, pattern, goalFallback, catalog.Where(x => x.MovementPattern == pattern).Select(x =>
+            {
+                if (PoolDiscard(x) is { } why) return new PoolEntry(x.ExerciseId, why, null, null, null);
+                var rank = Array.FindIndex(ranked, y => ReferenceEquals(y, x));
+                return rank < 0
+                    ? new PoolEntry(x.ExerciseId, "GoalMismatch", null, null, null)
+                    : new PoolEntry(x.ExerciseId, null, Score(x), TrainingExerciseSelection.TieBreak(request.SelectionSeed, x.ExerciseId), rank);
+            }).ToArray()));
+            return fittingByPattern[pattern] = ranked;
         }
         bool LacksOnlyTheMaterial(TrainingMovementPattern pattern) => equipment.Count > 0 && catalog.Any(x =>
             (x.IsReviewed || x.IsOwnedByCurrentProfessional) && x.MovementPattern == pattern &&
@@ -222,14 +264,22 @@ public static partial class TrainingProgramGenerator
             static bool TrainsHamstrings(TrainingExerciseCandidate x) =>
                 x.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) >= TrainingStimulus.Indirect;
             if (pattern == TrainingMovementPattern.Hinge && fitting.Any(TrainsHamstrings))
+            {
+                var before = fitting;
                 fitting = fitting.Where(TrainsHamstrings).ToArray();
+                watch?.Emit(a => new PatternNarrowed(a, pattern, "HingeThatTrainsHamstrings", SelectionWatch.Ids(before.Except(fitting))));
+            }
             // Without a hamstring accessory (a garage with no leg curl) the hinge is the only direct work they can get, so
             // outside strength plans it is one that counts them whole (a Romanian deadlift) when there is one.
             static bool TrainsHamstringsDirectly(TrainingExerciseCandidate x) =>
                 x.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings);
             if (pattern == TrainingMovementPattern.Hinge && request.Goal != TrainingGoal.Strength &&
                 fitting.Any(TrainsHamstringsDirectly) && !HasHamstringAccessory())
+            {
+                var before = fitting;
                 fitting = fitting.Where(TrainsHamstringsDirectly).ToArray();
+                watch?.Emit(a => new PatternNarrowed(a, pattern, "HingeDirectHamstringsWithoutAccessory", SelectionWatch.Ids(before.Except(fitting))));
+            }
             return compatibleByPattern[pattern] = fitting;
         }
 
@@ -270,6 +320,7 @@ public static partial class TrainingProgramGenerator
                 // A session given to a declared family is built around its lift, whatever the slot would prefer otherwise: the
                 // deadlift is not left out of the plan of someone with no leg curl because a Romanian deadlift trains the hamstrings more.
                 var compatibleCandidates = liftPriorities.Lead[dayIndex] == pattern ? Fitting(pattern) : Compatible(pattern);
+                watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "Initial", SelectionWatch.Ids(compatibleCandidates)));
 
                 if (pattern == TrainingMovementPattern.Core)
                 {
@@ -277,7 +328,12 @@ public static partial class TrainingProgramGenerator
                     var direct = compatibleCandidates.Where(IsDirectCoreExercise).ToArray();
                     if (direct.Length > 0) compatibleCandidates = direct;
                     if (compatibleCandidates.Length == 0)
+                    {
+                        watch?.Emit(a => new SlotSkipped(a, dayIndex, sessionTemplate.Title, pattern, "CoreWithoutCandidate"));
                         continue;
+                    }
+                    watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "CoreDirectOnly", SelectionWatch.Ids(compatibleCandidates)));
+
                 }
 
                 // Vertical and horizontal pulling both train the lats/upper back. Do not
@@ -291,13 +347,21 @@ public static partial class TrainingProgramGenerator
                     var hasHorizontalPull = requiredPatterns.Take(patternIndex)
                         .Contains(TrainingMovementPattern.HorizontalPull);
                     if (hasHorizontalPull)
+                    {
+                        watch?.Emit(a => new SlotSkipped(a, dayIndex, sessionTemplate.Title, pattern, "VerticalPullOmittedHasHorizontalPull"));
                         continue;
+                    }
 
                     compatibleCandidates = Compatible(TrainingMovementPattern.HorizontalPull);
+                    watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "SubstitutedByHorizontalPull", SelectionWatch.Ids(compatibleCandidates)));
+
                 }
 
                 if (cannotPull && pattern is TrainingMovementPattern.HorizontalPull or TrainingMovementPattern.VerticalPull)
+                {
+                    watch?.Emit(a => new SlotSkipped(a, dayIndex, sessionTemplate.Title, pattern, "NoMaterialToPull"));
                     continue;
+                }
 
                 // The same idea for the two patterns a limitation or a small home gym can leave empty: overhead
                 // pressing (shoulder) and single-leg work (knee). The session keeps its sibling pattern when it
@@ -321,6 +385,7 @@ public static partial class TrainingProgramGenerator
                     {
                         if (requiredPatterns.Contains(sibling))
                         {
+                            watch?.Emit(a => new SlotSkipped(a, dayIndex, sessionTemplate.Title, pattern, "PatternMissingSiblingRequired"));
                             notices.Add(TrainingPlanNotices.MovementMissing);
                             selectionWarnings.Add($"'{sessionTemplate.Title}': ningún ejercicio de patrón {pattern} es compatible con el material, el nivel y las exclusiones o limitaciones indicadas; la sesión lo omite y conserva el patrón {sibling}.");
                             continue;
@@ -331,6 +396,7 @@ public static partial class TrainingProgramGenerator
                         notices.Add(TrainingPlanNotices.MovementMissing);
                         selectionWarnings.Add($"'{sessionTemplate.Title}': ningún ejercicio de patrón {pattern} es compatible con el material, el nivel y las exclusiones o limitaciones indicadas; se sustituye por un ejercicio de patrón {sibling}.");
                         compatibleCandidates = substitutes;
+                        watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "SubstitutedBySibling", SelectionWatch.Ids(compatibleCandidates)));
                     }
                 }
 
@@ -341,11 +407,18 @@ public static partial class TrainingProgramGenerator
                     .Where(x => !prescriptions.Any(p => string.Equals(p.ExerciseId, x.ExerciseId, StringComparison.OrdinalIgnoreCase)))
                     .ToArray();
                 if (compatibleCandidates.Length > 0 && notYetInSession.Length == 0)
+                {
+                    watch?.Emit(a => new SlotSkipped(a, dayIndex, sessionTemplate.Title, pattern, "OnlyCandidatesAlreadyInSession"));
                     continue;
+                }
                 compatibleCandidates = notYetInSession;
+                watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "NotYetInSession", SelectionWatch.Ids(compatibleCandidates)));
 
                 if (compatibleCandidates.Length == 0)
+                {
+                    watch?.Emit(a => new SlotSkipped(a, dayIndex, sessionTemplate.Title, pattern, "NoCandidateFailure"));
                     return Failure(BuildCandidateDiagnostic(pattern, request, catalog, equipment, excluded));
+                }
 
                 // The main lift of a strength session must accept high loads: a barbell or a guided machine,
                 // never a goblet squat, a dumbbell squat or a push-up, whenever the profile has one.
@@ -357,11 +430,18 @@ public static partial class TrainingProgramGenerator
                 if (leads)
                 {
                     var heavy = compatibleCandidates.Where(StrengthAptitudes.IsHigh).ToArray();
-                    if (heavy.Length > 0) compatibleCandidates = heavy;
+                    if (heavy.Length > 0)
+                    {
+                        compatibleCandidates = heavy;
+                        watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "HighLoadAptitudeOnly", SelectionWatch.Ids(compatibleCandidates)));
+                    }
                     // A family the person declared is trained through the lift itself, or a variation of it when the profile does not
                     // have it: getting stronger at the squat is not done with a leg press, nor at the deadlift with a hip thrust.
                     if (liftPriorities.Lead[dayIndex] == pattern)
+                    {
                         compatibleCandidates = TrainingLiftPriorities.MostSpecific(compatibleCandidates);
+                        watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "MostSpecificToDeclaredLift", SelectionWatch.Ids(compatibleCandidates)));
+                    }
                 }
 
                 // A dense session prefers, among the exercises about as good as the best one, those it can alternate.
@@ -370,7 +450,11 @@ public static partial class TrainingProgramGenerator
                     var best = compatibleCandidates.Max(Score);
                     var pairable = compatibleCandidates
                         .Where(x => best - Score(x) <= PoolPriorityWindow && TrainingSupersetPairing.IsEligible(x)).ToArray();
-                    if (pairable.Length > 0) compatibleCandidates = pairable;
+                    if (pairable.Length > 0)
+                    {
+                        compatibleCandidates = pairable;
+                        watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "PairableForSupersets", SelectionWatch.Ids(compatibleCandidates)));
+                    }
                 }
 
                 // Deadlifts that also extend the knee count only part of their work for the hamstrings and no study measures
@@ -384,6 +468,7 @@ public static partial class TrainingProgramGenerator
                     droppedQuadricepsWork |= compatibleCandidates.Except(preferred)
                         .Any(c => c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Quadriceps) > 0m);
                     compatibleCandidates = preferred;
+                    watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "PreferDirectHamstringHinge", SelectionWatch.Ids(compatibleCandidates)));
                 }
 
                 // Strength progresses by adding load to the same lifts, so its selection depends only on the
@@ -392,6 +477,7 @@ public static partial class TrainingProgramGenerator
                 var ordered = strength || leads
                     ? compatibleCandidates
                     : RotateCuratedPool(compatibleCandidates, Score, request.RotationIndex ?? 0, request.PreviousBlockExerciseIds, request.IsDeload);
+                watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "OrderedOrRotated", SelectionWatch.Ids(ordered)));
 
                 // Prefer the exercise used least elsewhere in this week's plan, but only among candidates about
                 // as good as the best one: repeating a good exercise on two days is better than reaching for a
@@ -415,6 +501,9 @@ public static partial class TrainingProgramGenerator
                         .MinBy(x => selectedThisWeek.GetValueOrDefault(x.ExerciseId))!;
 
                 selectedThisWeek[candidate.ExerciseId] = selectedThisWeek.GetValueOrDefault(candidate.ExerciseId) + 1;
+                watch?.Emit(a => new SlotChosen(a, dayIndex, sessionTemplate.Title, pattern, candidate.ExerciseId,
+                    leads ? "LeadsSession" : declaredLift is not null ? "DeclaredLiftSecondExposure" : "LeastUsedThisWeekWithinWindow", leads,
+                    SelectionWatch.Ids(leads || declaredLift is not null ? (IEnumerable<TrainingExerciseCandidate>)ordered : ordered.Where(x => bestScore - Score(x) <= PoolPriorityWindow))));
 
                 // The slot planner puts the lift the session is built around first. From here on it is told apart by its role.
                 var role = ExerciseRoles.For(request.Goal, pattern, leads);
@@ -478,7 +567,7 @@ public static partial class TrainingProgramGenerator
             AddOptionalAccessoryExercises(
                 request, catalog, equipment, excluded, sessions,
                 prescriptions, week, unit.Days[dayIndex], sessionTemplate.Title, unit.SessionsPerPeriod, unit.WeeksPerUnit,
-                isLastSessionOfUnit: dayIndex > 0 && dayIndex == unit.Templates.Count - 1, supersetPairs, addedAsAccessory);
+                isLastSessionOfUnit: dayIndex > 0 && dayIndex == unit.Templates.Count - 1, supersetPairs, addedAsAccessory, watch, dayIndex);
 
             // Final duration is calculated after weekly sets have been allocated.
             sessions.Add(new TrainingSessionPrescription(
@@ -501,7 +590,7 @@ public static partial class TrainingProgramGenerator
             request.MaximumSessionDurationMinutes, accessoryIds, unit.WeeksPerUnit, unit.SessionsPerPeriod);
         if (!allocation.Succeeded)
             return new(null, allocation.Errors);
-        var filled = FillShortfalls(request, catalog, equipment, excluded, allocation.Sessions, unit.SessionsPerPeriod, unit.WeeksPerUnit);
+        var filled = FillShortfalls(request, catalog, equipment, excluded, allocation.Sessions, unit.SessionsPerPeriod, unit.WeeksPerUnit, watch);
         var balanced = TrainingProgramBalancer.Balance(
             filled, catalog, request.Goal, request.MaximumSessionDurationMinutes,
             TrainingProgramVolumeAllocator.GetWeeklyCeilings(request.Goal, request.Experience, request.MuscleVolumeTargets,
@@ -1256,7 +1345,9 @@ public static partial class TrainingProgramGenerator
         decimal weeksPerUnit,
         bool isLastSessionOfUnit = false,
         Func<IReadOnlyList<TrainingExercisePrescription>, IReadOnlyList<TrainingSupersetPair>>? supersetPairs = null,
-        ISet<string>? addedAsAccessory = null)
+        ISet<string>? addedAsAccessory = null,
+        SelectionWatch? watch = null,
+        int sessionIndex = -1)
     {
         // The deficit of a unit is judged against its share of the weekly targets (the whole week for a calendar plan).
         var targets = TrainingProgramVolumeAllocator.GetWeeklyTargets(
@@ -1600,6 +1691,10 @@ public static partial class TrainingProgramGenerator
             }
 
             var selected = false;
+            string? chosenAccessory = null;
+            var slotName = slotKind.ToString();
+            watch?.Emit(a => new AccessoryRanked(a, sessionIndex, title, slotName,
+                candidates.Select(item => new AccessoryEntry(item.Candidate.ExerciseId, item.Score)).ToArray()));
             foreach (var item in candidates)
             {
                 var candidate = item.Candidate;
@@ -1653,8 +1748,10 @@ public static partial class TrainingProgramGenerator
                 currentExercises.Add(prescription);
                 if (hipExtensionAccessory) addedAsAccessory?.Add(candidate.ExerciseId);
                 selected = true;
+                chosenAccessory = candidate.ExerciseId;
                 break;
             }
+            watch?.Emit(a => new AccessoryChosen(a, sessionIndex, title, slotName, chosenAccessory, candidates.Length));
 
             // When the regular slots run out of candidates the emphasis and arm slots still have their turn.
             if (!selected && slotKind == AccessorySlot.Regular) regularExhausted = true;

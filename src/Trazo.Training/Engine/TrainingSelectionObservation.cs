@@ -1,0 +1,86 @@
+namespace Trazo.Training;
+
+// F5.1: passive observation of how the program generator selects exercises.
+//
+// An observer is optional (null = no observation, the default everywhere). The generator calls it only to REPORT what it has already
+// decided; nothing it receives can be read back by the generator, no event is built from state the generator does not already hold,
+// and a failing observer is swallowed (see SelectionWatch), so the plan produced is the same with and without one.
+// The events describe the CURRENT rules. They carry no judgement, no coefficient of any new model and no candidate rule (that is F5.2).
+
+/// <summary>Receives the facts of a generation. Implementations must not throw and must not keep references into generator state.</summary>
+public interface ISelectionObserver
+{
+    void Observe(SelectionEvent selectionEvent);
+}
+
+/// <summary>Something the generator did while selecting. Events of one generation arrive in the order the generator produced them.</summary>
+public abstract record SelectionEvent(int Attempt);
+
+/// <summary>
+/// One call of the internal build. <see cref="TrainingProgramGenerator.Generate"/> may build the plan more than once (to decide a hamstring
+/// hinge); only the attempt named by <see cref="ResultReturned"/> produced the returned plan.
+/// </summary>
+public sealed record BuildStarted(int Attempt, bool PreferDirectHinge, bool RulesBeforeWeeklyVolume, int Seed, string Goal, string Experience) : SelectionEvent(Attempt);
+
+/// <summary>The build ended. <see cref="ExerciseIds"/> are the exercises of the plan in session and slot order (empty on failure).</summary>
+public sealed record BuildFinished(int Attempt, bool Succeeded, IReadOnlyList<string> ExerciseIds, IReadOnlyList<string> Errors) : SelectionEvent(Attempt);
+
+/// <summary>The build whose plan Generate returned.</summary>
+public sealed record ResultReturned(int Attempt) : SelectionEvent(Attempt);
+
+/// <summary>
+/// Every catalog exercise of a movement pattern, as the generator first sees it. <see cref="PoolEntry.DiscardedBy"/> names the first hard filter
+/// that rules it out (never both: the filters are tested in a fixed order) or is null when it is usable; usable ones carry the score and the
+/// tie-break key the generator ranks them with and their position. When no usable exercise is marked for the goal, the generator uses all the
+/// usable ones: then <see cref="GoalFallback"/> is true and goal-unsuited exercises are not discarded.
+/// </summary>
+public sealed record PatternPoolObserved(int Attempt, TrainingMovementPattern Pattern, bool GoalFallback, IReadOnlyList<PoolEntry> Entries) : SelectionEvent(Attempt);
+
+/// <param name="Rank">Position (0 = first) among the exercises the pattern keeps, null when discarded.</param>
+public sealed record PoolEntry(string ExerciseId, string? DiscardedBy, int? Score, uint? TieBreak, int? Rank);
+
+/// <summary>Further narrowing of a pattern's candidates before any slot uses them (the hinge rules). <see cref="Dropped"/> were removed by <see cref="Rule"/>.</summary>
+public sealed record PatternNarrowed(int Attempt, TrainingMovementPattern Pattern, string Rule, IReadOnlyList<string> Dropped) : SelectionEvent(Attempt);
+
+/// <summary>The candidates of a main slot after one of the generator's narrowing steps, in the order the generator holds them.</summary>
+public sealed record SlotNarrowed(int Attempt, int Session, string SessionTitle, TrainingMovementPattern Pattern, string Step, IReadOnlyList<string> ExerciseIds) : SelectionEvent(Attempt);
+
+/// <summary>The exercise a main slot took. <see cref="Via"/> says by which of the generator's own branches.</summary>
+public sealed record SlotChosen(
+    int Attempt, int Session, string SessionTitle, TrainingMovementPattern Pattern, string ExerciseId, string Via, bool LeadsSession,
+    IReadOnlyList<string> Considered) : SelectionEvent(Attempt);
+
+/// <summary>A slot that took nothing, and why (the generator's own reason).</summary>
+public sealed record SlotSkipped(int Attempt, int Session, string SessionTitle, TrainingMovementPattern Pattern, string Reason) : SelectionEvent(Attempt);
+
+/// <summary>The ranked candidates of an accessory slot, after the generator's rules and reorderings, with the deficit score each had.</summary>
+public sealed record AccessoryRanked(int Attempt, int Session, string SessionTitle, string SlotKind, IReadOnlyList<AccessoryEntry> Candidates) : SelectionEvent(Attempt);
+
+public sealed record AccessoryEntry(string ExerciseId, decimal DeficitScore);
+
+/// <summary>The accessory a slot took, or null when no ranked candidate fitted the session (time or ceilings).</summary>
+public sealed record AccessoryChosen(int Attempt, int Session, string SessionTitle, string SlotKind, string? ExerciseId, int RankedCount) : SelectionEvent(Attempt);
+
+/// <summary>An exercise added afterwards for a muscle still under its range: the ranked candidates and the one taken (null: none fitted).</summary>
+public sealed record ShortfallRanked(int Attempt, string Muscle, IReadOnlyList<string> Candidates, string? ChosenExerciseId, int? ChosenSession) : SelectionEvent(Attempt);
+
+/// <summary>The order the alternative finder gave for a replacement. Attempt is always 0.</summary>
+public sealed record AlternativesRanked(string CurrentExerciseId, IReadOnlyList<string> Eligible, IReadOnlyList<string> Ranked, IReadOnlyList<string> InRotationPool) : SelectionEvent(0);
+
+/// <summary>Guards every call to the observer: events are built lazily and only when someone observes, and nothing an observer does can reach the generator.</summary>
+internal sealed class SelectionWatch(ISelectionObserver observer, int attempt)
+{
+    public int Attempt { get; } = attempt;
+
+    public static SelectionWatch? For(ISelectionObserver? observer, int attempt) => observer is null ? null : new SelectionWatch(observer, attempt);
+
+    public void Emit(Func<int, SelectionEvent> build)
+    {
+        try { observer.Observe(build(Attempt)); }
+        catch { /* observation must never change the plan: a failing observer is ignored */ }
+    }
+
+    public static void Emit(SelectionWatch? watch, Func<int, SelectionEvent> build) => watch?.Emit(build);
+
+    public static string[] Ids(IEnumerable<TrainingExerciseCandidate> candidates) => candidates.Select(c => c.ExerciseId).ToArray();
+}
