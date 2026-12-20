@@ -157,7 +157,7 @@ place where immutability is enforced.
 ### Still not covered (belongs to later deliveries)
 
 Caller-side declaration of inherited constraints (delivery 3); the main slot's gaps, candidates, orderings, window, rotation, weekly use, losers and decisive criterion (delivery 4,
-below); accessories (5); shortfalls (6); alternatives (7); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
+below); the accessory slots (delivery 5, below); shortfalls (6); alternatives (7); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
 
 ## F5.2 delivery 3: constraints the caller applied before the generator
 
@@ -255,3 +255,55 @@ Fidelity against hand-built squat pools and one-input counterfactuals (rotation 
 plan, errors, catalog and request identical with and without an observer; concurrent and reentrant runs keep their own gaps. Twenty-one mutants (gap omitted/duplicated, candidate invented/omitted,
 wrong discard reason/rule, wrong ordering values/key, wrong decisive criterion/rule, wrong choice, wrong error codes, missing/wrong `DetailCode`, events of another attempt, observer altering the result,
 wrong weekly use, rotation offset, window members, loser reason) are each caught. Cost on the real catalog: unchanged without an observer (5.79 MB per request); with one about 144 events and +434 KB per request (+0.22 MB over delivery 2).
+
+## F5.2 delivery 5: the accessory slots
+
+Passive, like delivery 4: without an observer no trace object exists and each filter step is the plain `Where` it always was. Code: `AddOptionalAccessoryExercises` in
+`TrainingProgramGenerator.cs` and `TrainingSelectionAccessories.cs` (`AccessoryTrace`, the `Stage` step). Tests: `SelectionAccessoryFidelityTests.cs`.
+
+### The real flow, and what is observed at each point
+
+A session builds a list of slot kinds from its duration and goal (`Regular` x1-4, then `Emphasis`, `Arms`, `Lateral`, `Rear` when they apply). Each slot is one gap
+(`a{attempt}/u0/s{session}/acc{place}`, `Place` = index in that list) and runs this path; every accessory follows it (there is no second route):
+
+| Step | What the generator does | Event |
+|---|---|---|
+| Pool | the exercises of the accessory pattern (plus glute hip extensions in an emphasis slot): A-F01 | `GapOpened` (`Kind=Accessory`, `SlotKind`, `Origin=AccessoryPool`, `PoolSize`, `Reason` = why the slot exists: `SlotsByDuration`, `EmphasizedMuscle`, `ArmSlot`, `LateralSlot`, `RearSlot`) |
+| Filters | the old single conjunction, now one step per condition, same order: A-F02 core, A-F03 admission, A-F04 band lats, A-F05 bodyweight curl in a short/dense session, A-F06 session muscle scope, A-F07 two curls a week, A-F08 repeated in the session, A-F09 own slot (lateral/rear), A-F10 lateral raise twice a week, A-F11 primary muscle already covered, A-F12 emphasis, A-F13 arms, A-F14 no deficit/need | `CandidatesEvaluated` per step that removed someone; `RemovedCandidate` with the rule's disposition |
+| Chain | fifteen keys (`ORD.ACC`); each key is a named function used both by the sort and by the trace | `OrderingApplied` with the 15 values per row and `SeparatedBy` (empty chains are not reported) |
+| Reorderings | A-R01 shoulder part not yet trained, A-R02 lateral raise before a second curl, A-R03 curl before a raise when the week has none | `Reordered` (A-R01: every exercise that moved; A-R02/A-R03: only the one that jumped to the front) |
+| Choice | the first ranked candidate whose session still fits the time limit (A-C01); it is added to the session being built | `GapResolved` |
+
+A-F03 groups five admission causes. The first one that fails (in the order the generator tests them: not reviewed, goal, level, equipment, exclusion) is the `DetailCode` of the `RemovedCandidate`
+(`NotReviewed`, `GoalMismatch`, `ExperienceTooHigh`, `MissingEquipment`, `Excluded`) and, when the generator knows it, the new optional `Qualifier` (the level asked for; the first equipment token the profile lacks).
+The other rules have a single cause and no detail. A slot of the `Regular` kind that comes after the regular slots were exhausted is opened with `PoolSize = 0` and ends
+`Skipped` with `RegularSlotsExhausted`: nothing was evaluated, and no stage or ordering is reported for it.
+
+### Selection and incorporation
+
+`GapResolved.Via = "AddedToSession"` says the accessory was added to the session being built at that moment. Whether it is in the returned plan is a later fact (the allocator and balancer may change the
+session); it is read from `BuildFinished.ExerciseIds` of the same attempt, not from the slot event. Slots with no choice end `NoneAvailable` with `NoCandidate` (empty list) or `NoCandidateFitsTheSessionTime`
+(`Via` is null and every candidate is a `DidNotFit`/A-C01 loser).
+
+### Decisive criterion
+
+The chosen accessory is compared with the next candidate of the final list: the reordering that put it ahead (rule `A-R0x`, `MuscleCoverage`) or, otherwise, the first key of the chain that separates them
+(keys 1-9 `A-O01..A-O04` `MuscleCoverage`; key 10 `A-O05`: `IntrinsicPriority`, or `Rotation` when either of the two was used by the previous block; keys 11 and 13 `Equipment`; key 12 scope `MuscleCoverage`;
+key 14 the seed tie-break `T-02` `TieBreak`; key 15 the id, `A-O06` `TieBreak`). With one candidate (or the last of the list) there is no criterion. Candidates ahead of the chosen one lost as
+`DidNotFit` (A-C01); the ones behind lost by the reordering or the key that separated them (`DecidedByKey` = the key index, `LostByTieBreak`/T-02 for the seed). `DetailCode = FirstThatFitsTheSessionTime`
+when the choice was not the first of the list. The seed is never exposed, only its tie-break values.
+Deviation from the design table: key 10 (renewal) is `Rotation`, not `Continuity`, because the renewal lowers what the previous block used, and plain priority when nobody was used.
+
+### Not covered
+
+`ScoreParts`, `ORD.ROTATION` keys, M-10, `PlanLeadsDeclared` warnings and a G-03 case with a real catalog remain as after delivery 4. A-01 stays partially observed (the slot kind and its reason are recorded,
+not the arithmetic of the duration). F5.1's `AccessoryRanked`/`AccessoryChosen` are unchanged. No real catalog reaches the path "a candidate does not fit and a later one does"; it is tested directly on the trace.
+
+### Guarantees (executed by the tests)
+
+Hand-built accessory pools with literal expectations, counterfactuals checked against the returned plan (exclusion, previous block, seed, equipment), catalog-fact oracles for the discard causes, invariants over a grid
+of 24 real runs (consecutive `Seq`, one open and one end per gap, conservation between steps, the chain orders exactly the survivors, `SeparatedBy` recomputed from the values, losers plus selected = considered, selected in the plan),
+parity of plan, errors, catalog and request with and without an observer, an observer that throws, concurrent runs. Twenty-two mutants (opportunity omitted/duplicated, candidate invented/omitted, wrong evaluation, wrong discard
+reason/qualifier/rule, wrong ordering values and sort, wrong separating key, wrong decisive criterion/rule, wrong choice, wrong incorporation attribution, not-fitting candidates, another attempt, observer altering the result,
+observer introducing a filter, wrong reordering rule, wrong skip reason, renewal not recognised) are each caught. Cost on the real catalog: unchanged without an observer (5.78 MB per request);
+with one about 200 events and +961 KB per request (+0.53 MB over delivery 4).

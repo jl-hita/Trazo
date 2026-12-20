@@ -229,7 +229,11 @@ public sealed record GapOpened(
     decimal? ShortfallSets, string Origin, int PoolSize, bool Leads, string? Reason) : SelectionEvent(Attempt);
 
 /// <summary>A candidate a stage took away, with the first condition that failed. The rule id must exist in <see cref="SelectionRuleCatalog"/> and the disposition be one it allows.</summary>
-public sealed record RemovedCandidate(string ExerciseId, SelectionDisposition Disposition, string RuleId, string? DetailCode);
+public sealed record RemovedCandidate(string ExerciseId, SelectionDisposition Disposition, string RuleId, string? DetailCode)
+{
+    /// <summary>What the <see cref="DetailCode"/> family refers to when the generator knows it (delivery 5): the equipment token the profile lacks, or the level the exercise asks for. Null otherwise.</summary>
+    public string? Qualifier { get; init; }
+}
 
 /// <summary>What one rule did to the candidates of a gap (deliveries 4, 5, 7). <c>Survivors(n) = Survivors(n-1) - Removed(n)</c>.</summary>
 public sealed record CandidatesEvaluated(
