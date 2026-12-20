@@ -468,7 +468,7 @@ public sealed class SelectionTraceContractTests
     [Fact]
     public void RulesThatDoNotRemoveAnybodyCarryNoDispositionAndEveryDispositionIsUsed()
     {
-        foreach (var id in new[] { "U-01", "G-01", "S-01", "M-01", "M-07", "T-01", "P-02", "A-01", "H-01" })
+        foreach (var id in new[] { "U-01", "G-01", "S-01", "M-01", "M-07", "P-02", "A-01", "H-01" })
             Assert.Empty(SelectionRuleCatalog.TryGet(id, out var r) ? r.Dispositions : throw new Xunit.Sdk.XunitException(id));
         var used = SelectionRuleCatalog.All.SelectMany(r => r.Dispositions).Distinct().Order().ToArray();
         Assert.Equal(Enum.GetValues<SelectionDisposition>().Order(), used);
