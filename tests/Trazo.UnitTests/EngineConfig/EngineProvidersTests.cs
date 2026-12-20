@@ -214,7 +214,9 @@ public sealed class EngineProvidersTests : IDisposable
         "Trazo.Infrastructure/Seeding/ExerciseLibraryImportService.cs", "Trazo.Infrastructure/Seeding/ExerciseSeedReportService.cs",
         "Trazo.Training/Engine/TrainingExerciseAlternativeFinder.cs", "Trazo.Training/Engine/TrainingExerciseSelection.cs",
         "Trazo.Training/Engine/TrainingProgramGenerator.NeedSlots.cs", "Trazo.Training/Engine/TrainingProgramGenerator.cs",
-        // The trace fingerprint hashes the priority as input data; it ranks nothing with it.
+        // The trace declarations compare the priorities before and after the tolerance step to say what it changed (and the fingerprint hashes them as input data); neither ranks anything with them.
+        "Trazo.Application/Planning/InheritedConstraintDeclaration.cs",
+        // (see TrainingSelectionFingerprint.cs)
         "Trazo.Training/Engine/TrainingSelectionFingerprint.cs"
     ];
 
