@@ -216,6 +216,10 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Syntax of the deployment scripts
         run: for f in deploy/scripts/*.sh deploy/tests/*.sh; do bash -n "$f"; done
+      - name: Integration does not deploy (what can start a deployment)
+        run: bash deploy/tests/ci-deploy-decoupling.test.sh
+      - name: Validation of a deployment request (fake GitHub API)
+        run: bash deploy/tests/deploy-request.test.sh
       - name: Version transition, windows, journal and interruptions
         run: bash deploy/tests/deploy-transition.test.sh
       - name: Optional timeouts file of the helper (needs root)

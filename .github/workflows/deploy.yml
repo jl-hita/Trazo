@@ -1,12 +1,22 @@
 name: Deploy TRAZO
 
+run-name: Deploy ${{ inputs.commit }}
+
+# Deployment is its own action. Nothing triggers it: not a push, a merge, a pull request, a schedule or the end of another workflow.
+# Someone with write access requests it for ONE commit, which must be main or an ancestor of main with a successful Backend CI run
+# (deploy/scripts/verify-deploy-request.sh). See docs/ci-and-deployment.md.
 on:
-  # Deploy only after the complete Backend CI for this exact commit has passed.
-  workflow_run:
-    workflows: ["Backend CI"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      commit:
+        description: "Full 40-character id of the commit to deploy (main or an ancestor of main, validated by Backend CI)"
+        required: true
+        type: string
+      redeploy:
+        description: "Deploy it even if it is already the active release"
+        required: false
+        type: boolean
+        default: false
 
 # Solo un despliegue de producción a la vez; nunca interrumpir uno en curso.
 concurrency:
@@ -19,48 +29,30 @@ permissions:
 
 jobs:
   deploy:
-    if: >-
-      (github.event_name == 'workflow_run' &&
-       github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.head_repository.full_name == github.repository &&
-       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')) ||
-      (github.event_name == 'workflow_dispatch' &&
-       github.ref == 'refs/heads/main')
+    # The definition of this workflow that runs is the one on main: a dispatch from any other ref does nothing.
+    if: github.ref == 'refs/heads/main'
+    env:
+      DEPLOY_SHA: ${{ inputs.commit }}
     runs-on: [self-hosted, Linux, X64]
     steps:
+      # The validation script comes from the tip of main (this checkout), never from the commit being requested.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
-      # Manual deployments must also be backed by successful Backend CI for this exact commit.
-      - name: Verify Backend CI for manual deployment
-        if: github.event_name == 'workflow_dispatch'
+      - name: Validate the requested commit
         env:
           GH_TOKEN: ${{ github.token }}
           GH_API_URL: ${{ github.api_url }}
-          DEPLOY_SHA: ${{ github.sha }}
+          REDEPLOY: ${{ inputs.redeploy }}
+        run: bash deploy/scripts/verify-deploy-request.sh "$DEPLOY_SHA"
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ inputs.commit }}
+
+      - name: Check that the workspace is exactly the validated commit
         run: |
           set -euo pipefail
-          api="$GH_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/backend-ci.yml/runs?head_sha=$DEPLOY_SHA&branch=main&per_page=20"
-          for attempt in $(seq 1 180); do
-            response="$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api")" || {
-              sleep 15
-              continue
-            }
-            if jq -e --arg sha "$DEPLOY_SHA" --arg repo "$GITHUB_REPOSITORY" '.workflow_runs | any(.head_sha == $sha and .head_branch == "main" and .head_repository.full_name == $repo and (.event == "push" or .event == "workflow_dispatch") and .status == "completed" and .conclusion == "success")' <<< "$response" >/dev/null; then
-              echo "Backend CI passed for $DEPLOY_SHA."
-              exit 0
-            fi
-            if jq -e --arg sha "$DEPLOY_SHA" --arg repo "$GITHUB_REPOSITORY" '(.workflow_runs | map(select(.head_sha == $sha and .head_branch == "main" and .head_repository.full_name == $repo and (.event == "push" or .event == "workflow_dispatch")))) as $runs | ($runs | length) > 0 and all($runs[]; .status == "completed")' <<< "$response" >/dev/null; then
-              echo "Backend CI completed without a successful run for $DEPLOY_SHA."
-              exit 1
-            fi
-            echo "Waiting for Backend CI for $DEPLOY_SHA (attempt $attempt/180)..."
-            sleep 15
-          done
-          echo "Timed out waiting for successful Backend CI for $DEPLOY_SHA."
-          exit 1
+          [[ "$(git rev-parse HEAD)" == "$DEPLOY_SHA" ]] || { echo "The checked-out commit is not $DEPLOY_SHA."; exit 1; }
 
       - name: Verify ASP.NET Core 10 runtime on the server
         run: |
@@ -134,7 +126,7 @@ jobs:
 
       - name: Deploy atomically and smoke test
         env:
-          TRAZO_VERSION: ${{ github.event.workflow_run.head_sha || github.sha }}
+          TRAZO_VERSION: ${{ inputs.commit }}
         run: bash deploy/scripts/trazo-deploy-atomic.sh
 
       # nginx se instala a mano como root: aquí solo se avisa si el servidor se ha quedado atrás.
@@ -149,10 +141,25 @@ jobs:
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: exercise-catalog-${{ github.event.workflow_run.head_sha || github.sha }}
+          name: exercise-catalog-${{ inputs.commit }}
           path: /var/lib/trazo/artifacts/exercise-catalog.json
           if-no-files-found: error
           retention-days: 30
+
+      # Last step of the job, so that the result it records is the result of everything before it.
+      - name: Record the result
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+          ACTOR: ${{ github.actor }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          {
+            echo "### Deploy TRAZO"
+            echo "- Commit: \`$DEPLOY_SHA\` ($(git log -1 --format=%s "$DEPLOY_SHA" 2>/dev/null || echo 'subject unavailable'))"
+            echo "- Requested by: $ACTOR; run $RUN_ID"
+            echo "- Result of the deployment steps: $RESULT"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   # Only this job needs write access: it publishes the generated catalog branch.
   # Keep it on the deployment host, where the running application wrote the snapshot.
