@@ -158,3 +158,46 @@ place where immutability is enforced.
 
 Caller-side declaration of inherited constraints (delivery 3); everything about *why* a candidate lost, orderings with their keys, the window, rotation and
 weekly use (delivery 4); accessories (5); shortfalls (6); alternatives (7); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
+
+## F5.2 delivery 3: constraints the caller applied before the generator
+
+The generator receives results, not reasons: one merged list of excluded ids and a catalog whose priorities may already be lowered. Delivery 3 lets the
+callers declare, through the `Context` of delivery 2, what they applied. Nothing is re-evaluated and no decision changes; without an observer nothing is built.
+Code: `Trazo.Application/Planning/InheritedConstraintDeclaration.cs` and the two optional trailing parameters of `MesocycleGenerator.Generate`
+(`observer`, `upstreamConstraints`). Tests: `InheritedConstraintDeclarationTests.cs`.
+
+### Where the constraints really come from
+
+| Source | Applied by | What the generator receives | Declared as |
+|---|---|---|---|
+| The person's own exclusions (`PlanProfile.ExcludedExerciseIds`) | the profile, read in `MesocycleGenerator.Generate` | ids in `request.ExcludedExerciseIds` | `ExcludedByUser`, origin `User`, `AppliedBy = profile-exclusion` |
+| Limitations (`LimitationRules.ExcludedExerciseIds`) | `MesocycleGenerator.Generate`, from the profile's limitations | the same list, concatenated with the above and de-duplicated | `ExcludedByLimitation`, origin `Limitation`, `AppliedBy = limitation-rule` |
+| Tolerance (`ExerciseTolerance.Deprioritise`) | `TrainingPlanService` (new plan and each next block), before calling `MesocycleGenerator` | `SelectionPriority` already lowered in the catalog (a preference, never an exclusion) | `PriorityAdjusted`, origin `Tolerance`, `AppliedBy = tolerance`, with the original and the effective priority |
+
+An id in both of the first two lists is declared twice (two reasons the caller applied) although the generator sees it once. Ids are declared once per source, in
+ordinal order, blank ids left out; the order of the events is the person's exclusions, the limitation exclusions, then whatever the caller passed as
+`upstreamConstraints` (tolerance), after any constraints the observer's own context already declared.
+
+`InheritedConstraints.PriorityChanges(before, after)` finds the tolerance changes by comparing the catalog before and after the step, so the values are the ones
+the generator will read and the penalty is not recalculated. A priority that did not change (already at 0) is not declared. The plan service does not call it
+yet: no observer exists in production, and the declaration is built only when one is passed (`upstreamConstraints`). Whoever introduces an observer into the plan
+service passes `PriorityChanges(...)` there.
+
+### What is not declared, on purpose
+
+- **Which limitation, and why:** `LimitationRules` returns one list. It also returns every exercise that is neither reviewed nor owned whenever the person has a recognised limitation
+  (those would be dropped later as `NotReviewed` anyway), and the fixed-bar presses for a shoulder limitation. The sub-reason is lost before the generator and is not reconstructed:
+  an exercise in that list is declared `ExcludedByLimitation` because the caller applied it, not because a limitation names it (INC-126).
+- **Equipment, level, goal, split, seed, previous block (`PreviousBlockExerciseIds`, `ContinuesPreviousBlock`):** they are inputs, recorded by `RunDeclared` (equipment key, fingerprint), not constraints
+  the caller applied. The plan service also removes poorly tolerated ids from `PreviousBlockExerciseIds`; that transformation is not declared.
+- **After the generator** (`ProtectPresses`, phases, techniques): not inherited.
+- **Other callers:** `AdminPlanningEndpoints` passes the administrator's exclusions straight to the generator and `TrainingPlanService` calls `MesocycleGenerator` at several places
+  without an observer. They declare nothing today; with no observer, nothing changes.
+- A context whose inner observer throws when read declares nothing (`ConstraintsDeclared = false`) and counts one observer fault.
+
+### Guarantees (executed by the tests)
+
+The plan, the errors and the inputs (catalog, profile lists, upstream list) are identical with and without an observer, with one that throws at any position and with one whose
+context throws; the F5.1 pool events agree with the declarations (every exercise the generator marks `Excluded` was declared, and no declared exercise is ranked); concurrent and reentrant
+runs each carry only their own constraints; the input fingerprint does not depend on the declarations. Eight mutants (wrong stage, omitted source, duplicated ids, state shared between runs,
+wrong order, input changed by observing, wrong kind, context lost) are each caught.

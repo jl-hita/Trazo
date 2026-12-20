@@ -48,6 +48,8 @@ public static class MesocycleGenerator
     /// <param name="learnedTargets">Weekly targets from the longitudinal layer (see <c>Longitudinal.LongitudinalVolumePlanner</c>); null or empty leaves the block exactly as it was without learning.</param>
     /// <param name="rotationPosition">Sequence plans only: how many sessions the plan already has, that is, where in the rotation the
     /// block begins. It comes from what is persisted (the order of the existing sessions), never from the clock.</param>
+    /// <param name="observer">Optional and passive (F5.2): receives the selection trace of the run, with what this method applied before the generator (the person's exclusions and the limitation rules) declared in its context.</param>
+    /// <param name="upstreamConstraints">What an earlier step of the caller applied and this method cannot see (tolerance: <see cref="InheritedConstraints.PriorityChanges"/>); declared after the ones above. Ignored without an observer.</param>
     public static MesocycleGeneration Generate(
         PlanProfile profile,
         int seed,
@@ -61,15 +63,22 @@ public static class MesocycleGenerator
         TechniqueAllowance? techniques = null,
         TrainingDensityRequest? density = null,
         bool rulesBeforeRoles = false,
-        bool rulesBeforeWeeklyVolume = false)
+        bool rulesBeforeWeeklyVolume = false,
+        ISelectionObserver? observer = null,
+        IReadOnlyList<InheritedConstraint>? upstreamConstraints = null)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
         ArgumentNullException.ThrowIfNull(catalog);
 
+        var byLimitation = LimitationRules.ExcludedExerciseIds(profile.Limitations, catalog, profile.AvailableEquipment, profile.ExcludedExerciseIds);
         var excluded = profile.ExcludedExerciseIds
-            .Concat(LimitationRules.ExcludedExerciseIds(profile.Limitations, catalog, profile.AvailableEquipment, profile.ExcludedExerciseIds))
+            .Concat(byLimitation)
             .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        // F5.2 delivery 3: with an observer, what this caller applied before the generator is declared to the run it watches. Passive: the lists above are
+        // the ones the generator receives, the declaration is only a labelled view of them (see InheritedConstraints), and without an observer none of it is built.
+        var watched = observer is null ? null
+            : new ConstraintDeclaringObserver(observer, [.. InheritedConstraints.Exclusions(profile.ExcludedExerciseIds, byLimitation), .. upstreamConstraints ?? []]);
 
         var sequence = profile.SchedulingMode == Trazo.Domain.Planning.PlanSchedulingMode.Sequence;
         // The user's muscle priorities become the volume targets the allocator already understands (none = the default dose).
@@ -96,7 +105,7 @@ public static class MesocycleGenerator
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
             MinimumSessionDurationMinutes: profile.MinimumSessionMinutes,
             // Only the program of the plan makes it dense; the caller only says what pain holds back.
-            Density: profile.Dense ? (density ?? new TrainingDensityRequest()) with { PreferPairableExercises = profile.DensityPreferPairableExercises } : null), catalog);
+            Density: profile.Dense ? (density ?? new TrainingDensityRequest()) with { PreferPairableExercises = profile.DensityPreferPairableExercises } : null), catalog, watched);
         if (!result.Succeeded) return new([], result.Errors, null);
 
         // The engine returns the sessions of every period in program order. A sequence plan keeps that order and has no dates;
