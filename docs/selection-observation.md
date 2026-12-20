@@ -157,7 +157,7 @@ place where immutability is enforced.
 ### Still not covered (belongs to later deliveries)
 
 Caller-side declaration of inherited constraints (delivery 3); the main slot's gaps, candidates, orderings, window, rotation, weekly use, losers and decisive criterion (delivery 4,
-below); the accessory slots (delivery 5, below); shortfalls (6); alternatives (7); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
+below); the accessory slots (delivery 5, below); the shortfall step (delivery 6, below); alternatives (7); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
 
 ## F5.2 delivery 3: constraints the caller applied before the generator
 
@@ -307,3 +307,64 @@ parity of plan, errors, catalog and request with and without an observer, an obs
 reason/qualifier/rule, wrong ordering values and sort, wrong separating key, wrong decisive criterion/rule, wrong choice, wrong incorporation attribution, not-fitting candidates, another attempt, observer altering the result,
 observer introducing a filter, wrong reordering rule, wrong skip reason, renewal not recognised) are each caught. Cost on the real catalog: unchanged without an observer (5.78 MB per request);
 with one about 200 events and +961 KB per request (+0.53 MB over delivery 4).
+
+## F5.2 delivery 6: the shortfall step
+
+Passive, like deliveries 4 and 5: without an observer no trace object exists and the code path is the one it always was. Code: `FillShortfalls` in `TrainingProgramGenerator.NeedSlots.cs` and
+`TrainingSelectionShortfall.cs` (`ShortfallTrace`). Tests: `SelectionDeficitFidelityTests.cs`.
+
+### The real flow
+
+`FillShortfalls` runs only for a hypertrophy request with no role/volume-before-rules switch and no density. After the weekly sets are allocated it loops: it computes every muscle whose
+**shortfall** (`target - tolerance - effective weekly sets`) is at least 2 (`ShortfallThatJustifiesAnotherExercise`) and that it has not given up on, takes **one** (asked-for muscles first, then the largest
+shortfall, then the muscle), tries to add **one** accessory for it, and starts again. A muscle is given up on (`exhausted`) the first time nothing could be placed; a muscle that got an exercise may come back if it is
+still short. No deficit means no event: a request the step does not apply to, or a week with every muscle inside its range, emits nothing.
+
+| Step of one attempt | What the generator does | Event |
+|---|---|---|
+| Detection | the muscles at or over the threshold, in the order the step takes them | `ShortfallsDetected` (new): every muscle with `Target`, `Tolerance`, `Volume`, `Shortfall`, `Prioritized`, plus the `Threshold`; the first one is the muscle of the attempt |
+| Gap | the attempt, identified `a{attempt}/short:{Muscle}#{ordinal}` (ordinal = attempt number inside the build) | `GapOpened(Kind=Shortfall)`: `Muscle`, `ShortfallSets` (the magnitude), `Origin=ShortfallPool`, `PoolSize`, `Reason` (`PrioritizedMuscle` or `LargestShortfall`) |
+| Pool | the usable accessories (reviewed or owned, goal-compatible, level, material, not excluded) that train the muscle as a **primary** one; the shoulder drops the front raises (presses already train the front) | `CandidatesEvaluated` (`H-02`, `NotConsideredForFunction`, no `DetailCode`: the code knows one general cause), only when someone was dropped |
+| Chain | seven keys (`ORD.SHORT`): deltoid part, already in the week, `SelectionPriority` desc, load tier desc (capped at loadable), uncommon equipment, seed tie-break, id. Each key is a named function used by the sort and by the trace | `OrderingApplied(ORD.SHORT)` with the seven values per row and `SeparatedBy` (not emitted for an empty pool) |
+| Placement | each candidate, in order, is tried in **every** session; the loop stops after the first candidate that fits some session; of its fitting sessions, the one with the least planning seconds wins (the first one on a tie) | `PlacementAttempted` (existing contract): per candidate and session, `Fits`, the first rejecting `Cause` (`MaxExercises`, `Scope`, `Duplicate`, `PrimaryMuscleCovered`, `WeeklyCeiling`, `SessionDose`, `Time`) or, if it fits, `Seconds` (rounded up) and the new optional `Sets` |
+| Choice | the added exercise is put in the session | `GapResolved`: `Chosen`/`NoneAvailable`, `Via=AddedToSession`, decisive rule and criterion, losers |
+| Effect | the shortfall is recomputed from the sessions as they now stand | `ShortfallEffect` (new): `ShortfallBefore`, `ShortfallAfter`, `Persists` (after is still at or over the threshold), `Exhausted`, `Session`, `Sets` |
+
+`Session` in `PlacementAttempted` and `ShortfallEffect` is the position in the session list the step works on (the same index F5.1 `ShortfallRanked.ChosenSession` uses). The set-dependent causes
+(`WeeklyCeiling`, `SessionDose`, `Time`) are those of the **last** set count tried for that candidate and session (the step tries the wanted sets, then fewer, down to 2).
+
+### Selecting is not resolving
+
+An exercise is placed with 2 or 3 sets (`ceil(shortfall x weeks)` clamped), which can leave the muscle still short: `ShortfallEffect.Persists` says so with the recomputed magnitude, and the
+next attempt for the same muscle opens with that magnitude as its `ShortfallSets`. A partially covered shortfall is therefore `Session != null`, `ShortfallAfter < ShortfallBefore`, `Persists = true`;
+a covered one has `Persists = false`; a given-up muscle has `Exhausted = true` and `ShortfallAfter = ShortfallBefore`. `AddedToSession` is the selection moment; presence in the returned plan is read from
+`BuildFinished.ExerciseIds` (later steps, such as the balancer, can still change the session).
+
+### Decisive criterion and losers
+
+The chosen candidate is compared with the next one in the final list: the first key of the chain that separates them (keys 0-1 `MuscleCoverage`, key 2 `IntrinsicPriority`, keys 3-4 `Equipment`, key 5 the
+seed `TieBreak` with rule `T-02`, key 6 the id `TieBreak`); the rule is `H-02` (`T-02`/`LostByTieBreak` for the seed). A candidate ahead of the chosen one was tried in every session and fitted in none:
+`DidNotFit`/`H-03`. With no choice every candidate is `DidNotFit`/`H-03` and `DetailCode` is `NoCandidate` (empty pool) or `NoCandidatePlaced`; when the chosen one was not the first, `DetailCode` is
+`FirstThatCanBePlaced`. The seed is never exposed, only its tie-break values.
+
+### Contract changes (additive)
+
+New events `ShortfallsDetected`, `ShortfallEffect`; new optional `PlacementAttempted.Sets`; `H-02` also allows `NotConsideredForFunction`; `ORD.SHORT` gains its seven keys; `H-01`..`H-03` are `Observed`.
+F5.1 `ShortfallRanked` is emitted exactly as before.
+
+### Not covered
+
+`WeeklyCeiling` and `SessionDose` rejections are not reached by any real request (a contribution is capped at 1 per set and the ceilings sit above the targets): the two causes are in the code and the contract
+and are not exercised by a test. The filters that build `usable` (review, goal, level, material, exclusion) are not listed per candidate: the pool of the gap is what survives them and trains the muscle
+(`PoolSize`). A muscle with a shortfall under the threshold is not listed (the algorithm does not treat it). `ScoreParts`, `ORD.ROTATION`, M-10, `PlanLeadsDeclared` warnings, G-03 with a real catalog
+(delivery 4), and the `Rotation`/`Continuity` and A-01 notes of delivery 5 are unchanged.
+
+### Guarantees (executed by the tests)
+
+21 cases: literal runs of the real catalog (calves, upper back, hamstrings with no candidate, biceps and chest with every rejection cause, deltoids with the front-raise step), a clone pool for the seed tie-break and
+its counterfactual, an excluded-exercise counterfactual, invariants over 72 real runs (events in step order, detection order and arithmetic, ordering recomputed from the values, placements tried in every session,
+chosen = first that fits in the shortest session, losers ahead = tried everywhere, effect recomputed equals the next attempt's magnitude, events under a quarter of the limit), parity of plan, errors, catalog and request with
+and without an observer, a throwing observer, concurrent runs equal to solo runs, re-entrancy, and a direct test of the "earlier candidate fails, later one fits" path. Twenty-nine mutants (gap omitted/duplicated, wrong magnitude/reason,
+candidate invented/omitted, wrong detection magnitude/order/omission, wrong cause, wrong ordering values/sort, wrong decisive criterion/rule, wrong choice, wrong effect, wrong exhausted flag, wrong session/sets, ahead candidates not
+marked, another attempt, observer altering the result, observer adding a filter, shoulder step survivors/disposition/key) are each caught. Cost on the real catalog (40 requests x 3): without an observer 5.76 MB per request
+(delivery 5: 5.78 MB, unchanged); with one 6.73 MB, 212 events per request on average (+7 KB and +12 events over delivery 5); the largest run of a 1 620-request sweep emitted 901 events (limit 5 000).

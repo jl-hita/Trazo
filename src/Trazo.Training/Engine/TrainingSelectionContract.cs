@@ -269,8 +269,34 @@ public sealed record WeeklyUse(string ExerciseId, int Uses);
 /// <summary>The counters M-13 compares (delivery 4).</summary>
 public sealed record WeeklyUseObserved(int Attempt, string GapId, IReadOnlyList<WeeklyUse> Uses) : SelectionEvent(Attempt);
 
-/// <summary>An attempt to place a candidate in a session (delivery 6).</summary>
-public sealed record PlacementAttempted(int Attempt, string GapId, string ExerciseId, int Session, bool Fits, string? Cause, int? Seconds) : SelectionEvent(Attempt);
+/// <summary>
+/// An attempt to place a candidate in a session of the week (delivery 6). <see cref="Session"/> is the position of the session in the list the shortfall step works on.
+/// A rejected attempt carries the first condition that failed (<c>MaxExercises</c>, <c>Scope</c>, <c>Duplicate</c>, <c>PrimaryMuscleCovered</c>, <c>WeeklyCeiling</c>, <c>SessionDose</c>, <c>Time</c>);
+/// for the three set-dependent causes it is the one of the last number of sets tried. A fitting attempt carries the sets it fits with and the planning seconds of the session, rounded up.
+/// </summary>
+public sealed record PlacementAttempted(int Attempt, string GapId, string ExerciseId, int Session, bool Fits, string? Cause, int? Seconds) : SelectionEvent(Attempt)
+{
+    /// <summary>The sets the exercise fits with (delivery 6); null for a rejected attempt.</summary>
+    public int? Sets { get; init; }
+}
+
+/// <summary>A muscle under the bottom of its weekly range, as the shortfall step sees it (delivery 6). All values are weekly effective sets.</summary>
+public sealed record ShortfallEntry(string Muscle, decimal Target, decimal Tolerance, decimal Volume, decimal Shortfall, bool Prioritized);
+
+/// <summary>
+/// The muscles that justify another exercise at the moment the shortfall step looks (delivery 6), in the order the step takes them (asked-for muscles first, then the largest
+/// shortfall, then the muscle name); the first one is the muscle of <see cref="GapId"/>. A muscle with a smaller shortfall, or one already given up on, is not listed.
+/// <see cref="Threshold"/> is the shortfall that justifies an exercise (<c>ShortfallThatJustifiesAnotherExercise</c>).
+/// </summary>
+public sealed record ShortfallsDetected(int Attempt, string GapId, decimal Threshold, IReadOnlyList<ShortfallEntry> Lacking) : SelectionEvent(Attempt);
+
+/// <summary>
+/// What an attempt did to its muscle (delivery 6): the shortfall before, the shortfall recomputed after the exercise was added, whether it still justifies another exercise
+/// (<see cref="Persists"/>), and whether the muscle was given up on (<see cref="Exhausted"/>: no candidate could be placed). <see cref="Session"/> and <see cref="Sets"/> say where and with how many
+/// sets the exercise was added; both are null when nothing was added.
+/// </summary>
+public sealed record ShortfallEffect(
+    int Attempt, string GapId, string Muscle, decimal ShortfallBefore, decimal ShortfallAfter, bool Persists, bool Exhausted, int? Session, int? Sets) : SelectionEvent(Attempt);
 
 /// <summary>The alternatives returned and why (delivery 7).</summary>
 public sealed record AlternativesCut(int Attempt, string GapId, string MatchLevel, IReadOnlyList<string> PoolIds, int Limit, IReadOnlyList<string> ReturnedIds) : SelectionEvent(Attempt);
