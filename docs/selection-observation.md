@@ -13,8 +13,9 @@ var result = TrainingProgramGenerator.Generate(request, catalog, recorder);
 var swap   = TrainingExerciseAlternativeFinder.Find(id, [], catalog, excluded, goal, level, equipment, observer: recorder);
 ```
 
-`observer` is the last, optional parameter of both calls and is `null` by default: without it nothing is built, nothing is called and the
-code path is the one that existed before. An observer must not throw; if it does anyway, the generator ignores it. Events are immutable
+`observer` is the last, optional parameter of both calls and is `null` by default: without it no event is built and no observer is called, and
+the decisions are the ones that existed before. (Not literally free: the code that can build events is kept as closures, which a measurement put at
+about 1.9 KiB of extra allocation per generation request without an observer.) An observer must not throw; if it does anyway, the generator ignores it. Events are immutable
 records holding ids, enums, numbers and fresh arrays: they carry nothing the generator will read again.
 
 ## What is observed, and where
@@ -47,19 +48,26 @@ and a test checks that equal scores are ordered by it.
   (`Excluded` discards), continuity and novelty as the previous block's exercises and the rotation index (visible in `OrderedOrRotated`).
 - **Anything after selection** (set allocation, balancing, hamstring floor, ordering of the session): only the final list of exercises is
   reported (`BuildFinished`), so a difference between the chosen and the final exercises is visible but not explained.
-- Time and cost: events are built only when someone observes; no benchmark has been run.
+- Time and cost: events are built only when someone observes. Without an observer the only cost measured is about 1.9 KiB of extra allocation per request
+  (closures and compiler-generated display classes); no timing benchmark has been run.
+- `BuildFinished.ExerciseIds` repeats an exercise once per session of every week of the unit; use distinct values if you need the set.
+- `SlotChosen.Considered` is the candidates within the priority window only for the `LeastUsedThisWeekWithinWindow` branch; for `LeadsSession` and
+  `DeclaredLiftSecondExposure` it is the whole ordered list, because those branches do not use the window.
 
 ## Guarantees and how they are checked
 
 `SelectionObservationTests` (real catalog, 58 requests: goals, levels, material, days, seeds, declared lifts, next block, exclusions,
 emphasis, dense sessions, no material to pull, no valid candidate):
 
-- **Parity:** the plan and the errors are identical, as canonical JSON, with and without an observer, for every request.
+- **Parity (non-interference):** the plan and the errors are identical, as canonical JSON, with and without an observer, for every request.
 - **Determinism:** two observed runs give the same events in the same order, and the same plan.
 - **No side effects:** the request and the catalog are unchanged; an observer that throws, or that empties the lists it receives, changes
   nothing; the seed and the catalog order are untouched.
 - **Coverage:** the events include material restrictions, level and exclusion discards, goal fallback, every narrowing step above,
   substitutions, tie-breaks, the failure with no candidate, accessory slots, shortfalls and the second build of the hinge decision.
+- **What these tests do not prove:** parity shows that observing does not change the plan; it does not show that the *content* of an event
+  (scores, discard reasons, `Considered`) is what the generator really saw. That fidelity is covered separately (F5.2, delivery 1).
+  Coverage of the generator's decisions is also partial, as listed above.
 - The existing generator, golden and engine-configuration tests pass without regenerating any golden file.
 
 To check parity for a new scenario, generate it twice (with and without an observer) and compare the serialised plans.

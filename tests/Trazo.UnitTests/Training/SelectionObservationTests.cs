@@ -55,7 +55,8 @@ public sealed class SelectionObservationTests
             density: new TrainingDensityRequest(Supersets: true))];
         yield return ["short-sessions", Request(TrainingGoal.Hypertrophy, TrainingExperience.Beginner, 2, 35, ["dumbbell", "bench"], 2)];
         yield return ["no-pulling-material", Request(TrainingGoal.Hypertrophy, TrainingExperience.Beginner, 3, 60, ["step"], 4)];
-        yield return ["six-days", Request(TrainingGoal.Hypertrophy, TrainingExperience.Advanced, 6, 60, full, 17)];
+        // Six days is not a valid automatic distribution (2 to 4): this case documents that the generator reports it as a validation error, with and without an observer.
+        yield return ["six-days-rejected-by-validation", Request(TrainingGoal.Hypertrophy, TrainingExperience.Advanced, 6, 60, full, 17)];
         // No squat can be chosen: the generator fails, and says which slot had no candidate.
         yield return ["no-valid-candidate", Request(TrainingGoal.Hypertrophy, TrainingExperience.Intermediate, 3, 60, full, 1,
             excluded: Catalog.Where(c => c.MovementPattern == TrainingMovementPattern.Squat).Select(c => c.ExerciseId).ToArray())];

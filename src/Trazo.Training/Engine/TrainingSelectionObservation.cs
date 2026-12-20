@@ -22,7 +22,8 @@ public abstract record SelectionEvent(int Attempt);
 /// </summary>
 public sealed record BuildStarted(int Attempt, bool PreferDirectHinge, bool RulesBeforeWeeklyVolume, int Seed, string Goal, string Experience) : SelectionEvent(Attempt);
 
-/// <summary>The build ended. <see cref="ExerciseIds"/> are the exercises of the plan in session and slot order (empty on failure).</summary>
+/// <summary>The build ended. <see cref="ExerciseIds"/> lists the exercises of every session of the unit, in session and slot order, <b>once per session of every week</b>
+/// (the same exercise therefore repeats across weeks); it is not the set of distinct exercises of the plan. Empty on failure.</summary>
 public sealed record BuildFinished(int Attempt, bool Succeeded, IReadOnlyList<string> ExerciseIds, IReadOnlyList<string> Errors) : SelectionEvent(Attempt);
 
 /// <summary>The build whose plan Generate returned.</summary>
@@ -45,7 +46,9 @@ public sealed record PatternNarrowed(int Attempt, TrainingMovementPattern Patter
 /// <summary>The candidates of a main slot after one of the generator's narrowing steps, in the order the generator holds them.</summary>
 public sealed record SlotNarrowed(int Attempt, int Session, string SessionTitle, TrainingMovementPattern Pattern, string Step, IReadOnlyList<string> ExerciseIds) : SelectionEvent(Attempt);
 
-/// <summary>The exercise a main slot took. <see cref="Via"/> says by which of the generator's own branches.</summary>
+/// <summary>The exercise a main slot took. <see cref="Via"/> says by which of the generator's own branches. <see cref="Considered"/> is the list
+/// that branch chose among: the candidates within the priority window of the best one for <c>LeastUsedThisWeekWithinWindow</c>, and the whole ordered
+/// list for <c>LeadsSession</c> and <c>DeclaredLiftSecondExposure</c> (which take one fixed candidate and do not use the window).</summary>
 public sealed record SlotChosen(
     int Attempt, int Session, string SessionTitle, TrainingMovementPattern Pattern, string ExerciseId, string Via, bool LeadsSession,
     IReadOnlyList<string> Considered) : SelectionEvent(Attempt);
@@ -79,8 +82,6 @@ internal sealed class SelectionWatch(ISelectionObserver observer, int attempt)
         try { observer.Observe(build(Attempt)); }
         catch { /* observation must never change the plan: a failing observer is ignored */ }
     }
-
-    public static void Emit(SelectionWatch? watch, Func<int, SelectionEvent> build) => watch?.Emit(build);
 
     public static string[] Ids(IEnumerable<TrainingExerciseCandidate> candidates) => candidates.Select(c => c.ExerciseId).ToArray();
 }
