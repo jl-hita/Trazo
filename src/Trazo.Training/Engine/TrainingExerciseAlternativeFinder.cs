@@ -33,7 +33,8 @@ public static class TrainingExerciseAlternativeFinder
         TrainingGoal? goal,
         TrainingExperience? experience,
         IReadOnlyCollection<string>? availableEquipment = null,
-        int limit = DefaultLimit)
+        int limit = DefaultLimit,
+        ISelectionObserver? observer = null)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         var current = catalog.FirstOrDefault(candidate =>
@@ -116,6 +117,8 @@ public static class TrainingExerciseAlternativeFinder
             .Select(item => item.Candidate.ExerciseId)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
+        SelectionWatch.For(observer, 0)?.Emit(_ => new AlternativesRanked(currentExerciseId, SelectionWatch.Ids(eligible),
+            ranked.Select(item => item.Candidate.ExerciseId).ToArray(), poolIds.ToArray()));
         return new(ranked.Take(Math.Clamp(limit, 1, 10)).Select(item => new TrainingExerciseAlternative(
             item.Candidate.ExerciseId,
             item.Candidate.CatalogVersion,

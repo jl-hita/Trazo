@@ -29,6 +29,6 @@ selection rule, priority or coefficient is defined or changed by it.
 
 ## Pending for the next step (F5.4 and beyond)
 
-- A real decider for the current engine, which needs the generator to expose its candidate lists and its decisive criterion without changing its result (observer in the generator; parity to be proved with the golden unchanged).
+- The generator now exposes its candidate lists, discards and choices through an optional, passive observer with proved parity (`selection-observation.md`). Still pending: a decider for the current engine that turns those events into `ShadowDecision`, and the decisive criterion, which the generator does not record.
 - A synthetic candidate rule, used only in tests, to exercise every class.
 - Everything that depends on professional content (real alternative rule, curated priorities) and on the owner's decisions.

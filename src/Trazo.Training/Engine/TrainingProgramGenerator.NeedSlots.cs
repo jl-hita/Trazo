@@ -17,7 +17,7 @@ public static partial class TrainingProgramGenerator
     private static IReadOnlyList<TrainingSessionPrescription> FillShortfalls(
         TrainingProgramGenerationRequest request, IReadOnlyCollection<TrainingExerciseCandidate> catalog,
         HashSet<string> equipment, HashSet<string> excluded, IReadOnlyList<TrainingSessionPrescription> allocated,
-        int sessionsPerPeriod, decimal weeksPerUnit)
+        int sessionsPerPeriod, decimal weeksPerUnit, SelectionWatch? watch = null)
     {
         if (request.Goal != TrainingGoal.Hypertrophy || request.RulesBeforeRoles || request.RulesBeforeWeeklyVolume || request.Density is not null) return allocated;
 
@@ -106,6 +106,8 @@ public static partial class TrainingProgramGenerator
                 if (best is not null) break;
             }
 
+            watch?.Emit(a => new ShortfallRanked(a, muscle.ToString(), SelectionWatch.Ids(candidates),
+                best is null ? null : best.Value.Session.Exercises[^1].ExerciseId, best?.Index));
             if (best is null) exhausted.Add(muscle);
             else sessions[best.Value.Index] = best.Value.Session with
             {
