@@ -141,6 +141,69 @@ public sealed class SelectionIntegratedAuditTests
         Assert.True(shortfalls > 0, "the grid must reach the shortfall step");
     }
 
+    // ---------------------------------------------------------------------------------------------------- nobody who was offered disappears
+
+    [Fact]
+    public void EveryCandidateOfAMainSlotIsTheChoiceALoserOrWasRemovedByAStage_ForDeclaredLiftsToo()
+    {
+        string[] material = Material;
+        var declaredSeen = 0;
+        foreach (var goal in new[] { TrainingGoal.Hypertrophy, TrainingGoal.Strength })
+            foreach (var lift in new TrainingMovementPattern?[] { null, TrainingMovementPattern.Hinge, TrainingMovementPattern.Squat, TrainingMovementPattern.HorizontalPush })
+                foreach (var days in new[] { new[] { DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday }, new[] { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Thursday, DayOfWeek.Friday } })
+                {
+                    var request = new TrainingProgramGenerationRequest(goal, TrainingExperience.Intermediate, new DateOnly(2026, 11, 16), 4, days, 60, material, [],
+                        PriorityLifts: lift is null ? null : [lift.Value], SelectionSeed: 3);
+                    var recorder = new Recorder();
+                    var result = TrainingProgramGenerator.Generate(request, Real, recorder);
+                    if (!result.Succeeded) continue;
+                    var run = new Observed(request, result, recorder.Events);
+                    foreach (var chosen in run.Mine<SlotChosen>())
+                    {
+                        var gap = run.Mine<GapOpened>().Single(g => g.Kind == GapKind.Main && g.Session == chosen.Session && g.Pattern == chosen.Pattern.ToString() && run.Mine<GapResolved>().Any(e => e.GapId == g.GapId && e.SelectedId == chosen.ExerciseId));
+                        var end = run.Mine<GapResolved>().Single(e => e.GapId == gap.GapId);
+                        var removedByStage = run.Mine<CandidatesEvaluated>().Where(e => e.GapId == gap.GapId).SelectMany(e => e.Removed.Select(r => r.ExerciseId));
+                        var accounted = new HashSet<string>(end.Considered.Concat(end.Losers.Select(l => l.ExerciseId)).Concat(removedByStage), StringComparer.Ordinal);
+                        // Everything F5.1 says the slot weighed is accounted for by F5.2: a candidate does not vanish from the trace.
+                        Assert.All(chosen.Considered, id => Assert.Contains(id, accounted));
+                        if (chosen.Via == "DeclaredLiftSecondExposure")
+                        {
+                            declaredSeen++;
+                            // Those the second exposure left out are named, each with the reduction that built its pool.
+                            var left = chosen.Considered.Where(id => id != chosen.ExerciseId).ToArray();
+                            Assert.NotEmpty(left);
+                            Assert.All(left, id => Assert.Contains(end.Losers, l => l.ExerciseId == id && l.Disposition == SelectionDisposition.ExcludedByReduction && l.RuleId == "M-09"));
+                        }
+                    }
+                }
+        Assert.True(declaredSeen > 0, "the grid must reach a declared lift taken for a second exposure");
+    }
+
+    [Fact]
+    public void ADeclaredLiftTakenForASecondExposureNamesWhoItLeftOut_ManualLiterals()
+    {
+        var days = new[] { DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday };
+        TrainingProgramGenerationRequest Strength(TrainingMovementPattern[]? lifts) =>
+            new(TrainingGoal.Strength, TrainingExperience.Intermediate, new DateOnly(2026, 11, 16), 4, days, 60, Material, [], PriorityLifts: lifts, SelectionSeed: 3);
+        var recorder = new Recorder();
+        var result = TrainingProgramGenerator.Generate(Strength([TrainingMovementPattern.Hinge]), Real, recorder);
+        var attempt = recorder.Events.OfType<ResultReturned>().Single().Attempt;
+        var end = recorder.Events.OfType<GapResolved>().Single(e => e.Attempt == attempt && e.GapId == $"a{attempt}/u0/s2/main3");
+        Assert.Equal(("deadlift", "DeclaredLiftSecondExposure", "M-09", "LiftSpecificity"), (end.SelectedId, end.Via, end.DecisiveRuleId, end.DecisiveCriterion));
+        Assert.Equal(["deadlift"], end.Considered);
+        Assert.Equal(
+            [("romanian-deadlift", SelectionDisposition.ExcludedByReduction, "M-09"), ("dumbbell-romanian-deadlift", SelectionDisposition.ExcludedByReduction, "M-09")],
+            end.Losers.Select(l => (l.ExerciseId, l.Disposition, l.RuleId)));
+        // The plan agrees: that session trains the deadlift.
+        Assert.Contains("deadlift", result.Prescription!.Sessions.Where(s => s.WeekNumber == 1).ElementAt(2).Exercises.Select(e => e.ExerciseId));
+        // Without the declared lift the same slot is a leading one and nobody is excluded by that reduction.
+        var plain = new Recorder();
+        TrainingProgramGenerator.Generate(Strength(null), Real, plain);
+        var plainEnd = plain.Events.OfType<GapResolved>().Single(e => e.GapId == $"a{plain.Events.OfType<ResultReturned>().Single().Attempt}/u0/s2/main0");
+        Assert.Equal(("LeadsSession", "P-07"), (plainEnd.Via, plainEnd.DecisiveRuleId));
+        Assert.DoesNotContain(plainEnd.Losers, l => l.RuleId == "M-09");
+    }
+
     // ---------------------------------------------------------------------------------------------------- the trace against the plan
 
     [Fact]

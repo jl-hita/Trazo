@@ -236,7 +236,7 @@ with `SubstitutedByHorizontalPull` / `SubstitutedBySibling`: it replaces the lis
 ### Decisive criterion (from the real logic of the slot)
 
 A leading slot takes the first of its list: the rule that put it first (P-07 if the scores of the first two differ, T-02 if only their tie-break does, else P-08; `NotApplicable` with one candidate).
-A declared lift taken for a second exposure: M-09 / `LiftSpecificity`. Otherwise the least-used choice: M-13 / `WeeklyVariety` (`Rotation` in traces written before delivery 8) when it picked someone other than the first of the window (the weekly counters changed the outcome);
+A declared lift taken for a second exposure: M-09 / `LiftSpecificity`; the others of its pool and every candidate of the slot's list that never entered that pool are `ExcludedByReduction`/M-09 losers (until the integrated audit the second group was missing from the trace). Otherwise the least-used choice: M-13 / `WeeklyVariety` (`Rotation` in traces written before delivery 8) when it picked someone other than the first of the window (the weekly counters changed the outcome);
 else M-12 (`Continuity` or `Rotation`) when the rotation moved the first candidate away from the pool's first; else the pool rule as above. Losers carry the reason that is true for each:
 outside the window `LostByOrdering`/T-01, more weekly use `LostByWeeklyUse`/M-13, same use but earlier in the pool order than the chosen `LostByRotation`/M-12, otherwise the pool key that separated it
 (`LostByOrdering` P-07/P-08 or `LostByTieBreak` T-02, with `DecidedByKey`). The seed is never exposed: only the tie-break values it produced.
@@ -469,6 +469,7 @@ to the shadow comparison agrees with the events it reads, and plans are identica
 
 What the audit found, and did not change:
 
+- A defect found and fixed: for a declared lift taken for a second exposure, the candidates of the slot that never entered the declared pool did not appear in the F5.2 trace at all (F5.1 listed three, F5.2 one and no loser). They are now `ExcludedByReduction`/M-09 losers; the generator is unchanged.
 - Differences that are by design, now written down: F5.1 `SlotChosen.Considered` is the window's members while F5.2 lists every compatible candidate and who stayed outside the window; F5.1 `AccessoryRanked` is the
   list after the reorderings while `ORD.ACC` is the chain before them (each move is a `Reordered` event); F5.1 is silent about an accessory slot that was skipped because the regular slots are exhausted, while F5.2 declares it
   as `Skipped`.

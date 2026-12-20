@@ -64,8 +64,11 @@ internal static class TrainingSelectionRows
         if (f.DeclaredPool is not null)
         {
             (state, rule, criterion) = (ObservationState.Observed, "M-09", "LiftSpecificity");
-            // The declared lift was taken straight from its own pool: the others of that pool were left by the same reduction that picked it.
+            // The declared lift was taken straight from its own pool: the others of that pool were left by the same reduction that picked it,
+            // and so were the candidates of the slot's list that never entered that pool (they would otherwise vanish from the trace).
             foreach (var x in considered.Where(x => !ReferenceEquals(x, chosen)))
+                losers.Add(new Loser(x.ExerciseId, SelectionDisposition.ExcludedByReduction, "M-09", null));
+            foreach (var x in f.Ordered.Where(x => !considered.Any(c => ReferenceEquals(c, x))))
                 losers.Add(new Loser(x.ExerciseId, SelectionDisposition.ExcludedByReduction, "M-09", null));
         }
         else if (f.InWindow is null)
