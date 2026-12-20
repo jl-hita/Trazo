@@ -453,7 +453,7 @@ The projection reads the traces of the generator and of the finder; it does not 
 
 ### Guarantees (executed by the tests)
 
-`SelectionProjectionFidelityTests` (20 tests): a hand-built squat pool whose plan says which squat each session got (session 0 the best, session 1 the unused one, so `WeeklyVariety`), a counterfactual with only one place
+`SelectionProjectionFidelityTests` (19 tests): a hand-built squat pool whose plan says which squat each session got (session 0 the best, session 1 the unused one, so `WeeklyVariety`), a counterfactual with only one place
 in the window, the end-to-end comparison (recorded trace against a decider that ignores the counters, classified as `WeeklyVariety`), literal gaps and discards, unique keys over several seeds, hand-built traces for
 not-applicable, unresolved, failed, substituted, not-recorded, truncated and duplicated cases, an alternatives request, no mutation of the input and equal results under concurrency. Twenty-two mutants (criterion not
 classified or still `Rotation`, wrong attempt, inapplicable gap included, unresolved gap invented, window or stage discard lost or misnamed, positions shifted, criterion from a state not observed, configuration without
