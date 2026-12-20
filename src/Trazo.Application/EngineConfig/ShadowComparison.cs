@@ -23,7 +23,9 @@ public enum DecisiveCriterion
     Equipment,
     TieBreak,
     /// <summary>The cell that decided it is not evaluated (unknown is not zero): the result is provisional.</summary>
-    UnevaluatedData
+    UnevaluatedData,
+    /// <summary>Between candidates equally valid inside the priority window, the one used fewer times so far in the weekly unit was chosen (rule M-13). Added after the others so no earlier value changes.</summary>
+    WeeklyVariety
 }
 
 /// <summary>A candidate of a gap, in the order the rule left it, with the reason it was dropped if it was. <paramref name="Evaluated"/> false = the data about it is unknown, which is not the same as zero.</summary>
@@ -71,7 +73,9 @@ public enum DifferenceKind
     /// <summary>Different selection and no declared criterion that accounts for it. Kept as such on purpose.</summary>
     Unexplained,
     /// <summary>The two decisions were not produced under comparable conditions (another engine version, no configuration identified): nothing can be said about them.</summary>
-    NotComparable
+    NotComparable,
+    /// <summary>Decided by weekly variety (M-13). Added last so no earlier value changes.</summary>
+    WeeklyVariety
 }
 
 /// <summary>How much attention a difference deserves. Structural, not scientific.</summary>
@@ -200,6 +204,7 @@ public static class ShadowComparer
             DecisiveCriterion.Equipment => DifferenceKind.Equipment,
             DecisiveCriterion.TieBreak => DifferenceKind.TieBreak,
             DecisiveCriterion.UnevaluatedData => DifferenceKind.UnknownData,
+            DecisiveCriterion.WeeklyVariety => DifferenceKind.WeeklyVariety,
             _ => DifferenceKind.Unexplained
         };
 

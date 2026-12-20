@@ -157,7 +157,7 @@ place where immutability is enforced.
 ### Still not covered (belongs to later deliveries)
 
 Caller-side declaration of inherited constraints (delivery 3); the main slot's gaps, candidates, orderings, window, rotation, weekly use, losers and decisive criterion (delivery 4,
-below); the accessory slots (delivery 5, below); the shortfall step (delivery 6, below); the alternative finder (delivery 7, below); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
+below); the accessory slots (delivery 5, below); the shortfall step (delivery 6, below); the alternative finder (delivery 7, below); weekly variety and the projection to the shadow comparison (delivery 8, below). The F5.1 limitations listed above stand.
 
 ## F5.2 delivery 3: constraints the caller applied before the generator
 
@@ -236,7 +236,7 @@ with `SubstitutedByHorizontalPull` / `SubstitutedBySibling`: it replaces the lis
 ### Decisive criterion (from the real logic of the slot)
 
 A leading slot takes the first of its list: the rule that put it first (P-07 if the scores of the first two differ, T-02 if only their tie-break does, else P-08; `NotApplicable` with one candidate).
-A declared lift taken for a second exposure: M-09 / `LiftSpecificity`. Otherwise the least-used choice: M-13 / `Rotation` when it picked someone other than the first of the window (the weekly counters changed the outcome);
+A declared lift taken for a second exposure: M-09 / `LiftSpecificity`. Otherwise the least-used choice: M-13 / `WeeklyVariety` (`Rotation` in traces written before delivery 8) when it picked someone other than the first of the window (the weekly counters changed the outcome);
 else M-12 (`Continuity` or `Rotation`) when the rotation moved the first candidate away from the pool's first; else the pool rule as above. Losers carry the reason that is true for each:
 outside the window `LostByOrdering`/T-01, more weekly use `LostByWeeklyUse`/M-13, same use but earlier in the pool order than the chosen `LostByRotation`/M-12, otherwise the pool key that separated it
 (`LostByOrdering` P-07/P-08 or `LostByTieBreak` T-02, with `DecidedByKey`). The seed is never exposed: only the tie-break values it produced.
@@ -412,3 +412,50 @@ list, ordering recomputed from the values), a direct trace test of every key's c
 re-entrancy. Twenty-four mutants (gap omitted, wrong limit, pool size, reason, qualifier, survivors, rule, comparison value, ordering, criterion, alternative put forward, cut losers, level, similarity, detail codes,
 another attempt, observer altering the result, observer adding a filter, missing token, excluded cause, details dropped) are each caught. Cost per request on the real catalog: without an observer 46.7 KB, identical to
 before; with one 109 KB and 8 events.
+
+## F5.2 delivery 8: weekly variety and the projection to the shadow comparison
+
+Weekly variety is rule M-13: among the candidates of a main slot that are within 20 priority points of the best, the one used fewer times so far in the weekly unit is chosen (ties keep the pool order).
+Its counters and window were already traced in delivery 4 (`WeeklyUseObserved`, `WindowApplied`); this delivery gives it a criterion of its own and projects the trace onto the shadow comparison.
+The generator and the finder are untouched: nothing here changes a plan.
+
+### M-13 is `WeeklyVariety`
+
+`DecisiveCriterion` and `DifferenceKind` get a last member, `WeeklyVariety` (additive: no earlier value moved, `Classify` maps it to its own kind, severity `Relevant`). The main slot reports
+M-13 / `WeeklyVariety` only when the counters changed the outcome, that is, when the chosen candidate is not the first of the window. When the first of the window wins because every counter is equal,
+the decisive rule is the one that produced that order (priority, rotation or continuity), not M-13. `SelectionDecisiveCriteria.Names` keeps equal to the enum (a test checks it). Until this delivery the
+trace reported M-13 as `Rotation`; a trace written before it keeps saying so.
+
+### `DecisionProjector`
+
+A pure function in `Trazo.Application` (`DecisionProjector.Project(events)`), no state, no observer, no reading beyond the events of ONE run. It returns a `ProjectedTrace` (`Gaps`, `Records`, `Complete`,
+`ConfigurationId`, `EngineVersion`) and `AsDecider(ruleId)` builds the `RecordedDecisions` the existing `ShadowRunner` replays. Conventions:
+
+| Shadow field | From the trace |
+|---|---|
+| `CaseName` | `RunDeclared.RunId` (`alternatives` for a finder request, which has no header) |
+| `Week`, `Session`, `Place` | 1; the session of the gap; the ordinal among the gaps of the same session and pattern (so `Key` is unique) |
+| `Pattern` | `main:<pattern>`, `acc:<slot kind>`, `short:<muscle>`, `alt:<exercise being replaced>` |
+| `Goal`, `Level`, `Equipment`, `Seed` | the header (empty / 0 when there is none; nothing about the person is invented) |
+| Configuration | `cfg:<ConfigId>:<first 16 of ManifestHash>`, or `cfg:none` when the caller declared no stamp |
+| Selected | `GapResolved.SelectedId` (for an alternatives request, the first returned) |
+| Decisive | `GapResolved.DecisiveCriterion` only if its state is `Observed`; otherwise `Undeclared` |
+| Candidates | the ones a stage removed, as `<disposition>:<stage id>`; the ones the priority window left outside, as `RemovedByPreference:WINDOW`; the rest as eligible, positioned in the order of `Considered` |
+
+Only the returned attempt is projected. A gap that did not apply (`NotApplicable`) is not a gap; a gap that applied and was never resolved (a truncated trace) is a gap without a record, which the comparison reports as
+a technical error and never as a choice. A failed gap carries `gap-failed:<detail>` as its error. What the comparison has no place for (counters, key values, the stage that left each loser, the rest of an alternatives
+ranking) stays in the trace.
+
+### Not covered
+
+The projection reads the traces of the generator and of the finder; it does not run them, and `ShadowRunner` is unchanged. The accessory key to criterion table is the one delivery 5 already reports
+(`MuscleCoverage`, `IntrinsicPriority`, `Rotation`, `Equipment`, `TieBreak`). An alternatives request is projected by its first returned alternative.
+
+### Guarantees (executed by the tests)
+
+`SelectionProjectionFidelityTests` (20 tests): a hand-built squat pool whose plan says which squat each session got (session 0 the best, session 1 the unused one, so `WeeklyVariety`), a counterfactual with only one place
+in the window, the end-to-end comparison (recorded trace against a decider that ignores the counters, classified as `WeeklyVariety`), literal gaps and discards, unique keys over several seeds, hand-built traces for
+not-applicable, unresolved, failed, substituted, not-recorded, truncated and duplicated cases, an alternatives request, no mutation of the input and equal results under concurrency. Twenty-two mutants (criterion not
+classified or still `Rotation`, wrong attempt, inapplicable gap included, unresolved gap invented, window or stage discard lost or misnamed, positions shifted, criterion from a state not observed, configuration without
+hash, places not ordinal, wrong alternatives pattern, completeness inverted, failure dropped, selection from the wrong list, equipment or seed dropped, other attempts included, duplicates not collapsed, names list
+without the new member, rule dropped) are each caught. Cost: the generator and the finder do not change, so the cost without an observer is the one of delivery 7; the projection runs only when a caller asks for it.

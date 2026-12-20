@@ -31,6 +31,7 @@ public sealed class ShadowComparisonTests
     [InlineData(DecisiveCriterion.Equipment, DifferenceKind.Equipment)]
     [InlineData(DecisiveCriterion.TieBreak, DifferenceKind.TieBreak)]
     [InlineData(DecisiveCriterion.UnevaluatedData, DifferenceKind.UnknownData)]
+    [InlineData(DecisiveCriterion.WeeklyVariety, DifferenceKind.WeeklyVariety)]
     public void ADeclaredCriterionExplainsTheDifference(DecisiveCriterion decisive, DifferenceKind expected)
     {
         var current = Decision("bench-press", DecisiveCriterion.IntrinsicPriority, "legacy-1", "bench-press", "incline-press");

@@ -82,7 +82,7 @@ internal static class TrainingSelectionRows
             int UsesOf(TrainingExerciseCandidate x) => uses.GetValueOrDefault(x.ExerciseId);
             if (considered.Count < 2) state = ObservationState.NotApplicable;
             else if (members.Count == 1) (state, rule, criterion) = (ObservationState.Observed, "T-01", "IntrinsicPriority");
-            else if (!ReferenceEquals(chosen, members[0])) (state, rule, criterion) = (ObservationState.Observed, "M-13", "Rotation");
+            else if (!ReferenceEquals(chosen, members[0])) (state, rule, criterion) = (ObservationState.Observed, "M-13", "WeeklyVariety");
             else if (!ReferenceEquals(chosen, f.PoolOrder[0]))
                 (state, rule, criterion) = (ObservationState.Observed, "M-12", f.Rotation == RotationMode.Continuity ? "Continuity" : "Rotation");
             else { state = ObservationState.Observed; (rule, criterion) = PoolRule(PoolKey(chosen, members[1])); }
