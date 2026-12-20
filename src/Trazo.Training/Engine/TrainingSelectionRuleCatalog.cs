@@ -89,7 +89,7 @@ public static class SelectionRuleCatalog
         new("G-01", RuleNature.Gate, RuleStage.Input, "Validation of the request", RuleCoverage.PartiallyObserved, 2, [], null, false, false, false),
         new("G-02", RuleNature.Gate, RuleStage.Input, "Validation of the catalog", RuleCoverage.PartiallyObserved, 2, [], null, false, false, false),
         new("G-03", RuleNature.PlanStructure, RuleStage.Plan, "Choice between builds: direct hamstring hinge against quadriceps work", RuleCoverage.Observed, 4, [], null, false, false, false),
-        new("T-01", RuleNature.TransversalParameter, RuleStage.Transversal, "Priority window (PoolPriorityWindow = 20)", RuleCoverage.PartiallyObserved, 4, [], null, true, false, false),
+        new("T-01", RuleNature.TransversalParameter, RuleStage.Transversal, "Priority window (PoolPriorityWindow = 20)", RuleCoverage.PartiallyObserved, 4, [SelectionDisposition.LostByOrdering], null, true, false, false),
         new("T-02", RuleNature.TransversalParameter, RuleStage.Transversal, "Seed tie-break TieBreak(seed, id)", RuleCoverage.Observed, 4, [SelectionDisposition.LostByTieBreak], null, false, false, true),
         new("P-01", RuleNature.FilterOrReduction, RuleStage.PatternPool, "Only reviewed or owned exercises", RuleCoverage.Observed, 4, [SelectionDisposition.ExcludedByHardFilter], null, false, false, false),
         new("P-02", RuleNature.DefinitionOrLabel, RuleStage.PatternPool, "Membership of the movement pattern", RuleCoverage.Observed, 4, [], null, false, false, false),

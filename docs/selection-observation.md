@@ -156,8 +156,8 @@ place where immutability is enforced.
 
 ### Still not covered (belongs to later deliveries)
 
-Caller-side declaration of inherited constraints (delivery 3); everything about *why* a candidate lost, orderings with their keys, the window, rotation and
-weekly use (delivery 4); accessories (5); shortfalls (6); alternatives (7); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
+Caller-side declaration of inherited constraints (delivery 3); the main slot's gaps, candidates, orderings, window, rotation, weekly use, losers and decisive criterion (delivery 4,
+below); accessories (5); shortfalls (6); alternatives (7); the projection to the shadow comparison (8). The F5.1 limitations listed above stand.
 
 ## F5.2 delivery 3: constraints the caller applied before the generator
 
@@ -201,3 +201,57 @@ The plan, the errors and the inputs (catalog, profile lists, upstream list) are 
 context throws; the F5.1 pool events agree with the declarations (every exercise the generator marks `Excluded` was declared, and no declared exercise is ranked); concurrent and reentrant
 runs each carry only their own constraints; the input fingerprint does not depend on the declarations. Eight mutants (wrong stage, omitted source, duplicated ids, state shared between runs,
 wrong order, input changed by observing, wrong kind, context lost) are each caught.
+
+## F5.2 delivery 4: the main-slot gap, its candidates, orderings and choice
+
+Passive: nothing here changes a decision; without an observer no event and no list is built (the slot's closures are the only cost, about 0.2 % of the allocation).
+Code: the instrumented slot in `TrainingProgramGenerator.Build`, `TrainingSelectionRows.cs` (what the events carry) and `RotateCuratedPool`'s optional trace.
+Tests: `SelectionDecisionFidelityTests.cs`.
+
+### What a main slot emits, in order
+
+| Event | When | Content |
+|---|---|---|
+| `PlanLeadsDeclared` | once per build, after the sessions' patterns are planned | per session: led family, opening pattern (warnings are localised text and are not carried: `Warnings` is empty) |
+| `GapOpened` | the slot starts, after its initial candidate list exists | `a{attempt}/u0/s{session}/main{place}`, pattern, `Origin` (`Fitting` when the session leads that pattern, else `Compatible`), `PoolSize` = real size of the initial list, `Leads` |
+| `CandidatesEvaluated` | only for a step that really removed someone | `StageId` = the rule (M-02, M-06, M-08, M-09, M-10, M-11), survivors, removed with disposition (`ExcludedByReduction` / `RemovedByPreference`) |
+| `OrderingApplied` (`ORD.POOL`) | when the slot is about to be ordered | rows `[Score, TieBreak, ExerciseId]` as the list holds them; `SeparatedBy` = first key on which a row differs from the previous one, read off the values |
+| `RotationApplied` | when `RotateCuratedPool` ran | `Mode` (`IndexRotation`/`Continuity`/`None` for fewer than two candidates), the pool group, the implement family of each, `Offset` (index rotation) or `PreviousUsed` (continuity) |
+| `WindowApplied`, `WeeklyUseObserved` | only when the least-used-this-week choice really ran (not for a leading slot or a declared lift) | window reference, members/outside, the weekly counter of each member before the choice |
+| `GapResolved` | the slot ends | outcome, selected id, `Via` (the F5.1 value), decisive state/rule/criterion, `Considered` (the list the choice read), `Losers`, `DetailCode` |
+| `AttemptsCompared` | when `Generate` decides between the build that drops the deadlift and the one that keeps it | the quadriceps sets of both, the threshold, whether the deadlift is kept |
+
+Skips and failures end the gap as well (`Skipped` with the reason as `DetailCode`: `CoreWithoutCandidate`, `VerticalPullOmittedHasHorizontalPull`, `NoMaterialToPull`,
+`PatternMissingSiblingRequired`, `OnlyCandidatesAlreadyInSession`; `Failed` with `NoCandidateFailure`). A substitution by the horizontal pull or a sibling pattern ends `Substituted`
+with `SubstitutedByHorizontalPull` / `SubstitutedBySibling`: it replaces the list, so it is not a removal and carries no `CandidatesEvaluated`.
+
+### What is not an event, on purpose
+
+- Pool filters P-01…P-06 stay in `PatternPoolObserved` (one per pattern and attempt, shared by every gap of that pattern); N-01/N-02 in `PatternNarrowed`. They are not repeated per gap.
+- M-10 mixes the priority window with superset eligibility in one predicate: no finer cause is invented and no `WindowApplied` is emitted for it.
+- `ScoreParts` of the pool ordering are not recorded (the generator does not expose the parts of the score).
+- `ORD.ROTATION` still has no key list: the rotation is a sequence of arrangements, not a sort, so it is reported by `RotationApplied`.
+- Accessories, shortfalls and alternatives (deliveries 5-7).
+
+### Decisive criterion (from the real logic of the slot)
+
+A leading slot takes the first of its list: the rule that put it first (P-07 if the scores of the first two differ, T-02 if only their tie-break does, else P-08; `NotApplicable` with one candidate).
+A declared lift taken for a second exposure: M-09 / `LiftSpecificity`. Otherwise the least-used choice: M-13 / `Rotation` when it picked someone other than the first of the window (the weekly counters changed the outcome);
+else M-12 (`Continuity` or `Rotation`) when the rotation moved the first candidate away from the pool's first; else the pool rule as above. Losers carry the reason that is true for each:
+outside the window `LostByOrdering`/T-01, more weekly use `LostByWeeklyUse`/M-13, same use but earlier in the pool order than the chosen `LostByRotation`/M-12, otherwise the pool key that separated it
+(`LostByOrdering` P-07/P-08 or `LostByTieBreak` T-02, with `DecidedByKey`). The seed is never exposed: only the tie-break values it produced.
+
+### Codes for the gates (INC-125)
+
+`RunRejected.Codes` has one `RejectionCode(Code, Subject)` per validator error, in the order found, with the messages unchanged. Codes name the general cause
+(`days-out-of-range`, `split-unsupported`, `exercise-id-duplicate`, `equipment-generic-machine`, `catalog-empty`...); messages that differ only in wording for one cause share the code.
+`PoolEntry.DetailCode` gives, when the generator knows it, the first required equipment token the profile lacks (`MissingEquipment`) or the level the exercise asks for
+(`ExperienceTooHigh`); `NotReviewed`, `Excluded` and `GoalMismatch` have no finer cause and stay null. Both additions are optional `init` properties: the shape of every F5.1 event is unchanged.
+
+### Guarantees (executed by the tests)
+
+Fidelity against hand-built squat pools and one-input counterfactuals (rotation index, previous block, weekly use, window edge, equipment, level); event invariants over a grid of real runs
+(consecutive `Seq`, one open and one end per gap, conservation across steps, `Losers` plus the selected equal `Considered`, selected in the plan, rules allowed for each disposition);
+plan, errors, catalog and request identical with and without an observer; concurrent and reentrant runs keep their own gaps. Twenty-one mutants (gap omitted/duplicated, candidate invented/omitted,
+wrong discard reason/rule, wrong ordering values/key, wrong decisive criterion/rule, wrong choice, wrong error codes, missing/wrong `DetailCode`, events of another attempt, observer altering the result,
+wrong weekly use, rotation offset, window members, loser reason) are each caught. Cost on the real catalog: unchanged without an observer (5.79 MB per request); with one about 144 events and +434 KB per request (+0.22 MB over delivery 2).

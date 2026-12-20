@@ -183,8 +183,21 @@ public sealed record InheritedConstraintDeclared(
     public bool AlreadyApplied => true;
 }
 
-/// <summary>A gate rejected the run (G-01 request, G-02 catalog) before any slot. Stable per-error codes are not carried yet: only the gate and the number of errors. Emitted by delivery 2.</summary>
-public sealed record RunRejected(int Attempt, RunRejectionGate Gate, int ErrorCount) : SelectionEvent(Attempt);
+/// <summary>
+/// One error of a gate, without its localised text. <see cref="Code"/> is the stable general cause (<c>days-out-of-range</c>, <c>exercise-id-duplicate</c>...);
+/// <see cref="Subject"/> is what it is about when the code knows it: the exercise id for a catalog error, the split for <c>split-unsupported</c>, otherwise null.
+/// Messages that differ only in wording for the same cause share one code: the codes never claim a finer cause than the validator distinguishes.
+/// </summary>
+public sealed record RejectionCode(string Code, string? Subject);
+
+/// <summary>
+/// A gate rejected the run (G-01 request, G-02 catalog) before any slot. <see cref="ErrorCount"/> is the number of errors; <see cref="Codes"/> has one
+/// entry per error, in the order the validator found them (so the two counts agree). Emitted by delivery 2; codes added by delivery 4.
+/// </summary>
+public sealed record RunRejected(int Attempt, RunRejectionGate Gate, int ErrorCount) : SelectionEvent(Attempt)
+{
+    public IReadOnlyList<RejectionCode> Codes { get; init; } = [];
+}
 
 /// <summary>
 /// Last event of a run. <see cref="EventsEmitted"/> counts every event delivered, this one included. <see cref="Truncated"/>: the limit

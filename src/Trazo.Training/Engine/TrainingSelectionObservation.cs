@@ -51,7 +51,15 @@ public sealed record ResultReturned(int Attempt) : SelectionEvent(Attempt);
 public sealed record PatternPoolObserved(int Attempt, TrainingMovementPattern Pattern, bool GoalFallback, IReadOnlyList<PoolEntry> Entries) : SelectionEvent(Attempt);
 
 /// <param name="Rank">Position (0 = first) among the exercises the pattern keeps, null when discarded.</param>
-public sealed record PoolEntry(string ExerciseId, string? DiscardedBy, int? Score, uint? TieBreak, int? Rank);
+public sealed record PoolEntry(string ExerciseId, string? DiscardedBy, int? Score, uint? TieBreak, int? Rank)
+{
+    /// <summary>
+    /// What is finer than <see cref="DiscardedBy"/> when the generator knows it, null otherwise (never invented): for <c>MissingEquipment</c> the first required
+    /// token the profile lacks (normalised); for <c>ExperienceTooHigh</c> the level the exercise asks for. <c>NotReviewed</c>, <c>Excluded</c> and
+    /// <c>GoalMismatch</c> have no finer cause.
+    /// </summary>
+    public string? DetailCode { get; init; }
+}
 
 /// <summary>Further narrowing of a pattern's candidates before any slot uses them (the hinge rules). <see cref="Dropped"/> were removed by <see cref="Rule"/>.</summary>
 public sealed record PatternNarrowed(int Attempt, TrainingMovementPattern Pattern, string Rule, IReadOnlyList<string> Dropped) : SelectionEvent(Attempt);
