@@ -66,6 +66,16 @@ It resolves **configurations**, not selection rules: nothing here decides an exe
 - **It cannot be reached from the product.** Reflection pins that the product assemblies implement a decider or a source only in the two F5.4 types (a replay of recorded decisions and a source of already-mapped facts); no file under `src/` mentions the synthetic types and nothing registers a decider in dependency injection. It owns no configuration: it cannot be published, resolved or activated.
 - **What it is not.** It says nothing about the engine, about real alternatives or about science, and a class is a statement about how two decisions differ, never about which is better. F5.5 changes no production code and no engine version.
 
+## Weighting of the offline grid (F5.6, stage 0)
+
+`ShadowWeighting.cs` re-reads the per-gap classification of an offline report (F5.4/F5.5) under weights over the scenarios of the grid. It is **pure analysis**: no database, clock, file or network, nothing collected, persisted or exposed, and no caller outside tests. It changes neither the comparator, the runner, the evaluator nor the engine.
+
+- **What a weight is.** A share of the grid's scenarios. It describes users only if it comes from an existing, documented aggregate (basis `Aggregate`); no such aggregate with usable numbers exists in the repository or its documentation, so the stage-0 experiment uses only the `Reference` (equal weights, the grid as it is) and `Hypothetical` weightings, named as such. A dimension without a source is "not covered" and is spread neutrally; absence of data is never read as a frequency of zero.
+- **Method.** Per covered dimension (goal, level, schedule, equipment) a marginal; combined under independence (an assumption, stated). A scenario's weight is the product of its marginals divided by the number of scenarios sharing the covered combination, so seeds and uncovered dimensions split a context's weight instead of multiplying it. A scenario's weight is split equally among its gaps (both blocks), so a scenario with more gaps does not count more. Scenarios without gaps are reported as unobserved mass and the rest is renormalised.
+- **Refused, not repaired.** Negative, non-finite, empty or all-zero marginals; a covered dimension that leaves a category of the grid out (it would read as zero); duplicated scenarios; gaps of an unknown scenario. An explicit zero is allowed and reported; categories outside the grid are counted and dropped.
+- **Outputs.** Class shares, changed / first-candidate-changed / unexplained / technical-error shares, effective number of scenarios, weight of the top scenarios, share of the changed mass in the top three, breakdown by dimension and by pattern (the pattern is described, never weighted by a frequency of its own) and leave-one-context-out shifts. The text is deterministic.
+- **Not part of stage 0.** Collecting any data, `ResearchConsent`, tables, migrations, jobs, routes, real shadow observation, candidates, configurations.
+
 ## Pending for the next steps (F5.6 onward)
 
 - The decider for the current engine (trace projection) and the offline execution over the grid exist (F5.2 delivery 8 and F5.4). Still pending: the grid beyond the two-block, history-free profiles, and a decider for any real rule other than the engine's own.
