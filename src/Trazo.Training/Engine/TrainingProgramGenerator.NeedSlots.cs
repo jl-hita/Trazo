@@ -98,7 +98,11 @@ public static partial class TrainingProgramGenerator
             })).ToArray());
 
             (int Index, TrainingSessionPrescription Session, decimal Seconds)? best = null;
-            foreach (var candidate in candidates)
+            // F5.9: an observer that also steers may put another eligible candidate first; the step still tries them in order and skips what does not fit.
+            var attempts = trace?.Steer(SelectionWatch.Ids(candidates)) is { } steeredShortfall
+                ? candidates.OrderBy(c => string.Equals(c.ExerciseId, steeredShortfall, StringComparison.Ordinal) ? 0 : 1).ToArray()
+                : candidates;
+            foreach (var candidate in attempts)
             {
                 for (var index = 0; index < sessions.Length; index++)
                 {
