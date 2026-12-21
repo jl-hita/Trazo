@@ -225,24 +225,24 @@ plate-loaded-glute-drive|deadlift|L|M|R|L|LIFT-MUSCULATURE
 glute-bridge|deadlift|L|M|R|L|LIFT-MUSCULATURE
 single-leg-glute-bridge|deadlift|L|M|R|L|LIFT-MUSCULATURE
 machine-back-extension|deadlift|L|M|R|L|LIFT-MUSCULATURE
-bench-press|bench-press|C|-|P|M|LIFT-COMPETITION
-paused-bench-press|bench-press|H|D|R|L|LIFT-SPECIFIC
-close-grip-bench-press|bench-press|M|C|R|L|LIFT-COMPONENT
-incline-bench-press|bench-press|M|C|R|L|LIFT-COMPONENT
-smith-machine-bench-press|bench-press|M|C|R|L|LIFT-COMPONENT
-db-bench-press|bench-press|M|C|R|L|LIFT-COMPONENT
-incline-db-press|bench-press|L|C|R|L|LIFT-COMPONENT
-smith-machine-incline-bench-press|bench-press|L|C|R|L|LIFT-COMPONENT
-weighted-dip|bench-press|L|C|R|L|LIFT-COMPONENT
-parallel-bar-dips|bench-press|L|M|R|L|LIFT-MUSCULATURE
-chest-press-machine|bench-press|L|M|R|L|LIFT-MUSCULATURE
-push-up|bench-press|L|M|R|L|LIFT-MUSCULATURE
-incline-push-ups|bench-press|L|M|R|L|LIFT-MUSCULATURE
-knee-push-ups|bench-press|L|M|R|L|LIFT-MUSCULATURE
-tricep-pushdown|bench-press|L|M|R|L|LIFT-MUSCULATURE
-skull-crusher|bench-press|L|M|R|L|LIFT-MUSCULATURE
-cable-overhead-tricep-extension|bench-press|L|M|R|L|LIFT-MUSCULATURE
-overhead-tricep-extension|bench-press|L|M|R|L|LIFT-MUSCULATURE
+bench-press|bench|C|-|P|M|LIFT-COMPETITION
+paused-bench-press|bench|H|D|R|L|LIFT-SPECIFIC
+close-grip-bench-press|bench|M|C|R|L|LIFT-COMPONENT
+incline-bench-press|bench|M|C|R|L|LIFT-COMPONENT
+smith-machine-bench-press|bench|M|C|R|L|LIFT-COMPONENT
+db-bench-press|bench|M|C|R|L|LIFT-COMPONENT
+incline-db-press|bench|L|C|R|L|LIFT-COMPONENT
+smith-machine-incline-bench-press|bench|L|C|R|L|LIFT-COMPONENT
+weighted-dip|bench|L|C|R|L|LIFT-COMPONENT
+parallel-bar-dips|bench|L|M|R|L|LIFT-MUSCULATURE
+chest-press-machine|bench|L|M|R|L|LIFT-MUSCULATURE
+push-up|bench|L|M|R|L|LIFT-MUSCULATURE
+incline-push-ups|bench|L|M|R|L|LIFT-MUSCULATURE
+knee-push-ups|bench|L|M|R|L|LIFT-MUSCULATURE
+tricep-pushdown|bench|L|M|R|L|LIFT-MUSCULATURE
+skull-crusher|bench|L|M|R|L|LIFT-MUSCULATURE
+cable-overhead-tricep-extension|bench|L|M|R|L|LIFT-MUSCULATURE
+overhead-tricep-extension|bench|L|M|R|L|LIFT-MUSCULATURE
 ohp|ohp|C|-|P|M|LIFT-COMPETITION
 seated-barbell-overhead-press|ohp|H|D|R|L|LIFT-SPECIFIC
 z-press|ohp|H|D|R|L|LIFT-SPECIFIC
@@ -305,7 +305,7 @@ overhead-tricep-extension|ohp|L|M|R|L|LIFT-MUSCULATURE
         }
         var cells = new List<LiftCell>();
         foreach (var (id, pattern) in patternOf)
-            foreach (var (lift, (liftPattern, _)) in PriorityLifts.All)
+            foreach (var (lift, liftPattern) in PriorityLifts.All)
             {
                 if (listed.TryGetValue((id, lift), out var cell)) cells.Add(cell);
                 else if (string.Equals(pattern, liftPattern, StringComparison.OrdinalIgnoreCase)) cells.Add(new(id, lift, LiftSpecificityLevel.NotEvaluated, TransferPaths.None, EvidenceBasis.PatternDefault, CellConfidence.Low, "LIFT-NOT-RATED"));

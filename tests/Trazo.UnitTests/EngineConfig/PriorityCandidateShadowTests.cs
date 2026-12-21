@@ -99,7 +99,7 @@ public sealed class PriorityCandidateShadowTests
     public void StrengthLeadersAreTheCompetitionExerciseWheneverTheMaterialAllowsIt()
     {
         var run = Run();
-        var competition = PriorityLifts.All.ToDictionary(p => p.Key, p => p.Value.Competition);
+        var competition = PriorityCandidateFixture.Set.Lifts.Where(c => c.Specificity == LiftSpecificityLevel.Competition).ToDictionary(c => c.Lift, c => c.ExerciseId);
         var checkedGaps = 0;
         foreach (var gap in Gaps.Where(g => g.CaseName.EndsWith(":leader", StringComparison.Ordinal)))
         {

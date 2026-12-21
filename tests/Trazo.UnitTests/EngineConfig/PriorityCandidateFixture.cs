@@ -56,7 +56,7 @@ internal static class PriorityCandidateFixture
                 {
                     foreach (var group in groups)
                         gaps.Add(new($"hyp:{group}", 1, 0, 0, group, "Hypertrophy", level, equipment, seed));
-                    foreach (var (lift, (pattern, _)) in PriorityLifts.All)
+                    foreach (var (lift, pattern) in PriorityLifts.All)
                         foreach (var leader in new[] { true, false })
                             gaps.Add(new($"str:{lift}:{(leader ? "leader" : "second")}", 1, 0, 0, pattern, "Strength", level, equipment, seed));
                 }

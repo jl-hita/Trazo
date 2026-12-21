@@ -33,18 +33,21 @@ public sealed record LiftCell(string ExerciseId, string Lift, LiftSpecificityLev
     public LiftRole Role => PriorityCandidateRules.RoleOf(Specificity, Transfer);
 }
 
-/// <summary>The four lifts a plan can declare today (design 03 §4): the pattern each belongs to and its competition exercise.</summary>
+/// <summary>
+/// The four lifts a plan can declare today (design 03 §4) and the movement pattern each belongs to. The competition exercise of a lift is NOT named here: it
+/// is the one cell of the data whose specificity is Competition (production code names no exercise; the metadata does).
+/// </summary>
 public static class PriorityLifts
 {
-    public static readonly IReadOnlyDictionary<string, (string Pattern, string Competition)> All = new Dictionary<string, (string, string)>(StringComparer.Ordinal)
+    public static readonly IReadOnlyDictionary<string, string> All = new Dictionary<string, string>(StringComparer.Ordinal)
     {
-        ["squat"] = ("Squat", "squat"),
-        ["deadlift"] = ("Hinge", "deadlift"),
-        ["bench-press"] = ("HorizontalPush", "bench-press"),
-        ["ohp"] = ("VerticalPush", "ohp")
+        ["squat"] = "Squat",
+        ["deadlift"] = "Hinge",
+        ["bench"] = "HorizontalPush",
+        ["ohp"] = "VerticalPush"
     };
 
-    public static string? LiftOfPattern(string pattern) => All.Where(p => string.Equals(p.Value.Pattern, pattern, StringComparison.OrdinalIgnoreCase)).Select(p => p.Key).FirstOrDefault();
+    public static string? LiftOfPattern(string pattern) => All.Where(p => string.Equals(p.Value, pattern, StringComparison.OrdinalIgnoreCase)).Select(p => p.Key).FirstOrDefault();
 }
 
 /// <summary>The fixed tables of the candidate rule. A change here is a new <c>ruleVersion</c>.</summary>
@@ -125,7 +128,7 @@ public static class PriorityCandidateValidator
 {
     /// <param name="primaryPairs">The (exercise, group) pairs whose contribution is 1 in the contribution set in force: the only pairs H1 may classify.</param>
     /// <param name="exercises">Every exercise id of the catalog.</param>
-    public static IReadOnlyList<string> Validate(PriorityCandidateSet set, IReadOnlyCollection<(string ExerciseId, string Group)> primaryPairs, IReadOnlyCollection<string> exercises)
+    public static IReadOnlyList<string> Validate(PriorityCandidateSet set, IReadOnlyCollection<(string ExerciseId, string Group)> primaryPairs, IReadOnlyCollection<string> exercises, IReadOnlyDictionary<string, string> patternOf)
     {
         var problems = new List<string>();
         var known = exercises.ToHashSet(StringComparer.Ordinal);
@@ -144,13 +147,12 @@ public static class PriorityCandidateValidator
             if (!PriorityLifts.All.ContainsKey(c.Lift)) problems.Add($"unknown lift {c.Lift}");
             if (c.Transfer.HasFlag(TransferPaths.Direct) && c.Specificity is not (LiftSpecificityLevel.High or LiftSpecificityLevel.Competition)) problems.Add($"Direct transfer needs High or Competition specificity: {c.ExerciseId}/{c.Lift}");
             if (c.Specificity == LiftSpecificityLevel.None && c.Transfer != TransferPaths.None && c.Transfer != TransferPaths.General) problems.Add($"None specificity admits only General transfer: {c.ExerciseId}/{c.Lift}");
-            if (c.Specificity == LiftSpecificityLevel.Competition && PriorityLifts.All.TryGetValue(c.Lift, out var lift) && !string.Equals(lift.Competition, c.ExerciseId, StringComparison.Ordinal)) problems.Add($"{c.ExerciseId} is not the competition exercise of {c.Lift}");
+            if (c.Specificity == LiftSpecificityLevel.Competition && PriorityLifts.All.TryGetValue(c.Lift, out var pattern) && patternOf.TryGetValue(c.ExerciseId, out var own) && !string.Equals(pattern, own, StringComparison.OrdinalIgnoreCase)) problems.Add($"{c.ExerciseId} is not of the pattern of {c.Lift}");
         }
-        foreach (var (lift, (_, competition)) in PriorityLifts.All)
+        foreach (var lift in PriorityLifts.All.Keys)
         {
             var cells = set.Lifts.Where(c => c.Lift == lift && c.Specificity == LiftSpecificityLevel.Competition).ToArray();
             if (cells.Length != 1) problems.Add($"lift {lift} needs exactly one competition exercise, has {cells.Length}");
-            else if (cells[0].ExerciseId != competition) problems.Add($"lift {lift}: wrong competition exercise");
         }
         // "Evidence-direct" must cite findings: the rationale key must exist in the rationale table.
         foreach (var key in set.Hypertrophy.Select(c => c.RationaleKey).Concat(set.Lifts.Select(c => c.RationaleKey)).Distinct())

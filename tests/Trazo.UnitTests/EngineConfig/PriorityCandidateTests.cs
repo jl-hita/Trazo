@@ -24,7 +24,7 @@ public sealed class PriorityCandidateTests
         Assert.Equal(PriorityCandidateFixture.PrimaryPairs.Count, Set.Hypertrophy.Count);
         Assert.Equal(204, PriorityCandidateFixture.PrimaryPairs.Count); // 205 in the whole seed: the inactive exercise is never selectable and is not classified
         Assert.Equal(152 * 4, Set.Lifts.Count);
-        var problems = PriorityCandidateValidator.Validate(Set, PriorityCandidateFixture.PrimaryPairs, PriorityCandidateFixture.Catalog.Select(i => i.Id).ToArray());
+        var problems = PriorityCandidateValidator.Validate(Set, PriorityCandidateFixture.PrimaryPairs, PriorityCandidateFixture.Catalog.Select(i => i.Id).ToArray(), PriorityCandidateFixture.PatternOf);
         Assert.Empty(problems);
     }
 
@@ -80,7 +80,7 @@ public sealed class PriorityCandidateTests
         // Hip thrust trains the glutes the deadlift uses, and that earns it the accessory role at most; a row shares the posture and earns nothing.
         Assert.Equal(LiftRole.Accessory, Set.RoleOf("hip-thrust", "deadlift"));
         Assert.Equal(LiftRole.NoRelevantTransfer, Set.RoleOf("barbell-row", "deadlift"));
-        Assert.Equal(LiftRole.NoRelevantTransfer, Set.RoleOf("cable-fly", "bench-press"));
+        Assert.Equal(LiftRole.NoRelevantTransfer, Set.RoleOf("cable-fly", "bench"));
         Assert.Equal(LiftRole.Competition, Set.RoleOf("deadlift", "deadlift"));
         // Every lift has exactly one competition exercise.
         foreach (var lift in PriorityLifts.All.Keys) Assert.Single(Set.Lifts.Where(c => c.Lift == lift && c.Role == LiftRole.Competition));
@@ -110,17 +110,17 @@ public sealed class PriorityCandidateTests
         HypertrophyCell Cell(string id, string group) => new(id, group, HypertrophyTier.High, EvidenceBasis.DirectEvidence, CellConfidence.Low, "STABLE-LOADABLE");
         // a missing cell, an extra cell, a duplicate, a Direct cell without a citation
         var set = new PriorityCandidateSet(Set.Hypertrophy.Skip(1).Concat([Cell("bench-press", "Triceps"), Cell("squat", "Quadriceps")]).ToList(), Set.Lifts);
-        var problems = PriorityCandidateValidator.Validate(set, pairs, ids);
+        var problems = PriorityCandidateValidator.Validate(set, pairs, ids, PriorityCandidateFixture.PatternOf);
         Assert.Contains(problems, p => p.StartsWith("missing hypertrophy cell", StringComparison.Ordinal));
         Assert.Contains(problems, p => p.StartsWith("hypertrophy cell outside the primary pairs", StringComparison.Ordinal));
         Assert.Contains(problems, p => p.StartsWith("duplicate hypertrophy cell", StringComparison.Ordinal));
         Assert.Contains(problems, p => p.StartsWith("DirectEvidence without a citation", StringComparison.Ordinal));
         // two competition exercises for one lift; a Direct transfer with Low specificity
         var lifts = Set.Lifts.Select(c => c.ExerciseId == "front-squat" && c.Lift == "squat" ? c with { Specificity = LiftSpecificityLevel.Competition } : c).ToList();
-        Assert.Contains(PriorityCandidateValidator.Validate(new(Set.Hypertrophy, lifts), pairs, ids), p => p.Contains("not the competition exercise", StringComparison.Ordinal));
+        Assert.Contains(PriorityCandidateValidator.Validate(new(Set.Hypertrophy, lifts), pairs, ids, PriorityCandidateFixture.PatternOf), p => p.StartsWith("lift squat needs exactly one competition", StringComparison.Ordinal));
         lifts = Set.Lifts.Select(c => c.ExerciseId == "hack-squat" && c.Lift == "squat" ? c with { Transfer = TransferPaths.Direct } : c).ToList();
-        Assert.Contains(PriorityCandidateValidator.Validate(new(Set.Hypertrophy, lifts), pairs, ids), p => p.StartsWith("Direct transfer needs High", StringComparison.Ordinal));
-        Assert.Contains(PriorityCandidateValidator.Validate(new(Set.Hypertrophy, Set.Lifts.Where(c => c.Lift != "ohp").ToList()), pairs, ids), p => p.StartsWith("lift ohp needs exactly one", StringComparison.Ordinal));
+        Assert.Contains(PriorityCandidateValidator.Validate(new(Set.Hypertrophy, lifts), pairs, ids, PriorityCandidateFixture.PatternOf), p => p.StartsWith("Direct transfer needs High", StringComparison.Ordinal));
+        Assert.Contains(PriorityCandidateValidator.Validate(new(Set.Hypertrophy, Set.Lifts.Where(c => c.Lift != "ohp").ToList()), pairs, ids, PriorityCandidateFixture.PatternOf), p => p.StartsWith("lift ohp needs exactly one", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -232,7 +232,7 @@ public sealed class PriorityCandidateTests
     [Fact]
     public void StrengthOrdersByRoleCompetitionThenVariantThenComplementaryThenAccessory()
     {
-        var d = PriorityCandidateSelector.Decide(Set, PriorityGap.ForLift("bench-press", false, 1),
+        var d = PriorityCandidateSelector.Decide(Set, PriorityGap.ForLift("bench", false, 1),
             [F("chest-press-machine"), F("incline-bench-press"), F("paused-bench-press"), F("bench-press")]);
         Assert.Equal(["bench-press", "paused-bench-press", "incline-bench-press", "chest-press-machine"], d.Order);
         Assert.Equal(DecisiveCriterion.LiftSpecificity, d.Decisive);
@@ -260,10 +260,10 @@ public sealed class PriorityCandidateTests
     [Fact]
     public void ANotEvaluatedPairNeverGoesAheadOfAGroundedOneAndGoesAfterTheAccessories()
     {
-        var unrated = new PriorityCandidateSet(Set.Hypertrophy, Set.Lifts.Select(c => c.ExerciseId == "paused-bench-press" && c.Lift == "bench-press" ? c with { Specificity = LiftSpecificityLevel.NotEvaluated, Transfer = TransferPaths.None } : c).ToList());
-        var d = PriorityCandidateSelector.Decide(unrated, PriorityGap.ForLift("bench-press", false, 1), [F("paused-bench-press"), F("chest-press-machine"), F("incline-bench-press")]);
+        var unrated = new PriorityCandidateSet(Set.Hypertrophy, Set.Lifts.Select(c => c.ExerciseId == "paused-bench-press" && c.Lift == "bench" ? c with { Specificity = LiftSpecificityLevel.NotEvaluated, Transfer = TransferPaths.None } : c).ToList());
+        var d = PriorityCandidateSelector.Decide(unrated, PriorityGap.ForLift("bench", false, 1), [F("paused-bench-press"), F("chest-press-machine"), F("incline-bench-press")]);
         Assert.Equal(["incline-bench-press", "chest-press-machine", "paused-bench-press"], d.Order);
-        var alone = PriorityCandidateSelector.Decide(unrated, PriorityGap.ForLift("bench-press", false, 1), [F("paused-bench-press")]);
+        var alone = PriorityCandidateSelector.Decide(unrated, PriorityGap.ForLift("bench", false, 1), [F("paused-bench-press")]);
         Assert.Equal(DecisiveCriterion.UnevaluatedData, alone.Decisive);
     }
 
