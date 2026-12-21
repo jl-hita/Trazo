@@ -57,8 +57,17 @@ It resolves **configurations**, not selection rules: nothing here decides an exe
 - **No writes, no activation, no callers.** The service writes nothing, takes no lock and is reachable from no route or job; a test pins that no other production file mentions the evaluator or the service.
 - **Not part of F5.4.** A synthetic candidate rule for tests (F5.5), persistence and real shadow observation (F5.6), real content (F5.7), any activation, and any decision about what a difference means.
 
-## Pending for the next steps (F5.5 onward)
+## A synthetic candidate rule for tests (F5.5)
 
-- The decider for the current engine (trace projection) and the offline execution over the grid exist (F5.2 delivery 8 and F5.4). Still pending: the grid beyond the two-block, history-free profiles, and a decider for any rule other than the engine's own.
-- A synthetic candidate rule, used only in tests, to exercise every class.
+`tests/Trazo.UnitTests/EngineConfig/SyntheticCandidateRule.cs` holds a **test double**, not a selection rule: `SyntheticBaselineRule` (the current side: eligible candidates by id, first one chosen) and `SyntheticCandidateRule` (the alternative). In each of its modes the candidate chooses another eligible exercise than the baseline (when there is one) and declares one decisive criterion: one mode per criterion the comparator can map (intrinsic priority, muscle coverage, lift specificity, tolerance, continuity, rotation, equipment, tie-break, weekly variety, unevaluated data), plus a mode that declares nothing, one that agrees with the baseline and one that throws. The mode of a gap comes from a hash of its key, so the report is reproducible byte for byte. What the candidate declares is declared by construction and never verified: the comparator trusts the declaration of the side that decided, and the tests show it does so, and says "unexplained" when there is none.
+
+- **Facts.** `CatalogFactSource` takes the candidates of a gap from the real seed catalog (same pattern and goal; discarded by level and by material; a fixed hashed seventh of the ids simulated as "data not evaluated", since every seed exercise is reviewed). The gap set is pattern x goal x level x material x week x seed (720 gaps).
+- **What the tests prove.** Every class the comparator can produce appears (all but the reserved `ExpectedByNewRule` and `NotComparable`, which another engine version produces in its own test); every gap gets exactly the class its mode and facts imply, computed independently of the comparator; no gap is left without a class; a difference with no declared criterion stays `Unexplained` and potentially critical; unknown data is provisional and never zero; a throwing candidate is a technical error only at its own gaps and its detail never reaches the report; severity follows the class and never judges the candidate; the report is identical whatever the order of the gaps and changes when the rule or a mode changes.
+- **It cannot be reached from the product.** Reflection pins that the product assemblies implement a decider or a source only in the two F5.4 types (a replay of recorded decisions and a source of already-mapped facts); no file under `src/` mentions the synthetic types and nothing registers a decider in dependency injection. It owns no configuration: it cannot be published, resolved or activated.
+- **What it is not.** It says nothing about the engine, about real alternatives or about science, and a class is a statement about how two decisions differ, never about which is better. F5.5 changes no production code and no engine version.
+
+## Pending for the next steps (F5.6 onward)
+
+- The decider for the current engine (trace projection) and the offline execution over the grid exist (F5.2 delivery 8 and F5.4). Still pending: the grid beyond the two-block, history-free profiles, and a decider for any real rule other than the engine's own.
+- Persistence and real shadow observation (F5.6, owner decision on privacy) and real content (F5.7).
 - Everything that depends on professional content (real alternative rule, curated priorities) and on the owner's decisions.
