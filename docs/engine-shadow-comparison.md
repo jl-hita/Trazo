@@ -98,3 +98,11 @@ The rule decides inside the generator's flow through one neutral seam, `ISelecti
 
 What it measures, without a score and without naming a winner: per-block differences, continuity of principal slots and accessories, renewal, redundancy inside a session (from catalog data only; resistance profile, range of motion and muscle length are not readable), how often an accessory repeats and why, and three experimental variants of the best-tier rule that are hypotheses, not decisions. Material is stated unambiguously (an empty list says nothing, `none` says no material). Histories are synthetic and are not evidence about real people. The tolerance horizon is the smaller of the last 40 sessions and 84 days. The report is deterministic: the same SHA-256 in two independent processes.
 
+### Why the steering seam stays (decision D-30, accepted)
+
+The generator had no point through which an outside rule could decide a hole during a generation, so a sequential evaluation could only imitate the decisions after the generator had already computed the next context. `ISelectionSteering` is that point and nothing else: one method, `Prefer(SteeringPoint)`, answered with the id of an eligible candidate or null.
+
+Guarantees, each pinned by a test: the interface and its point name no rule, priority, tier, tolerance, threshold or option; the F5.7 rule and everything that uses it live in the test project only; the only production type that implements the interface is `ConstraintDeclaringObserver`, as a pass-through that exists only when a caller passes an observer; nothing in production registers, constructs or configures a steering component, so there is no way to activate one by accident; without steering (no observer, an observer that does not steer, or one that answers null, something not eligible or throws) the plan is byte-identical; each walk creates its own observer per block and no state is shared between walks.
+
+Accepting the seam does not approve the F5.7 rule or any use of it in production. It can be reconsidered if the evaluation is no longer needed, or if a generator extension point with a different shape replaces it. Whether the strict hierarchy may yield to accessory renewal (D-27) is a separate decision and stays pending.
+

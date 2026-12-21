@@ -162,6 +162,51 @@ public sealed class SequentialEvaluationTests
         }
     }
 
+    private sealed class PlainObserver : ISelectionObserver
+    {
+        public int Seen;
+        public SelectionRunContext? Context => null;
+        public void Observe(SelectionEvent selectionEvent) => Seen++;
+    }
+
+    [Fact]
+    public void AnObserverThatDoesNotSteerIsWrappedAndForwardedToWithoutChangingTheBytesOfThePlan()
+    {
+        foreach (var name in new[] { Hyp, Str })
+        {
+            var s = SeqShared.Scenario(name);
+            var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
+            var plain = new PlainObserver();
+            var bare = MesocycleGenerator.Generate(s.Profile, s.Seed, slot, SeqShared.Candidates);
+            var watched = MesocycleGenerator.Generate(s.Profile, s.Seed, slot, SeqShared.Candidates, observer: plain);
+            Assert.True(plain.Seen > 0);
+            Assert.Equal(bare.Sessions.Select(x => x.PrescriptionJson), watched.Sessions.Select(x => x.PrescriptionJson));
+        }
+    }
+
+    [Fact]
+    public void TheSeamNamesNoRuleNoPriorityAndNoConfigurationItOnlyAsksWhichEligibleCandidateToTake()
+    {
+        var methods = typeof(ISelectionSteering).GetMethods();
+        Assert.Single(methods);
+        Assert.Equal("Prefer", methods[0].Name);
+        Assert.Equal(typeof(string), methods[0].ReturnType);
+        Assert.Equal(["Attempt", "GapId", "Kind", "Leads", "Eligible"], typeof(SteeringPoint).GetProperties().Select(p => p.Name).Where(n => n != "EqualityContract").ToArray());
+        var text = File.ReadAllText(Path.Combine(Repo(), "src", "Trazo.Training", "Engine", "TrainingSelectionSteering.cs"));
+        foreach (var banned in new[] { "Tier", "Priority", "Tolerance", "Threshold", "Options", "IServiceCollection", "AddSingleton", "AddScoped" }) Assert.DoesNotContain(banned, text.Replace("PriorityCandidate", ""));
+    }
+
+    [Fact]
+    public void NoProductionCompositionRegistersOrActivatesASteeringComponent()
+    {
+        foreach (var file in ProductFiles())
+        {
+            var text = File.ReadAllText(file);
+            Assert.False(Regex.IsMatch(text, @"Add(Singleton|Scoped|Transient)<[^>]*Steering"), Path.GetFileName(file));
+            Assert.False(Regex.IsMatch(text, @"new\s+(?!SteeringPoint\b)\w*Steering\w*\s*\("), Path.GetFileName(file));
+        }
+    }
+
     [Fact]
     public void ASteeringAnswerThatIsEligibleIsHonouredOnlyWhereTheGeneratorCanPlaceIt()
     {
