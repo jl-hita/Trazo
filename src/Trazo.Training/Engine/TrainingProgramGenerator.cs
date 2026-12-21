@@ -578,6 +578,9 @@ public static partial class TrainingProgramGenerator
                 var candidate = leads
                     ? ordered[0]
                     : declaredLift ?? inWindow!.MinBy(x => selectedThisWeek.GetValueOrDefault(x.ExerciseId))!;
+                // F5.9: an observer that also steers may name another of the eligible candidates; without one nothing changes.
+                if (watch?.Steer(a => new SteeringPoint(a, GapOf(a), GapKind.Main, leads, SelectionWatch.Ids(ordered))) is { } steeredMain)
+                    candidate = ordered.First(x => string.Equals(x.ExerciseId, steeredMain, StringComparison.Ordinal));
 
                 selectedThisWeek[candidate.ExerciseId] = selectedThisWeek.GetValueOrDefault(candidate.ExerciseId) + 1;
                 watch?.Emit(a => new SlotChosen(a, dayIndex, sessionTemplate.Title, pattern, candidate.ExerciseId,
@@ -1860,7 +1863,11 @@ public static partial class TrainingProgramGenerator
             var slotName = slotKind.ToString();
             watch?.Emit(a => new AccessoryRanked(a, sessionIndex, title, slotName,
                 candidates.Select(item => new AccessoryEntry(item.Candidate.ExerciseId, item.Score)).ToArray()));
-            foreach (var item in candidates)
+            // F5.9: an observer that also steers may put another eligible candidate first; the slot still tries them in order and skips what does not fit.
+            var attempts = trace?.Steer(candidates.Select(c => c.Candidate.ExerciseId).ToArray()) is { } steeredAccessory
+                ? candidates.OrderBy(c => string.Equals(c.Candidate.ExerciseId, steeredAccessory, StringComparison.Ordinal) ? 0 : 1).ToArray()
+                : candidates;
+            foreach (var item in attempts)
             {
                 var candidate = item.Candidate;
                 // A core exercise added here is prescribed as an accessory; its role is still that of core work.

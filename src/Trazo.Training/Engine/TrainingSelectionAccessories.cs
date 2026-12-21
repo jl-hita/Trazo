@@ -13,6 +13,9 @@ internal sealed class AccessoryTrace(SelectionWatch watch, int session, string t
     // The list as the chain left it, then after each reordering that changed it: (rule, ids). Used to say which rule put one candidate ahead of another.
     private readonly List<(string Rule, string[] Ids)> _orders = [];
 
+    /// <summary>F5.9: the steering the observer may give this slot (null: none). See <see cref="ISelectionSteering"/>.</summary>
+    public string? Steer(IReadOnlyList<string> eligible) => watch.Steer(a => new SteeringPoint(a, GapOf(a), GapKind.Accessory, false, eligible));
+
     public void Open(string slotKind, int poolSize, string reason) =>
         watch.Emit(a => new GapOpened(a, GapOf(a), GapKind.Accessory, session, title, place, null, slotKind, null, null, "AccessoryPool", poolSize, false, reason));
 

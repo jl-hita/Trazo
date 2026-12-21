@@ -55,6 +55,19 @@ internal sealed class SelectionRun
         catch { observerFaults++; }
     }
 
+    /// <summary>Asks the observer, when it also steers (<see cref="ISelectionSteering"/>), which eligible candidate the hole should take. Null when nobody steers, when it answers null or something not eligible, or when it throws (counted as a fault).</summary>
+    public string? Steer(Func<SteeringPoint> build)
+    {
+        if (observer is not ISelectionSteering steering) return null;
+        try
+        {
+            var point = build();
+            var chosen = steering.Prefer(point);
+            return chosen is not null && point.Eligible.Contains(chosen, StringComparer.Ordinal) ? chosen : null;
+        }
+        catch { observerFaults++; return null; }
+    }
+
     /// <summary>The header of a run: its context and the constraints the caller declared. Emitted before any build.</summary>
     public void Declare(TrainingProgramGenerationRequest request, IReadOnlyCollection<TrainingExerciseCandidate> catalog)
     {
@@ -95,6 +108,8 @@ internal sealed class SelectionWatch(SelectionRun run, int attempt)
         SelectionRun.Start(observer) is { } run ? new SelectionWatch(run, attempt) : null;
 
     public void Emit(Func<int, SelectionEvent> build) => run.Emit(() => build(Attempt));
+
+    public string? Steer(Func<int, SteeringPoint> build) => run.Steer(() => build(Attempt));
 
     public static string[] Ids(IEnumerable<TrainingExerciseCandidate> candidates) => candidates.Select(c => c.ExerciseId).ToArray();
 }
