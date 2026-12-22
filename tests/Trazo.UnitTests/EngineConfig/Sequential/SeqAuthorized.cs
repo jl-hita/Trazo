@@ -193,7 +193,9 @@ public sealed class AuthorizedAdditionsTests
         var (catalog, set) = AuthorizedAdditions.Original();
         Assert.Equal("513a9784b2197c764390f0e7e375ff6273673cc99f9bc017818a495903ad606c", set.Hash());
         Assert.Equal(152, catalog.Count);
-        Assert.Equal(HistoricalHash, SeqReport.Sha(SeqAlternativesReport.Build(SeqRunner.Battery(), set, catalog, HistoricalStart)));
+        // The historical hash was taken on Windows, where AppendLine writes CRLF; the content is the same on any platform, so it is hashed with CRLF.
+        var text = SeqAlternativesReport.Build(SeqRunner.Battery(), set, catalog, HistoricalStart).Replace("\r\n", "\n").Replace("\n", "\r\n");
+        Assert.Equal(HistoricalHash, SeqReport.Sha(text));
     }
 
     [Fact]
