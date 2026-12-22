@@ -6,7 +6,7 @@ namespace Trazo.UnitTests.EngineConfig.Sequential;
 // emphasis). It is a description for the evaluation, not a rule of the engine: nothing selects with it, no coefficient is changed and it is not part of the candidate set.
 // It never claims what the catalog does not say: when the data to judge is missing the relation is NotEvaluable, and every pair says which dimensions it could not read.
 
-internal enum StimulusRelation { SameExercise, VeryCloseVariant, PartialOverlap, Complementary, Distinct, NotEvaluable }
+internal enum StimulusRelation { SameExercise, VeryCloseVariant, MechanicalVariant, PartialOverlap, Complementary, Distinct, NotEvaluable }
 
 internal sealed record StimulusDescriptor(
     string Id, string Pattern, string Mechanic, IReadOnlyDictionary<string, decimal> Contributions, IReadOnlyDictionary<string, string> Functions, IReadOnlyList<string> Emphasis)
@@ -66,6 +66,8 @@ internal static class StimulusRedundancy
 
         if (overlap >= VeryCloseOverlap && samePattern && sameMechanic && samePrimarySet && !functionsDiffer && !emphasisDiffer && functionsKnown)
             return new(StimulusRelation.VeryCloseVariant, overlap, reasons, unread);
+        // F5.10: nearly the same muscles and a stated mechanical difference (pattern, mechanic, emphasis or function): a different variant, not a close one.
+        if (overlap >= VeryCloseOverlap && samePrimarySet && (!samePattern || !sameMechanic || functionsDiffer || emphasisDiffer)) return new(StimulusRelation.MechanicalVariant, overlap, reasons, unread);
         if (overlap < ComplementaryCeiling || functionsDiffer || emphasisDiffer) return new(StimulusRelation.Complementary, overlap, reasons, unread);
         return new(StimulusRelation.PartialOverlap, overlap, reasons, unread);
     }
