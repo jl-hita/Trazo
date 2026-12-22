@@ -106,3 +106,7 @@ Guarantees, each pinned by a test: the interface and its point name no rule, pri
 
 Accepting the seam does not approve the F5.7 rule or any use of it in production. It can be reconsidered if the evaluation is no longer needed, or if a generator extension point with a different shape replaces it. Whether the strict hierarchy may yield to accessory renewal (D-27) is a separate decision and stays pending.
 
+## From evaluation to a specified model (F5.10, not active)
+
+The sequential evaluation led to a written functional specification of the selection model and to the resolution of the open decisions: see `selection-model-spec.md`. In short: the strict hierarchy of the F5.7 rule is kept (the study of renewal from the contiguous tier lowered repetition only by changing which portion of the muscle is trained, and with the portion preserved found no valid alternative); the material answer now has four told-apart states (`[]`, `["any"]`, `["none"]`, a list) with no migration; the tolerance horizon is documented as the smaller of 40 sessions and 84 days. The candidate remains inert and unactivated.
+

@@ -1265,11 +1265,16 @@ public static partial class TrainingProgramGenerator
 
     // Every required token must be explicitly available. Machine types are never interchangeable:
     // a leg press, Smith machine and leg extension machine are different pieces of equipment.
+    /// <summary>The equipment entry that stands for having everything (D-29). The person-side contract is documented in <c>EquipmentAvailability</c>.</summary>
+    internal const string UnrestrictedEquipment = "any";
+
     internal static bool HasRequiredEquipment(
         IReadOnlyList<string> requiredEquipment,
         IReadOnlySet<string> availableEquipment)
     {
         if (availableEquipment.Count == 0) return true;
+        // D-29: "any" is the person saying that everything can be used, as opposed to an empty list, which says nothing. It never names a piece of equipment.
+        if (availableEquipment.Contains(UnrestrictedEquipment)) return true;
         return requiredEquipment.All(required => availableEquipment.Contains(NormalizeEquipmentToken(required)));
     }
 

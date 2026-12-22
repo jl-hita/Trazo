@@ -104,15 +104,15 @@ internal static class SeqRule
 }
 
 /// <summary>Records every event of a run and, when asked, steers the holes the rule can rank. One instance per generator call: it holds that walk's state and nothing else.</summary>
-internal sealed class SeqObserver(
+internal class SeqObserver(
     string label, string goal, int seed, PriorityCandidateSet set, IReadOnlyDictionary<string, TrainingExerciseCandidate> byId, IReadOnlySet<string> previous,
     IReadOnlySet<string> discouraged, RuleVariant? steer, IReadOnlyDictionary<string, StimulusDescriptor> descriptors) : ISelectionObserver, ISelectionSteering
 {
     public List<SelectionEvent> Events { get; } = [];
-    private readonly Dictionary<string, GapOpened> opened = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, Dictionary<string, int>> weekly = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, int> tally = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, (string? Axis, string Note, int Tier, bool Provisional, DecisiveCriterion Criterion)> steered = new(StringComparer.Ordinal);
+    protected readonly Dictionary<string, GapOpened> opened = new(StringComparer.Ordinal);
+    protected readonly Dictionary<string, Dictionary<string, int>> weekly = new(StringComparer.Ordinal);
+    protected readonly Dictionary<string, int> tally = new(StringComparer.Ordinal);
+    protected readonly Dictionary<string, (string? Axis, string Note, int Tier, bool Provisional, DecisiveCriterion Criterion)> steered = new(StringComparer.Ordinal);
     public SelectionRunContext? Context { get; } = new(label, null);
     public IReadOnlyDictionary<string, (string? Axis, string Note, int Tier, bool Provisional, DecisiveCriterion Criterion)> Steered => steered;
     public int SteeringCalls { get; private set; }
@@ -132,7 +132,7 @@ internal sealed class SeqObserver(
 
     private void Bump(string id) => tally[id] = tally.GetValueOrDefault(id) + 1;
 
-    public string? Prefer(SteeringPoint point)
+    public virtual string? Prefer(SteeringPoint point)
     {
         if (steer is not { } variant || !opened.TryGetValue(point.GapId, out var hole)) return null;
         SteeringCalls++;
