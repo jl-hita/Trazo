@@ -8,13 +8,14 @@ namespace Trazo.Application.EngineConfig;
 public static class PriorityCandidateData
 {
     /// <summary>The keys whose text carries a citation of a study that tested the thing directly. Only these may back a DirectEvidence cell.</summary>
-    public static readonly IReadOnlySet<string> CitedKeys = new HashSet<string>(StringComparer.Ordinal) { "LONG-TRI", "LONG-HAM", "GLUTE-EQUIV" };
+    public static readonly IReadOnlySet<string> CitedKeys = new HashSet<string>(StringComparer.Ordinal) { "LONG-TRI", "LONG-HAM", "GLUTE-EQUIV", "REGION-BICEPS" };
 
     public static readonly IReadOnlyDictionary<string, string> Rationales = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["LONG-TRI"] = "Triceps trained with the arm overhead (long head stretched) grew more than with the arm neutral in one MRI trial (Maeo et al., Eur J Sport Sci 2023;23:1240-1250, 21 untrained adults, one exercise): direct but single-study.",
         ["LONG-HAM"] = "Seated leg curl (hip flexed, hamstrings long) grew the hamstrings more than prone leg curl (Maeo et al., Med Sci Sports Exerc 2021;53:825-837): direct for this contrast; the prone curl also grew them, so it is Medium, not Low.",
         ["GLUTE-EQUIV"] = "Hip thrust and back squat produced similar gluteal growth over a training block (Plotkin et al., Front Physiol 2023;14:1279170, n=34 untrained): direct, but it shows equivalence, not superiority; both are High on that basis alone.",
+        ["REGION-BICEPS"] = "Incline and preacher curls were compared over 8 weeks in 63 young women (Int J Sports Med 2025, PMID 39809454): the incline curl grew the proximal elbow flexors slightly more and the preacher curl the distal ones slightly more, and each group got stronger on its own exercise. Direct for this contrast: two different regional emphases, neither ahead overall, so both are ranked together (one short trial in women; a 2025 review found no general advantage of long-length training for the biceps).",
         ["STRETCH-LOADABLE"] = "Loadable with progressive overload, repeatable execution and a position that loads the target muscle at a long length; indirect: range-of-motion reviews find full range slightly ahead or lengthened partials equal or ahead (Wolf et al. 2023; Kassiano et al., J Strength Cond Res 2023;37:1746-1753, gastrocnemius).",
         ["STABLE-LOADABLE"] = "Loadable, stable and repeatable through a full range; no known advantage or disadvantage in muscle length or resistance profile, so it is graded on tension and overload potential only (reasoned inference).",
         ["ISOLATION"] = "Single-joint exercise that places the target muscle under tension with a stable, repeatable execution; the resistance profile is the main thing that varies and is not graded here (reasoned inference).",
@@ -62,7 +63,7 @@ hammer-curl|M|R|L|ISOLATION
 hip-abduction|N|R|L|SMALL-NOT-EVALUATED
 hip-adduction|N|R|L|SMALL-NOT-EVALUATED
 incline-bench-y-raise|B|R|L|BW-LIMITED
-incline-db-curl|A|I|L|STRETCH-LOADABLE
+incline-db-curl|A|D|L|REGION-BICEPS
 kettlebell-tibialis-raise|N|R|L|SMALL-NOT-EVALUATED
 lateral-raise|M|R|L|ISOLATION
 leg-curl|M|D|M|LONG-HAM
@@ -75,7 +76,7 @@ machine-reverse-fly|M|R|L|ISOLATION
 nordic-hamstring-curl|M|R|L|BW-LIMITED
 overhead-tricep-extension|A|D|M|LONG-TRI
 pec-deck|M|R|L|ISOLATION
-preacher-curl|M|R|L|ISOLATION
+preacher-curl|A|D|L|REGION-BICEPS
 reverse-nordic-curl|M|R|L|BW-LIMITED
 seated-calf-raise|M|I|L|SHORT-LENGTH
 seated-dumbbell-calf-raise|M|I|L|SHORT-LENGTH
