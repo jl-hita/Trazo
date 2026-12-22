@@ -14,15 +14,20 @@ Where a tier has one member, the cause is one of:
 |---|---|---|
 | Material: only one exercise of the best tier needs what the person has | Calves, hamstrings, lats, triceps, upper back, quadriceps and deltoids with dumbbells only; chest, calves, hamstrings, quadriceps and deltoids with no material | Nothing to curate: no alternative of quality was found (see the candidate sheets in the dossier). Kept, and documented as real scarcity |
 | Small or stabilising muscle with few exercises (not evaluated for hypertrophy) | Forearms, rotator cuff, tibialis, erector spinae, obliques, hip flexors, adductors | Nothing to curate: the muscles are not hypertrophy targets of the model |
-| A classification that does not reflect the evidence | Biceps (incline curl High, preacher curl Medium) | **Corrected**: both curls ranked High on the trial that compared them |
+| A classification whose justification overstated the evidence | Biceps (incline curl High, preacher curl Medium) | **Re-grounded** (D-34): the tiers stay as they were, and the cells now say what the one trial shows and does not show |
 | A classification the evidence supports, but whose effect on the generator costs muscle coverage | Deltoids (dumbbell lateral raise Medium, cable High) | **Not applied** (see below) |
 
 ## What changed
 
-Only two cells of the candidate set: `incline-db-curl` and `preacher-curl` for the biceps are both High, `DirectEvidence`, low confidence, rationale
-`REGION-BICEPS`: an 8-week trial in 63 young women found the incline curl grew the proximal elbow flexors slightly more and the preacher curl the distal ones
-slightly more (differences under a millimetre; the abstract reports no overall difference). They are two different regional emphases with no demonstrated superiority, so they rank together. The trial does not show that either is better than the other curls, and it was read from the abstract only; the cells say so and stay provisional (D-34). The set hash changes; the lift cells, the contribution
-coefficients, the selection rule and the catalog are untouched.
+Two cells of the candidate set change their basis and rationale, not their tier. The incline curl stays High, provisionally, on its physiological rationale
+(loaded at long muscle lengths), with low confidence. The preacher curl is Medium, out of prudence (D-34).
+
+The only trial that compared the two (Kassiano et al., Int J Sports Med 2025; 63 young women, 8 weeks; abstract read only) reports small regional differences:
+0.08 cm more proximal thickness for the incline curl and 0.10 cm more distal thickness for the preacher curl, and no overall difference among the results
+reported. It compared the two curls with each other and with nothing else, so it does not show that either is better than the curls ranked Medium, and it does
+not extrapolate to men or to trained people. Its regional result alone does not justify High for the preacher curl, and no global advantage over the other Medium
+curls has been shown. **This is a decision of prudence, not a finding that the preacher curl is inferior or ineffective.** The lift cells, the contribution
+coefficients, the selection rule and the catalog are untouched, and no cell claims the trial as direct evidence of its tier.
 
 ## What was evaluated and not applied
 
@@ -31,15 +36,15 @@ the hypertrophy blocks and **lowers the direct posterior-deltoid coverage from 5
 for 2.7 points less exact repetition. Muscle coverage is not traded for less repetition, so the cell stays as it was. This is a pending decision, not a refusal of the
 evidence.
 
-## Effect of what was applied (four blocks, 65 hypertrophy and 69 strength scenarios)
+## Effect (four blocks, 65 hypertrophy and 69 strength scenarios)
 
-Exact accessory repetition 80.7 % to 81.4 %; distinct exercises 21.63 to 21.52 per walk; families 18.49 to 18.38; direct anterior, lateral and posterior deltoid
-coverage unchanged (96.9, 86.9, 56.9 %); single-member best tiers 68.4 % to 64.5 % of the accessory holes; the preacher curl is used 78 times instead of 6; 17 % of
-the hypertrophy blocks change and 12 of 65 walks; strength walks are identical. The change is **a correction of the classification, not a gain in variety**, and it
-is reported as such.
+Because the tiers equal the original tiers, the sequential walks of the final classification are **identical** to those of the classification before F5.11
+(0 of 260 hypertrophy blocks and 0 of 276 strength blocks differ): exact repetition 80.7 %, 21.63 distinct exercises per walk, deltoid coverage 96.9 / 86.9 /
+56.9 %, preacher curl used 6 times. F5.11 as first delivered (both curls High) was evaluated and superseded: it used the preacher curl 78 times and moved
+repetition by +0.7 points and diversity by -0.11, with no measurable stimulus gain. Both reports are kept in the dossier.
 
 ## Limits
 
-Both changes rest on one short trial each, in women (biceps) or trained adults (deltoids); the searches read abstracts, not full texts; a 2025 review found no
+The biceps cells rest on one short trial in young women and the deltoid proposal on one in trained adults; the searches read abstracts, not full texts; a 2025 review found no
 general advantage of long-length training for the biceps; the walks use synthetic profiles. See `selection-model-spec.md` for the model and the dossier for the
 sources and the candidates that were not added.

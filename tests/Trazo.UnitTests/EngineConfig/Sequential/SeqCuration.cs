@@ -18,6 +18,13 @@ internal static class CurationVariants
         ("incline-db-curl", "Biceps", HypertrophyTier.High, EvidenceBasis.IndirectEvidence, CellConfidence.Low, "STRETCH-LOADABLE"),
     ];
 
+    /// <summary>F5.11 as first delivered, kept as history: both curls High with the trial as direct evidence (superseded by D-34).</summary>
+    public static readonly (string Id, string Group, HypertrophyTier Tier, EvidenceBasis Basis, CellConfidence Confidence, string Key)[] FirstDelivery =
+    [
+        ("preacher-curl", "Biceps", HypertrophyTier.High, EvidenceBasis.DirectEvidence, CellConfidence.Low, "REGION-BICEPS"),
+        ("incline-db-curl", "Biceps", HypertrophyTier.High, EvidenceBasis.DirectEvidence, CellConfidence.Low, "REGION-BICEPS"),
+    ];
+
     /// <summary>The proposal that was evaluated and NOT applied: the dumbbell lateral raise ranked with the cable one (one equivalence trial, Larsen 2025).</summary>
     public static readonly (string Id, string Group, HypertrophyTier Tier, EvidenceBasis Basis, CellConfidence Confidence, string Key)[] RejectedProposal =
     [
@@ -31,6 +38,7 @@ internal static class CurationVariants
     [
         ("original", Replace(curated, Originals)),
         ("curated", curated),
+        ("first-delivery-both-high", Replace(curated, FirstDelivery)),
         ("curated+rejected-deltoid-proposal", Replace(curated, RejectedProposal)),
     ];
 }
@@ -53,7 +61,7 @@ internal static class SeqCurationReport
         var sb = new StringBuilder();
         sb.AppendLine("F5.11 CATALOG CURATION - sequential evaluation (same scenarios, seeds, histories and constraints; the strict F5.7 rule; four blocks of the real generator)");
         sb.AppendLine($"start={startSha} scenarios={scenarios.Count} candidate-set={curated.Hash()}");
-        sb.AppendLine("Variants: original = classification before F5.11; curated = what F5.11 applies (the two biceps curls ranked together); curated+rejected-deltoid-proposal = the same plus the dumbbell lateral raise ranked with the cable one, evaluated and NOT applied. The change applied is a one-trial, low-confidence cell: the curated catalog without the provisional change is the original.");
+        sb.AppendLine("Variants: original = classification before F5.11; curated = what F5.11 applies after D-34 (incline curl High, preacher curl Medium, out of prudence); first-delivery-both-high = F5.11 as first delivered (both curls High), kept as history; curated+rejected-deltoid-proposal = the same plus the dumbbell lateral raise ranked with the cable one, evaluated and NOT applied. Both biceps cells are provisional and low confidence; the curated tiers equal the original tiers (the cells differ in basis and rationale only).");
         foreach (var goal in new[] { TrainingGoal.Hypertrophy, TrainingGoal.Strength })
         {
             sb.AppendLine().AppendLine($"== {goal}");
@@ -72,7 +80,7 @@ internal static class SeqCurationReport
             }
         }
         sb.AppendLine().AppendLine("== What changes against the original (same scenario, same block): blocks whose exercise set differs, by goal and family of scenario");
-        foreach (var name in new[] { "curated", "curated+rejected-deltoid-proposal" })
+        foreach (var name in new[] { "curated", "first-delivery-both-high", "curated+rejected-deltoid-proposal" })
             foreach (var goal in new[] { TrainingGoal.Hypertrophy, TrainingGoal.Strength })
             {
                 int blocks = 0, differ = 0, walksDiffer = 0, walksTotal = 0;
@@ -117,26 +125,26 @@ public sealed class CurationTests
     }
 
     [Fact]
-    public void BothBicepsCurlsAreRankedTogetherOnTheTrialThatComparedThemAndTheOtherClassificationsAreUntouched()
+    public void TheInclineCurlStaysHighAndThePreacherCurlIsMediumOutOfPrudenceWithTheLimitsOfTheTrialWrittenInTheCells()
     {
         var set = PriorityCandidateFixture.Set;
-        foreach (var id in new[] { "incline-db-curl", "preacher-curl" })
-        {
-            var cell = set.HypertrophyOf(id, "Biceps")!;
-            Assert.Equal(HypertrophyTier.High, cell.Tier); Assert.Equal(EvidenceBasis.DirectEvidence, cell.Basis);
-            Assert.Equal(CellConfidence.Low, cell.Confidence); Assert.Equal("REGION-BICEPS", cell.RationaleKey);
-        }
-        Assert.Contains("REGION-BICEPS", PriorityCandidateData.CitedKeys);
-        var text = PriorityCandidateData.Rationales["REGION-BICEPS"];   // the cell says what the trial does not show
-        foreach (var limit in new[] { "abstract only", "young women", "does NOT show", "provisional", "0.08 cm", "0.10 cm" }) Assert.Contains(limit, text);
-        // everything else is as before: only the two cells above differ from the original classification
+        var incline = set.HypertrophyOf("incline-db-curl", "Biceps")!; var preacher = set.HypertrophyOf("preacher-curl", "Biceps")!;
+        Assert.Equal(HypertrophyTier.High, incline.Tier); Assert.Equal(EvidenceBasis.IndirectEvidence, incline.Basis); Assert.Equal(CellConfidence.Low, incline.Confidence);
+        Assert.Equal(HypertrophyTier.Medium, preacher.Tier); Assert.Equal(EvidenceBasis.ProgrammingHeuristic, preacher.Basis); Assert.Equal(CellConfidence.Low, preacher.Confidence);
+        Assert.Equal("REGION-BICEPS", incline.RationaleKey); Assert.Equal("REGION-BICEPS", preacher.RationaleKey);
+        Assert.DoesNotContain("REGION-BICEPS", PriorityCandidateData.CitedKeys);   // no cell claims the trial as direct evidence of its tier
+        var text = PriorityCandidateData.Rationales["REGION-BICEPS"];
+        foreach (var limit in new[] { "abstract only", "young women", "does not show that either is better", "prudence", "not a finding that it is inferior", "0.08 cm", "0.10 cm", "provisionally" }) Assert.Contains(limit, text);
+        Assert.DoesNotContain("2026", text);   // the secondhand MRI report is not evidence
+        // everything else is as before: only the two cells above differ from the original classification, and the tiers are the original tiers
         var original = CurationVariants.All(set).First(v => v.Name == "original").Set;
         var changed = set.Hypertrophy.Where(c => original.HypertrophyOf(c.ExerciseId, c.Group) != c).Select(c => c.ExerciseId).OrderBy(x => x, StringComparer.Ordinal).ToArray();
         Assert.Equal(["incline-db-curl", "preacher-curl"], changed);
+        Assert.All(set.Hypertrophy.Where(c => c.Group == "Biceps"), c => Assert.Equal(original.HypertrophyOf(c.ExerciseId, c.Group)!.Tier, c.Tier));
         Assert.Equal(original.Lifts, set.Lifts);
-        // the proposal that was evaluated and not applied
         Assert.Equal(HypertrophyTier.Medium, set.HypertrophyOf("lateral-raise", "Deltoids")!.Tier);
         Assert.Equal(HypertrophyTier.High, set.HypertrophyOf("cable-lateral-raise", "Deltoids")!.Tier);
+        Assert.Empty(PriorityCandidateValidator.Validate(set, PriorityCandidateFixture.PrimaryPairs.ToList(), PriorityCandidateFixture.Catalog.Select(i => i.Id).ToList(), PriorityCandidateFixture.PatternOf));
     }
 
     [Fact]
@@ -148,6 +156,8 @@ public sealed class CurationTests
         foreach (var portion in new[] { "anterior", "lateral", "posterior" }) Assert.Equal(Coverage("original", portion), Coverage("curated", portion));
         Assert.True(double.Parse(Coverage("curated+rejected-deltoid-proposal", "posterior"), System.Globalization.CultureInfo.InvariantCulture) < double.Parse(Coverage("curated", "posterior"), System.Globalization.CultureInfo.InvariantCulture));
         Assert.Contains("curated                            Strength     blocks differing=0/276", text);
+        Assert.Contains("curated                            Hypertrophy  blocks differing=0/260", text);   // the tiers are the original tiers: nothing moves
+        Assert.Contains("first-delivery-both-high           Strength     blocks differing=0/276", text);
     }
 
     [Fact]

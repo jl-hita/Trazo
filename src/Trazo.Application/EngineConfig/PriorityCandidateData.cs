@@ -8,14 +8,14 @@ namespace Trazo.Application.EngineConfig;
 public static class PriorityCandidateData
 {
     /// <summary>The keys whose text carries a citation of a study that tested the thing directly. Only these may back a DirectEvidence cell.</summary>
-    public static readonly IReadOnlySet<string> CitedKeys = new HashSet<string>(StringComparer.Ordinal) { "LONG-TRI", "LONG-HAM", "GLUTE-EQUIV", "REGION-BICEPS" };
+    public static readonly IReadOnlySet<string> CitedKeys = new HashSet<string>(StringComparer.Ordinal) { "LONG-TRI", "LONG-HAM", "GLUTE-EQUIV" };
 
     public static readonly IReadOnlyDictionary<string, string> Rationales = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["LONG-TRI"] = "Triceps trained with the arm overhead (long head stretched) grew more than with the arm neutral in one MRI trial (Maeo et al., Eur J Sport Sci 2023;23:1240-1250, 21 untrained adults, one exercise): direct but single-study.",
         ["LONG-HAM"] = "Seated leg curl (hip flexed, hamstrings long) grew the hamstrings more than prone leg curl (Maeo et al., Med Sci Sports Exerc 2021;53:825-837): direct for this contrast; the prone curl also grew them, so it is Medium, not Low.",
         ["GLUTE-EQUIV"] = "Hip thrust and back squat produced similar gluteal growth over a training block (Plotkin et al., Front Physiol 2023;14:1279170, n=34 untrained): direct, but it shows equivalence, not superiority; both are High on that basis alone.",
-        ["REGION-BICEPS"] = "Preacher (n=30) and incline (n=33) biceps curls were compared in 63 young women, twice a week for 8 weeks, with thickness measured at proximal, middle and distal sites (Kassiano et al., Int J Sports Med 2025, PMID 39809454; read from the abstract only): the incline group gained 0.08 cm more proximal thickness and the preacher group 0.10 cm more distal thickness, each gained more strength on its own exercise, and no overall difference was among the reported results. Direct only for this contrast, and only as 'different regional emphasis, no demonstrated superiority': differences under a millimetre, one sample of young women, no comparison with the other curls, so it does NOT show that either is better than the Medium curls. The tier stays provisional and low confidence; a later MRI report seen only secondhand suggests the preacher curl favours the brachialis and brachioradialis over the biceps brachii itself, which is not confirmed, and a 2025 review found no general advantage of long-length training for the biceps.",
+        ["REGION-BICEPS"] = "Incline and preacher biceps curls: the only trial that compared them (Kassiano et al., Int J Sports Med 2025, PMID 39809454; 63 young women, preacher n=30 and incline n=33, twice a week for 8 weeks; read from the abstract only) reports small regional differences, 0.08 cm more proximal thickness for the incline curl and 0.10 cm more distal thickness for the preacher curl, more strength on the exercise each group trained, and no overall difference among the results reported. It compared the two curls with each other and with no other exercise, and it does not extrapolate to men or to trained people, so it does not show that either is better than the curls ranked Medium. The incline curl stays High provisionally on its physiological rationale (loaded at long muscle lengths) with low confidence, not on that trial. The preacher curl is ranked Medium out of prudence: its regional result alone does not justify High and no global advantage over the other Medium curls has been shown; this is a programming-heuristic choice of prudence that a professional should review, not a finding that it is inferior or ineffective.",
         ["STRETCH-LOADABLE"] = "Loadable with progressive overload, repeatable execution and a position that loads the target muscle at a long length; indirect: range-of-motion reviews find full range slightly ahead or lengthened partials equal or ahead (Wolf et al. 2023; Kassiano et al., J Strength Cond Res 2023;37:1746-1753, gastrocnemius).",
         ["STABLE-LOADABLE"] = "Loadable, stable and repeatable through a full range; no known advantage or disadvantage in muscle length or resistance profile, so it is graded on tension and overload potential only (reasoned inference).",
         ["ISOLATION"] = "Single-joint exercise that places the target muscle under tension with a stable, repeatable execution; the resistance profile is the main thing that varies and is not graded here (reasoned inference).",
@@ -63,7 +63,7 @@ hammer-curl|M|R|L|ISOLATION
 hip-abduction|N|R|L|SMALL-NOT-EVALUATED
 hip-adduction|N|R|L|SMALL-NOT-EVALUATED
 incline-bench-y-raise|B|R|L|BW-LIMITED
-incline-db-curl|A|D|L|REGION-BICEPS
+incline-db-curl|A|I|L|REGION-BICEPS
 kettlebell-tibialis-raise|N|R|L|SMALL-NOT-EVALUATED
 lateral-raise|M|R|L|ISOLATION
 leg-curl|M|D|M|LONG-HAM
@@ -76,7 +76,7 @@ machine-reverse-fly|M|R|L|ISOLATION
 nordic-hamstring-curl|M|R|L|BW-LIMITED
 overhead-tricep-extension|A|D|M|LONG-TRI
 pec-deck|M|R|L|ISOLATION
-preacher-curl|A|D|L|REGION-BICEPS
+preacher-curl|M|H|L|REGION-BICEPS
 reverse-nordic-curl|M|R|L|BW-LIMITED
 seated-calf-raise|M|I|L|SHORT-LENGTH
 seated-dumbbell-calf-raise|M|I|L|SHORT-LENGTH
