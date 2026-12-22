@@ -21,7 +21,7 @@ Where a tier has one member, the cause is one of:
 
 Only two cells of the candidate set: `incline-db-curl` and `preacher-curl` for the biceps are both High, `DirectEvidence`, low confidence, rationale
 `REGION-BICEPS`: an 8-week trial in 63 young women found the incline curl grew the proximal elbow flexors slightly more and the preacher curl the distal ones
-slightly more, neither ahead overall. They are two different regional emphases, so they rank together. The set hash changes; the lift cells, the contribution
+slightly more (differences under a millimetre; the abstract reports no overall difference). They are two different regional emphases with no demonstrated superiority, so they rank together. The trial does not show that either is better than the other curls, and it was read from the abstract only; the cells say so and stay provisional (D-34). The set hash changes; the lift cells, the contribution
 coefficients, the selection rule and the catalog are untouched.
 
 ## What was evaluated and not applied

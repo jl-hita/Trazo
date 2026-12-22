@@ -127,6 +127,8 @@ public sealed class CurationTests
             Assert.Equal(CellConfidence.Low, cell.Confidence); Assert.Equal("REGION-BICEPS", cell.RationaleKey);
         }
         Assert.Contains("REGION-BICEPS", PriorityCandidateData.CitedKeys);
+        var text = PriorityCandidateData.Rationales["REGION-BICEPS"];   // the cell says what the trial does not show
+        foreach (var limit in new[] { "abstract only", "young women", "does NOT show", "provisional", "0.08 cm", "0.10 cm" }) Assert.Contains(limit, text);
         // everything else is as before: only the two cells above differ from the original classification
         var original = CurationVariants.All(set).First(v => v.Name == "original").Set;
         var changed = set.Hypertrophy.Where(c => original.HypertrophyOf(c.ExerciseId, c.Group) != c).Select(c => c.ExerciseId).OrderBy(x => x, StringComparer.Ordinal).ToArray();
