@@ -289,6 +289,7 @@ Sources were read from abstracts, not full texts.
 | dumbbell-curl | Biceps | — | Forearms | P0 | 8-15 | 6-30 | G12 |
 | dumbbell-farmers-walk | Forearms | UpperBack | Glutes, Obliques, Quadriceps, Abdominals | P0 C1 | 8-20 | 6-30 | G18 |
 | dumbbell-front-raise | Deltoids | — | — | P0 | 10-20 | 8-30 | G14 |
+| dumbbell-pullover | Lats | — | Chest, Triceps | P0 | 10-20 | 8-30 | G14 |
 | dumbbell-reverse-fly | Deltoids | UpperBack | — | P0 R1 | 10-20 | 8-30 | G14 |
 | dumbbell-romanian-deadlift | Glutes, Hamstrings | — | ErectorSpinae, Forearms | P0 | 6-12 | 5-20 | G2 |
 | dumbbell-shoulder-press | Deltoids | Triceps | UpperBack | P0 P2 | 6-12 | 5-20 | G2 |
@@ -361,6 +362,7 @@ Sources were read from abstracts, not full texts.
 | seated-calf-raise | Calves | — | — | P0 | 8-20 | 6-30 | G17 |
 | seated-dumbbell-calf-raise | Calves | — | — | P0 | 8-20 | 6-30 | G17 |
 | seated-dumbbell-lateral-raise | Deltoids | — | UpperBack | P0 | 10-20 | 8-30 | G14 |
+| seated-dumbbell-overhead-tricep-extension | Triceps | — | — | P0 | 8-15 | 6-20 | G13 |
 | seated-leg-curl | Hamstrings | — | Calves | P0 | 8-15 | 6-30 | G12 |
 | shrug | UpperBack | — | — | P0 | 8-15 | 6-25 | G16 |
 | side-lying-hip-abduction | Abductors, Glutes | — | — | P0 | 8-20 | 6-30 | G8 |

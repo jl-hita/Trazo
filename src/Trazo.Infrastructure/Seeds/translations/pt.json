@@ -2337,5 +2337,33 @@
    "Não balances o corpo nem encolhas os ombros.",
    "Afasta mais os pés para aumentar a dificuldade."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover com halter",
+  "description": "Uma extensão do ombro com um halter, deitado num banco, com possível ênfase nos dorsais; o peitoral e o tríceps também participam.",
+  "instructions": [
+   "Deita-te num banco plano com a parte superior das costas apoiada e segura um halter com as duas mãos sobre o peito.",
+   "Com os cotovelos ligeiramente fletidos, baixa o halter em arco atrás da cabeça até sentires um alongamento confortável.",
+   "Traz o halter de volta sobre o peito pelo mesmo arco, com os braços quase esticados.",
+   "Repete."
+  ],
+  "tips": [
+   "Pára o movimento onde consigas manter as costelas em baixo e a zona lombar sem arquear.",
+   "Escolhe um peso que controles sobre o rosto; se o ombro incomodar, reduz a amplitude."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Extensão de tríceps sentado acima da cabeça com halter",
+  "description": "Uma extensão do cotovelo com o ombro elevado, sentado com as costas apoiadas, que mantém alongada a cabeça longa do tríceps.",
+  "instructions": [
+   "Senta-te num banco com encosto, com as costas apoiadas, e segura um halter com as duas mãos acima da cabeça.",
+   "Baixa o halter atrás da cabeça dobrando só os cotovelos, que apontam para a frente.",
+   "Estende os cotovelos até à posição inicial sem descolar as costas do encosto.",
+   "Repete."
+  ],
+  "tips": [
+   "Mantém os cotovelos perto da cabeça e as costelas em baixo.",
+   "Reduz o peso ou a amplitude se sentires desconforto no cotovelo ou no ombro."
+  ]
  }
 }

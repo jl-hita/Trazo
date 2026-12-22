@@ -2337,5 +2337,33 @@
    "Non oscillare con il corpo e non sollevare le spalle.",
    "Allarga i piedi per renderlo più impegnativo."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover con manubrio",
+  "description": "Un'estensione della spalla con un manubrio, sdraiato su una panca, con possibile enfasi sui dorsali; partecipano anche pettorali e tricipiti.",
+  "instructions": [
+   "Sdraiati su una panca piana con la parte alta della schiena appoggiata e tieni un manubrio con due mani sopra il petto.",
+   "Con i gomiti leggermente flessi, abbassa il manubrio ad arco dietro la testa fino a sentire uno stiramento confortevole.",
+   "Riporta il manubrio sopra il petto lungo lo stesso arco, con le braccia quasi tese.",
+   "Ripeti."
+  ],
+  "tips": [
+   "Fermati dove riesci a tenere le costole basse e la zona lombare senza inarcarla.",
+   "Scegli un peso che controlli sopra il viso; se la spalla dà fastidio, riduci il movimento."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Estensione tricipiti da seduto sopra la testa con manubrio",
+  "description": "Un'estensione del gomito con la spalla elevata, seduto con la schiena appoggiata, che mantiene allungato il capo lungo del tricipite.",
+  "instructions": [
+   "Siediti su una panca con schienale, con la schiena appoggiata, e tieni un manubrio con due mani sopra la testa.",
+   "Abbassa il manubrio dietro la testa piegando solo i gomiti, che puntano in avanti.",
+   "Estendi i gomiti fino alla posizione iniziale senza staccare la schiena dallo schienale.",
+   "Ripeti."
+  ],
+  "tips": [
+   "Tieni i gomiti vicini alla testa e le costole basse.",
+   "Riduci il peso o il movimento se avverti fastidio al gomito o alla spalla."
+  ]
  }
 }

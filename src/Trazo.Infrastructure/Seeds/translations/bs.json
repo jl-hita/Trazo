@@ -2337,5 +2337,33 @@
    "Ne njišite tijelo i ne podižite ramena.",
    "Raširite stopala da bude teže."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover s bučicom",
+  "description": "Ekstenzija u ramenu s jednom bučicom, ležeći na klupi, s mogućim naglaskom na najširi mišić leđa; učestvuju i prsa i triceps.",
+  "instructions": [
+   "Lezi na ravnu klupu s poduprtim gornjim dijelom leđa i drži bučicu objema rukama iznad grudi.",
+   "S blago savijenim laktovima spusti bučicu u luku iza glave dok ne osjetiš ugodno istezanje.",
+   "Vrati bučicu iznad grudi istim lukom s gotovo ispruženim rukama.",
+   "Ponovi."
+  ],
+  "tips": [
+   "Zaustavi kretanje tamo gdje možeš zadržati rebra dolje i slabine bez pretjeranog svođenja.",
+   "Odaberi težinu koju kontrolišeš iznad lica; ako rame smeta, skrati kretanje."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Ekstenzija tricepsa sjedeći iznad glave bučicom",
+  "description": "Ekstenzija lakta s podignutim ramenom, sjedeći s poduprtim leđima, koja drži dugu glavu tricepsa istegnutom.",
+  "instructions": [
+   "Sjedi na klupu s naslonom, leđa poduprta, i drži bučicu objema rukama iznad glave.",
+   "Spusti bučicu iza glave savijajući samo laktove, koji pokazuju naprijed.",
+   "Ispruži laktove u početni položaj bez odvajanja leđa od naslona.",
+   "Ponovi."
+  ],
+  "tips": [
+   "Drži laktove blizu glave i rebra dolje.",
+   "Smanji težinu ili raspon ako osjetiš nelagodu u laktu ili ramenu."
+  ]
  }
 }

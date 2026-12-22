@@ -18,6 +18,7 @@ public static class PriorityCandidateData
         ["REGION-BICEPS"] = "Incline and preacher biceps curls: the only trial that compared them (Kassiano et al., Int J Sports Med 2025, PMID 39809454; 63 young women, preacher n=30 and incline n=33, twice a week for 8 weeks; read from the abstract only) reports small regional differences, 0.08 cm more proximal thickness for the incline curl and 0.10 cm more distal thickness for the preacher curl, more strength on the exercise each group trained, and no overall difference among the results reported. It compared the two curls with each other and with no other exercise, and it does not extrapolate to men or to trained people, so it does not show that either is better than the curls ranked Medium. The incline curl stays High provisionally on its physiological rationale (loaded at long muscle lengths) with low confidence, not on that trial. The preacher curl is ranked Medium out of prudence: its regional result alone does not justify High and no global advantage over the other Medium curls has been shown; this is a programming-heuristic choice of prudence that a professional should review, not a finding that it is inferior or ineffective.",
         ["STRETCH-LOADABLE"] = "Loadable with progressive overload, repeatable execution and a position that loads the target muscle at a long length; indirect: range-of-motion reviews find full range slightly ahead or lengthened partials equal or ahead (Wolf et al. 2023; Kassiano et al., J Strength Cond Res 2023;37:1746-1753, gastrocnemius).",
         ["STABLE-LOADABLE"] = "Loadable, stable and repeatable through a full range; no known advantage or disadvantage in muscle length or resistance profile, so it is graded on tension and overload potential only (reasoned inference).",
+        ["OVERHEAD-ANALOGY"] = "Dumbbell triceps extension with the arm overhead and the back supported. The only trial on this position compared cable extensions overhead and neutral (Maeo et al., Eur J Sport Sci 2023) and found more triceps growth overhead; it did not test a seated dumbbell version, so the evidence is indirect and applies to the shoulder position, not to this exercise. Ranked Medium out of prudence, as a provisional owner-authorised addition; no direct trial of the seated dumbbell variant is known (indirect evidence, low confidence).",
         ["ISOLATION"] = "Single-joint exercise that places the target muscle under tension with a stable, repeatable execution; the resistance profile is the main thing that varies and is not graded here (reasoned inference).",
         ["SHORT-LENGTH"] = "Emphasises the target muscle at a short length or with the resistance peaking where the muscle is shortest; the long-versus-short contrasts that exist favour long (Maeo 2021, hamstrings), so it is ranked below its long-length counterparts (indirect).",
         ["PARTIAL-SHORT"] = "Reduced range at the shortened end or a lockout-only movement; partial range at short lengths is the weakest case in the range-of-motion reviews (indirect).",
@@ -81,6 +82,7 @@ reverse-nordic-curl|M|R|L|BW-LIMITED
 seated-calf-raise|M|I|L|SHORT-LENGTH
 seated-dumbbell-calf-raise|M|I|L|SHORT-LENGTH
 seated-dumbbell-lateral-raise|M|R|L|ISOLATION
+seated-dumbbell-overhead-tricep-extension|M|I|L|OVERHEAD-ANALOGY
 seated-leg-curl|A|D|M|LONG-HAM
 shrug|M|R|L|ISOLATION
 side-lying-hip-abduction|N|R|L|SMALL-NOT-EVALUATED
@@ -243,6 +245,7 @@ knee-push-ups|bench|L|M|R|L|LIFT-MUSCULATURE
 tricep-pushdown|bench|L|M|R|L|LIFT-MUSCULATURE
 skull-crusher|bench|L|M|R|L|LIFT-MUSCULATURE
 cable-overhead-tricep-extension|bench|L|M|R|L|LIFT-MUSCULATURE
+seated-dumbbell-overhead-tricep-extension|bench|L|M|R|L|LIFT-MUSCULATURE
 overhead-tricep-extension|bench|L|M|R|L|LIFT-MUSCULATURE
 ohp|ohp|C|-|P|M|LIFT-COMPETITION
 seated-barbell-overhead-press|ohp|H|D|R|L|LIFT-SPECIFIC
@@ -258,6 +261,7 @@ elevated-pike-push-up|ohp|L|M|R|L|LIFT-MUSCULATURE
 tricep-pushdown|ohp|L|M|R|L|LIFT-MUSCULATURE
 skull-crusher|ohp|L|M|R|L|LIFT-MUSCULATURE
 cable-overhead-tricep-extension|ohp|L|M|R|L|LIFT-MUSCULATURE
+seated-dumbbell-overhead-tricep-extension|ohp|L|M|R|L|LIFT-MUSCULATURE
 overhead-tricep-extension|ohp|L|M|R|L|LIFT-MUSCULATURE
 """;
 

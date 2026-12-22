@@ -2337,5 +2337,33 @@
    "Gunga inte med kroppen och dra inte upp axlarna.",
    "Stå bredare för att göra det tyngre."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover med hantel",
+  "description": "En skulderextension med en hantel, liggande på en bänk, med möjlig tonvikt på latissimus; bröst och triceps arbetar också.",
+  "instructions": [
+   "Lägg dig på en plan bänk med övre ryggen stödd och håll en hantel med båda händerna över bröstet.",
+   "Med lätt böjda armbågar sänker du hanteln i en båge bakom huvudet tills du känner en behaglig stretch.",
+   "För hanteln tillbaka över bröstet i samma båge med nästan raka armar.",
+   "Upprepa."
+  ],
+  "tips": [
+   "Stanna rörelsen där du kan hålla revbenen nere och ländryggen utan svank.",
+   "Välj en vikt du kontrollerar över ansiktet; korta rörelsen om axeln besvärar."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Sittande tricepsextension över huvudet med hantel",
+  "description": "En armbågsextension med höjd axel, sittande med stödd rygg, som håller tricepsens långa huvud sträckt.",
+  "instructions": [
+   "Sätt dig på en bänk med ryggstöd, ryggen stödd, och håll en hantel med båda händerna över huvudet.",
+   "Sänk hanteln bakom huvudet genom att bara böja armbågarna, som pekar framåt.",
+   "Sträck armbågarna tillbaka till startläget utan att lyfta ryggen från stödet.",
+   "Upprepa."
+  ],
+  "tips": [
+   "Håll armbågarna nära huvudet och revbenen nere.",
+   "Minska vikten eller rörelsen om armbåge eller axel besvärar."
+  ]
  }
 }

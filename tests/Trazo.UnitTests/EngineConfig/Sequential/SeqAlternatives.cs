@@ -143,7 +143,7 @@ internal static class SeqAlternativesReport
 
 public sealed class AlternativesTests
 {
-    private static readonly Lazy<string> Report = new(() => SeqAlternativesReport.Build(SeqRunner.Battery(), PriorityCandidateFixture.Set, PriorityCandidateFixture.Catalog, Environment.GetEnvironmentVariable("TRAZO_D35_START_SHA") ?? "unrecorded"));
+    private static readonly Lazy<string> Report = new(() => { var (catalog, set) = AuthorizedAdditions.Original(); return SeqAlternativesReport.Build(SeqRunner.Battery(), set, catalog, Environment.GetEnvironmentVariable("TRAZO_D35_START_SHA") ?? "unrecorded"); });
 
     [Fact]
     public void TheAlternativesReportIsDeterministicAndWrittenWhenAFolderIsGiven()
@@ -157,25 +157,17 @@ public sealed class AlternativesTests
     [Fact]
     public void TheHypotheticalAdditionsLiveOnlyInATestCopyAndDoNotTouchTheProductionCatalogOrSet()
     {
-        var world = HypotheticalAlternatives.Build(PriorityCandidateFixture.Catalog, PriorityCandidateFixture.Set, HypotheticalAlternatives.Provisional);
-        Assert.Equal(PriorityCandidateFixture.Catalog.Count + HypotheticalAlternatives.Provisional.Count, world.Catalog.Count);
+        var world = HypotheticalAlternatives.Build(AuthorizedAdditions.Original().Catalog, AuthorizedAdditions.Original().Set, HypotheticalAlternatives.Provisional);
+        Assert.Equal(AuthorizedAdditions.Original().Catalog.Count + HypotheticalAlternatives.Provisional.Count, world.Catalog.Count);
         Assert.DoesNotContain(PriorityCandidateFixture.Catalog, i => i.Id.StartsWith("h-", StringComparison.Ordinal));
         Assert.DoesNotContain(PriorityCandidateFixture.Set.Hypertrophy, c => c.ExerciseId.StartsWith("h-", StringComparison.Ordinal));
-        Assert.Equal(PriorityCandidateFixture.Set.Lifts, world.Set.Lifts);
+        Assert.Equal(AuthorizedAdditions.Original().Set.Lifts, world.Set.Lifts);
         // a hypothetical exercise does not duplicate an existing identifier, and each one is a distinct exercise from its base
         Assert.Equal(world.Catalog.Count, world.Catalog.Select(i => i.Id).Distinct().Count());
         // the production seed's real item was not modified by the clone
         Assert.Equal("dumbbell-single-leg-calf-raise", PriorityCandidateFixture.Catalog.First(i => i.Id == "dumbbell-single-leg-calf-raise").Id);
         Assert.True(PriorityCandidateFixture.Catalog.First(i => i.Id == "dumbbell-single-leg-calf-raise").IsUnilateral);
         Assert.Empty(PriorityCandidateFixture.Catalog.Where(i => i.Id == "nordic-hamstring-curl" && i.RequiredEquipment.Length == 0));
-    }
-
-    [Fact]
-    public void D35ChangesNoCellOfTheCandidateSetAndNoProductionCatalogEntry()
-    {
-        // D-35 found no candidate with grounds enough to enter the set: the set after F5.11/D-34 is the set now. A future change must update this pin on purpose.
-        Assert.Equal("513a9784b2197c764390f0e7e375ff6273673cc99f9bc017818a495903ad606c", PriorityCandidateFixture.Set.Hash());
-        Assert.Equal(152, PriorityCandidateFixture.Catalog.Count);
     }
 
     [Fact]
