@@ -107,7 +107,7 @@ is a data decision (D-33), not a modelling one.
 | D-28 | The rule inside the generator's flow only after D-27. | Accepted as done: the evaluation runs inside the flow through the seam (D-30); a productive use needs its own authorisation |
 | D-29 | Own representation for unknown material. | Accepted and implemented (1.5) |
 | D-30 | The neutral steering seam. | Accepted (F5.9) |
-| D-31 | Curate first the tiers that decide most accessory holes with a single member (quadriceps, hamstrings, biceps, deltoids, chest, lats, calves). | Accepted as the order of work; the content needs evidence, not a gate on the model |
+| D-31 | Curate first the tiers that decide most accessory holes with a single member. | **Resolved in F5.11 (see `catalog-curation-d31.md`)**: the biceps cells re-grounded without moving tiers (incline curl High, preacher curl Medium, provisional), no exercise added, the remaining single-member tiers documented as real scarcity |
 | D-32 | Read the tolerance memory by date (84 days) instead of through the 40-session cap. | Pending a real dependency: it changes production behaviour and needs its own authorisation |
 | D-33 | Do not add resistance-profile, range-of-motion or muscle-length fields to the catalog now. | Accepted: no validated source; evaluation keeps declaring the limit |
 
