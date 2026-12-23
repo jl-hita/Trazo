@@ -110,6 +110,7 @@ is a data decision (D-33), not a modelling one.
 | D-31 | Curate first the tiers that decide most accessory holes with a single member. | **Resolved in F5.11 (see `catalog-curation-d31.md`)**: the biceps cells re-grounded without moving tiers (incline curl High, preacher curl Medium, provisional), no exercise added, the remaining single-member tiers documented as real scarcity |
 | D-32 | Read the tolerance memory by date (84 days) instead of through the 40-session cap. | Pending a real dependency: it changes production behaviour and needs its own authorisation |
 | D-33 | Do not add resistance-profile, range-of-motion or muscle-length fields to the catalog now. | Accepted: no validated source; evaluation keeps declaring the limit |
+| D-39 | F9 readiness (see `f9-activation-readiness.md`): the candidate is not ready to activate. Blockers: no production consumer, no storage of the candidate in the sealed priority model, no publication/activation/rollback operation. Owner decisions pending: productive use (D-28) and acceptance of the strict hierarchy. | Proposed |
 
 ### 1.9 Why D-27 is rejected
 
