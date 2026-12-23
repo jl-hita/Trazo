@@ -2337,5 +2337,33 @@
    "Ne zibajte telesa in ne dvigujte ramen.",
    "Za težjo izvedbo stopala razmaknite."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pulover z ročko",
+  "description": "Iztegnitev v ramenu z eno ročko, leže na klopi, z možnim poudarkom na najširši hrbtni mišici; sodelujeta tudi prsi in triceps.",
+  "instructions": [
+   "Uleži se na ravno klop z oprtim zgornjim delom hrbta in z obema rokama drži ročko nad prsmi.",
+   "Z rahlo pokrčenimi komolci spusti ročko v loku za glavo, dokler ne začutiš prijetnega raztega.",
+   "Ročko vrni nad prsi po istem loku z skoraj iztegnjenimi rokami.",
+   "Ponovi."
+  ],
+  "tips": [
+   "Gibanje ustavi tam, kjer lahko rebra obdržiš spodaj in ledveni del brez izbočenja.",
+   "Izberi težo, ki jo nadzoruješ nad obrazom; če rama moti, skrajšaj gib."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Iztegovanje tricepsa sede nad glavo z ročko",
+  "description": "Iztegnitev komolca z dvignjeno ramo, sede z oprtim hrbtom, ki ohranja dolgo glavo tricepsa raztegnjeno.",
+  "instructions": [
+   "Sedi na klop z naslonjalom, hrbet oprt, in z obema rokama drži ročko nad glavo.",
+   "Ročko spusti za glavo z upogibanjem samo komolcev, ki kažeta naprej.",
+   "Komolce iztegni v začetni položaj, ne da bi hrbet dvignil z naslonjala.",
+   "Ponovi."
+  ],
+  "tips": [
+   "Komolce drži blizu glave, rebra spodaj.",
+   "Zmanjšaj težo ali gib, če čutiš nelagodje v komolcu ali rami."
+  ]
  }
 }

@@ -2337,5 +2337,33 @@
    "Sving ikke med kroppen, og træk ikke skuldrene op.",
    "Stil fødderne bredere for at gøre det tungere."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover med håndvægt",
+  "description": "En skulderstrækning med én håndvægt, liggende på en bænk, med mulig vægt på latissimus; bryst og triceps arbejder også med.",
+  "instructions": [
+   "Læg dig på en flad bænk med øvre ryg understøttet og hold en håndvægt med begge hænder over brystet.",
+   "Med let bøjede albuer sænker du håndvægten i en bue bag hovedet, til du mærker et behageligt stræk.",
+   "Før håndvægten tilbage over brystet i samme bue med næsten strakte arme.",
+   "Gentag."
+  ],
+  "tips": [
+   "Stop bevægelsen, hvor du kan holde ribbenene nede og lænden uden at svaje.",
+   "Vælg en vægt, du kontrollerer over ansigtet; gør bevægelsen kortere, hvis skulderen generer."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Siddende tricepsstræk over hovedet med håndvægt",
+  "description": "En albuestrækning med løftet skulder, siddende med understøttet ryg, der holder tricepsens lange hoved strakt.",
+  "instructions": [
+   "Sæt dig på en bænk med ryglæn, ryggen understøttet, og hold en håndvægt med begge hænder over hovedet.",
+   "Sænk håndvægten bag hovedet ved kun at bøje albuerne, som peger fremad.",
+   "Stræk albuerne tilbage til udgangspositionen uden at løfte ryggen fra rygstøtten.",
+   "Gentag."
+  ],
+  "tips": [
+   "Hold albuerne tæt på hovedet og ribbenene nede.",
+   "Sænk vægten eller kort bevægelsen, hvis albue eller skulder generer."
+  ]
  }
 }

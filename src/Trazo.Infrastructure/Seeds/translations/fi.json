@@ -2337,5 +2337,33 @@
    "Älä heilauta vartaloa äläkä kohota hartioita.",
    "Leveämpi asento tekee liikkeestä raskaamman."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover käsipainolla",
+  "description": "Hartian ojennus yhdellä käsipainolla penkillä maaten, mahdollisena painotuksena leveä selkälihas; myös rinta ja ojentajat osallistuvat.",
+  "instructions": [
+   "Käy selällesi tasapenkille yläselkä tuettuna ja pidä käsipainoa kahdella kädellä rinnan päällä.",
+   "Kyynärpäät hieman koukussa laske paino kaarella pään taakse, kunnes tunnet miellyttävän venytyksen.",
+   "Tuo paino samaa kaarta takaisin rinnan päälle käsivarret lähes suorina.",
+   "Toista."
+  ],
+  "tips": [
+   "Pysäytä liike siihen, missä pidät kylkiluut alhaalla ja alaselän ilman notkoa.",
+   "Valitse paino, jota hallitset kasvojen yllä; lyhennä liikettä, jos olkapää oireilee."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Istuen tehtävä ojentajapunnerrus pään yli käsipainolla",
+  "description": "Kyynärnivelen ojennus kohotetulla olkapäällä istuen selkä tuettuna, mikä pitää ojentajan pitkän pään venytettynä.",
+  "instructions": [
+   "Istu selkänojallisella penkillä selkä tuettuna ja pidä käsipainoa kahdella kädellä pään yläpuolella.",
+   "Laske paino pään taakse koukistamalla vain kyynärpäitä, jotka osoittavat eteenpäin.",
+   "Ojenna kyynärpäät alkuasentoon nostamatta selkää irti tuesta.",
+   "Toista."
+  ],
+  "tips": [
+   "Pidä kyynärpäät lähellä päätä ja kylkiluut alhaalla.",
+   "Kevennä painoa tai lyhennä liikettä, jos kyynärpää tai olkapää oireilee."
+  ]
  }
 }

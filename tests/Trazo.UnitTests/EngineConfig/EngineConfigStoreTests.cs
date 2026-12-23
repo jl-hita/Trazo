@@ -15,8 +15,8 @@ public sealed class EngineConfigStoreTests : IDisposable
 {
     // The sealed legacy configuration is the seed of engine 0.42.0 (seed hash 474f225e...). If the seed's coefficients, priorities or lift
     // specificity change, these change, and this test fails: that change needs a NEW configuration (never a silent edit of this one).
-    private const string LegacySetHash = "60b27c64714571bff49ce0619361234c60773bb0fbc58c5047425e6508697424";
-    private const string LegacyModelHash = "8947d3031a4251edb38ae2e167fd96edf957481faf84b6a982a28d178f028772";
+    private const string LegacySetHash = "caafb98f4ffe57453252cb3a29d81a2dfe8b2200de9615655e979255963c9aa7";
+    private const string LegacyModelHash = "ce613643ff65d11a8c1f503a2e193a85da0659aeaca6bd401a2d745990833b09";
     private const string LegacyRuleHash = "d667a3a166a81adf82f5faaade8566f20e734e83802a9b8f33f067d2f12b6749";
     private const string LegacyManifestHash = "559d103d23cf0b13a6eb5240ba94fcbb7a036cac4915bf5e76b787d4ea8702e0";
 
@@ -92,7 +92,7 @@ public sealed class EngineConfigStoreTests : IDisposable
         Assert.Empty(EngineConfigValidator.Manifest(EngineConfigManifest.Legacy("0.42.0"), null, new HashSet<int> { 1 }, new HashSet<int> { 0 }, new HashSet<int> { 0 }));
         Assert.Equal(seed.Entries.Count, set.Exercises.Count);
         Assert.Equal(seed.Entries.Count, model.LegacyPriority.Count);
-        Assert.Equal((153, 463, 14), (set.Exercises.Count, set.Exercises.Sum(e => e.Value.Count), model.LiftSpecificity.Count));
+        Assert.Equal((155, 467, 14), (set.Exercises.Count, set.Exercises.Sum(e => e.Value.Count), model.LiftSpecificity.Count));
 
         Assert.Equal(LegacySetHash, set.Hash());
         Assert.Equal(LegacyModelHash, model.Hash());

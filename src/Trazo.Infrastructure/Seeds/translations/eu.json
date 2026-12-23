@@ -2337,5 +2337,33 @@
    "Ez kulunkatu gorputza eta ez igo sorbaldak.",
    "Zabaldu oinak gogorragoa izateko."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover pisuarekin",
+  "description": "Sorbalda-luzapena pisu batekin, banku batean etzanda, bizkarreko zabalean ardura posible batekin; bularrak eta trizepsak ere parte hartzen dute.",
+  "instructions": [
+   "Etzan banku lau batean bizkarraren goialdea babestuta eta eutsi pisu bati bi eskuekin bularraren gainean.",
+   "Ukondoak apur bat tolestuta, jaitsi pisua arku batean buruaren atzean, tiratze eroso bat sentitu arte.",
+   "Itzuli pisua bularraren gainera arku beretik, besoak ia luzatuta.",
+   "Errepikatu."
+  ],
+  "tips": [
+   "Gelditu ibilbidea saietsak behean eta gerria okertu gabe mantendu ditzakezun puntuan.",
+   "Aukeratu aurpegiaren gainean kontrolatzen duzun pisu bat; sorbaldak min ematen badu, laburtu ibilbidea."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Trizeps-luzapena eserita buruaren gainetik pisuarekin",
+  "description": "Ukondo-luzapena sorbalda altxatuta, eserita eta bizkarra babestuta, trizepsaren buru luzea luzatuta mantentzen duena.",
+  "instructions": [
+   "Esertzen zaitez bizkarreuskarria duen banku batean, bizkarra babestuta, eta eutsi pisu bati bi eskuekin buruaren gainetik.",
+   "Jaitsi pisua buruaren atzean ukondoak bakarrik tolestuz; ukondoek aurrera begiratzen dute.",
+   "Luzatu ukondoak hasierako posiziora, bizkarra euskarritik askatu gabe.",
+   "Errepikatu."
+  ],
+  "tips": [
+   "Mantendu ukondoak buruaren ondoan eta saietsak behean.",
+   "Murriztu pisua edo ibilbidea ukondoak edo sorbaldak min ematen badu."
+  ]
  }
 }

@@ -22,8 +22,8 @@ public sealed class PriorityCandidateTests
     public void TheSetCoversExactlyThePrimaryPairsOfTheCatalogAndEveryLiftPair()
     {
         Assert.Equal(PriorityCandidateFixture.PrimaryPairs.Count, Set.Hypertrophy.Count);
-        Assert.Equal(204, PriorityCandidateFixture.PrimaryPairs.Count); // 205 in the whole seed: the inactive exercise is never selectable and is not classified
-        Assert.Equal(152 * 4, Set.Lifts.Count);
+        Assert.Equal(205, PriorityCandidateFixture.PrimaryPairs.Count); // 206 in the whole seed: the inactive exercise is never selectable and is not classified
+        Assert.Equal(153 * 4, Set.Lifts.Count);
         var problems = PriorityCandidateValidator.Validate(Set, PriorityCandidateFixture.PrimaryPairs, PriorityCandidateFixture.Catalog.Select(i => i.Id).ToArray(), PriorityCandidateFixture.PatternOf);
         Assert.Empty(problems);
     }

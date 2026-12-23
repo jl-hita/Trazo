@@ -2337,5 +2337,33 @@
    "Gövdenizi sallamayın, omuzlarınızı kaldırmayın.",
    "Ayaklarınızı daha geniş açarak zorlaştırın."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Dumbbell Pullover",
+  "description": "Bir dambılla bankta yatarak yapılan omuz ekstansiyonu; kanat kaslarına olası vurgu vardır, göğüs ve triseps de katılır.",
+  "instructions": [
+   "Üst sırtın desteklenmiş şekilde düz bir bankta uzan ve bir dambılı iki elinle göğsünün üstünde tut.",
+   "Dirsekler hafif bükülüyken dambılı kavisle başının arkasına indir, rahat bir gerilme hissedene kadar.",
+   "Dambılı aynı kavisle kollar neredeyse düz halde göğsünün üstüne geri getir.",
+   "Tekrarla."
+  ],
+  "tips": [
+   "Hareketi kaburgalarını aşağıda ve belini kemerlemeden tutabildiğin yerde durdur.",
+   "Yüzünün üstünde kontrol edebildiğin bir ağırlık seç; omuz rahatsız ederse hareket aralığını kısalt."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Oturarak Dambılla Baş Üstü Triseps Ekstansiyonu",
+  "description": "Omuz yukarıdayken, sırt destekli oturarak yapılan dirsek ekstansiyonu; triseps uzun başını gergin tutar.",
+  "instructions": [
+   "Arkalıklı bir bankta sırtın destekli şekilde otur ve bir dambılı iki elinle başının üstünde tut.",
+   "Yalnızca öne bakan dirsekleri bükerek dambılı başının arkasına indir.",
+   "Sırtını arkalıktan ayırmadan dirsekleri başlangıç konumuna kadar uzat.",
+   "Tekrarla."
+  ],
+  "tips": [
+   "Dirseklerini başına yakın ve kaburgalarını aşağıda tut.",
+   "Dirsek veya omuzda rahatsızlık olursa ağırlığı ya da hareket aralığını azalt."
+  ]
  }
 }

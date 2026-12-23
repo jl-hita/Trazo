@@ -2337,5 +2337,33 @@
    "Nešvihejte tělem a nezvedejte ramena k uším.",
    "Širším postojem cvik ztížíte."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover s jednoručkou",
+  "description": "Extenze v rameni s jednou jednoručkou vleže na lavici, s možným důrazem na široký sval zádový; zapojují se i prsa a triceps.",
+  "instructions": [
+   "Lehni si na rovnou lavici s podepřenou horní částí zad a drž jednoručku oběma rukama nad hrudníkem.",
+   "S mírně pokrčenými lokty spusť jednoručku obloukem za hlavu, dokud nepocítíš příjemné protažení.",
+   "Vrať jednoručku nad hrudník stejným obloukem s téměř nataženými pažemi.",
+   "Opakuj."
+  ],
+  "tips": [
+   "Zastav pohyb tam, kde udržíš žebra dole a bedra bez prohnutí.",
+   "Vyber váhu, kterou ovládáš nad obličejem; pokud rameno bolí, zkrať rozsah."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Extenze tricepsu vsedě nad hlavou s jednoručkou",
+  "description": "Extenze lokte se zvednutým ramenem vsedě s podepřenými zády, která udržuje dlouhou hlavu tricepsu natažená.",
+  "instructions": [
+   "Sedni si na lavici s opěradlem, záda podepřená, a drž jednoručku oběma rukama nad hlavou.",
+   "Spusť jednoručku za hlavu ohýbáním jen loktů, které míří dopředu.",
+   "Natáhni lokty do výchozí polohy, aniž bys odlepil záda od opěradla.",
+   "Opakuj."
+  ],
+  "tips": [
+   "Drž lokty blízko hlavy a žebra dole.",
+   "Sniž váhu nebo rozsah, pokud cítíš nepohodlí v lokti nebo rameni."
+  ]
  }
 }

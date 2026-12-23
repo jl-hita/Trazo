@@ -2337,5 +2337,33 @@
    "Schwinge nicht mit dem Körper und zieh die Schultern nicht hoch.",
    "Ein breiterer Stand macht die Übung schwerer."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover mit Kurzhantel",
+  "description": "Eine Schulterstreckung mit einer Kurzhantel auf der Bank, mit möglichem Schwerpunkt auf dem Latissimus; auch Brust und Trizeps arbeiten mit.",
+  "instructions": [
+   "Leg dich mit gestütztem oberem Rücken auf eine flache Bank und halte eine Kurzhantel mit beiden Händen über der Brust.",
+   "Senke die Hantel mit leicht gebeugten Ellbogen im Bogen hinter den Kopf, bis du eine angenehme Dehnung spürst.",
+   "Führe die Hantel auf demselben Bogen mit fast gestreckten Armen zurück über die Brust.",
+   "Wiederhole."
+  ],
+  "tips": [
+   "Beende den Weg dort, wo du die Rippen unten und den unteren Rücken ohne Hohlkreuz halten kannst.",
+   "Wähle ein Gewicht, das du über dem Gesicht kontrollierst; bei Schulterschmerzen verkürze den Weg."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Sitzendes Trizepsstrecken über Kopf mit Kurzhantel",
+  "description": "Eine Ellbogenstreckung mit erhobener Schulter, sitzend mit gestütztem Rücken, die den langen Kopf des Trizeps gedehnt hält.",
+  "instructions": [
+   "Setz dich mit gestütztem Rücken auf eine Bank mit Lehne und halte eine Kurzhantel mit beiden Händen über dem Kopf.",
+   "Senke die Hantel hinter den Kopf, indem du nur die Ellbogen beugst, die nach vorn zeigen.",
+   "Strecke die Ellbogen zurück in die Ausgangsposition, ohne den Rücken von der Lehne zu lösen.",
+   "Wiederhole."
+  ],
+  "tips": [
+   "Halte die Ellbogen nah am Kopf und die Rippen unten.",
+   "Reduziere Gewicht oder Weg, wenn Ellbogen oder Schulter schmerzen."
+  ]
  }
 }

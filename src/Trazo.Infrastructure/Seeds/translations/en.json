@@ -2337,5 +2337,33 @@
    "Don't swing your body or shrug your shoulders.",
    "Place your feet wider apart to make it harder."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Dumbbell Pullover",
+  "description": "A shoulder extension with one dumbbell, lying on a bench, with a potential emphasis on the lats; the chest and triceps also take part.",
+  "instructions": [
+   "Lie on a flat bench with your upper back supported and hold one dumbbell with both hands over your chest.",
+   "With the elbows slightly bent, lower the dumbbell in an arc behind your head until you feel a comfortable stretch.",
+   "Bring the dumbbell back over your chest along the same arc, with the arms almost straight.",
+   "Repeat."
+  ],
+  "tips": [
+   "Stop the range where you can keep your ribs down and your lower back from arching.",
+   "Choose a weight you control over your face; if the shoulder hurts, shorten the range."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Seated Dumbbell Overhead Triceps Extension",
+  "description": "An elbow extension with the shoulder raised, seated with the back supported, which keeps the long head of the triceps lengthened.",
+  "instructions": [
+   "Sit on a bench with a backrest, back supported, and hold one dumbbell with both hands overhead.",
+   "Lower the dumbbell behind your head by bending only the elbows, which point forward.",
+   "Extend the elbows back to the start without lifting your back off the backrest.",
+   "Repeat."
+  ],
+  "tips": [
+   "Keep your elbows close to your head and your ribs down.",
+   "Lower the weight or shorten the range if your elbow or shoulder hurts."
+  ]
  }
 }

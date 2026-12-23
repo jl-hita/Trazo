@@ -276,7 +276,7 @@ public sealed class SelectionDeficitFidelityTests
         Assert.Equal((2.5m, 2.5m, true, true, (int?)null, (int?)null), (triceps.ShortfallBefore, triceps.ShortfallAfter, triceps.Persists, triceps.Exhausted, triceps.Session, triceps.Sets));
         var lost = run.Resolved("a1/short:Triceps#1");
         Assert.Equal((GapOutcome.NoneAvailable, (string?)null, (string?)null, "NoCandidatePlaced", ObservationState.NotApplicable), (lost.Outcome, lost.SelectedId, lost.Via, lost.DetailCode, lost.DecisiveState));
-        Assert.Equal([("overhead-tricep-extension", SelectionDisposition.DidNotFit, "H-03", (int?)null)], lost.Losers.Select(l => (l.ExerciseId, l.Disposition, l.RuleId, l.DecidedByKey)));
+        Assert.Equal([("seated-dumbbell-overhead-tricep-extension", SelectionDisposition.DidNotFit, "H-03", (int?)null), ("overhead-tricep-extension", SelectionDisposition.DidNotFit, "H-03", (int?)null)], lost.Losers.Select(l => (l.ExerciseId, l.Disposition, l.RuleId, l.DecidedByKey)));
     }
 
     [Fact]

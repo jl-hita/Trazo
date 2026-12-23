@@ -2337,5 +2337,33 @@
    "Ikke sving med kroppen eller trekk opp skuldrene.",
    "Stå bredere for å gjøre det tyngre."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover med huskevekt",
+  "description": "En skulderstrekk med én huskevekt, liggende på en benk, med mulig vekt på latissimus; bryst og triceps jobber også.",
+  "instructions": [
+   "Legg deg på en flat benk med øvre rygg støttet og hold en huskevekt med begge hender over brystet.",
+   "Med lett bøyde albuer senker du vekten i en bue bak hodet til du kjenner et behagelig strekk.",
+   "Før vekten tilbake over brystet i samme bue med nesten strake armer.",
+   "Gjenta."
+  ],
+  "tips": [
+   "Stopp bevegelsen der du kan holde ribbeina nede og korsryggen uten svai.",
+   "Velg en vekt du kontrollerer over ansiktet; kort ned bevegelsen hvis skulderen plager."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Sittende triceps-ekstensjon over hodet med huskevekt",
+  "description": "En albuestrekk med hevet skulder, sittende med støttet rygg, som holder tricepsens lange hode strukket.",
+  "instructions": [
+   "Sett deg på en benk med ryggstøtte, ryggen støttet, og hold en huskevekt med begge hender over hodet.",
+   "Senk vekten bak hodet ved å bøye bare albuene, som peker fremover.",
+   "Strekk albuene tilbake til utgangsstillingen uten å løfte ryggen fra støtten.",
+   "Gjenta."
+  ],
+  "tips": [
+   "Hold albuene nær hodet og ribbeina nede.",
+   "Reduser vekten eller bevegelsen hvis albue eller skulder plager."
+  ]
  }
 }

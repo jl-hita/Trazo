@@ -263,7 +263,7 @@ public sealed class SelectionProjectionFidelityTests
         Assert.Equal(result.Alternatives[0].ExerciseId, decision.SelectedExerciseId);
         Assert.Equal(DecisiveCriterion.TieBreak, decision.Decisive);
         Assert.Equal(11, decision.Eligible.Count);   // the whole ranking is the list of eligible candidates; the cut is not a discard
-        Assert.Equal(23 + 116, decision.Candidates.Count(c => c.DiscardedBy is not null));   // 23 by eligibility (X-01) and 116 by the match level (X-02)
+        Assert.Equal(23 + 117, decision.Candidates.Count(c => c.DiscardedBy is not null));   // 23 by eligibility (X-01) and 117 by the match level (X-02)
         Assert.Contains(decision.Candidates, c => c.DiscardedBy == "ExcludedByHardFilter:X-01");
         Assert.Contains(decision.Candidates, c => c.DiscardedBy == "CannotCoverGap:X-02");
         Assert.Equal("cfg:none", decision.ConfigurationId);

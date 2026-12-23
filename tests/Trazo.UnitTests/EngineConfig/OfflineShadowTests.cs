@@ -208,7 +208,8 @@ public sealed class OfflineShadowTests : LegacyCaptureBase
         var text = (await RunAsync(2, Slice())).Report!.ToText();
         Assert.DoesNotContain("@", System.Text.RegularExpressions.Regex.Replace(text, "[a-z0-9-]+@cfg:", ""));
         Assert.DoesNotContain(":\\", text);
-        Assert.DoesNotContain("202", text.Replace("2026-", "").Replace("engine=0.", ""), StringComparison.Ordinal);
+        // A date, not any number that happens to contain 202 (a count of positions can reach 2029 when the catalog grows).
+        Assert.DoesNotMatch(@"20\d\d[-/.]\d\d|\d\d[-/.]\d\d[-/.]20\d\d", text.Replace("engine=0.", ""));
         Assert.DoesNotContain(Environment.UserName, text, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("\r", text);
         Assert.Contains("limitation:", text);

@@ -2337,5 +2337,33 @@
    "Nešvihajte telom a nedvíhajte plecia k ušiam.",
    "Širším postojom cvik sťažíte."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover s jednoručkou",
+  "description": "Extenzia v pleci s jednou jednoručkou poležiačky na lavičke, s možným dôrazom na široký sval chrbta; zapájajú sa aj prsia a triceps.",
+  "instructions": [
+   "Ľahni si na rovnú lavičku s podopretou hornou časťou chrbta a drž jednoručku oboma rukami nad hrudníkom.",
+   "S mierne pokrčenými lakťami spusti jednoručku oblúkom za hlavu, kým nepocítiš príjemné natiahnutie.",
+   "Vráť jednoručku nad hrudník rovnakým oblúkom s takmer vystretými rukami.",
+   "Opakuj."
+  ],
+  "tips": [
+   "Zastav pohyb tam, kde udržíš rebrá dole a driek bez prehnutia.",
+   "Vyber váhu, ktorú ovládaš nad tvárou; ak rameno bolí, skráť rozsah."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Extenzia tricepsu v sede nad hlavou s jednoručkou",
+  "description": "Extenzia lakťa so zdvihnutým ramenom v sede s podopretým chrbtom, ktorá udržiava dlhú hlavu tricepsu natiahnutú.",
+  "instructions": [
+   "Sadni si na lavičku s operadlom, chrbát podoprený, a drž jednoručku oboma rukami nad hlavou.",
+   "Spusti jednoručku za hlavu ohýbaním len lakťov, ktoré smerujú dopredu.",
+   "Vystri lakte do východiskovej polohy bez toho, aby si odlepil chrbát od operadla.",
+   "Opakuj."
+  ],
+  "tips": [
+   "Drž lakte blízko hlavy a rebrá dole.",
+   "Zníž váhu alebo rozsah, ak cítiš nepríjemný pocit v lakti alebo ramene."
+  ]
  }
 }
