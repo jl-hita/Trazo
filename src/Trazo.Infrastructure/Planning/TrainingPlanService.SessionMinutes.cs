@@ -52,8 +52,10 @@ public sealed partial class TrainingPlanService
         var candidates = await LoadCandidatesAsync(ct);
         // The block must still be possible to generate with the new time, or the plan would stop at the next one.
         var slot = SlotsOf(plan).FirstOrDefault(s => plan.Mesocycles.All(m => m.Sequence != s.Sequence)) ?? SlotsOf(plan).Last();
-        var check = MesocycleGenerator.Generate(ProfileOf(plan) with { MaxSessionMinutes = minutes }, plan.Seed, slot, candidates.Candidates,
-            await LastBlockExerciseIdsAsync(plan, ct));
+        var checkProfile = ProfileOf(plan) with { MaxSessionMinutes = minutes };
+        var checkPrevious = await LastBlockExerciseIdsAsync(plan, ct);
+        var check = MesocycleGenerator.Generate(checkProfile, plan.Seed, slot, candidates.Candidates, checkPrevious,
+            observer: (await ObjectiveSteeringAsync(checkProfile, plan.Seed, candidates.Candidates, checkPrevious, plan.UserId, null, ct))());
         if (!check.Succeeded) return MinutesFailed(check.Errors);
 
         plan.MaxSessionMinutes = minutes;

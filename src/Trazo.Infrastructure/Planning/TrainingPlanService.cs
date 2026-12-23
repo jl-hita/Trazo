@@ -364,7 +364,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var techniques = TechniquesFor(loads);
         var density = DensityFor(loads);
         var generation = MesocycleGenerator.Generate(
-            profile, planSeed, firstSlot, candidates.Candidates, null, false, loads.References, techniques: techniques, density: density);
+            profile, planSeed, firstSlot, candidates.Candidates, null, false, loads.References, techniques: techniques, density: density,
+            observer: (await ObjectiveSteeringAsync(profile, planSeed, candidates.Candidates, null, userId, poorlyTolerated, ct))());
         if (!generation.Succeeded)
             return PlanResult<PlanView>.Fail(PlanFailure.GenerationFailed,
                 "No se pudo generar un plan con ese perfil.", new Dictionary<string, string[]> { ["plan"] = generation.Errors.ToArray() });
@@ -1596,7 +1597,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         if (slot is not null)
         {
             // The block that will be generated must exist with these days; a plan is never left unable to continue.
-            var check = MesocycleGenerator.Generate(profile, plan.Seed, slot, (await LoadCandidatesAsync(ct)).Candidates, await LastBlockExerciseIdsAsync(plan, ct));
+            var checkCandidates = (await LoadCandidatesAsync(ct)).Candidates;
+            var checkPrevious = await LastBlockExerciseIdsAsync(plan, ct);
+            var check = MesocycleGenerator.Generate(profile, plan.Seed, slot, checkCandidates, checkPrevious,
+                observer: (await ObjectiveSteeringAsync(profile, plan.Seed, checkCandidates, checkPrevious, plan.UserId, null, ct))());
             if (!check.Succeeded) return PlanResult<bool>.Fail(PlanFailure.GenerationFailed, "No se puede generar el siguiente bloque con esos días; el plan no se ha modificado.");
         }
         var now = clock.GetUtcNow();
@@ -3302,10 +3306,12 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             candidates = candidates with { Candidates = ExerciseTolerance.Deprioritise(candidates.Candidates, poorlyTolerated) };
             previousIds = previousIds?.Where(id => !poorlyTolerated.Contains(id)).ToArray();
         }
+        // F9.2: one steering per generator call (it keeps that call's state); none at all, and no observer, unless the configuration in force names the objective rule.
+        var steering = await ObjectiveSteeringAsync(profile, plan.Seed, candidates.Candidates, previousIds, plan.UserId, poorlyTolerated, ct);
         MesocycleGeneration Generate(IReadOnlyDictionary<TrainingMuscleGroup, decimal>? targets) => MesocycleGenerator.Generate(
             profile, plan.Seed, slot, candidates.Candidates, previousIds, continuesPreviousBlock: continues,
             loadReferences: loadReferences.References, rotationPosition: rotationPosition, learnedTargets: targets,
-            techniques: techniques, density: density, rulesBeforeRoles: rulesBeforeRoles);
+            techniques: techniques, density: density, rulesBeforeRoles: rulesBeforeRoles, observer: steering());
         learning = WithoutRaisesUnderPain(learning, await PainStateAsync(plan.UserId, ct), Generate);
         learning = WithoutUndeliveredRaises(learning, Generate);
         var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, Generate);
@@ -3728,6 +3734,21 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     private async Task<Trazo.Application.EngineConfig.EngineConfigStamp> CurrentEngineStampAsync(CancellationToken ct) =>
         (await CurrentEngineSnapshotAsync(ct)).Stamp;
+
+    /// <summary>
+    /// F9.2: how a generator call is steered by the objective priority rule. The snapshot is the one of this operation (resolved once). With a configuration whose rule
+    /// is the legacy one the answer builds nothing and returns no observer, so the generator is called exactly as before. Otherwise every call of the returned factory
+    /// is a fresh steering: its tally and its holes belong to one generator run.
+    /// </summary>
+    private async Task<Func<ISelectionObserver?>> ObjectiveSteeringAsync(
+        PlanProfile profile, int seed, IReadOnlyCollection<TrainingExerciseCandidate> candidates, IReadOnlyList<string>? previous, Guid userId,
+        IReadOnlySet<string>? discouraged, CancellationToken ct)
+    {
+        var objective = (await CurrentEngineSnapshotAsync(ct)).Context.Objective;
+        if (objective is null) return static () => null;
+        var tolerated = discouraged ?? await PoorlyToleratedAsync(userId, ct);
+        return () => objective.Steering(profile.Goal.ToString(), seed, candidates, previous, tolerated);
+    }
 
     private async Task<CandidateMappingResult> LoadCandidatesAsync(CancellationToken ct) =>
         ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct), await CurrentEngineContextAsync(ct));

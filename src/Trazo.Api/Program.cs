@@ -268,6 +268,50 @@ if (args.Contains("--engine-capture-dry-run"))
     return capture.Accepted ? 0 : 1;
 }
 
+// F9.3: the operations on engine configurations. Run by a person on the host; nothing here is an HTTP endpoint, and nothing runs unless it is asked for by name:
+//   dotnet Trazo.Api.dll --engine-config status
+//   dotnet Trazo.Api.dll --engine-config validate
+//   dotnet Trazo.Api.dll --engine-config publish  --role operator [--expect-manifest-hash H] [--execute]
+//   dotnet Trazo.Api.dll --engine-config activate --role owner --config N --manifest-hash H --expected-active M --authorization REF --activation-id ID --reason TEXT [--execute]
+//   dotnet Trazo.Api.dll --engine-config rollback --role owner [--config N | --to-previous] --manifest-hash H --expected-active M --authorization REF --activation-id ID --reason TEXT [--execute]
+// Without --execute, publish, activate and rollback run every check and write nothing. It applies no migration and starts no server.
+// Exit code: 0 accepted, 1 refused (the findings say why), 2 it could not run.
+if (args.Contains("--engine-config"))
+{
+    try
+    {
+        var command = args.SkipWhile(a => a != "--engine-config").Skip(1).FirstOrDefault() ?? "";
+        string? Option(string name) => args.SkipWhile(a => a != name).Skip(1).FirstOrDefault() is { } v && !v.StartsWith("--", StringComparison.Ordinal) ? v : null;
+        var role = Option("--role")?.ToLowerInvariant() switch
+        {
+            "owner" => Trazo.Infrastructure.EngineConfig.EngineOperatorRole.Owner, "operator" => Trazo.Infrastructure.EngineConfig.EngineOperatorRole.Operator,
+            _ => Trazo.Infrastructure.EngineConfig.EngineOperatorRole.None
+        };
+        await using var operationScope = app.Services.CreateAsyncScope();
+        var operations = operationScope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.EngineConfig.EngineConfigOperations>();
+        var execute = args.Contains("--execute");
+        Trazo.Infrastructure.EngineConfig.EngineActivationRequest Request() => new(
+            int.TryParse(Option("--config"), out var c) ? c : -1, Option("--manifest-hash") ?? "", Option("--authorization") ?? "", Option("--activation-id") ?? "",
+            int.TryParse(Option("--expected-active"), out var e) ? e : -1, Option("--reason") ?? "", role, execute);
+        var report = command switch
+        {
+            "status" => await operations.StatusAsync(),
+            "validate" => await operations.ValidateAsync(),
+            "publish" => await operations.PublishAsync(role, execute, Option("--expect-manifest-hash")),
+            "activate" => await operations.ActivateAsync(Request()),
+            "rollback" => await operations.RollbackAsync(Request(), args.Contains("--to-previous")),
+            _ => new Trazo.Infrastructure.EngineConfig.EngineOperationReport(command, false, false, ["unknown command: use status, validate, publish, activate or rollback"], null, null, new Dictionary<string, string>())
+        };
+        Console.WriteLine(report.ToJson());
+        return report.Accepted ? 0 : 1;
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { accepted = false, error = ex.GetType().Name, message = ex.Message }));
+        return 2;
+    }
+}
+
 // Minimal functional check of the engine after a deployment (run by the deploy helper, or by hand):
 //   dotnet Trazo.Api.dll --engine-functional-smoke
 // It resolves the configuration in force, reads the catalog and runs the engine on a few synthetic profiles. It writes nothing, applies no

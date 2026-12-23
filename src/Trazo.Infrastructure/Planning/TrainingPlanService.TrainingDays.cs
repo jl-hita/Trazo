@@ -115,7 +115,8 @@ public sealed partial class TrainingPlanService
             var previousIds = await LastBlockExerciseIdsAsync(plan, ct);
             // A block already generated is shown with the rules it will be generated again with.
             var before = plan.Mesocycles.FirstOrDefault(m => m.Sequence == slot.Sequence) is { } shown && ExerciseRoles.Predates(shown.EngineVersion);
-            var generated = MesocycleGenerator.Generate(proposed, plan.Seed, slot, candidates, previousIds, rulesBeforeRoles: before);
+            var generated = MesocycleGenerator.Generate(proposed, plan.Seed, slot, candidates, previousIds, rulesBeforeRoles: before,
+                observer: (await ObjectiveSteeringAsync(proposed, plan.Seed, candidates, previousIds, plan.UserId, null, ct))());
             comparison = generated.Succeeded ? FrequencyReorganizer.Preview(current, proposed, plan.Seed, slot, candidates, previousIds, before) : null;
             if (comparison is null)
                 return PlanResult<TrainingDaysPreview>.Fail(PlanFailure.GenerationFailed, DaysFailedMessage,
@@ -173,8 +174,11 @@ public sealed partial class TrainingPlanService
         plan.UpdatedAt = now;
 
         // A block not generated yet must be possible with the new days too, or the plan would stop there.
+        var checkProfile = ProfileOf(plan);
+        var checkPrevious = await LastBlockExerciseIdsAsync(plan, ct);
         var check = MesocycleGenerator.Generate(
-            ProfileOf(plan), plan.Seed, SlotToShow(plan, change.FromWeek), candidates.Candidates, await LastBlockExerciseIdsAsync(plan, ct));
+            checkProfile, plan.Seed, SlotToShow(plan, change.FromWeek), candidates.Candidates, checkPrevious,
+            observer: (await ObjectiveSteeringAsync(checkProfile, plan.Seed, candidates.Candidates, checkPrevious, plan.UserId, null, ct))());
         if (!check.Succeeded) return Discard(check.Errors);
 
         var added = new List<PlannedSession>();

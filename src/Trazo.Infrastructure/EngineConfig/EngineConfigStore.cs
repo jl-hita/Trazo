@@ -11,6 +11,9 @@ public sealed class EngineConfigCache
 {
     internal ConcurrentDictionary<int, ContributionSetContent> Sets { get; } = new();
     internal ConcurrentDictionary<int, PriorityModelContent> Models { get; } = new();
+    internal ConcurrentDictionary<int, SelectionRuleContent> Rules { get; } = new();
+    /// <summary>The set a (model, rule) pair resolved to, once its content has been parsed and its hashes checked (the catalog is checked every time).</summary>
+    internal ConcurrentDictionary<(int Model, int Rule), PriorityCandidateSet> ObjectiveSets { get; } = new();
 }
 
 /// <summary>Reads the stored engine configuration. Sealed content never changes, so it is read once per version and kept.</summary>
@@ -49,4 +52,22 @@ public sealed class EngineConfigStore(TrazoDbContext db, EngineConfigCache? cach
             throw new InvalidDataException($"The stored priority model {version} does not match its hash.");
         return cache.Models.GetOrAdd(version, PriorityModelContent.Parse(row.ContentJson));
     }
+
+    /// <summary>The selection rule stored under a version, checked against its hash the first time it is read.</summary>
+    public async Task<SelectionRuleContent?> GetSelectionRuleAsync(int version, CancellationToken ct = default)
+    {
+        if (cache.Rules.TryGetValue(version, out var cached)) return cached;
+        var row = await db.EngineSelectionRules.AsNoTracking().SingleOrDefaultAsync(s => s.Version == version, ct);
+        if (row is null) return null;
+        if (EngineCanonical.Sha256Hex(row.ContentJson) != row.ContentHash)
+            throw new InvalidDataException($"The stored selection rule {version} does not match its hash.");
+        return cache.Rules.GetOrAdd(version, SelectionRuleContent.Parse(row.ContentJson));
+    }
+
+    /// <summary>The id, movement pattern and active flag of every row of the catalog table as it is now: what a candidate's catalog identity is computed from.</summary>
+    public async Task<IReadOnlyDictionary<string, CatalogEntry>> CatalogEntriesAsync(CancellationToken ct = default) =>
+        (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.MovementPattern, e.IsActive }).ToListAsync(ct))
+        .ToDictionary(e => e.Id, e => new CatalogEntry(e.MovementPattern, e.IsActive), StringComparer.Ordinal);
+
+    internal EngineConfigCache Cache => cache;
 }

@@ -371,10 +371,13 @@ public sealed class PriorityCandidateTests
     }
 
     [Fact]
-    public void NothingInTheProductReadsTheCandidate()
+    public void OnlyTheEngineConfigurationFilesOfTheObjectiveRouteKnowTheCandidate()
     {
         var src = Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "src");
-        var own = new[] { "PriorityCandidateModel.cs", "PriorityCandidateData.cs", "PriorityCandidateSelection.cs", "PriorityCandidateProjection.cs" };
+        // F9 gave the candidate a production consumer (until then nothing read it). These are the only files that may name it: the candidate itself, the validator and the
+        // consumer in the application's engine-configuration folder, and the two infrastructure files that store and publish it. Not the plan service, not the generator, not an endpoint.
+        var own = new[] { "PriorityCandidateModel.cs", "PriorityCandidateData.cs", "PriorityCandidateSelection.cs", "PriorityCandidateProjection.cs",
+            "ObjectivePriorities.cs", "ObjectiveSteering.cs", "EngineConfigValidator.cs", "EngineConfigOperations.cs", "EngineConfigStore.cs" };
         var offenders = Directory.EnumerateFiles(src, "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
             .Where(f => !own.Contains(Path.GetFileName(f)))

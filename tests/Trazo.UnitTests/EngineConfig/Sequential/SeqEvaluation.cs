@@ -39,45 +39,13 @@ internal sealed record SeqResult(SeqScenario Scenario, SeqInitialState Initial, 
 /// <summary>The hierarchical rule applied to one hole of the generator. Pure given its inputs.</summary>
 internal static class SeqRule
 {
-    public sealed record Axis(string Name, string? Group, string? Lift)
-    {
-        public PriorityGap Gap(int seed, bool principal, bool leader) => Group is not null ? PriorityGap.ForGroup(Group, principal, seed) : PriorityGap.ForLift(Lift!, leader, seed);
-    }
+    // F9.2: the axis and the decision of the strict rule are the production ones (ObjectiveSteering); only the experimental widening below lives here.
+    public static ObjectiveSteering.Axis? AxisOf(string goal, GapOpened opened, IReadOnlyList<string> eligible, IReadOnlyDictionary<string, TrainingExerciseCandidate> byId, PriorityCandidateSet set, out string reason) =>
+        ObjectiveSteering.AxisOf(goal, opened, eligible, byId, set, out reason);
 
-    /// <summary>The axis of a hole, from data only. Null with the reason when the rule cannot rank the hole: the generator then keeps its own choice, and the hole is reported as defaulted.</summary>
-    public static Axis? AxisOf(string goal, GapOpened opened, IReadOnlyList<string> eligible, IReadOnlyDictionary<string, TrainingExerciseCandidate> byId, PriorityCandidateSet set, out string reason)
-    {
-        reason = "";
-        if (string.Equals(goal, "Hypertrophy", StringComparison.OrdinalIgnoreCase))
-        {
-            string? group;
-            if (opened.Kind == GapKind.Main)
-                group = eligible.SelectMany(id => byId[id].PrimaryMuscleGroups.Select(g => g.ToString())).GroupBy(g => g, StringComparer.Ordinal)
-                    .OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal).Select(g => g.Key).FirstOrDefault();
-            else if (opened.Kind == GapKind.Shortfall) group = opened.Muscle;
-            else // the generator ranks the slot by deficit: the group of its own first-ranked candidate that the set can classify
-                group = byId[eligible[0]].PrimaryMuscleGroups.Select(g => g.ToString()).OrderBy(g => g, StringComparer.Ordinal).FirstOrDefault(g => set.Hypertrophy.Any(c => c.Group == g));
-            if (group is null || !set.Hypertrophy.Any(c => c.Group == group)) { reason = "hypertrophy-group-without-cells"; return null; }
-            return new Axis("group:" + group, group, null);
-        }
-        if (string.Equals(goal, "Strength", StringComparison.OrdinalIgnoreCase))
-        {
-            if (opened.Kind != GapKind.Main || opened.Pattern is null) { reason = "strength-axis-needs-a-main-lift-slot"; return null; }
-            var lift = PriorityLifts.LiftOfPattern(opened.Pattern);
-            if (lift is null) { reason = "pattern-without-lift-cells"; return null; }
-            return new Axis("lift:" + lift, null, lift);
-        }
-        reason = "goal-without-candidate";
-        return null;
-    }
-
-    public static PriorityDecision Decide(PriorityCandidateSet set, Axis axis, int seed, GapOpened opened, IReadOnlyList<string> eligible, IReadOnlyDictionary<string, TrainingExerciseCandidate> byId,
-        IReadOnlySet<string> previous, IReadOnlySet<string> discouraged, Func<string, int> uses)
-    {
-        var facts = eligible.Select(id => new PriorityCandidateFact(
-            id, 0, StrengthAptitudes.Of(byId[id]) == StrengthAptitude.High, discouraged.Contains(id) ? ToleranceState.Discouraged : ToleranceState.Preferred, previous.Contains(id), uses(id))).ToArray();
-        return PriorityCandidateSelector.Decide(set, axis.Gap(seed, opened.Kind == GapKind.Main, opened.Leads), facts);
-    }
+    public static PriorityDecision Decide(PriorityCandidateSet set, ObjectiveSteering.Axis axis, int seed, GapOpened opened, IReadOnlyList<string> eligible, IReadOnlyDictionary<string, TrainingExerciseCandidate> byId,
+        IReadOnlySet<string> previous, IReadOnlySet<string> discouraged, Func<string, int> uses) =>
+        ObjectiveSteering.Decide(set, axis, seed, opened, eligible, byId, previous, discouraged, uses);
 
     /// <summary>
     /// The experimental widening for renewal (hypotheses only). When the best tier has ONE member and a non-principal slot would repeat it from the previous block, the strict rule has no

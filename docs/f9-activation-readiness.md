@@ -1,5 +1,7 @@
 # F9: readiness to activate the priority model by goal
 
+> **Update (F9.1–F9.4, 2026-12-23):** the three technical blockers below (no production consumer, no storage of the candidate in the sealed priority model, no publish/activate/roll-back operation, and an activation-log validator nobody called) are resolved by the implementation described in [f9-implementation.md](f9-implementation.md). The classification C is kept as the record of the state on 2026-12-22; the owner decisions (D-28, D-39b) are still open. Nothing is activated or published in production. See [f9-activation-request.md](f9-activation-request.md).
+
 Status of this document: a preparation report. It activates nothing, publishes nothing and changes no behaviour. It answers one question: can the F5.7 candidate replace the selection that engine 0.42.0 uses, and what exactly is missing if not.
 
 **Final classification: C, not ready. There are three concrete technical blockers and one owner decision (section 8).** The candidate itself is well founded for a first, provisional use; what does not exist is the way to apply it.

@@ -97,7 +97,7 @@ internal sealed class StudyObserver(
         return r.Functions.Where(f => f.Value == "Direct").All(f => a.Functions.TryGetValue(f.Key, out var v) && v is "Direct" or "Partial");
     }
 
-    private int RankOf(SeqRule.Axis axis, string id)
+    private int RankOf(ObjectiveSteering.Axis axis, string id)
     {
         if (axis.Group is not null) return set.HypertrophyOf(id, axis.Group) is { } cell ? PriorityCandidateRules.HypertrophyRank(cell.Tier) : int.MaxValue;
         return PriorityCandidateRules.StrengthRank(set.RoleOf(id, axis.Lift!));
