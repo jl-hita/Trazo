@@ -232,7 +232,7 @@ public sealed class EngineConfigStoreTests : IDisposable
         Assert.DoesNotContain("Engine", seeder.Replace("IEngineFieldGuard", "").Replace("EngineFields", "").Replace("engineFields", "").Replace("EngineConfig;", ""));
         var writers = Directory.EnumerateFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}Migrations{Path.DirectorySeparatorChar}") && File.ReadAllText(f).Contains("EngineActivations.Add"))
-            .Select(Path.GetFileName).ToList();
+            .Select(Path.GetFileName).Order(StringComparer.Ordinal).ToList();
         // F9.3: the legacy capture, and the operations a person runs from the console (validated, owner-bound, hash-bound).
         Assert.Equal(["EngineConfigOperations.cs", "EngineConfigPublisher.cs"], writers);
     }
