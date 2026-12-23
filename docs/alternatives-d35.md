@@ -48,3 +48,11 @@ After the research, the owner authorised adding two exercises provisionally. The
 **Why the pullover is not active.** Making it selectable changes what the productive generator builds. In the block-to-block continuity guard (`BlockVarietyTests`) the pairs that lose all direct rear-deltoid work rise from 8 to 20 (ceiling: `FunctionContinuityRule.MaxDirectLosses`); the twelve new ones are all home plans of 3 days with dumbbell and bench, because the first lat isolation available to them now takes a slot that went to a rear-deltoid exercise. Raising a reviewed ceiling is not part of the authorisation, so the exercise stays in the seed but not selectable. A test reproduces the comparison and fails when the pullover could be activated. Activating it is a one-line change (`isActive`) plus the cell above, once the owner decides what to do with that ceiling.
 
 **What the sequential evaluation shows** (`TRAZO_D35_REPORT_DIR`, file `evaluacion-incorporaciones.txt`, the pullover activated only in a test copy): the pullover replaces `straight-arm-pulldown` (162 holes, partial overlap) and the chest fly (68 holes, a chest slot becomes a lat slot); exact repetition of hypertrophy accessories falls from 80.7 % to 77.3 %; the seated extension is chosen only in strength (12 holes) and only in place of the standing one, because it is ranked Medium against a High. Deltoid portion coverage does not change. A lower repetition is not reported as a better stimulus.
+
+## Final state after D-38
+
+The text above is the history and is kept. The current state is:
+
+* Candidate set hash: `2d3079ad243ff57edbe39f268947638efe46d21bf80a37e355ac18e2ba032312`. The previous hash (`513a9784…`) differed by one cell only: `seated-calf-raise` passed from indirect to direct evidence; see `docs/seated-calf-evidence-d38.md`. The historical report is still reproduced exactly by putting that cell back.
+* Pullover: decided to stay inactive, without a cell; see `docs/pullover-decision-d38.md`. The "decision left to the owner" about the pullover and its ceiling is closed.
+* Translations of the two added exercises were reviewed in the 28 languages (`docs/d35-translation-review-d38.md`); no native review.

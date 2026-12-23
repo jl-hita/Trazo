@@ -2339,12 +2339,12 @@
   ]
  },
  "dumbbell-pullover": {
-  "name": "Pullover med huskevekt",
-  "description": "En skulderstrekk med én huskevekt, liggende på en benk, med mulig vekt på latissimus; bryst og triceps jobber også.",
+  "name": "Pullover med manual",
+  "description": "En skulderstrekk med én manual, liggende på en benk, med mulig vekt på latissimus; bryst og triceps jobber også.",
   "instructions": [
-   "Legg deg på en flat benk med øvre rygg støttet og hold en huskevekt med begge hender over brystet.",
-   "Med lett bøyde albuer senker du vekten i en bue bak hodet til du kjenner et behagelig strekk.",
-   "Før vekten tilbake over brystet i samme bue med nesten strake armer.",
+   "Legg deg på en flat benk med øvre rygg støttet og hold en manual med begge hender over brystet.",
+   "Med lett bøyde albuer senker du manualen i en bue bak hodet til du kjenner et behagelig strekk.",
+   "Før manualen tilbake over brystet i samme bue med nesten strake armer.",
    "Gjenta."
   ],
   "tips": [
@@ -2353,11 +2353,11 @@
   ]
  },
  "seated-dumbbell-overhead-tricep-extension": {
-  "name": "Sittende triceps-ekstensjon over hodet med huskevekt",
+  "name": "Sittende triceps-ekstensjon over hodet med manual",
   "description": "En albuestrekk med hevet skulder, sittende med støttet rygg, som holder tricepsens lange hode strukket.",
   "instructions": [
-   "Sett deg på en benk med ryggstøtte, ryggen støttet, og hold en huskevekt med begge hender over hodet.",
-   "Senk vekten bak hodet ved å bøye bare albuene, som peker fremover.",
+   "Sett deg på en benk med ryggstøtte, ryggen støttet, og hold en manual med begge hender over hodet.",
+   "Senk manualen bak hodet ved å bøye bare albuene, som peker fremover.",
    "Strekk albuene tilbake til utgangsstillingen uten å løfte ryggen fra støtten.",
    "Gjenta."
   ],

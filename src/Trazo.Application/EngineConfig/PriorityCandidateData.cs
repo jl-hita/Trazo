@@ -8,12 +8,13 @@ namespace Trazo.Application.EngineConfig;
 public static class PriorityCandidateData
 {
     /// <summary>The keys whose text carries a citation of a study that tested the thing directly. Only these may back a DirectEvidence cell.</summary>
-    public static readonly IReadOnlySet<string> CitedKeys = new HashSet<string>(StringComparer.Ordinal) { "LONG-TRI", "LONG-HAM", "GLUTE-EQUIV" };
+    public static readonly IReadOnlySet<string> CitedKeys = new HashSet<string>(StringComparer.Ordinal) { "LONG-TRI", "LONG-HAM", "GLUTE-EQUIV", "SEATED-CALF" };
 
     public static readonly IReadOnlyDictionary<string, string> Rationales = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["LONG-TRI"] = "Triceps trained with the arm overhead (long head stretched) grew more than with the arm neutral in one MRI trial (Maeo et al., Eur J Sport Sci 2023;23:1240-1250, 21 untrained adults, one exercise): direct but single-study.",
         ["LONG-HAM"] = "Seated leg curl (hip flexed, hamstrings long) grew the hamstrings more than prone leg curl (Maeo et al., Med Sci Sports Exerc 2021;53:825-837): direct for this contrast; the prone curl also grew them, so it is Medium, not Low.",
+        ["SEATED-CALF"] = "Seated calf raise (knee flexed 90 degrees, gastrocnemius shortened) against standing calf raise (knee extended), same machine load and volume, one leg each, 12 weeks, MRI muscle volume, 14 untrained adults (Kinoshita et al., Front Physiol 2023;14:1272106): the whole triceps surae grew less seated (2.1 %) than standing (5.6 %), the gastrocnemius much less (lateral 1.7 % against 12.4 %, medial 0.6 % against 9.2 %, seated gain not significant) and the soleus about the same (2.9 % against 2.1 %). Direct for this exercise and this contrast, single small trial; it supports ranking the seated machine raise below the standing one, not discarding it (soleus).",
         ["GLUTE-EQUIV"] = "Hip thrust and back squat produced similar gluteal growth over a training block (Plotkin et al., Front Physiol 2023;14:1279170, n=34 untrained): direct, but it shows equivalence, not superiority; both are High on that basis alone.",
         ["REGION-BICEPS"] = "Incline and preacher biceps curls: the only trial that compared them (Kassiano et al., Int J Sports Med 2025, PMID 39809454; 63 young women, preacher n=30 and incline n=33, twice a week for 8 weeks; read from the abstract only) reports small regional differences, 0.08 cm more proximal thickness for the incline curl and 0.10 cm more distal thickness for the preacher curl, more strength on the exercise each group trained, and no overall difference among the results reported. It compared the two curls with each other and with no other exercise, and it does not extrapolate to men or to trained people, so it does not show that either is better than the curls ranked Medium. The incline curl stays High provisionally on its physiological rationale (loaded at long muscle lengths) with low confidence, not on that trial. The preacher curl is ranked Medium out of prudence: its regional result alone does not justify High and no global advantage over the other Medium curls has been shown; this is a programming-heuristic choice of prudence that a professional should review, not a finding that it is inferior or ineffective.",
         ["STRETCH-LOADABLE"] = "Loadable with progressive overload, repeatable execution and a position that loads the target muscle at a long length; indirect: range-of-motion reviews find full range slightly ahead or lengthened partials equal or ahead (Wolf et al. 2023; Kassiano et al., J Strength Cond Res 2023;37:1746-1753, gastrocnemius).",
@@ -79,7 +80,7 @@ overhead-tricep-extension|A|D|M|LONG-TRI
 pec-deck|M|R|L|ISOLATION
 preacher-curl|M|H|L|REGION-BICEPS
 reverse-nordic-curl|M|R|L|BW-LIMITED
-seated-calf-raise|M|I|L|SHORT-LENGTH
+seated-calf-raise|M|D|L|SEATED-CALF
 seated-dumbbell-calf-raise|M|I|L|SHORT-LENGTH
 seated-dumbbell-lateral-raise|M|R|L|ISOLATION
 seated-dumbbell-overhead-tricep-extension|M|I|L|OVERHEAD-ANALOGY

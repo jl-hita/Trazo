@@ -2340,30 +2340,30 @@
  },
  "dumbbell-pullover": {
   "name": "Pullover com halter",
-  "description": "Uma extensão do ombro com um halter, deitado num banco, com possível ênfase nos dorsais; o peitoral e o tríceps também participam.",
+  "description": "Uma extensão do ombro com um halter, deitado em um banco, com possível ênfase no grande dorsal; o peitoral e o tríceps também participam.",
   "instructions": [
-   "Deita-te num banco plano com a parte superior das costas apoiada e segura um halter com as duas mãos sobre o peito.",
-   "Com os cotovelos ligeiramente fletidos, baixa o halter em arco atrás da cabeça até sentires um alongamento confortável.",
-   "Traz o halter de volta sobre o peito pelo mesmo arco, com os braços quase esticados.",
-   "Repete."
+   "Deite-se em um banco reto com a parte superior das costas apoiada e segure um halter com as duas mãos sobre o peito.",
+   "Com os cotovelos levemente flexionados, abaixe o halter em arco atrás da cabeça até sentir um alongamento confortável.",
+   "Traga o halter de volta sobre o peito pelo mesmo arco, com os braços quase esticados.",
+   "Repita."
   ],
   "tips": [
-   "Pára o movimento onde consigas manter as costelas em baixo e a zona lombar sem arquear.",
-   "Escolhe um peso que controles sobre o rosto; se o ombro incomodar, reduz a amplitude."
+   "Pare o movimento onde você consiga manter as costelas recolhidas e a lombar sem arquear.",
+   "Escolha um peso que você controle sobre o rosto; se o ombro incomodar, reduza a amplitude."
   ]
  },
  "seated-dumbbell-overhead-tricep-extension": {
   "name": "Extensão de tríceps sentado acima da cabeça com halter",
   "description": "Uma extensão do cotovelo com o ombro elevado, sentado com as costas apoiadas, que mantém alongada a cabeça longa do tríceps.",
   "instructions": [
-   "Senta-te num banco com encosto, com as costas apoiadas, e segura um halter com as duas mãos acima da cabeça.",
-   "Baixa o halter atrás da cabeça dobrando só os cotovelos, que apontam para a frente.",
-   "Estende os cotovelos até à posição inicial sem descolar as costas do encosto.",
+   "Sente-se em um banco com encosto, com as costas apoiadas, e segure um halter com as duas mãos acima da cabeça.",
+   "Abaixe o halter atrás da cabeça dobrando só os cotovelos, que apontam para a frente.",
+   "Estenda os cotovelos até a posição inicial sem descolar as costas do encosto.",
    "Repete."
   ],
   "tips": [
-   "Mantém os cotovelos perto da cabeça e as costelas em baixo.",
-   "Reduz o peso ou a amplitude se sentires desconforto no cotovelo ou no ombro."
+   "Mantenha os cotovelos perto da cabeça e as costelas recolhidas.",
+   "Reduza o peso ou a amplitude se sentir desconforto no cotovelo ou no ombro."
   ]
  }
 }
