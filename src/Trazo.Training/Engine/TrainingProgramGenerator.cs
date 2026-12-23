@@ -1770,7 +1770,12 @@ public static partial class TrainingProgramGenerator
             bool K8(ScoredAccessory item) => Reserve(item, prioritizeCalfAccessory, TrainingMuscleGroup.Calves);
             // A new training block renews accessories: one the previous block used gives
             // way to an equally useful one that is about as well curated (the same window as the other rotations).
-            int K10(ScoredAccessory item) => item.Candidate.SelectionPriority - (renewed.Contains(item.Candidate.ExerciseId) ? PoolPriorityWindow + 1 : 0);
+            // F5.12: the renewal does not push down an exercise that gives the rear of the shoulder direct work, but only once the week already has direct work for the side of
+            // the shoulder (this session or an earlier one). With a single shoulder slot the blocks alternate the two parts, and the side is never given up for the rear.
+            bool KeepsRearWork(TrainingExerciseCandidate candidate) =>
+                request.KeepsDirectRearWork && (lateralHere || lateralSessions >= 1) && Direct(candidate, TrainingMuscleFunction.PosteriorDeltoid);
+            int K10(ScoredAccessory item) => item.Candidate.SelectionPriority -
+                (renewed.Contains(item.Candidate.ExerciseId) && !KeepsRearWork(item.Candidate) ? PoolPriorityWindow + 1 : 0);
             // Between equally curated accessories, the one that can be loaded (a machine before a bodyweight drill).
             // Machines, cables and dumbbells all progress well on an isolation exercise (training studies find no difference in
             // growth), so none goes first for being one of them; among equals, equipment few gyms have goes last.
@@ -2225,7 +2230,10 @@ public sealed record TrainingProgramGenerationRequest(
     // The engine can generate short sessions, but ordinary profiles keep the 35-minute policy; only an explicit program opts into less.
     int MinimumSessionDurationMinutes = 35,
     // Dense sessions (see TrainingSupersetPairing). Null generates as always.
-    TrainingDensityRequest? Density = null);
+    TrainingDensityRequest? Density = null,
+    // F5.12 (inert unless a caller sets it): a new block's renewal of accessories does not push down an exercise that gives the rear of the shoulder direct work,
+    // so the only direct work of that function does not disappear because the exercise was used by the previous block. False generates as always.
+    bool KeepsDirectRearWork = false);
 
 public sealed record TrainingExerciseCandidate(
     string ExerciseId,

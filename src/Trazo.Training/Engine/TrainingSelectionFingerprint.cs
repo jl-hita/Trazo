@@ -33,6 +33,8 @@ internal static class SelectionInputFingerprint
         hasher.Bool(request.KeepsWeekWithoutPulling); hasher.Bool(request.CallerWritesRest);
         hasher.Enums(request.PriorityLifts);
         hasher.Json(request.Sequence); hasher.Int(request.MinimumSessionDurationMinutes); hasher.Json(request.Density);
+        // Only when set, so the fingerprint of every request made before F5.12 is the one it always was.
+        if (request.KeepsDirectRearWork) hasher.Bool(true);
 
         hasher.Tag("catalog");
         var candidates = catalog.ToArray();

@@ -65,7 +65,8 @@ public static class MesocycleGenerator
         bool rulesBeforeRoles = false,
         bool rulesBeforeWeeklyVolume = false,
         ISelectionObserver? observer = null,
-        IReadOnlyList<InheritedConstraint>? upstreamConstraints = null)
+        IReadOnlyList<InheritedConstraint>? upstreamConstraints = null,
+        bool keepsDirectRearWork = false)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -105,6 +106,7 @@ public static class MesocycleGenerator
             Sequence: sequence ? new TrainingSessionSequence(profile.SessionsPerPeriod, rotationPosition) : null,
             MinimumSessionDurationMinutes: profile.MinimumSessionMinutes,
             // Only the program of the plan makes it dense; the caller only says what pain holds back.
+            KeepsDirectRearWork: keepsDirectRearWork,
             Density: profile.Dense ? (density ?? new TrainingDensityRequest()) with { PreferPairableExercises = profile.DensityPreferPairableExercises } : null), catalog, watched);
         if (!result.Succeeded) return new([], result.Errors, null);
 

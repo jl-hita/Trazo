@@ -220,7 +220,7 @@ public sealed class SelectionTraceContractTests
             ["Goal", "Experience", "StartDate", "DurationWeeks", "TrainingDays", "MaximumSessionDurationMinutes", "AvailableEquipment", "ExcludedExerciseIds",
              "MuscleVolumeTargets", "IsDeload", "Split", "RotationIndex", "LoadReferences", "PreviousBlockExerciseIds", "ContinuesPreviousBlock", "ReturnsFromLighterBlock",
              "SelectionSeed", "RulesBeforeRoles", "RulesBeforeWeeklyVolume", "KeepsWeekWithoutPulling", "CallerWritesRest", "PriorityLifts", "Sequence",
-             "MinimumSessionDurationMinutes", "Density"],
+             "MinimumSessionDurationMinutes", "Density", "KeepsDirectRearWork"],
             typeof(TrainingProgramGenerationRequest).GetProperties().Where(p => p.Name != "EqualityContract").Select(p => p.Name));
         Assert.Equal(
             ["ExerciseId", "CatalogVersion", "Name", "MovementPattern", "RequiredEquipment", "SuitableGoals", "MinimumExperience", "SelectionPriority", "IsReviewed",
@@ -242,7 +242,7 @@ public sealed class SelectionTraceContractTests
             Request() with { PriorityLifts = [TrainingMovementPattern.Squat] }, Request() with { MinimumSessionDurationMinutes = 20 },
             Request() with { MaximumSessionDurationMinutes = 90 }, Request() with { DurationWeeks = 6 }, Request() with { Experience = TrainingExperience.Advanced },
             Request() with { StartDate = new DateOnly(2026, 11, 17) }, Request() with { Split = TrainingProgramSplit.FullBody },
-            Request() with { Sequence = new TrainingSessionSequence(3, 1) }
+            Request() with { Sequence = new TrainingSessionSequence(3, 1) }, Request() with { KeepsDirectRearWork = true }
         };
         foreach (var changed in changes) Assert.NotEqual(baseline, Fingerprint(changed, Catalog));
         var first = Catalog.First();
