@@ -190,8 +190,15 @@ public sealed class AuthorizedAdditionsTests
     [Fact]
     public void TheHistoricalD35ReportIsReproducedFromTheCatalogBeforeTheAdditions()
     {
-        var (catalog, set) = AuthorizedAdditions.Original();
+        var (catalog, current) = AuthorizedAdditions.Original();
+        // D-38 changed one cell: the seated calf raise passed from indirect evidence (SHORT-LENGTH) to direct (SEATED-CALF). The historical report was taken before that,
+        // so it is rebuilt with that one cell put back, and the test shows that the two sets differ in that cell and nothing else.
+        var before = new HypertrophyCell("seated-calf-raise", "Calves", HypertrophyTier.Medium, EvidenceBasis.IndirectEvidence, CellConfidence.Low, "SHORT-LENGTH");
+        var changed = current.Hypertrophy.Where(c => c.ExerciseId == "seated-calf-raise").ToList();
+        Assert.Equal([new HypertrophyCell("seated-calf-raise", "Calves", HypertrophyTier.Medium, EvidenceBasis.DirectEvidence, CellConfidence.Low, "SEATED-CALF")], changed);
+        var set = new PriorityCandidateSet(current.Hypertrophy.Select(c => c.ExerciseId == "seated-calf-raise" ? before : c).ToList(), current.Lifts);
         Assert.Equal("513a9784b2197c764390f0e7e375ff6273673cc99f9bc017818a495903ad606c", set.Hash());
+        Assert.Equal("2d3079ad243ff57edbe39f268947638efe46d21bf80a37e355ac18e2ba032312", current.Hash());
         Assert.Equal(152, catalog.Count);
         // The historical hash was taken on Windows, where AppendLine writes CRLF; the content is the same on any platform, so it is hashed with CRLF.
         var text = SeqAlternativesReport.Build(SeqRunner.Battery(), set, catalog, HistoricalStart).Replace("\r\n", "\n").Replace("\n", "\r\n");
