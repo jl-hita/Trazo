@@ -35,7 +35,7 @@ The cell is exactly the relationship that the trial measured: the seated calf-ra
 
 | Check | Result |
 |---|---|
-| Candidate set hash | `513a9784b2197c764390f0e7e375ff6273673cc99f9bc017818a495903ad606c` becomes `2d3079ad243ff57edbe39f268947638efe46d21bf80a37e355ac18e2ba032312`. Obtained in two separate test processes with the same value. |
+| Candidate set hash | The set of the 152 exercises that existed before the two D-35 additions (the one the historical D-35 report used) goes from `513a9784b2197c764390f0e7e375ff6273673cc99f9bc017818a495903ad606c` to `2d3079ad243ff57edbe39f268947638efe46d21bf80a37e355ac18e2ba032312`. The set of the whole current catalog (155 exercises, 205 hypertrophy and 612 lift cells) goes from `8c28ff0e2c68f7dac8a2a776a9470546aef68c030166942f0f3ec45e4318a1c3` to `e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b`. (Correction made in F9 preparation: the first version of this page and the pull request gave only the first pair.) The hashes were reproduced in separate test processes. |
 | Content difference | A test builds the set with that one cell put back to its previous value and obtains exactly the old hash; so the difference between the two sets is that cell and nothing else. |
 | Historical D-35 report | The report built on the old set is reproduced byte for byte (hash `4afdce75…` unchanged) from the current set with the cell put back. The historical hash was therefore not updated; the test now states that the set differs in one cell. |
 | Sequential report of the current set against the old set | Identical except for the candidate-set line: the basis of a cell does not change what is selected (selection reads the tier). |

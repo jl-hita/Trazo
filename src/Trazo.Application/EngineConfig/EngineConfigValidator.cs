@@ -109,7 +109,7 @@ public static class EngineConfigValidator
     /// <summary>The log as it is now, against the log as it was (append-only) and the policy of the stage.</summary>
     public static IReadOnlyList<ConfigIssue> ActivationLog(
         IReadOnlyList<ActivationRecord> log, IReadOnlyList<ActivationRecord>? previous, IReadOnlySet<int> knownConfigIds,
-        EngineConfigPolicy policy, IReadOnlyDictionary<int, string>? changeKindOfConfig = null)
+        EngineConfigPolicy policy, IReadOnlyDictionary<int, string>? changeKindOfConfig = null, IReadOnlyDictionary<int, int>? contributionSetOfConfig = null)
     {
         var issues = new List<ConfigIssue>();
         var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -120,6 +120,12 @@ public static class EngineConfigValidator
             if (!ids.Add(line.ActivationId)) issues.Add(new("V-E09", $"duplicated activationId {line.ActivationId}"));
             if (lastOfScope.TryGetValue(line.Scope, out var before) && line.ActivatedAt < before.ActivatedAt)
                 issues.Add(new("V-E07", $"activations out of order in scope {line.Scope}: {line.ActivationId}"));
+            // V-E12 (F9): moving from one line to the next in a scope may change the contribution set only if the new configuration says it changes coefficients.
+            // Activating a priority model or a selection rule never moves the muscle model, whatever the manifests say, and a step that moves it is not combined with them.
+            if (!line.Shadow && contributionSetOfConfig is not null && lastOfScope.TryGetValue(line.Scope, out var previousLine) && !previousLine.Shadow
+                && contributionSetOfConfig.TryGetValue(previousLine.ConfigId, out var setBefore) && contributionSetOfConfig.TryGetValue(line.ConfigId, out var setAfter) && setBefore != setAfter
+                && !(changeKindOfConfig is not null && changeKindOfConfig.TryGetValue(line.ConfigId, out var kindOfNew) && kindOfNew == "coefficients"))
+                issues.Add(new("V-E12", $"{line.ActivationId}: the contribution set changes from {setBefore} to {setAfter} in an activation that is not a coefficients change"));
             lastOfScope[line.Scope] = line;
             if (!policy.Scopes.Contains(line.Scope)) issues.Add(new("V-E11", $"{line.ActivationId}: scope {line.Scope} is not allowed in this stage"));
             if (changeKindOfConfig is not null && changeKindOfConfig.TryGetValue(line.ConfigId, out var kind) && !policy.ChangeKinds.Contains(kind))

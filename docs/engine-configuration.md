@@ -170,3 +170,7 @@ Tests pin who may read `MuscleContributions` and `SelectionPriority` in `src`; e
   only. Comparing the legacy configuration with itself must give **zero** differences (tested over the whole catalog and a grid of 36 cases).
   A failed generation is reported as *not evaluable*, never as unchanged. The finer classification of a difference needs the selection rule to
   expose its candidate lists and arrives with that rule, not here.
+
+## Preparation of the first non-legacy activation (F9)
+
+`f9-activation-readiness.md` records what exists and what is missing to activate a priority model and a selection rule: the sealed priority model cannot yet store the candidate, no production code applies the rule and no command publishes or activates a non-legacy configuration. The activation log validator also refuses (V-E12) a step that moves the contribution set unless the configuration is a `coefficients` change.

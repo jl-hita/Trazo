@@ -53,6 +53,6 @@ After the research, the owner authorised adding two exercises provisionally. The
 
 The text above is the history and is kept. The current state is:
 
-* Candidate set hash: `2d3079ad243ff57edbe39f268947638efe46d21bf80a37e355ac18e2ba032312`. The previous hash (`513a9784…`) differed by one cell only: `seated-calf-raise` passed from indirect to direct evidence; see `docs/seated-calf-evidence-d38.md`. The historical report is still reproduced exactly by putting that cell back.
+* Candidate set hash of the whole current catalog (155 exercises): `e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b`; the set of the 152 exercises of the historical report is `2d3079ad243ff57edbe39f268947638efe46d21bf80a37e355ac18e2ba032312` (it was `513a9784…`). Each differs from its previous value by one cell only: `seated-calf-raise` passed from indirect to direct evidence; see `docs/seated-calf-evidence-d38.md`. The historical report is still reproduced exactly by putting that cell back.
 * Pullover: decided to stay inactive, without a cell; see `docs/pullover-decision-d38.md`. The "decision left to the owner" about the pullover and its ceiling is closed.
 * Translations of the two added exercises were reviewed in the 28 languages (`docs/d35-translation-review-d38.md`); no native review.
