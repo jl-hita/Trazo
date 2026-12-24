@@ -27,7 +27,7 @@ public sealed class F9ContentTests
         Assert.Equal(PriorityCandidateSet.SetId, section.SetId);
         Assert.Equal(PriorityCandidateRules.RuleVersion, section.RuleVersion);
         // Pinned: the same cells as the candidate the evaluations used (D-38), 205 hypertrophy cells and 612 lift cells; unknown is an explicit NotEvaluated, never an absent line.
-        Assert.Equal("e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b", section.SetHash);
+        Assert.Equal("98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca", section.SetHash);
         Assert.Equal((205, 612), (build.Set.Hypertrophy.Count, build.Set.Lifts.Count));
         Assert.Contains(build.Set.Hypertrophy, c => c.Tier == HypertrophyTier.NotEvaluated);
     }

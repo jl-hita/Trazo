@@ -152,7 +152,7 @@ public sealed class F9IndependenceTests
         Assert.Equal("priority-candidate-f5.7-1", PriorityCandidateSet.SetId);
         // The set of the whole current catalog (155 exercises). Its hash before D-38 was 8c28ff0e2c68f7dac8a2a776a9470546aef68c030166942f0f3ec45e4318a1c3; the
         // hash 2d3079ad… belongs to the set of the 152 exercises that existed before the two D-35 additions, which is what the historical D-35 report used.
-        Assert.Equal("e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b", PriorityCandidateFixture.Set.Hash());
+        Assert.Equal("98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca", PriorityCandidateFixture.Set.Hash());
         Assert.Equal((205, 612), (PriorityCandidateFixture.Set.Hypertrophy.Count, PriorityCandidateFixture.Set.Lifts.Count));
         Assert.DoesNotContain("coefficient", PriorityCandidateFixture.Set.ToCanonicalText(), StringComparison.OrdinalIgnoreCase);
     }

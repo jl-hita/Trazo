@@ -114,7 +114,9 @@ public sealed class SelectionModelDecisionTests
     {
         var strict = Study(StudyPolicy.Strict); var cap = Study(StudyPolicy.AdjacentCap2); var kept = Study(StudyPolicy.AdjacentCap2KeepsFunction);
         Assert.True(Measure(cap) < Measure(strict));                                   // it does lower repetition...
-        Assert.True(Lateral(cap) < Lateral(strict) - 0.05);                            // ...and the lateral deltoid is no longer trained directly in as many blocks
+        // ...and, before D-43, the lateral deltoid was no longer trained directly in as many blocks. With the two lateral-raise cells at the same tier the strict rule already
+        // trains it less (see the next test), so the exception can no longer lower it further: it is not higher either.
+        Assert.True(Lateral(cap) <= Lateral(strict) + 1e-9);
         Assert.Equal(Measure(strict), Measure(kept), 6);                               // with the stated function preserved, nothing can be renewed with this catalog
         Assert.Equal(0, kept.SelectMany(w => w.Blocks.SelectMany(b => b.Notes.Values)).Count(n => n.Adjacent));
     }
@@ -141,7 +143,11 @@ public sealed class SelectionModelDecisionTests
             var blocks = runs.SelectMany(r => pick(r).Blocks).ToList();
             return (double)blocks.Count(b => b.Exercises.Any(id => SeqShared.Descriptors.TryGetValue(id, out var d) && d.Functions.TryGetValue(portion, out var f) && f == "Direct")) / blocks.Count;
         }
-        foreach (var portion in portions) Assert.True(Cover(r => r.B, portion) >= Cover(r => r.A, portion) - 1e-9, portion);
+        // D-43 (F9.6): the two lateral-raise cells are at the same tier, so the lateral deltoid is no longer decided by a single member. The anterior and posterior portions keep the
+        // guarantee of INC-131; the lateral one is, by that owner decision, lower than the rule in force. The measured values are pinned so that any further change is seen.
+        foreach (var portion in new[] { "AnteriorDeltoid", "PosteriorDeltoid" }) Assert.True(Cover(r => r.B, portion) >= Cover(r => r.A, portion) - 1e-9, portion);
+        Assert.InRange(Cover(r => r.B, "LateralDeltoid"), 0.66, 0.67);
+        Assert.InRange(Cover(r => r.A, "LateralDeltoid"), 0.86, 0.87);
     }
 
     [Fact]

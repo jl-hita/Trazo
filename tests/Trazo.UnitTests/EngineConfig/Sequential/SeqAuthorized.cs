@@ -27,7 +27,8 @@ internal static class AuthorizedAdditions
     public static (IReadOnlyList<ExerciseCatalogItem> Catalog, PriorityCandidateSet Set) Original()
     {
         var catalog = PriorityCandidateFixture.Catalog.Where(i => i.Id != SeatedTriceps).ToList();
-        var set = PriorityCandidateFixture.Set;
+        // The report is historical: it predates D-43 (two pairs equalised), so those two cells are put back as they were.
+        var set = PreEqualisation.Of(PriorityCandidateFixture.Set);
         return (catalog, new PriorityCandidateSet(set.Hypertrophy.Where(c => c.ExerciseId != SeatedTriceps).ToList(), set.Lifts.Where(c => c.ExerciseId != SeatedTriceps).ToList()));
     }
 
@@ -263,7 +264,7 @@ public sealed class AuthorizedAdditionsTests
         Assert.Empty(PriorityCandidateValidator.Validate(world.Set, pairs, world.Catalog.Select(i => i.Id).ToArray(), world.Catalog.ToDictionary(i => i.Id, i => i.MovementPattern)));
         var (_, original) = AuthorizedAdditions.Original();
         var before = original.Hypertrophy.ToDictionary(c => (c.ExerciseId, c.Group));
-        foreach (var c in world.Set.Hypertrophy.Where(c => c.ExerciseId is not (AuthorizedAdditions.Pullover or AuthorizedAdditions.SeatedTriceps)))
+        foreach (var c in world.Set.Hypertrophy.Where(c => c.ExerciseId is not (AuthorizedAdditions.Pullover or AuthorizedAdditions.SeatedTriceps) && PreEqualisation.PreviousCells.All(p => p.ExerciseId != c.ExerciseId)))   // the two D-43 cells are the only ones that differ from the historical set
             Assert.Equal(before[(c.ExerciseId, c.Group)], c);
         Assert.Equal(before.Count + 2, world.Set.Hypertrophy.Count);
     }
