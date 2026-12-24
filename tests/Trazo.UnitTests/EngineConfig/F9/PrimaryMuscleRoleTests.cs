@@ -60,9 +60,10 @@ public sealed class PrimaryMuscleRoleTests
         var (set, catalog) = Fixture(0.8m, 0.6m);
         Assert.DoesNotContain("Triceps", PrimaryMuscleRole.OfCatalog(set, catalog)["x"]);
         var (high, _) = Fixture(1m, 1m);
-        // The numeric reading would have made the triceps primary; the role does not, and the inconsistency is reported instead of being absorbed.
+        // The numeric reading would have made the triceps primary; the role does not. The divergence is legitimate (not an error) and is noted instead of being absorbed.
         Assert.DoesNotContain("Triceps", PrimaryMuscleRole.OfCatalog(high, catalog)["x"]);
-        Assert.Contains(PrimaryMuscleRole.Consistency(high, catalog), p => p.StartsWith("x/Triceps"));
+        Assert.Empty(PrimaryMuscleRole.Consistency(high, catalog));
+        Assert.Contains(PrimaryMuscleRole.Observations(high, catalog), p => p.StartsWith("x/Triceps"));
     }
 
     [Fact]
@@ -75,12 +76,14 @@ public sealed class PrimaryMuscleRoleTests
     }
 
     [Fact]
-    public void APrimaryThatNoLongerTakesPartIsNotListedAndAPartialOneIsRefused()
+    public void APrimaryThatNoLongerTakesPartIsNotListedAndAPartialOneIsAcceptedAndNoted()
     {
         var (zero, catalog) = Fixture(0m, 0.5m);
         Assert.Empty(PrimaryMuscleRole.OfCatalog(zero, catalog)["x"]);   // the cardio case: a primary that counts nothing
         var (weak, _) = Fixture(0.4m, 0.5m);
-        Assert.Contains(PrimaryMuscleRole.Consistency(weak, catalog), p => p.StartsWith("x/Chest"));
+        Assert.Empty(PrimaryMuscleRole.Consistency(weak, catalog));                                  // a primary may count 0.4: the role is explicit, the coefficient is a quantity
+        Assert.Contains(PrimaryMuscleRole.Observations(weak, catalog), p => p.StartsWith("x/Chest"));
+        Assert.Equal(["Chest"], PrimaryMuscleRole.OfCatalog(weak, catalog)["x"]);
     }
 
     [Fact]

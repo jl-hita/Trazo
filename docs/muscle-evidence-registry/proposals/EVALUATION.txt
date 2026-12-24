@@ -8,8 +8,8 @@ A current catalog              blocks=260 blocks-with-another-exercise-list-than
 A2 A + role semantics          blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0
 B rule F12.3                   blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0
 B2 B + role semantics          blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0
-C proposal 2026-12-20 whole    blocks=260 blocks-with-another-exercise-list-than-A=242 (93.1 %) distinct-exercises-per-scenario=23.48 faults=0
-C2 C + role semantics          blocks=260 blocks-with-another-exercise-list-than-A=164 (63.1 %) distinct-exercises-per-scenario=24.54 faults=0
+C proposal 2026-12-20 whole    blocks=260 blocks-with-another-exercise-list-than-A=233 (89.6 %) distinct-exercises-per-scenario=22.94 faults=0
+C2 C + role semantics          blocks=260 blocks-with-another-exercise-list-than-A=168 (64.6 %) distinct-exercises-per-scenario=23.31 faults=0
 
 Blocks that train each touched group with an exercise of contribution 0.7 or more in that world (so a change of degree inside the principal band is counted as still principal):
   Abdominals     A=0.0 %  A2=0.0 %  B=0.0 %  B2=0.0 %  C=0.0 %  C2=0.0 %
@@ -32,7 +32,7 @@ Exercises selected most often in A and in B/C, only where the count differs (ins
   A2: 
   B: 
   B2: 
-  C: dumbbell-front-raise -496, face-pull -352, cable-lateral-raise +340, incline-db-curl -336, lateral-raise +336, dumbbell-shrug +264, shrug +264, seated-dumbbell-lateral-raise +232, dumbbell-reverse-fly -160, hammer-curl -148
-  C2: incline-db-curl -336, dumbbell-shrug +160, overhead-tricep-extension +124, dumbbell-reverse-fly +112, shrug +88, lateral-raise +80, db-fly -56, side-lying-hip-abduction +48, cable-overhead-tricep-extension +40, straight-arm-pulldown +28
+  C: dumbbell-front-raise -496, face-pull -352, shrug +184, overhead-tricep-extension +172, dumbbell-reverse-fly -160, hammer-curl -148, dumbbell-shrug +144, lateral-raise +140, seated-barbell-overhead-press -116, arnold-press +112
+  C2: dumbbell-front-raise -188, overhead-tricep-extension +172, dumbbell-reverse-fly -108, incline-db-curl +80, db-fly +64, cable-overhead-tricep-extension +56, side-lying-hip-abduction +48, straight-arm-pulldown +36, dumbbell-shrug -32, single-arm-plate-loaded-lateral-raise -24
 
 Limits: a simulation of the selector on synthetic scenarios, not a physiological outcome; the candidate priority cells are derived from primary groups exactly as the current set is; the changes are attributed separately (B and C each against A). No coefficient, catalog, set or configuration was changed.

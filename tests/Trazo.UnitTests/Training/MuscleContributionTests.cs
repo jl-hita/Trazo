@@ -154,10 +154,11 @@ public sealed class MuscleContributionTests
         var role = PrimaryMuscleRole.Groups(values, ["Chest"]);
         Assert.Equal(["Chest"], role);                                         // the catalog's primary list decides; Triceps at 0.7 is principal in size only
         Assert.True(MuscleContribution.IsPrincipal(values["Triceps"]) && !MuscleContribution.IsPrincipal(values["Chest"]));
-        // the consistency check reports both, it repairs neither
+        // the validator accepts both (delivery 2); the observation notes both and repairs neither
         var set = new ContributionSetContent(new Dictionary<string, IReadOnlyDictionary<string, decimal>> { ["x"] = values });
-        var problems = PrimaryMuscleRole.Consistency(set, new Dictionary<string, CatalogEntry> { ["x"] = new("Push", true, 0, ["Chest"]) });
-        Assert.Equal(2, problems.Count);
+        var catalog = new Dictionary<string, CatalogEntry> { ["x"] = new("Push", true, 0, ["Chest"]) };
+        Assert.Empty(PrimaryMuscleRole.Consistency(set, catalog));
+        Assert.Equal(2, PrimaryMuscleRole.Observations(set, catalog).Count);
     }
 
     // ---- D-2: the breadth count of the strength selection counts every muscle that takes part, whatever its size

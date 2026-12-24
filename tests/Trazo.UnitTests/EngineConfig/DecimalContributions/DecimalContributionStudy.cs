@@ -255,7 +255,7 @@ internal static class DecimalContributionStudy
         var plans = worlds.ToDictionary(w => w.Name, w => scenarios.Select(s => Generate(s, w.Candidates)).ToList());
         var baseline = plans[worlds[0].Name];
         var coefficients = worlds.ToDictionary(w => w.Name, Coefficients);
-        sb.AppendLine($"   {"world",-18}{"plans",6} {"same-lists",11} {"same-plan",10} {"sets/wk",8} {"eff/wk",8} {"A-plan reread",14} {"V-O10",6}");
+        sb.AppendLine($"   {"world",-18}{"plans",6} {"same-lists",11} {"same-plan",10} {"sets/wk",8} {"eff/wk",8} {"A-plan reread",14} {"role/size notes",16}");
         foreach (var w in worlds)
         {
             var list = plans[w.Name];
@@ -273,8 +273,8 @@ internal static class DecimalContributionStudy
                 eff += (double)WeeklyVolume(plan, coefficients[w.Name]).Values.Sum();
                 reread += (double)WeeklyVolume(original, coefficients[w.Name]).Values.Sum();
             }
-            var problems = PrimaryMuscleRole.Consistency(w.Set(), CatalogEntries(w.Items)).Count;
-            sb.AppendLine($"   {w.Name,-18}{count,6} {sameLists,11} {samePlan,10} {F(sets / count),8} {F(eff / count),8} {F(reread / count),14} {problems,6}");
+            var problems = PrimaryMuscleRole.Observations(w.Set(), CatalogEntries(w.Items)).Count;
+            sb.AppendLine($"   {w.Name,-18}{count,6} {sameLists,11} {samePlan,10} {F(sets / count),8} {F(eff / count),8} {F(reread / count),14} {problems,16}");
         }
         sb.AppendLine();
 
@@ -331,11 +331,11 @@ internal static class DecimalContributionStudy
     private static void Section4(StringBuilder sb, IReadOnlyList<World> worlds)
     {
         sb.AppendLine("4. WHAT EACH TENTH MEANS TO THE CODE THAT COMPARES IT (a relation of value v on a muscle that is not the primary)");
-        sb.AppendLine($"   {"v",-5}{"sets counted per 10",20} {"blocks a superset (>=.5)",25} {"full hinge hamstring (>=1)",27} {"principal band (>=.7)",22} {"V-O10 as non-primary",22}");
+        sb.AppendLine($"   {"v",-5}{"sets counted per 10",20} {"blocks a superset (>=.5)",25} {"full hinge hamstring (>=1)",27} {"principal band (>=.7)",22} {"role note if not primary",26}");
         foreach (var t in Enumerable.Range(1, 10))
         {
             var v = t / 10m;
-            sb.AppendLine($"   {N(v),-5}{N(10m * v),20} {(v >= TrainingStimulus.Indirect ? "yes" : "no"),25} {(v >= 1m ? "yes" : "no"),27} {(v >= PrimaryMuscleRole.PrincipalMinimum ? "yes" : "no"),22} {(v >= PrimaryMuscleRole.PrincipalMinimum ? "refused" : "accepted"),22}");
+            sb.AppendLine($"   {N(v),-5}{N(10m * v),20} {(v >= TrainingStimulus.Indirect ? "yes" : "no"),25} {(v >= 1m ? "yes" : "no"),27} {(v >= PrimaryMuscleRole.PrincipalMinimum ? "yes" : "no"),22} {(v >= PrimaryMuscleRole.PrincipalMinimum ? "noted, accepted" : "accepted"),26}");
         }
         sb.AppendLine("   quantity consumers (volume, delivery, ceilings, balance, alternatives, time fit, statistics, recovery, dose) multiply by v and are continuous in it; only the four columns above compare it.");
         sb.AppendLine();
@@ -439,13 +439,13 @@ public sealed class DecimalContributionStudyTests
     }
 
     [Fact]
-    public void ASetCannotAddARelationTheCatalogListsDoNotCountAndAZeroRemovesOne()
+    public void ASetRelationOutsideTheCatalogListsNowCountsAndAZeroStillRemovesOne()
     {
         var item = RealCatalog.Items().Single(i => i.Id == "bench-press");
         Assert.DoesNotContain("Biceps", item.EffectiveSecondaryMuscles);
         var (_, result) = Mapped(v => { v["bench-press"]["Biceps"] = 0.2m; v["bench-press"]["Triceps"] = 0m; });
         var counted = result.Candidates.Single(c => c.ExerciseId == "bench-press").Contributions();
-        Assert.False(counted.ContainsKey(TrainingMuscleGroup.Biceps));    // the participation is decided by the catalog lists: a value for a muscle outside them is ignored without a word
+        Assert.Equal(0.2m, counted[TrainingMuscleGroup.Biceps]);          // V-X (delivery 2): a value the set states for a muscle outside the lists counts; it is no longer ignored without a word
         Assert.False(counted.ContainsKey(TrainingMuscleGroup.Triceps));   // a stated zero wins over the default: the relation is removed
     }
 

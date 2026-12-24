@@ -18,15 +18,16 @@ S0.8 secondaries        118    0            6/3            6/6           338/338
 S0.9 secondaries        124    0            6/3            6/6           338/338   110.29  10.52     C
 M mixture               114    0            3/3            3/3           235/235   103.56  10.22     C
 P9 principals           132    0            3/0            6/6           338/338   103.00  10.75     C
-Z set only                0    0            3/3            6/6           338/338   105.52  10.52     B
+Z set only              132  132            3/3            6/6           338/338   109.93  13.86     C
 ZC set and list         132    0            3/3            6/6           338/338   109.93  13.86     C
 
 kind: B = legacy coefficients (0, 0.5, 1) with the new code; C = hypothetical decimal coefficients with the new code. dP must be 0 for every B world.
+world 'Z set only' is no longer a legacy world: it states relations the lists do not name, which the engine ignored before V-X (delivery 2) and reads now; its plans equal those of 'ZC set and list'.
 plans of the new code differing from the previous code in a world that cannot trigger a threshold (no hinge hamstring contribution in [0.7, 1)): 0
 reading: the representation changes nothing (B world against A, dA=0); the thresholds change plans only where a hamstring-hinge contribution lies in [0.7, 1) (previous rule: exactly 1);
 the glute filter and the superset overlap keep their 0.5 edge, so they differ from the previous code in no world; everything else that moves is the effect of the hypothetical values.
 the hamstring floor (the only consumer of the hinge column) acts only when a week is under four hamstring sets and a hinge can take one more; in these 134 scenarios it never changes a plan, so the effect of the new principal edge shows in the hinge column and in the unit tests, not in a plan.
-plan-hash fingerprint of this code over all worlds and scenarios: 1a9aec0c3793a233b4c8ce08ace146f466a96d2db4cef9d98304d29a0282f6a3
+plan-hash fingerprint of this code over all worlds and scenarios: 2f36ba0f66ce170c59489c7bb28cb0a54649cc0b228cc9b4c32b705f158ca64f
 plan-hash fingerprint of the previous code (file delivery-1/previous-plan-hashes.txt): 1a9aec0c3793a233b4c8ce08ace146f466a96d2db4cef9d98304d29a0282f6a3
 Limits: a simulation of the selector and of the volume counting on synthetic scenarios, not a physiological outcome. Hypothetical values are placeholders.
-sha256=1c91513bf7766531f31551d6a908f6b4e7ed00ddd90f665c5c8bef27d4dbe07a
+sha256=11450466bd3cf0f6e1554806fe7ba0313fecade3766e994524165ef5fa3fd874

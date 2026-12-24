@@ -36,23 +36,32 @@ public static class PrimaryMuscleRole
     }
 
     /// <summary>
-    /// What must hold for a set to be read this way: a listed primary that takes part counts at least the principal minimum, and a muscle that is not primary counts less than it. It reports every
-    /// problem and repairs nothing. A set that fails is not a set the role can be read from.
+    /// What must hold for a set to be read this way: every active entry carries its primary list. Nothing about the SIZE of a coefficient is required: a primary muscle may count 0.7, 0.5
+    /// or 0.2, and a muscle that is not primary may count 0.7 (the role is the catalog's explicit classification, the coefficient is the quantity; V-X, delivery 2). It reports every
+    /// problem and repairs nothing.
     /// </summary>
     public static IReadOnlyList<string> Consistency(ContributionSetContent contributions, IReadOnlyDictionary<string, CatalogEntry> catalog)
     {
         var problems = new List<string>();
-        foreach (var (id, values) in contributions.Exercises.Where(e => catalog.TryGetValue(e.Key, out var c) && c.Active).OrderBy(e => e.Key, StringComparer.Ordinal))
-        {
-            var entry = catalog[id];
-            if (entry.PrimaryMuscles is null) { problems.Add($"{id}: the catalog entry does not carry its primary muscles"); continue; }
+        foreach (var (id, _) in contributions.Exercises.Where(e => catalog.TryGetValue(e.Key, out var c) && c.Active).OrderBy(e => e.Key, StringComparer.Ordinal))
+            if (catalog[id].PrimaryMuscles is null) problems.Add($"{id}: the catalog entry does not carry its primary muscles");
+        return problems;
+    }
+
+    /// <summary>
+    /// Where the size of a coefficient and the role disagree: a listed primary that counts less than the principal minimum, and a muscle that is not primary but counts as much. These are
+    /// legitimate in a decimal set (a synergist may be principal in size; a primary may be small) and are NOT errors; the list is for reports and reviews, never for validation or repair.
+    /// </summary>
+    public static IReadOnlyList<string> Observations(ContributionSetContent contributions, IReadOnlyDictionary<string, CatalogEntry> catalog)
+    {
+        var notes = new List<string>();
+        foreach (var (id, values) in contributions.Exercises.Where(e => catalog.TryGetValue(e.Key, out var c) && c.Active && c.PrimaryMuscles is not null).OrderBy(e => e.Key, StringComparer.Ordinal))
             foreach (var (group, value) in values.OrderBy(v => v.Key, StringComparer.Ordinal))
             {
-                var listed = entry.PrimaryMuscles.Contains(group);
-                if (listed && MuscleContribution.HasAny(value) && !MuscleContribution.IsPrincipal(value)) problems.Add($"{id}/{group}: a primary muscle counts {value}, below the principal minimum {PrincipalMinimum}");
-                if (!listed && MuscleContribution.IsPrincipal(value)) problems.Add($"{id}/{group}: counts {value} (principal) but the catalog does not list it as primary");
+                var listed = catalog[id].PrimaryMuscles!.Contains(group);
+                if (listed && MuscleContribution.HasAny(value) && !MuscleContribution.IsPrincipal(value)) notes.Add($"{id}/{group}: primary by role, counts {value} (below principal {PrincipalMinimum})");
+                if (!listed && MuscleContribution.IsPrincipal(value)) notes.Add($"{id}/{group}: counts {value} (principal in size), not primary by role");
             }
-        }
-        return problems;
+        return notes;
     }
 }

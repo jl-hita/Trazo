@@ -2698,7 +2698,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                     log.Outcome == WorkoutOutcome.Completed && !isLight(session),
                     direct.Any(e => AdaptationPlanner.PerformanceFellAt(exposures, e.ExerciseId, log.PerformedAt)),
                     trained.Any(e => uncomfortable.Contains(e.ExerciseId)
-                        && (e.PrimaryMuscleGroups.Contains(muscle) || (e.EffectiveSecondaryMuscleGroups ?? []).Contains(muscle))),
+                        && e.Contributions().ContainsKey(muscle)),   // takes part by the coefficients, as the volume does (V-X), not by the lists alone
                     direct.Select(e => new TrainingMuscleExercise(
                         e.ExerciseId, e.Sets, e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList())).ToList()));
             }

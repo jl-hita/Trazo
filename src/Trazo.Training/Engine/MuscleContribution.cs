@@ -13,6 +13,29 @@ public enum ContributionBand
     Principal
 }
 
+/// <summary>What a contribution set says about one muscle of one exercise (V-X): a relation that is not there is not a relation that was evaluated as zero.</summary>
+public enum RelationState
+{
+    /// <summary>The set has no row for the muscle: nothing was evaluated. The catalog lists give the default (1 for a primary, 0.5 for an effective secondary) and any other muscle does not take part.</summary>
+    NotStated,
+    /// <summary>The set states 0: the muscle was evaluated and does not count, whatever the lists say.</summary>
+    StatedZero,
+    /// <summary>The set states a value above 0: the muscle counts, whether or not the catalog lists name it.</summary>
+    StatedPositive
+}
+
+/// <summary>
+/// The reading of one muscle of one exercise, kept apart in its five questions: is there a relation, is it zero, how big is it, is the muscle primary by role, and is
+/// there anything to read at all. <see cref="Value"/> is what one set counts (0 when it does not count).
+/// </summary>
+public readonly record struct ContributionReading(RelationState State, decimal Value, ContributionBand Band, bool IsPrimaryRole, bool IsListedSecondary)
+{
+    /// <summary>True when the muscle takes part in the effective volume.</summary>
+    public bool Counts => MuscleContribution.HasAny(Value);
+    /// <summary>True when the set has nothing to say about the muscle (no row), so the value is a default of the lists and not an evaluation.</summary>
+    public bool IsDefault => State == RelationState.NotStated;
+}
+
 /// <summary>
 /// What a muscle contribution means, in one place. A contribution is the fraction of one hard set that counts for one muscle in weekly
 /// effective volume (<see cref="TrainingStimulus"/>); the decisions that depend on how big it is are named here, with ONE definition of each threshold:
@@ -53,6 +76,13 @@ public static class MuscleContribution
 
     /// <summary>The contribution is principal: 0.7 or more. It says nothing about the exercise's primary-muscle role.</summary>
     public static bool IsPrincipal(decimal value) => value >= PrincipalMinimum;
+
+    /// <summary>
+    /// Why a value may not be stored in a contribution set (null when it may): one definition for every layer. A decimal cannot be NaN or infinite; a text or a number
+    /// that does not fit a decimal is refused where it is read.
+    /// </summary>
+    public static string? Refusal(decimal value) =>
+        value < 0m || value > 1m ? $"{value} is outside 0..1" : !OnScale(value) ? $"{value} is not a multiple of {Step}" : null;
 
     public static ContributionBand BandOf(decimal value) =>
         IsPrincipal(value) ? ContributionBand.Principal : IsRelevant(value) ? ContributionBand.Relevant : HasAny(value) ? ContributionBand.Small : ContributionBand.None;
