@@ -90,4 +90,30 @@ public sealed class PrimaryMuscleRoleTests
         var bare = new Dictionary<string, CatalogEntry> { ["x"] = new("Push", true) };
         Assert.Throws<InvalidOperationException>(() => PrimaryMuscleRole.OfCatalog(set, bare));
     }
+
+    [Fact]
+    public void QuantityConsumersKeepReadingTheDecimalValueWhileTheRoleStaysPrimary()
+    {
+        // 0.75 is the one non-whole value of the current production scale that is also inside the principal band: the volume it feeds is the decimal, the role is unchanged.
+        var stated = new Dictionary<string, decimal> { ["Chest"] = 0.75m, ["Triceps"] = 0.5m };
+        var parsed = Trazo.Training.TrainingStimulus.Parse(stated)!;
+        Assert.Equal(0.75m, parsed[Trazo.Training.TrainingMuscleGroup.Chest]);
+        var set = new ContributionSetContent(new Dictionary<string, IReadOnlyDictionary<string, decimal>> { ["x"] = stated });
+        var catalog = new Dictionary<string, CatalogEntry> { ["x"] = new("Push", true, 0, ["Chest"]) };
+        Assert.Equal(["Chest"], PrimaryMuscleRole.OfCatalog(set, catalog)["x"]);
+        Assert.Empty(PrimaryMuscleRole.Consistency(set, catalog));
+    }
+
+    [Fact]
+    public void AnInactiveExerciseHasNoRoleAndAnAbsentRelationIsNotAssumedPrimary()
+    {
+        var set = new ContributionSetContent(new Dictionary<string, IReadOnlyDictionary<string, decimal>>
+        {
+            ["off"] = new Dictionary<string, decimal> { ["Chest"] = 1m }, ["on"] = new Dictionary<string, decimal> { ["Triceps"] = 0.5m }
+        });
+        var catalog = new Dictionary<string, CatalogEntry> { ["off"] = new("Push", false, 0, ["Chest"]), ["on"] = new("Push", true, 0, ["Chest"]) };
+        var role = PrimaryMuscleRole.OfCatalog(set, catalog);
+        Assert.False(role.ContainsKey("off"));
+        Assert.Empty(role["on"]);   // the listed primary has no relation: nothing is invented for it (the evaluation reports it as a missing relation)
+    }
 }

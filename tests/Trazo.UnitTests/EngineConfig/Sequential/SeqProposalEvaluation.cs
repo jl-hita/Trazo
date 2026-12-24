@@ -19,12 +19,15 @@ internal static class ProposalEvaluation
 {
     public sealed record World(string Name, IReadOnlyList<ExerciseCatalogItem> Catalog, IReadOnlyCollection<TrainingExerciseCandidate> Candidates, IReadOnlyDictionary<string, StimulusDescriptor> Descriptors, PriorityCandidateSet Set);
 
-    public static World Build(string name, IReadOnlyDictionary<(string, string), decimal> changes)
+    public static World Build(string name, IReadOnlyDictionary<(string, string), decimal> changes, bool role = false)
     {
         var items = RealCatalog.Items().Select(HypotheticalAlternatives.Clone).ToList();
         foreach (var i in items) foreach (var g in i.MuscleContributions.Keys.ToList()) if (changes.TryGetValue((i.Id, g), out var v)) i.MuscleContributions[g] = v;
         var patternOf = items.ToDictionary(i => i.Id, i => i.MovementPattern, StringComparer.Ordinal);
-        var primary = items.ToDictionary(i => i.Id, i => (IReadOnlyList<string>)i.MuscleContributions.Where(c => c.Value == 1m).Select(c => c.Key).OrderBy(g => g, StringComparer.Ordinal).ToArray(), StringComparer.Ordinal);
+        // role = false is the reading the engine had before F12.6 (a contribution of exactly 1.0); role = true reads the catalog's primary list.
+        var primary = items.ToDictionary(i => i.Id, i => role
+            ? PrimaryMuscleRole.Groups(i.MuscleContributions, i.PrimaryMuscles)
+            : (IReadOnlyList<string>)i.MuscleContributions.Where(c => c.Value == 1m).Select(c => c.Key).OrderBy(g => g, StringComparer.Ordinal).ToArray(), StringComparer.Ordinal);
         var set = new PriorityCandidateSet(PriorityCandidateData.HypertrophyCells(primary).ToList(), PriorityCandidateData.LiftCells(patternOf));
         return new World(name, items, ExerciseCandidateMapper.MapCatalogFacts(items).Candidates, items.ToDictionary(i => i.Id, StimulusDescriptor.Of, StringComparer.Ordinal), set);
     }
@@ -33,14 +36,15 @@ internal static class ProposalEvaluation
     {
         var rule = proposals.Proposals.Where(p => p.Decision == "ProposeChange").ToDictionary(p => (p.ExerciseId, p.Group), p => p.ProposedValue!.Value);
         var reference = proposals.Proposals.Where(p => p.LegacyValue is not null && p.ReferenceValue is not null && p.ReferenceValue != p.LegacyValue).ToDictionary(p => (p.ExerciseId, p.Group), p => p.ReferenceValue!.Value);
-        var worlds = new[] { Build("A current catalog", new Dictionary<(string, string), decimal>()), Build("B rule F12.3", rule), Build("C proposal 2026-12-20 whole", reference) };
+        var none = new Dictionary<(string, string), decimal>();
+        var worlds = new[] { Build("A current catalog", none), Build("A2 A + role semantics", none, true), Build("B rule F12.3", rule), Build("B2 B + role semantics", rule, true), Build("C proposal 2026-12-20 whole", reference), Build("C2 C + role semantics", reference, true) };
         var scenarios = SeqRunner.Battery().Where(s => s.Profile.Goal == TrainingGoal.Hypertrophy).ToList();
         var walks = worlds.ToDictionary(w => w.Name, w => scenarios.Select(s => SeqStudyRunner.Walk(s, StudyPolicy.Strict, w.Set, w.Candidates, w.Descriptors)).ToList());
         var sb = new StringBuilder();
         sb.AppendLine("F12.4 INTEGRATED EVALUATION (isolated simulation; strict F5.7 rule; synthetic scenarios; four blocks of the real generator; hypertrophy only)");
         sb.AppendLine($"start={startSha} scenarios={scenarios.Count}");
-        sb.AppendLine("A = current catalog. B = A with only the changes the F12.3 rule proposes. C = A with every difference of the 2026-12-20 proposal (sizes what the foundation threshold and the plausible ranges hold back). Nothing is applied to any catalog, set or configuration.");
-        sb.AppendLine("The engine treats a contribution of exactly 1.0 as an exercise's primary muscle, so a value below 1.0 removes the exercise from the candidates of that muscle's holes. That is what B and C show.");
+        sb.AppendLine("A = current catalog read as before F12.6 (primary = exactly 1.0). A2 = the same catalog with the role semantics of F12.6 (must equal A: it is the semantics-only attribution). B = A with only the changes the F12.3 rule proposes. C = A with every difference of the 2026-12-20 proposal (B2 and C2 repeat B and C with the role semantics, so the effect of the coefficients is separated from the effect of the semantics; sizes what the foundation threshold and the plausible ranges hold back). Nothing is applied to any catalog, set or configuration.");
+        sb.AppendLine("Under the 1.0 reading a value below 1.0 removes the exercise from the candidates of that muscle's holes (B, C). Under the role semantics a principal relation stays a candidate whatever its decimal value (B2, C2).");
         sb.AppendLine($"changes: B={rule.Count} relations ({string.Join(", ", rule.OrderBy(k => k.Key).Select(k => $"{k.Key.Item1}/{k.Key.Item2}={k.Value.ToString("0.0", CultureInfo.InvariantCulture)}"))}); C={reference.Count} relations of which {reference.Count(k => proposals.Inputs.First(i => (i.ExerciseId, i.Group) == k.Key).LegacyValue == 1m && k.Value < 1m)} leave 1.0");
         sb.AppendLine();
         var baseWalks = walks[worlds[0].Name];
@@ -65,7 +69,7 @@ internal static class ProposalEvaluation
                 var contrib = w.Catalog.ToDictionary(i => i.Id, i => i.MuscleContributions.GetValueOrDefault(g), StringComparer.Ordinal);
                 var blocks = walks[w.Name].SelectMany(x => x.Blocks).ToList();
                 var n = blocks.Count(b => b.Block.Exercises.Any(e => contrib.GetValueOrDefault(e) >= 0.7m));
-                return $"{w.Name[0]}={(100.0 * n / blocks.Count).ToString("0.0", CultureInfo.InvariantCulture)} %";
+                return $"{w.Name.Split(' ')[0]}={(100.0 * n / blocks.Count).ToString("0.0", CultureInfo.InvariantCulture)} %";
             });
             sb.AppendLine($"  {g,-14} {string.Join("  ", parts)}");
         }
@@ -75,7 +79,7 @@ internal static class ProposalEvaluation
         foreach (var w in worlds.Skip(1))
         {
             var a = count[worlds[0].Name];
-            var delta = w.Name[..1] + ": " + string.Join(", ", count[w.Name].Keys.Concat(a.Keys).Distinct().Select(k => (k, d: count[w.Name].GetValueOrDefault(k) - a.GetValueOrDefault(k))).Where(x => x.d != 0).OrderByDescending(x => Math.Abs(x.d)).ThenBy(x => x.k, StringComparer.Ordinal).Take(10).Select(x => $"{x.k} {x.d:+#;-#}"));
+            var delta = w.Name.Split(' ')[0] + ": " + string.Join(", ", count[w.Name].Keys.Concat(a.Keys).Distinct().Select(k => (k, d: count[w.Name].GetValueOrDefault(k) - a.GetValueOrDefault(k))).Where(x => x.d != 0).OrderByDescending(x => Math.Abs(x.d)).ThenBy(x => x.k, StringComparer.Ordinal).Take(10).Select(x => $"{x.k} {x.d:+#;-#}"));
             sb.AppendLine("  " + delta);
         }
         sb.AppendLine().AppendLine("Limits: a simulation of the selector on synthetic scenarios, not a physiological outcome; the candidate priority cells are derived from primary groups exactly as the current set is; the changes are attributed separately (B and C each against A). No coefficient, catalog, set or configuration was changed.");
