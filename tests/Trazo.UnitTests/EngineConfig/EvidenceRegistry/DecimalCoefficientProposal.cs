@@ -63,9 +63,9 @@ public static class DecimalCoefficientProposal
                 "Retain" => RelationStatus.InheritedKeptSupported,
                 _ => RelationStatus.InheritedProvisional
             };
-            // D: the reference value, but only where the foundation is sufficient, the relation exists and the value keeps the class the evidence gave.
+            // D: the reference value, but only where the foundation is sufficient, the rule kept the legacy value (Retain), and the value keeps the class the evidence gave.
             decimal? sufficientOnly = p.LegacyValue;
-            if (sufficient && p.LegacyValue is not null && p.ReferenceValue is { } r && p.Decision != "NotEvaluable" && ProposalRules.ClassOf(r) == p.Class) sufficientOnly = r;
+            if (sufficient && p.LegacyValue is not null && p.ReferenceValue is { } r && p.Decision == "Retain" && ProposalRules.ClassOf(r) == p.Class) sufficientOnly = r;   // a relation the rule holds as PendingReview (no traceable source) is not moved
             if (p.Decision == "ProposeChange") sufficientOnly = p.ProposedValue;
 
             result.Add(new RelationRecord(p.ExerciseId, p.Group, status.ToString(), p.LegacyValue, p.ProposedValue, p.ReferenceValue, sufficientOnly, p.PlausibleRange,

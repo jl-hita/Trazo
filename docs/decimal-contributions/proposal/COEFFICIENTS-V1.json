@@ -10526,7 +10526,7 @@
       "LegacyValue": 1.0,
       "ProposedValue": 1.0,
       "ReferenceValue": 0.7,
-      "SufficientOnlyValue": 0.7,
+      "SufficientOnlyValue": 1.0,
       "PlausibleRange": [
         0.5,
         0.9

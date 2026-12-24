@@ -52,7 +52,7 @@ Relations: 479 (of the registry; 463 have a legacy value and 16 are relations th
 ## Values that other readings would take (not adopted)
 
 * Reference value of 2026-12-20 differs from the legacy value in 140 relations (16 of them new relations). The foundation blocks 117 of the changes to existing relations; they stay pending.
-* A variant that applies the reference value to every sufficiently founded relation (the sufficient-only variant) changes 8 relations: 1 is the rule's own proposal and 7 lie inside the plausible range of their legacy value (the evidence cannot tell them apart).
+* A variant that applies the reference value to every sufficiently founded relation (the sufficient-only variant) changes 7 relations: 1 is the rule's own proposal and 6 lie inside the plausible range of their legacy value (the evidence cannot tell them apart).
 
 ## Sources: what has been read and what has not
 
