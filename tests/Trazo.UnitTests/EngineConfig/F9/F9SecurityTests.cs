@@ -114,7 +114,8 @@ public sealed class F9SecurityTests : F9Base
         var forbidden = new Regex("role|actor|owner|operator|permission|authoriz|admin|claim|principal|token", RegexOptions.IgnoreCase);
         Assert.DoesNotContain(typeof(EngineActivationRequest).GetProperties(), p => forbidden.IsMatch(p.Name));
         foreach (var method in typeof(EngineConfigOperations).GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
-            Assert.DoesNotContain(method.GetParameters(), p => forbidden.IsMatch(p.Name ?? ""));
+            // F9.5: the one identity a method may take is the EngineOperationActor that the web application built after authenticating a superadmin; nothing typed.
+            Assert.DoesNotContain(method.GetParameters().Where(p => p.ParameterType != typeof(EngineOperationActor)), p => forbidden.IsMatch(p.Name ?? ""));
         Assert.Null(typeof(EngineConfigOperations).Assembly.GetType("Trazo.Infrastructure.EngineConfig.EngineOperatorRole"));
     }
 
@@ -271,7 +272,7 @@ public sealed class F9SecurityTests : F9Base
             var body = source[start..];
             var firstBrace = body.IndexOf('{');
             var firstLines = body[firstBrace..Math.Min(body.Length, firstBrace + 220)];
-            Assert.Contains("await TargetAsync(ct)", firstLines, StringComparison.Ordinal);
+            Assert.Contains("await TargetAsync(actor, ct)", firstLines, StringComparison.Ordinal);
             Assert.Contains("Blocked(", firstLines, StringComparison.Ordinal);
         }
         // The two writers that exist are the only ones; the check is a member of the same class, so there is no overload or helper that skips it.

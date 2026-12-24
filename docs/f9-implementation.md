@@ -282,3 +282,7 @@ activations of which exactly one succeeds.
 * There is no authentication on the command line and none is simulated (4.1). A person with the database credentials could still write to the tables by other means; the target proof is what stops this command, and the database triggers (which refuse UPDATE and DELETE of what was published) stop an edit of history.
 * PostgreSQL behaviour (triggers, advisory lock) is proven in CI, not locally.
 * D-28 (productive use of the rule) and D-39b (accept the strict hierarchy as the product behaviour) remain owner decisions.
+
+### 4.7 The authenticated route (F9.5, alternative A)
+
+Real operations have one route: the superadmin endpoints described in [f9-5-authorization-design.md](f9-5-authorization-design.md) section 8 (switch off by default, two-factor mandatory, fresh proof per request, actor recorded by the server). The command line is unchanged. Implemented does not mean enabled: no configuration has been published or activated by it.

@@ -1,6 +1,6 @@
 # F9.5 — Authorized operations on real configurations: design and recommendation
 
-Status: **proposal (specification only)**. Nothing in this document is implemented, enabled or decided by the owner. The command line stays fail-closed
+Status: **alternative A is implemented (see section 8), switched OFF by default and not deployed**; B remains a proposal. Real activation is still not authorized (decision D-28 is conditional). The command line stays fail-closed
 ([f9-implementation.md](f9-implementation.md) 4.1): `publish`, `activate` and `rollback` are refused on any database that is not provably a disposable rehearsal one, and
 no option, flag or variable lifts that. This document says what has to be built, and in what order, so that the owner can authorize a real activation safely.
 
@@ -124,3 +124,17 @@ for an account that has not enabled it (the answer is "enable two-factor first")
 | 8 | F9.5 runs (the procedure in [f9-activation-request.md](f9-activation-request.md)) through the authenticated surface | owner + engineering |
 
 Until items 1–5 exist, **real activation is not possible, by design**.
+
+## 8. What is implemented (alternative A)
+
+`AdminEngineConfigEndpoints` (`/api/v1/admin/engine-config`): `GET status` and `POST validate` (read only, superadmin) and `POST publish | activate | rollback`.
+
+* **Switch.** The three writing routes answer 403 `engine_operations_disabled` unless the deployment sets `EngineConfig:AuthenticatedOperations=true`. It is off by default; nothing in the repository turns it on.
+* **Order of checks** (each refusal happens before anything about the configurations is read or written): switch, proof present, account (exists, enabled, role superadmin), two-factor **enabled** (else 403 `two_factor_required`), then the proof, consumed by the request: password or a fresh Google token **plus** a one-use TOTP or recovery code (failures count towards the sign-in lockout). The operations then re-check hash, expected-in-force, integrity, policy and the log validators under the database lock.
+* **Contract.** Unknown properties in the body (a role, an actor, "authorized") are refused with 400. The request carries the reviewed manifest hash, the configuration expected in force, an activation id (a repeat is recognised, not applied twice) and a reason; there is no way to name an actor.
+* **Record.** The actor is not taken from the request: `EngineOperationActor` is built in exactly one place (a source test guards it). The log line carries `ActorRole = superadmin` and the actor id, the proof kind and the manifest hash in its reason; a published configuration carries the author id in its note.
+* **Command line.** Unchanged and still refuses every write outside a disposable rehearsal database; it cannot build an actor.
+
+Deviation from section 4: **no migration**. The activation id is already unique and replay-protected, and the actor id, proof kind and hash fit the existing text columns (`Reason` 500, `Note` 500). Dedicated columns (`ActorUserId`, `ManifestHash`, `ProofKind`) can be added later without changing this contract. Alternative B (offline signature) is not implemented.
+
+Tests: `F95AuthenticatedOperationsTests` (roles, switch, missing two-factor, wrong or missing proof, unknown body properties, a proof that cannot be reused, the whole publish → activate → repeated request → hash-mismatch cycle on a database the command line refuses, and the source guards).
