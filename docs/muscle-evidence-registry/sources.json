@@ -145,8 +145,8 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "FullText",
+  "textAccessNote": "Texto completo (manuscrito aceptado, repositorio White Rose; leido 2026-12-24). Suplementos no leidos.",
   "publicationState": "Publicado",
   "observedResult": "Volumen total isquios +18 % (LSET) frente a +11 % (NHT); cabeza larga del bíceps femoral +19 % frente a +5 %; patrones de hipertrofia distintos según la función del músculo en la cadera",
   "limitations": "Estudio directo con RM por músculo individual; solo varones jóvenes; ejercicios excéntricos específicos, no sentadilla ni prensa",
@@ -2012,6 +2012,28 @@
   "observedResult": "La actividad del braquiorradial y del flexor cubital del carpo dependió del agarre (el mixto fue el menor) y del sexo; la doble pronación y el agarre gancho elevan la activación",
   "limitations": "Resumen únicamente; es peso muerto convencional",
   "verifiedOn": "2026-12-17",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0001",
+  "authors": "Kinoshita M; Maeo S; Kobayashi Y; Eihara Y; Sato Y; Shiozaki K; Isaka T; Kanehisa H; Nakamura Y",
+  "year": 2023,
+  "title": "Triceps surae muscle hypertrophy is greater through standing than seated calf-raise training",
+  "journal": "Frontiers in Physiology",
+  "doi": "10.3389/fphys.2023.1272106",
+  "pmid": null,
+  "studyType": "Ensayo intraindividuo (una pierna de pie, otra sentada), sin grupo control",
+  "population": "14 adultos sanos no entrenados (7 mujeres, 7 varones)",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "FullText",
+  "textAccessNote": "Texto completo (PMC10753835), leido en la revision D-38",
+  "publicationState": "Publicado",
+  "observedResult": "Volumen del triceps sural: de pie 5,6 % frente a sentado 2,1 %; gemelo lateral 12,4 % frente a 1,7 %; gemelo medial 9,2 % frente a 0,6 %; soleo 2,1 % frente a 2,9 % (sin diferencia).",
+  "limitations": "Sin grupo control; muestra pequena y no entrenada; un solo ensayo; 12 semanas; solo maquina; el mecanismo (longitud muscular) es interpretacion de los autores.",
+  "verifiedOn": "2026-12-22",
   "language": "es",
   "identification": "Verified"
  }
