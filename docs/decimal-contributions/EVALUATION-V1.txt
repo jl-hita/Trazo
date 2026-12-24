@@ -50,22 +50,22 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
 3. THE ENGINE ON EACH WORLD (one four-week block per scenario; the plan is generated with the world's own coefficients)
    same-lists = sessions hold the same exercises in the same order as in A; same-plan = the same exercises and the same set counts;
    eff = mean over scenarios of the effective sets per week summed over all muscles, read with the world's coefficients; A-plan reread = the plan of A read with the world's coefficients (no re-planning).
-   world              plans  same-lists  same-plan  sets/wk   eff/wk  A-plan reread  V-O10
-   A current            134         134        134    64.97   105.52         105.52      0
-   B representation only   134         134        134    64.97   105.52         105.52      0
-   D F12.3 only         134         134        134    64.97   105.52         105.52      0
-   S0.1 secondaries     134          44         14    69.59    97.26          91.20      0
-   S0.2 secondaries     134          45         14    68.39    99.27          94.78      0
-   S0.3 secondaries     134          49         14    67.64   101.97          98.36      0
-   S0.4 secondaries     134          62         20    66.04   103.56         101.94      0
-   S0.6 secondaries     134          77         24    63.81   107.20         109.10      0
-   S0.7 secondaries     134          48         16    62.35   108.33         112.68     69
-   S0.8 secondaries     134          46         16    61.21   109.51         116.26     69
-   S0.9 secondaries     134          46         10    60.45   110.29         119.84     69
-   M mixture            134          62         20    66.04   103.56         101.94      0
-   P9 principals        134          34          2    69.51   103.00          96.76      0
-   Z set only           134         134        134    64.97   105.52         105.52      0
-   ZC set and list      134          22          2    63.42   109.93         113.84      0
+   world              plans  same-lists  same-plan  sets/wk   eff/wk  A-plan reread  role/size notes
+   A current            134         134        134    64.97   105.52         105.52                0
+   B representation only   134         134        134    64.97   105.52         105.52                0
+   D F12.3 only         134         134        134    64.97   105.52         105.52                0
+   S0.1 secondaries     134          44         14    69.59    97.26          91.20                0
+   S0.2 secondaries     134          45         14    68.39    99.27          94.78                0
+   S0.3 secondaries     134          49         14    67.64   101.97          98.36                0
+   S0.4 secondaries     134          62         20    66.04   103.56         101.94                0
+   S0.6 secondaries     134          77         24    63.81   107.20         109.10                0
+   S0.7 secondaries     134          48         16    62.35   108.33         112.68               69
+   S0.8 secondaries     134          46         16    61.21   109.51         116.26               69
+   S0.9 secondaries     134          46         10    60.45   110.29         119.84               69
+   M mixture            134          62         20    66.04   103.56         101.94                0
+   P9 principals        134          34          2    69.51   103.00          96.76                0
+   Z set only           134          22          2    63.42   109.93         113.84                0
+   ZC set and list      134          22          2    63.42   109.93         113.84                0
 
    representation only (B against A): same hash of the contribution set = true (1f18485ab8a3b807), every plan identical = true
 
@@ -85,9 +85,9 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
    Triceps             8.93      8.93      6.26     11.60      8.70
    UpperBack           9.83      9.83      9.72      9.94      8.87
 
-   participating relations (value above zero as the engine reads it): A=274  Z set only=274  ZC set and list=456
+   participating relations (value above zero as the engine reads it): A=274  Z set only=456  ZC set and list=456
    in A the set writes 274 relations with a value above zero and the engine reads 274: the difference (0) is the relations whose muscle the catalog lists do not count (candidate rule V-X would report them)
-   zero relations that Z writes as 0.1: 187; the engine reads 0 of them (a relation whose muscle is not in EffectiveSecondaryMuscles is ignored whatever the set says)
+   zero relations that Z writes as 0.1: 187; the engine reads 182 of them (a relation whose muscle is not in EffectiveSecondaryMuscles is ignored whatever the set says)
 
    consumers that COMPARE a coefficient with a constant (what each selects in each world; A is the reference):
    world              hinge ham>=1  hinge ham>=.5  superset pairs  mean counted muscles
@@ -104,22 +104,22 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
    S0.9 secondaries              3              6            1432                  1.80
    M mixture                     3              3            1532                  1.80
    P9 principals                 0              6            1432                  1.80
-   Z set only                    3              6            1432                  1.80
+   Z set only                    3              6            1432                  3.00
    ZC set and list               3              6            1432                  3.00
    (hinge ham>=1 is TrainingProgramGenerator's rule for a hinge that works the hamstrings fully; ham>=.5 is its glute-only filter; superset pairs use TrainingSupersetPairing.Rank, whose overlap test is >= 0.5 on both sides.)
 
 4. WHAT EACH TENTH MEANS TO THE CODE THAT COMPARES IT (a relation of value v on a muscle that is not the primary)
-   v     sets counted per 10  blocks a superset (>=.5)  full hinge hamstring (>=1)  principal band (>=.7)   V-O10 as non-primary
-   0.1                   1.0                        no                          no                     no               accepted
-   0.2                   2.0                        no                          no                     no               accepted
-   0.3                   3.0                        no                          no                     no               accepted
-   0.4                   4.0                        no                          no                     no               accepted
-   0.5                   5.0                       yes                          no                     no               accepted
-   0.6                   6.0                       yes                          no                     no               accepted
-   0.7                   7.0                       yes                          no                    yes                refused
-   0.8                   8.0                       yes                          no                    yes                refused
-   0.9                   9.0                       yes                          no                    yes                refused
-   1.0                  10.0                       yes                         yes                    yes                refused
+   v     sets counted per 10  blocks a superset (>=.5)  full hinge hamstring (>=1)  principal band (>=.7)   role note if not primary
+   0.1                   1.0                        no                          no                     no                   accepted
+   0.2                   2.0                        no                          no                     no                   accepted
+   0.3                   3.0                        no                          no                     no                   accepted
+   0.4                   4.0                        no                          no                     no                   accepted
+   0.5                   5.0                       yes                          no                     no                   accepted
+   0.6                   6.0                       yes                          no                     no                   accepted
+   0.7                   7.0                       yes                          no                    yes            noted, accepted
+   0.8                   8.0                       yes                          no                    yes            noted, accepted
+   0.9                   9.0                       yes                          no                    yes            noted, accepted
+   1.0                  10.0                       yes                         yes                    yes            noted, accepted
    quantity consumers (volume, delivery, ceilings, balance, alternatives, time fit, statistics, recovery, dose) multiply by v and are continuous in it; only the four columns above compare it.
 
 5. HISTORY: the same logged workouts read three ways (ProgressCalculator, the code the progress tab runs)
@@ -129,4 +129,4 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
    the prescription of a generated block stores the coefficients it was planned with (TrainingExercisePrescription.MuscleContributions), so a block already planned keeps them whatever is published later.
 
 Limits: a simulation of the selector and of the volume counting on synthetic scenarios, not a physiological outcome. Hypothetical values are placeholders. No catalog row, set or configuration is read or written.
-sha256=05dda822f92c2648b41246ab7ae4ee493f16dc64fa221f819bfcee8e714e417b
+sha256=c24884173461ff23a12f820db8652aca5d5344d0437787ead63b14a36a08f67e

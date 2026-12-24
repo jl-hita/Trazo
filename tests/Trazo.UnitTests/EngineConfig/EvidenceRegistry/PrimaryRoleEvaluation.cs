@@ -153,14 +153,14 @@ internal static class PrimaryRoleEvaluation
         L();
 
         // 6. Isolated decimal scenarios.
-        L("6. DECIMAL SCENARIOS (isolated fixtures; set 1 is not touched). Role from the list, coefficient kept as the quantity, V-O10 shown");
+        L("6. DECIMAL SCENARIOS (isolated fixtures; set 1 is not touched). Role from the list, coefficient kept as the quantity, validator and role/size observation shown");
         foreach (var (name, cls, value, listed) in Scenarios)
         {
             var set = new ContributionSetContent(new Dictionary<string, IReadOnlyDictionary<string, decimal>> { ["x"] = new Dictionary<string, decimal> { ["Chest"] = value } });
             var entry = new Dictionary<string, CatalogEntry> { ["x"] = new("Push", true, 0, listed ? ["Chest"] : ["Triceps"]) };
             var isPrimary = PrimaryMuscleRole.OfCatalog(set, entry)["x"].Contains("Chest");
-            var issues = PrimaryMuscleRole.Consistency(set, entry);
-            L($"   {name}: class={cls} listed-primary={listed} coefficient={N(value)} role-primary={isPrimary} quantity-read={N(set.Exercises["x"]["Chest"])} validator={(issues.Count == 0 ? "ok" : "V-O10 " + issues[0].Split(':')[0])}");
+            var issues = PrimaryMuscleRole.Consistency(set, entry); var notes = PrimaryMuscleRole.Observations(set, entry);
+            L($"   {name}: class={cls} listed-primary={listed} coefficient={N(value)} role-primary={isPrimary} quantity-read={N(set.Exercises["x"]["Chest"])} validator={(issues.Count == 0 ? "ok" : "V-O10 " + issues[0].Split(':')[0])} observation={(notes.Count == 0 ? "none" : notes[0].Split(':')[0])}");
         }
         L("   H (Unknown without an inferred coefficient): no relation is created, no value is assigned and the role is not primary; the engine reads an absent relation as not taking part, which is the pre-existing behaviour for relations the catalog lacks.");
         L();
@@ -211,7 +211,7 @@ public sealed class PrimaryRoleEvaluationTests
     }
 
     [Fact]
-    public void NoDecimalScenarioPromotesARoleAndTheValidatorSeesTheContradictions()
+    public void NoDecimalScenarioPromotesARoleAndTheSizeRoleDivergenceIsOnlyNoted()
     {
         var text = PrimaryRoleEvaluation.Report(EvidenceRegistryData.Load());
         foreach (var l in text.Split('\n').Where(l => l.StartsWith("   A ") || l.StartsWith("   B ") || l.StartsWith("   C ")))
@@ -219,7 +219,8 @@ public sealed class PrimaryRoleEvaluationTests
         foreach (var l in text.Split('\n').Where(l => l.StartsWith("   D ") || l.StartsWith("   E ") || l.StartsWith("   F ")))
         {
             Assert.Contains("role-primary=False", l);
-            Assert.Contains("V-O10", l);   // a non-primary at 0.7 or more is reported, never absorbed
+            Assert.Contains("validator=ok", l);            // a non-primary at 0.7 or more is a legitimate decimal relation (delivery 2), no longer an error
+            Assert.Contains("observation=x/Chest", l);     // ...but it is noted, never absorbed into the role
         }
         Assert.Contains("   G not-involved 0.0: class=NotInvolved listed-primary=False coefficient=0.0 role-primary=False", text);
     }

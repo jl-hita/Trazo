@@ -4,6 +4,7 @@
 |---|---|
 | [PROPOSAL.md](PROPOSAL.md) | Technical proposal: diagnosis, map of restrictions and consumers, representation, changes by project, history, evaluation, tests, risks, delivery sequence, acceptance criteria, decisions |
 | [FUNCTIONAL.md](FUNCTIONAL.md) | The same in plain language |
+| [DELIVERY-2.md](DELIVERY-2.md) | Delivery 2 (implemented): V-X, relation states, role apart from size, one validation definition; evaluation `delivery-2/` |
 | [DELIVERY-1.md](DELIVERY-1.md) | Delivery 1 (implemented): named contribution predicates, decisions D-1, D-2, D-3, evaluation `delivery-1/` |
 | [EVALUATION-V1.txt](EVALUATION-V1.txt) | Reproducible evaluation produced by `DecimalContributionStudyTests` (hypothetical values, isolated, deterministic; the last line is its own SHA-256) |
 

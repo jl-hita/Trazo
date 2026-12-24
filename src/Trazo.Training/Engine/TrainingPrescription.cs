@@ -238,14 +238,34 @@ public static class TrainingStimulus
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated = null)
     {
         var result = new Dictionary<TrainingMuscleGroup, decimal>();
+        var listed = new HashSet<TrainingMuscleGroup>();
         void Add(TrainingMuscleGroup muscle, decimal fallback)
         {
+            listed.Add(muscle);
             var value = stated is not null && stated.TryGetValue(muscle, out var own) ? own : fallback;
             if (MuscleContribution.HasAny(value)) result.TryAdd(muscle, Math.Min(Direct, value));
         }
         foreach (var muscle in primary) Add(muscle, Direct);
         foreach (var muscle in effectiveSecondary ?? []) Add(muscle, Indirect);
+        // V-X: a relation the set states for a muscle the lists do not name still counts. The lists give defaults and the role; the set, when it has a row, has the last word.
+        if (stated is not null)
+            foreach (var (muscle, value) in stated)
+                if (!listed.Contains(muscle) && MuscleContribution.HasAny(value)) result.TryAdd(muscle, Math.Min(Direct, value));
         return result;
+    }
+
+    /// <summary>
+    /// One muscle of one exercise, read in the questions that must not be mixed up: whether the set has a row (<see cref="RelationState"/>), how big the contribution is, and the role
+    /// the catalog lists give it. A muscle with no row and no list has State NotStated and counts nothing.
+    /// </summary>
+    public static ContributionReading Read(
+        IEnumerable<TrainingMuscleGroup> primary, IEnumerable<TrainingMuscleGroup>? effectiveSecondary,
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated, TrainingMuscleGroup muscle)
+    {
+        var state = stated is not null && stated.TryGetValue(muscle, out var own)
+            ? (MuscleContribution.HasAny(own) ? RelationState.StatedPositive : RelationState.StatedZero) : RelationState.NotStated;
+        var value = Of(primary, effectiveSecondary, stated).GetValueOrDefault(muscle);
+        return new ContributionReading(state, value, MuscleContribution.BandOf(value), primary.Contains(muscle), (effectiveSecondary ?? []).Contains(muscle));
     }
 
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Contributions(this TrainingExercisePrescription exercise) =>

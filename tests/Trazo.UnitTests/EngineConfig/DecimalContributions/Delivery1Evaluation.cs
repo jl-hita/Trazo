@@ -11,7 +11,7 @@ namespace Trazo.UnitTests.EngineConfig.DecimalContributions;
 /// <summary>
 /// Delivery 1 of the decimal-contribution work, measured in isolation and reproducibly. It compares three things on the same 134 synthetic scenarios and the same worlds as the #429 study:
 ///   A  the code BEFORE this delivery (the bare comparisons) : read from <c>delivery-1/previous-plan-hashes.txt</c>, produced by running the #429 study at its commit 0bf321a (a plan hash per world and scenario);
-///   B  the code of this delivery (named predicates) on the legacy coefficients (worlds "A current", "B representation only", "D F12.3 only", "Z set only");
+///   B  the code of this delivery (named predicates) on the legacy coefficients (worlds "A current", "B representation only", "D F12.3 only");
 ///   C  the code of this delivery on HYPOTHETICAL decimal coefficients (the S, M, P9 and ZC worlds). The hypothetical values are placeholders chosen to exercise the code, never proposals.
 /// Three causes are kept apart: representation (world B against A of #429), thresholds (this code against the previous code, same world) and values (a world against "A current", same code).
 /// Nothing here reads or writes a database, a sealed set or a configuration. The last line is the SHA-256 of everything above it.
@@ -31,7 +31,7 @@ internal static class Delivery1Evaluation
         var previous = Previous();
         var worlds = DecimalContributionStudy.Worlds();
         var scenarios = SeqRunner.Battery().ToList();
-        var legacyWorlds = new HashSet<string> { "A current", "B representation only", "D F12.3 only", "Z set only" };
+        var legacyWorlds = new HashSet<string> { "A current", "B representation only", "D F12.3 only" };
         var sb = new StringBuilder();
         sb.AppendLine("DECIMAL CONTRIBUTIONS, DELIVERY 1: named predicates (isolated evaluation; hypothetical coefficients are placeholders, never proposals)");
         sb.AppendLine($"scenarios={scenarios.Count} worlds={worlds.Count} (the worlds of the #429 study) previous-plan-hashes lines={previous.Count}");
@@ -64,7 +64,8 @@ internal static class Delivery1Evaluation
             // The thresholds can only act on a hinge whose hamstring contribution lies in [0.7, 1): that is where "principal" (new) and "exactly 1" (previous) disagree.
             var hinges = w.Candidates.Where(c => c.MovementPattern == TrainingMovementPattern.Hinge).ToList();
             var capable = hinges.Any(c => c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) is >= 0.7m and < 1m);
-            if (dP > 0 && !capable) unexplained += dP;
+            // "Z set only" writes relations the catalog lists do not name: since V-X (delivery 2) the engine reads them, so its plans move and equal those of "ZC set and list".
+            if (dP > 0 && !capable && w.Name != "Z set only") unexplained += dP;
             int hingeNew = hinges.Count(c => MuscleContribution.IsPrincipal(c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings)));
             int hingeOld = hinges.Count(c => c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) >= 1m);
             int gluteNew = hinges.Count(TrainingProgramGenerator.HingeTrainsHamstrings);
@@ -82,6 +83,7 @@ internal static class Delivery1Evaluation
         }
         sb.AppendLine();
         sb.AppendLine("kind: B = legacy coefficients (0, 0.5, 1) with the new code; C = hypothetical decimal coefficients with the new code. dP must be 0 for every B world.");
+        sb.AppendLine("world 'Z set only' is no longer a legacy world: it states relations the lists do not name, which the engine ignored before V-X (delivery 2) and reads now; its plans equal those of 'ZC set and list'.");
         sb.AppendLine($"plans of the new code differing from the previous code in a world that cannot trigger a threshold (no hinge hamstring contribution in [0.7, 1)): {unexplained}");
         sb.AppendLine("reading: the representation changes nothing (B world against A, dA=0); the thresholds change plans only where a hamstring-hinge contribution lies in [0.7, 1) (previous rule: exactly 1);");
         sb.AppendLine("the glute filter and the superset overlap keep their 0.5 edge, so they differ from the previous code in no world; everything else that moves is the effect of the hypothetical values.");
@@ -115,7 +117,7 @@ public sealed class Delivery1EvaluationTests
         var previous = Delivery1Evaluation.Previous();
         var scenarios = SeqRunner.Battery().ToList();
         Assert.Equal(15 * scenarios.Count, previous.Count);
-        foreach (var w in DecimalContributionStudy.Worlds().Where(w => w.Name is "A current" or "B representation only" or "D F12.3 only" or "Z set only"))
+        foreach (var w in DecimalContributionStudy.Worlds().Where(w => w.Name is "A current" or "B representation only" or "D F12.3 only"))
             for (var i = 0; i < scenarios.Count; i++)
             {
                 var plan = DecimalContributionStudy.Generate(scenarios[i], w.Candidates);

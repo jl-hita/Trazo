@@ -102,3 +102,8 @@ in these scenarios, so the effect shows in the hinge counts and in the unit test
 * A set cannot add a relation the catalog lists do not count (rule V-X of the proposal is not built here); delivery 3.
 * Rule 0 of the selection (`strengthBreadthBonusMax`) is documented, unchanged.
 * The effect of the principal edge on a real plan has not been observed because the floor does not trigger in the 134 scenarios.
+
+## 9. Addendum (delivery 2)
+
+Delivery 2 ([DELIVERY-2.md](DELIVERY-2.md)) changed two things stated above: the world "Z set only" is no longer a legacy world (it states relations the catalog lists do not name, which the engine reads since V-X), and V-O10 no longer compares a coefficient with the principal minimum
+(`PrimaryMuscleRole.Observations` carries those notes). `delivery-1/EVALUATION-DELIVERY-1.txt` was regenerated accordingly; the 0 plans that differ in the three legacy-coefficient worlds are unchanged. The earlier #429 report is kept as `EVALUATION-V1.before-delivery-2.txt`.

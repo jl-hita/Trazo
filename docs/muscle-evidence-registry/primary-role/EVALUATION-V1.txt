@@ -210,15 +210,15 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    relations the registry classes RelevantSynergist that the catalog declares primary=10 (also primary under the reading before F12.6=10; foundation solid or reasonable=0): catalog-versus-registry contradictions listed in section 3, not created by the role semantics and not repaired here
    inference of a catalog relation whose exercise is not in the catalog: []
 
-6. DECIMAL SCENARIOS (isolated fixtures; set 1 is not touched). Role from the list, coefficient kept as the quantity, V-O10 shown
-   A principal 0.7: class=Principal listed-primary=True coefficient=0.7 role-primary=True quantity-read=0.7 validator=ok
-   B principal 0.8: class=Principal listed-primary=True coefficient=0.8 role-primary=True quantity-read=0.8 validator=ok
-   C principal 0.9: class=Principal listed-primary=True coefficient=0.9 role-primary=True quantity-read=0.9 validator=ok
-   D synergist 0.7: class=RelevantSynergist listed-primary=False coefficient=0.7 role-primary=False quantity-read=0.7 validator=V-O10 x/Chest
-   E synergist 0.9: class=RelevantSynergist listed-primary=False coefficient=0.9 role-primary=False quantity-read=0.9 validator=V-O10 x/Chest
-   F marginal 0.7: class=Marginal listed-primary=False coefficient=0.7 role-primary=False quantity-read=0.7 validator=V-O10 x/Chest
-   G not-involved 0.0: class=NotInvolved listed-primary=False coefficient=0.0 role-primary=False quantity-read=0.0 validator=ok
+6. DECIMAL SCENARIOS (isolated fixtures; set 1 is not touched). Role from the list, coefficient kept as the quantity, validator and role/size observation shown
+   A principal 0.7: class=Principal listed-primary=True coefficient=0.7 role-primary=True quantity-read=0.7 validator=ok observation=none
+   B principal 0.8: class=Principal listed-primary=True coefficient=0.8 role-primary=True quantity-read=0.8 validator=ok observation=none
+   C principal 0.9: class=Principal listed-primary=True coefficient=0.9 role-primary=True quantity-read=0.9 validator=ok observation=none
+   D synergist 0.7: class=RelevantSynergist listed-primary=False coefficient=0.7 role-primary=False quantity-read=0.7 validator=ok observation=x/Chest
+   E synergist 0.9: class=RelevantSynergist listed-primary=False coefficient=0.9 role-primary=False quantity-read=0.9 validator=ok observation=x/Chest
+   F marginal 0.7: class=Marginal listed-primary=False coefficient=0.7 role-primary=False quantity-read=0.7 validator=ok observation=x/Chest
+   G not-involved 0.0: class=NotInvolved listed-primary=False coefficient=0.0 role-primary=False quantity-read=0.0 validator=ok observation=none
    H (Unknown without an inferred coefficient): no relation is created, no value is assigned and the role is not primary; the engine reads an absent relation as not taking part, which is the pre-existing behaviour for relations the catalog lacks.
 
 Limits: a catalog and registry evaluation, not a physiological result. Quantity consumers (volume, delivery, the half-set relevance threshold) read the coefficient by design and are not changed.
-sha256=d7d21c73eec3542bc41ada8d406f23487f2e44fbae5f0d4021889e7f2abd72cb
+sha256=39f59db388aaf0e9db0a0337072cf190af1cc11d4a9e72513c88f0e6fafa7bbb
