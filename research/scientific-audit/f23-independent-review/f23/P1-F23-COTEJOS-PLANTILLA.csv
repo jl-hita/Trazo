@@ -1,0 +1,419 @@
+﻿refId;estudio;bloque;item;pregunta;valor(Cumple/Parcial/No cumple/No consta/No aplica);evidenciaEnElTexto(seccion o tabla);nivelDeLectura(TC/parcial/resumen/metadatos);nota
+REF-0041;Crawford 2025;Diseño y muestra;1.1;Tipo de estudio;Cumple;Métodos;TC;Ensayo aleatorizado, simple ciego, registrado NCT05455346
+REF-0041;Crawford 2025;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Métodos;TC;"32 adultos de 18–25 años (15 M, 17 H); potencia para la longitud de fascículo (11 por grupo), no para área por músculo"
+REF-0041;Crawford 2025;Diseño y muestra;1.3;Nivel de entrenamiento;Parcial;Métodos;TC;"≥6 meses de entrenamiento de fuerza; no entrenados de élite"
+REF-0041;Crawford 2025;Diseño y muestra;1.4;Grupos y grupo de control;No cumple;Diseño;TC;RDL frente a nórdico: sin grupo sin entrenamiento
+REF-0041;Crawford 2025;Diseño y muestra;1.5;Duración;Parcial;Métodos;TC;6 semanas + 2 de desentrenamiento: corta para hipertrofia
+REF-0041;Crawford 2025;Diseño y muestra;1.6;Abandonos y análisis;Parcial;Métodos;TC;"Análisis por intención de tratar; 29 evaluados tras la intervención"
+REF-0041;Crawford 2025;Intervención;2.1;Ejercicio y variante realmente estudiados;Parcial;Métodos;TC;Rumano con sesgo excéntrico, no el rumano estándar
+REF-0041;Crawford 2025;Intervención;2.2;Técnica recorrido y condiciones de ejecución;Parcial;Métodos;TC;Descripción previa publicada (protocolo REF no registrado)
+REF-0041;Crawford 2025;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;Parcial;Métodos;TC;"Repeticiones igualadas; RPE 8–9; 2 sesiones/semana; cargas distintas"
+REF-0041;Crawford 2025;Intervención;2.4;Supervisión y adherencia;Cumple;Métodos;TC;"Supervisión; cumplimiento 94–95 %"
+REF-0041;Crawford 2025;Intervención;2.5;Comparabilidad entre grupos;Parcial;Métodos;TC;"Repeticiones y RPE igualados; no tiempo bajo tensión ni cargas"
+REF-0041;Crawford 2025;Intervención;2.6;Otro entrenamiento concurrente;Cumple;Métodos;TC;Mismo programa de cuerpo entero sin otros ejercicios de miembro inferior
+REF-0041;Crawford 2025;Medición;3.1;Método de medición;Parcial;Métodos;TC;"Ecografía de campo extendido; no RM"
+REF-0041;Crawford 2025;Medición;3.2;Músculo y región evaluados y agrupaciones;Parcial;Métodos;TC;"BFlh, ST y SM en tres regiones; resultados de área analizados con efecto global de tiempo"
+REF-0041;Crawford 2025;Medición;3.3;Fiabilidad y error típico frente al cambio;Cumple;Métodos;TC;ICC 0,93–0,98 y CV 2–9 % en cohorte independiente
+REF-0041;Crawford 2025;Medición;3.4;Cambio real frente a limitación del método;Parcial;Resultados;TC;El aumento de área (~10 %) supera el CV, pero no se separa por músculo
+REF-0041;Crawford 2025;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;Parcial;Resultados;TC;"Mide los tres músculos; la conclusión por músculo no se sustenta (interacciones muscle × group P > 0,07)"
+REF-0041;Crawford 2025;Medición;3.6;Cegamiento del evaluador;No consta;—;TC;Cegamiento del evaluador no confirmado en lo leído
+REF-0041;Crawford 2025;Medición;3.7;EMG: normalización electrodos carga;No aplica;—;TC;
+REF-0041;Crawford 2025;Medición;3.8;Modelos: supuestos y validación;No aplica;—;TC;
+REF-0041;Crawford 2025;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;Parcial;Métodos;TC;"Modelos lineales mixtos; ITT; ajuste por multiplicidad no consta"
+REF-0041;Crawford 2025;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;Parcial;Resultados;TC;"IC de diferencias de medias sí; tamaños del efecto no"
+REF-0041;Crawford 2025;Análisis e interpretación;4.3;Relevancia práctica;Parcial;Discusión;TC;—
+REF-0041;Crawford 2025;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;Cumple;Discusión;TC;"RDL no totalmente excéntrico; otros"
+REF-0041;Crawford 2025;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;Parcial;Diseño;TC;"Sin control; cambios de tiempo no atribuibles"
+REF-0041;Crawford 2025;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;TC;Financiación no leída
+REF-0041;Crawford 2025;Análisis e interpretación;4.7;Correcciones retractaciones avisos;Cumple;PubMed/Crossref;TC;Sin correcciones ni retractaciones
+REF-0041;Crawford 2025;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;Parcial;Resultados;TC;"«Sin diferencias entre grupos» (P > 0,59 interacciones) se presenta como similitud; no hay análisis de equivalencia: categoría compatible con ausencia de diferencia detectable"
+REF-0041;Crawford 2025;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Parcial;—;TC;RDL excéntrico frente al rumano del catálogo
+REF-0041;Crawford 2025;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;Parcial;—;TC;Jóvenes activos mixtos
+REF-0041;Crawford 2025;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;Parcial;—;TC;"Barra; recorrido con sesgo excéntrico"
+REF-0041;Crawford 2025;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;Parcial;—;TC;"No se traslada a mancuernas ni a buenos días; área solo de isquios en conjunto"
+REF-0041;Crawford 2025;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Cumple;—;TC;"Hipertrofia (área) y arquitectura; no activación ni participación"
+REF-0041;Crawford 2025;Aplicabilidad a TRAZO;5.6;Región o músculo entero;Parcial;—;TC;"Región (3 niveles) y músculos; conclusión por músculo no sustentada"
+REF-0041;Crawford 2025;Resultado;R1;Fortalezas;;;TC;"Preregistro; diseño aleatorizado; fiabilidad medida; análisis regional; compara con el nórdico probado"
+REF-0041;Crawford 2025;Resultado;R2;Debilidades;;;TC;"Sin control sin entrenamiento; potencia para arquitectura; ejercicio modificado; ACSA no separada por músculo"
+REF-0041;Crawford 2025;Resultado;R3;Aplicabilidad;;;TC;"Indirecta para el rumano estándar; directa para el rumano excéntrico sobre isquios en conjunto"
+REF-0041;Crawford 2025;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;TC;"Aumento del área de sección de los isquios (efecto del tiempo agregado de ambos grupos, +0,78 cm², IC 0,45–1,11; sin control; no atribuible al rumano por separado ni a cada músculo); diferencias entre ejercicios no demostradas ni descartadas; DL (limitada), confianza Baja a Media"
+REF-0048;Coratella 2022;Diseño y muestra;1.1;Tipo de estudio;Cumple;Métodos;TC;Cruzado con medidas repetidas
+REF-0048;Coratella 2022;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Métodos;TC;n = 10 culturistas competitivos (≥ 5 años)
+REF-0048;Coratella 2022;Diseño y muestra;1.3;Nivel de entrenamiento;Cumple;Métodos;TC;Entrenados
+REF-0048;Coratella 2022;Diseño y muestra;1.4;Grupos y grupo de control;No aplica;—;TC;Cruzado
+REF-0048;Coratella 2022;Diseño y muestra;1.5;Duración;No aplica;—;TC;Agudo
+REF-0048;Coratella 2022;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;TC;
+REF-0048;Coratella 2022;Intervención;2.1;Ejercicio y variante realmente estudiados;Cumple;Métodos;TC;Rumano, rumano sobre escalón y peso muerto con piernas rígidas bien definidos
+REF-0048;Coratella 2022;Intervención;2.2;Técnica recorrido y condiciones de ejecución;Parcial;Métodos;TC;"Rodilla «ligeramente flexionada» en rumano y extendida en rígido; sin ángulo medido"
+REF-0048;Coratella 2022;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;Cumple;Métodos;TC;80 % de 1RM de cada ejercicio
+REF-0048;Coratella 2022;Intervención;2.4;Supervisión y adherencia;Parcial;Métodos;TC;Laboratorio
+REF-0048;Coratella 2022;Intervención;2.5;Comparabilidad entre grupos;Cumple;Diseño;TC;Mismos sujetos
+REF-0048;Coratella 2022;Intervención;2.6;Otro entrenamiento concurrente;No aplica;—;TC;
+REF-0048;Coratella 2022;Medición;3.1;Método de medición;Cumple;Métodos;TC;EMG de superficie según SENIAM
+REF-0048;Coratella 2022;Medición;3.2;Músculo y región evaluados y agrupaciones;Cumple;Métodos;TC;Glúteo mayor, glúteo medio, bíceps femoral, semitendinoso, longissimus, iliocostal
+REF-0048;Coratella 2022;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;TC;Fiabilidad intra-sujeto no leída
+REF-0048;Coratella 2022;Medición;3.4;Cambio real frente a limitación del método;No aplica;—;TC;
+REF-0048;Coratella 2022;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;Cumple;—;TC;Mide activación, no hipertrofia
+REF-0048;Coratella 2022;Medición;3.6;Cegamiento del evaluador;No consta;—;TC;
+REF-0048;Coratella 2022;Medición;3.7;EMG: normalización electrodos carga;Parcial;Métodos;TC;"MVIC; posición única por músculo"
+REF-0048;Coratella 2022;Medición;3.8;Modelos: supuestos y validación;No aplica;—;TC;
+REF-0048;Coratella 2022;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;Parcial;Métodos;TC;"ANOVA unifactorial con Bonferroni; n pequeño; ηp² publicadas inconsistentes con las F (p. ej. 0,992 con F2,9 = 14,09 daría ≈0,76)"
+REF-0048;Coratella 2022;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;Cumple;Resultados;TC;ES con IC
+REF-0048;Coratella 2022;Análisis e interpretación;4.3;Relevancia práctica;Parcial;Discusión;TC;Diferencias de excitación sin umbral relevante
+REF-0048;Coratella 2022;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;Cumple;Discusión;TC;Población, músculos y variantes limitados
+REF-0048;Coratella 2022;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;Parcial;—;TC;Orden de ejercicios no leído
+REF-0048;Coratella 2022;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;TC;
+REF-0048;Coratella 2022;Análisis e interpretación;4.7;Correcciones retractaciones avisos;Cumple;PubMed/Crossref;TC;Ninguna
+REF-0048;Coratella 2022;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;Parcial;Resultados;TC;"Bíceps femoral, glúteo medio e iliocostal «sin diferencias» (n = 10): compatible con ausencia de diferencia detectable; no equivalencia"
+REF-0048;Coratella 2022;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Cumple;—;TC;Rumano con barra, rígido y escalón
+REF-0048;Coratella 2022;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;Parcial;—;TC;Culturistas
+REF-0048;Coratella 2022;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;Parcial;—;TC;"Barra; rodilla ligera"
+REF-0048;Coratella 2022;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;Parcial;—;TC;"Activación no es hipertrofia (E4); no cuádriceps"
+REF-0048;Coratella 2022;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Cumple;—;TC;Activación
+REF-0048;Coratella 2022;Aplicabilidad a TRAZO;5.6;Región o músculo entero;Cumple;—;TC;Músculos individuales
+REF-0048;Coratella 2022;Resultado;R1;Fortalezas;;;TC;"Entrenados; cruzado; ES con IC; fases ascendente y descendente"
+REF-0048;Coratella 2022;Resultado;R2;Debilidades;;;TC;"n = 10; ηp² inconsistentes; normalización única; sin cuádriceps"
+REF-0048;Coratella 2022;Resultado;R3;Aplicabilidad;;;TC;"Directa para la activación del rumano y el rígido; el escalón no está en el catálogo"
+REF-0048;Coratella 2022;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;TC;"Activación de glúteo mayor, semitendinoso y longissimus mayor en escalón; semitendinoso mayor en rumano que en rígido; glúteo mayor mayor en rígido; DL (EMG), confianza Media"
+REF-0064;Schellenberg 2017;Diseño y muestra;1.1;Tipo de estudio;Cumple;Métodos;parcial;Simulación con datos de dos estudios previos
+REF-0064;Schellenberg 2017;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Métodos;parcial;13 + 11 estudiantes de deporte con entrenamiento de fuerza
+REF-0064;Schellenberg 2017;Diseño y muestra;1.3;Nivel de entrenamiento;Parcial;Métodos;parcial;Entrenados recreativos
+REF-0064;Schellenberg 2017;Diseño y muestra;1.4;Grupos y grupo de control;No aplica;—;parcial;
+REF-0064;Schellenberg 2017;Diseño y muestra;1.5;Duración;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Intervención;2.1;Ejercicio y variante realmente estudiados;Cumple;Métodos;parcial;Buenos días con barra al 25 % del peso corporal
+REF-0064;Schellenberg 2017;Intervención;2.2;Técnica recorrido y condiciones de ejecución;Parcial;Métodos;parcial;Cargas relativas al peso corporal, no a 1RM
+REF-0064;Schellenberg 2017;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;Parcial;Métodos;parcial;Una carga para buenos días
+REF-0064;Schellenberg 2017;Intervención;2.4;Supervisión y adherencia;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Intervención;2.5;Comparabilidad entre grupos;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Intervención;2.6;Otro entrenamiento concurrente;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Medición;3.1;Método de medición;Parcial;Métodos;parcial;"Modelo individualizado; optimización estática"
+REF-0064;Schellenberg 2017;Medición;3.2;Músculo y región evaluados y agrupaciones;Cumple;Métodos;parcial;Cuádriceps (4), isquios (4) y glúteo mayor (3 porciones)
+REF-0064;Schellenberg 2017;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Medición;3.4;Cambio real frente a limitación del método;No aplica;—;parcial;
+REF-0064;Schellenberg 2017;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;Parcial;—;parcial;Fuerza modelada, no activación ni hipertrofia
+REF-0064;Schellenberg 2017;Medición;3.6;Cegamiento del evaluador;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Medición;3.7;EMG: normalización electrodos carga;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Medición;3.8;Modelos: supuestos y validación;Parcial;Limitaciones;parcial;"Los autores reconocen supuestos y fuerzas probablemente sobreestimadas (tensión del vasto lateral ≈61 kPa); sin validación con EMG en el estudio"
+REF-0064;Schellenberg 2017;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;Parcial;Métodos;parcial;"Contrastes entre ejercicios (p < 0,05); sin IC"
+REF-0064;Schellenberg 2017;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Análisis e interpretación;4.3;Relevancia práctica;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;Cumple;Limitaciones;parcial;"Dos grupos distintos; supuestos del modelo"
+REF-0064;Schellenberg 2017;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;No aplica;—;parcial;
+REF-0064;Schellenberg 2017;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Cumple;—;parcial;Buenos días con barra
+REF-0064;Schellenberg 2017;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;Parcial;—;parcial;Estudiantes de deporte
+REF-0064;Schellenberg 2017;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;parcial;
+REF-0064;Schellenberg 2017;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;Parcial;—;parcial;"Modelo; no hipertrofia ni activación"
+REF-0064;Schellenberg 2017;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Parcial;—;parcial;Fuerza modelada
+REF-0064;Schellenberg 2017;Aplicabilidad a TRAZO;5.6;Región o músculo entero;Cumple;—;parcial;Músculos y porciones
+REF-0064;Schellenberg 2017;Resultado;R1;Fortalezas;;;parcial;"Modelo individualizado; cubre buenos días, peso muerto y sentadilla dividida"
+REF-0064;Schellenberg 2017;Resultado;R2;Debilidades;;;parcial;"Sin validación; cargas relativas al peso; dos muestras"
+REF-0064;Schellenberg 2017;Resultado;R3;Aplicabilidad;;;parcial;Directa para buenos días como modelo
+REF-0064;Schellenberg 2017;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;parcial;"Isquios isométricos y cuádriceps casi sin fuerza en buenos días; glúteo mayor con menor fuerza que en peso muerto (modelo); DL (modelo), confianza Baja; contradicho por otro modelo (REF-0026)"
+REF-0057;Vigotsky 2015;Diseño y muestra;1.1;Tipo de estudio;Cumple;Métodos;parcial;Medidas repetidas con orden aleatorio
+REF-0057;Vigotsky 2015;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Métodos;parcial;"15 varones; 8,6 ± 5,5 años de entrenamiento"
+REF-0057;Vigotsky 2015;Diseño y muestra;1.3;Nivel de entrenamiento;Cumple;Métodos;parcial;Entrenados
+REF-0057;Vigotsky 2015;Diseño y muestra;1.4;Grupos y grupo de control;No aplica;—;parcial;
+REF-0057;Vigotsky 2015;Diseño y muestra;1.5;Duración;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Intervención;2.1;Ejercicio y variante realmente estudiados;Cumple;Métodos;parcial;Buenos días con barra alta
+REF-0057;Vigotsky 2015;Intervención;2.2;Técnica recorrido y condiciones de ejecución;Parcial;Métodos;parcial;"Una repetición por carga; la flexión de rodilla aumentó con la carga"
+REF-0057;Vigotsky 2015;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;Parcial;Métodos;parcial;50, 60, 70, 80 y 90 % de 1RM estimado (1 repetición)
+REF-0057;Vigotsky 2015;Intervención;2.4;Supervisión y adherencia;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Intervención;2.5;Comparabilidad entre grupos;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Intervención;2.6;Otro entrenamiento concurrente;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Medición;3.1;Método de medición;Cumple;Métodos;parcial;EMG integrado y cinemática 3D
+REF-0057;Vigotsky 2015;Medición;3.2;Músculo y región evaluados y agrupaciones;Cumple;Métodos;parcial;"Isquios medial y lateral; erectores lumbar y torácico"
+REF-0057;Vigotsky 2015;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Medición;3.4;Cambio real frente a limitación del método;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;Cumple;—;parcial;Activación, no hipertrofia
+REF-0057;Vigotsky 2015;Medición;3.6;Cegamiento del evaluador;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Medición;3.7;EMG: normalización electrodos carga;Parcial;Métodos;parcial;MVIC de erector en «superman», posiblemente no máximo para todos
+REF-0057;Vigotsky 2015;Medición;3.8;Modelos: supuestos y validación;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;Parcial;Resultados;parcial;"ANOVA de medidas repetidas; ηp² con IC"
+REF-0057;Vigotsky 2015;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;Cumple;Resultados;parcial;"ηp² con IC; IC 95 % en figuras"
+REF-0057;Vigotsky 2015;Análisis e interpretación;4.3;Relevancia práctica;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;Cumple;Discusión;parcial;"Significación no implica relevancia clínica; MVIC y variabilidad individual"
+REF-0057;Vigotsky 2015;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;No aplica;—;parcial;
+REF-0057;Vigotsky 2015;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Cumple;—;parcial;Buenos días
+REF-0057;Vigotsky 2015;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;Parcial;—;parcial;Hombres entrenados
+REF-0057;Vigotsky 2015;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;parcial;
+REF-0057;Vigotsky 2015;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;Parcial;—;parcial;"No compara con otro ejercicio; activación no es hipertrofia"
+REF-0057;Vigotsky 2015;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Cumple;—;parcial;Activación y cinemática
+REF-0057;Vigotsky 2015;Aplicabilidad a TRAZO;5.6;Región o músculo entero;Cumple;—;parcial;Músculos individuales o regionales
+REF-0057;Vigotsky 2015;Resultado;R1;Fortalezas;;;parcial;"Cinemática y EMG conjuntos; efecto de la carga por ANOVA con ηp² e IC"
+REF-0057;Vigotsky 2015;Resultado;R2;Debilidades;;;parcial;"n = 15; una repetición por carga; MVIC del erector; solo hombres"
+REF-0057;Vigotsky 2015;Resultado;R3;Aplicabilidad;;;parcial;"Directa para buenos días; sin comparación con rumano"
+REF-0057;Vigotsky 2015;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;parcial;"Activación de isquios y erectores aumenta con la carga (meseta 80–90 %); los erectores lumbares muestran la mayor actividad media normalizada; DL (EMG), confianza Baja a Media"
+REF-0073;Schellenberg 2013;Diseño y muestra;1.1;Tipo de estudio;Cumple;Métodos;TC;Transversal intra-sujeto con captura 3D y plataformas
+REF-0073;Schellenberg 2013;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Métodos;TC;13 participantes
+REF-0073;Schellenberg 2013;Diseño y muestra;1.3;Nivel de entrenamiento;Parcial;Métodos;TC;Experiencia en entrenamiento de fuerza no descrita en lo leído
+REF-0073;Schellenberg 2013;Diseño y muestra;1.4;Grupos y grupo de control;No aplica;—;TC;
+REF-0073;Schellenberg 2013;Diseño y muestra;1.5;Duración;No consta;—;TC;
+REF-0073;Schellenberg 2013;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;TC;
+REF-0073;Schellenberg 2013;Intervención;2.1;Ejercicio y variante realmente estudiados;Cumple;Métodos;TC;Buenos días y peso muerto con carga definida
+REF-0073;Schellenberg 2013;Intervención;2.2;Técnica recorrido y condiciones de ejecución;Parcial;Métodos;TC;Carga relativa al peso corporal (25 % y 50 %), no a 1RM
+REF-0073;Schellenberg 2013;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;Parcial;Métodos;TC;Una sola carga en buenos días
+REF-0073;Schellenberg 2013;Intervención;2.4;Supervisión y adherencia;No consta;—;TC;
+REF-0073;Schellenberg 2013;Intervención;2.5;Comparabilidad entre grupos;No consta;—;TC;
+REF-0073;Schellenberg 2013;Intervención;2.6;Otro entrenamiento concurrente;No consta;—;TC;
+REF-0073;Schellenberg 2013;Medición;3.1;Método de medición;Parcial;Métodos;TC;Solución inversa cuasi-estática
+REF-0073;Schellenberg 2013;Medición;3.2;Músculo y región evaluados y agrupaciones;No cumple;Métodos;TC;Momentos articulares: no hay músculos individuales
+REF-0073;Schellenberg 2013;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;TC;
+REF-0073;Schellenberg 2013;Medición;3.4;Cambio real frente a limitación del método;No consta;—;TC;
+REF-0073;Schellenberg 2013;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;Cumple;—;TC;Mide momentos y ángulos, no activación ni hipertrofia
+REF-0073;Schellenberg 2013;Medición;3.6;Cegamiento del evaluador;No consta;—;TC;
+REF-0073;Schellenberg 2013;Medición;3.7;EMG: normalización electrodos carga;No consta;—;TC;
+REF-0073;Schellenberg 2013;Medición;3.8;Modelos: supuestos y validación;No consta;—;TC;
+REF-0073;Schellenberg 2013;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;Parcial;Métodos;TC;"ANOVA con Bonferroni; sin IC en las tablas"
+REF-0073;Schellenberg 2013;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;No consta;—;TC;
+REF-0073;Schellenberg 2013;Análisis e interpretación;4.3;Relevancia práctica;No consta;—;TC;
+REF-0073;Schellenberg 2013;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;Cumple;Discusión;TC;Limitaciones de cargas y modelo señaladas por los autores
+REF-0073;Schellenberg 2013;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;TC;
+REF-0073;Schellenberg 2013;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;TC;
+REF-0073;Schellenberg 2013;Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;TC;
+REF-0073;Schellenberg 2013;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;No aplica;—;TC;
+REF-0073;Schellenberg 2013;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Cumple;—;TC;Buenos días
+REF-0073;Schellenberg 2013;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;Parcial;—;TC;Muestra pequeña
+REF-0073;Schellenberg 2013;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;TC;
+REF-0073;Schellenberg 2013;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;Parcial;—;TC;Momento articular no es contribución muscular
+REF-0073;Schellenberg 2013;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Cumple;—;TC;Biomecánica
+REF-0073;Schellenberg 2013;Aplicabilidad a TRAZO;5.6;Región o músculo entero;No cumple;—;TC;No distingue músculos
+REF-0073;Schellenberg 2013;Resultado;R1;Fortalezas;;;TC;"Comparación directa buenos días–peso muerto con las mismas personas; cifras en tablas"
+REF-0073;Schellenberg 2013;Resultado;R2;Debilidades;;;TC;"n = 13; cargas relativas; solo un nivel de carga en buenos días; sin músculos"
+REF-0073;Schellenberg 2013;Resultado;R3;Aplicabilidad;;;TC;Directa para cinemática y momentos de buenos días con carga moderada
+REF-0073;Schellenberg 2013;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;TC;"Con 25 % del PC: rodilla casi fija (5,3°), cadera menos flexionada (75° frente a 103°), momento de cadera 1,63 N·m/PC y de rodilla extensor externo; no permite repartir el momento entre glúteo, isquios y aductor mayor"
+REF-0039;Morin 2025 (JSCR);Diseño y muestra;1.1;Tipo de estudio;Cumple;Resumen;resumen;Ensayo aleatorizado ciego con control
+REF-0039;Morin 2025 (JSCR);Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Resumen;resumen;36 no entrenados en 3 grupos
+REF-0039;Morin 2025 (JSCR);Diseño y muestra;1.3;Nivel de entrenamiento;Parcial;Resumen;resumen;No entrenados
+REF-0039;Morin 2025 (JSCR);Diseño y muestra;1.4;Grupos y grupo de control;Cumple;Resumen;resumen;Grupo control
+REF-0039;Morin 2025 (JSCR);Diseño y muestra;1.5;Duración;Cumple;Resumen;resumen;9 semanas, 3 sesiones/semana
+REF-0039;Morin 2025 (JSCR);Diseño y muestra;1.6;Abandonos y análisis;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Intervención;2.1;Ejercicio y variante realmente estudiados;Parcial;Resumen;resumen;"Peso muerto con piernas rígidas; no el rumano"
+REF-0039;Morin 2025 (JSCR);Intervención;2.2;Técnica recorrido y condiciones de ejecución;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Intervención;2.4;Supervisión y adherencia;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Intervención;2.5;Comparabilidad entre grupos;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Intervención;2.6;Otro entrenamiento concurrente;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Medición;3.1;Método de medición;Parcial;Resumen;resumen;Ecografía 3D de mano
+REF-0039;Morin 2025 (JSCR);Medición;3.2;Músculo y región evaluados y agrupaciones;Cumple;Resumen;resumen;Por cabeza (SM, ST, BF)
+REF-0039;Morin 2025 (JSCR);Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Medición;3.4;Cambio real frente a limitación del método;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Medición;3.5;¿Se midió el músculo que se quiere evaluar?;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Medición;3.6;Cegamiento del evaluador;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Medición;3.7;EMG: normalización electrodos carga;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Medición;3.8;Modelos: supuestos y validación;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Análisis e interpretación;4.2;Tamaño del efecto e intervalos;Parcial;Resumen;resumen;d = 0,87 e IC 0,3–20,4 % con p = 0,06: inconsistencia interna (IC sin cero y p > 0,05)
+REF-0039;Morin 2025 (JSCR);Análisis e interpretación;4.3;Relevancia práctica;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Análisis e interpretación;4.4;Limitaciones declaradas por los autores;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;Parcial;Resumen;resumen;«Sin diferencia en la transferencia» entre nórdico y rígido: no es equivalencia
+REF-0039;Morin 2025 (JSCR);Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Parcial;—;resumen;Rígido ≠ rumano
+REF-0039;Morin 2025 (JSCR);Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Aplicabilidad a TRAZO;5.4;Límites de extrapolación;No consta;—;resumen;
+REF-0039;Morin 2025 (JSCR);Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Cumple;—;resumen;Hipertrofia y transferencia de fuerza
+REF-0039;Morin 2025 (JSCR);Aplicabilidad a TRAZO;5.6;Región o músculo entero;Cumple;—;resumen;Músculo individual
+REF-0039;Morin 2025 (JSCR);Resultado;R1;Fortalezas;;;resumen;"Control y diseño ciego; medición por cabeza"
+REF-0039;Morin 2025 (JSCR);Resultado;R2;Debilidades;;;resumen;"DE grande; no entrenados; solo resumen"
+REF-0039;Morin 2025 (JSCR);Resultado;R3;Aplicabilidad;;;resumen;Indirecta para el rumano
+REF-0039;Morin 2025 (JSCR);Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;resumen;"SM +11,2 ± 12,7 % (media ± DE) con peso muerto con piernas rígidas, NO rumano: DL para el rígido, IR para el rumano; solo resumen: no se comprobó si el aumento superó al control; confianza Baja"
+REF-0042;Frouin 2024;Diseño y muestra;1.1;Tipo de estudio;Cumple;Resumen;resumen;Ensayo aleatorizado paralelo
+REF-0042;Frouin 2024;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Resumen;resumen;45 participantes
+REF-0042;Frouin 2024;Diseño y muestra;1.3;Nivel de entrenamiento;No consta;—;resumen;
+REF-0042;Frouin 2024;Diseño y muestra;1.4;Grupos y grupo de control;Cumple;Resumen;resumen;Control
+REF-0042;Frouin 2024;Diseño y muestra;1.5;Duración;Cumple;Resumen;resumen;9 semanas
+REF-0042;Frouin 2024;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;resumen;
+REF-0042;Frouin 2024;Intervención;2.1;Ejercicio y variante realmente estudiados;No cumple;Resumen;resumen;Programa de curl femoral más peso muerto rígido: no permite aislar el ejercicio
+REF-0042;Frouin 2024;Intervención;2.2;Técnica recorrido y condiciones de ejecución;No consta;—;resumen;
+REF-0042;Frouin 2024;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;No consta;—;resumen;
+REF-0042;Frouin 2024;Intervención;2.4;Supervisión y adherencia;No consta;—;resumen;
+REF-0042;Frouin 2024;Intervención;2.5;Comparabilidad entre grupos;No consta;—;resumen;
+REF-0042;Frouin 2024;Intervención;2.6;Otro entrenamiento concurrente;No consta;—;resumen;
+REF-0042;Frouin 2024;Medición;3.1;Método de medición;Parcial;Resumen;resumen;Ecografía 3D
+REF-0042;Frouin 2024;Medición;3.2;Músculo y región evaluados y agrupaciones;Cumple;Resumen;resumen;SM, ST, BFlh
+REF-0042;Frouin 2024;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;resumen;
+REF-0042;Frouin 2024;Medición;3.4;Cambio real frente a limitación del método;No consta;—;resumen;
+REF-0042;Frouin 2024;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;No consta;—;resumen;
+REF-0042;Frouin 2024;Medición;3.6;Cegamiento del evaluador;No consta;—;resumen;
+REF-0042;Frouin 2024;Medición;3.7;EMG: normalización electrodos carga;No consta;—;resumen;
+REF-0042;Frouin 2024;Medición;3.8;Modelos: supuestos y validación;No consta;—;resumen;
+REF-0042;Frouin 2024;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;No consta;—;resumen;
+REF-0042;Frouin 2024;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;No consta;—;resumen;
+REF-0042;Frouin 2024;Análisis e interpretación;4.3;Relevancia práctica;No consta;—;resumen;
+REF-0042;Frouin 2024;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;No consta;—;resumen;
+REF-0042;Frouin 2024;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;resumen;
+REF-0042;Frouin 2024;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;resumen;
+REF-0042;Frouin 2024;Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;resumen;
+REF-0042;Frouin 2024;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;Parcial;Resumen;resumen;«Sin diferencia frente a control» en SM (alta carga, p = 0,178): no es ausencia de efecto
+REF-0042;Frouin 2024;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;No cumple;—;resumen;Peso muerto rígido solo como parte del programa
+REF-0042;Frouin 2024;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;No consta;—;resumen;
+REF-0042;Frouin 2024;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;resumen;
+REF-0042;Frouin 2024;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;No consta;—;resumen;
+REF-0042;Frouin 2024;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Cumple;—;resumen;Hipertrofia
+REF-0042;Frouin 2024;Aplicabilidad a TRAZO;5.6;Región o músculo entero;No consta;—;resumen;
+REF-0042;Frouin 2024;Resultado;R1;Fortalezas;;;resumen;"Control; medición por cabeza"
+REF-0042;Frouin 2024;Resultado;R2;Debilidades;;;resumen;"Efecto no atribuible a un ejercicio; variabilidad individual muy grande"
+REF-0042;Frouin 2024;Resultado;R3;Aplicabilidad;;;resumen;No aplicable a una conclusión del rumano
+REF-0042;Frouin 2024;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;resumen;"Sin conclusión sobre el rumano; solo variabilidad entre cabezas; confianza Muy baja"
+REF-0065;Breed 2026;Diseño y muestra;1.1;Tipo de estudio;Cumple;Resumen;resumen;Transversal con modelado
+REF-0065;Breed 2026;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Resumen;resumen;20 participantes (10 H, 10 M)
+REF-0065;Breed 2026;Diseño y muestra;1.3;Nivel de entrenamiento;Parcial;Resumen;resumen;Activos
+REF-0065;Breed 2026;Diseño y muestra;1.4;Grupos y grupo de control;No aplica;—;resumen;
+REF-0065;Breed 2026;Diseño y muestra;1.5;Duración;No consta;—;resumen;
+REF-0065;Breed 2026;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;resumen;
+REF-0065;Breed 2026;Intervención;2.1;Ejercicio y variante realmente estudiados;Cumple;Resumen;resumen;Rumano bilateral
+REF-0065;Breed 2026;Intervención;2.2;Técnica recorrido y condiciones de ejecución;No consta;—;resumen;
+REF-0065;Breed 2026;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;No consta;—;resumen;
+REF-0065;Breed 2026;Intervención;2.4;Supervisión y adherencia;No consta;—;resumen;
+REF-0065;Breed 2026;Intervención;2.5;Comparabilidad entre grupos;No consta;—;resumen;
+REF-0065;Breed 2026;Intervención;2.6;Otro entrenamiento concurrente;No consta;—;resumen;
+REF-0065;Breed 2026;Medición;3.1;Método de medición;Parcial;Resumen;resumen;RM + EMG + movimiento 3D + modelo
+REF-0065;Breed 2026;Medición;3.2;Músculo y región evaluados y agrupaciones;Cumple;Resumen;resumen;BFlh, SM, ST
+REF-0065;Breed 2026;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;resumen;
+REF-0065;Breed 2026;Medición;3.4;Cambio real frente a limitación del método;No consta;—;resumen;
+REF-0065;Breed 2026;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;No consta;—;resumen;
+REF-0065;Breed 2026;Medición;3.6;Cegamiento del evaluador;No consta;—;resumen;
+REF-0065;Breed 2026;Medición;3.7;EMG: normalización electrodos carga;No consta;—;resumen;
+REF-0065;Breed 2026;Medición;3.8;Modelos: supuestos y validación;No consta;Resumen;resumen;Validación del modelo no consta en el resumen
+REF-0065;Breed 2026;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;No consta;—;resumen;
+REF-0065;Breed 2026;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;Cumple;Resumen;resumen;IC del pico de fuerza
+REF-0065;Breed 2026;Análisis e interpretación;4.3;Relevancia práctica;No consta;—;resumen;
+REF-0065;Breed 2026;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;No consta;—;resumen;
+REF-0065;Breed 2026;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;resumen;
+REF-0065;Breed 2026;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;resumen;
+REF-0065;Breed 2026;Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;resumen;
+REF-0065;Breed 2026;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;No aplica;—;resumen;
+REF-0065;Breed 2026;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Cumple;—;resumen;Rumano bilateral
+REF-0065;Breed 2026;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;No consta;—;resumen;
+REF-0065;Breed 2026;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;resumen;
+REF-0065;Breed 2026;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;No consta;—;resumen;
+REF-0065;Breed 2026;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Parcial;—;resumen;"Fuerza y estiramiento modelados; no activación ni hipertrofia"
+REF-0065;Breed 2026;Aplicabilidad a TRAZO;5.6;Región o músculo entero;Cumple;—;resumen;Músculos individuales (tres isquios)
+REF-0065;Breed 2026;Resultado;R1;Fortalezas;;;resumen;"Modelado individualizado con RM; comparación con marcha y esprint"
+REF-0065;Breed 2026;Resultado;R2;Debilidades;;;resumen;"Solo resumen; modelo; sin hipertrofia"
+REF-0065;Breed 2026;Resultado;R3;Aplicabilidad;;;resumen;Directa para participación biomecánica del rumano bilateral, solo dentro de cada músculo
+REF-0065;Breed 2026;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;resumen;"Valores de 1,6 PC (BFlh; IC 1,5–1,7) y 1,9 PC (SM; IC 1,8–2,1): pico de fuerza modelado durante la fase excéntrica de 6 repeticiones al RPE ≥ 8, normalizado al peso corporal; comparados entre tareas dentro de cada músculo; no ordenan músculos entre sí ni equivalen a estímulo; DL (modelo), confianza Media"
+REF-0052;Andersen 2021;Diseño y muestra;1.1;Tipo de estudio;Cumple;Resumen;resumen;Cruzado
+REF-0052;Andersen 2021;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Resumen;resumen;15 mujeres entrenadas
+REF-0052;Andersen 2021;Diseño y muestra;1.3;Nivel de entrenamiento;Cumple;Resumen;resumen;Entrenadas
+REF-0052;Andersen 2021;Diseño y muestra;1.4;Grupos y grupo de control;No consta;—;resumen;
+REF-0052;Andersen 2021;Diseño y muestra;1.5;Duración;No consta;—;resumen;
+REF-0052;Andersen 2021;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;resumen;
+REF-0052;Andersen 2021;Intervención;2.1;Ejercicio y variante realmente estudiados;Cumple;Resumen;resumen;Rumano, banco romano y máquina
+REF-0052;Andersen 2021;Intervención;2.2;Técnica recorrido y condiciones de ejecución;No consta;—;resumen;
+REF-0052;Andersen 2021;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;Cumple;Resumen;resumen;6RM
+REF-0052;Andersen 2021;Intervención;2.4;Supervisión y adherencia;No consta;—;resumen;
+REF-0052;Andersen 2021;Intervención;2.5;Comparabilidad entre grupos;No consta;—;resumen;
+REF-0052;Andersen 2021;Intervención;2.6;Otro entrenamiento concurrente;No consta;—;resumen;
+REF-0052;Andersen 2021;Medición;3.1;Método de medición;Cumple;Resumen;resumen;EMG
+REF-0052;Andersen 2021;Medición;3.2;Músculo y región evaluados y agrupaciones;Cumple;Resumen;resumen;Glúteo mayor, bíceps femoral, erector
+REF-0052;Andersen 2021;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;resumen;
+REF-0052;Andersen 2021;Medición;3.4;Cambio real frente a limitación del método;No consta;—;resumen;
+REF-0052;Andersen 2021;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;No consta;—;resumen;
+REF-0052;Andersen 2021;Medición;3.6;Cegamiento del evaluador;No consta;—;resumen;
+REF-0052;Andersen 2021;Medición;3.7;EMG: normalización electrodos carga;No consta;—;resumen;
+REF-0052;Andersen 2021;Medición;3.8;Modelos: supuestos y validación;No consta;—;resumen;
+REF-0052;Andersen 2021;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;No consta;—;resumen;
+REF-0052;Andersen 2021;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;No consta;—;resumen;
+REF-0052;Andersen 2021;Análisis e interpretación;4.3;Relevancia práctica;No consta;—;resumen;
+REF-0052;Andersen 2021;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;No consta;—;resumen;
+REF-0052;Andersen 2021;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;resumen;
+REF-0052;Andersen 2021;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;resumen;
+REF-0052;Andersen 2021;Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;resumen;
+REF-0052;Andersen 2021;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;Parcial;Resumen;resumen;"Erector sin diferencias (p = 1,00): compatible con ausencia de diferencia; no equivalencia"
+REF-0052;Andersen 2021;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Cumple;—;resumen;Rumano
+REF-0052;Andersen 2021;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;No consta;—;resumen;
+REF-0052;Andersen 2021;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;resumen;
+REF-0052;Andersen 2021;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;No consta;—;resumen;
+REF-0052;Andersen 2021;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Cumple;—;resumen;Activación
+REF-0052;Andersen 2021;Aplicabilidad a TRAZO;5.6;Región o músculo entero;No consta;—;resumen;
+REF-0052;Andersen 2021;Resultado;R1;Fortalezas;;;resumen;"Entrenadas; carga 6RM"
+REF-0052;Andersen 2021;Resultado;R2;Debilidades;;;resumen;"Solo mujeres; solo resumen"
+REF-0052;Andersen 2021;Resultado;R3;Aplicabilidad;;;resumen;EMG directa
+REF-0052;Andersen 2021;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;resumen;"Rumano ≈ banco romano en glúteo mayor, ambos > máquina; bíceps femoral mayor en banco romano; confianza Media para activación"
+REF-0026;Jaeggi 2024;Diseño y muestra;1.1;Tipo de estudio;Cumple;Registro;resumen;Estudio con modelado personalizado
+REF-0026;Jaeggi 2024;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Registro;resumen;8 mujeres
+REF-0026;Jaeggi 2024;Diseño y muestra;1.3;Nivel de entrenamiento;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Diseño y muestra;1.4;Grupos y grupo de control;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Diseño y muestra;1.5;Duración;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Intervención;2.1;Ejercicio y variante realmente estudiados;Cumple;Registro;resumen;Buenos días
+REF-0026;Jaeggi 2024;Intervención;2.2;Técnica recorrido y condiciones de ejecución;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Intervención;2.4;Supervisión y adherencia;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Intervención;2.5;Comparabilidad entre grupos;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Intervención;2.6;Otro entrenamiento concurrente;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Medición;3.1;Método de medición;Parcial;Registro;resumen;Modelo + EMG + captura de movimiento
+REF-0026;Jaeggi 2024;Medición;3.2;Músculo y región evaluados y agrupaciones;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Medición;3.4;Cambio real frente a limitación del método;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Medición;3.6;Cegamiento del evaluador;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Medición;3.7;EMG: normalización electrodos carga;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Medición;3.8;Modelos: supuestos y validación;No consta;—;resumen;Validación no consta
+REF-0026;Jaeggi 2024;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Análisis e interpretación;4.3;Relevancia práctica;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;No aplica;—;resumen;
+REF-0026;Jaeggi 2024;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Cumple;—;resumen;Buenos días
+REF-0026;Jaeggi 2024;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Parcial;—;resumen;Fuerza modelada
+REF-0026;Jaeggi 2024;Aplicabilidad a TRAZO;5.6;Región o músculo entero;No consta;—;resumen;
+REF-0026;Jaeggi 2024;Resultado;R1;Fortalezas;;;resumen;Modelos personalizados con EMG
+REF-0026;Jaeggi 2024;Resultado;R2;Debilidades;;;resumen;"n = 8; solo mujeres; carga relativa"
+REF-0026;Jaeggi 2024;Resultado;R3;Aplicabilidad;;;resumen;Directa para buenos días
+REF-0026;Jaeggi 2024;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;resumen;"Glúteos entre los más activos en buenos días; contradice a REF-0064 → evidencia contradictoria"
+REF-0025;Delgado 2019;Diseño y muestra;1.1;Tipo de estudio;Cumple;Registro;resumen;Estudio EMG transversal
+REF-0025;Delgado 2019;Diseño y muestra;1.2;Tamaño y características de la muestra;Parcial;Registro;resumen;n = 8 varones: potencia mínima para contrastes de «igualdad»
+REF-0025;Delgado 2019;Diseño y muestra;1.3;Nivel de entrenamiento;Parcial;Registro;resumen;≥1 año de entrenamiento
+REF-0025;Delgado 2019;Diseño y muestra;1.4;Grupos y grupo de control;No consta;—;resumen;
+REF-0025;Delgado 2019;Diseño y muestra;1.5;Duración;No consta;—;resumen;
+REF-0025;Delgado 2019;Diseño y muestra;1.6;Abandonos y análisis;No consta;—;resumen;
+REF-0025;Delgado 2019;Intervención;2.1;Ejercicio y variante realmente estudiados;Cumple;Registro;resumen;Rumano
+REF-0025;Delgado 2019;Intervención;2.2;Técnica recorrido y condiciones de ejecución;No consta;—;resumen;
+REF-0025;Delgado 2019;Intervención;2.3;Volumen frecuencia intensidad y proximidad al fallo;No consta;—;resumen;
+REF-0025;Delgado 2019;Intervención;2.4;Supervisión y adherencia;No consta;—;resumen;
+REF-0025;Delgado 2019;Intervención;2.5;Comparabilidad entre grupos;No consta;—;resumen;
+REF-0025;Delgado 2019;Intervención;2.6;Otro entrenamiento concurrente;No consta;—;resumen;
+REF-0025;Delgado 2019;Medición;3.1;Método de medición;Cumple;Registro;resumen;EMG normalizada a MVIC
+REF-0025;Delgado 2019;Medición;3.2;Músculo y región evaluados y agrupaciones;No consta;—;resumen;
+REF-0025;Delgado 2019;Medición;3.3;Fiabilidad y error típico frente al cambio;No consta;—;resumen;
+REF-0025;Delgado 2019;Medición;3.4;Cambio real frente a limitación del método;No consta;—;resumen;
+REF-0025;Delgado 2019;Medición;3.5;¿Se midió el músculo que se quiere evaluar?;No consta;—;resumen;
+REF-0025;Delgado 2019;Medición;3.6;Cegamiento del evaluador;No consta;—;resumen;
+REF-0025;Delgado 2019;Medición;3.7;EMG: normalización electrodos carga;No consta;—;resumen;
+REF-0025;Delgado 2019;Medición;3.8;Modelos: supuestos y validación;No consta;—;resumen;
+REF-0025;Delgado 2019;Análisis e interpretación;4.1;Métodos estadísticos y preespecificación;No consta;—;resumen;
+REF-0025;Delgado 2019;Análisis e interpretación;4.2;Tamaño del efecto e intervalos;No consta;—;resumen;
+REF-0025;Delgado 2019;Análisis e interpretación;4.3;Relevancia práctica;No consta;—;resumen;
+REF-0025;Delgado 2019;Análisis e interpretación;4.4;Limitaciones declaradas por los autores;No consta;—;resumen;
+REF-0025;Delgado 2019;Análisis e interpretación;4.5;Riesgo de sesgo y confusión;No consta;—;resumen;
+REF-0025;Delgado 2019;Análisis e interpretación;4.6;Financiación y conflictos;No consta;—;resumen;
+REF-0025;Delgado 2019;Análisis e interpretación;4.7;Correcciones retractaciones avisos;No consta;—;resumen;
+REF-0025;Delgado 2019;Análisis e interpretación;4.8;Resultado nulo: equivalencia o falta de detección;No cumple;Registro;resumen;Los autores concluyen que el rumano es «igual de eficaz» que el hip thrust para el glúteo mayor a 1RM con ES 0,49 y p = 0,285: no significativo no es equivalencia
+REF-0025;Delgado 2019;Aplicabilidad a TRAZO;5.1;Ejercicio estudiado frente al del catálogo;Cumple;—;resumen;Rumano
+REF-0025;Delgado 2019;Aplicabilidad a TRAZO;5.2;Población estudiada frente a la objetivo;No consta;—;resumen;
+REF-0025;Delgado 2019;Aplicabilidad a TRAZO;5.3;Técnica recorrido equipamiento perfil de resistencia;No consta;—;resumen;
+REF-0025;Delgado 2019;Aplicabilidad a TRAZO;5.4;Límites de extrapolación;No consta;—;resumen;
+REF-0025;Delgado 2019;Aplicabilidad a TRAZO;5.5;Permite hablar de participación activación hipertrofia u otro;Cumple;—;resumen;Activación
+REF-0025;Delgado 2019;Aplicabilidad a TRAZO;5.6;Región o músculo entero;No consta;—;resumen;
+REF-0025;Delgado 2019;Resultado;R1;Fortalezas;;;resumen;Comparación directa en los mismos sujetos
+REF-0025;Delgado 2019;Resultado;R2;Debilidades;;;resumen;"n = 8; conclusión de equivalencia sin análisis"
+REF-0025;Delgado 2019;Resultado;R3;Aplicabilidad;;;resumen;EMG directa
+REF-0025;Delgado 2019;Resultado;R4;Qué permite concluir (tipo de evidencia y confianza propuestos);;;resumen;Glúteo mayor en rumano: activación sin diferencia significativa con hip thrust (n = 8): inconcluyente respecto a equivalencia
