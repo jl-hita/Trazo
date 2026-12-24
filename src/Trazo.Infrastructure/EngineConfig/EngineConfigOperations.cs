@@ -33,6 +33,13 @@ public sealed record EngineOperationReport(
 /// What an activation or a rollback asks for. Every field is required: there is no default that could make it mean something else. <c>Reference</c> is a note the
 /// person typed (a ticket, a decision id): it is recorded in the log and never taken as proof of anything. There is deliberately no role and no actor.
 /// </summary>
+/// <summary>
+/// An identity that the web application has ALREADY authenticated for this one operation (a superadmin whose password or Google proof and second factor were just verified).
+/// It exists only so the operations can record who did it; it is built in one place, the administration endpoint, and nowhere else (a source test guards it). The command
+/// line never builds one, which is why it still cannot write outside a disposable rehearsal database.
+/// </summary>
+public sealed record EngineOperationActor(Guid UserId, string Role, string Proof);
+
 public sealed record EngineActivationRequest(
     int ConfigId, string ManifestHash, string Reference, string ActivationId, int ExpectedActiveConfigId, string Reason, bool Execute,
     string Scope = EngineConfigResolver.Global);
@@ -46,7 +53,10 @@ public sealed class EngineConfigOperations(
     /// <summary>What the log and the rows say about who wrote them: never a person, because none was authenticated.</summary>
     public const string RehearsalActor = "rehearsal";
 
-    private async Task<TargetVerdict> TargetAsync(CancellationToken ct) => await EngineOperationTarget.InspectAsync(db, ct);
+    private async Task<TargetVerdict> TargetAsync(EngineOperationActor? actor, CancellationToken ct) =>
+        actor is { Role: "superadmin" } ? new TargetVerdict(true, $"authenticated superadmin {actor.UserId}", null) : await EngineOperationTarget.InspectAsync(db, ct);
+
+    private static string ActorRoleOf(EngineOperationActor? actor) => actor?.Role ?? RehearsalActor;
 
     private static EngineOperationReport Blocked(string operation, TargetVerdict target) =>
         new(operation, false, false, [$"V-X06 {operation} is only allowed on a disposable rehearsal database, and this target is not one: {target.Reason}"], null, null,
@@ -62,9 +72,9 @@ public sealed class EngineConfigOperations(
     /// Idempotent: a second call finds the same content and answers with the rows already there. Without <paramref name="execute"/> it only says what it would do.
     /// Never touches the activation log.
     /// </summary>
-    public async Task<EngineOperationReport> PublishAsync(bool execute, string? expectedManifestHash, CancellationToken ct = default)
+    public async Task<EngineOperationReport> PublishAsync(bool execute, string? expectedManifestHash, CancellationToken ct = default, EngineOperationActor? actor = null)
     {
-        var target = await TargetAsync(ct);
+        var target = await TargetAsync(actor, ct);
         if (!target.Allowed) return Blocked("publish", target);
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         if (db.Database.IsNpgsql()) await db.Database.ExecuteSqlRawAsync(AdvisoryLockKey, ct);
@@ -94,7 +104,7 @@ public sealed class EngineConfigOperations(
         {
             ConfigId = manifest.ConfigId, SchemaVersion = manifest.SchemaVersion, ContributionSet = manifest.ContributionSet, PriorityModel = manifest.PriorityModel,
             SelectionRule = manifest.SelectionRule, EngineMin = manifest.EngineMin, ParentConfigId = manifest.ParentConfigId, ChangeKind = manifest.ChangeKind,
-            ConfigHash = plan.Report.ManifestHash!, CreatedAt = now, AuthorRole = RehearsalActor, Note = "Published, not activated."
+            ConfigHash = plan.Report.ManifestHash!, CreatedAt = now, AuthorRole = ActorRoleOf(actor), Note = actor is null ? "Published, not activated." : $"Published, not activated. Author {actor.UserId}; proof {actor.Proof}."
         });
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
@@ -166,15 +176,15 @@ public sealed class EngineConfigOperations(
     /// uses, against the log as it is at that moment: two operators who ask at once cannot both succeed, because the second one's "configuration in force now" is stale.
     /// Without <c>Execute</c> it runs every check and writes nothing.
     /// </summary>
-    public Task<EngineOperationReport> ActivateAsync(EngineActivationRequest request, CancellationToken ct = default) => ApplyAsync("activate", request, ct);
+    public Task<EngineOperationReport> ActivateAsync(EngineActivationRequest request, CancellationToken ct = default, EngineOperationActor? actor = null) => ApplyAsync("activate", request, actor, ct);
 
     /// <summary>
     /// Returns to an earlier published configuration by appending a new line that points at it. <paramref name="targetConfigId"/> must be one that was in force before
     /// (or the legacy one); with null it is the configuration that was in force just before the current one. The history is not edited.
     /// </summary>
-    public async Task<EngineOperationReport> RollbackAsync(EngineActivationRequest request, bool targetIsPrevious, CancellationToken ct = default)
+    public async Task<EngineOperationReport> RollbackAsync(EngineActivationRequest request, bool targetIsPrevious, CancellationToken ct = default, EngineOperationActor? actor = null)
     {
-        var target = await TargetAsync(ct);
+        var target = await TargetAsync(actor, ct);
         if (!target.Allowed) return Blocked("rollback", target);
         if (targetIsPrevious)
         {
@@ -183,7 +193,7 @@ public sealed class EngineConfigOperations(
             if (previous is null) return Refuse("rollback", "V-X10 there is no earlier configuration to return to");
             request = request with { ConfigId = previous.Value };
         }
-        return await ApplyAsync("rollback", request, ct);
+        return await ApplyAsync("rollback", request, actor, ct);
     }
 
     private static int? PreviousConfiguration(IReadOnlyList<ActivationRecord> log, string scope)
@@ -196,9 +206,9 @@ public sealed class EngineConfigOperations(
         return last == EngineConfigManifest.LegacyConfigId ? null : EngineConfigManifest.LegacyConfigId;
     }
 
-    private async Task<EngineOperationReport> ApplyAsync(string operation, EngineActivationRequest request, CancellationToken ct)
+    private async Task<EngineOperationReport> ApplyAsync(string operation, EngineActivationRequest request, EngineOperationActor? actor, CancellationToken ct)
     {
-        var target = await TargetAsync(ct);
+        var target = await TargetAsync(actor, ct);
         if (!target.Allowed) return Blocked(operation, target);
         var findings = new List<string>();
         if (string.IsNullOrWhiteSpace(request.ManifestHash)) findings.Add("V-X07 the hash of the manifest that was reviewed is required");
@@ -257,8 +267,10 @@ public sealed class EngineConfigOperations(
 
         db.EngineActivations.Add(new EngineActivation
         {
-            ActivationId = request.ActivationId, ConfigId = request.ConfigId, Scope = request.Scope, ActivatedAt = now, ActorRole = RehearsalActor,
-            Reason = $"{request.Reason} [{operation}; manifest {manifestHash}; reference (a note, not checked) {request.Reference}; replaces {inForce.ConfigId}]", Shadow = false
+            ActivationId = request.ActivationId, ConfigId = request.ConfigId, Scope = request.Scope, ActivatedAt = now, ActorRole = ActorRoleOf(actor),
+            Reason = actor is null
+                ? $"{request.Reason} [{operation}; manifest {manifestHash}; reference (a note, not checked) {request.Reference}; replaces {inForce.ConfigId}]"
+                : $"{request.Reason} [{operation}; manifest {manifestHash}; actor {actor.UserId}; proof {actor.Proof}; reference {request.Reference}; replaces {inForce.ConfigId}]", Shadow = false
         });
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
@@ -278,7 +290,7 @@ public sealed class EngineConfigOperations(
             ["configInForce"] = inForce.ConfigId?.ToString() ?? "none", ["source"] = inForce.Source.ToString(), ["publishedConfigs"] = string.Join(",", known.Order()),
             ["logLines"] = log.Count.ToString(), ["lastLine"] = log.Count == 0 ? "none" : $"{log[^1].ActivationId}->{log[^1].ConfigId}"
         };
-        var verdict = await TargetAsync(ct);
+        var verdict = await TargetAsync(null, ct);
         details["target"] = verdict.Description;
         details["writesAllowed"] = verdict.Allowed.ToString();
         var findings = new List<string>();
