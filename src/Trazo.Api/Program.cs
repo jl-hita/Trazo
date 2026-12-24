@@ -271,36 +271,35 @@ if (args.Contains("--engine-capture-dry-run"))
 // F9.3: the operations on engine configurations. Run by a person on the host; nothing here is an HTTP endpoint, and nothing runs unless it is asked for by name:
 //   dotnet Trazo.Api.dll --engine-config status
 //   dotnet Trazo.Api.dll --engine-config validate
-//   dotnet Trazo.Api.dll --engine-config publish  --role operator [--expect-manifest-hash H] [--execute]
-//   dotnet Trazo.Api.dll --engine-config activate --role owner --config N --manifest-hash H --expected-active M --authorization REF --activation-id ID --reason TEXT [--execute]
-//   dotnet Trazo.Api.dll --engine-config rollback --role owner [--config N | --to-previous] --manifest-hash H --expected-active M --authorization REF --activation-id ID --reason TEXT [--execute]
-// Without --execute, publish, activate and rollback run every check and write nothing. It applies no migration and starts no server.
-// Exit code: 0 accepted, 1 refused (the findings say why), 2 it could not run.
+//   dotnet Trazo.Api.dll --engine-config publish  [--expect-manifest-hash H] [--execute]
+//   dotnet Trazo.Api.dll --engine-config activate --config N --manifest-hash H --expected-active M --reference NOTE --activation-id ID --reason TEXT [--execute]
+//   dotnet Trazo.Api.dll --engine-config rollback [--config N | --to-previous] --manifest-hash H --expected-active M --reference NOTE --activation-id ID --reason TEXT [--execute]
+// status and validate only read. publish, activate and rollback are refused unless the database is proven to be a disposable rehearsal one (EngineOperationTarget): the
+// command line cannot authenticate anybody, so it has no --role, --actor or --authorization, and those words are refused by name. Without --execute they write nothing.
+// It applies no migration and starts no server. Exit code: 0 accepted, 1 refused (the findings say why), 2 it could not run.
 if (args.Contains("--engine-config"))
 {
     try
     {
-        var command = args.SkipWhile(a => a != "--engine-config").Skip(1).FirstOrDefault() ?? "";
-        string? Option(string name) => args.SkipWhile(a => a != name).Skip(1).FirstOrDefault() is { } v && !v.StartsWith("--", StringComparison.Ordinal) ? v : null;
-        var role = Option("--role")?.ToLowerInvariant() switch
+        var line = Trazo.Infrastructure.EngineConfig.EngineConfigCommandLine.Parse(args);
+        if (line.Errors.Count > 0)
         {
-            "owner" => Trazo.Infrastructure.EngineConfig.EngineOperatorRole.Owner, "operator" => Trazo.Infrastructure.EngineConfig.EngineOperatorRole.Operator,
-            _ => Trazo.Infrastructure.EngineConfig.EngineOperatorRole.None
-        };
+            Console.WriteLine(new Trazo.Infrastructure.EngineConfig.EngineOperationReport(line.Command, false, false, line.Errors, null, null, new Dictionary<string, string>()).ToJson());
+            return 1;
+        }
         await using var operationScope = app.Services.CreateAsyncScope();
         var operations = operationScope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.EngineConfig.EngineConfigOperations>();
-        var execute = args.Contains("--execute");
         Trazo.Infrastructure.EngineConfig.EngineActivationRequest Request() => new(
-            int.TryParse(Option("--config"), out var c) ? c : -1, Option("--manifest-hash") ?? "", Option("--authorization") ?? "", Option("--activation-id") ?? "",
-            int.TryParse(Option("--expected-active"), out var e) ? e : -1, Option("--reason") ?? "", role, execute);
-        var report = command switch
+            int.TryParse(line.Option("--config"), out var c) ? c : -1, line.Option("--manifest-hash") ?? "", line.Option("--reference") ?? "", line.Option("--activation-id") ?? "",
+            int.TryParse(line.Option("--expected-active"), out var e) ? e : -1, line.Option("--reason") ?? "", line.Execute);
+        var report = line.Command switch
         {
             "status" => await operations.StatusAsync(),
             "validate" => await operations.ValidateAsync(),
-            "publish" => await operations.PublishAsync(role, execute, Option("--expect-manifest-hash")),
+            "publish" => await operations.PublishAsync(line.Execute, line.Option("--expect-manifest-hash")),
             "activate" => await operations.ActivateAsync(Request()),
-            "rollback" => await operations.RollbackAsync(Request(), args.Contains("--to-previous")),
-            _ => new Trazo.Infrastructure.EngineConfig.EngineOperationReport(command, false, false, ["unknown command: use status, validate, publish, activate or rollback"], null, null, new Dictionary<string, string>())
+            "rollback" => await operations.RollbackAsync(Request(), line.ToPrevious),
+            _ => new Trazo.Infrastructure.EngineConfig.EngineOperationReport(line.Command, false, false, ["unknown command: use status, validate, publish, activate or rollback"], null, null, new Dictionary<string, string>())
         };
         Console.WriteLine(report.ToJson());
         return report.Accepted ? 0 : 1;

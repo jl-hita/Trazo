@@ -28,8 +28,7 @@ public sealed class F9ConsumerTests : F9Base
         using var db = Fixture.NewContext();
         var snapshot = await SnapshotAsync();
         var candidates = ExerciseCandidateMapper.Map(await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync(Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.AsNoTracking(db.ExerciseCatalog)), snapshot.Context).Candidates;
-        return System.Text.RegularExpressions.Regex.Replace(System.Text.Json.JsonSerializer.Serialize(MesocycleGenerator.Generate(profile, seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates)),
-            @"catalogVersion\\u0022:\\u0022[^\\]+\\u0022", "catalogVersion\\u0022:\\u0022-\\u0022");
+        return F9Json.WithoutSeedingMinute(System.Text.Json.JsonSerializer.Serialize(MesocycleGenerator.Generate(profile, seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates)));
     }
 
     [Fact]

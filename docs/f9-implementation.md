@@ -66,12 +66,18 @@ l|<exercise>|<lift>|<specificity>|<transfer flags>|<basis>|<confidence>|<rationa
 |---|---|---|
 | `setHash` | the cells text | publish, every resolution (V-O03) |
 | `contributionSetHash` | the contribution set of the configuration | publish, every resolution (V-O04) |
-| `catalogHash` | `id\|pattern\|active` of every catalog row, ordinal order | publish, every resolution (V-O05) |
+| `catalogHash` | `id\|pattern\|active\|seedVersion` of every catalog row, ordinal order (never a time) | publish, every resolution (V-O05) |
 | model hash / rule hash / manifest hash | stored content | by the store the first time it is read, and by the manifest check |
 
-`catalogHash` covers the pattern and the active flag, not the primary groups: those come from the contribution set, whose own hash is stored beside it, so the two
-identities do not overlap. An exercise that becomes active, or changes pattern, after publication is a different catalog: it has no cell, and the configuration is
-**refused** (never guessed, never completed with a default). The next candidate must be published for the new catalog.
+`catalogHash` covers the pattern, the active flag and the seed version of every row, not the primary groups: those come from the contribution set, whose own hash is
+stored beside it, so the two identities do not overlap. An exercise that becomes active, changes pattern or is revised (a new seed version) after publication is a
+different catalog: the configuration is **refused** (never guessed, never completed with a default). The next candidate must be published for the new catalog.
+
+**Content identity versus provenance.** The `catalogVersion` a plan stamps on each exercise is `<seed version>-<yyyyMMddHHmm of the row's last update>`. The first part is
+content; the minute is provenance (when this database happened to be seeded: two databases with identical content have different minutes). The compatibility of a candidate
+is decided only by the content identity above, never by that string: re-seeding at another minute does **not** invalidate a candidate, and a real change of the catalog
+always does (`F9CatalogIdentityTests`). The plan stamp itself is unchanged (it is useful for audit and its format is part of stored plans). The rehearsal report forgets only
+the minute (`<seeded>`) and keeps the seed version, so two catalogs that differ in content never give the same digest.
 
 Only *active* exercises are classified (the cells of the evaluations were always for the selectable catalog): 205 hypertrophy cells and 612 lift cells for the 153
 active exercises of the seed; set hash `e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b`.
@@ -135,39 +141,76 @@ receives the same arguments it received before F9 (`observer` defaults to null).
 Everything is in `EngineConfigOperations` (Infrastructure) and reachable only from the console (`Program.cs`). No HTTP endpoint writes the log; a guard test pins the
 three files that mention the class and the two that append to the log.
 
-### 4.1 Commands
+### 4.1 Who may write, and how that is decided
+
+**The command line cannot authenticate anyone.** Whoever can run it already holds the database credentials of the host, and nothing the person types about
+themselves (a role, an actor, an authorization) can be told apart from a lie. TRAZO's real roles (superadmin, admin, accountant, commercial) exist only in the web
+application, where they come from a signed-in, verified account; none of that reaches a console, and there is no other mechanism of identity in the product. An earlier
+draft of F9.3 took `--role operator|owner` and an authorization reference and treated them as permissions. **That was a statement of intent, not a control, and it has been
+removed:** the roles no longer exist in the code, and the options are refused by name.
+
+What replaces it is a fail-closed check on **the database**, made by `EngineOperationTarget` inside `EngineConfigOperations` on the very connection that writes (so
+it cannot check one database and write to another, and calling the services directly changes nothing). `publish`, `activate` and `rollback` — including their dry runs —
+are refused unless every condition holds:
+
+| Provider | Conditions (all of them) |
+|---|---|
+| PostgreSQL | host is this machine (`localhost`, `127.0.0.1`, `::1`); the database name reported by the server is `trazo_test_<32 hex>` or `trazo_rehearsal_<32 hex>`; the database comment is exactly `trazo-disposable-rehearsal` (set by whoever creates the database, never by this code); the `users` table holds no accounts |
+| SQLite | an in-memory database, or a file named `trazo-test-<32 hex>.db` in the operating system's temporary folder; no accounts |
+| anything else | refused |
+
+Any fact that cannot be read (a connection that does not open, a table that cannot be counted) refuses: the decision is *"proven disposable"* or *"no"*, never
+*"probably"*. `status` and `validate` only read and work on any database, and say whether writes would be allowed. Because production is a PostgreSQL database with
+accounts, a real name and no marker, **the three writing operations are blocked there**; this is deliberate, and it is the whole meaning of "real authorization is
+not available yet".
+
+Identity, declared role and reference are different things, and only the first would be a control:
+
+| Concept | What it is here | Believed? |
+|---|---|---|
+| Identity | who the person is, proven by something they cannot make up | **does not exist on the command line** |
+| Declared role / actor | what someone types about themselves | **removed** (`--role`, `--actor`, `--authorization`, `--authorization-reference`, `--owner`, `--operator`, `--allow-production`, `--force` are refused by name) |
+| `--reference` | a free note (a ticket, a decision id), up to 100 characters | **never**: it is stored in the log reason as "(a note, not checked)" |
+| Manifest hash | the exact manifest the person reviewed | checked for **consistency** (a stale or different request fails), which is not authorization |
+| Target proof | properties of the database listed above | **yes: the only thing that opens a write** |
+
+The log and the configuration rows record the actor as `rehearsal` (there is no person to name), never `owner` or `operator`.
+
+### 4.2 Commands
 
 ```
 dotnet Trazo.Api.dll --engine-config status
 dotnet Trazo.Api.dll --engine-config validate
-dotnet Trazo.Api.dll --engine-config publish  --role operator [--expect-manifest-hash H] [--execute]
-dotnet Trazo.Api.dll --engine-config activate --role owner --config N --manifest-hash H --expected-active M \
-                                              --authorization REF --activation-id ID --reason TEXT [--execute]
-dotnet Trazo.Api.dll --engine-config rollback --role owner (--config N | --to-previous) --manifest-hash H --expected-active M \
-                                              --authorization REF --activation-id ID --reason TEXT [--execute]
+dotnet Trazo.Api.dll --engine-config publish  [--expect-manifest-hash H] [--execute]
+dotnet Trazo.Api.dll --engine-config activate --config N --manifest-hash H --expected-active M \
+                                              --reference NOTE --activation-id ID --reason TEXT [--execute]
+dotnet Trazo.Api.dll --engine-config rollback (--config N | --to-previous) --manifest-hash H --expected-active M \
+                                              --reference NOTE --activation-id ID --reason TEXT [--execute]
 ```
 
-Output is JSON: operation, accepted, executed, findings, the manifest and its hash, details. **Without `--execute`, publish, activate and rollback run every check
-and write nothing (dry run is the default).** Exit code 0 accepted, 1 refused (the findings say why), 2 could not run. The command applies no migration and
-starts no server. It talks to whatever database the environment points at: running it against production is an owner decision (section 7), not something a test or
-a deploy does.
+Output is JSON: operation, accepted, executed, findings, the manifest and its hash, details (including the target and whether writes are allowed). **Without `--execute`
+the writing commands run every check and write nothing (dry run is the default)** — on a database that proves to be a rehearsal one; elsewhere they stop at V-X06.
+Exit code 0 accepted, 1 refused (the findings say why), 2 could not run. The command applies no migration and starts no server. Running it against production is not a
+thing the command allows (above), and neither a test nor a deploy does it.
 
-### 4.2 Publish
+What a person can do from the command line today: read the state (`status`), see what would be published and its manifest hash (`validate`), and rehearse the whole
+route on a disposable database. What is blocked by security: publishing, activating or rolling back anywhere else.
+
+### 4.3 Publish
 
 Builds the model and rule from the configuration in force (its contribution set and its legacy priorities are carried unchanged), validates (V-O\*, V-E\*, policy),
-and — only with `--execute` and the operator or owner role — inserts the model, the rule and the manifest in one transaction under the advisory lock the legacy capture
+and — only with `--execute` and on a target proven to be a rehearsal database — inserts the model, the rule and the manifest in one transaction under the advisory lock the legacy capture
 uses. It never touches the activation log. It is idempotent: identical content is found by hash and reported as already published. A partially valid candidate is
 refused whole. After the commit it reads the configuration back through the code that resolves a configuration in force.
 
-### 4.3 Activate and roll back
+### 4.4 Activate and roll back
 
 An activation appends exactly one line; a rollback is an activation of an earlier configuration (a new line; no line is edited or removed). Checks, in one
 transaction under the advisory lock, against the log as it is at that moment:
 
-1. role **owner**; manifest hash, authorization reference, activation id and reason all present;
+1. the target is a proven rehearsal database (4.1); manifest hash, reference, activation id and reason all present;
 2. the activation id was not used before (a repeated request is recognised and refused, a reused id for another configuration is refused);
-3. the target is published; **the manifest hash the owner reviewed equals the stored manifest hash** (authorization is bound to the manifest, not to an environment
-   variable or a general role);
+3. the target is published; **the manifest hash that was reviewed equals the stored manifest hash** (a consistency check: the request is bound to the exact manifest);
 4. **the configuration in force is the one the operator saw** (`--expected-active`): a stale or concurrent request fails here;
 5. the stage policy (`EngineConfigPolicy.F9`: scope global; change kinds legacy and priorities; **never coefficients**);
 6. a rollback target was in force before (or is the legacy one);
@@ -175,23 +218,33 @@ transaction under the advisory lock, against the log as it is at that moment:
    catalog identity against the live catalog);
 8. the log as it would be passes `ActivationLog` (order, policy, V-E12 independence of the muscle model).
 
-The line records the owner's reference, the manifest hash and the configuration it replaced in its reason. In-flight requests keep the snapshot they resolved; the
+The line records the reference (a note, not checked), the manifest hash and the configuration it replaced in its reason. In-flight requests keep the snapshot they resolved; the
 next request resolves the new line. Plans, mesocycles and traces keep the configuration id they were stamped with, so history always resolves to its own
 configuration (rehearsal step 15). Returning to the legacy configuration needs no code deploy: the rollback is a log line. Rolling back **code** (a different
 build) is a separate act; a build that predates F9 cannot read a configuration that names the candidate rule and refuses it (`Incompatible`) rather than ignoring it,
 so a code rollback is only safe after a configuration rollback.
 
-### 4.4 Permissions per operation
+### 4.5 Operations and what protects each
 
-| Operation | Role | Writes |
+| Operation | Protection | Writes |
 |---|---|---|
 | status, validate | none needed (read only) | nothing |
-| publish | operator or owner | model, rule, manifest (never the log) |
-| activate, roll back | **owner**, with the manifest hash and an authorization reference | one log line |
+| publish | target proof (4.1) | model, rule, manifest (never the log) |
+| activate, roll back | target proof (4.1) + manifest hash, expected configuration in force, activation id, integrity, policy, log validators (4.4) | one log line |
 
-The role is an argument of a command that only someone with shell access to the host (and its database credentials) can run; it is a statement of intent that is
-recorded, not an authentication. The real control is that nothing is exposed over HTTP, that the owner's reference is bound to the exact manifest hash, and that
-every operation defaults to a dry run. The system administrators of the web console (admin, superadmin, accountant, commercial) have no route to these operations.
+No HTTP route reaches any of them, and the web console's roles have no route to them. Tests that show the protection cannot be gone around: `F9SecurityTests` (every
+missing condition refuses; every retired option is refused for every command; the services refuse directly when called without the command line; a copy of a rehearsal
+database outside the temporary folder, with accounts, without its accounts table or with an unreadable connection refuses every write and its dry run; a reference such as
+"OWNER-AUTHORIZED" changes nothing; no production file knows a role of these operations; each writing method checks the target before anything else), and
+`PostgresF9Tests.ARealPostgresDatabaseIsWritableOnlyWith…` on the real server (CI).
+
+### 4.6 Enabling real operations later (not done)
+
+Writing to a real database needs an authenticated path, which does not exist. The smallest acceptable one would be a superadmin-only operation of the web application
+(identity from the signed-in session with its second factor, authorization checked at the point of execution, the actor written to the log) or an owner's signature
+verified against a public key that is not on the host; in both the manifest hash would stay bound to the request and the log would name the authenticated actor. Until one
+of them is built and reviewed, the check in 4.1 stays and the writes stay blocked outside rehearsals. Nothing in this delivery lowers that bar to make the route
+usable: **a temporarily limited feature is preferred to a false protection.**
 
 ## 5. Independence from the muscle model (F12 stays separate)
 
@@ -218,14 +271,14 @@ activations of which exactly one succeeds.
 
 ## 7. Limitations and what is deliberately not done
 
-* **Not activated, not published in production.** The route exists; using it on production needs the owner's authorization (see the request document).
-* **Catalog changes invalidate the candidate.** Any change of the catalog table's ids, patterns or active flags makes the published configuration unresolvable
+* **Not activated, not published in production, and not possible to do from the command line.** The route exists and is proven on rehearsal databases; production writes are blocked until an authenticated path exists (4.6).
+* **Catalog changes invalidate the candidate.** Any change of the catalog table's ids, patterns, active flags or seed versions (never of a timestamp) makes the published configuration unresolvable
   (a failure that reaches the error handler, with the legacy configuration still one rollback away). That is deliberate; it also means a catalog change after activation
   needs a new publication *before* the catalog change is applied. Admin catalog edits are not blocked by F9 (they were already guarded for the three engine columns).
 * **Frequency previews are not steered** (section 3).
 * **Tolerance by date (D-32)** is still open: the steering uses the same "poorly tolerated" set the generator already uses.
 * The `ObjectiveSelection` is re-validated and re-parsed on every resolution of a candidate configuration (a few milliseconds); legacy resolution is untouched. Cache it
   if the candidate ever goes into production at scale.
-* The roles of the command are not authentication (section 4.4).
+* There is no authentication on the command line and none is simulated (4.1). A person with the database credentials could still write to the tables by other means; the target proof is what stops this command, and the database triggers (which refuse UPDATE and DELETE of what was published) stop an edit of history.
 * PostgreSQL behaviour (triggers, advisory lock) is proven in CI, not locally.
 * D-28 (productive use of the rule) and D-39b (accept the strict hierarchy as the product behaviour) remain owner decisions.

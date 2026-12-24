@@ -66,8 +66,8 @@ public sealed class EngineConfigStore(TrazoDbContext db, EngineConfigCache? cach
 
     /// <summary>The id, movement pattern and active flag of every row of the catalog table as it is now: what a candidate's catalog identity is computed from.</summary>
     public async Task<IReadOnlyDictionary<string, CatalogEntry>> CatalogEntriesAsync(CancellationToken ct = default) =>
-        (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.MovementPattern, e.IsActive }).ToListAsync(ct))
-        .ToDictionary(e => e.Id, e => new CatalogEntry(e.MovementPattern, e.IsActive), StringComparer.Ordinal);
+        (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.MovementPattern, e.IsActive, e.SeedVersion }).ToListAsync(ct))
+        .ToDictionary(e => e.Id, e => new CatalogEntry(e.MovementPattern, e.IsActive, e.SeedVersion), StringComparer.Ordinal);
 
     internal EngineConfigCache Cache => cache;
 }

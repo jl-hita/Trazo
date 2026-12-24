@@ -82,10 +82,9 @@ public sealed class F9OperationsTests : F9Base
     }
 
     [Fact]
-    public async Task PublishingNeedsARoleAndTheManifestTheOperatorExpects()
+    public async Task PublishingChecksTheManifestTheOperatorExpects()
     {
         await LegacyReadyAsync();
-        Assert.False((await PublishAsync(role: EngineOperatorRole.None)).Accepted);
         var wrong = await PublishAsync(expected: "0000");
         Assert.False(wrong.Accepted);
         Assert.Contains(wrong.Findings, f => f.StartsWith("V-X02", StringComparison.Ordinal));
@@ -107,15 +106,13 @@ public sealed class F9OperationsTests : F9Base
     // ---- activate
 
     [Fact]
-    public async Task ActivatingNeedsEveryPieceOfTheAuthorizationAndTheRightRole()
+    public async Task ActivatingNeedsEveryPieceOfTheRequest()
     {
         var (hash, _) = await PublishedAsync();
         var log = await LogAsync();
         foreach (var bad in new[]
         {
-            Request(2, hash, 1, role: EngineOperatorRole.Operator),
-            Request(2, hash, 1, role: EngineOperatorRole.None),
-            Request(2, "", 1), Request(2, hash, 1, authorization: ""), Request(2, hash, 1, id: ""), Request(2, hash, 1, reason: " "),
+            Request(2, "", 1), Request(2, hash, 1, reference: ""), Request(2, hash, 1, id: ""), Request(2, hash, 1, reason: " "),
             Request(2, "00" + hash[2..], 1),
             Request(2, hash, 7)    // the configuration in force is not the one the operator saw
         })

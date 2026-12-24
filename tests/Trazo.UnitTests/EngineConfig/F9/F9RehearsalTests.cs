@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using Trazo.Application.EngineConfig;
 using Trazo.Infrastructure.EngineConfig;
 using Trazo.Infrastructure.Persistence;
@@ -103,7 +104,7 @@ public sealed class F9RehearsalTests : F9Base
 
         // 9
         Clock.Tick();
-        var activation = await ActivateAsync(Request(2, candidateHash, 1, id: "rehearsal-activate-1", authorization: "rehearsal-authorization-1", reason: "F9.4 rehearsal"));
+        var activation = await ActivateAsync(Request(2, candidateHash, 1, id: "rehearsal-activate-1", reference: "rehearsal-note-1", reason: "F9.4 rehearsal"));
         Assert.True(activation.Executed, string.Join("; ", activation.Findings));
         report.Step("activate the candidate in the disposable database", "accepted and executed; log has 2 lines");
 
@@ -129,7 +130,7 @@ public sealed class F9RehearsalTests : F9Base
 
         // 13
         Clock.Tick();
-        var rollback = await RollbackAsync(Request(-1, legacyHash, 2, id: "rehearsal-rollback-1", authorization: "rehearsal-authorization-2", reason: "F9.4 rehearsal rollback"), toPrevious: true);
+        var rollback = await RollbackAsync(Request(-1, legacyHash, 2, id: "rehearsal-rollback-1", reference: "rehearsal-note-2", reason: "F9.4 rehearsal rollback"), toPrevious: true);
         Assert.True(rollback.Executed, string.Join("; ", rollback.Findings));
         Clock.Tick();
         var rolledBack = await SnapshotAsync();
@@ -169,14 +170,31 @@ public sealed class F9RehearsalTests : F9Base
         }
         var before = await LogAsync();
         await Rejected("activation with a wrong manifest hash", ActivateAsync(Request(2, "00" + candidateHash[2..], 1, id: "neg-1")), "V-X11");
-        await Rejected("authorization that names the manifest of another configuration", ActivateAsync(Request(2, legacyHash, 1, id: "neg-2")), "V-X11");
-        await Rejected("activation without the owner role", ActivateAsync(Request(2, candidateHash, 1, id: "neg-3", role: EngineOperatorRole.Operator)), "V-X06");
-        await Rejected("activation without an authorization reference", ActivateAsync(Request(2, candidateHash, 1, id: "neg-4", authorization: "")), "V-X07");
+        await Rejected("request that names the manifest of another configuration", ActivateAsync(Request(2, legacyHash, 1, id: "neg-2")), "V-X11");
+        await Rejected("activation without a reference", ActivateAsync(Request(2, candidateHash, 1, id: "neg-4", reference: "")), "V-X07");
         await Rejected("activation expecting a configuration that is not in force (stale or concurrent request)", ActivateAsync(Request(2, candidateHash, 2, id: "neg-5")), "V-X12");
         await Rejected("repeating an operation already executed", ActivateAsync(Request(2, candidateHash, 1, id: "rehearsal-activate-1")), "V-X08");
         await Rejected("the same id for another configuration", ActivateAsync(Request(1, legacyHash, 1, id: "rehearsal-activate-1")), "V-X08");
         await Rejected("rollback to a configuration that was never published", RollbackAsync(Request(9, candidateHash, 1, id: "neg-6")), "V-X09");
-        await Rejected("publishing without a role", PublishAsync(role: EngineOperatorRole.None), "V-X01");
+        Assert.Equal(before, await LogAsync());
+
+        // Who may write: not a typed role, but the target. A copy of this database outside the temporary folder is not provably a rehearsal one.
+        var elsewhere = Path.Combine(Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "trazo-notes-" + Guid.NewGuid().ToString("N"))).FullName, "copy.db");
+        File.Copy(Fixture.ConnectionString.Split(';')[0]["Data Source=".Length..], elsewhere);
+        await using (var other = new TrazoDbContext(new DbContextOptionsBuilder<TrazoDbContext>().UseSqlite($"Data Source={elsewhere};Pooling=False").Options))
+        {
+            var store = new EngineConfigStore(other, new EngineConfigCache());
+            var tools = new EngineConfigOperations(other, store, new EngineConfigService(store, Clock, NullLogger<EngineConfigService>.Instance), Clock, NullLogger<EngineConfigOperations>.Instance);
+            await Rejected("publishing on a database that is not a disposable one", tools.PublishAsync(true, null), "V-X06");
+            await Rejected("activating on a database that is not a disposable one, whatever the reference says", tools.ActivateAsync(Request(2, candidateHash, 1, id: "neg-7", reference: "OWNER-AUTHORIZED")), "V-X06");
+            await Rejected("rolling back on a database that is not a disposable one", tools.RollbackAsync(Request(1, legacyHash, 2, id: "neg-8"), false), "V-X06");
+        }
+        foreach (var declared in new[] { "--role owner", "--actor owner", "--authorization owner-1", "--allow-production" })
+        {
+            var parsed = EngineConfigCommandLine.Parse(["--engine-config", "activate", .. declared.Split(' ')]);
+            Assert.NotEmpty(parsed.Errors);
+        }
+        report.Line("| declaring a role, an actor, an authorization or allowing production on the command line | V-X06 (refused by name) |");
         Assert.Equal(before, await LogAsync());
 
         await Rejected("catalog changed after publishing (exercise pattern moved)", WithCatalogChangeAsync(candidateHash), "V-O05");
@@ -195,7 +213,7 @@ public sealed class F9RehearsalTests : F9Base
             await Assert.ThrowsAnyAsync<Exception>(() => db.SaveChangesAsync());
         }
         report.Step("modifying a sealed set is rejected", "the context refuses to save a change to a sealed row (the database itself refuses it on PostgreSQL: see PostgresF9Tests)");
-        report.Step("no other route activates a configuration", "the HTTP surface has no endpoint that writes the log; the console command is the only route");
+        report.Step("no other route activates a configuration", "the HTTP surface has no endpoint that writes the log; the console command is the only route, and it writes only on a database proven to be a disposable rehearsal one (no authenticated path exists for a real database)");
 
         var finalStatus = await WithToolsAsync((o, _, _, _) => o.StatusAsync());
         Assert.True(finalStatus.Accepted, string.Join("; ", finalStatus.Findings));

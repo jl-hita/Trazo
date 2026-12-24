@@ -31,6 +31,8 @@ public sealed class PostgresF9Tests : IDisposable
             await using var create = admin.CreateCommand();
             create.CommandText = $"CREATE DATABASE \"{_database}\"";
             await create.ExecuteNonQueryAsync();
+            create.CommandText = $"COMMENT ON DATABASE \"{_database}\" IS '{EngineOperationTarget.RehearsalMarker}'";
+            await create.ExecuteNonQueryAsync();
         }
         await using var db = NewContext();
         await db.Database.MigrateAsync();
@@ -57,7 +59,53 @@ public sealed class PostgresF9Tests : IDisposable
     }
 
     private static EngineActivationRequest Request(int config, string hash, int active, string id) =>
-        new(config, hash, "postgres-rehearsal", id, active, "rehearsal", EngineOperatorRole.Owner, true);
+        new(config, hash, "postgres-rehearsal", id, active, "rehearsal", true);
+
+    [ScenarioFact]
+    public async Task ARealPostgresDatabaseIsWritableOnlyWithTheMarkerTheHostTheNameAndNoAccounts()
+    {
+        await CreateDatabaseAsync();
+        await using (var db = NewContext())
+        {
+            var verdict = await EngineOperationTarget.InspectAsync(db);
+            Assert.True(verdict.Allowed, verdict.Reason);
+        }
+        // Without the marker in the database comment the same database, same name, same host is refused for every write, and reading still works.
+        await using (var admin = new NpgsqlConnection(_admin))
+        {
+            await admin.OpenAsync();
+            await using var command = admin.CreateCommand();
+            command.CommandText = $"COMMENT ON DATABASE \"{_database}\" IS NULL";
+            await command.ExecuteNonQueryAsync();
+        }
+        await using (var db = NewContext())
+        {
+            var operations = Operations(db);
+            var published = await operations.PublishAsync(true, null);
+            Assert.False(published.Accepted);
+            Assert.Contains(published.Findings, f => f.StartsWith("V-X06", StringComparison.Ordinal) && f.Contains("marker", StringComparison.Ordinal));
+            Assert.False((await operations.ActivateAsync(Request(2, "0", 1, "no-marker"))).Accepted);
+            Assert.Equal(1, await db.EngineConfigs.CountAsync());
+            Assert.True((await operations.StatusAsync()).Accepted);
+        }
+        // With the marker but an account in the database: refused again.
+        await using (var admin = new NpgsqlConnection(_admin))
+        {
+            await admin.OpenAsync();
+            await using var command = admin.CreateCommand();
+            command.CommandText = $"COMMENT ON DATABASE \"{_database}\" IS '{EngineOperationTarget.RehearsalMarker}'";
+            await command.ExecuteNonQueryAsync();
+        }
+        await using (var db = NewContext())
+        {
+            var now = DateTimeOffset.UtcNow;
+            db.Users.Add(new Trazo.Domain.Identity.TrazoUser { Id = Guid.NewGuid(), Email = "a@trazo.test", NormalizedEmail = "A@TRAZO.TEST", DisplayName = "a", Role = "user", EmailVerifiedAt = now, CreatedAt = now, UpdatedAt = now });
+            await db.SaveChangesAsync();
+            var report = await Operations(db).PublishAsync(true, null);
+            Assert.False(report.Accepted);
+            Assert.Contains(report.Findings, f => f.Contains("user account", StringComparison.Ordinal));
+        }
+    }
 
     [ScenarioFact]
     public async Task TheCandidateIsPublishedActivatedAndRolledBackOnTheRealTablesAndTheDatabaseRefusesToChangeWhatWasPublished()
@@ -66,13 +114,13 @@ public sealed class PostgresF9Tests : IDisposable
         string hash;
         await using (var db = NewContext())
         {
-            var published = await Operations(db).PublishAsync(EngineOperatorRole.Operator, true, null);
+            var published = await Operations(db).PublishAsync(true, null);
             Assert.True(published.Accepted, string.Join("; ", published.Findings));
             hash = published.ManifestHash!;
         }
         await using (var db = NewContext())
         {
-            var again = await Operations(db).PublishAsync(EngineOperatorRole.Operator, true, null);
+            var again = await Operations(db).PublishAsync(true, null);
             Assert.False(again.Executed);
             Assert.Equal(2, await db.EngineConfigs.CountAsync());
         }
@@ -108,7 +156,7 @@ public sealed class PostgresF9Tests : IDisposable
         await CreateDatabaseAsync();
         string hash;
         await using (var db = NewContext())
-            hash = (await Operations(db).PublishAsync(EngineOperatorRole.Operator, true, null)).ManifestHash!;
+            hash = (await Operations(db).PublishAsync(true, null)).ManifestHash!;
 
         async Task<EngineOperationReport> TryAsync(string id)
         {

@@ -1,6 +1,6 @@
 # F9: readiness to activate the priority model by goal
 
-> **Update (F9.1–F9.4, 2026-12-23):** the three technical blockers below (no production consumer, no storage of the candidate in the sealed priority model, no publish/activate/roll-back operation, and an activation-log validator nobody called) are resolved by the implementation described in [f9-implementation.md](f9-implementation.md). The classification C is kept as the record of the state on 2026-12-22; the owner decisions (D-28, D-39b) are still open. Nothing is activated or published in production. See [f9-activation-request.md](f9-activation-request.md).
+> **Update (F9.1–F9.4, 2026-12-23):** the three technical blockers below (no production consumer, no storage of the candidate in the sealed priority model, no publish/activate/roll-back operation, and an activation-log validator nobody called) are resolved by the implementation described in [f9-implementation.md](f9-implementation.md). The classification C is kept as the record of the state on 2026-12-22; the owner decisions (D-28, D-39b) are still open. Nothing is activated or published in production. **Correction (2026-12-24):** the operations were first written with declared roles ("operator", "owner") that a person running the command could simply state; that was not authorization and was removed. Today the writing operations are refused on any database that is not provably a disposable rehearsal one, and real authorization (an authenticated path) is **not available**: it is a new blocker for activation (criterion 18). See [f9-activation-request.md](f9-activation-request.md).
 
 Status of this document: a preparation report. It activates nothing, publishes nothing and changes no behaviour. It answers one question: can the F5.7 candidate replace the selection that engine 0.42.0 uses, and what exactly is missing if not.
 
@@ -101,7 +101,7 @@ Publishing never activates. Corrections are new versions.
 * Exactness: the manifest is read back and its hash compared with the authorised one.
 * Atomicity: a single insert; a request resolves one snapshot (`TrainingPlanService` keeps one per request), so a request in progress finishes with the configuration it started with and the next one uses the new line. A line takes effect at its own instant, inclusive.
 * History: nothing is edited; the log keeps every line. Plans store the `EngineConfigId` of their trace.
-* Permissions: publication and activation are separate commands run by the operator with database access, never an HTTP route, and each needs the owner's written authorisation naming the manifest hash. No application role may call them.
+* Permissions: publication and activation are separate commands, never an HTTP route, and each would need the owner's written authorisation naming the manifest hash. No application role may call them. (Corrected 2026-12-24: the command line cannot verify who runs it, so it refuses these writes on any database that is not a disposable rehearsal one; real authorization needs an authenticated path that does not exist yet.)
 
 ### 4.3 Verification
 

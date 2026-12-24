@@ -8,6 +8,16 @@ using Trazo.Infrastructure.Seeding;
 
 namespace Trazo.UnitTests.EngineConfig.F9;
 
+internal static class F9Json
+{
+    /// <summary>
+    /// Every exercise of a plan carries "catalogVersion": "<seed version>-<yyyyMMddHHmm of its last update>". The seed version is content (it stays, so two catalogs that differ
+    /// in it still give different digests); the minute is provenance (when the database was seeded), the one thing of a generation that depends on when the rehearsal ran.
+    /// </summary>
+    internal static string WithoutSeedingMinute(string json) =>
+        System.Text.RegularExpressions.Regex.Replace(json, @"(catalogVersion\\u0022:\\u0022\d+)-\d{12}", "$1-<seeded>");
+}
+
 internal sealed class MovableClock(DateTimeOffset now) : TimeProvider
 {
     public DateTimeOffset Now { get; set; } = now;
@@ -42,11 +52,11 @@ public abstract class F9Base : LegacyCaptureBase
         return await body(operations, service, store, db);
     }
 
-    internal Task<EngineOperationReport> PublishAsync(bool execute = true, EngineOperatorRole role = EngineOperatorRole.Operator, string? expected = null) =>
-        WithToolsAsync((o, _, _, _) => o.PublishAsync(role, execute, expected));
+    internal Task<EngineOperationReport> PublishAsync(bool execute = true, string? expected = null) =>
+        WithToolsAsync((o, _, _, _) => o.PublishAsync(execute, expected));
 
-    internal static EngineActivationRequest Request(int config, string hash, int active, string id = "act-1", bool execute = true, EngineOperatorRole role = EngineOperatorRole.Owner,
-        string authorization = "owner-2026-12-23#1", string reason = "rehearsal") => new(config, hash, authorization, id, active, reason, role, execute);
+    internal static EngineActivationRequest Request(int config, string hash, int active, string id = "act-1", bool execute = true,
+        string reference = "rehearsal-note-1", string reason = "rehearsal") => new(config, hash, reference, id, active, reason, execute);
 
     internal Task<EngineOperationReport> ActivateAsync(EngineActivationRequest request) => WithToolsAsync((o, _, _, _) => o.ActivateAsync(request));
 
@@ -78,14 +88,14 @@ public abstract class F9Base : LegacyCaptureBase
     }
 
     /// <summary>The catalog and the context a plan operation would generate with, and the block it generates for a profile: the same calls the plan service makes, with the same steering.</summary>
-    internal async Task<string> GenerateAsync(EngineSnapshot snapshot, PlanProfile profile, int seed, IReadOnlyList<string>? previous = null)
+    internal async Task<string> GenerateAsync(EngineSnapshot snapshot, PlanProfile profile, int seed, IReadOnlyList<string>? previous = null, bool raw = false)
     {
         using var db = Fixture.NewContext();
         var candidates = ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(), snapshot.Context).Candidates;
         var steering = snapshot.Context.Objective?.Steering(profile.Goal.ToString(), seed, candidates, previous, new HashSet<string>(StringComparer.Ordinal));
         var generation = MesocycleGenerator.Generate(profile, seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates, previous, observer: steering);
-        // The catalog version stamped in every exercise is "<seed version>-<minute the catalog was seeded>": the one thing of a generation that depends on when the database was built.
-        return System.Text.RegularExpressions.Regex.Replace(System.Text.Json.JsonSerializer.Serialize(generation), @"catalogVersion\\u0022:\\u0022[^\\]+\\u0022", "catalogVersion\\u0022:\\u0022-\\u0022");
+        var json = System.Text.Json.JsonSerializer.Serialize(generation);
+        return raw ? json : F9Json.WithoutSeedingMinute(json);
     }
 }
 

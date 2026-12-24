@@ -45,18 +45,23 @@ public static class PriorityCandidateText
     }
 }
 
-/// <summary>One row of the catalog as the candidate sees it: the movement pattern and whether the exercise can be selected (only those are classified).</summary>
-public sealed record CatalogEntry(string Pattern, bool Active);
+/// <summary>
+/// One row of the catalog as the candidate sees it: the movement pattern, whether the exercise can be selected (only those are classified) and the seed version of the row,
+/// which is the content version of the entry (it moves when the entry is revised) and never a date.
+/// </summary>
+public sealed record CatalogEntry(string Pattern, bool Active, int SeedVersion = 0);
 
 /// <summary>
-/// The identity of the catalog a candidate was classified against: the id, movement pattern and active flag of every row, in ordinal order. The primary groups are NOT
+/// The identity of the catalog a candidate was classified against: the id, movement pattern, active flag and seed (content) version of every row, in ordinal order. It never
+/// contains a time: the catalog version a plan stamps on its exercises is "seed version-minute of the last update", and the minute is PROVENANCE (when this database was
+/// seeded), different in two databases with identical content, so it can neither identify a catalog nor be allowed to hide a difference between two of them. The primary groups are NOT
 /// part of it: they come from the contribution set the configuration carries, whose own hash is stored beside it, so the two identities never overlap. An exercise that
 /// becomes active, or changes pattern, after the candidate was published is therefore a different catalog: it has no cell, and the candidate is refused, never guessed.
 /// </summary>
 public static class ObjectiveCatalogIdentity
 {
     public static string Of(IReadOnlyDictionary<string, CatalogEntry> catalog) =>
-        EngineCanonical.Sha256Hex(string.Join('\n', catalog.OrderBy(e => e.Key, StringComparer.Ordinal).Select(e => $"{e.Key}|{e.Value.Pattern}|{(e.Value.Active ? 1 : 0)}")));
+        EngineCanonical.Sha256Hex(string.Join('\n', catalog.OrderBy(e => e.Key, StringComparer.Ordinal).Select(e => $"{e.Key}|{e.Value.Pattern}|{(e.Value.Active ? 1 : 0)}|{e.Value.SeedVersion}")));
 }
 
 /// <summary>What a published candidate configuration is made of, before it is written anywhere.</summary>

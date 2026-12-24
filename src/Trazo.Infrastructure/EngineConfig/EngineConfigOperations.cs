@@ -12,11 +12,14 @@ namespace Trazo.Infrastructure.EngineConfig;
 // activate, roll back and report the status. They are the ONLY route that appends a non-legacy line to the activation log, and nothing calls them on its own:
 // the surface is the command line of the API assembly (see Program.cs), run by a person on the host, never an HTTP endpoint.
 //
+// WHO MAY WRITE. The command line cannot authenticate anyone, so no role, actor or authorization reference typed on it is believed. Publishing, activating and rolling
+// back are refused unless the database they would write to is proven, from its own properties, to be a disposable rehearsal database (EngineOperationTarget); the check
+// is made here, on the connection that writes, so calling these methods directly changes nothing. Status and validation only read and work anywhere. Real operations on a
+// real database need an authenticated path that does not exist yet.
+//
 // Publishing writes rows that are sealed by the database itself (the five tables refuse UPDATE and DELETE) and changes nothing the engine does. Activating is a
-// separate act: it needs the owner role, the hash of the manifest the owner reviewed, an authorization reference, and the configuration that is in force now,
+// separate act: it needs the hash of the manifest that was reviewed, a reference (a note: recorded, never checked), and the configuration that is in force now,
 // so a stale or different request is refused instead of applied. Rolling back is an activation of an earlier configuration: a new line, never an edit.
-
-public enum EngineOperatorRole { None, Operator, Owner }
 
 public sealed record EngineOperationReport(
     string Operation, bool Accepted, bool Executed, IReadOnlyList<string> Findings, EngineConfigManifest? Manifest, string? ManifestHash,
@@ -26,9 +29,12 @@ public sealed record EngineOperationReport(
         new JsonSerializerOptions { WriteIndented = true });
 }
 
-/// <summary>What an activation or a rollback asks for. Every field is required: there is no default that could make it mean something else.</summary>
+/// <summary>
+/// What an activation or a rollback asks for. Every field is required: there is no default that could make it mean something else. <c>Reference</c> is a note the
+/// person typed (a ticket, a decision id): it is recorded in the log and never taken as proof of anything. There is deliberately no role and no actor.
+/// </summary>
 public sealed record EngineActivationRequest(
-    int ConfigId, string ManifestHash, string AuthorizationRef, string ActivationId, int ExpectedActiveConfigId, string Reason, EngineOperatorRole Role, bool Execute,
+    int ConfigId, string ManifestHash, string Reference, string ActivationId, int ExpectedActiveConfigId, string Reason, bool Execute,
     string Scope = EngineConfigResolver.Global);
 
 public sealed class EngineConfigOperations(
@@ -36,6 +42,15 @@ public sealed class EngineConfigOperations(
 {
     public const string AdvisoryLockKey = "SELECT pg_advisory_xact_lock(731904222)";
     public static readonly EngineConfigPolicy Policy = EngineConfigPolicy.F9;
+
+    /// <summary>What the log and the rows say about who wrote them: never a person, because none was authenticated.</summary>
+    public const string RehearsalActor = "rehearsal";
+
+    private async Task<TargetVerdict> TargetAsync(CancellationToken ct) => await EngineOperationTarget.InspectAsync(db, ct);
+
+    private static EngineOperationReport Blocked(string operation, TargetVerdict target) =>
+        new(operation, false, false, [$"V-X06 {operation} is only allowed on a disposable rehearsal database, and this target is not one: {target.Reason}"], null, null,
+            new Dictionary<string, string> { ["target"] = target.Description, ["targetAllowed"] = "False" });
 
     // ------------------------------------------------------------------------------------------------------------------------------ validate / publish
 
@@ -47,10 +62,10 @@ public sealed class EngineConfigOperations(
     /// Idempotent: a second call finds the same content and answers with the rows already there. Without <paramref name="execute"/> it only says what it would do.
     /// Never touches the activation log.
     /// </summary>
-    public async Task<EngineOperationReport> PublishAsync(EngineOperatorRole role, bool execute, string? expectedManifestHash, CancellationToken ct = default)
+    public async Task<EngineOperationReport> PublishAsync(bool execute, string? expectedManifestHash, CancellationToken ct = default)
     {
-        if (role is not (EngineOperatorRole.Operator or EngineOperatorRole.Owner))
-            return Refuse("publish", "V-X01 publishing needs the operator or the owner role");
+        var target = await TargetAsync(ct);
+        if (!target.Allowed) return Blocked("publish", target);
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         if (db.Database.IsNpgsql()) await db.Database.ExecuteSqlRawAsync(AdvisoryLockKey, ct);
         var plan = await PlanAsync("publish", ct);
@@ -79,7 +94,7 @@ public sealed class EngineConfigOperations(
         {
             ConfigId = manifest.ConfigId, SchemaVersion = manifest.SchemaVersion, ContributionSet = manifest.ContributionSet, PriorityModel = manifest.PriorityModel,
             SelectionRule = manifest.SelectionRule, EngineMin = manifest.EngineMin, ParentConfigId = manifest.ParentConfigId, ChangeKind = manifest.ChangeKind,
-            ConfigHash = plan.Report.ManifestHash!, CreatedAt = now, AuthorRole = role.ToString().ToLowerInvariant(), Note = "Published, not activated."
+            ConfigHash = plan.Report.ManifestHash!, CreatedAt = now, AuthorRole = RehearsalActor, Note = "Published, not activated."
         });
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
@@ -159,6 +174,8 @@ public sealed class EngineConfigOperations(
     /// </summary>
     public async Task<EngineOperationReport> RollbackAsync(EngineActivationRequest request, bool targetIsPrevious, CancellationToken ct = default)
     {
+        var target = await TargetAsync(ct);
+        if (!target.Allowed) return Blocked("rollback", target);
         if (targetIsPrevious)
         {
             var log = await store.LoadLogAsync(ct);
@@ -181,12 +198,13 @@ public sealed class EngineConfigOperations(
 
     private async Task<EngineOperationReport> ApplyAsync(string operation, EngineActivationRequest request, CancellationToken ct)
     {
+        var target = await TargetAsync(ct);
+        if (!target.Allowed) return Blocked(operation, target);
         var findings = new List<string>();
-        if (request.Role != EngineOperatorRole.Owner) findings.Add("V-X06 activating or rolling back needs the owner role");
         if (string.IsNullOrWhiteSpace(request.ManifestHash)) findings.Add("V-X07 the hash of the manifest that was reviewed is required");
-        if (string.IsNullOrWhiteSpace(request.AuthorizationRef)) findings.Add("V-X07 the reference of the owner's authorization is required");
+        if (string.IsNullOrWhiteSpace(request.Reference) || request.Reference.Length > 100) findings.Add("V-X07 a reference (a note, up to 100 characters) is required");
         if (string.IsNullOrWhiteSpace(request.ActivationId)) findings.Add("V-X07 an activation id is required (it is what makes a repeated request recognisable)");
-        if (string.IsNullOrWhiteSpace(request.Reason)) findings.Add("V-X07 a reason is required");
+        if (string.IsNullOrWhiteSpace(request.Reason) || request.Reason.Length > 200) findings.Add("V-X07 a reason (up to 200 characters) is required");
         if (findings.Count > 0) return new(operation, false, false, findings, null, null, new Dictionary<string, string>());
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
@@ -196,7 +214,7 @@ public sealed class EngineConfigOperations(
         var known = await store.ConfigIdsAsync(ct);
         var now = clock.GetUtcNow();
         var inForce = EngineConfigResolver.At(log, request.Scope, now, known);
-        var details = new Dictionary<string, string> { ["configInForce"] = inForce.ConfigId?.ToString() ?? "none", ["target"] = request.ConfigId.ToString(), ["scope"] = request.Scope };
+        var details = new Dictionary<string, string> { ["configInForce"] = inForce.ConfigId?.ToString() ?? "none", ["target"] = request.ConfigId.ToString(), ["scope"] = request.Scope, ["target"] = target.Description, ["targetAllowed"] = "True" };
 
         // A request that was already carried out is recognised, not repeated.
         var repeated = log.FirstOrDefault(l => string.Equals(l.ActivationId, request.ActivationId, StringComparison.Ordinal));
@@ -239,12 +257,12 @@ public sealed class EngineConfigOperations(
 
         db.EngineActivations.Add(new EngineActivation
         {
-            ActivationId = request.ActivationId, ConfigId = request.ConfigId, Scope = request.Scope, ActivatedAt = now, ActorRole = request.Role.ToString().ToLowerInvariant(),
-            Reason = $"{request.Reason} [{operation}; manifest {manifestHash}; authorization {request.AuthorizationRef}; replaces {inForce.ConfigId}]", Shadow = false
+            ActivationId = request.ActivationId, ConfigId = request.ConfigId, Scope = request.Scope, ActivatedAt = now, ActorRole = RehearsalActor,
+            Reason = $"{request.Reason} [{operation}; manifest {manifestHash}; reference (a note, not checked) {request.Reference}; replaces {inForce.ConfigId}]", Shadow = false
         });
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
-        logger.LogWarning("Engine configuration {ConfigId} is now in force ({Operation}); it replaced {Previous}. Authorization {Authorization}.", request.ConfigId, operation, inForce.ConfigId, request.AuthorizationRef);
+        logger.LogWarning("Engine configuration {ConfigId} is now in force ({Operation}); it replaced {Previous}. Reference {Reference}.", request.ConfigId, operation, inForce.ConfigId, request.Reference);
         return new(operation, true, true, [], manifest, manifestHash, details);
     }
 
@@ -260,6 +278,9 @@ public sealed class EngineConfigOperations(
             ["configInForce"] = inForce.ConfigId?.ToString() ?? "none", ["source"] = inForce.Source.ToString(), ["publishedConfigs"] = string.Join(",", known.Order()),
             ["logLines"] = log.Count.ToString(), ["lastLine"] = log.Count == 0 ? "none" : $"{log[^1].ActivationId}->{log[^1].ConfigId}"
         };
+        var verdict = await TargetAsync(ct);
+        details["target"] = verdict.Description;
+        details["writesAllowed"] = verdict.Allowed.ToString();
         var findings = new List<string>();
         EngineConfigManifest? manifest = null;
         string? hash = null;
