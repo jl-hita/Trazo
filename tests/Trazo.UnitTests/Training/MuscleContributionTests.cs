@@ -197,7 +197,7 @@ public sealed class MuscleContributionTests
     [Fact]
     public void NoEngineOrApplicationCodeCompareAContributionWithABareThreshold()
     {
-        var allowed = new[] { "MuscleContribution.cs", "TrainingPrescription.cs", "ExerciseMetadataValidator.cs", "AdminExercisesEndpoints.cs" };
+        var allowed = new[] { "MuscleContribution.cs", "TrainingPrescription.cs", "ExerciseMetadataValidator.cs", "AdminExercisesEndpoints.cs", "ExerciseContributionKeeper.cs" };
         var pattern = new Regex(@"(Contribution|contributions|Contributions\(\)|share|Coefficient)[^;]*(>=|<=| > | < |==|!=) ?(TrainingStimulus\.(Indirect|Direct)|[01](\.\d+)?m)\b", RegexOptions.Compiled);
         var offenders = new List<string>();
         foreach (var file in Directory.EnumerateFiles(Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "src"), "*.cs", SearchOption.AllDirectories)

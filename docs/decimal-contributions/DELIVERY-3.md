@@ -33,8 +33,10 @@ A relation outside the exercise's lists cannot be written in the column (the cat
 
 ## 5. Tests
 
-* `Planning/CatalogDecimalContributionTests` (46): the eleven tenths as secondary and as primary (above zero), role intact for every combination (primary 0.7/0.8/0.5/0.1, secondary 0.7/0.9/1.0), a primary at zero refused except in cardio,
+* `Planning/CatalogDecimalContributionTests` (34): the eleven tenths as secondary and as primary (above zero), role intact for every combination (primary 0.7/0.8/0.5/0.1, secondary 0.7/0.9/1.0), a primary at zero refused except in cardio,
   the eight invalid values refused for both roles with the reason of the set validator, a coefficient outside the lists refused, the effective list following the coefficients, `ExerciseContributionKeeper`.
+* Regression (EngineConfig, Planning, Training, Catalog, Admin, Exercise, Seed): 5210 tests, 5049 passed, 156 skipped, 5 failed (17 m 12 s). The failures were tests that pinned the old catalog rule or listed the readers of the column:
+  two catalog cases (a primary at 0.5 and a secondary at 1 are valid now), the admin API test that stored 0.25 (now 0.3), the source scan and the reader allow-list (the moved `ExerciseContributionKeeper`). They were adapted and the four affected classes rerun: 86 of 86 passed; the whole regression was not rerun afterwards.
 * Existing: `ExerciseMetadataValidatorTests` (seed entries still valid), the DecimalContributionStudy and its regenerated report, `Delivery3EvaluationTests` (2).
 
 ## 6. Evaluation D (`delivery-3/EVALUATION-DELIVERY-3.txt`)
