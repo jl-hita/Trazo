@@ -1,6 +1,6 @@
 # F9.6 — Prioritized review of the candidate cells (24-12-2026)
 
-Status: **review done, no cell changed.** The candidate set (`f5.7-candidate-1`, hash `e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b`) is exactly as published in F9.1: nothing is regenerated, published or activated. This covers condition 2 of decision D-28 (conditional), in proportion to impact, with the evidence found and the limits stated.
+Status: **review done; the two pairs were equalised afterwards (decision D-43, see `docs/f9-6-pair-equalisation.md`).** The sentence that follows describes the review as it was when written. The candidate set (`f5.7-candidate-1`, hash `e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b`) is exactly as published in F9.1: nothing is regenerated, published or activated. This covers condition 2 of decision D-28 (conditional), in proportion to impact, with the evidence found and the limits stated.
 
 ## 1. Which cells decide the most holes
 
