@@ -55,6 +55,9 @@ public sealed class EngineConfigPureTests
 
     [Theory]
     [InlineData(0.35)]
+    [InlineData(0.15)]
+    [InlineData(0.55)]
+    [InlineData(0.95)]
     [InlineData(0.05)]
     [InlineData(0.25)]
     [InlineData(1.1)]
@@ -74,6 +77,24 @@ public sealed class EngineConfigPureTests
     [InlineData("1.0")]
     public void EveryTenthFromZeroToOneIsOnTheDecimalScale(string value) =>
         Assert.Empty(EngineConfigValidator.ContributionSet(Set(("squat", [("Quadriceps", decimal.Parse(value, System.Globalization.CultureInfo.InvariantCulture))])).ToCanonicalJson(), null, Catalog, null));
+
+    [Fact]
+    public void EveryValueOfTheScaleSurvivesTheCanonicalFormAndAReadBack_AndNonNumbersNeverParse()
+    {
+        for (var tenth = 0; tenth <= 10; tenth++)
+        {
+            var value = tenth / 10m;
+            var content = Set(("squat", [("Quadriceps", value)]));
+            var back = ContributionSetContent.Parse(content.ToCanonicalJson(), out var duplicates);
+            Assert.Empty(duplicates);
+            Assert.Equal(value, back.Exercises["squat"]["Quadriceps"]);
+            Assert.Equal(content.Hash(), back.Hash());
+            Assert.Empty(EngineConfigValidator.ContributionSet(content.ToCanonicalJson(), content.Hash(), Catalog, null));
+        }
+        // NaN and infinity are not decimals and not JSON: stored content that holds them cannot even be read.
+        foreach (var bad in new[] { "NaN", "Infinity", "-Infinity", "1e400", "\"0.5\"" })
+            Assert.ThrowsAny<Exception>(() => ContributionSetContent.Parse("{\"exercises\":{\"squat\":{\"Quadriceps\":" + bad + "}}}", out _));
+    }
 
     [Fact]
     public void TheDecimalScaleKeepsTheLegacyValuesAndTheSealedLegacyHash()
