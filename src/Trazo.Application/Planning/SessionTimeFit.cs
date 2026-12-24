@@ -81,7 +81,7 @@ internal static class SessionTimeFit
             // A hip hinge looks spare for the glutes when it is what the week has for the hamstrings.
             bool NeededForHamstrings(TrainingExercisePrescription e, int sets) =>
                 profile.Goal == TrainingGoal.Hypertrophy &&
-                e.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) is var share and >= 1m &&
+                e.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings) && e.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) is var share and > 0m &&
                 volume.GetValueOrDefault(TrainingMuscleGroup.Hamstrings) - share * (sets == 0 ? e.Sets : sets) < ProtectedWeeklyHamstringSets;
 
             TrainingExercisePrescription? Best(Func<TrainingExercisePrescription, bool> wanted, Func<TrainingExercisePrescription, int> sets) =>

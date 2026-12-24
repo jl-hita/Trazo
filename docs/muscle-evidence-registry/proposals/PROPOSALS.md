@@ -89,4 +89,4 @@ The planning code treats a contribution of exactly 1.0 as the primary muscle of 
 
 ### Versions and reproduction
 
-Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`372d83c44f365b73bcad00934ab94d977550d18ac1a6cdaa1fd0cea49b5b415b`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.
+Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`3f2e8687162841124e8399c4bc4464ef596766f7b9170358adcea4cb9a1b808c`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.

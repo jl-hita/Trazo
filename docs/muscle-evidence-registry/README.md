@@ -47,6 +47,8 @@ The registry stores neither the legacy coefficient nor the catalog data: the cat
 
 ## Provenance and limits of version 1
 
+Version 3 (24-12-2026) changes only how two sources were accessed: `REF-0047` (Maeo 2021, PMC7969179: introduction, methods and results read; discussion and limitations not verified) and `REF-0005` (Krause Neto 2025, PMC12018462: introduction, methods and part of the results read; forest plots and discussion not read) are now `PartialText`, and `RX-0002` was removed because it duplicated `REF-0039` (Morin 2025). No relation, class or evidence link changed. `REF-0009` (Lanza 2024) stays abstract-only: it is not open access.
+
 Version 2 (24-12-2026) is version 1 plus three reviewed changes: `REF-0007` (Maeo 2024) was read in full from the accepted manuscript; `RX-0001` (Kinoshita 2023, read in full in review D-38) and its evidence link for `seated-calf-raise` / Calves were added; `RX-0002` and `RX-0003` (abstracts read for D-31) were added without linking them to any relation yet. Version 1 is the proposal of 2026-12-20 and the scientific source register of the same audit dossier (both outside the repository), restated in this structure. **Nothing was added and no source was re-graded**:
 
 * Source quality is graded apart (`proposals/SOURCE-GRADING.md`): from design and measurement only; the document read sets the confidence of the grade, never the tier; duration and sample size are not recorded in the register and are listed as not recorded.

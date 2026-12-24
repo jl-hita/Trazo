@@ -49,7 +49,7 @@ public static class PriorityCandidateText
 /// One row of the catalog as the candidate sees it: the movement pattern, whether the exercise can be selected (only those are classified) and the seed version of the row,
 /// which is the content version of the entry (it moves when the entry is revised) and never a date.
 /// </summary>
-public sealed record CatalogEntry(string Pattern, bool Active, int SeedVersion = 0);
+public sealed record CatalogEntry(string Pattern, bool Active, int SeedVersion = 0, IReadOnlyList<string>? PrimaryMuscles = null);
 
 /// <summary>
 /// The identity of the catalog a candidate was classified against: the id, movement pattern, active flag and seed (content) version of every row, in ordinal order. It never
@@ -83,8 +83,7 @@ public static class ObjectiveCandidateBuilder
         PriorityModelContent parent, ContributionSetContent contributions, IReadOnlyDictionary<string, CatalogEntry> catalog, string engineVersion)
     {
         var active = ActivePatterns(catalog);
-        var primaryGroups = contributions.Exercises.Where(e => active.ContainsKey(e.Key)).ToDictionary(
-            e => e.Key, e => (IReadOnlyList<string>)e.Value.Where(v => v.Value == 1m).Select(v => v.Key).OrderBy(g => g, StringComparer.Ordinal).ToArray(), StringComparer.Ordinal);
+        var primaryGroups = PrimaryMuscleRole.OfCatalog(contributions, catalog);   // the role comes from the catalog's primary list, not from a coefficient of exactly 1.0
         var set = new PriorityCandidateSet(PriorityCandidateData.HypertrophyCells(primaryGroups), PriorityCandidateData.LiftCells(active));
         var content = new ObjectivePriorityContent(
             PriorityCandidateSet.SetId, PriorityCandidateRules.RuleVersion, set.Hash(), contributions.Hash(), ObjectiveCatalogIdentity.Of(catalog), set.ToCanonicalText());

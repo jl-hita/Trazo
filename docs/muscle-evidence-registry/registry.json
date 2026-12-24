@@ -1,20 +1,20 @@
 {
- "registryVersion": 2,
+ "registryVersion": 3,
  "schemaVersion": 1,
  "createdOn": "2026-12-24",
  "basis": "Muscle-model proposal of 2026-12-20 (audit dossier, outside the repository) and the scientific source register of the same dossier (REF-0001 to REF-0091). Version 2 adds only what is listed under supersedes; nothing else was added or re-graded.",
  "coefficientsIncluded": false,
  "supersedes": {
-  "registryVersion": 1,
-  "note": "Version 1 (PR 426) is kept in the repository history. Changes in version 2: REF-0007 read in full; source RX-0001 and its evidence link added for seated-calf-raise / Calves (review D-38); sources RX-0002 (Morin 2025) and RX-0003 (Pereira 2024) added from the D-31 search, not yet linked to any relation."
+  "registryVersion": 2,
+  "note": "Versions 1 and 2 (PR 426, PR 427) are kept in the repository history. Changes in version 3: REF-0047 (Maeo 2021) and REF-0005 (Krause Neto 2025) read as partial text; source RX-0002 of version 2 removed because it duplicated REF-0039 (Morin 2025), and RX-0003 (Pereira 2024) keeps its id. Changes in version 2, kept: REF-0007 read in full; source RX-0001 and its evidence link added for seated-calf-raise / Calves (review D-38); source RX-0003 (Pereira 2024) added from the D-31 search, not yet linked to any relation."
  },
  "files": {
-  "sources.json": "76be4e6784389037c8808fed95e583b66fcc53fcd072e1b3e542941eccdd30e1",
-  "evidence.json": "d08e5ef7b4064da99b253368e0f841dbf959deba766a013520ca3e40f9401f89",
-  "inferences.json": "372d83c44f365b73bcad00934ab94d977550d18ac1a6cdaa1fd0cea49b5b415b"
+  "sources.json": "b7c70a75566e44d45835d2592e783fa738c331b3dda014b9a740f56983f14537",
+  "evidence.json": "2289bea2f8fa7517c83abde22689f893e67fdb12382091a0c29351da00858a98",
+  "inferences.json": "3f2e8687162841124e8399c4bc4464ef596766f7b9170358adcea4cb9a1b808c"
  },
  "counts": {
-  "sources": 94,
+  "sources": 93,
   "evidence": 366,
   "inferences": 479
  },

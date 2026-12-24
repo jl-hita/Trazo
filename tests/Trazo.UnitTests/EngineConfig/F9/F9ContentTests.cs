@@ -14,7 +14,7 @@ public sealed class F9ContentTests
         PriorityCandidateFixture.Catalog.ToDictionary(i => i.Id, i => i.SelectionPriority, StringComparer.Ordinal),
         PriorityCandidateFixture.Catalog.Where(i => !string.IsNullOrEmpty(i.LiftSpecificity)).ToDictionary(i => i.Id, i => i.LiftSpecificity, StringComparer.Ordinal));
 
-    internal static readonly IReadOnlyDictionary<string, CatalogEntry> CatalogOf = PriorityCandidateFixture.PatternOf.ToDictionary(p => p.Key, p => new CatalogEntry(p.Value, true), StringComparer.Ordinal);
+    internal static readonly IReadOnlyDictionary<string, CatalogEntry> CatalogOf = PriorityCandidateFixture.PatternOf.ToDictionary(p => p.Key, p => new CatalogEntry(p.Value, true, 0, PriorityCandidateFixture.Catalog.Single(i => i.Id == p.Key).PrimaryMuscles), StringComparer.Ordinal);
 
     internal static ObjectiveCandidateBuild Build() => ObjectiveCandidateBuilder.Build(Parent, Contributions, CatalogOf, TrainingProgramGenerator.EngineVersion);
 
