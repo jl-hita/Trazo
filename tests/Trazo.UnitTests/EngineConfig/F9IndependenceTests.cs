@@ -167,7 +167,8 @@ public sealed class F9IndependenceTests
         var writers = files.Where(f => Regex.IsMatch(File.ReadAllText(f),
                 @"\b(EngineContributionSets|EnginePriorityModels|EngineSelectionRules|EngineConfigs|EngineActivations)\.(Add|AddRange|AddAsync|Remove|Update)\b|INSERT\s+INTO\s+engine_|UPDATE\s+engine_|DELETE\s+FROM\s+engine_"))
             .Select(Path.GetFileName).Order(StringComparer.Ordinal).ToArray();
-        // There is no route, command or job that publishes or activates anything but the legacy configuration: pinned, so a new writer needs a reason written here.
-        Assert.Equal(["EngineConfigPublisher.cs"], writers);
+        // Pinned, so a new writer needs a reason written here. The publisher writes the legacy configuration (at start-up, from the catalog); since F9.3 the operations
+        // (a console command run by a person: publish, activate, roll back) are the only other writer, and they are tested for what they refuse.
+        Assert.Equal(["EngineConfigOperations.cs", "EngineConfigPublisher.cs"], writers);
     }
 }

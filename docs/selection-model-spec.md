@@ -111,6 +111,7 @@ is a data decision (D-33), not a modelling one.
 | D-32 | Read the tolerance memory by date (84 days) instead of through the 40-session cap. | Pending a real dependency: it changes production behaviour and needs its own authorisation |
 | D-33 | Do not add resistance-profile, range-of-motion or muscle-length fields to the catalog now. | Accepted: no validated source; evaluation keeps declaring the limit |
 | D-39 | F9 readiness (see `f9-activation-readiness.md`): the candidate is not ready to activate. Blockers: no production consumer, no storage of the candidate in the sealed priority model, no publication/activation/rollback operation. Owner decisions pending: productive use (D-28) and acceptance of the strict hierarchy. | Proposed |
+| D-40 | F9.1–F9.4 implemented (see `f9-implementation.md`): the candidate is storable (objective section of the priority model, rule `f5.7-candidate-1`, no migration), consumed in production code through the neutral steering seam only when the configuration in force names it, and publishable, activatable and revertible by the console command `--engine-config`, hash-bound and **only on a database proven to be a disposable rehearsal one**: the command line cannot authenticate a role or an actor (declared roles were removed on 2026-12-24), so real operations stay blocked until an authenticated path exists. Not activated. D-28 and D-39b remain the owner's. | Implemented, not activated |
 
 ### 1.9 Why D-27 is rejected
 

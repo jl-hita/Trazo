@@ -12,6 +12,11 @@ public sealed record EngineConfigPolicy(IReadOnlySet<string> Scopes, IReadOnlySe
 {
     /// <summary>Stage F3: only the legacy configuration, globally (decision D-I1, precision P2).</summary>
     public static EngineConfigPolicy F3 { get; } = new(new HashSet<string> { "global" }, new HashSet<string> { "legacy" });
+    /// <summary>
+    /// F9: the legacy configuration and configurations that change priorities and selection rule, globally. Coefficients stay out: a coefficients change is another
+    /// step with its own validation (F12) and no stage of F9 can activate one.
+    /// </summary>
+    public static EngineConfigPolicy F9 { get; } = new(new HashSet<string> { "global" }, new HashSet<string> { "legacy", "priorities" });
     public static EngineConfigPolicy Unrestricted { get; } =
         new(new HashSet<string> { "global", "hypertrophy", "strength" }, new HashSet<string>(EngineConfigManifest.ChangeKinds));
 }
@@ -75,6 +80,59 @@ public static class EngineConfigValidator
         }
         if (storedHash is not null && storedHash != EngineCanonical.Sha256Hex(contentJson))
             issues.Add(new("V-P21", "the stored hash does not match the content"));
+        return issues;
+    }
+
+    /// <summary>
+    /// F9.1: the rules an objective-priority model and its selection rule must meet (V-O codes). Pure. A model without the section has nothing to check here;
+    /// a rule that names the candidate needs the section, and a section needs its rule: the pair travels together or not at all.
+    /// </summary>
+    public static IReadOnlyList<ConfigIssue> ObjectivePriorities(
+        PriorityModelContent model, ContributionSetContent contributions, IReadOnlyDictionary<string, CatalogEntry> catalog, SelectionRuleContent rule)
+    {
+        var issues = new List<ConfigIssue>();
+        var section = model.Objective;
+        if (section is null)
+        {
+            if (rule.Rule != SelectionRuleContent.LegacyName) issues.Add(new("V-O01", $"the rule {rule.Rule} needs an objective-priority section and the model has none"));
+            return issues;
+        }
+        if (rule.Rule != section.RuleVersion) issues.Add(new("V-O01", $"the rule is {rule.Rule} and the section was written for {section.RuleVersion}"));
+        if (!ObjectiveCandidateBuilder.KnownRules.Contains(section.RuleVersion, StringComparer.Ordinal) || section.RuleVersion == SelectionRuleContent.LegacyName)
+            issues.Add(new("V-O01", $"the rule version {section.RuleVersion} is not one this engine can apply"));
+        if (section.SetId != PriorityCandidateSet.SetId) issues.Add(new("V-O01", $"the set {section.SetId} is not one this engine knows"));
+        if (!rule.Parameters.TryGetValue("setHash", out var ruleSetHash) || ruleSetHash != section.SetHash)
+            issues.Add(new("V-O07", "the rule does not name the hash of the set it applies"));
+
+        PriorityCandidateSet set;
+        try { set = section.ParseCells(); }
+        catch (Exception exception) when (exception is FormatException or ArgumentException or OverflowException)
+        {
+            issues.Add(new("V-O02", $"the cells cannot be read: {exception.Message}"));
+            return issues;
+        }
+        if (set.Hash() != section.SetHash || EngineCanonical.Sha256Hex(section.Cells) != section.SetHash)
+            issues.Add(new("V-O03", "the cells do not match the hash of the set"));
+        if (contributions.Hash() != section.ContributionSetHash)
+            issues.Add(new("V-O04", "the set was classified against another contribution set than the one the configuration carries"));
+        if (ObjectiveCatalogIdentity.Of(catalog) != section.CatalogHash)
+            issues.Add(new("V-O05", "the catalog is not the one the set was classified against"));
+        var patternOf = ObjectiveCandidateBuilder.ActivePatterns(catalog);
+        var primary = contributions.Exercises.Where(e => patternOf.ContainsKey(e.Key)).SelectMany(e => e.Value.Where(v => v.Value == 1m).Select(v => (e.Key, v.Key))).ToArray();
+        issues.AddRange(PriorityCandidateValidator.Validate(set, primary, patternOf.Keys.ToArray(), patternOf).Select(p => new ConfigIssue("V-O06", p)));
+        return issues;
+    }
+
+    /// <summary>F9.1 (V-O08): a model that adds the objective section must carry the legacy priorities and specificities of its parent unchanged.</summary>
+    public static IReadOnlyList<ConfigIssue> ObjectiveModelKeepsParent(PriorityModelContent parent, PriorityModelContent model)
+    {
+        var issues = new List<ConfigIssue>();
+        foreach (var (id, priority) in parent.LegacyPriority)
+            if (!model.LegacyPriority.TryGetValue(id, out var now) || now != priority) issues.Add(new("V-O08", $"legacy priority of {id} differs from the parent's"));
+        foreach (var id in model.LegacyPriority.Keys.Except(parent.LegacyPriority.Keys)) issues.Add(new("V-O08", $"legacy priority of {id} is not in the parent"));
+        foreach (var (id, specificity) in parent.LiftSpecificity)
+            if (!model.LiftSpecificity.TryGetValue(id, out var now) || now != specificity) issues.Add(new("V-O08", $"lift specificity of {id} differs from the parent's"));
+        foreach (var id in model.LiftSpecificity.Keys.Except(parent.LiftSpecificity.Keys)) issues.Add(new("V-O08", $"lift specificity of {id} is not in the parent"));
         return issues;
     }
 

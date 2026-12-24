@@ -106,7 +106,8 @@ public sealed class EngineSnapshotTests : LegacyCaptureBase
             .Where(f => File.ReadAllText(f).Contains(".SnapshotAsync(")).Select(Path.GetFileName).Order().ToList();
         // EngineFunctionalSmokeService runs the post-deployment functional check (a command, never a route): one resolution, nothing applied.
         // EngineReadinessService is the readiness probe: it resolves the configuration once per probe and applies nothing (it only reports).
-        Assert.Equal(["AdminOverviewService.cs", "AdminPlanningEndpoints.cs", "EngineFunctionalSmokeService.cs", "EngineReadinessService.cs", "TrainingPlanService.cs"], production);
+        // EngineConfigOperations (F9.3, a console command) reads the snapshot in force once, for its status report; it applies nothing.
+        Assert.Equal(["AdminOverviewService.cs", "AdminPlanningEndpoints.cs", "EngineConfigOperations.cs", "EngineFunctionalSmokeService.cs", "EngineReadinessService.cs", "TrainingPlanService.cs"], production);
         await Task.CompletedTask;
     }
 

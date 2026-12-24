@@ -420,10 +420,24 @@ public sealed class SequentialEvaluationTests
     private static IEnumerable<string> ProductFiles() => Directory.EnumerateFiles(Path.Combine(Repo(), "src"), "*.cs", SearchOption.AllDirectories).Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"));
 
     [Fact]
-    public void NoProductionFileKnowsTheCandidateTheSequentialEvaluationOrItsHypotheses()
+    public void NoProductionFileKnowsTheSequentialEvaluationOrItsHypotheses()
     {
-        var names = new[] { "PriorityCandidateSelector", "PriorityCandidateSet", "PriorityCandidateFact", "SeqRunner", "SeqRule", "SeqObserver", "SeqReport", "RuleVariant", "StimulusRedundancy", "f5.7-candidate" };
-        var allowed = new[] { Path.Combine("Trazo.Application", "EngineConfig") };   // where the candidate itself lives, inert, guarded by its own tests
+        var names = new[] { "SeqRunner", "SeqRule", "SeqObserver", "SeqReport", "RuleVariant", "StimulusRedundancy" };
+        foreach (var file in ProductFiles())
+        {
+            var text = File.ReadAllText(file);
+            foreach (var name in names) Assert.False(text.Contains(name, StringComparison.Ordinal), $"{Path.GetFileName(file)} mentions {name}");
+        }
+    }
+
+    // F9.2: the candidate rule now has a production consumer, and this is the whole list of places that may know it: the engine-configuration folder of the application
+    // (the rule and its data), and the two files of the infrastructure that read stored content (the cache that holds the parsed set). The plan service and the generator know
+    // only the ObjectiveSelection a snapshot hands them, never the set, the selector or the cells.
+    [Fact]
+    public void OnlyTheEngineConfigurationKnowsTheCandidateRule()
+    {
+        var names = new[] { "PriorityCandidateSelector", "PriorityCandidateSet", "PriorityCandidateFact", "f5.7-candidate" };
+        var allowed = new[] { Path.Combine("Trazo.Application", "EngineConfig"), Path.Combine("Trazo.Infrastructure", "EngineConfig", "EngineConfigStore.cs"), Path.Combine("Trazo.Infrastructure", "EngineConfig", "EngineConfigService.cs"), Path.Combine("Trazo.Infrastructure", "EngineConfig", "EngineConfigOperations.cs") };
         foreach (var file in ProductFiles().Where(f => !allowed.Any(a => f.Contains(a))))
         {
             var text = File.ReadAllText(file);
@@ -432,12 +446,12 @@ public sealed class SequentialEvaluationTests
     }
 
     [Fact]
-    public void TheSteeringSeamIsImplementedByNoProductionTypeButAPassThrough()
+    public void TheSteeringSeamIsImplementedOnlyByThePassThroughsAndTheObjectiveRule()
     {
-        var implementers = ProductFiles().Where(f => Regex.IsMatch(File.ReadAllText(f), @"class\s+\w+[^{]*:\s*[^{]*\bISelectionSteering\b")).Select(Path.GetFileName).ToArray();
-        Assert.Equal(["InheritedConstraintDeclaration.cs"], implementers);
+        var implementers = ProductFiles().Where(f => Regex.IsMatch(File.ReadAllText(f), @"class\s+\w+[^{]*:\s*[^{]*\bISelectionSteering\b")).Select(Path.GetFileName).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(["InheritedConstraintDeclaration.cs", "ObjectiveSteering.cs"], implementers);
         var users = ProductFiles().Where(f => File.ReadAllText(f).Contains("ISelectionSteering", StringComparison.Ordinal)).Select(Path.GetFileName).Order(StringComparer.Ordinal).ToArray();
-        Assert.Equal(["InheritedConstraintDeclaration.cs", "TrainingSelectionAccessories.cs", "TrainingSelectionRun.cs", "TrainingSelectionShortfall.cs", "TrainingSelectionSteering.cs"], users);
+        Assert.Equal(["InheritedConstraintDeclaration.cs", "ObjectiveSteering.cs", "TrainingSelectionAccessories.cs", "TrainingSelectionRun.cs", "TrainingSelectionShortfall.cs", "TrainingSelectionSteering.cs"], users);
     }
 
     [Fact]

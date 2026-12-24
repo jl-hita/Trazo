@@ -32,7 +32,8 @@ public sealed partial class TrainingPlanService
         var profile = parsed.Profile!;
         var generation = MesocycleGenerator.Generate(
             profile, ProgramLibrary.Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates.Candidates,
-            techniques: client.Techniques ? TechniqueAllowance.NoPain : null);
+            techniques: client.Techniques ? TechniqueAllowance.NoPain : null,
+            observer: (await ObjectiveSteeringAsync(profile, ProgramLibrary.Seed, candidates.Candidates, null, userId, null, ct))());
         if (!generation.Succeeded)
             return PlanResult<ProgramSheetView>.Fail(PlanFailure.GenerationFailed, "No se pudo generar un plan con ese perfil.",
                 new Dictionary<string, string[]> { ["plan"] = generation.Errors.ToArray() });

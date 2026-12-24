@@ -54,11 +54,13 @@ public sealed record ContributionSetContent(IReadOnlyDictionary<string, IReadOnl
 }
 
 /// <summary>The legacy priority of every exercise (what the catalog and Android call <c>selectionPriority</c>) and its lift specificity.</summary>
-public sealed record PriorityModelContent(IReadOnlyDictionary<string, int> LegacyPriority, IReadOnlyDictionary<string, string> LiftSpecificity)
+public sealed record PriorityModelContent(IReadOnlyDictionary<string, int> LegacyPriority, IReadOnlyDictionary<string, string> LiftSpecificity, ObjectivePriorityContent? Objective = null)
 {
+    /// <summary>The objective section is written only when there is one, so the canonical form (and the hash) of every model without it is the one it always had.</summary>
     public string ToCanonicalJson() => EngineCanonical.Object([
         new("legacyPriority", EngineCanonical.Object(LegacyPriority.Select(p => new KeyValuePair<string, string>(p.Key, p.Value.ToString(CultureInfo.InvariantCulture))))),
-        new("liftSpecificity", EngineCanonical.Object(LiftSpecificity.Select(p => new KeyValuePair<string, string>(p.Key, EngineCanonical.Quote(p.Value)))))]);
+        new("liftSpecificity", EngineCanonical.Object(LiftSpecificity.Select(p => new KeyValuePair<string, string>(p.Key, EngineCanonical.Quote(p.Value)))))
+        , .. Objective is null ? [] : new[] { new KeyValuePair<string, string>("objectivePriorities", Objective.ToCanonicalJson()) }]);
 
     public string Hash() => EngineCanonical.Sha256Hex(ToCanonicalJson());
 
@@ -68,13 +70,20 @@ public sealed record PriorityModelContent(IReadOnlyDictionary<string, int> Legac
         var root = document.RootElement;
         return new PriorityModelContent(
             root.GetProperty("legacyPriority").EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetInt32(), StringComparer.Ordinal),
-            root.GetProperty("liftSpecificity").EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString() ?? "", StringComparer.Ordinal));
+            root.GetProperty("liftSpecificity").EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString() ?? "", StringComparer.Ordinal),
+            root.TryGetProperty("objectivePriorities", out var o)
+                ? new ObjectivePriorityContent(
+                    o.GetProperty("setId").GetString()!, o.GetProperty("ruleVersion").GetString()!, o.GetProperty("setHash").GetString()!,
+                    o.GetProperty("contributionSetHash").GetString()!, o.GetProperty("catalogHash").GetString()!, o.GetProperty("cells").GetString()!)
+                : null);
     }
 }
 
 /// <summary>The parameters of a selection rule. Rule 0 describes the code of the engine as it is; it does not replace it.</summary>
 public sealed record SelectionRuleContent(string Rule, string EngineVersion, IReadOnlyDictionary<string, string> Parameters)
 {
+    public const string LegacyName = "legacy";
+
     public string ToCanonicalJson() => EngineCanonical.Object([
         new("engineVersion", EngineCanonical.Quote(EngineVersion)),
         new("parameters", EngineCanonical.Object(Parameters.Select(p => new KeyValuePair<string, string>(p.Key, EngineCanonical.Quote(p.Value))))),
@@ -82,8 +91,17 @@ public sealed record SelectionRuleContent(string Rule, string EngineVersion, IRe
 
     public string Hash() => EngineCanonical.Sha256Hex(ToCanonicalJson());
 
+    public static SelectionRuleContent Parse(string json)
+    {
+        using var document = JsonDocument.Parse(json);
+        var root = document.RootElement;
+        return new SelectionRuleContent(
+            root.GetProperty("rule").GetString() ?? "", root.GetProperty("engineVersion").GetString() ?? "",
+            root.GetProperty("parameters").EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString() ?? "", StringComparer.Ordinal));
+    }
+
     /// <summary>Rule 0: the selection of engine 0.42.0, written down. The first four are constants of the code (a test checks the two it can reach).</summary>
-    public static SelectionRuleContent Legacy(string engineVersion) => new("legacy", engineVersion, new Dictionary<string, string>
+    public static SelectionRuleContent Legacy(string engineVersion) => new(LegacyName, engineVersion, new Dictionary<string, string>
     {
         ["poolPriorityWindow"] = "20", ["rotationPoolSize"] = "3", ["tieBreak"] = "fnv1a-avalanche",
         ["strengthBarbellBonus"] = "12", ["strengthBreadthBonusMax"] = "4", ["tolerancePriorityPenalty"] = "30"

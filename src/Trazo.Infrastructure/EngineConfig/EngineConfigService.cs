@@ -128,10 +128,39 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
             ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, $"contribution set {manifest.ContributionSet} has not been sealed.", id);
         var model = await store.GetPriorityModelAsync(manifest.PriorityModel, ct)
             ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, $"priority model {manifest.PriorityModel} has not been sealed.", id);
+        var objective = await ResolveObjectiveAsync(manifest, set, model, ct);
         return new EngineSnapshot(
-            new EngineContext(new SealedContributionProvider(set), new SealedPriorityProvider(model)),
+            new EngineContext(new SealedContributionProvider(set), new SealedPriorityProvider(model), objective),
             new EngineConfigStamp(manifest.ConfigId, manifest.ContributionSet, manifest.PriorityModel, manifest.SelectionRule, manifest.Hash(), resolution.Source.ToString()),
             resolution);
+    }
+
+    /// <summary>
+    /// F9.2: the selection rule of the configuration. Rule 0 is the code of the engine: nothing to steer, and no read at all, so a legacy configuration resolves
+    /// exactly as it did. Any other rule must be one this engine knows, must match the section of its priority model, and the model must have been classified
+    /// against THIS contribution set and THIS catalog; whatever does not is an <see cref="EngineConfigurationUnavailableException"/>, never the legacy rule.
+    /// </summary>
+    private async Task<ObjectiveSelection?> ResolveObjectiveAsync(EngineConfigManifest manifest, ContributionSetContent set, PriorityModelContent model, CancellationToken ct)
+    {
+        var id = manifest.ConfigId;
+        if (manifest.SelectionRule == 0)
+        {
+            if (model.Objective is not null)
+                throw new EngineConfigurationUnavailableException(EngineConfigFailure.Incompatible, "the priority model carries objective priorities and the rule is the legacy one.", id);
+            return null;
+        }
+        var rule = await store.GetSelectionRuleAsync(manifest.SelectionRule, ct)
+            ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, $"selection rule {manifest.SelectionRule} has not been published.", id);
+        if (!ObjectiveCandidateBuilder.KnownRules.Contains(rule.Rule, StringComparer.Ordinal) || rule.Rule == SelectionRuleContent.LegacyName)
+            throw new EngineConfigurationUnavailableException(EngineConfigFailure.Incompatible, $"the selection rule '{rule.Rule}' is not one this engine can apply.", id);
+        if (Version.TryParse(rule.EngineVersion, out var ruleEngine) && Version.TryParse(TrainingProgramGenerator.EngineVersion, out var engine) && ruleEngine > engine)
+            throw new EngineConfigurationUnavailableException(EngineConfigFailure.Incompatible, $"the rule was written for engine {rule.EngineVersion} and this is {TrainingProgramGenerator.EngineVersion}.", id);
+        var catalog = await store.CatalogEntriesAsync(ct);
+        var issues = EngineConfigValidator.ObjectivePriorities(model, set, catalog, rule);
+        if (issues.Count > 0)
+            throw new EngineConfigurationUnavailableException(EngineConfigFailure.Incompatible, "the objective priorities do not hold: " + string.Join("; ", issues.Take(5).Select(i => $"{i.Code} {i.Message}")) + (issues.Count > 5 ? $" (+{issues.Count - 5})" : ""), id);
+        var section = model.Objective!;
+        return new ObjectiveSelection(store.Cache.ObjectiveSets.GetOrAdd((manifest.PriorityModel, manifest.SelectionRule), _ => section.ParseCells()), section.RuleVersion, section.SetHash, section.CatalogHash);
     }
 
     /// <summary>
@@ -155,6 +184,13 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
             return null;
         }
     }
+
+    /// <summary>
+    /// F9.3: resolves a published configuration by id through exactly the code that resolves the one in force (manifest, compatibility, every hash, both sealed sets,
+    /// the selection rule and the catalog identity). It reads only. A configuration that cannot be resolved is an <see cref="EngineConfigurationUnavailableException"/>.
+    /// </summary>
+    public async Task<EngineSnapshot> VerifyConfigurationAsync(int configId, CancellationToken ct = default) =>
+        await GuardedAsync(() => BuildSnapshotAsync(new ConfigResolution(configId, ConfigSource.Shadow), ct), $"under verification ({configId})");
 
     private async Task<ResolvedEngineConfig> WithManifestAsync(ConfigResolution resolution, CancellationToken ct)
     {
