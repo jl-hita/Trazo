@@ -1,0 +1,21 @@
+{
+  "repository": "jl-hita/Trazo",
+  "branch": "main",
+  "commit": "ef38543bfc9c814f50a581789b029522f266a079",
+  "commit_date": "2026-12-15T21:30:09+01:00",
+  "seed_path": "src/Trazo.Infrastructure/Seeds/exercise-catalog.json",
+  "seed_sha256_lf": "474f225e51e6df49f7ff382db5ff0cde2b1b0b877b1407249587e569ecc62d85",
+  "seed_bytes_lf": 311411,
+  "exercises": 153,
+  "active": 152,
+  "relations": 463,
+  "screening_rows": 3060,
+  "engine_groups": 20,
+  "families": 39,
+  "ambiguous_cases": 22,
+  "anatomical_structures": 93,
+  "anatomical_screenable": 85,
+  "anchor_combinations": 522,
+  "anatomical_screening_rows": 13005,
+  "note": "El SHA-256 se calcula sobre el seed con saltos de línea normalizados a LF. Los demás conteos son los esperados del expediente para ese seed."
+}

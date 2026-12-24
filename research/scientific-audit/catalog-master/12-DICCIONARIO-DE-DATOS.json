@@ -1,0 +1,639 @@
+{
+  "description": "Diccionario de datos del expediente maestro. Fuente de los valores permitidos que comprueba validate_dossier.py.",
+  "engine_groups": [
+    "Chest",
+    "Lats",
+    "UpperBack",
+    "Deltoids",
+    "Biceps",
+    "Triceps",
+    "Forearms",
+    "Abdominals",
+    "Obliques",
+    "ErectorSpinae",
+    "Glutes",
+    "Quadriceps",
+    "Hamstrings",
+    "Calves",
+    "Adductors",
+    "Abductors",
+    "HipFlexors",
+    "Serratus",
+    "TibialisAnterior",
+    "RotatorCuff"
+  ],
+  "families": {
+    "F01": {
+      "name": "Press de pecho en banco (barra, mancuernas, máquina)",
+      "priority": "P1",
+      "folder": "F01-press-pecho-banco"
+    },
+    "F02": {
+      "name": "Flexiones (peso corporal)",
+      "priority": "P2",
+      "folder": "F02-flexiones-peso-corporal"
+    },
+    "F03": {
+      "name": "Fondos en paralelas",
+      "priority": "P1",
+      "folder": "F03-fondos-paralelas"
+    },
+    "F04": {
+      "name": "Aperturas de pecho",
+      "priority": "P3",
+      "folder": "F04-aperturas-pecho"
+    },
+    "F05": {
+      "name": "Press vertical de hombro",
+      "priority": "P1",
+      "folder": "F05-press-vertical-hombro"
+    },
+    "F06": {
+      "name": "Press vertical con peso corporal",
+      "priority": "P3",
+      "folder": "F06-press-vertical-peso-corporal"
+    },
+    "F07": {
+      "name": "Elevaciones laterales",
+      "priority": "P1",
+      "folder": "F07-elevaciones-laterales"
+    },
+    "F08": {
+      "name": "Elevaciones frontales",
+      "priority": "P3",
+      "folder": "F08-elevaciones-frontales"
+    },
+    "F09": {
+      "name": "Deltoides posterior y escápulas",
+      "priority": "P1",
+      "folder": "F09-deltoides-posterior-escapulas"
+    },
+    "F10": {
+      "name": "Encogimientos",
+      "priority": "P3",
+      "folder": "F10-encogimientos"
+    },
+    "F11": {
+      "name": "Remo horizontal con el tronco libre",
+      "priority": "P2",
+      "folder": "F11-remo-tronco-libre"
+    },
+    "F12": {
+      "name": "Remo con apoyo del torso",
+      "priority": "P2",
+      "folder": "F12-remo-apoyo-torso"
+    },
+    "F13": {
+      "name": "Remo en polea y unilateral",
+      "priority": "P2",
+      "folder": "F13-remo-polea-unilateral"
+    },
+    "F14": {
+      "name": "Remo invertido",
+      "priority": "P3",
+      "folder": "F14-remo-invertido"
+    },
+    "F15": {
+      "name": "Dominadas",
+      "priority": "P2",
+      "folder": "F15-dominadas"
+    },
+    "F16": {
+      "name": "Jalón en polea",
+      "priority": "P2",
+      "folder": "F16-jalon-polea"
+    },
+    "F17": {
+      "name": "Pullover de brazos rectos",
+      "priority": "P3",
+      "folder": "F17-pullover-brazos-rectos"
+    },
+    "F18": {
+      "name": "Sentadilla bilateral",
+      "priority": "P1",
+      "folder": "F18-sentadilla-bilateral"
+    },
+    "F19": {
+      "name": "Prensa y hack",
+      "priority": "P1",
+      "folder": "F19-prensa-y-hack"
+    },
+    "F20": {
+      "name": "Zancadas y trabajo unilateral de pierna",
+      "priority": "P1",
+      "folder": "F20-zancadas-unilateral-pierna"
+    },
+    "F21": {
+      "name": "Extensión de rodilla",
+      "priority": "P2",
+      "folder": "F21-extension-de-rodilla"
+    },
+    "F22": {
+      "name": "Peso muerto",
+      "priority": "P1",
+      "folder": "F22-peso-muerto"
+    },
+    "F23": {
+      "name": "Bisagras de cadera con rodilla casi extendida",
+      "priority": "P1",
+      "folder": "F23-bisagras-cadera-rodilla-casi-extendida"
+    },
+    "F24": {
+      "name": "Puentes y empuje de cadera",
+      "priority": "P2",
+      "folder": "F24-puentes-empuje-cadera"
+    },
+    "F25": {
+      "name": "Extensión lumbar",
+      "priority": "P3",
+      "folder": "F25-extension-lumbar"
+    },
+    "F26": {
+      "name": "Curl femoral y flexión de rodilla",
+      "priority": "P1",
+      "folder": "F26-curl-femoral-flexion-rodilla"
+    },
+    "F27": {
+      "name": "Gemelos con rodilla extendida",
+      "priority": "P2",
+      "folder": "F27-gemelos-rodilla-extendida"
+    },
+    "F28": {
+      "name": "Gemelos con rodilla flexionada",
+      "priority": "P2",
+      "folder": "F28-gemelos-rodilla-flexionada"
+    },
+    "F29": {
+      "name": "Aducción de cadera",
+      "priority": "P2",
+      "folder": "F29-aduccion-cadera"
+    },
+    "F30": {
+      "name": "Abducción de cadera",
+      "priority": "P2",
+      "folder": "F30-abduccion-cadera"
+    },
+    "F31": {
+      "name": "Curl de bíceps",
+      "priority": "P3",
+      "folder": "F31-curl-biceps"
+    },
+    "F32": {
+      "name": "Extensiones de tríceps",
+      "priority": "P2",
+      "folder": "F32-extensiones-triceps"
+    },
+    "F33": {
+      "name": "Core: flexión de tronco y anti-extensión",
+      "priority": "P3",
+      "folder": "F33-core-flexion-antiextension"
+    },
+    "F34": {
+      "name": "Elevaciones de piernas",
+      "priority": "P3",
+      "folder": "F34-elevaciones-de-piernas"
+    },
+    "F35": {
+      "name": "Core: anti-rotación y lateral",
+      "priority": "P3",
+      "folder": "F35-core-antirrotacion-lateral"
+    },
+    "F36": {
+      "name": "Manguito rotador",
+      "priority": "P3",
+      "folder": "F36-manguito-rotador"
+    },
+    "F37": {
+      "name": "Tibial anterior",
+      "priority": "P4",
+      "folder": "F37-tibial-anterior"
+    },
+    "F38": {
+      "name": "Cardio",
+      "priority": "P4",
+      "folder": "F38-cardio"
+    },
+    "F39": {
+      "name": "Cargas de agarre",
+      "priority": "P4",
+      "folder": "F39-cargas-de-agarre"
+    }
+  },
+  "enums": {
+    "source": [
+      "repdb-free",
+      "trazo-curated"
+    ],
+    "is_active": [
+      "true",
+      "false"
+    ],
+    "research_status": [
+      "not_started",
+      "in_research",
+      "provisional_dossier",
+      "critical_review_completed",
+      "closed"
+    ],
+    "movement_pattern": [
+      "Accessory",
+      "Cardio",
+      "Core",
+      "Hinge",
+      "HorizontalPull",
+      "HorizontalPush",
+      "SingleLeg",
+      "Squat",
+      "VerticalPull",
+      "VerticalPush"
+    ],
+    "relation_origin": [
+      "seed",
+      "new_identification"
+    ],
+    "anatomical_resolution": [
+      "structure",
+      "engine_group_only"
+    ],
+    "seed_primary_or_secondary": [
+      "primary",
+      "secondary"
+    ],
+    "screening_status": [
+      "declared_pending_review",
+      "not_screened",
+      "screened_relevant",
+      "screened_uncertain",
+      "screened_not_relevant"
+    ],
+    "anatomical_screening_status": [
+      "not_screened",
+      "seed_anchor_candidate_pending_review",
+      "identified_pending_review",
+      "screened_relevant",
+      "screened_not_relevant",
+      "insufficient_information"
+    ],
+    "relevance_assessment": [
+      "not_assessed",
+      "relevant",
+      "uncertain",
+      "not_relevant"
+    ],
+    "evidence_status": [
+      "not_evaluated",
+      "direct_limited",
+      "direct_consistent",
+      "indirect",
+      "contradictory",
+      "insufficient",
+      "not_pertinent"
+    ],
+    "evidence_types": [
+      "hypertrophy",
+      "emg",
+      "biomechanics",
+      "kinematics_kinetics",
+      "strength_performance",
+      "anatomy_physiology"
+    ],
+    "functional_role": [
+      "not_assessed",
+      "agonist",
+      "synergist",
+      "stabilizer",
+      "other"
+    ],
+    "variant_applicability": [
+      "not_assessed",
+      "exact",
+      "close",
+      "contextual",
+      "anatomical_theoretical"
+    ],
+    "confidence": [
+      "not_assessed",
+      "very_low",
+      "low",
+      "moderate",
+      "high"
+    ],
+    "review_status": [
+      "not_started",
+      "in_progress",
+      "provisional",
+      "critically_reviewed",
+      "closed"
+    ],
+    "role_in_family": [
+      "reference",
+      "variant",
+      "independent"
+    ],
+    "ambiguous": [
+      "true",
+      "false"
+    ],
+    "already_declared_in_seed": [
+      "true",
+      "false"
+    ],
+    "reading_level": [
+      "full_text",
+      "partial_text",
+      "abstract",
+      "metadata"
+    ],
+    "full_text_availability": [
+      "open_access",
+      "restricted",
+      "unknown"
+    ],
+    "verification_status": [
+      "unverified",
+      "verified_doi",
+      "verified_pmid",
+      "discrepancy_found"
+    ],
+    "entity_type": [
+      "region",
+      "group",
+      "muscle",
+      "head",
+      "portion"
+    ],
+    "anatomical_validation_status": [
+      "proposed_pending_independent_review",
+      "validated"
+    ],
+    "subdivision_nature": [
+      "muscle",
+      "muscle_head",
+      "recognized_portion",
+      "discussed_subdivision",
+      "measurement_region",
+      "nomenclature_group",
+      "registration_group",
+      "container"
+    ],
+    "justification_level": [
+      "nomenclature_recognized",
+      "anatomical_description_supported",
+      "functional_interpretation",
+      "discussed_subdivision",
+      "dossier_convention"
+    ],
+    "reference_check_status": [
+      "not_applicable",
+      "general_works_edition_unverified",
+      "specific_reference_emg_only",
+      "specific_reference_metadata_only",
+      "specific_reference_abstract_checked"
+    ],
+    "reference_kind": [
+      "anatomical_study",
+      "anatomical_review",
+      "emg_study"
+    ],
+    "verification_level": [
+      "abstract_read",
+      "metadata_only"
+    ],
+    "f23_mapping_type": [
+      "exact",
+      "pending_review"
+    ],
+    "correspondence_type": [
+      "exact",
+      "aggregate",
+      "partial",
+      "pending_review",
+      "none"
+    ]
+  },
+  "field_notes": {
+    "engine_group": "Uno de los 20 grupos musculares del motor de TRAZO (parámetro del producto, no estructura anatómica).",
+    "structure_id": "Identificador estable de la taxonomía anatómica de investigación (13-TAXONOMIA-ANATOMICA.csv).",
+    "anatomical_resolution": "structure: la relación se registra a nivel de una estructura de la taxonomía; engine_group_only: el seed declara solo el grupo del motor y su correspondencia anatómica tiene varios candidatos.",
+    "entity_type": "region: contenedor regional o región de un músculo; group: agrupación anatómica; muscle: músculo; head: cabeza; portion: porción.",
+    "correspondence_type": "exact: el nombre del grupo del motor es el término anatómico estándar de la estructura (equivalencia de denominación, no fisiológica; el producto no documenta su definición); aggregate: la estructura está contenida por completo en el grupo (contención anatómica; no demuestra participación); partial: solapamiento incompleto; pending_review: falta una definición documentada del grupo (no indica ausencia de evidencia ni resultado negativo); none: sin correspondencia.",
+    "is_anchor_candidate": "La estructura es una candidata de anclaje del grupo del motor: permite marcar para revisión las relaciones que el seed declara para el grupo. Un grupo puede tener varias candidatas. El anclaje no demuestra que la estructura participe en el ejercicio, no equivale a una relación anatómica confirmada ni permite inferir una contribución individual.",
+    "anchor_candidate_structure_ids": "Todas las estructuras candidatas de anclaje del grupo del motor de la relación (separadas por ;). Es un dato de gestión del cribado, no una afirmación de participación muscular.",
+    "anatomical_structure_id": "Solo se rellena cuando el grupo tiene una única candidata y su correspondencia es exact. En los demás casos queda vacío y la relación se registra a nivel de grupo del motor.",
+    "subdivision_nature": "Naturaleza de la entrada: muscle y muscle_head (denominación anatómica), recognized_portion (porción descrita), discussed_subdivision (separación anatómica discutida), measurement_region (región definida por la medición, no estructura anatómica), nomenclature_group (agrupación con denominación establecida), registration_group (agrupación de este expediente para registrar resultados) y container (contenedor regional).",
+    "justification_level": "Base de la entrada: nomenclature_recognized (denominación reconocida), anatomical_description_supported (descripción respaldada por un estudio comprobado), functional_interpretation (interpretación funcional), discussed_subdivision (subdivisión discutida), dossier_convention (convención de este expediente). Ninguna implica validación independiente.",
+    "reference_check_status": "Estado de comprobación de las referencias de la estructura, según su referencia anatómica más fuerte: specific_reference_abstract_checked (estudio anatómico con resumen leído), specific_reference_metadata_only (solo metadatos), specific_reference_emg_only (solo estudios de EMG, que no son evidencia anatómica), general_works_edition_unverified (solo obras generales sin comprobar la edición) o not_applicable (convención del expediente).",
+    "f23_mapping_type": "Tipo de correspondencia de una estructura de F23. Es una asignación de nombres y resolución, no un resultado científico ni evidencia.",
+    "status_*": "Estado de evidencia por dominio: hypertrophy, emg, biomechanics, kinematics_kinetics, strength_performance, anatomy_context. Mismos valores que evidence_status.",
+    "global_provisional_status": "Conclusión global provisional; no sustituye al estado por dominio. Vacío o not_evaluated hasta que exista alguna evidencia evaluada.",
+    "seed_contribution": "Valor del motor (convención de conteo). No es evidencia ni coeficiente propuesto."
+  },
+  "csv_columns": {
+    "01-INVENTARIO-MAESTRO.csv": [
+      "exercise_id",
+      "name_es",
+      "name_en",
+      "source",
+      "is_active",
+      "seed_version",
+      "movement_pattern",
+      "body_part",
+      "force_type",
+      "mechanic",
+      "difficulty",
+      "minimum_experience",
+      "equipment",
+      "required_equipment",
+      "is_unilateral",
+      "is_bodyweight",
+      "load_mode",
+      "lift_specificity",
+      "primary_muscles",
+      "secondary_muscles",
+      "effective_secondary_muscles",
+      "muscle_contributions",
+      "muscle_functions",
+      "emphasis",
+      "suitable_goals",
+      "limitation_areas",
+      "allowed_techniques",
+      "selection_priority",
+      "hypertrophy_preferred_rep_range",
+      "hypertrophy_allowed_rep_range",
+      "met",
+      "metadata_reviewed",
+      "declared_relations",
+      "instruction_steps",
+      "description_es",
+      "research_status"
+    ],
+    "02-ASIGNACION-DE-FAMILIAS.csv": [
+      "exercise_id",
+      "family_id",
+      "family_name",
+      "role_in_family",
+      "reference_exercise",
+      "primary_tags",
+      "secondary_tags",
+      "joint_action",
+      "resistance_type",
+      "body_position",
+      "ambiguous",
+      "alternative_family",
+      "close_variants",
+      "do_not_group_with",
+      "justification",
+      "variant_care_note"
+    ],
+    "03-MATRIZ-RELACIONES-MUSCULARES.csv": [
+      "relation_id",
+      "exercise_id",
+      "anatomical_structure_id",
+      "anatomical_resolution",
+      "anchor_candidate_structure_ids",
+      "engine_group",
+      "relation_origin",
+      "seed_primary_or_secondary",
+      "seed_contribution",
+      "seed_function",
+      "seed_effective_secondary",
+      "engine_screening_status",
+      "status_hypertrophy",
+      "status_emg",
+      "status_biomechanics",
+      "status_kinematics_kinetics",
+      "status_strength_performance",
+      "status_anatomy_context",
+      "global_provisional_status",
+      "evidence_types",
+      "functional_role",
+      "study_ids",
+      "finding_summary",
+      "variant_applicability",
+      "limitations",
+      "confidence",
+      "review_status",
+      "notes"
+    ],
+    "04-MATRIZ-CRIBADO-MUSCULAR.csv": [
+      "exercise_id",
+      "engine_group",
+      "already_declared_in_seed",
+      "screening_status",
+      "relevance_assessment",
+      "rationale",
+      "linked_relation_id",
+      "review_status"
+    ],
+    "04-MATRIZ-CRIBADO-ANATOMICO.csv": [
+      "exercise_id",
+      "structure_id",
+      "declared_via_engine_group",
+      "screening_status",
+      "relevance_assessment",
+      "rationale",
+      "linked_relation_id",
+      "review_status"
+    ],
+    "05-REGISTRO-FUENTES.csv": [
+      "study_id",
+      "authors",
+      "year",
+      "title",
+      "journal_or_repository",
+      "doi",
+      "pmid",
+      "stable_url",
+      "publication_type",
+      "study_design",
+      "population",
+      "sample_size",
+      "training_experience",
+      "exercise_variants",
+      "methods",
+      "relevant_outcomes",
+      "reported_structures",
+      "anatomical_resolution_note",
+      "linked_structure_ids",
+      "full_text_availability",
+      "reading_level",
+      "cohort_group_id",
+      "limitations",
+      "linked_exercise_ids",
+      "linked_engine_groups",
+      "verification_status",
+      "notes"
+    ],
+    "13-TAXONOMIA-ANATOMICA.csv": [
+      "structure_id",
+      "name_en",
+      "name_es",
+      "entity_type",
+      "parent_id",
+      "hierarchy_level",
+      "screenable",
+      "subdivision_nature",
+      "justification_level",
+      "anatomical_description",
+      "granularity_rationale",
+      "reference_sources",
+      "reference_check_status",
+      "specific_reference_ids",
+      "validation_status",
+      "measurement_limitations"
+    ],
+    "14-CORRESPONDENCIA-ANATOMIA-MOTOR.csv": [
+      "structure_id",
+      "engine_group",
+      "correspondence_type",
+      "is_anchor_candidate",
+      "is_primary_mapping",
+      "justification",
+      "validation_status"
+    ],
+    "16-CORRESPONDENCIA-F23.csv": [
+      "f23_structure_id",
+      "f23_structure_name",
+      "new_structure_id",
+      "mapping_type",
+      "note"
+    ],
+    "17-REFERENCIAS-ANATOMICAS.csv": [
+      "reference_id",
+      "authors",
+      "year",
+      "title",
+      "journal",
+      "volume_pages",
+      "doi",
+      "pmid",
+      "reference_kind",
+      "verification_level",
+      "verified_on",
+      "what_it_supports",
+      "what_it_does_not_support",
+      "linked_structure_ids"
+    ],
+    "18-SUBDIVISIONES-DISCUTIDAS.csv": [
+      "structure_id",
+      "structure_name",
+      "entity_type",
+      "subdivision_nature",
+      "what_is_classified",
+      "anatomical_evidence",
+      "measurement_region_evidence",
+      "remaining_uncertainty",
+      "pending_decision",
+      "reference_ids",
+      "independent_review_required"
+    ]
+  },
+  "multivalued": {
+    "evidence_types": "separado por ;",
+    "study_ids": "separado por ;",
+    "linked_exercise_ids": "separado por ;",
+    "linked_engine_groups": "separado por ;",
+    "linked_structure_ids": "separado por ;",
+    "declared_via_engine_group": "separado por ;"
+  }
+}
