@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "note": "Reviewer decisions on proposals. A decision is valid only for the exact proposal hash. Empty in version 1: nothing is approved.", "approvals": [] }

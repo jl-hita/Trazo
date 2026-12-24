@@ -1,0 +1,4748 @@
+{
+ "schemaVersion": 1,
+ "basis": "Proposal of 2026-12-20 (audit dossier, outside the repository): legacy value, plausible range and reference value per relation. These are INPUTS of the F12.3 rule, not decisions.",
+ "relations": [
+  {
+   "exerciseId": "ab-wheel-rollout",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "ab-wheel-rollout",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "ab-wheel-rollout",
+   "group": "Lats",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "ab-wheel-rollout",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "ab-wheel-rollout",
+   "group": "Serratus",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "arnold-press",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "arnold-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "arnold-press",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "assisted-pull-ups",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "assisted-pull-ups",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.5
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "assisted-pull-ups",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "assisted-pull-ups",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "assisted-pull-ups",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "ball-leg-curl",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "ball-leg-curl",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "ball-leg-curl",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "band-lat-pulldown",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "band-lat-pulldown",
+   "group": "Deltoids",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "band-lat-pulldown",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "band-lat-pulldown",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "band-lateral-raise",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "band-pull-apart",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "band-pull-apart",
+   "group": "RotatorCuff",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "band-pull-apart",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "band-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "band-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "band-row",
+   "group": "ErectorSpinae",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "band-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "band-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "band-shoulder-press",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "band-shoulder-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "band-shoulder-press",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "band-straight-arm-pulldown",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "band-straight-arm-pulldown",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "band-straight-arm-pulldown",
+   "group": "Triceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "banded-standing-curl",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "banded-standing-curl",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "barbell-bulgarian-split-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "barbell-bulgarian-split-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "barbell-bulgarian-split-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "barbell-curl",
+   "group": "Biceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "barbell-curl",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "barbell-glute-bridge",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "barbell-glute-bridge",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "barbell-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "barbell-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "barbell-row",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "barbell-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "barbell-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "barbell-standing-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bench-press",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bench-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "bench-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "bent-knee-inverted-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "bent-knee-inverted-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "bent-knee-inverted-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bent-knee-inverted-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bodyweight-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bodyweight-reverse-lunge",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bodyweight-reverse-lunge",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "bodyweight-reverse-lunge",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bodyweight-squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "bodyweight-squat",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "bodyweight-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bodyweight-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "bodyweight-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bulgarian-split-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "bulgarian-split-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "bulgarian-split-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "cable-crunch",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "cable-crunch",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "cable-curl",
+   "group": "Biceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "cable-external-rotation",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "cable-external-rotation",
+   "group": "RotatorCuff",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "cable-fly",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "cable-fly",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "cable-front-raise",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "cable-lateral-raise",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "cable-lateral-raise",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "cable-overhead-tricep-extension",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "cable-overhead-tricep-extension",
+   "group": "Triceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "cable-pallof-press",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.0,
+    0.8
+   ],
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "cable-pallof-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "cable-pallof-press",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "cable-pallof-press",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "cable-pallof-press",
+   "group": "Obliques",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "cable-reverse-fly",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "cable-reverse-fly",
+   "group": "UpperBack",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "captains-chair-knee-raise",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "captains-chair-knee-raise",
+   "group": "HipFlexors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "captains-chair-knee-raise",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "chest-press-machine",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chest-press-machine",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "chest-press-machine",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "chest-supported-db-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "chest-supported-db-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "chest-supported-db-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chest-supported-db-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chest-supported-kettlebell-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "chest-supported-kettlebell-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "chest-supported-kettlebell-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chest-supported-kettlebell-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chest-supported-machine-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "chest-supported-machine-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "chest-supported-machine-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chest-supported-machine-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chest-supported-t-bar-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "chest-supported-t-bar-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "chest-supported-t-bar-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chest-supported-t-bar-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chin-ups",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "chin-ups",
+   "group": "Deltoids",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "chin-ups",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "chin-ups",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "close-grip-bench-press",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.5,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "close-grip-bench-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "close-grip-bench-press",
+   "group": "Triceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "db-bench-press",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "db-bench-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "db-bench-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "db-fly",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "db-fly",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "db-squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "db-squat",
+   "group": "ErectorSpinae",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "db-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "db-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "db-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "dead-bug",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "dead-bug",
+   "group": "HipFlexors",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "deadlift",
+   "group": "Adductors",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "deadlift",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "deadlift",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "deadlift",
+   "group": "Hamstrings",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "deadlift",
+   "group": "Quadriceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "deadlift",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "deficit-deadlift",
+   "group": "Adductors",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "deficit-deadlift",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "deficit-deadlift",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "deficit-deadlift",
+   "group": "Hamstrings",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "deficit-deadlift",
+   "group": "Quadriceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "deficit-deadlift",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dragon-flag",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "dragon-flag",
+   "group": "HipFlexors",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dragon-flag",
+   "group": "Lats",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dragon-flag",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dumbbell-bent-over-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "dumbbell-bent-over-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "dumbbell-bent-over-row",
+   "group": "ErectorSpinae",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "dumbbell-bent-over-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "dumbbell-bent-over-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "dumbbell-curl",
+   "group": "Biceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "dumbbell-curl",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dumbbell-farmers-walk",
+   "group": "Abdominals",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dumbbell-farmers-walk",
+   "group": "Forearms",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "dumbbell-farmers-walk",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dumbbell-farmers-walk",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dumbbell-farmers-walk",
+   "group": "Quadriceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dumbbell-farmers-walk",
+   "group": "UpperBack",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "dumbbell-front-raise",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "dumbbell-reverse-fly",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "dumbbell-reverse-fly",
+   "group": "UpperBack",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "dumbbell-romanian-deadlift",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "dumbbell-romanian-deadlift",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dumbbell-romanian-deadlift",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "dumbbell-romanian-deadlift",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "dumbbell-shoulder-press",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "dumbbell-shoulder-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "dumbbell-shoulder-press",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "dumbbell-shrug",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.5
+   ],
+   "referenceValue": 0.1
+  },
+  {
+   "exerciseId": "dumbbell-shrug",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "dumbbell-single-leg-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "elevated-pike-push-up",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "elevated-pike-push-up",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "elevated-pike-push-up",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "face-pull",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "face-pull",
+   "group": "RotatorCuff",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "face-pull",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.5,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "front-squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "front-squat",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "front-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "front-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "front-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "glute-bridge",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "glute-bridge",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "goblet-squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "goblet-squat",
+   "group": "ErectorSpinae",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "goblet-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "goblet-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "goblet-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "good-morning",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.8
+   ],
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "good-morning",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "good-morning",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hack-squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "hack-squat",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hack-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hack-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hack-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hammer-curl",
+   "group": "Biceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.5,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "hammer-curl",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.8
+   ],
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "handstand-push-up",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "handstand-push-up",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "handstand-push-up",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hanging-knee-raise",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "hanging-knee-raise",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hanging-knee-raise",
+   "group": "HipFlexors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hanging-knee-raise",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hanging-leg-raise",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "hanging-leg-raise",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hanging-leg-raise",
+   "group": "HipFlexors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hanging-leg-raise",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hex-bar-deadlift",
+   "group": "Adductors",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "hex-bar-deadlift",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "hex-bar-deadlift",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hex-bar-deadlift",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hex-bar-deadlift",
+   "group": "Hamstrings",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "hex-bar-deadlift",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "hex-bar-deadlift",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "hip-abduction",
+   "group": "Abductors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hip-abduction",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "hip-adduction",
+   "group": "Adductors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hip-thrust",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "hip-thrust",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "horizontal-leg-press",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "horizontal-leg-press",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "horizontal-leg-press",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "horizontal-leg-press",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "incline-bench-press",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "incline-bench-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.1,
+    0.7
+   ],
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "incline-bench-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "incline-bench-y-raise",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "incline-bench-y-raise",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "incline-db-curl",
+   "group": "Biceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "incline-db-press",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "incline-db-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.1,
+    0.7
+   ],
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "incline-db-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "incline-push-ups",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "incline-push-ups",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "incline-push-ups",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "inverted-row",
+   "group": "Abdominals",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "inverted-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "inverted-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "inverted-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "inverted-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "kettlebell-tibialis-raise",
+   "group": "TibialisAnterior",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "knee-push-ups",
+   "group": "Abdominals",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "knee-push-ups",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "knee-push-ups",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "knee-push-ups",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "kneeling-cable-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "kneeling-cable-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "kneeling-cable-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "kneeling-cable-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "lat-pulldown",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "lat-pulldown",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.5
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "lat-pulldown",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "lat-pulldown",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "lateral-raise",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "leg-curl",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "leg-curl",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "leg-extension",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "leg-press",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "leg-press",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "leg-press",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "leg-press",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "leg-press-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "lying-leg-raise",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "lying-leg-raise",
+   "group": "HipFlexors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "lying-leg-raise",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "machine-back-extension",
+   "group": "ErectorSpinae",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "machine-back-extension",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.8
+   ],
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "machine-back-extension",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "machine-bicep-curl",
+   "group": "Biceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "machine-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "machine-chest-fly",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "machine-chest-fly",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "machine-chest-fly",
+   "group": "Serratus",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "machine-reverse-fly",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "machine-reverse-fly",
+   "group": "UpperBack",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "machine-seated-crunch",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "machine-seated-crunch",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "machine-shoulder-press",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "machine-shoulder-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "machine-shoulder-press",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "negative-pull-up",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "negative-pull-up",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.5
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "negative-pull-up",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "negative-pull-up",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "nordic-hamstring-curl",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "nordic-hamstring-curl",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "nordic-hamstring-curl",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "ohp",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "ohp",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "ohp",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "one-arm-seated-cable-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "one-arm-seated-cable-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "one-arm-seated-cable-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "one-arm-seated-cable-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "overhead-tricep-extension",
+   "group": "Triceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "parallel-bar-dips",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "parallel-bar-dips",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "parallel-bar-dips",
+   "group": "Triceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "pause-squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "pause-squat",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "pause-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "pause-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "pause-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "paused-bench-press",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "paused-bench-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "paused-bench-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "pec-deck",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "pec-deck",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "pec-deck",
+   "group": "Serratus",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "pendlay-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "pendlay-row",
+   "group": "Deltoids",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "pendlay-row",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "pendlay-row",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "pendlay-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "pendlay-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "pike-push-up",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "pike-push-up",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "pike-push-up",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "pistol-squat",
+   "group": "Abdominals",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "pistol-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "pistol-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "pistol-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "plank",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "plank",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "plank",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "plank",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "plank",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "plate-loaded-glute-drive",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "plate-loaded-glute-drive",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "plate-loaded-glute-drive",
+   "group": "Quadriceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "preacher-curl",
+   "group": "Biceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "pull-up",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "pull-up",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.5
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "pull-up",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "pull-up",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "push-press",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.5,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "push-press",
+   "group": "Quadriceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "push-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "push-press",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "push-up",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "push-up",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "push-up",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "rack-pull",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "rack-pull",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "rack-pull",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "rack-pull",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "rack-pull",
+   "group": "Lats",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "rack-pull",
+   "group": "UpperBack",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "reverse-lunge",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "reverse-lunge",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "reverse-lunge",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "reverse-nordic-curl",
+   "group": "Abdominals",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "reverse-nordic-curl",
+   "group": "HipFlexors",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "reverse-nordic-curl",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "romanian-deadlift",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "romanian-deadlift",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "romanian-deadlift",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "rowing-machine",
+   "group": "Biceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "rowing-machine",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "rowing-machine",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "rowing-machine",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "rowing-machine",
+   "group": "Lats",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "rowing-machine",
+   "group": "Quadriceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "rowing-machine",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "seated-barbell-overhead-press",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "seated-barbell-overhead-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "seated-barbell-overhead-press",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "seated-cable-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "seated-cable-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "seated-cable-row",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "seated-cable-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "seated-cable-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "seated-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.5,
+    0.9
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "seated-dumbbell-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.5,
+    0.9
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "seated-dumbbell-lateral-raise",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "seated-dumbbell-lateral-raise",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "seated-leg-curl",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "seated-leg-curl",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "shrug",
+   "group": "Forearms",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.1
+  },
+  {
+   "exerciseId": "shrug",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "side-lying-hip-abduction",
+   "group": "Abductors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "side-lying-hip-abduction",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "side-lying-hip-adduction",
+   "group": "Adductors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "side-plank",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "side-plank",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "side-plank",
+   "group": "Obliques",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "single-arm-db-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "single-arm-db-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "single-arm-db-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "single-arm-db-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "single-arm-plate-loaded-lateral-raise",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "single-arm-plate-loaded-lateral-raise",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "single-leg-glute-bridge",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "single-leg-glute-bridge",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "skull-crusher",
+   "group": "Triceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "sliding-leg-curl",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "sliding-leg-curl",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "sliding-leg-curl",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "smith-machine-bench-press",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "smith-machine-bench-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "smith-machine-bench-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "smith-machine-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "smith-machine-incline-bench-press",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "smith-machine-incline-bench-press",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.1,
+    0.7
+   ],
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "smith-machine-incline-bench-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "smith-machine-squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "smith-machine-squat",
+   "group": "ErectorSpinae",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "smith-machine-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "smith-machine-squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "smith-machine-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "squat",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "squat",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.2
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "standing-ab-wheel-rollout",
+   "group": "Abdominals",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "standing-ab-wheel-rollout",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "standing-ab-wheel-rollout",
+   "group": "Lats",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "standing-ab-wheel-rollout",
+   "group": "Obliques",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "standing-ab-wheel-rollout",
+   "group": "Serratus",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "standing-calf-raise",
+   "group": "Calves",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "standing-hip-abduction",
+   "group": "Abductors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "standing-hip-abduction",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "standing-hip-abduction",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.3,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "step-ups",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "step-ups",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "step-ups",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "step-ups",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "straight-arm-pulldown",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "straight-arm-pulldown",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "straight-arm-pulldown",
+   "group": "Triceps",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "sumo-deadlift",
+   "group": "Adductors",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "sumo-deadlift",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "sumo-deadlift",
+   "group": "Forearms",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "sumo-deadlift",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "sumo-deadlift",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.7
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "sumo-deadlift",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.4,
+    1.0
+   ],
+   "referenceValue": 0.7
+  },
+  {
+   "exerciseId": "sumo-deadlift",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "t-bar-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "t-bar-row",
+   "group": "Deltoids",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "t-bar-row",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "t-bar-row",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "t-bar-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "tricep-pushdown",
+   "group": "Triceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "trx-hamstring-curl",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "trx-hamstring-curl",
+   "group": "Glutes",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "trx-hamstring-curl",
+   "group": "Hamstrings",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.8
+  },
+  {
+   "exerciseId": "v-bar-lat-pulldown",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "v-bar-lat-pulldown",
+   "group": "Deltoids",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "v-bar-lat-pulldown",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "v-bar-lat-pulldown",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "walking-lunge",
+   "group": "Calves",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "walking-lunge",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "walking-lunge",
+   "group": "Hamstrings",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "walking-lunge",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "weighted-dip",
+   "group": "Chest",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "weighted-dip",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "weighted-dip",
+   "group": "Triceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "weighted-pull-up",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.9
+   ],
+   "referenceValue": 0.6
+  },
+  {
+   "exerciseId": "weighted-pull-up",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.5
+   ],
+   "referenceValue": 0.2
+  },
+  {
+   "exerciseId": "weighted-pull-up",
+   "group": "Lats",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "weighted-pull-up",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.6
+   ],
+   "referenceValue": 0.3
+  },
+  {
+   "exerciseId": "wide-grip-seated-cable-row",
+   "group": "Biceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "wide-grip-seated-cable-row",
+   "group": "Deltoids",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.1,
+    0.7
+   ],
+   "referenceValue": 0.4
+  },
+  {
+   "exerciseId": "wide-grip-seated-cable-row",
+   "group": "Lats",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "wide-grip-seated-cable-row",
+   "group": "UpperBack",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.7,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "z-press",
+   "group": "Abdominals",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "z-press",
+   "group": "Deltoids",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.6,
+    1.0
+   ],
+   "referenceValue": 0.9
+  },
+  {
+   "exerciseId": "z-press",
+   "group": "Triceps",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.2,
+    0.8
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "z-press",
+   "group": "UpperBack",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "zercher-squat",
+   "group": "Abdominals",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "zercher-squat",
+   "group": "Adductors",
+   "legacyValue": 0.5,
+   "plausibleRange": [
+    0.3,
+    0.7
+   ],
+   "referenceValue": 0.5
+  },
+  {
+   "exerciseId": "zercher-squat",
+   "group": "ErectorSpinae",
+   "legacyValue": 0.0,
+   "plausibleRange": [
+    0.0,
+    0.3
+   ],
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "zercher-squat",
+   "group": "Glutes",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.8,
+    1.0
+   ],
+   "referenceValue": 1.0
+  },
+  {
+   "exerciseId": "zercher-squat",
+   "group": "Hamstrings",
+   "legacyValue": null,
+   "plausibleRange": null,
+   "referenceValue": 0.0
+  },
+  {
+   "exerciseId": "zercher-squat",
+   "group": "Quadriceps",
+   "legacyValue": 1.0,
+   "plausibleRange": [
+    0.9,
+    1.0
+   ],
+   "referenceValue": 1.0
+  }
+ ]
+}

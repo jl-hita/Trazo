@@ -1392,7 +1392,7 @@
   "group": "Hamstrings",
   "dimension": "LongitudinalHypertrophy",
   "nature": "Direct",
-  "documentConsulted": "AbstractOnly",
+  "documentConsulted": "FullText",
   "population": "42 varones sanos jóvenes (14 por grupo), 12 semanas, 34 sesiones",
   "design": "Ensayo aleatorizado con control",
   "supports": "INF-nordic-hamstring-curl-Hamstrings",
@@ -5107,6 +5107,20 @@
   "design": "Estudio EMG y de velocidad con medidas repetidas",
   "supports": "INF-shrug-Forearms",
   "gradedBy": "proposal-2026-12-20-label",
+  "reviewState": "Provisional"
+ },
+ {
+  "id": "EV-RX-0001-seated-calf-raise-Calves",
+  "sourceId": "RX-0001",
+  "exerciseId": "seated-calf-raise",
+  "group": "Calves",
+  "dimension": "LongitudinalHypertrophy",
+  "nature": "Direct",
+  "documentConsulted": "FullText",
+  "population": "14 adultos sanos no entrenados (7 mujeres, 7 varones)",
+  "design": "Ensayo intraindividuo (una pierna de pie, otra sentada), sin grupo control",
+  "supports": "INF-seated-calf-raise-Calves",
+  "gradedBy": "review-D-38",
   "reviewState": "Provisional"
  }
 ]
