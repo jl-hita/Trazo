@@ -1,3 +1,4 @@
+using Trazo.Training;
 namespace Trazo.Application.EngineConfig;
 
 /// <summary>
@@ -13,11 +14,11 @@ namespace Trazo.Application.EngineConfig;
 public static class PrimaryMuscleRole
 {
     /// <summary>Lowest value a principal relation may take in a decimal set (the lower edge of the Principal band of the muscle evidence documentation).</summary>
-    public const decimal PrincipalMinimum = 0.7m;
+    public const decimal PrincipalMinimum = MuscleContribution.PrincipalMinimum;
 
     /// <summary>Primary groups of one exercise, in ordinal order: the listed primaries that take part.</summary>
     public static IReadOnlyList<string> Groups(IReadOnlyDictionary<string, decimal> contributions, IReadOnlyList<string> primaryMuscles) =>
-        primaryMuscles.Where(m => contributions.GetValueOrDefault(m) > 0m).Distinct(StringComparer.Ordinal).OrderBy(m => m, StringComparer.Ordinal).ToArray();
+        primaryMuscles.Where(m => MuscleContribution.HasAny(contributions.GetValueOrDefault(m))).Distinct(StringComparer.Ordinal).OrderBy(m => m, StringComparer.Ordinal).ToArray();
 
     /// <summary>
     /// Primary groups of every active exercise of the catalog. An entry without its primary-muscle list is refused: there is no silent return to the old numeric reading.
@@ -48,8 +49,8 @@ public static class PrimaryMuscleRole
             foreach (var (group, value) in values.OrderBy(v => v.Key, StringComparer.Ordinal))
             {
                 var listed = entry.PrimaryMuscles.Contains(group);
-                if (listed && value > 0m && value < PrincipalMinimum) problems.Add($"{id}/{group}: a primary muscle counts {value}, below the principal minimum {PrincipalMinimum}");
-                if (!listed && value >= PrincipalMinimum) problems.Add($"{id}/{group}: counts {value} (principal) but the catalog does not list it as primary");
+                if (listed && MuscleContribution.HasAny(value) && !MuscleContribution.IsPrincipal(value)) problems.Add($"{id}/{group}: a primary muscle counts {value}, below the principal minimum {PrincipalMinimum}");
+                if (!listed && MuscleContribution.IsPrincipal(value)) problems.Add($"{id}/{group}: counts {value} (principal) but the catalog does not list it as primary");
             }
         }
         return problems;

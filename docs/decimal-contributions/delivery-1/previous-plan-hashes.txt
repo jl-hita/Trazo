@@ -1,0 +1,2010 @@
+A current	0	edf35104
+A current	1	4111e911
+A current	2	4cb99b64
+A current	3	d5dd7243
+A current	4	3b5b5b4b
+A current	5	2374b643
+A current	6	1f990cd6
+A current	7	2d3844f9
+A current	8	8e420d65
+A current	9	5aad89dd
+A current	10	a77c9bd4
+A current	11	b9517f42
+A current	12	adfc5182
+A current	13	b0547e8f
+A current	14	3e5c79e3
+A current	15	6ee767e3
+A current	16	2a57e1a4
+A current	17	8d6d2346
+A current	18	e0b82f64
+A current	19	f940d13c
+A current	20	5ffec815
+A current	21	4bfa7bc2
+A current	22	7c5004b4
+A current	23	3d5b2aa3
+A current	24	13d0aca3
+A current	25	2291ed9b
+A current	26	45b20a09
+A current	27	48ea5ab4
+A current	28	e2309329
+A current	29	1ab15e1e
+A current	30	00305d5b
+A current	31	40de9180
+A current	32	0fcf8779
+A current	33	8d7f74e1
+A current	34	e59e0614
+A current	35	763bac48
+A current	36	7e8ffe7e
+A current	37	c72e9fa7
+A current	38	9bfef703
+A current	39	3c1a3692
+A current	40	a67b32d3
+A current	41	a20eb0e7
+A current	42	b5193459
+A current	43	ae611ef5
+A current	44	34c273a2
+A current	45	34c273a2
+A current	46	d9c44c0b
+A current	47	1bbe4ef7
+A current	48	73e44896
+A current	49	94fbe200
+A current	50	c141787c
+A current	51	cafe5f41
+A current	52	5f2d5afa
+A current	53	393fa0e4
+A current	54	b0a5e622
+A current	55	397c4f97
+A current	56	8e91843d
+A current	57	8e91843d
+A current	58	81674a13
+A current	59	1576cf6d
+A current	60	78d5d306
+A current	61	799286ec
+A current	62	57ec1c1a
+A current	63	13f56121
+A current	64	de549083
+A current	65	026b454e
+A current	66	117a2ecb
+A current	67	805c0981
+A current	68	8e91843d
+A current	69	8e91843d
+A current	70	9fb03311
+A current	71	6ccade5a
+A current	72	835efe8f
+A current	73	3f1d8e5b
+A current	74	f5561576
+A current	75	d2e851f1
+A current	76	5343b274
+A current	77	e0b82f64
+A current	78	5a217314
+A current	79	f940d13c
+A current	80	f940d13c
+A current	81	253b1234
+A current	82	9341dc09
+A current	83	2cea56a7
+A current	84	65204361
+A current	85	ff26aba4
+A current	86	b0a5e622
+A current	87	65204361
+A current	88	b905e0f7
+A current	89	397c4f97
+A current	90	8e48ad57
+A current	91	9e6fb919
+A current	92	993a20e7
+A current	93	8e48ad57
+A current	94	e13fcde6
+A current	95	3b760664
+A current	96	d2e851f1
+A current	97	5a217314
+A current	98	b368fa3b
+A current	99	451f2866
+A current	100	7043ab4f
+A current	101	7043ab4f
+A current	102	65204361
+A current	103	65204361
+A current	104	b4c5f46d
+A current	105	b4c5f46d
+A current	106	e0b82f64
+A current	107	f940d13c
+A current	108	e0b82f64
+A current	109	f940d13c
+A current	110	e0b82f64
+A current	111	f940d13c
+A current	112	e0b82f64
+A current	113	f940d13c
+A current	114	e1c74876
+A current	115	7e914ab9
+A current	116	e0b82f64
+A current	117	f940d13c
+A current	118	e0b82f64
+A current	119	f940d13c
+A current	120	b0a5e622
+A current	121	397c4f97
+A current	122	b0a5e622
+A current	123	397c4f97
+A current	124	b0a5e622
+A current	125	397c4f97
+A current	126	b0a5e622
+A current	127	397c4f97
+A current	128	8e48ad57
+A current	129	9e6fb919
+A current	130	b0a5e622
+A current	131	397c4f97
+A current	132	b0a5e622
+A current	133	397c4f97
+B representation only	0	edf35104
+B representation only	1	4111e911
+B representation only	2	4cb99b64
+B representation only	3	d5dd7243
+B representation only	4	3b5b5b4b
+B representation only	5	2374b643
+B representation only	6	1f990cd6
+B representation only	7	2d3844f9
+B representation only	8	8e420d65
+B representation only	9	5aad89dd
+B representation only	10	a77c9bd4
+B representation only	11	b9517f42
+B representation only	12	adfc5182
+B representation only	13	b0547e8f
+B representation only	14	3e5c79e3
+B representation only	15	6ee767e3
+B representation only	16	2a57e1a4
+B representation only	17	8d6d2346
+B representation only	18	e0b82f64
+B representation only	19	f940d13c
+B representation only	20	5ffec815
+B representation only	21	4bfa7bc2
+B representation only	22	7c5004b4
+B representation only	23	3d5b2aa3
+B representation only	24	13d0aca3
+B representation only	25	2291ed9b
+B representation only	26	45b20a09
+B representation only	27	48ea5ab4
+B representation only	28	e2309329
+B representation only	29	1ab15e1e
+B representation only	30	00305d5b
+B representation only	31	40de9180
+B representation only	32	0fcf8779
+B representation only	33	8d7f74e1
+B representation only	34	e59e0614
+B representation only	35	763bac48
+B representation only	36	7e8ffe7e
+B representation only	37	c72e9fa7
+B representation only	38	9bfef703
+B representation only	39	3c1a3692
+B representation only	40	a67b32d3
+B representation only	41	a20eb0e7
+B representation only	42	b5193459
+B representation only	43	ae611ef5
+B representation only	44	34c273a2
+B representation only	45	34c273a2
+B representation only	46	d9c44c0b
+B representation only	47	1bbe4ef7
+B representation only	48	73e44896
+B representation only	49	94fbe200
+B representation only	50	c141787c
+B representation only	51	cafe5f41
+B representation only	52	5f2d5afa
+B representation only	53	393fa0e4
+B representation only	54	b0a5e622
+B representation only	55	397c4f97
+B representation only	56	8e91843d
+B representation only	57	8e91843d
+B representation only	58	81674a13
+B representation only	59	1576cf6d
+B representation only	60	78d5d306
+B representation only	61	799286ec
+B representation only	62	57ec1c1a
+B representation only	63	13f56121
+B representation only	64	de549083
+B representation only	65	026b454e
+B representation only	66	117a2ecb
+B representation only	67	805c0981
+B representation only	68	8e91843d
+B representation only	69	8e91843d
+B representation only	70	9fb03311
+B representation only	71	6ccade5a
+B representation only	72	835efe8f
+B representation only	73	3f1d8e5b
+B representation only	74	f5561576
+B representation only	75	d2e851f1
+B representation only	76	5343b274
+B representation only	77	e0b82f64
+B representation only	78	5a217314
+B representation only	79	f940d13c
+B representation only	80	f940d13c
+B representation only	81	253b1234
+B representation only	82	9341dc09
+B representation only	83	2cea56a7
+B representation only	84	65204361
+B representation only	85	ff26aba4
+B representation only	86	b0a5e622
+B representation only	87	65204361
+B representation only	88	b905e0f7
+B representation only	89	397c4f97
+B representation only	90	8e48ad57
+B representation only	91	9e6fb919
+B representation only	92	993a20e7
+B representation only	93	8e48ad57
+B representation only	94	e13fcde6
+B representation only	95	3b760664
+B representation only	96	d2e851f1
+B representation only	97	5a217314
+B representation only	98	b368fa3b
+B representation only	99	451f2866
+B representation only	100	7043ab4f
+B representation only	101	7043ab4f
+B representation only	102	65204361
+B representation only	103	65204361
+B representation only	104	b4c5f46d
+B representation only	105	b4c5f46d
+B representation only	106	e0b82f64
+B representation only	107	f940d13c
+B representation only	108	e0b82f64
+B representation only	109	f940d13c
+B representation only	110	e0b82f64
+B representation only	111	f940d13c
+B representation only	112	e0b82f64
+B representation only	113	f940d13c
+B representation only	114	e1c74876
+B representation only	115	7e914ab9
+B representation only	116	e0b82f64
+B representation only	117	f940d13c
+B representation only	118	e0b82f64
+B representation only	119	f940d13c
+B representation only	120	b0a5e622
+B representation only	121	397c4f97
+B representation only	122	b0a5e622
+B representation only	123	397c4f97
+B representation only	124	b0a5e622
+B representation only	125	397c4f97
+B representation only	126	b0a5e622
+B representation only	127	397c4f97
+B representation only	128	8e48ad57
+B representation only	129	9e6fb919
+B representation only	130	b0a5e622
+B representation only	131	397c4f97
+B representation only	132	b0a5e622
+B representation only	133	397c4f97
+D F12.3 only	0	edf35104
+D F12.3 only	1	4111e911
+D F12.3 only	2	4cb99b64
+D F12.3 only	3	d5dd7243
+D F12.3 only	4	3b5b5b4b
+D F12.3 only	5	2374b643
+D F12.3 only	6	1f990cd6
+D F12.3 only	7	2d3844f9
+D F12.3 only	8	8e420d65
+D F12.3 only	9	5aad89dd
+D F12.3 only	10	a77c9bd4
+D F12.3 only	11	b9517f42
+D F12.3 only	12	adfc5182
+D F12.3 only	13	b0547e8f
+D F12.3 only	14	3e5c79e3
+D F12.3 only	15	6ee767e3
+D F12.3 only	16	2a57e1a4
+D F12.3 only	17	8d6d2346
+D F12.3 only	18	e0b82f64
+D F12.3 only	19	f940d13c
+D F12.3 only	20	5ffec815
+D F12.3 only	21	4bfa7bc2
+D F12.3 only	22	7c5004b4
+D F12.3 only	23	3d5b2aa3
+D F12.3 only	24	13d0aca3
+D F12.3 only	25	2291ed9b
+D F12.3 only	26	45b20a09
+D F12.3 only	27	48ea5ab4
+D F12.3 only	28	e2309329
+D F12.3 only	29	1ab15e1e
+D F12.3 only	30	00305d5b
+D F12.3 only	31	40de9180
+D F12.3 only	32	0fcf8779
+D F12.3 only	33	8d7f74e1
+D F12.3 only	34	e59e0614
+D F12.3 only	35	763bac48
+D F12.3 only	36	7e8ffe7e
+D F12.3 only	37	c72e9fa7
+D F12.3 only	38	9bfef703
+D F12.3 only	39	3c1a3692
+D F12.3 only	40	a67b32d3
+D F12.3 only	41	a20eb0e7
+D F12.3 only	42	b5193459
+D F12.3 only	43	ae611ef5
+D F12.3 only	44	34c273a2
+D F12.3 only	45	34c273a2
+D F12.3 only	46	d9c44c0b
+D F12.3 only	47	1bbe4ef7
+D F12.3 only	48	73e44896
+D F12.3 only	49	94fbe200
+D F12.3 only	50	c141787c
+D F12.3 only	51	cafe5f41
+D F12.3 only	52	5f2d5afa
+D F12.3 only	53	393fa0e4
+D F12.3 only	54	b0a5e622
+D F12.3 only	55	397c4f97
+D F12.3 only	56	8e91843d
+D F12.3 only	57	8e91843d
+D F12.3 only	58	81674a13
+D F12.3 only	59	1576cf6d
+D F12.3 only	60	78d5d306
+D F12.3 only	61	799286ec
+D F12.3 only	62	57ec1c1a
+D F12.3 only	63	13f56121
+D F12.3 only	64	de549083
+D F12.3 only	65	026b454e
+D F12.3 only	66	117a2ecb
+D F12.3 only	67	805c0981
+D F12.3 only	68	8e91843d
+D F12.3 only	69	8e91843d
+D F12.3 only	70	9fb03311
+D F12.3 only	71	6ccade5a
+D F12.3 only	72	835efe8f
+D F12.3 only	73	3f1d8e5b
+D F12.3 only	74	f5561576
+D F12.3 only	75	d2e851f1
+D F12.3 only	76	5343b274
+D F12.3 only	77	e0b82f64
+D F12.3 only	78	5a217314
+D F12.3 only	79	f940d13c
+D F12.3 only	80	f940d13c
+D F12.3 only	81	253b1234
+D F12.3 only	82	9341dc09
+D F12.3 only	83	2cea56a7
+D F12.3 only	84	65204361
+D F12.3 only	85	ff26aba4
+D F12.3 only	86	b0a5e622
+D F12.3 only	87	65204361
+D F12.3 only	88	b905e0f7
+D F12.3 only	89	397c4f97
+D F12.3 only	90	8e48ad57
+D F12.3 only	91	9e6fb919
+D F12.3 only	92	993a20e7
+D F12.3 only	93	8e48ad57
+D F12.3 only	94	e13fcde6
+D F12.3 only	95	3b760664
+D F12.3 only	96	d2e851f1
+D F12.3 only	97	5a217314
+D F12.3 only	98	b368fa3b
+D F12.3 only	99	451f2866
+D F12.3 only	100	7043ab4f
+D F12.3 only	101	7043ab4f
+D F12.3 only	102	65204361
+D F12.3 only	103	65204361
+D F12.3 only	104	b4c5f46d
+D F12.3 only	105	b4c5f46d
+D F12.3 only	106	e0b82f64
+D F12.3 only	107	f940d13c
+D F12.3 only	108	e0b82f64
+D F12.3 only	109	f940d13c
+D F12.3 only	110	e0b82f64
+D F12.3 only	111	f940d13c
+D F12.3 only	112	e0b82f64
+D F12.3 only	113	f940d13c
+D F12.3 only	114	e1c74876
+D F12.3 only	115	7e914ab9
+D F12.3 only	116	e0b82f64
+D F12.3 only	117	f940d13c
+D F12.3 only	118	e0b82f64
+D F12.3 only	119	f940d13c
+D F12.3 only	120	b0a5e622
+D F12.3 only	121	397c4f97
+D F12.3 only	122	b0a5e622
+D F12.3 only	123	397c4f97
+D F12.3 only	124	b0a5e622
+D F12.3 only	125	397c4f97
+D F12.3 only	126	b0a5e622
+D F12.3 only	127	397c4f97
+D F12.3 only	128	8e48ad57
+D F12.3 only	129	9e6fb919
+D F12.3 only	130	b0a5e622
+D F12.3 only	131	397c4f97
+D F12.3 only	132	b0a5e622
+D F12.3 only	133	397c4f97
+S0.1 secondaries	0	6061e6d8
+S0.1 secondaries	1	f52a249d
+S0.1 secondaries	2	698b140f
+S0.1 secondaries	3	accea6aa
+S0.1 secondaries	4	47c1f31a
+S0.1 secondaries	5	4238253d
+S0.1 secondaries	6	3d9e62bd
+S0.1 secondaries	7	110c81c5
+S0.1 secondaries	8	fbf5c2c7
+S0.1 secondaries	9	9d45ace0
+S0.1 secondaries	10	abac6d12
+S0.1 secondaries	11	3c6724e7
+S0.1 secondaries	12	49dde0f6
+S0.1 secondaries	13	3a75e25a
+S0.1 secondaries	14	42187d6f
+S0.1 secondaries	15	30c608e5
+S0.1 secondaries	16	4bb19e65
+S0.1 secondaries	17	ede2c468
+S0.1 secondaries	18	6139b422
+S0.1 secondaries	19	5602da8e
+S0.1 secondaries	20	c99f38b4
+S0.1 secondaries	21	1fc278a7
+S0.1 secondaries	22	138d104c
+S0.1 secondaries	23	8592e48a
+S0.1 secondaries	24	6c9272a2
+S0.1 secondaries	25	6d36d4a0
+S0.1 secondaries	26	301e8ef1
+S0.1 secondaries	27	fcd43a81
+S0.1 secondaries	28	f2cc6fc1
+S0.1 secondaries	29	ee37140b
+S0.1 secondaries	30	9d791246
+S0.1 secondaries	31	9308f9c2
+S0.1 secondaries	32	487678d0
+S0.1 secondaries	33	6bb7a50d
+S0.1 secondaries	34	7e0ae9a8
+S0.1 secondaries	35	1f7a73bd
+S0.1 secondaries	36	1f6077af
+S0.1 secondaries	37	3f9745c2
+S0.1 secondaries	38	5a1141fc
+S0.1 secondaries	39	ca6e1864
+S0.1 secondaries	40	c63de957
+S0.1 secondaries	41	174661fc
+S0.1 secondaries	42	c67018c5
+S0.1 secondaries	43	dd90b03f
+S0.1 secondaries	44	1c670393
+S0.1 secondaries	45	dd6d1db9
+S0.1 secondaries	46	fd7caa05
+S0.1 secondaries	47	cdeca777
+S0.1 secondaries	48	6f5352e7
+S0.1 secondaries	49	e2180bc2
+S0.1 secondaries	50	21236b1a
+S0.1 secondaries	51	9c8fe025
+S0.1 secondaries	52	e4c3cc46
+S0.1 secondaries	53	399aec4e
+S0.1 secondaries	54	9e80b785
+S0.1 secondaries	55	82a8cd2a
+S0.1 secondaries	56	1f61d638
+S0.1 secondaries	57	5ac3f28d
+S0.1 secondaries	58	6393775d
+S0.1 secondaries	59	b1846be6
+S0.1 secondaries	60	8de35b37
+S0.1 secondaries	61	d8610c7c
+S0.1 secondaries	62	250658af
+S0.1 secondaries	63	dc2b8a43
+S0.1 secondaries	64	f100b9a6
+S0.1 secondaries	65	f55c2d8e
+S0.1 secondaries	66	b44e465d
+S0.1 secondaries	67	e13282df
+S0.1 secondaries	68	1f61d638
+S0.1 secondaries	69	5ac3f28d
+S0.1 secondaries	70	66c64e54
+S0.1 secondaries	71	1c8218e1
+S0.1 secondaries	72	a32b5f40
+S0.1 secondaries	73	d0dccc02
+S0.1 secondaries	74	1fd8d8fe
+S0.1 secondaries	75	d2e851f1
+S0.1 secondaries	76	60f523d2
+S0.1 secondaries	77	6139b422
+S0.1 secondaries	78	5a217314
+S0.1 secondaries	79	5602da8e
+S0.1 secondaries	80	5602da8e
+S0.1 secondaries	81	9d728028
+S0.1 secondaries	82	744c1f19
+S0.1 secondaries	83	304c529d
+S0.1 secondaries	84	65204361
+S0.1 secondaries	85	5e9b1814
+S0.1 secondaries	86	9e80b785
+S0.1 secondaries	87	65204361
+S0.1 secondaries	88	96ea041e
+S0.1 secondaries	89	82a8cd2a
+S0.1 secondaries	90	b9f0eaf7
+S0.1 secondaries	91	a6d19ff7
+S0.1 secondaries	92	607a543d
+S0.1 secondaries	93	b9f0eaf7
+S0.1 secondaries	94	e13fcde6
+S0.1 secondaries	95	3b760664
+S0.1 secondaries	96	d2e851f1
+S0.1 secondaries	97	5a217314
+S0.1 secondaries	98	b368fa3b
+S0.1 secondaries	99	451f2866
+S0.1 secondaries	100	ee6dac0f
+S0.1 secondaries	101	ee6dac0f
+S0.1 secondaries	102	65204361
+S0.1 secondaries	103	65204361
+S0.1 secondaries	104	b4c5f46d
+S0.1 secondaries	105	b4c5f46d
+S0.1 secondaries	106	6139b422
+S0.1 secondaries	107	5602da8e
+S0.1 secondaries	108	6139b422
+S0.1 secondaries	109	5602da8e
+S0.1 secondaries	110	6139b422
+S0.1 secondaries	111	5602da8e
+S0.1 secondaries	112	6139b422
+S0.1 secondaries	113	5602da8e
+S0.1 secondaries	114	bfede28c
+S0.1 secondaries	115	88259e51
+S0.1 secondaries	116	6139b422
+S0.1 secondaries	117	5602da8e
+S0.1 secondaries	118	6139b422
+S0.1 secondaries	119	5602da8e
+S0.1 secondaries	120	9e80b785
+S0.1 secondaries	121	82a8cd2a
+S0.1 secondaries	122	9e80b785
+S0.1 secondaries	123	82a8cd2a
+S0.1 secondaries	124	9e80b785
+S0.1 secondaries	125	82a8cd2a
+S0.1 secondaries	126	9e80b785
+S0.1 secondaries	127	82a8cd2a
+S0.1 secondaries	128	b9f0eaf7
+S0.1 secondaries	129	a6d19ff7
+S0.1 secondaries	130	9e80b785
+S0.1 secondaries	131	82a8cd2a
+S0.1 secondaries	132	9e80b785
+S0.1 secondaries	133	82a8cd2a
+S0.2 secondaries	0	8bd7ee5b
+S0.2 secondaries	1	0fb4099d
+S0.2 secondaries	2	62a4eee4
+S0.2 secondaries	3	42780a6d
+S0.2 secondaries	4	198978a7
+S0.2 secondaries	5	6aa308fb
+S0.2 secondaries	6	6ce4e3d3
+S0.2 secondaries	7	ff4bf899
+S0.2 secondaries	8	fbf5c2c7
+S0.2 secondaries	9	9d45ace0
+S0.2 secondaries	10	d0a26256
+S0.2 secondaries	11	a1d4abc9
+S0.2 secondaries	12	99b36204
+S0.2 secondaries	13	83e6b51d
+S0.2 secondaries	14	7185a0c6
+S0.2 secondaries	15	300ad3c9
+S0.2 secondaries	16	a89f2ce9
+S0.2 secondaries	17	ebe3c771
+S0.2 secondaries	18	84dce190
+S0.2 secondaries	19	e0ccd539
+S0.2 secondaries	20	1a07f3b6
+S0.2 secondaries	21	327f87ac
+S0.2 secondaries	22	7b33c824
+S0.2 secondaries	23	31205403
+S0.2 secondaries	24	6c9272a2
+S0.2 secondaries	25	6d36d4a0
+S0.2 secondaries	26	96742d15
+S0.2 secondaries	27	34538206
+S0.2 secondaries	28	f2cc6fc1
+S0.2 secondaries	29	ee37140b
+S0.2 secondaries	30	3d24e225
+S0.2 secondaries	31	b2df4f6f
+S0.2 secondaries	32	487678d0
+S0.2 secondaries	33	6bb7a50d
+S0.2 secondaries	34	7e0ae9a8
+S0.2 secondaries	35	02f9812c
+S0.2 secondaries	36	fce22851
+S0.2 secondaries	37	866271a8
+S0.2 secondaries	38	b524ea1a
+S0.2 secondaries	39	d4fb39d2
+S0.2 secondaries	40	064d32c1
+S0.2 secondaries	41	a4f1d6e6
+S0.2 secondaries	42	ae40dac5
+S0.2 secondaries	43	091c2c77
+S0.2 secondaries	44	1c670393
+S0.2 secondaries	45	dd6d1db9
+S0.2 secondaries	46	fd7caa05
+S0.2 secondaries	47	cdeca777
+S0.2 secondaries	48	72778fb7
+S0.2 secondaries	49	56f5e7f1
+S0.2 secondaries	50	21236b1a
+S0.2 secondaries	51	9c8fe025
+S0.2 secondaries	52	46e5ea53
+S0.2 secondaries	53	5b5d69d3
+S0.2 secondaries	54	96933208
+S0.2 secondaries	55	1b07f33c
+S0.2 secondaries	56	4eb49991
+S0.2 secondaries	57	5895ea96
+S0.2 secondaries	58	1b99a11f
+S0.2 secondaries	59	5e329f74
+S0.2 secondaries	60	39278fed
+S0.2 secondaries	61	c44bc933
+S0.2 secondaries	62	250658af
+S0.2 secondaries	63	dc2b8a43
+S0.2 secondaries	64	099355a6
+S0.2 secondaries	65	4bfd2f00
+S0.2 secondaries	66	cf9f02f7
+S0.2 secondaries	67	45f5ca7c
+S0.2 secondaries	68	4eb49991
+S0.2 secondaries	69	5895ea96
+S0.2 secondaries	70	a73587d1
+S0.2 secondaries	71	8f4185c0
+S0.2 secondaries	72	d1e7d55b
+S0.2 secondaries	73	2f6a7bf8
+S0.2 secondaries	74	3e5b6ec4
+S0.2 secondaries	75	d2e851f1
+S0.2 secondaries	76	7eb584ed
+S0.2 secondaries	77	84dce190
+S0.2 secondaries	78	5a217314
+S0.2 secondaries	79	e0ccd539
+S0.2 secondaries	80	e0ccd539
+S0.2 secondaries	81	41f4eb22
+S0.2 secondaries	82	62cb9ad0
+S0.2 secondaries	83	7ab69642
+S0.2 secondaries	84	65204361
+S0.2 secondaries	85	c3fe2000
+S0.2 secondaries	86	96933208
+S0.2 secondaries	87	65204361
+S0.2 secondaries	88	d0011a17
+S0.2 secondaries	89	1b07f33c
+S0.2 secondaries	90	f6f6f832
+S0.2 secondaries	91	16794ac1
+S0.2 secondaries	92	b6dee85f
+S0.2 secondaries	93	f6f6f832
+S0.2 secondaries	94	e13fcde6
+S0.2 secondaries	95	3b760664
+S0.2 secondaries	96	d2e851f1
+S0.2 secondaries	97	5a217314
+S0.2 secondaries	98	b368fa3b
+S0.2 secondaries	99	451f2866
+S0.2 secondaries	100	ee6dac0f
+S0.2 secondaries	101	ee6dac0f
+S0.2 secondaries	102	65204361
+S0.2 secondaries	103	65204361
+S0.2 secondaries	104	b4c5f46d
+S0.2 secondaries	105	b4c5f46d
+S0.2 secondaries	106	84dce190
+S0.2 secondaries	107	e0ccd539
+S0.2 secondaries	108	84dce190
+S0.2 secondaries	109	e0ccd539
+S0.2 secondaries	110	84dce190
+S0.2 secondaries	111	e0ccd539
+S0.2 secondaries	112	84dce190
+S0.2 secondaries	113	e0ccd539
+S0.2 secondaries	114	bfede28c
+S0.2 secondaries	115	88259e51
+S0.2 secondaries	116	84dce190
+S0.2 secondaries	117	e0ccd539
+S0.2 secondaries	118	84dce190
+S0.2 secondaries	119	e0ccd539
+S0.2 secondaries	120	96933208
+S0.2 secondaries	121	1b07f33c
+S0.2 secondaries	122	96933208
+S0.2 secondaries	123	1b07f33c
+S0.2 secondaries	124	96933208
+S0.2 secondaries	125	1b07f33c
+S0.2 secondaries	126	96933208
+S0.2 secondaries	127	1b07f33c
+S0.2 secondaries	128	f6f6f832
+S0.2 secondaries	129	16794ac1
+S0.2 secondaries	130	96933208
+S0.2 secondaries	131	1b07f33c
+S0.2 secondaries	132	96933208
+S0.2 secondaries	133	1b07f33c
+S0.3 secondaries	0	786a86f5
+S0.3 secondaries	1	300b88fa
+S0.3 secondaries	2	230e3b4e
+S0.3 secondaries	3	53df13eb
+S0.3 secondaries	4	1b3637ae
+S0.3 secondaries	5	a9f04d1c
+S0.3 secondaries	6	f1cf06de
+S0.3 secondaries	7	596f68db
+S0.3 secondaries	8	bbd4361f
+S0.3 secondaries	9	fe641b27
+S0.3 secondaries	10	b6d325f5
+S0.3 secondaries	11	6e45e62c
+S0.3 secondaries	12	00649431
+S0.3 secondaries	13	a9aaec62
+S0.3 secondaries	14	a0163848
+S0.3 secondaries	15	97a71473
+S0.3 secondaries	16	760504ea
+S0.3 secondaries	17	c1fed623
+S0.3 secondaries	18	3f3b7acd
+S0.3 secondaries	19	fd55d807
+S0.3 secondaries	20	4de02d21
+S0.3 secondaries	21	707e7297
+S0.3 secondaries	22	d770719a
+S0.3 secondaries	23	5b195987
+S0.3 secondaries	24	fe99a31f
+S0.3 secondaries	25	bf8661f4
+S0.3 secondaries	26	22228741
+S0.3 secondaries	27	bcfc6704
+S0.3 secondaries	28	d22283b6
+S0.3 secondaries	29	16797ae3
+S0.3 secondaries	30	7e4bace4
+S0.3 secondaries	31	447a283f
+S0.3 secondaries	32	487678d0
+S0.3 secondaries	33	6bb7a50d
+S0.3 secondaries	34	e7a515b2
+S0.3 secondaries	35	cd4f7993
+S0.3 secondaries	36	6388805a
+S0.3 secondaries	37	ac77d316
+S0.3 secondaries	38	548ffb57
+S0.3 secondaries	39	21f9ce90
+S0.3 secondaries	40	6196d53a
+S0.3 secondaries	41	a4f1d6e6
+S0.3 secondaries	42	13831c9e
+S0.3 secondaries	43	55ecb156
+S0.3 secondaries	44	1c670393
+S0.3 secondaries	45	dd6d1db9
+S0.3 secondaries	46	580cee45
+S0.3 secondaries	47	cdeca777
+S0.3 secondaries	48	15490d4d
+S0.3 secondaries	49	97fb98de
+S0.3 secondaries	50	ef642e4c
+S0.3 secondaries	51	30697bda
+S0.3 secondaries	52	a1d43dfd
+S0.3 secondaries	53	ffaef225
+S0.3 secondaries	54	8f923996
+S0.3 secondaries	55	da78a752
+S0.3 secondaries	56	4eb49991
+S0.3 secondaries	57	5895ea96
+S0.3 secondaries	58	10ebbde7
+S0.3 secondaries	59	56ecc996
+S0.3 secondaries	60	8f786cd5
+S0.3 secondaries	61	63a3cf1d
+S0.3 secondaries	62	1d24f442
+S0.3 secondaries	63	11e1cd84
+S0.3 secondaries	64	dfd41e98
+S0.3 secondaries	65	785b5094
+S0.3 secondaries	66	d0683c03
+S0.3 secondaries	67	04170a3b
+S0.3 secondaries	68	4eb49991
+S0.3 secondaries	69	5895ea96
+S0.3 secondaries	70	f28c62fb
+S0.3 secondaries	71	8f0b27e9
+S0.3 secondaries	72	ab6041c0
+S0.3 secondaries	73	dc85774f
+S0.3 secondaries	74	e848fe21
+S0.3 secondaries	75	d2e851f1
+S0.3 secondaries	76	cbe9e31c
+S0.3 secondaries	77	3f3b7acd
+S0.3 secondaries	78	5a217314
+S0.3 secondaries	79	fd55d807
+S0.3 secondaries	80	fd55d807
+S0.3 secondaries	81	a6eeb246
+S0.3 secondaries	82	465f198e
+S0.3 secondaries	83	680f4169
+S0.3 secondaries	84	65204361
+S0.3 secondaries	85	5980daa3
+S0.3 secondaries	86	8f923996
+S0.3 secondaries	87	65204361
+S0.3 secondaries	88	723080a1
+S0.3 secondaries	89	da78a752
+S0.3 secondaries	90	2ac5a25a
+S0.3 secondaries	91	16794ac1
+S0.3 secondaries	92	d8d461a2
+S0.3 secondaries	93	2ac5a25a
+S0.3 secondaries	94	e13fcde6
+S0.3 secondaries	95	3b760664
+S0.3 secondaries	96	d2e851f1
+S0.3 secondaries	97	5a217314
+S0.3 secondaries	98	b368fa3b
+S0.3 secondaries	99	451f2866
+S0.3 secondaries	100	ee6dac0f
+S0.3 secondaries	101	ee6dac0f
+S0.3 secondaries	102	65204361
+S0.3 secondaries	103	65204361
+S0.3 secondaries	104	b4c5f46d
+S0.3 secondaries	105	b4c5f46d
+S0.3 secondaries	106	3f3b7acd
+S0.3 secondaries	107	fd55d807
+S0.3 secondaries	108	3f3b7acd
+S0.3 secondaries	109	fd55d807
+S0.3 secondaries	110	3f3b7acd
+S0.3 secondaries	111	fd55d807
+S0.3 secondaries	112	3f3b7acd
+S0.3 secondaries	113	fd55d807
+S0.3 secondaries	114	434d411b
+S0.3 secondaries	115	b241729b
+S0.3 secondaries	116	3f3b7acd
+S0.3 secondaries	117	fd55d807
+S0.3 secondaries	118	3f3b7acd
+S0.3 secondaries	119	fd55d807
+S0.3 secondaries	120	8f923996
+S0.3 secondaries	121	da78a752
+S0.3 secondaries	122	8f923996
+S0.3 secondaries	123	da78a752
+S0.3 secondaries	124	8f923996
+S0.3 secondaries	125	da78a752
+S0.3 secondaries	126	8f923996
+S0.3 secondaries	127	da78a752
+S0.3 secondaries	128	2ac5a25a
+S0.3 secondaries	129	16794ac1
+S0.3 secondaries	130	8f923996
+S0.3 secondaries	131	da78a752
+S0.3 secondaries	132	8f923996
+S0.3 secondaries	133	da78a752
+S0.4 secondaries	0	da60fde2
+S0.4 secondaries	1	8cd20b89
+S0.4 secondaries	2	a4c06f8a
+S0.4 secondaries	3	f9e039a6
+S0.4 secondaries	4	e2b1185f
+S0.4 secondaries	5	e0385493
+S0.4 secondaries	6	cf938d18
+S0.4 secondaries	7	62dd86c8
+S0.4 secondaries	8	5668a907
+S0.4 secondaries	9	b454b11c
+S0.4 secondaries	10	0c06258a
+S0.4 secondaries	11	93aea321
+S0.4 secondaries	12	fdb142c7
+S0.4 secondaries	13	ab9b1874
+S0.4 secondaries	14	94d7a921
+S0.4 secondaries	15	aceb34d4
+S0.4 secondaries	16	e56cba1c
+S0.4 secondaries	17	f7f18442
+S0.4 secondaries	18	7f5f950e
+S0.4 secondaries	19	a2852e2b
+S0.4 secondaries	20	fc25eff4
+S0.4 secondaries	21	68868b0a
+S0.4 secondaries	22	fbc4c0bf
+S0.4 secondaries	23	38154b14
+S0.4 secondaries	24	3bb188d0
+S0.4 secondaries	25	a30e5eed
+S0.4 secondaries	26	724d29f7
+S0.4 secondaries	27	994a9aec
+S0.4 secondaries	28	e5936d46
+S0.4 secondaries	29	f6fb9ac0
+S0.4 secondaries	30	1f0404ef
+S0.4 secondaries	31	1aeb63c5
+S0.4 secondaries	32	45048d2f
+S0.4 secondaries	33	a2258913
+S0.4 secondaries	34	3a65990e
+S0.4 secondaries	35	b20d3fd0
+S0.4 secondaries	36	93335146
+S0.4 secondaries	37	b74373b0
+S0.4 secondaries	38	548ffb57
+S0.4 secondaries	39	21f9ce90
+S0.4 secondaries	40	c1544945
+S0.4 secondaries	41	4c233594
+S0.4 secondaries	42	f05c625a
+S0.4 secondaries	43	5a6e1c5d
+S0.4 secondaries	44	095f2bf0
+S0.4 secondaries	45	720d9b0d
+S0.4 secondaries	46	d9c44c0b
+S0.4 secondaries	47	1bbe4ef7
+S0.4 secondaries	48	217a6d04
+S0.4 secondaries	49	8886e3ad
+S0.4 secondaries	50	c141787c
+S0.4 secondaries	51	cafe5f41
+S0.4 secondaries	52	b3a17c69
+S0.4 secondaries	53	15487647
+S0.4 secondaries	54	8f923996
+S0.4 secondaries	55	a3dbb6e0
+S0.4 secondaries	56	1cf10ffc
+S0.4 secondaries	57	358d2c16
+S0.4 secondaries	58	10ebbde7
+S0.4 secondaries	59	cad5ed65
+S0.4 secondaries	60	27d32ea4
+S0.4 secondaries	61	27d65924
+S0.4 secondaries	62	57ec1c1a
+S0.4 secondaries	63	13f56121
+S0.4 secondaries	64	5a4addc2
+S0.4 secondaries	65	bd660857
+S0.4 secondaries	66	d0683c03
+S0.4 secondaries	67	04170a3b
+S0.4 secondaries	68	1cf10ffc
+S0.4 secondaries	69	358d2c16
+S0.4 secondaries	70	f28c62fb
+S0.4 secondaries	71	8f0b27e9
+S0.4 secondaries	72	f5a996c9
+S0.4 secondaries	73	b98d76a5
+S0.4 secondaries	74	2f2b35bb
+S0.4 secondaries	75	d2e851f1
+S0.4 secondaries	76	1093d294
+S0.4 secondaries	77	7f5f950e
+S0.4 secondaries	78	5a217314
+S0.4 secondaries	79	a2852e2b
+S0.4 secondaries	80	a2852e2b
+S0.4 secondaries	81	a6eeb246
+S0.4 secondaries	82	465f198e
+S0.4 secondaries	83	680f4169
+S0.4 secondaries	84	65204361
+S0.4 secondaries	85	5980daa3
+S0.4 secondaries	86	8f923996
+S0.4 secondaries	87	65204361
+S0.4 secondaries	88	9d80fb79
+S0.4 secondaries	89	a3dbb6e0
+S0.4 secondaries	90	2ac5a25a
+S0.4 secondaries	91	ae6f30a6
+S0.4 secondaries	92	d8d461a2
+S0.4 secondaries	93	2ac5a25a
+S0.4 secondaries	94	e13fcde6
+S0.4 secondaries	95	3b760664
+S0.4 secondaries	96	d2e851f1
+S0.4 secondaries	97	5a217314
+S0.4 secondaries	98	b368fa3b
+S0.4 secondaries	99	451f2866
+S0.4 secondaries	100	09ff9342
+S0.4 secondaries	101	09ff9342
+S0.4 secondaries	102	65204361
+S0.4 secondaries	103	65204361
+S0.4 secondaries	104	b4c5f46d
+S0.4 secondaries	105	b4c5f46d
+S0.4 secondaries	106	7f5f950e
+S0.4 secondaries	107	a2852e2b
+S0.4 secondaries	108	7f5f950e
+S0.4 secondaries	109	a2852e2b
+S0.4 secondaries	110	7f5f950e
+S0.4 secondaries	111	a2852e2b
+S0.4 secondaries	112	7f5f950e
+S0.4 secondaries	113	a2852e2b
+S0.4 secondaries	114	996f1b8b
+S0.4 secondaries	115	624234f6
+S0.4 secondaries	116	7f5f950e
+S0.4 secondaries	117	a2852e2b
+S0.4 secondaries	118	7f5f950e
+S0.4 secondaries	119	a2852e2b
+S0.4 secondaries	120	8f923996
+S0.4 secondaries	121	a3dbb6e0
+S0.4 secondaries	122	8f923996
+S0.4 secondaries	123	a3dbb6e0
+S0.4 secondaries	124	8f923996
+S0.4 secondaries	125	a3dbb6e0
+S0.4 secondaries	126	8f923996
+S0.4 secondaries	127	a3dbb6e0
+S0.4 secondaries	128	2ac5a25a
+S0.4 secondaries	129	ae6f30a6
+S0.4 secondaries	130	8f923996
+S0.4 secondaries	131	a3dbb6e0
+S0.4 secondaries	132	8f923996
+S0.4 secondaries	133	a3dbb6e0
+S0.6 secondaries	0	0e557b13
+S0.6 secondaries	1	d294c8af
+S0.6 secondaries	2	012f7e96
+S0.6 secondaries	3	96709e70
+S0.6 secondaries	4	9f7694ed
+S0.6 secondaries	5	459bd41d
+S0.6 secondaries	6	d64ec500
+S0.6 secondaries	7	eb2f0c9a
+S0.6 secondaries	8	23157104
+S0.6 secondaries	9	2223a267
+S0.6 secondaries	10	f0187e7e
+S0.6 secondaries	11	bc7378d2
+S0.6 secondaries	12	ae343e5f
+S0.6 secondaries	13	7c2437c9
+S0.6 secondaries	14	dba4b0b5
+S0.6 secondaries	15	2e9fab59
+S0.6 secondaries	16	bfacb4d1
+S0.6 secondaries	17	be676c53
+S0.6 secondaries	18	44e311dc
+S0.6 secondaries	19	a490b113
+S0.6 secondaries	20	c5d8bcdd
+S0.6 secondaries	21	727a8ad8
+S0.6 secondaries	22	f971755b
+S0.6 secondaries	23	d2af35bc
+S0.6 secondaries	24	64935e6b
+S0.6 secondaries	25	eabc5bf9
+S0.6 secondaries	26	f1450c2e
+S0.6 secondaries	27	7d4cc82f
+S0.6 secondaries	28	aac9cce9
+S0.6 secondaries	29	757c4b98
+S0.6 secondaries	30	73907060
+S0.6 secondaries	31	6e01fe5c
+S0.6 secondaries	32	d5e8d002
+S0.6 secondaries	33	63bd9868
+S0.6 secondaries	34	174ebc57
+S0.6 secondaries	35	c8e0471d
+S0.6 secondaries	36	c19b7d5f
+S0.6 secondaries	37	4308847f
+S0.6 secondaries	38	c85b7144
+S0.6 secondaries	39	725819be
+S0.6 secondaries	40	e26a0236
+S0.6 secondaries	41	12c63515
+S0.6 secondaries	42	1b37dfb1
+S0.6 secondaries	43	f70e405d
+S0.6 secondaries	44	0883e9cf
+S0.6 secondaries	45	0883e9cf
+S0.6 secondaries	46	46db51d6
+S0.6 secondaries	47	6602e16e
+S0.6 secondaries	48	857cfa58
+S0.6 secondaries	49	94fbe200
+S0.6 secondaries	50	c127cc45
+S0.6 secondaries	51	4d43b7c4
+S0.6 secondaries	52	cee7adb4
+S0.6 secondaries	53	393fa0e4
+S0.6 secondaries	54	d7743dfc
+S0.6 secondaries	55	afa133a6
+S0.6 secondaries	56	8e91843d
+S0.6 secondaries	57	8e91843d
+S0.6 secondaries	58	e5b66b99
+S0.6 secondaries	59	da0bf209
+S0.6 secondaries	60	313bacf3
+S0.6 secondaries	61	799286ec
+S0.6 secondaries	62	b88edd44
+S0.6 secondaries	63	ede7c4d9
+S0.6 secondaries	64	126e30e6
+S0.6 secondaries	65	026b454e
+S0.6 secondaries	66	7baf8dc0
+S0.6 secondaries	67	6a1f09a3
+S0.6 secondaries	68	8e91843d
+S0.6 secondaries	69	8e91843d
+S0.6 secondaries	70	2cfc7efb
+S0.6 secondaries	71	4e552cec
+S0.6 secondaries	72	08c624c2
+S0.6 secondaries	73	78147457
+S0.6 secondaries	74	7f693eb0
+S0.6 secondaries	75	d2e851f1
+S0.6 secondaries	76	b9001b7c
+S0.6 secondaries	77	44e311dc
+S0.6 secondaries	78	5a217314
+S0.6 secondaries	79	a490b113
+S0.6 secondaries	80	a490b113
+S0.6 secondaries	81	3f7aed3d
+S0.6 secondaries	82	70d95b26
+S0.6 secondaries	83	7bc9bea7
+S0.6 secondaries	84	65204361
+S0.6 secondaries	85	f6fa90d2
+S0.6 secondaries	86	d7743dfc
+S0.6 secondaries	87	65204361
+S0.6 secondaries	88	3c752ed2
+S0.6 secondaries	89	afa133a6
+S0.6 secondaries	90	cf6927ff
+S0.6 secondaries	91	877d7072
+S0.6 secondaries	92	0893400a
+S0.6 secondaries	93	cf6927ff
+S0.6 secondaries	94	e13fcde6
+S0.6 secondaries	95	3b760664
+S0.6 secondaries	96	d2e851f1
+S0.6 secondaries	97	5a217314
+S0.6 secondaries	98	b368fa3b
+S0.6 secondaries	99	451f2866
+S0.6 secondaries	100	7043ab4f
+S0.6 secondaries	101	7043ab4f
+S0.6 secondaries	102	65204361
+S0.6 secondaries	103	65204361
+S0.6 secondaries	104	b4c5f46d
+S0.6 secondaries	105	b4c5f46d
+S0.6 secondaries	106	44e311dc
+S0.6 secondaries	107	a490b113
+S0.6 secondaries	108	44e311dc
+S0.6 secondaries	109	a490b113
+S0.6 secondaries	110	44e311dc
+S0.6 secondaries	111	a490b113
+S0.6 secondaries	112	44e311dc
+S0.6 secondaries	113	a490b113
+S0.6 secondaries	114	af95598e
+S0.6 secondaries	115	b7242f43
+S0.6 secondaries	116	44e311dc
+S0.6 secondaries	117	a490b113
+S0.6 secondaries	118	44e311dc
+S0.6 secondaries	119	a490b113
+S0.6 secondaries	120	d7743dfc
+S0.6 secondaries	121	afa133a6
+S0.6 secondaries	122	d7743dfc
+S0.6 secondaries	123	afa133a6
+S0.6 secondaries	124	d7743dfc
+S0.6 secondaries	125	afa133a6
+S0.6 secondaries	126	d7743dfc
+S0.6 secondaries	127	afa133a6
+S0.6 secondaries	128	cf6927ff
+S0.6 secondaries	129	877d7072
+S0.6 secondaries	130	d7743dfc
+S0.6 secondaries	131	afa133a6
+S0.6 secondaries	132	d7743dfc
+S0.6 secondaries	133	afa133a6
+S0.7 secondaries	0	09d2c452
+S0.7 secondaries	1	3888178a
+S0.7 secondaries	2	0a4d914e
+S0.7 secondaries	3	dc0f31a3
+S0.7 secondaries	4	f832ec62
+S0.7 secondaries	5	f8ad6fa7
+S0.7 secondaries	6	f01e1be0
+S0.7 secondaries	7	afb99518
+S0.7 secondaries	8	cbb22f03
+S0.7 secondaries	9	5e9da10c
+S0.7 secondaries	10	86220b17
+S0.7 secondaries	11	102228b3
+S0.7 secondaries	12	2155c61a
+S0.7 secondaries	13	c50857dc
+S0.7 secondaries	14	9f2c39e4
+S0.7 secondaries	15	419a35c6
+S0.7 secondaries	16	37193e04
+S0.7 secondaries	17	4414eb1c
+S0.7 secondaries	18	1779622d
+S0.7 secondaries	19	309eb05a
+S0.7 secondaries	20	4b704897
+S0.7 secondaries	21	25088143
+S0.7 secondaries	22	a68d4dc2
+S0.7 secondaries	23	ab1d1be5
+S0.7 secondaries	24	3d8b6f31
+S0.7 secondaries	25	f9b1c0ca
+S0.7 secondaries	26	fd4edc7d
+S0.7 secondaries	27	c38489ab
+S0.7 secondaries	28	06fb993e
+S0.7 secondaries	29	13829751
+S0.7 secondaries	30	f38189e5
+S0.7 secondaries	31	a4903e33
+S0.7 secondaries	32	dad403ab
+S0.7 secondaries	33	f8de4590
+S0.7 secondaries	34	49feb839
+S0.7 secondaries	35	cfe5f94c
+S0.7 secondaries	36	6ecefa98
+S0.7 secondaries	37	a6d3507b
+S0.7 secondaries	38	c85b7144
+S0.7 secondaries	39	725819be
+S0.7 secondaries	40	86a082da
+S0.7 secondaries	41	8738507a
+S0.7 secondaries	42	dadfb343
+S0.7 secondaries	43	e199291c
+S0.7 secondaries	44	33d96ea9
+S0.7 secondaries	45	33d96ea9
+S0.7 secondaries	46	46b71d17
+S0.7 secondaries	47	c8de0181
+S0.7 secondaries	48	88ee2647
+S0.7 secondaries	49	12648ae5
+S0.7 secondaries	50	e5623fc1
+S0.7 secondaries	51	e5623fc1
+S0.7 secondaries	52	57cd1644
+S0.7 secondaries	53	541b65aa
+S0.7 secondaries	54	48a3051f
+S0.7 secondaries	55	280f1b41
+S0.7 secondaries	56	c5763d67
+S0.7 secondaries	57	c5763d67
+S0.7 secondaries	58	51e907e1
+S0.7 secondaries	59	ec947866
+S0.7 secondaries	60	1b5e5fc7
+S0.7 secondaries	61	82dfadb5
+S0.7 secondaries	62	bb20462b
+S0.7 secondaries	63	bb20462b
+S0.7 secondaries	64	c85d06f5
+S0.7 secondaries	65	d2405c80
+S0.7 secondaries	66	eaf093b9
+S0.7 secondaries	67	551a85e0
+S0.7 secondaries	68	c5763d67
+S0.7 secondaries	69	c5763d67
+S0.7 secondaries	70	a36fa779
+S0.7 secondaries	71	3fe83d74
+S0.7 secondaries	72	ad52cd44
+S0.7 secondaries	73	7c946807
+S0.7 secondaries	74	104e81d8
+S0.7 secondaries	75	d2e851f1
+S0.7 secondaries	76	65316462
+S0.7 secondaries	77	1779622d
+S0.7 secondaries	78	5a217314
+S0.7 secondaries	79	309eb05a
+S0.7 secondaries	80	309eb05a
+S0.7 secondaries	81	0b87fe07
+S0.7 secondaries	82	dd6799d2
+S0.7 secondaries	83	f48b5825
+S0.7 secondaries	84	65204361
+S0.7 secondaries	85	c3ce236f
+S0.7 secondaries	86	48a3051f
+S0.7 secondaries	87	65204361
+S0.7 secondaries	88	9537cf6d
+S0.7 secondaries	89	280f1b41
+S0.7 secondaries	90	579ff0d2
+S0.7 secondaries	91	c0161bfe
+S0.7 secondaries	92	6256e0b5
+S0.7 secondaries	93	579ff0d2
+S0.7 secondaries	94	e13fcde6
+S0.7 secondaries	95	3b760664
+S0.7 secondaries	96	d2e851f1
+S0.7 secondaries	97	5a217314
+S0.7 secondaries	98	b368fa3b
+S0.7 secondaries	99	451f2866
+S0.7 secondaries	100	7043ab4f
+S0.7 secondaries	101	7043ab4f
+S0.7 secondaries	102	65204361
+S0.7 secondaries	103	65204361
+S0.7 secondaries	104	b4c5f46d
+S0.7 secondaries	105	b4c5f46d
+S0.7 secondaries	106	1779622d
+S0.7 secondaries	107	309eb05a
+S0.7 secondaries	108	1779622d
+S0.7 secondaries	109	309eb05a
+S0.7 secondaries	110	1779622d
+S0.7 secondaries	111	309eb05a
+S0.7 secondaries	112	1779622d
+S0.7 secondaries	113	309eb05a
+S0.7 secondaries	114	460b795c
+S0.7 secondaries	115	4f69bcc5
+S0.7 secondaries	116	1779622d
+S0.7 secondaries	117	309eb05a
+S0.7 secondaries	118	1779622d
+S0.7 secondaries	119	309eb05a
+S0.7 secondaries	120	48a3051f
+S0.7 secondaries	121	280f1b41
+S0.7 secondaries	122	48a3051f
+S0.7 secondaries	123	280f1b41
+S0.7 secondaries	124	48a3051f
+S0.7 secondaries	125	280f1b41
+S0.7 secondaries	126	48a3051f
+S0.7 secondaries	127	280f1b41
+S0.7 secondaries	128	579ff0d2
+S0.7 secondaries	129	c0161bfe
+S0.7 secondaries	130	48a3051f
+S0.7 secondaries	131	280f1b41
+S0.7 secondaries	132	48a3051f
+S0.7 secondaries	133	280f1b41
+S0.8 secondaries	0	28a04896
+S0.8 secondaries	1	687ab708
+S0.8 secondaries	2	32860380
+S0.8 secondaries	3	94aab585
+S0.8 secondaries	4	e2fe428c
+S0.8 secondaries	5	68816293
+S0.8 secondaries	6	c56bb39d
+S0.8 secondaries	7	95dcc401
+S0.8 secondaries	8	b5a21a2b
+S0.8 secondaries	9	646b62db
+S0.8 secondaries	10	4bf258b1
+S0.8 secondaries	11	c1e0167a
+S0.8 secondaries	12	fbe1e818
+S0.8 secondaries	13	77d7c1a7
+S0.8 secondaries	14	3362285f
+S0.8 secondaries	15	c7819d13
+S0.8 secondaries	16	6ab40bdc
+S0.8 secondaries	17	423125d5
+S0.8 secondaries	18	5a447720
+S0.8 secondaries	19	d3adae49
+S0.8 secondaries	20	11b5e4a9
+S0.8 secondaries	21	aa3e29f9
+S0.8 secondaries	22	0f635b27
+S0.8 secondaries	23	67ecd608
+S0.8 secondaries	24	3ec20ac7
+S0.8 secondaries	25	9a3e2f4e
+S0.8 secondaries	26	98529d2e
+S0.8 secondaries	27	e7c8c958
+S0.8 secondaries	28	9e5dfe91
+S0.8 secondaries	29	ae331dc7
+S0.8 secondaries	30	a6f15b84
+S0.8 secondaries	31	6f35c1de
+S0.8 secondaries	32	d38c18f0
+S0.8 secondaries	33	3f7e4ac2
+S0.8 secondaries	34	6f241889
+S0.8 secondaries	35	4fe8f486
+S0.8 secondaries	36	dae57970
+S0.8 secondaries	37	dae57970
+S0.8 secondaries	38	1ca67622
+S0.8 secondaries	39	ce737cd7
+S0.8 secondaries	40	5879c85d
+S0.8 secondaries	41	edf5360f
+S0.8 secondaries	42	dadfb343
+S0.8 secondaries	43	e199291c
+S0.8 secondaries	44	9c174190
+S0.8 secondaries	45	9c174190
+S0.8 secondaries	46	46b71d17
+S0.8 secondaries	47	c8de0181
+S0.8 secondaries	48	d432813a
+S0.8 secondaries	49	8936a60c
+S0.8 secondaries	50	e5623fc1
+S0.8 secondaries	51	e5623fc1
+S0.8 secondaries	52	e0110102
+S0.8 secondaries	53	e7a203d9
+S0.8 secondaries	54	2c6a04ac
+S0.8 secondaries	55	99e2944c
+S0.8 secondaries	56	1d051b98
+S0.8 secondaries	57	1d051b98
+S0.8 secondaries	58	1c84f6cc
+S0.8 secondaries	59	5654e394
+S0.8 secondaries	60	1b5e5fc7
+S0.8 secondaries	61	fbb39398
+S0.8 secondaries	62	bb20462b
+S0.8 secondaries	63	bb20462b
+S0.8 secondaries	64	c85d06f5
+S0.8 secondaries	65	728045e9
+S0.8 secondaries	66	ed4bf966
+S0.8 secondaries	67	265190c1
+S0.8 secondaries	68	0a7a07d4
+S0.8 secondaries	69	0a7a07d4
+S0.8 secondaries	70	38989ae2
+S0.8 secondaries	71	2df4d36e
+S0.8 secondaries	72	ebc55fb1
+S0.8 secondaries	73	5151261d
+S0.8 secondaries	74	de481ce6
+S0.8 secondaries	75	d2e851f1
+S0.8 secondaries	76	d3777b8d
+S0.8 secondaries	77	5a447720
+S0.8 secondaries	78	5a217314
+S0.8 secondaries	79	d3adae49
+S0.8 secondaries	80	d3adae49
+S0.8 secondaries	81	e253491f
+S0.8 secondaries	82	6b6f1069
+S0.8 secondaries	83	db9c855d
+S0.8 secondaries	84	65204361
+S0.8 secondaries	85	224546e0
+S0.8 secondaries	86	2c6a04ac
+S0.8 secondaries	87	65204361
+S0.8 secondaries	88	0a58c41e
+S0.8 secondaries	89	99e2944c
+S0.8 secondaries	90	5373a424
+S0.8 secondaries	91	40558296
+S0.8 secondaries	92	07205a90
+S0.8 secondaries	93	5373a424
+S0.8 secondaries	94	e13fcde6
+S0.8 secondaries	95	3b760664
+S0.8 secondaries	96	d2e851f1
+S0.8 secondaries	97	5a217314
+S0.8 secondaries	98	b368fa3b
+S0.8 secondaries	99	451f2866
+S0.8 secondaries	100	7043ab4f
+S0.8 secondaries	101	7043ab4f
+S0.8 secondaries	102	65204361
+S0.8 secondaries	103	65204361
+S0.8 secondaries	104	b4c5f46d
+S0.8 secondaries	105	b4c5f46d
+S0.8 secondaries	106	5a447720
+S0.8 secondaries	107	d3adae49
+S0.8 secondaries	108	5a447720
+S0.8 secondaries	109	d3adae49
+S0.8 secondaries	110	5a447720
+S0.8 secondaries	111	d3adae49
+S0.8 secondaries	112	5a447720
+S0.8 secondaries	113	d3adae49
+S0.8 secondaries	114	47598986
+S0.8 secondaries	115	49fe25cb
+S0.8 secondaries	116	5a447720
+S0.8 secondaries	117	d3adae49
+S0.8 secondaries	118	5a447720
+S0.8 secondaries	119	d3adae49
+S0.8 secondaries	120	2c6a04ac
+S0.8 secondaries	121	99e2944c
+S0.8 secondaries	122	2c6a04ac
+S0.8 secondaries	123	99e2944c
+S0.8 secondaries	124	2c6a04ac
+S0.8 secondaries	125	99e2944c
+S0.8 secondaries	126	2c6a04ac
+S0.8 secondaries	127	99e2944c
+S0.8 secondaries	128	5373a424
+S0.8 secondaries	129	40558296
+S0.8 secondaries	130	2c6a04ac
+S0.8 secondaries	131	99e2944c
+S0.8 secondaries	132	2c6a04ac
+S0.8 secondaries	133	99e2944c
+S0.9 secondaries	0	0c5a56a3
+S0.9 secondaries	1	f5bfc302
+S0.9 secondaries	2	6aae9ade
+S0.9 secondaries	3	c2e4b18e
+S0.9 secondaries	4	547f4b7c
+S0.9 secondaries	5	d225c958
+S0.9 secondaries	6	a690c2b1
+S0.9 secondaries	7	56a40c6b
+S0.9 secondaries	8	ffd26f5d
+S0.9 secondaries	9	96f7d43d
+S0.9 secondaries	10	861337c9
+S0.9 secondaries	11	b294c6d7
+S0.9 secondaries	12	285fea5d
+S0.9 secondaries	13	43cceca8
+S0.9 secondaries	14	c8ce2bbb
+S0.9 secondaries	15	fd580d8d
+S0.9 secondaries	16	631f8a76
+S0.9 secondaries	17	2927ac95
+S0.9 secondaries	18	3d143c6d
+S0.9 secondaries	19	b10b60f6
+S0.9 secondaries	20	be8c1cfe
+S0.9 secondaries	21	8e136950
+S0.9 secondaries	22	85e3dc51
+S0.9 secondaries	23	09c100a4
+S0.9 secondaries	24	3ec20ac7
+S0.9 secondaries	25	9a3e2f4e
+S0.9 secondaries	26	86a6a252
+S0.9 secondaries	27	0616dadf
+S0.9 secondaries	28	85447763
+S0.9 secondaries	29	ae331dc7
+S0.9 secondaries	30	a9419685
+S0.9 secondaries	31	ce9b288e
+S0.9 secondaries	32	20ee7eec
+S0.9 secondaries	33	c4c5448c
+S0.9 secondaries	34	a2483b0c
+S0.9 secondaries	35	44a4858c
+S0.9 secondaries	36	00dc79e4
+S0.9 secondaries	37	00dc79e4
+S0.9 secondaries	38	a1b34399
+S0.9 secondaries	39	8c713f95
+S0.9 secondaries	40	59cf722b
+S0.9 secondaries	41	6538e38d
+S0.9 secondaries	42	dadfb343
+S0.9 secondaries	43	e199291c
+S0.9 secondaries	44	9c174190
+S0.9 secondaries	45	9c174190
+S0.9 secondaries	46	46b71d17
+S0.9 secondaries	47	c8de0181
+S0.9 secondaries	48	d432813a
+S0.9 secondaries	49	e93254bf
+S0.9 secondaries	50	460e397e
+S0.9 secondaries	51	460e397e
+S0.9 secondaries	52	e0110102
+S0.9 secondaries	53	1c77172c
+S0.9 secondaries	54	bc1f234a
+S0.9 secondaries	55	6fcc9ce0
+S0.9 secondaries	56	e36a91a0
+S0.9 secondaries	57	e36a91a0
+S0.9 secondaries	58	7ad29e70
+S0.9 secondaries	59	c295db42
+S0.9 secondaries	60	0e5945e2
+S0.9 secondaries	61	150ce6b2
+S0.9 secondaries	62	79b97bc6
+S0.9 secondaries	63	79b97bc6
+S0.9 secondaries	64	968ac02f
+S0.9 secondaries	65	84e93cb3
+S0.9 secondaries	66	023374c1
+S0.9 secondaries	67	7d2b9005
+S0.9 secondaries	68	96e14aa2
+S0.9 secondaries	69	96e14aa2
+S0.9 secondaries	70	6f9e623c
+S0.9 secondaries	71	8f69215d
+S0.9 secondaries	72	7f2f3638
+S0.9 secondaries	73	8dfdf550
+S0.9 secondaries	74	a39a6ca5
+S0.9 secondaries	75	d2e851f1
+S0.9 secondaries	76	54e1bad6
+S0.9 secondaries	77	3d143c6d
+S0.9 secondaries	78	5a217314
+S0.9 secondaries	79	b10b60f6
+S0.9 secondaries	80	b10b60f6
+S0.9 secondaries	81	b8b74a19
+S0.9 secondaries	82	a662b42c
+S0.9 secondaries	83	4c110ae8
+S0.9 secondaries	84	7a17e7e3
+S0.9 secondaries	85	4ea2dbbc
+S0.9 secondaries	86	bc1f234a
+S0.9 secondaries	87	7a17e7e3
+S0.9 secondaries	88	67f6db0e
+S0.9 secondaries	89	6fcc9ce0
+S0.9 secondaries	90	5e78cc33
+S0.9 secondaries	91	f0c4a042
+S0.9 secondaries	92	4d64a2ba
+S0.9 secondaries	93	5e78cc33
+S0.9 secondaries	94	e13fcde6
+S0.9 secondaries	95	3b760664
+S0.9 secondaries	96	d2e851f1
+S0.9 secondaries	97	5a217314
+S0.9 secondaries	98	b368fa3b
+S0.9 secondaries	99	451f2866
+S0.9 secondaries	100	7043ab4f
+S0.9 secondaries	101	7043ab4f
+S0.9 secondaries	102	7a17e7e3
+S0.9 secondaries	103	7a17e7e3
+S0.9 secondaries	104	be151017
+S0.9 secondaries	105	be151017
+S0.9 secondaries	106	3d143c6d
+S0.9 secondaries	107	b10b60f6
+S0.9 secondaries	108	3d143c6d
+S0.9 secondaries	109	b10b60f6
+S0.9 secondaries	110	3d143c6d
+S0.9 secondaries	111	b10b60f6
+S0.9 secondaries	112	3d143c6d
+S0.9 secondaries	113	b10b60f6
+S0.9 secondaries	114	e2958f1c
+S0.9 secondaries	115	a3cdf846
+S0.9 secondaries	116	3d143c6d
+S0.9 secondaries	117	b10b60f6
+S0.9 secondaries	118	3d143c6d
+S0.9 secondaries	119	b10b60f6
+S0.9 secondaries	120	bc1f234a
+S0.9 secondaries	121	6fcc9ce0
+S0.9 secondaries	122	bc1f234a
+S0.9 secondaries	123	6fcc9ce0
+S0.9 secondaries	124	bc1f234a
+S0.9 secondaries	125	6fcc9ce0
+S0.9 secondaries	126	bc1f234a
+S0.9 secondaries	127	6fcc9ce0
+S0.9 secondaries	128	5e78cc33
+S0.9 secondaries	129	f0c4a042
+S0.9 secondaries	130	bc1f234a
+S0.9 secondaries	131	6fcc9ce0
+S0.9 secondaries	132	bc1f234a
+S0.9 secondaries	133	6fcc9ce0
+M mixture	0	da60fde2
+M mixture	1	8cd20b89
+M mixture	2	a4c06f8a
+M mixture	3	f9e039a6
+M mixture	4	e2b1185f
+M mixture	5	e0385493
+M mixture	6	cf938d18
+M mixture	7	62dd86c8
+M mixture	8	5668a907
+M mixture	9	b454b11c
+M mixture	10	0c06258a
+M mixture	11	93aea321
+M mixture	12	fdb142c7
+M mixture	13	ab9b1874
+M mixture	14	94d7a921
+M mixture	15	aceb34d4
+M mixture	16	e56cba1c
+M mixture	17	f7f18442
+M mixture	18	7f5f950e
+M mixture	19	a2852e2b
+M mixture	20	fc25eff4
+M mixture	21	68868b0a
+M mixture	22	fbc4c0bf
+M mixture	23	38154b14
+M mixture	24	3bb188d0
+M mixture	25	a30e5eed
+M mixture	26	724d29f7
+M mixture	27	994a9aec
+M mixture	28	e5936d46
+M mixture	29	f6fb9ac0
+M mixture	30	1f0404ef
+M mixture	31	1aeb63c5
+M mixture	32	45048d2f
+M mixture	33	a2258913
+M mixture	34	3a65990e
+M mixture	35	b20d3fd0
+M mixture	36	93335146
+M mixture	37	b74373b0
+M mixture	38	548ffb57
+M mixture	39	21f9ce90
+M mixture	40	c1544945
+M mixture	41	4c233594
+M mixture	42	f05c625a
+M mixture	43	5a6e1c5d
+M mixture	44	095f2bf0
+M mixture	45	720d9b0d
+M mixture	46	d9c44c0b
+M mixture	47	1bbe4ef7
+M mixture	48	217a6d04
+M mixture	49	8886e3ad
+M mixture	50	c141787c
+M mixture	51	cafe5f41
+M mixture	52	b3a17c69
+M mixture	53	15487647
+M mixture	54	8f923996
+M mixture	55	a3dbb6e0
+M mixture	56	1cf10ffc
+M mixture	57	358d2c16
+M mixture	58	10ebbde7
+M mixture	59	cad5ed65
+M mixture	60	27d32ea4
+M mixture	61	27d65924
+M mixture	62	57ec1c1a
+M mixture	63	13f56121
+M mixture	64	5a4addc2
+M mixture	65	bd660857
+M mixture	66	d0683c03
+M mixture	67	04170a3b
+M mixture	68	1cf10ffc
+M mixture	69	358d2c16
+M mixture	70	f28c62fb
+M mixture	71	8f0b27e9
+M mixture	72	f5a996c9
+M mixture	73	b98d76a5
+M mixture	74	2f2b35bb
+M mixture	75	d2e851f1
+M mixture	76	1093d294
+M mixture	77	7f5f950e
+M mixture	78	5a217314
+M mixture	79	a2852e2b
+M mixture	80	a2852e2b
+M mixture	81	a6eeb246
+M mixture	82	465f198e
+M mixture	83	680f4169
+M mixture	84	65204361
+M mixture	85	5980daa3
+M mixture	86	8f923996
+M mixture	87	65204361
+M mixture	88	9d80fb79
+M mixture	89	a3dbb6e0
+M mixture	90	2ac5a25a
+M mixture	91	ae6f30a6
+M mixture	92	d8d461a2
+M mixture	93	2ac5a25a
+M mixture	94	e13fcde6
+M mixture	95	3b760664
+M mixture	96	d2e851f1
+M mixture	97	5a217314
+M mixture	98	b368fa3b
+M mixture	99	451f2866
+M mixture	100	09ff9342
+M mixture	101	09ff9342
+M mixture	102	65204361
+M mixture	103	65204361
+M mixture	104	b4c5f46d
+M mixture	105	b4c5f46d
+M mixture	106	7f5f950e
+M mixture	107	a2852e2b
+M mixture	108	7f5f950e
+M mixture	109	a2852e2b
+M mixture	110	7f5f950e
+M mixture	111	a2852e2b
+M mixture	112	7f5f950e
+M mixture	113	a2852e2b
+M mixture	114	996f1b8b
+M mixture	115	624234f6
+M mixture	116	7f5f950e
+M mixture	117	a2852e2b
+M mixture	118	7f5f950e
+M mixture	119	a2852e2b
+M mixture	120	8f923996
+M mixture	121	a3dbb6e0
+M mixture	122	8f923996
+M mixture	123	a3dbb6e0
+M mixture	124	8f923996
+M mixture	125	a3dbb6e0
+M mixture	126	8f923996
+M mixture	127	a3dbb6e0
+M mixture	128	2ac5a25a
+M mixture	129	ae6f30a6
+M mixture	130	8f923996
+M mixture	131	a3dbb6e0
+M mixture	132	8f923996
+M mixture	133	a3dbb6e0
+P9 principals	0	98b4f5e6
+P9 principals	1	88bc7d3e
+P9 principals	2	0e12135b
+P9 principals	3	eefb7c8e
+P9 principals	4	9235feb2
+P9 principals	5	5603e8e1
+P9 principals	6	c34a76a6
+P9 principals	7	eb4d832e
+P9 principals	8	f36e98b5
+P9 principals	9	7e7462d9
+P9 principals	10	5c6ccd5a
+P9 principals	11	6121c063
+P9 principals	12	9d54302b
+P9 principals	13	54296b10
+P9 principals	14	1afb3b53
+P9 principals	15	1ca85a5c
+P9 principals	16	5c36a154
+P9 principals	17	47a6797a
+P9 principals	18	325e3d49
+P9 principals	19	1c115170
+P9 principals	20	7e9bbbce
+P9 principals	21	63494f31
+P9 principals	22	99c9f834
+P9 principals	23	ab52c483
+P9 principals	24	5c3d71af
+P9 principals	25	2a42d1bd
+P9 principals	26	2dca88b8
+P9 principals	27	ab531d08
+P9 principals	28	ef0d6b64
+P9 principals	29	0282c173
+P9 principals	30	2e40e7c0
+P9 principals	31	afd687cf
+P9 principals	32	ae8845cf
+P9 principals	33	83b6d91c
+P9 principals	34	a38c3f39
+P9 principals	35	95997ae5
+P9 principals	36	f7937973
+P9 principals	37	68611738
+P9 principals	38	7a866551
+P9 principals	39	f4c71aa7
+P9 principals	40	f120f0c8
+P9 principals	41	505cb630
+P9 principals	42	c3e6bb9f
+P9 principals	43	4f31df1b
+P9 principals	44	c60728ad
+P9 principals	45	c60728ad
+P9 principals	46	d88509a7
+P9 principals	47	cacaff7a
+P9 principals	48	95f3804c
+P9 principals	49	5b381de6
+P9 principals	50	4a072f27
+P9 principals	51	2c3e46d0
+P9 principals	52	91c39234
+P9 principals	53	a5352c77
+P9 principals	54	f813efa4
+P9 principals	55	f8a9c753
+P9 principals	56	50465342
+P9 principals	57	50465342
+P9 principals	58	dcf8a16c
+P9 principals	59	11478c4e
+P9 principals	60	4b473334
+P9 principals	61	398c4ff3
+P9 principals	62	2d060f4c
+P9 principals	63	27f966be
+P9 principals	64	ae1a1683
+P9 principals	65	c6710aa5
+P9 principals	66	956a6f36
+P9 principals	67	a0a13aa9
+P9 principals	68	1c59afa4
+P9 principals	69	1c59afa4
+P9 principals	70	c66719f8
+P9 principals	71	c948209f
+P9 principals	72	a00f0d40
+P9 principals	73	784befc9
+P9 principals	74	8bdf79aa
+P9 principals	75	cedfd317
+P9 principals	76	61ea91dd
+P9 principals	77	325e3d49
+P9 principals	78	e608fdcb
+P9 principals	79	1c115170
+P9 principals	80	1c115170
+P9 principals	81	5b56d5b5
+P9 principals	82	7b0259f5
+P9 principals	83	a1186b59
+P9 principals	84	d36eb8d5
+P9 principals	85	02f636ab
+P9 principals	86	f813efa4
+P9 principals	87	d36eb8d5
+P9 principals	88	641291e9
+P9 principals	89	f8a9c753
+P9 principals	90	19b2e64b
+P9 principals	91	e65ebbaf
+P9 principals	92	f8124831
+P9 principals	93	19b2e64b
+P9 principals	94	bc3e4974
+P9 principals	95	87047740
+P9 principals	96	cedfd317
+P9 principals	97	e608fdcb
+P9 principals	98	93822e9d
+P9 principals	99	486ca6d5
+P9 principals	100	79a6dd75
+P9 principals	101	79a6dd75
+P9 principals	102	d36eb8d5
+P9 principals	103	d36eb8d5
+P9 principals	104	b4c5f46d
+P9 principals	105	b4c5f46d
+P9 principals	106	325e3d49
+P9 principals	107	1c115170
+P9 principals	108	325e3d49
+P9 principals	109	1c115170
+P9 principals	110	325e3d49
+P9 principals	111	1c115170
+P9 principals	112	325e3d49
+P9 principals	113	1c115170
+P9 principals	114	e3d9475a
+P9 principals	115	5e5051f6
+P9 principals	116	325e3d49
+P9 principals	117	1c115170
+P9 principals	118	325e3d49
+P9 principals	119	1c115170
+P9 principals	120	f813efa4
+P9 principals	121	f8a9c753
+P9 principals	122	f813efa4
+P9 principals	123	f8a9c753
+P9 principals	124	f813efa4
+P9 principals	125	f8a9c753
+P9 principals	126	f813efa4
+P9 principals	127	f8a9c753
+P9 principals	128	19b2e64b
+P9 principals	129	e65ebbaf
+P9 principals	130	f813efa4
+P9 principals	131	f8a9c753
+P9 principals	132	f813efa4
+P9 principals	133	f8a9c753
+Z set only	0	edf35104
+Z set only	1	4111e911
+Z set only	2	4cb99b64
+Z set only	3	d5dd7243
+Z set only	4	3b5b5b4b
+Z set only	5	2374b643
+Z set only	6	1f990cd6
+Z set only	7	2d3844f9
+Z set only	8	8e420d65
+Z set only	9	5aad89dd
+Z set only	10	a77c9bd4
+Z set only	11	b9517f42
+Z set only	12	adfc5182
+Z set only	13	b0547e8f
+Z set only	14	3e5c79e3
+Z set only	15	6ee767e3
+Z set only	16	2a57e1a4
+Z set only	17	8d6d2346
+Z set only	18	e0b82f64
+Z set only	19	f940d13c
+Z set only	20	5ffec815
+Z set only	21	4bfa7bc2
+Z set only	22	7c5004b4
+Z set only	23	3d5b2aa3
+Z set only	24	13d0aca3
+Z set only	25	2291ed9b
+Z set only	26	45b20a09
+Z set only	27	48ea5ab4
+Z set only	28	e2309329
+Z set only	29	1ab15e1e
+Z set only	30	00305d5b
+Z set only	31	40de9180
+Z set only	32	0fcf8779
+Z set only	33	8d7f74e1
+Z set only	34	e59e0614
+Z set only	35	763bac48
+Z set only	36	7e8ffe7e
+Z set only	37	c72e9fa7
+Z set only	38	9bfef703
+Z set only	39	3c1a3692
+Z set only	40	a67b32d3
+Z set only	41	a20eb0e7
+Z set only	42	b5193459
+Z set only	43	ae611ef5
+Z set only	44	34c273a2
+Z set only	45	34c273a2
+Z set only	46	d9c44c0b
+Z set only	47	1bbe4ef7
+Z set only	48	73e44896
+Z set only	49	94fbe200
+Z set only	50	c141787c
+Z set only	51	cafe5f41
+Z set only	52	5f2d5afa
+Z set only	53	393fa0e4
+Z set only	54	b0a5e622
+Z set only	55	397c4f97
+Z set only	56	8e91843d
+Z set only	57	8e91843d
+Z set only	58	81674a13
+Z set only	59	1576cf6d
+Z set only	60	78d5d306
+Z set only	61	799286ec
+Z set only	62	57ec1c1a
+Z set only	63	13f56121
+Z set only	64	de549083
+Z set only	65	026b454e
+Z set only	66	117a2ecb
+Z set only	67	805c0981
+Z set only	68	8e91843d
+Z set only	69	8e91843d
+Z set only	70	9fb03311
+Z set only	71	6ccade5a
+Z set only	72	835efe8f
+Z set only	73	3f1d8e5b
+Z set only	74	f5561576
+Z set only	75	d2e851f1
+Z set only	76	5343b274
+Z set only	77	e0b82f64
+Z set only	78	5a217314
+Z set only	79	f940d13c
+Z set only	80	f940d13c
+Z set only	81	253b1234
+Z set only	82	9341dc09
+Z set only	83	2cea56a7
+Z set only	84	65204361
+Z set only	85	ff26aba4
+Z set only	86	b0a5e622
+Z set only	87	65204361
+Z set only	88	b905e0f7
+Z set only	89	397c4f97
+Z set only	90	8e48ad57
+Z set only	91	9e6fb919
+Z set only	92	993a20e7
+Z set only	93	8e48ad57
+Z set only	94	e13fcde6
+Z set only	95	3b760664
+Z set only	96	d2e851f1
+Z set only	97	5a217314
+Z set only	98	b368fa3b
+Z set only	99	451f2866
+Z set only	100	7043ab4f
+Z set only	101	7043ab4f
+Z set only	102	65204361
+Z set only	103	65204361
+Z set only	104	b4c5f46d
+Z set only	105	b4c5f46d
+Z set only	106	e0b82f64
+Z set only	107	f940d13c
+Z set only	108	e0b82f64
+Z set only	109	f940d13c
+Z set only	110	e0b82f64
+Z set only	111	f940d13c
+Z set only	112	e0b82f64
+Z set only	113	f940d13c
+Z set only	114	e1c74876
+Z set only	115	7e914ab9
+Z set only	116	e0b82f64
+Z set only	117	f940d13c
+Z set only	118	e0b82f64
+Z set only	119	f940d13c
+Z set only	120	b0a5e622
+Z set only	121	397c4f97
+Z set only	122	b0a5e622
+Z set only	123	397c4f97
+Z set only	124	b0a5e622
+Z set only	125	397c4f97
+Z set only	126	b0a5e622
+Z set only	127	397c4f97
+Z set only	128	8e48ad57
+Z set only	129	9e6fb919
+Z set only	130	b0a5e622
+Z set only	131	397c4f97
+Z set only	132	b0a5e622
+Z set only	133	397c4f97
+ZC set and list	0	554c21e2
+ZC set and list	1	b2b0b242
+ZC set and list	2	d68bf23e
+ZC set and list	3	44132b10
+ZC set and list	4	d15941ad
+ZC set and list	5	d0747e3a
+ZC set and list	6	4d6a9882
+ZC set and list	7	389bb4e9
+ZC set and list	8	a0ddf544
+ZC set and list	9	65d31dcd
+ZC set and list	10	a0804c5b
+ZC set and list	11	ae9f497a
+ZC set and list	12	c37abf5b
+ZC set and list	13	7fca3fe9
+ZC set and list	14	9f8f61b8
+ZC set and list	15	4f117697
+ZC set and list	16	4091c952
+ZC set and list	17	b6df9c01
+ZC set and list	18	539e6a6f
+ZC set and list	19	99301d27
+ZC set and list	20	a68f2fcf
+ZC set and list	21	37d1e9ec
+ZC set and list	22	00150e2d
+ZC set and list	23	c268775d
+ZC set and list	24	876ee660
+ZC set and list	25	01f73230
+ZC set and list	26	d1efb54c
+ZC set and list	27	a15d0445
+ZC set and list	28	216406a3
+ZC set and list	29	4fbbf87c
+ZC set and list	30	1220897c
+ZC set and list	31	b794b8c8
+ZC set and list	32	d8cf7163
+ZC set and list	33	ff27ba74
+ZC set and list	34	a6511f05
+ZC set and list	35	6c81347c
+ZC set and list	36	d2942506
+ZC set and list	37	827ef59c
+ZC set and list	38	dad5f62a
+ZC set and list	39	b8e6a4c4
+ZC set and list	40	50171a30
+ZC set and list	41	0840031d
+ZC set and list	42	5b26b5fa
+ZC set and list	43	5b26b5fa
+ZC set and list	44	3f7c7da3
+ZC set and list	45	3f7c7da3
+ZC set and list	46	b0f9cc59
+ZC set and list	47	5e89b44b
+ZC set and list	48	950b6bf9
+ZC set and list	49	f79e2a54
+ZC set and list	50	745ed704
+ZC set and list	51	d1b720c9
+ZC set and list	52	7fd67e3c
+ZC set and list	53	9ebb3057
+ZC set and list	54	550932c6
+ZC set and list	55	c317d44e
+ZC set and list	56	619f474e
+ZC set and list	57	619f474e
+ZC set and list	58	91b47b2e
+ZC set and list	59	ef103324
+ZC set and list	60	604feb80
+ZC set and list	61	044b810f
+ZC set and list	62	62987ad9
+ZC set and list	63	4aa871e2
+ZC set and list	64	0bcaffe6
+ZC set and list	65	3a3ead27
+ZC set and list	66	50b12bad
+ZC set and list	67	b9fa09cd
+ZC set and list	68	619f474e
+ZC set and list	69	619f474e
+ZC set and list	70	87b3c326
+ZC set and list	71	3af598bb
+ZC set and list	72	92987430
+ZC set and list	73	618526e6
+ZC set and list	74	c8af9bba
+ZC set and list	75	3ca76aec
+ZC set and list	76	c035de49
+ZC set and list	77	539e6a6f
+ZC set and list	78	819933a9
+ZC set and list	79	99301d27
+ZC set and list	80	99301d27
+ZC set and list	81	b6d5ed0f
+ZC set and list	82	08e43a5b
+ZC set and list	83	f5fd4e93
+ZC set and list	84	3a201471
+ZC set and list	85	505e5190
+ZC set and list	86	550932c6
+ZC set and list	87	3a201471
+ZC set and list	88	4ef9ff2e
+ZC set and list	89	c317d44e
+ZC set and list	90	712f3fd8
+ZC set and list	91	87f9e41b
+ZC set and list	92	2cf8df62
+ZC set and list	93	712f3fd8
+ZC set and list	94	e13fcde6
+ZC set and list	95	3b760664
+ZC set and list	96	3ca76aec
+ZC set and list	97	819933a9
+ZC set and list	98	926b3aee
+ZC set and list	99	769b49a3
+ZC set and list	100	e252d80d
+ZC set and list	101	e252d80d
+ZC set and list	102	3a201471
+ZC set and list	103	3a201471
+ZC set and list	104	67bdb101
+ZC set and list	105	67bdb101
+ZC set and list	106	539e6a6f
+ZC set and list	107	99301d27
+ZC set and list	108	539e6a6f
+ZC set and list	109	99301d27
+ZC set and list	110	539e6a6f
+ZC set and list	111	99301d27
+ZC set and list	112	539e6a6f
+ZC set and list	113	99301d27
+ZC set and list	114	3820b8ad
+ZC set and list	115	4c06de3f
+ZC set and list	116	539e6a6f
+ZC set and list	117	99301d27
+ZC set and list	118	539e6a6f
+ZC set and list	119	99301d27
+ZC set and list	120	550932c6
+ZC set and list	121	c317d44e
+ZC set and list	122	550932c6
+ZC set and list	123	c317d44e
+ZC set and list	124	550932c6
+ZC set and list	125	c317d44e
+ZC set and list	126	550932c6
+ZC set and list	127	c317d44e
+ZC set and list	128	712f3fd8
+ZC set and list	129	87f9e41b
+ZC set and list	130	550932c6
+ZC set and list	131	c317d44e
+ZC set and list	132	550932c6
+ZC set and list	133	c317d44e
