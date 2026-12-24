@@ -256,6 +256,51 @@ public sealed class F95AuthenticatedOperationsTests : IDisposable
     }
 
     [Fact]
+    public async Task TheWholeCycleLeavesTheMuscleModelUntouched_TheCandidateRuleIsInForceOnlyBetweenActivationAndRollback()
+    {
+        var client = await SignedInAsync();
+        var codes = new Queue<string>(Enumerable.Range(0, 8).Select(i => $"AAAA-BBB{i}"));
+        object P() => Proof(code: codes.Dequeue());
+        async Task<JsonElement> StatusAsync() => await JsonAsync(await client.GetAsync("/api/v1/admin/engine-config/status"));
+
+        var before = await StatusAsync();
+        Assert.Equal("1", before.GetProperty("details").GetProperty("configInForce").GetString());
+        Assert.Equal("legacy", before.GetProperty("details").GetProperty("objectiveRule").GetString());
+        var legacyHash = before.GetProperty("manifestHash").GetString()!;
+        var legacySet = before.GetProperty("manifest").GetProperty("contributionSet").GetInt32();
+
+        var published = await JsonAsync(await client.PostAsJsonAsync(Publish, new { execute = true, proof = P() }));
+        var hash = published.GetProperty("manifestHash").GetString()!;
+        var configId = published.GetProperty("manifest").GetProperty("configId").GetInt32();
+        Assert.Equal("1", (await StatusAsync()).GetProperty("details").GetProperty("configInForce").GetString()); // published, not in force
+
+        // A dry run checks everything and writes nothing.
+        var dry = await JsonAsync(await client.PostAsJsonAsync(Activate, new { configId, manifestHash = hash, expectedActiveConfigId = 1, activationId = "c-dry", reason = "dry", reference = "F9.7", execute = false, proof = P() }));
+        Assert.True(dry.GetProperty("accepted").GetBoolean());
+        Assert.False(dry.GetProperty("executed").GetBoolean());
+        Assert.Equal(1, await CountAsync("engine_activations"));
+
+        var activated = await JsonAsync(await client.PostAsJsonAsync(Activate, new { configId, manifestHash = hash, expectedActiveConfigId = 1, activationId = "c-1", reason = "rehearsal", reference = "F9.7", execute = true, proof = P() }));
+        Assert.True(activated.GetProperty("executed").GetBoolean(), activated.ToString());
+        var during = await StatusAsync();
+        Assert.Equal(configId.ToString(), during.GetProperty("details").GetProperty("configInForce").GetString());
+        Assert.Equal("f5.7-candidate-1", during.GetProperty("details").GetProperty("objectiveRule").GetString());
+        Assert.Equal(legacySet, during.GetProperty("manifest").GetProperty("contributionSet").GetInt32()); // the muscle model did not move
+
+        // A stale request (it still believes configuration 1 is in force) is refused.
+        var stale = await JsonAsync(await client.PostAsJsonAsync(Activate, new { configId, manifestHash = hash, expectedActiveConfigId = 1, activationId = "c-2", reason = "stale", reference = "F9.7", execute = true, proof = P() }));
+        Assert.False(stale.GetProperty("executed").GetBoolean());
+
+        var rolled = await JsonAsync(await client.PostAsJsonAsync(Rollback, new { toPrevious = true, manifestHash = legacyHash, expectedActiveConfigId = configId, activationId = "c-rb", reason = "rehearsal rollback", reference = "F9.7", execute = true, proof = P() }));
+        Assert.True(rolled.GetProperty("executed").GetBoolean(), rolled.ToString());
+        var after = await StatusAsync();
+        Assert.Equal("1", after.GetProperty("details").GetProperty("configInForce").GetString());
+        Assert.Equal("legacy", after.GetProperty("details").GetProperty("objectiveRule").GetString());
+        Assert.Equal(legacyHash, after.GetProperty("manifestHash").GetString());
+        Assert.Equal(3, await CountAsync("engine_activations")); // legacy capture, activation, rollback: nothing edited, only appended
+    }
+
+    [Fact]
     public void OnlyTheAdministrationEndpointBuildsAnActor_AndTheCommandLineNeverDoes()
     {
         var root = Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "src");
