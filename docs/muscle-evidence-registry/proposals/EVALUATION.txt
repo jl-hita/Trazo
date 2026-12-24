@@ -1,32 +1,38 @@
 F12.4 INTEGRATED EVALUATION (isolated simulation; strict F5.7 rule; synthetic scenarios; four blocks of the real generator; hypertrophy only)
 start=e5db218f scenarios=65
-A = current catalog. B = A with only the changes the F12.3 rule proposes. C = A with every difference of the 2026-12-20 proposal (sizes what the foundation threshold and the plausible ranges hold back). Nothing is applied to any catalog, set or configuration.
-The engine treats a contribution of exactly 1.0 as an exercise's primary muscle, so a value below 1.0 removes the exercise from the candidates of that muscle's holes. That is what B and C show.
+A = current catalog read as before F12.6 (primary = exactly 1.0). A2 = the same catalog with the role semantics of F12.6 (must equal A: it is the semantics-only attribution). B = A with only the changes the F12.3 rule proposes. C = A with every difference of the 2026-12-20 proposal (B2 and C2 repeat B and C with the role semantics, so the effect of the coefficients is separated from the effect of the semantics; sizes what the foundation threshold and the plausible ranges hold back). Nothing is applied to any catalog, set or configuration.
+Under the 1.0 reading a value below 1.0 removes the exercise from the candidates of that muscle's holes (B, C). Under the role semantics a principal relation stays a candidate whatever its decimal value (B2, C2).
 changes: B=1 relations (seated-calf-raise/Calves=0.7); C=124 relations of which 48 leave 1.0
 
 A current catalog              blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0
+A2 A + role semantics          blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0
 B rule F12.3                   blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0
+B2 B + role semantics          blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0
 C proposal 2026-12-20 whole    blocks=260 blocks-with-another-exercise-list-than-A=242 (93.1 %) distinct-exercises-per-scenario=23.48 faults=0
+C2 C + role semantics          blocks=260 blocks-with-another-exercise-list-than-A=164 (63.1 %) distinct-exercises-per-scenario=24.54 faults=0
 
 Blocks that train each touched group with an exercise of contribution 0.7 or more in that world (so a change of degree inside the principal band is counted as still principal):
-  Abdominals     A=0.0 %  B=0.0 %  C=0.0 %
-  Adductors      A=0.0 %  B=0.0 %  C=0.0 %
-  Biceps         A=86.9 %  B=86.9 %  C=86.9 %
-  Calves         A=100.0 %  B=100.0 %  C=100.0 %
-  Chest          A=100.0 %  B=100.0 %  C=100.0 %
-  Deltoids       A=96.9 %  B=96.9 %  C=96.9 %
-  ErectorSpinae  A=0.0 %  B=0.0 %  C=0.0 %
-  Forearms       A=0.0 %  B=0.0 %  C=0.0 %
-  Glutes         A=100.0 %  B=100.0 %  C=100.0 %
-  Hamstrings     A=96.9 %  B=96.9 %  C=96.9 %
-  Obliques       A=0.0 %  B=0.0 %  C=0.0 %
-  Quadriceps     A=100.0 %  B=100.0 %  C=100.0 %
-  RotatorCuff    A=0.0 %  B=0.0 %  C=0.0 %
-  Triceps        A=86.9 %  B=86.9 %  C=86.9 %
-  UpperBack      A=86.9 %  B=86.9 %  C=86.9 %
+  Abdominals     A=0.0 %  A2=0.0 %  B=0.0 %  B2=0.0 %  C=0.0 %  C2=0.0 %
+  Adductors      A=0.0 %  A2=0.0 %  B=0.0 %  B2=0.0 %  C=0.0 %  C2=0.0 %
+  Biceps         A=86.9 %  A2=86.9 %  B=86.9 %  B2=86.9 %  C=86.9 %  C2=86.9 %
+  Calves         A=100.0 %  A2=100.0 %  B=100.0 %  B2=100.0 %  C=100.0 %  C2=100.0 %
+  Chest          A=100.0 %  A2=100.0 %  B=100.0 %  B2=100.0 %  C=100.0 %  C2=100.0 %
+  Deltoids       A=96.9 %  A2=96.9 %  B=96.9 %  B2=96.9 %  C=96.9 %  C2=96.9 %
+  ErectorSpinae  A=0.0 %  A2=0.0 %  B=0.0 %  B2=0.0 %  C=0.0 %  C2=0.0 %
+  Forearms       A=0.0 %  A2=0.0 %  B=0.0 %  B2=0.0 %  C=0.0 %  C2=0.0 %
+  Glutes         A=100.0 %  A2=100.0 %  B=100.0 %  B2=100.0 %  C=100.0 %  C2=100.0 %
+  Hamstrings     A=96.9 %  A2=96.9 %  B=96.9 %  B2=96.9 %  C=96.9 %  C2=96.9 %
+  Obliques       A=0.0 %  A2=0.0 %  B=0.0 %  B2=0.0 %  C=0.0 %  C2=0.0 %
+  Quadriceps     A=100.0 %  A2=100.0 %  B=100.0 %  B2=100.0 %  C=100.0 %  C2=100.0 %
+  RotatorCuff    A=0.0 %  A2=0.0 %  B=0.0 %  B2=0.0 %  C=0.0 %  C2=0.0 %
+  Triceps        A=86.9 %  A2=86.9 %  B=86.9 %  B2=86.9 %  C=86.9 %  C2=86.9 %
+  UpperBack      A=86.9 %  A2=86.9 %  B=86.9 %  B2=86.9 %  C=86.9 %  C2=86.9 %
 
 Exercises selected most often in A and in B/C, only where the count differs (instances over all blocks):
+  A2: 
   B: 
+  B2: 
   C: dumbbell-front-raise -496, face-pull -352, cable-lateral-raise +340, incline-db-curl -336, lateral-raise +336, dumbbell-shrug +264, shrug +264, seated-dumbbell-lateral-raise +232, dumbbell-reverse-fly -160, hammer-curl -148
+  C2: incline-db-curl -336, dumbbell-shrug +160, overhead-tricep-extension +124, dumbbell-reverse-fly +112, shrug +88, lateral-raise +80, db-fly -56, side-lying-hip-abduction +48, cable-overhead-tricep-extension +40, straight-arm-pulldown +28
 
 Limits: a simulation of the selector on synthetic scenarios, not a physiological outcome; the candidate priority cells are derived from primary groups exactly as the current set is; the changes are attributed separately (B and C each against A). No coefficient, catalog, set or configuration was changed.

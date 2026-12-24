@@ -18,16 +18,16 @@ Each arrow is a step that can be reviewed and refused. No step is automatic and 
 * **Comparison (F12.4).** The candidate against set 1 on the real engine: plans, volumes and selection (the same sequential evaluator). Reports are new files; historical reports and their hashes stay as they are.
 * **Publication and activation (F12.6).** A separate decision of the owner, under the F9 operating procedure and D-28.
 
-## State (registry version 2, proposal set version 1)
+## State (registry version 3, proposal set version 1)
 
 | Phase | State | What exists | What is not done |
 |---|---|---|---|
 | F12.0, F12.1 | Completed | Decimal scale contract and validator. | - |
 | F12.2 | Completed | Registry: 94 sources, 366 evidence links, 479 inferences; validator and 13 tests; coverage reports. | Per-link grading by reading each abstract-only source. |
 | F12.3 | Implemented, research scope | Rule F12.3-1 (`ProposalRules`), proposals, source grading, review approvals; 12 tests. Result: 1 proposed change, 2 pending review, 121 retained, 348 not eligible, 7 not evaluable. | Nothing is approved. The value inside a plausible range is chosen by reasoning, not computed. |
-| F12.4 | Implemented as comparison and simulation | Comparison with set 1, sensitivity by size of change, isolated selector simulation (`EVALUATION.txt`). | Comparison on the real, active engine and on real histories (needs approved values). |
+| F12.4 | Implemented as comparison and simulation; semantics attributed apart from coefficients (A2, B2, C2 in `EVALUATION.txt`) | Comparison with set 1, sensitivity by size of change, isolated selector simulation (`EVALUATION.txt`). | Comparison on the real, active engine and on real histories (needs approved values). |
 | F12.5 | Prepared | Coherence checks (family spread, exercises with several changes, traceability to graded sources); reviewer approval record bound to the proposal hash. | The review itself: it needs a reviewer. |
-| F12.6 | Not started | Prerequisites below. | Owner decision. |
+| F12.6 | Started: primary-muscle semantics implemented (item 2 below) | `PrimaryMuscleRole`: the primary role is read from the catalog's primary list, not from a coefficient of exactly 1.0; consumers wired: candidate build, objective validator (V-O09, V-O10), hamstring protection in session fitting. Tests prove the same groups and the same candidate hash for set 1, and correct decimal behaviour (0.7, 0.8 stay primary; synergists, marginal and non-participating relations never become primary). | Evaluated in `primary-role/EVALUATION-V1.txt` (see `docs/primary-muscle-role.md`). Blocking decimals in production: the catalog scale (0.25 steps) and the metadata validator (primary = whole set) need an owner decision. Construction of a candidate from approved values, shadow evaluation on real histories, rollback preparation: need approved values. Nothing is built, sealed, published or activated. |
 
 F12 is **not complete**.
 
@@ -48,15 +48,18 @@ F12 is **not complete**.
 ## Before F12.6 (publication and activation)
 
 1. A reviewer approves, rejects or defers each proposal (`approvals.json`), with name and date.
-2. The engine's use of `== 1.0` for "primary" is replaced by a rule on the class band, tested against the legacy set (no change for set 1).
+2. DONE (this change, owner direction accepted 24-12-2026): "primary" no longer means `== 1.0`. It is the catalog's primary list restricted to relations that take part; `Consistency` reports a primary below 0.7 or a non-primary at 0.7 or above instead of absorbing it. Set 1 is unchanged (same groups for every active exercise, candidate hash `98e588ae...`). Consumers that mean quantity (volume, delivery, the half-set relevance threshold in superset pairing and program generation) keep reading the coefficient on purpose.
 3. A candidate set is built from legacy plus approved values, immutable and with its own hash, compared on the real engine (F12.4) and on real histories.
 4. The owner decides publication and activation under the F9 operating procedure (D-28). None is authorised.
 
 ## Decisions that remain with the owner
 
-* Whether the engine's definition of primary muscle moves from `== 1.0` to the class band.
 * Size threshold for relevant changes: none is adopted; `PROPOSALS.md` shows 0.1, 0.2, 0.3 and 0.5.
 * Whether the 6 relations held at the legacy value should be searched further.
+
+## Registry version 3 (source access)
+
+`REF-0047` (Maeo 2021, 20 untrained adults, 12 weeks, seated vs prone curl, within-participant) and `REF-0005` (Krause Neto 2025, systematic review, 12 studies, 318 participants) were read as partial open-access text and are now `PartialText`. `RX-0002` duplicated `REF-0039` and was removed. No class, relation or link changed. `REF-0009` (Lanza 2024) is not open access and stays abstract-only. 262 links from abstract-only sources are still ungraded individually; the next ones by impact are `REF-0004` (squat depth, 32 links), `REF-0009` (bench press, 20), `REF-0001` (dose-response, 8), `REF-0022` (squat alignment, 8), `REF-0015`/`REF-0016` (deltoid EMG, 5 each).
 
 ## History of versions
 

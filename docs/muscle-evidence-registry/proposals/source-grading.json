@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gradingVersion": 1,
-  "registryVersion": 2,
-  "sourcesHash": "76be4e6784389037c8808fed95e583b66fcc53fcd072e1b3e542941eccdd30e1",
+  "registryVersion": 3,
+  "sourcesHash": "b7c70a75566e44d45835d2592e783fa738c331b3dda014b9a740f56983f14537",
   "rule": "Quality tier comes from design and measurement; the document read sets only the confidence of the grade; neither is the foundation of an inference.",
   "grades": [
     {
@@ -72,7 +72,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "High",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -706,7 +706,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "NotAssessable",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -1383,21 +1383,6 @@
       "Applicability": "GrowthQuestions",
       "DocumentLimit": "None",
       "GradingConfidence": "Full",
-      "NotRecorded": [
-        "Duration",
-        "SampleSize"
-      ],
-      "PendingReason": null
-    },
-    {
-      "SourceId": "RX-0002",
-      "DesignClass": "RandomizedTrial",
-      "MeasurementClass": "HypertrophyOutcome",
-      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
-      "QualityTier": "Moderate",
-      "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
-      "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
         "SampleSize"

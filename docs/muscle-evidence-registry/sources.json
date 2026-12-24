@@ -101,8 +101,8 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Texto parcial (PMC12018462: introduccion, metodos y parte de los resultados; discusion y graficos de bosque no leidos; leido 2026-12-24)",
   "publicationState": "Publicado",
   "observedResult": "SMD 0,71 (IC95 % 0,50-0,91) global (11 estudios); sentadilla paralela o completa, prensa y extensiones arrodilladas 'pueden facilitar' hipertrofia del glúteo mayor",
   "limitations": "Revisión de glúteo mayor únicamente; no compara regiones ni otros músculos",
@@ -1035,8 +1035,8 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Texto parcial (PMC7969179: introduccion, metodos y resultados leidos; discusion y limitaciones no verificadas; leido 2026-12-24)",
   "publicationState": "Publicado",
   "observedResult": "Mayor aumento de isquios con curl sentado (+14 %) que prono (+9 %); biarticulares +8–24 % frente a +4–19 %; monoarticular +10 % frente a +9 %",
   "limitations": "No es bisagra; relevante solo como contexto de longitud muscular",
@@ -2034,28 +2034,6 @@
   "observedResult": "Volumen del triceps sural: de pie 5,6 % frente a sentado 2,1 %; gemelo lateral 12,4 % frente a 1,7 %; gemelo medial 9,2 % frente a 0,6 %; soleo 2,1 % frente a 2,9 % (sin diferencia).",
   "limitations": "Sin grupo control; muestra pequena y no entrenada; un solo ensayo; 12 semanas; solo maquina; el mecanismo (longitud muscular) es interpretacion de los autores.",
   "verifiedOn": "2026-12-22",
-  "language": "es",
-  "identification": "Verified"
- },
- {
-  "id": "RX-0002",
-  "authors": "Morin T; Doguet V; Nordez A; Caillet A; Lacourpaille L",
-  "year": 2025,
-  "title": "Minimal Role of Hamstring Hypertrophy in Strength Transfer Between Nordic Hamstring and Stiff-Leg Deadlift: A Blinded Randomized Controlled Trial",
-  "journal": "Journal of Strength and Conditioning Research",
-  "doi": "10.1519/jsc.0000000000005159",
-  "pmid": "40644669",
-  "studyType": "Ensayo aleatorizado con control, ciego",
-  "population": "36 personas sin entrenamiento de fuerza (sexo no indicado en el resumen)",
-  "dimensions": [
-   "LongitudinalHypertrophy"
-  ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen (Europe PMC, leido 2026-12-24)",
-  "publicationState": "Publicado",
-  "observedResult": "Nueve semanas, tres sesiones por semana. Volumen de isquios (ecografia 3D): nordico +11,4 % y peso muerto con piernas rigidas +7,0 % (similares); hipertrofia selectiva: semitendinoso +24,3 % (nordico), semimembranoso +11,2 % (peso muerto). El resumen no da n por grupo.",
-  "limitations": "Solo resumen leido; personas sin entrenar; 9 semanas; una sola muestra descrita tambien en PMID 40586278.",
-  "verifiedOn": "2026-12-24",
   "language": "es",
   "identification": "Verified"
  },

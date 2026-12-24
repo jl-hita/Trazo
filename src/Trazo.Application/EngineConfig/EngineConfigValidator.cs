@@ -123,7 +123,11 @@ public static class EngineConfigValidator
         if (ObjectiveCatalogIdentity.Of(catalog) != section.CatalogHash)
             issues.Add(new("V-O05", "the catalog is not the one the set was classified against"));
         var patternOf = ObjectiveCandidateBuilder.ActivePatterns(catalog);
-        var primary = contributions.Exercises.Where(e => patternOf.ContainsKey(e.Key)).SelectMany(e => e.Value.Where(v => v.Value == 1m).Select(v => (e.Key, v.Key))).ToArray();
+        IReadOnlyDictionary<string, IReadOnlyList<string>> primaryOf;
+        try { primaryOf = PrimaryMuscleRole.OfCatalog(contributions, catalog); }
+        catch (InvalidOperationException exception) { issues.Add(new("V-O09", exception.Message)); return issues; }
+        issues.AddRange(PrimaryMuscleRole.Consistency(contributions, catalog).Select(p => new ConfigIssue("V-O10", p)));
+        var primary = primaryOf.Where(e => patternOf.ContainsKey(e.Key)).SelectMany(e => e.Value.Select(g => (e.Key, g))).ToArray();
         issues.AddRange(PriorityCandidateValidator.Validate(set, primary, patternOf.Keys.ToArray(), patternOf).Select(p => new ConfigIssue("V-O06", p)));
         return issues;
     }
