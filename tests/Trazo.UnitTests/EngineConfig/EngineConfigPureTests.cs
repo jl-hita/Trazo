@@ -54,11 +54,37 @@ public sealed class EngineConfigPureTests
         Assert.Empty(EngineConfigValidator.ContributionSet(Set(("squat", [("Quadriceps", 1m), ("Glutes", 0.5m)])).ToCanonicalJson(), null, Catalog, new HashSet<string> { "squat" }));
 
     [Theory]
-    [InlineData(0.3)]
+    [InlineData(0.35)]
+    [InlineData(0.05)]
+    [InlineData(0.25)]
+    [InlineData(1.1)]
     [InlineData(1.5)]
+    [InlineData(-0.1)]
     [InlineData(-1)]
     public void AValueOutsideTheScaleIsRejected(double value) =>
         Assert.Contains("V-C04", Codes(EngineConfigValidator.ContributionSet(Set(("squat", [("Quadriceps", (decimal)value)])).ToCanonicalJson(), null, Catalog, null)));
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("0.1")]
+    [InlineData("0.3")]
+    [InlineData("0.5")]
+    [InlineData("0.9")]
+    [InlineData("1")]
+    [InlineData("1.0")]
+    public void EveryTenthFromZeroToOneIsOnTheDecimalScale(string value) =>
+        Assert.Empty(EngineConfigValidator.ContributionSet(Set(("squat", [("Quadriceps", decimal.Parse(value, System.Globalization.CultureInfo.InvariantCulture))])).ToCanonicalJson(), null, Catalog, null));
+
+    [Fact]
+    public void TheDecimalScaleKeepsTheLegacyValuesAndTheSealedLegacyHash()
+    {
+        // The three legacy values are on the scale, and writing 0.5 as 0.50 (or 1 as 1.0) does not change the canonical content or its hash.
+        foreach (var v in new[] { 0m, 0.5m, 1m }) Assert.True(EngineConfigValidator.OnContributionScale(v));
+        var plain = Set(("squat", [("Quadriceps", 1m), ("Glutes", 0.5m)]));
+        var padded = Set(("squat", [("Quadriceps", 1.0m), ("Glutes", 0.50m)]));
+        Assert.Equal(plain.ToCanonicalJson(), padded.ToCanonicalJson());
+        Assert.Equal(plain.Hash(), padded.Hash());
+    }
 
     [Fact]
     public void AnUnknownGroupAndAnUnknownExerciseAreRejected()
