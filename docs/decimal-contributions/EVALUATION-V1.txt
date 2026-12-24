@@ -41,10 +41,10 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
    0.8     accepted                                     accepted
    0.7     accepted                                     accepted
    0.5     accepted                                     accepted
-   0.25    refused: 0,25: 0,25 is not a multiple of 0,1. Use a multiple of 0.1 from 0 to 1. refused: 0,25: 0,25 is not a multiple of 0,1. Use a multiple of 0.1 from 0 to 1.
+   0.25    refused: 0.25: 0.25 is not a multiple of 0.1. Use a multiple of 0.1 from 0 to 1. refused: 0.25: 0.25 is not a multiple of 0.1. Use a multiple of 0.1 from 0 to 1.
    0.3     -                                            accepted
    0.1     -                                            accepted
-   0.05    -                                            refused: 0,05: 0,05 is not a multiple of 0,1. Use a multiple of 0.1 from 0 to 1.
+   0.05    -                                            refused: 0.05: 0.05 is not a multiple of 0.1. Use a multiple of 0.1 from 0 to 1.
    so, as this study found it, the catalog layer refused every principal below 1.0 and every tenth that is not a quarter while the engine-configuration layer (V-C04) already accepted the tenths; delivery 3 removed that restriction (see delivery-3/EVALUATION-DELIVERY-3.txt).
 
 3. THE ENGINE ON EACH WORLD (one four-week block per scenario; the plan is generated with the world's own coefficients)
@@ -129,4 +129,4 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
    the prescription of a generated block stores the coefficients it was planned with (TrainingExercisePrescription.MuscleContributions), so a block already planned keeps them whatever is published later.
 
 Limits: a simulation of the selector and of the volume counting on synthetic scenarios, not a physiological outcome. Hypothetical values are placeholders. No catalog row, set or configuration is read or written.
-sha256=263d45e27775f7a3cfd1ccbe0e2532a0ee52aecdcde1c40c784b240600f0a293
+sha256=12c118c61f0bedf1a07752aece87a0aa9db18d5ea175b1087b917a94652ab734

@@ -198,7 +198,7 @@ public static partial class ExerciseMetadataValidator
             if (!primary.Contains(muscle, StringComparer.OrdinalIgnoreCase) && !secondary.Contains(muscle, StringComparer.OrdinalIgnoreCase))
                 fail(field, $"'{muscle}' is not a muscle of the exercise.");
             else if (MuscleContribution.Refusal(value) is { } why)
-                fail(field, $"{value}: {why}. Use a multiple of {MuscleContribution.Step.ToString(CultureInfo.InvariantCulture)} from 0 to 1.");
+                fail(field, $"{value.ToString(CultureInfo.InvariantCulture)}: {why}. Use a multiple of {MuscleContribution.Step.ToString(CultureInfo.InvariantCulture)} from 0 to 1.");
             else stated[muscle] = value;
         }
         // Cardio work is not counted as hypertrophy sets, so it is the only pattern whose primary muscles may count nothing. The role (the lists) and the size (the coefficient) are separate:
