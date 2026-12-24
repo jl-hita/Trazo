@@ -87,7 +87,7 @@ internal static class DecimalContributionStudy
         return Make(name, meaning, items);
     }
 
-    private static IReadOnlyList<World> Worlds()
+    internal static IReadOnlyList<World> Worlds()
     {
         var worlds = new List<World>
         {
@@ -107,13 +107,13 @@ internal static class DecimalContributionStudy
 
     // ------------------------------------------------------------------------------------------------------------------------ generation
 
-    private sealed record Plan(string Scenario, IReadOnlyList<(int Week, IReadOnlyList<TrainingExercisePrescription> Exercises)> Sessions)
+    internal sealed record Plan(string Scenario, IReadOnlyList<(int Week, IReadOnlyList<TrainingExercisePrescription> Exercises)> Sessions)
     {
         public string Key => string.Join("|", Sessions.Select(s => s.Week + ":" + string.Join(",", s.Exercises.Select(e => e.ExerciseId + "x" + e.Sets))));
         public string ExerciseKey => string.Join("|", Sessions.Select(s => string.Join(",", s.Exercises.Select(e => e.ExerciseId))));
     }
 
-    private static Plan? Generate(SeqScenario scenario, IReadOnlyCollection<TrainingExerciseCandidate> candidates)
+    internal static Plan? Generate(SeqScenario scenario, IReadOnlyCollection<TrainingExerciseCandidate> candidates)
     {
         var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
         var generation = MesocycleGenerator.Generate(scenario.Profile, scenario.Seed, slot, candidates);
@@ -122,7 +122,7 @@ internal static class DecimalContributionStudy
     }
 
     /// <summary>Effective sets per week and muscle of a plan, read with the coefficients of a world (the plan's own, or another world's: a pure re-reading).</summary>
-    private static Dictionary<string, decimal> WeeklyVolume(Plan plan, IReadOnlyDictionary<string, IReadOnlyDictionary<TrainingMuscleGroup, decimal>> coefficients)
+    internal static Dictionary<string, decimal> WeeklyVolume(Plan plan, IReadOnlyDictionary<string, IReadOnlyDictionary<TrainingMuscleGroup, decimal>> coefficients)
     {
         var total = new Dictionary<string, decimal>(StringComparer.Ordinal);
         foreach (var (_, exercises) in plan.Sessions)
@@ -133,7 +133,7 @@ internal static class DecimalContributionStudy
         return total.ToDictionary(p => p.Key, p => p.Value / weeks, StringComparer.Ordinal);
     }
 
-    private static IReadOnlyDictionary<string, IReadOnlyDictionary<TrainingMuscleGroup, decimal>> Coefficients(World world) =>
+    internal static IReadOnlyDictionary<string, IReadOnlyDictionary<TrainingMuscleGroup, decimal>> Coefficients(World world) =>
         world.Candidates.ToDictionary(c => c.ExerciseId, c => c.Contributions(), StringComparer.Ordinal);
 
     // ------------------------------------------------------------------------------------------------------------------------ report

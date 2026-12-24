@@ -46,8 +46,8 @@ public static class TrainingSupersetPairing
         ArgumentNullException.ThrowIfNull(second);
         if (!IsEligible(first) || !IsEligible(second)) return null;
         var other = second.Contributions();
-        if (first.Contributions().Any(pair => pair.Value >= TrainingStimulus.Indirect &&
-                other.GetValueOrDefault(pair.Key) >= TrainingStimulus.Indirect)) return null;
+        if (first.Contributions().Any(pair => MuscleContribution.IsRelevant(pair.Value) &&
+                MuscleContribution.IsRelevant(other.GetValueOrDefault(pair.Key)))) return null;
         var compounds = (first.MovementPattern != TrainingMovementPattern.Accessory ? 1 : 0) +
                         (second.MovementPattern != TrainingMovementPattern.Accessory ? 1 : 0);
         if (compounds == 2)

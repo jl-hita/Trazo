@@ -34,7 +34,7 @@ public static class EngineConfigValidator
     /// validates unchanged. This validator never decides WHICH value a relation gets; it only refuses a value that is not on the scale. Which sets may be published or activated is a
     /// separate decision (the policy of the stage allows no coefficients change yet).
     /// </summary>
-    public static bool OnContributionScale(decimal value) => value is >= 0m and <= 1m && decimal.Round(value, 1) == value;
+    public static bool OnContributionScale(decimal value) => MuscleContribution.OnScale(value);
 
     /// <param name="catalogIds">Every exercise of the catalog; null skips the reference check.</param>
     /// <param name="activeIds">The active ones, which must have a row; null skips that check.</param>

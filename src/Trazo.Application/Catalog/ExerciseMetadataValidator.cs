@@ -118,7 +118,7 @@ public static partial class ExerciseMetadataValidator
         // Stated coefficients decide which secondary muscles count.
         if (input.MuscleContributions is not null)
         {
-            var counted = secondary.Where(m => contributions.GetValueOrDefault(m) > 0m).ToArray();
+            var counted = secondary.Where(m => MuscleContribution.HasAny(contributions.GetValueOrDefault(m))).ToArray();
             if (input.EffectiveSecondaryMuscles is not null && !counted.ToHashSet(StringComparer.Ordinal).SetEquals(effective))
                 Fail("effectiveSecondaryMuscles", "They are the secondary muscles with a contribution above zero.");
             effective = counted;

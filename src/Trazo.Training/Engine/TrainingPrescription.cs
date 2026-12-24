@@ -241,7 +241,7 @@ public static class TrainingStimulus
         void Add(TrainingMuscleGroup muscle, decimal fallback)
         {
             var value = stated is not null && stated.TryGetValue(muscle, out var own) ? own : fallback;
-            if (value > 0m) result.TryAdd(muscle, Math.Min(Direct, value));
+            if (MuscleContribution.HasAny(value)) result.TryAdd(muscle, Math.Min(Direct, value));
         }
         foreach (var muscle in primary) Add(muscle, Direct);
         foreach (var muscle in effectiveSecondary ?? []) Add(muscle, Indirect);

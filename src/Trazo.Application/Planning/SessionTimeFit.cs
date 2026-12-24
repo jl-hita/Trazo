@@ -61,7 +61,7 @@ internal static class SessionTimeFit
 
             // How far over the bottom of its range the worst-off muscle of the exercise stays after losing these sets.
             decimal Spare(TrainingExercisePrescription exercise, int sets) => exercise.Contributions()
-                .Where(c => c.Value > 0m && targets.ContainsKey(c.Key))
+                .Where(c => MuscleContribution.HasAny(c.Value) && targets.ContainsKey(c.Key))
                 .Select(c => (volume.GetValueOrDefault(c.Key) - c.Value * sets - (targets[c.Key] - tolerance)) / targets[c.Key])
                 .DefaultIfEmpty(1m).Min();
 
@@ -81,7 +81,7 @@ internal static class SessionTimeFit
             // A hip hinge looks spare for the glutes when it is what the week has for the hamstrings.
             bool NeededForHamstrings(TrainingExercisePrescription e, int sets) =>
                 profile.Goal == TrainingGoal.Hypertrophy &&
-                e.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings) && e.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) is var share and > 0m &&
+                e.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings) && e.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) is var share && MuscleContribution.HasAny(share) &&
                 volume.GetValueOrDefault(TrainingMuscleGroup.Hamstrings) - share * (sets == 0 ? e.Sets : sets) < ProtectedWeeklyHamstringSets;
 
             TrainingExercisePrescription? Best(Func<TrainingExercisePrescription, bool> wanted, Func<TrainingExercisePrescription, int> sets) =>
