@@ -29,6 +29,5 @@ For set 1 (values 0, 0.5, 1.0) the role gives exactly the muscles that counted 1
 
 ## What blocks decimal primaries in production (not changed)
 
-* `TrainingStimulus.Scale` is 0, 0.25, 0.5, 0.75, 1.0, not tenths: a value such as 0.7 or 0.8 is not accepted by the catalog scale. F12.1's tenth scale exists only in the research validator.
-* `ExerciseMetadataValidator` requires a primary muscle to count a whole set. A decimal primary needs an owner decision on whether catalog columns or only a configuration set carry decimals.
+* `TrainingStimulus.Scale` is 0, 0.25, 0.5, 0.75, 1.0, not tenths, and `ExerciseMetadataValidator` requires a primary muscle to count a whole set. **Both guard only the catalog column**; a sealed set is checked by `EngineConfigValidator` V-C04, which already accepts the tenths, and reaches the engine through the provider without passing them (see [decimal-contributions/PROPOSAL.md](decimal-contributions/PROPOSAL.md)). What does block a decimal primary in production is three comparisons with a constant (`>= 1m`, `>= 0.5`) and the fact that a set cannot add a relation the catalog lists do not count; the proposal measures and resolves both.
 * Construction of a decimal candidate set, shadow evaluation on real histories and rollback are not built.

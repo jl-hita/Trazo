@@ -13,7 +13,7 @@ A contribution says what fraction of one hard set of an exercise counts as stimu
 3. **The scale does not assign anything.** That a value is allowed does not mean any relation should use it: each relation is given a value only with its evidence and inference recorded (F12.2), and acute EMG alone is not a basis for hypertrophy.
 4. **Priorities and contributions never change together:** a configuration changes exactly one of them (V-E12). A contribution set is activated on its own, separately from any change of selection priorities.
 5. **History is not rewritten:** each workout and block is read with the configuration it was made under (F10), so activating a later set never recalculates earlier statistics.
-6. **Not touched:** the catalog metadata scale of the training stimulus (`TrainingStimulus`, steps of 0.25) is a different thing and is unchanged.
+6. **Not touched:** the catalog column's admission list `TrainingStimulus.Scale` (steps of 0.25) and the rule that a primary counts a whole set are unchanged. They are not a different quantity (`Scale` validates the same coefficient the engine multiplies) but a different *layer*: they guard `exercise_catalog.MuscleContributions` only, never a sealed set. See [decimal-contributions/PROPOSAL.md](decimal-contributions/PROPOSAL.md).
 
 ## 3. What F12.1 changed in code
 
