@@ -24,7 +24,7 @@ internal static class Delivery1Evaluation
     internal static string PreviousFile() => Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "docs", "decimal-contributions", "delivery-1", "previous-plan-hashes.txt");
 
     internal static Dictionary<(string World, int Scenario), string> Previous() =>
-        File.ReadLines(PreviousFile()).Where(l => l.Length > 0).Select(l => l.Split('\t')).ToDictionary(p => (p[0], int.Parse(p[1], CultureInfo.InvariantCulture)), p => p[2]);
+        File.ReadLines(PreviousFile()).Where(l => l.Length > 0).Select(l => l.Split('\t')).ToDictionary(p => (p[0], int.Parse(p[1], CultureInfo.InvariantCulture)), p => p[2].Trim());
 
     public static string Report()
     {
