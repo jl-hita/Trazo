@@ -281,13 +281,13 @@ public sealed class AdminExercisesApiTests : IDisposable
         };
 
         var created = await client.PostAsJsonAsync("/api/v1/admin/exercises", Body(
-            new Dictionary<string, decimal> { ["Triceps"] = 0.25m }, new { min = 6, max = 10 }, new { min = 5, max = 20 }));
+            new Dictionary<string, decimal> { ["Triceps"] = 0.3m }, new { min = 6, max = 10 }, new { min = 5, max = 20 }));
         Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
         var edited = await client.PutAsJsonAsync("/api/v1/admin/exercises/graded-press", Body(null, null, null));
         Assert.True(edited.StatusCode == HttpStatusCode.OK, await edited.Content.ReadAsStringAsync());
 
         var detail = await JsonAsync(await (await ClientAsync(null)).GetAsync("/api/v1/exercises/graded-press"));
-        Assert.Equal(0.25m, detail.GetProperty("muscleContributions").GetProperty("Triceps").GetDecimal());
+        Assert.Equal(0.3m, detail.GetProperty("muscleContributions").GetProperty("Triceps").GetDecimal());
         Assert.Equal(0m, detail.GetProperty("muscleContributions").GetProperty("Deltoids").GetDecimal());
         Assert.Equal(10, detail.GetProperty("hypertrophyPreferredRepRange").GetProperty("max").GetInt32());
         Assert.Equal(20, detail.GetProperty("hypertrophyAllowedRepRange").GetProperty("max").GetInt32());

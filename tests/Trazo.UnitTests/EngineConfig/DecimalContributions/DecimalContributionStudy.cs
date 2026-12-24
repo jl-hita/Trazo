@@ -188,12 +188,12 @@ internal static class DecimalContributionStudy
         // Round trip of the whole grid.
         var trip = grid.All(v => JsonSerializer.Deserialize<decimal>(JsonSerializer.Serialize(v)) == v && Tenths(v) is { } t && FromTenths(t) == v);
         sb.AppendLine($"   round trip of the 11 values through JSON and through integer tenths is exact: {trip.ToString().ToLowerInvariant()}");
-        sb.AppendLine("   input checks (decimal read from text, then the tenth scale of the configuration validator V-C04 and the catalog's quarter list):");
+        sb.AppendLine("   input checks (decimal read from text, then the tenth scale of the configuration validator V-C04 and the catalog's quarter list as it was before delivery 3):");
         sb.AppendLine("   text           V-C04 tenth scale   catalog list {0,.25,.5,.75,1}   integer tenths");
         foreach (var text in new[] { "0", "0.05", "0.1", "0.15", "0.2", "0.25", "0.3", "0.5", "0.7", "0.75", "0.9", "1", "1.0", "1.1", "-0.1", "0.30000000000000004" })
         {
             var v = decimal.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
-            sb.AppendLine($"   {text,-14} {(EngineConfigValidator.OnContributionScale(v) ? "accepted" : "refused"),-19} {(TrainingStimulus.Scale.Contains(v) ? "accepted" : "refused"),-30} {(Tenths(v) is { } t ? t.ToString(CultureInfo.InvariantCulture) : "no representation")}");
+            sb.AppendLine($"   {text,-14} {(EngineConfigValidator.OnContributionScale(v) ? "accepted" : "refused"),-19} {(new[] { 0m, 0.25m, 0.5m, 0.75m, 1m }.Contains(v) ? "accepted" : "refused"),-30} {(Tenths(v) is { } t ? t.ToString(CultureInfo.InvariantCulture) : "no representation")}");
         }
         sb.AppendLine("   input that is not a number:");
         foreach (var (label, json) in new[] { ("NaN literal", "{\"exercises\":{\"x\":{\"Chest\":NaN}}}"), ("Infinity literal", "{\"exercises\":{\"x\":{\"Chest\":Infinity}}}"),
@@ -238,7 +238,7 @@ internal static class DecimalContributionStudy
             var v = ExerciseMetadataValidator.Validate(baseMetadata with { MuscleContributions = stated, EffectiveSecondaryMuscles = null });
             sb.AppendLine($"   {N(value),-7} {"-",-44} {Said(v)}");
         }
-        sb.AppendLine("   so the catalog layer refuses every principal below 1.0 and every tenth that is not a quarter; the engine-configuration layer (V-C04) already accepts the tenths.");
+        sb.AppendLine("   so, as this study found it, the catalog layer refused every principal below 1.0 and every tenth that is not a quarter while the engine-configuration layer (V-C04) already accepted the tenths; delivery 3 removed that restriction (see delivery-3/EVALUATION-DELIVERY-3.txt).");
         sb.AppendLine();
     }
 

@@ -202,7 +202,9 @@ public sealed class EngineProvidersTests : IDisposable
         "Trazo.Training/Engine/TrainingPrescription.cs", "Trazo.Training/Engine/TrainingProgramGenerator.NeedSlots.cs", "Trazo.Training/Engine/TrainingProgramGenerator.cs",
         "Trazo.Training/Engine/TrainingProgramQualityAnalyzer.cs",
         // The trace fingerprint hashes the coefficients as input data (to tell whether two runs had the same inputs); it calculates nothing with them.
-        "Trazo.Training/Engine/TrainingSelectionFingerprint.cs"
+        "Trazo.Training/Engine/TrainingSelectionFingerprint.cs",
+        // The catalog column's editing rule (what an editor that states no coefficients keeps of the stored ones); it writes the column, which is the origin of a set (D-1), and ranks nothing.
+        "Trazo.Application/Catalog/ExerciseContributionKeeper.cs"
     ];
 
     private static readonly string[] MayReadPriority =

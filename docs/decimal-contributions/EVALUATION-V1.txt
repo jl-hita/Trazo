@@ -7,7 +7,7 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
    five written forms of 0.3 give 1 canonical spelling(s) as decimal: 0.3
    four ways of computing 0.3 as double give 2 different shortest spellings: 0.3,0.30000000000000004
    round trip of the 11 values through JSON and through integer tenths is exact: true
-   input checks (decimal read from text, then the tenth scale of the configuration validator V-C04 and the catalog's quarter list):
+   input checks (decimal read from text, then the tenth scale of the configuration validator V-C04 and the catalog's quarter list as it was before delivery 3):
    text           V-C04 tenth scale   catalog list {0,.25,.5,.75,1}   integer tenths
    0              accepted            accepted                       0
    0.05           refused             refused                        no representation
@@ -36,16 +36,16 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
    baseline entry valid as stored: true
    primary muscle used: Chest; secondary muscle used: Triceps (stated 0.5 in the catalog)
    value   as primary                                   as secondary
-   1.0     accepted                                     refused: A secondary muscle counts less than a whole set (Triceps).
-   0.9     refused: Use one of: 0, 0.25, 0.5, 0.75, 1.  refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
-   0.8     refused: Use one of: 0, 0.25, 0.5, 0.75, 1.  refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
-   0.7     refused: Use one of: 0, 0.25, 0.5, 0.75, 1.  refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
-   0.5     refused: A primary muscle counts a whole set (Chest). accepted
-   0.25    refused: A primary muscle counts a whole set (Chest). accepted
-   0.3     -                                            refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
-   0.1     -                                            refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
-   0.05    -                                            refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
-   so the catalog layer refuses every principal below 1.0 and every tenth that is not a quarter; the engine-configuration layer (V-C04) already accepts the tenths.
+   1.0     accepted                                     accepted
+   0.9     accepted                                     accepted
+   0.8     accepted                                     accepted
+   0.7     accepted                                     accepted
+   0.5     accepted                                     accepted
+   0.25    refused: 0.25: 0.25 is not a multiple of 0.1. Use a multiple of 0.1 from 0 to 1. refused: 0.25: 0.25 is not a multiple of 0.1. Use a multiple of 0.1 from 0 to 1.
+   0.3     -                                            accepted
+   0.1     -                                            accepted
+   0.05    -                                            refused: 0.05: 0.05 is not a multiple of 0.1. Use a multiple of 0.1 from 0 to 1.
+   so, as this study found it, the catalog layer refused every principal below 1.0 and every tenth that is not a quarter while the engine-configuration layer (V-C04) already accepted the tenths; delivery 3 removed that restriction (see delivery-3/EVALUATION-DELIVERY-3.txt).
 
 3. THE ENGINE ON EACH WORLD (one four-week block per scenario; the plan is generated with the world's own coefficients)
    same-lists = sessions hold the same exercises in the same order as in A; same-plan = the same exercises and the same set counts;
@@ -129,4 +129,4 @@ catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 
    the prescription of a generated block stores the coefficients it was planned with (TrainingExercisePrescription.MuscleContributions), so a block already planned keeps them whatever is published later.
 
 Limits: a simulation of the selector and of the volume counting on synthetic scenarios, not a physiological outcome. Hypothetical values are placeholders. No catalog row, set or configuration is read or written.
-sha256=c24884173461ff23a12f820db8652aca5d5344d0437787ead63b14a36a08f67e
+sha256=12c118c61f0bedf1a07752aece87a0aa9db18d5ea175b1087b917a94652ab734

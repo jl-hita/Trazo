@@ -227,8 +227,7 @@ public static class TrainingStimulus
     public const decimal Direct = 1m;
     /// <summary>A meaningful secondary muscle when the data does not state its own coefficient (an indirect set).</summary>
     public const decimal Indirect = 0.5m;
-    /// <summary>The coefficients the catalog admits. A short scale on purpose: finer figures would pretend to a precision nobody has.</summary>
-    public static readonly IReadOnlyList<decimal> Scale = [0m, 0.25m, 0.5m, 0.75m, 1m];
+    // The coefficients the catalog and the sealed sets admit are the eleven tenths from 0 to 1: MuscleContribution.OnScale / Refusal, the one definition. (Until delivery 3 of the decimal-contribution work the catalog had its own list of quarters here.)
 
     /// <summary>The muscles that count and by how much; muscles that do not count are absent.</summary>
     /// <param name="effectiveSecondary">The secondary muscles that count; all that a prescription stored before the coefficients says.</param>

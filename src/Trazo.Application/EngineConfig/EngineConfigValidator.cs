@@ -51,7 +51,7 @@ public static class EngineConfigValidator
             foreach (var (group, value) in values)
             {
                 if (!Groups.Contains(group)) issues.Add(new("V-C03", $"unknown group {group} in {exercise}"));
-                if (MuscleContribution.Refusal(value) is { } why) issues.Add(new("V-C04", $"value {value} outside the scale in {exercise}/{group}: {why}"));
+                if (MuscleContribution.Refusal(value) is { } why) issues.Add(new("V-C04", $"value {value.ToString(System.Globalization.CultureInfo.InvariantCulture)} outside the scale in {exercise}/{group}: {why}"));
             }
         }
         if (activeIds is not null)

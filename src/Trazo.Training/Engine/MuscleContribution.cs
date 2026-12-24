@@ -81,8 +81,12 @@ public static class MuscleContribution
     /// Why a value may not be stored in a contribution set (null when it may): one definition for every layer. A decimal cannot be NaN or infinite; a text or a number
     /// that does not fit a decimal is refused where it is read.
     /// </summary>
-    public static string? Refusal(decimal value) =>
-        value < 0m || value > 1m ? $"{value} is outside 0..1" : !OnScale(value) ? $"{value} is not a multiple of {Step}" : null;
+    public static string? Refusal(decimal value)
+    {
+        // Invariant culture: the reason is compared and stored in reports, so it must read the same on every machine.
+        var text = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return value < 0m || value > 1m ? $"{text} is outside 0..1" : !OnScale(value) ? $"{text} is not a multiple of {Step.ToString(System.Globalization.CultureInfo.InvariantCulture)}" : null;
+    }
 
     public static ContributionBand BandOf(decimal value) =>
         IsPrincipal(value) ? ContributionBand.Principal : IsRelevant(value) ? ContributionBand.Relevant : HasAny(value) ? ContributionBand.Small : ContributionBand.None;
