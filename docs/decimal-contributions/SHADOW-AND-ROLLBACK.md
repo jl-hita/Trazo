@@ -37,7 +37,7 @@ Nothing here is executed by the chain. It reuses the architecture that already e
 
 ## Decisions that need the owner
 
-1. Whether to adopt any of the values at all. The evidence moves one (`seated-calf-raise` Calves 1.0 to 0.7); the reference values of 2026-12-20 for the other relations are blocked by the foundation (variant C), and D's seven moves inside the plausible range cannot be told from the legacy values by evidence.
+1. Whether to adopt any of the values at all. The evidence moves one (`seated-calf-raise` Calves 1.0 to 0.7); the reference values of 2026-12-20 for the other relations are blocked by the foundation (variant C), and D's six other moves lie inside the plausible range, where the evidence cannot tell them from the legacy values.
 2. Whether the engine may be extended to activate a `coefficients` change (the policy of F9).
 3. Whether the first decimal set should wait for the full text of the sources that back direct hypertrophy links and are only known by abstract, or proceed with the provisional values.
 4. Whether to store a snapshot of the lists with each prescription (removes the two limits of REVIEW.md, needs a migration), decision D-52.

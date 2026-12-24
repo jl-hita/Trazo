@@ -6,8 +6,8 @@ variant                changed  dPlan  dSel  fail  eff/wk  cover  hinge hamPri a
 A legacy                     0      0     0     0  105.52  10.52   8.00  10.57  40.78     0.00    0.00
 B conservative               1      0     0     0  105.52  10.52   8.00  10.57  40.78     0.00    0.00
 C complete                 136    128   118     0  110.76  12.08   8.00  10.96  39.67     0.00    8.72
-D sufficient only            8     61     8     0  105.24  10.52   8.00  10.69  40.90     0.00   -1.14
-E D with provenance          8     61     8     0  105.24  10.52   8.00  10.69  40.90     0.00   -1.14
+D sufficient only            7     53     4     0  105.30  10.52   8.00  10.69  40.90     0.00   -0.57
+E D with provenance          7     53     4     0  105.30  10.52   8.00  10.69  40.90     0.00   -0.57
 
 candidate level (what the selector can choose from, independent of the scenarios):
 variant                superset pairs  hinge ham>=1  hinge ham>=.5  counted/ex
@@ -22,7 +22,7 @@ dStats = the change in effective sets per week when the plans of A are READ with
 EXPOSURE: scenarios (of 134) whose plan of A contains an exercise the variant changes a relation of
    B conservative        exercises touched=   1 scenarios exposed=   0
    C complete            exercises touched=  97 scenarios exposed= 134
-   D sufficient only     exercises touched=   8 scenarios exposed=  98
+   D sufficient only     exercises touched=   7 scenarios exposed=  90
 
 A legacy: per-muscle mean effective sets per week (variant, plan generated with it) against A:
 B conservative: per-muscle mean effective sets per week (variant, plan generated with it) against A:
@@ -44,31 +44,27 @@ C complete: per-muscle mean effective sets per week (variant, plan generated wit
    UpperBack         9.83 ->    10.42
 D sufficient only: per-muscle mean effective sets per week (variant, plan generated with it) against A:
    Adductors         3.74 ->     3.70
-   Calves            2.76 ->     2.71
-   Chest            10.42 ->    10.41
+   Deltoids          9.70 ->     9.71
    ErectorSpinae     0.99 ->     1.01
    Glutes           17.61 ->    17.72
    Hamstrings        8.18 ->     7.94
    Quadriceps       13.66 ->    13.58
-   Triceps           8.93 ->     8.93
    UpperBack         9.83 ->     9.84
 E D with provenance:: per-muscle mean effective sets per week (variant, plan generated with it) against A:
    Adductors         3.74 ->     3.70
-   Calves            2.76 ->     2.71
-   Chest            10.42 ->    10.41
+   Deltoids          9.70 ->     9.71
    ErectorSpinae     0.99 ->     1.01
    Glutes           17.61 ->    17.72
    Hamstrings        8.18 ->     7.94
    Quadriceps       13.66 ->    13.58
-   Triceps           8.93 ->     8.93
    UpperBack         9.83 ->     9.84
 
 COEFFICIENT EFFECT AND V-X EFFECT (plans of 134 that differ)
 variant                 vs A  listed only vs A  V-X effect
 B conservative             0                 0           0
 C complete               128               109         126
-D sufficient only         61                61           0
-E D with provenance       61                61           0
+D sufficient only         53                53           0
+E D with provenance       53                53           0
 reading: 'listed only' is the same variant with every relation no catalog list names dropped, which is what the code before V-X would have read; V-X effect = plans that differ between the two readings of the same values.
 
 RELATIONS THAT CHANGE (value in A -> B/C/D)
@@ -82,7 +78,7 @@ band crossings of the complete variant C (relations whose reading band changes; 
    zero       -> small        67
 relations of C that start or stop counting (participation): starts=79 stops=0
 
-E equals D in content: True (set hash 084d684004109f4a); A hash 1f18485ab8a3b807, B 05a1433edfff249e, C bb6347eb63c8b3cd
+E equals D in content: True (set hash 46e37219b56c8a1d); A hash 1f18485ab8a3b807, B 05a1433edfff249e, C bb6347eb63c8b3cd
 history: a workout is read with the configuration it was made under (F10) and a block keeps the coefficients it was planned with, so none of the variants changes a recorded workout or a stored prescription; the dStats column is what a RECALCULATION would say, never what a stored record says.
 Limits: a simulation of the selector and of the counting on synthetic scenarios; a larger cover or volume is not a demonstrated hypertrophy benefit; the variants are experiments, none is a candidate for activation and none is approved.
-sha256=07706fd2f6a80628e86a1f25c50b15c3aaa317437fb5818107f51d30505fe323
+sha256=6295829dfb356b63d209157e83f10d89642d47c210e9fb29e2a32f9d8fb89d56
