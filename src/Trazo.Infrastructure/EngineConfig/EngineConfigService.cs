@@ -96,13 +96,13 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
     }
 
     /// <summary>
-    /// Everything that turns a resolved configuration id into a snapshot: its manifest, the compatibility and hash checks and the sealed content of
-    /// its two sets. The configuration in force and a shadow candidate go through exactly this code, so that two snapshots of the same configuration
-    /// cannot differ in how they were built.
+    /// The manifest of a published configuration, checked: it exists (only the legacy one may have no row, before anything was published), its schema is one this build reads,
+    /// the engine it needs is not newer than this one and it matches its own hash. Shared by every way of resolving a configuration, so none of them can accept a manifest
+    /// another would refuse.
     /// </summary>
-    private async Task<EngineSnapshot> BuildSnapshotAsync(ConfigResolution resolution, CancellationToken ct)
+    private async Task<EngineConfigManifest> ReadManifestAsync(int id, CancellationToken ct)
     {
-        var id = resolution.ConfigId ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, "no configuration could be resolved.");
+
         var row = await store.GetConfigAsync(id, ct);
         EngineConfigManifest manifest;
         if (row is null)
@@ -123,6 +123,18 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
             if (!string.Equals(row.ConfigHash, manifest.Hash(), StringComparison.Ordinal))
                 throw new EngineConfigurationUnavailableException(EngineConfigFailure.Corrupt, "the manifest does not match its hash.", id);
         }
+        return manifest;
+    }
+
+    /// <summary>
+    /// Everything that turns a resolved configuration id into a snapshot: its manifest, the compatibility and hash checks and the sealed content of
+    /// its two sets. The configuration in force and a shadow candidate go through exactly this code, so that two snapshots of the same configuration
+    /// cannot differ in how they were built.
+    /// </summary>
+    private async Task<EngineSnapshot> BuildSnapshotAsync(ConfigResolution resolution, CancellationToken ct)
+    {
+        var id = resolution.ConfigId ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, "no configuration could be resolved.");
+        var manifest = await ReadManifestAsync(id, ct);
 
         var set = await store.GetContributionSetAsync(manifest.ContributionSet, ct)
             ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, $"contribution set {manifest.ContributionSet} has not been sealed.", id);
@@ -191,6 +203,38 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
     /// </summary>
     public async Task<EngineSnapshot> VerifyConfigurationAsync(int configId, CancellationToken ct = default) =>
         await GuardedAsync(() => BuildSnapshotAsync(new ConfigResolution(configId, ConfigSource.Shadow), ct), $"under verification ({configId})");
+
+    /// <summary>
+    /// F10: the muscle contributions that applied to a RECORD (a block, a workout), for reading history. The configuration is the one stamped on the record; with no stamp, the one
+    /// the activation log had in force at the record's date; with neither, or with a stamp that names no configuration, the answer is <c>null</c> ("it cannot be known"), never
+    /// the configuration in force now and never the catalog columns. Only what a statistic needs is read (the manifest, checked, and its sealed contribution set): a later
+    /// change of the catalog or of the priorities cannot make an old statistic unreadable, and a later contribution set cannot change it.
+    /// A configuration that exists but cannot be applied (incompatible, corrupt, set not sealed) is an <see cref="EngineConfigurationUnavailableException"/>.
+    /// </summary>
+    public async Task<IMuscleContributionProvider?> ContributionsForRecordAsync(
+        int? storedConfigId, DateTimeOffset? recordDate, string scope = EngineConfigResolver.Global, CancellationToken ct = default)
+    {
+        var known = await store.ConfigIdsAsync(ct);
+        var resolution = EngineConfigResolver.ForRecord(storedConfigId, recordDate, await store.LoadLogAsync(ct), scope, known);
+        if (resolution.ConfigId is not { } id) return null;
+        try
+        {
+            var manifest = await ReadManifestAsync(id, ct);
+            var set = await store.GetContributionSetAsync(manifest.ContributionSet, ct)
+                ?? throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, $"contribution set {manifest.ContributionSet} has not been sealed.", id);
+            return new SealedContributionProvider(set);
+        }
+        catch (OperationCanceledException) { throw; }
+        catch (EngineConfigurationUnavailableException failure)
+        {
+            logger.LogError(failure, "The contributions of a record cannot be read: {Failure}.", failure.Failure);
+            throw;
+        }
+        catch (InvalidDataException exception)
+        {
+            throw new EngineConfigurationUnavailableException(EngineConfigFailure.Corrupt, exception.Message, id, exception);
+        }
+    }
 
     private async Task<ResolvedEngineConfig> WithManifestAsync(ConfigResolution resolution, CancellationToken ct)
     {

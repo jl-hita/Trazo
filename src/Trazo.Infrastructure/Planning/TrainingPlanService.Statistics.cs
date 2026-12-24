@@ -17,16 +17,52 @@ public sealed partial class TrainingPlanService
                           select new { set.ExerciseId, LogId = log.Id, LoggedAt = log.PerformedAt, set.WeightKg, set.Repetitions, set.SetNumber, set.SegmentIndex }).ToListAsync(ct);
         var ids = rows.Select(r => r.ExerciseId).Distinct().ToList();
         var context = await CurrentEngineContextAsync(ct);
-        // An exercise the configuration in force does not know has no coefficients: it is unknown, not zero, so it is left out.
-        var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
-            .Where(e => context.Contributions.Covers(e.Id)).ToList();
+        // The exercise list of the progress tab shows what was DONE, with the catalog name: nothing in it depends on a muscle model, so every performed exercise is listed
+        // whichever configuration is in force today. The muscle volumes do depend on the model, and they are resolved per workout below (F10), never from this dictionary:
+        // the contributions carried here are only used when no per-workout resolution is supplied, and an exercise the configuration in force does not cover carries none.
+        var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
+            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct);
         var info = catalog.ToDictionary(e => e.Id, e => new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles,
-            context.Contributions.Contributions(e.Id, e.MuscleContributions)));
+            context.Contributions.Covers(e.Id) ? context.Contributions.Contributions(e.Id, e.MuscleContributions) : null));
         var plan = await ActivePlanAsync(userId, ct);
+        var historical = await HistoricalInfoAsync(rows.Select(r => (r.LogId, r.LoggedAt)).DistinctBy(r => r.LogId).ToList(), ids, ct);
         return ProgressCalculator.Build(
             rows.Select(r => new ProgressSetRow(r.ExerciseId, r.LogId, r.LoggedAt, r.WeightKg, r.Repetitions, r.SetNumber, r.SegmentIndex)).ToList(),
-            info, zone, Today, plan?.SessionsPerPeriod ?? 0, plan is null ? null : await ProgramOfAsync(plan, ct));
+            info, zone, Today, plan?.SessionsPerPeriod ?? 0, plan is null ? null : await ProgramOfAsync(plan, ct), logId => historical.GetValueOrDefault(logId) ?? new Dictionary<string, ProgressExerciseInfo>());
+    }
+
+    /// <summary>
+    /// F10: for each workout, what its own configuration says about the exercises it holds. The configuration is the one stamped on the block the workout belongs to; with no
+    /// stamp, the one in force when the workout was done; with neither, the workout counts for nothing in the muscle volumes (unknown, never zero and never today's values).
+    /// Two workouts of the same configuration share one resolution.
+    /// </summary>
+    private async Task<Dictionary<Guid, IReadOnlyDictionary<string, ProgressExerciseInfo>>> HistoricalInfoAsync(
+        IReadOnlyList<(Guid LogId, DateTimeOffset LoggedAt)> workouts, IReadOnlyList<string> exerciseIds, CancellationToken ct)
+    {
+        var logIds = workouts.Select(w => w.LogId).ToList();
+        var stamps = await (from l in db.WorkoutLogs.AsNoTracking()
+                            join s in db.PlannedSessions.AsNoTracking() on l.PlannedSessionId equals s.Id
+                            join m in db.TrainingMesocycles.AsNoTracking() on s.MesocycleId equals m.Id
+                            where logIds.Contains(l.Id)
+                            select new { l.Id, m.EngineConfigId }).ToDictionaryAsync(x => x.Id, x => x.EngineConfigId, ct);
+        var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => exerciseIds.Contains(e.Id))
+            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct);
+        var perKey = new Dictionary<(int? Stamp, DateOnly? Day), IReadOnlyDictionary<string, ProgressExerciseInfo>>();
+        var result = new Dictionary<Guid, IReadOnlyDictionary<string, ProgressExerciseInfo>>();
+        foreach (var (logId, loggedAt) in workouts)
+        {
+            var stamp = stamps.GetValueOrDefault(logId);
+            var key = (stamp, stamp is null ? DateOnly.FromDateTime(loggedAt.UtcDateTime) : (DateOnly?)null);
+            if (!perKey.TryGetValue(key, out var info))
+            {
+                var provider = await engineConfig.ContributionsForRecordAsync(stamp, loggedAt, ct: ct);
+                perKey[key] = info = provider is null ? new Dictionary<string, ProgressExerciseInfo>()
+                    : catalog.Where(e => provider.Covers(e.Id)).ToDictionary(e => e.Id, e => new ProgressExerciseInfo(
+                        e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, provider.Contributions(e.Id, e.MuscleContributions)));
+            }
+            result[logId] = info;
+        }
+        return result;
     }
 
     /// <summary>What the active plan asks of each muscle, to set beside what was done.</summary>
@@ -65,20 +101,23 @@ public sealed partial class TrainingPlanService
         var logOfSession = logs.ToDictionary(l => l.PlannedSessionId);
         var ids = logs.SelectMany(l => l.Sets).Select(s => s.ExerciseId).Distinct().ToList();
         var stored = await StoredStimulusAsync(ct);
-        var context = await CurrentEngineContextAsync(ct);
+        // F10: each block is read with the contributions of its own configuration (its stamp, else the one in force when it was generated), not today's.
         var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-                .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
-            .Where(e => context.Contributions.Covers(e.Id)).ToDictionary(e => e.Id);
+                .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct)).ToDictionary(e => e.Id);
+        var providers = new Dictionary<Guid, Trazo.Application.EngineConfig.IMuscleContributionProvider?>();
+        foreach (var block in blocks)
+            providers[block.Id] = await engineConfig.ContributionsForRecordAsync(block.EngineConfigId, block.GeneratedAt ?? block.CreatedAt, ct: ct);
 
         var facts = blocks.Select(block =>
         {
             var own = sessions.Where(s => s.MesocycleId == block.Id).ToList();
             var done = own.Where(s => logOfSession.ContainsKey(s.Id)).Select(s => logOfSession[s.Id])
                 .Where(l => l.Sets.Any(s => s.Completed)).ToList();
-            var performed = done.Select(log => (IReadOnlyList<DoseExercise>)log.Sets.Where(s => s.Completed && catalog.ContainsKey(s.ExerciseId))
+            var provider = providers[block.Id];
+            var performed = done.Select(log => (IReadOnlyList<DoseExercise>)log.Sets.Where(s => s.Completed && catalog.ContainsKey(s.ExerciseId) && provider is not null && provider.Covers(s.ExerciseId))
                 .GroupBy(s => s.ExerciseId)
                 .Select(g => new DoseExercise(g.Key, catalog[g.Key].PrimaryMuscles, catalog[g.Key].EffectiveSecondaryMuscles, LoggedSets.EffectiveCount(g),
-                    context.Contributions.Contributions(g.Key, catalog[g.Key].MuscleContributions)))
+                    provider!.Contributions(g.Key, catalog[g.Key].MuscleContributions)))
                 .ToList()).ToList();
             var sets = done.SelectMany(log => log.Sets.Where(s => s.Completed)
                 .Select(s => new ProgressSetRow(s.ExerciseId, log.Id, log.PerformedAt, s.WeightKg, s.Repetitions, s.SetNumber, s.SegmentIndex))).ToList();

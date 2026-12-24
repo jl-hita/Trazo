@@ -248,7 +248,11 @@ public sealed class EngineProvidersTests : IDisposable
         var src = Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "src", "Trazo.Infrastructure", "Planning");
         var statistics = File.ReadAllText(Path.Combine(src, "TrainingPlanService.Statistics.cs"));
         var service = File.ReadAllText(Path.Combine(src, "TrainingPlanService.cs"));
-        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"context\.Contributions\.Contributions\(").Count);
+        // F10: the progress tab keeps one read through the configuration in force (the exercise list); the muscle volumes of each workout and each block ask the provider of
+        // the configuration of that record (ContributionsForRecordAsync), never the one in force now.
+        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(statistics, @"context\.Contributions\.Contributions\(").Count);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"provider!?\.Contributions\(").Count);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"ContributionsForRecordAsync\(").Count);
         Assert.Contains("context.Contributions.Contributions(e.Id, e.MuscleContributions)", service);
         Assert.Contains("ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct), await CurrentEngineContextAsync(ct))", service);
         Assert.Contains("context.Contributions.Contributions(item.Id, item.MuscleContributions)", File.ReadAllText(Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "src", "Trazo.Application", "Planning", "ExerciseCandidateMapper.cs")));
