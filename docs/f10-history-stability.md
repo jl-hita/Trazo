@@ -54,8 +54,7 @@ configuration. The block summaries resolve one provider per block (its stamp, el
 
 ## 5. Limits that remain (deliberate or for later)
 
-* The progress tab still builds its **exercise list** (names, which exercises appear) from the configuration in force, as before; only the muscle volumes are historical.
-  An exercise created after set 1 was sealed is not covered by set 1 and is left out of the volumes of that set (unknown, as it always was).
+* The progress tab's **exercise list** shows what was done, with the catalog name. It depends on no muscle model: every performed exercise is listed whichever configuration is in force today (previously an exercise the configuration in force did not cover fell back to showing its id). Only the muscle volumes use a model, and they are resolved per workout. An exercise that a workout's configuration does not cover (for example one created after that set was sealed) is left out of that workout's volumes: unknown, never zero.
 * Forward-looking advice (recovery advisor, next-session adjustments) keeps using the configuration in force: it is about the plan that is generated now, not about history.
 * The optional "recalculate with the current model" view is not built.
 * Android and the API contract do not change.

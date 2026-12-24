@@ -150,4 +150,21 @@ public sealed class F10HistoryTests : F9Base
         // Sessions are counted whatever the volumes know.
         Assert.Equal(3, historical.Summary.TotalSessions);
     }
+
+    [Fact]
+    public void TheExerciseListShowsWhatWasDoneWithItsCatalogNameWhateverTheConfigurationAndTheVolumesStillLeaveItOut()
+    {
+        // The list depends on no muscle model: an exercise that the workout's configuration does not know is still listed (by name) and its progress is still drawn,
+        // while its muscle volume is left out (unknown, never zero, never today's coefficients).
+        var today = new DateOnly(2026, 12, 23);
+        var log = Guid.NewGuid();
+        var at = new DateTimeOffset(2026, 12, 22, 10, 0, 0, TimeSpan.Zero);
+        var rows = Enumerable.Range(1, 3).Select(i => new ProgressSetRow("bench-press", log, at, 60m, 8, i)).ToList();
+        var names = new Dictionary<string, ProgressExerciseInfo> { ["bench-press"] = new("Bench press", ["Chest"], [], null) };
+        var view = ProgressCalculator.Build(rows, names, TimeZoneInfo.Utc, today, 3, null, _ => new Dictionary<string, ProgressExerciseInfo>());
+        var exercise = Assert.Single(view.Exercises);
+        Assert.Equal("Bench press", exercise.Name);
+        Assert.Equal(1, exercise.Sessions);
+        Assert.DoesNotContain(view.Muscles, m => m.Muscle == "Chest" && m.SetsByWeek.Sum() > 0);
+    }
 }

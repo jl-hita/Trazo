@@ -17,12 +17,13 @@ public sealed partial class TrainingPlanService
                           select new { set.ExerciseId, LogId = log.Id, LoggedAt = log.PerformedAt, set.WeightKg, set.Repetitions, set.SetNumber, set.SegmentIndex }).ToListAsync(ct);
         var ids = rows.Select(r => r.ExerciseId).Distinct().ToList();
         var context = await CurrentEngineContextAsync(ct);
-        // An exercise the configuration in force does not know has no coefficients: it is unknown, not zero, so it is left out.
-        var catalog = (await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
-            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
-            .Where(e => context.Contributions.Covers(e.Id)).ToList();
+        // The exercise list of the progress tab shows what was DONE, with the catalog name: nothing in it depends on a muscle model, so every performed exercise is listed
+        // whichever configuration is in force today. The muscle volumes do depend on the model, and they are resolved per workout below (F10), never from this dictionary:
+        // the contributions carried here are only used when no per-workout resolution is supplied, and an exercise the configuration in force does not cover carries none.
+        var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
+            .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct);
         var info = catalog.ToDictionary(e => e.Id, e => new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles,
-            context.Contributions.Contributions(e.Id, e.MuscleContributions)));
+            context.Contributions.Covers(e.Id) ? context.Contributions.Contributions(e.Id, e.MuscleContributions) : null));
         var plan = await ActivePlanAsync(userId, ct);
         var historical = await HistoricalInfoAsync(rows.Select(r => (r.LogId, r.LoggedAt)).DistinctBy(r => r.LogId).ToList(), ids, ct);
         return ProgressCalculator.Build(
