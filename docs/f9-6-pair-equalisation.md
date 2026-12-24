@@ -1,6 +1,6 @@
 # F9.6: the two pairs put at the same tier (decision D-43)
 
-Status: **applied to the candidate set; the candidate remains inactive.** Active configuration 1 and engine 0.42.0 are unchanged; `deploy.yml` still runs only by manual dispatch.
+Status: **closed.** Applied to the candidate set; the candidate remains inactive. The owner accepted the effect on the direct lateral-deltoid coverage (86.9 % to 66.5 % of the blocks, in the candidate only; the rule in force still gives 86.9 %) and decided not to change any coverage criterion to compensate: no new requirement for the anterior or posterior deltoid, and no change to the evaluation to recover the old figure. Active configuration 1 and engine 0.42.0 are unchanged; `deploy.yml` still runs only by manual dispatch.
 
 ## Decision
 
