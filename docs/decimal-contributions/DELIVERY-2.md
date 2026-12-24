@@ -63,7 +63,9 @@ Absence is never zero: the validator already refuses a new set that drops a row 
 * `Training/ContributionRelationTests` (31): V-X (a row outside the lists counts, a zero row removes a listed muscle, a missing row keeps the default), the distinctions of `Read`, whole-catalog equivalence with the formula before V-X, the legacy set and column state no relation outside the lists, the eleven tenths accepted by every layer, invalid values refused with one reason by V-C04, non-decimal numbers refused, legacy hash.
 * Updated: the role tests (a primary at 0.4 is accepted and noted; a synergist at 1.0 is accepted, not promoted, and noted), the F12.6 primary-role evaluation, the #429 study (the "set only" relation now counts; the V-O10 column is "role/size notes"), the delivery 1 evaluation (the "Z set only" world is no longer a legacy world).
 * `EngineConfig/DecimalContributions/Delivery2EvaluationTests` (2).
-* Existing suites: see the PR for the figures.
+* Existing suites: `EngineConfig`, `Planning` and `Training` together: 5068 tests, 4911 passed, 156 skipped, 1 failed (16 m 34 s). The one failure was the committed F12.3 proposal evaluation (`muscle-evidence-registry/proposals/EVALUATION.txt`):
+  its hypothetical worlds C and C2 state relations the lists do not name, which the engine now reads (blocks with another exercise list than A: C 242 to 233 of 260, C2 164 to 168); its legacy lines A and B are unchanged. The report was regenerated and its test passes (1 of 1);
+  the earlier version stays in git history. The rest of the three suites was not run again after that regeneration.
 
 ## 7. Evaluation (isolated; `delivery-2/EVALUATION-DELIVERY-2.txt`)
 
