@@ -71,7 +71,7 @@ account** and costs more; it adds a secret to keep. Neither protects against som
 
 ## 4. Contract and flow for A (to implement later, after the owner chooses)
 
-**Migration (one):** `engine_activations` gains `ActorUserId uuid null`, `ManifestHash varchar(64) null`, `ProofKind varchar(20) null`, `ProofRef varchar(100) null`,
+**Migration (as first designed; the implementation did not need it, see section 8):** `engine_activations` gains `ActorUserId uuid null`, `ManifestHash varchar(64) null`, `ProofKind varchar(20) null`, `ProofRef varchar(100) null`,
 `RequestId varchar(64) null` (unique where not null). The existing trigger that refuses UPDATE and DELETE keeps protecting them. `engine_configs` gains `AuthorUserId uuid null`.
 Lines written by the legacy capture keep `null` and remain valid.
 
@@ -79,10 +79,10 @@ Lines written by the legacy capture keep `null` and remain valid.
 
 | Request | Body (all required) | Effect |
 |---|---|---|
-| `POST /admin/engine/validate` | none | dry run: the same report as the command line, with the manifest hash |
-| `POST /admin/engine/publish` | `expectedManifestHash`, `requestId`, `proof{password or idToken, code}` | writes model, rule, manifest (never the log) |
-| `POST /admin/engine/activate` | `configId`, `manifestHash`, `expectedActive`, `requestId`, `reason`, `proof` | one log line |
-| `POST /admin/engine/rollback` | `configId` or `toPrevious`, `manifestHash`, `expectedActive`, `requestId`, `reason`, `proof` | one log line |
+| `POST /api/v1/admin/engine-config/validate` | none | dry run: the same report as the command line, with the manifest hash |
+| `POST /api/v1/admin/engine-config/publish` | `expectedManifestHash`, `requestId`, `proof{password or idToken, code}` | writes model, rule, manifest (never the log) |
+| `POST /api/v1/admin/engine-config/activate` | `configId`, `manifestHash`, `expectedActive`, `requestId`, `reason`, `proof` | one log line |
+| `POST /api/v1/admin/engine-config/rollback` | `configId` or `toPrevious`, `manifestHash`, `expectedActive`, `requestId`, `reason`, `proof` | one log line |
 
 **Order of checks:** policy role → actor account enabled, role superadmin, **two-factor enabled** → fresh proof valid (counts failures) → request id unused → then the checks that
 `EngineConfigOperations` already does under the advisory lock. The actor id, the manifest hash and the proof kind go into the line. Any refusal writes nothing and is itself
@@ -116,7 +116,7 @@ for an account that has not enabled it (the answer is "enable two-factor first")
 |---|---|---|
 | 1 | The owner chooses A (recommended), B or both | owner |
 | 2 | D-28 and D-39b decided | owner |
-| 3 | Migration + endpoints + tests of section 6 implemented and reviewed (a separate pull request) | engineering |
+| 3 | Endpoints + tests of section 6 implemented and reviewed (done in the implementation pull request; no migration, see section 8) | engineering |
 | 4 | Two-factor enabled on the owner's superadmin account | owner |
 | 5 | Production build with the above deployed (a separate, explicit act) | owner |
 | 6 | Verified backup, `/health/ready` green, configuration in force = 1 | operations |
@@ -137,4 +137,4 @@ Until items 1–5 exist, **real activation is not possible, by design**.
 
 Deviation from section 4: **no migration**. The activation id is already unique and replay-protected, and the actor id, proof kind and hash fit the existing text columns (`Reason` 500, `Note` 500). Dedicated columns (`ActorUserId`, `ManifestHash`, `ProofKind`) can be added later without changing this contract. Alternative B (offline signature) is not implemented.
 
-Tests: `F95AuthenticatedOperationsTests` (roles, switch, missing two-factor, wrong or missing proof, unknown body properties, a proof that cannot be reused, the whole publish → activate → repeated request → hash-mismatch cycle on a database the command line refuses, and the source guards).
+Tests: `F95FailureSafetyTests` (a failure on the last write of a publish, an activation or a rollback leaves no partial rows and the configuration in force unchanged) and `F95AuthenticatedOperationsTests` (roles, switch, missing two-factor, wrong or missing proof, unknown body properties, a proof that cannot be reused, the whole publish → activate → repeated request → hash-mismatch cycle on a database the command line refuses, and the source guards).

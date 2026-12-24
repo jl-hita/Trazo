@@ -15,7 +15,7 @@ Status: **rehearsed on disposable databases only; production untouched; nothing 
 | Rollback restores the previous configuration, appending a line | `TheWholeCycle…` (log: 3 lines, nothing edited), `F9RehearsalTests` |
 | Negative cases: no role, wrong role, no second factor, wrong or reused proof, unknown body fields, wrong hash, stale expected-in-force, repeated activation id, disabled switch | `F95AuthenticatedOperationsTests`, `F9OperationsTests`, `F9SecurityTests` |
 | Concurrency (two simultaneous activations: exactly one line) | `PostgresF9Tests` (PostgreSQL advisory lock; skipped locally, runs in CI) |
-| Failure during an operation writes nothing (one transaction) | `F9OperationsTests` |
+| Failure on the last write of a publish, an activation or a rollback leaves nothing partial and the configuration in force unchanged | `F95FailureSafetyTests` |
 | Production cannot be reached by the command line | `F9SecurityTests`, `PostgresF9Tests` |
 
 ## Limits
