@@ -29,7 +29,12 @@ public static class EngineConfigValidator
 {
     private static readonly HashSet<string> Groups = Enum.GetNames<TrainingMuscleGroup>().ToHashSet(StringComparer.Ordinal);
     private static readonly HashSet<string> Specificities = Enum.GetNames<LiftSpecificity>().ToHashSet(StringComparer.Ordinal);
-    private static readonly decimal[] Scale = [0m, 0.5m, 1m];
+    /// <summary>
+    /// F12.1 (contract in docs/muscle-contribution-scale.md): a contribution is 0.0 to 1.0 in steps of 0.1. The legacy values (0, 0.5, 1) are on that scale, so the sealed set 1 still
+    /// validates unchanged. This validator never decides WHICH value a relation gets; it only refuses a value that is not on the scale. Which sets may be published or activated is a
+    /// separate decision (the policy of the stage allows no coefficients change yet).
+    /// </summary>
+    public static bool OnContributionScale(decimal value) => value is >= 0m and <= 1m && decimal.Round(value, 1) == value;
 
     /// <param name="catalogIds">Every exercise of the catalog; null skips the reference check.</param>
     /// <param name="activeIds">The active ones, which must have a row; null skips that check.</param>
@@ -46,7 +51,7 @@ public static class EngineConfigValidator
             foreach (var (group, value) in values)
             {
                 if (!Groups.Contains(group)) issues.Add(new("V-C03", $"unknown group {group} in {exercise}"));
-                if (!Scale.Contains(value)) issues.Add(new("V-C04", $"value {value} outside the scale in {exercise}/{group}"));
+                if (!OnContributionScale(value)) issues.Add(new("V-C04", $"value {value} outside the scale in {exercise}/{group}"));
             }
         }
         if (activeIds is not null)

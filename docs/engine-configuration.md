@@ -11,7 +11,7 @@ be activated. Nothing here changes what the engine generates, how statistics are
 
 | Table | Content | Immutable |
 |---|---|---|
-| `engine_contribution_sets` | Per exercise, the value (0, 0.5 or 1) of each muscle group, as canonical JSON, with its SHA-256 | Yes |
+| `engine_contribution_sets` | Per exercise, the value (0.0 to 1.0 in steps of 0.1; the sealed set 1 only uses 0, 0.5 and 1, see [muscle-contribution-scale.md](muscle-contribution-scale.md)) of each muscle group, as canonical JSON, with its SHA-256 | Yes |
 | `engine_priority_models` | The legacy `selectionPriority` of each exercise and its lift specificity, with its SHA-256 | Yes |
 | `engine_selection_rules` | The parameters of the selection rule, with its SHA-256. Rule `0` describes the code of the engine | Yes |
 | `engine_configs` | The manifest: set, model, rule, minimum engine version, parent, change kind, hash | Yes |
