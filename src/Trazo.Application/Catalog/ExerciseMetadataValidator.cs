@@ -197,24 +197,24 @@ public static partial class ExerciseMetadataValidator
         {
             if (!primary.Contains(muscle, StringComparer.OrdinalIgnoreCase) && !secondary.Contains(muscle, StringComparer.OrdinalIgnoreCase))
                 fail(field, $"'{muscle}' is not a muscle of the exercise.");
-            else if (!TrainingStimulus.Scale.Contains(value))
-                fail(field, $"Use one of: {string.Join(", ", TrainingStimulus.Scale.Select(v => v.ToString(CultureInfo.InvariantCulture)))}.");
+            else if (MuscleContribution.Refusal(value) is { } why)
+                fail(field, $"{value}: {why}. Use a multiple of {MuscleContribution.Step.ToString(CultureInfo.InvariantCulture)} from 0 to 1.");
             else stated[muscle] = value;
         }
-        // Cardio work is not counted as hypertrophy sets, so it is the only pattern whose primary muscles may count nothing.
+        // Cardio work is not counted as hypertrophy sets, so it is the only pattern whose primary muscles may count nothing. The role (the lists) and the size (the coefficient) are separate:
+        // a primary muscle may count any tenth above zero and a secondary one any tenth up to a whole set; what the catalog protects is that a primary muscle takes part.
         var cardio = pattern == "Cardio";
         var result = new SortedDictionary<string, decimal>(StringComparer.Ordinal);
         foreach (var muscle in primary)
         {
             var value = stated.TryGetValue(muscle, out var own) ? own : TrainingStimulus.Direct;
-            if (value != TrainingStimulus.Direct && !(cardio && value == 0m)) fail(field, $"A primary muscle counts a whole set ({muscle}).");
+            if (!MuscleContribution.HasAny(value) && !cardio) fail(field, $"A primary muscle takes part, so it counts more than zero ({muscle}).");
             result[muscle] = value;
         }
         foreach (var muscle in secondary)
         {
             var value = stated.TryGetValue(muscle, out var own) ? own
                 : input.MuscleContributions is null && effective.Contains(muscle) ? TrainingStimulus.Indirect : 0m;
-            if (value >= TrainingStimulus.Direct) fail(field, $"A secondary muscle counts less than a whole set ({muscle}).");
             result[muscle] = value;
         }
         return result;
