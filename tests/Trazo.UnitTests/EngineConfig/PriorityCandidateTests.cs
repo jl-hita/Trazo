@@ -142,12 +142,12 @@ public sealed class PriorityCandidateTests
     [Fact]
     public void HypertrophyTakesTheBestTierAndTheLegacyIntegerDoesNotDecide()
     {
-        // pec deck is Medium, cable fly High; the legacy integer says the opposite and is ignored.
-        var d = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, 1), [F("pec-deck", 99), F("cable-fly", 1), F("knee-push-ups", 100)]);
-        Assert.Equal("cable-fly", d.SelectedId);
+        // pec deck is Medium, the chest press machine High; the legacy integer says the opposite and is ignored.
+        var d = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, 1), [F("pec-deck", 99), F("chest-press-machine", 1), F("knee-push-ups", 100)]);
+        Assert.Equal("chest-press-machine", d.SelectedId);
         Assert.Equal(DecisiveCriterion.IntrinsicPriority, d.Decisive);
-        Assert.Equal(["cable-fly"], d.EquivalenceSet);
-        Assert.Equal(["cable-fly", "pec-deck", "knee-push-ups"], d.Order);
+        Assert.Equal(["chest-press-machine"], d.EquivalenceSet);
+        Assert.Equal(["chest-press-machine", "pec-deck", "knee-push-ups"], d.Order);
     }
 
     [Fact]
@@ -177,48 +177,48 @@ public sealed class PriorityCandidateTests
     public void ToleranceIsAPreferenceInsideTheSetAndNeverChangesTheClassification()
     {
         var d = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, 1),
-            [F("cable-fly", t: ToleranceState.Discouraged), F("incline-db-press"), F("db-bench-press", t: ToleranceState.Discouraged)]);
+            [F("chest-press-machine", t: ToleranceState.Discouraged), F("incline-db-press"), F("db-bench-press", t: ToleranceState.Discouraged)]);
         Assert.Equal("incline-db-press", d.SelectedId);
         Assert.Equal(DecisiveCriterion.Tolerance, d.Decisive);
         // The discouraged ones stay in the set and in the order; the classification of each is untouched.
         Assert.Equal(3, d.EquivalenceSet.Count);
-        Assert.Equal(HypertrophyTier.High, Set.HypertrophyOf("cable-fly", "Chest")!.Tier);
+        Assert.Equal(HypertrophyTier.High, Set.HypertrophyOf("chest-press-machine", "Chest")!.Tier);
     }
 
     [Fact]
     public void WhenEveryoneInTheBestTierIsDiscouragedTheNextAcceptableTierIsLookedAtButNeverTheLastResort()
     {
         var d = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, 1),
-            [F("cable-fly", t: ToleranceState.Discouraged), F("pec-deck"), F("knee-push-ups")]);
+            [F("chest-press-machine", t: ToleranceState.Discouraged), F("pec-deck"), F("knee-push-ups")]);
         Assert.Equal("pec-deck", d.SelectedId);
         Assert.Equal(DecisiveCriterion.Tolerance, d.Decisive);
         // Only a Low candidate is preferred: it is not reached; the discouraged High one is used (it is never excluded and Low is last resort).
-        var last = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, 1), [F("cable-fly", t: ToleranceState.Discouraged), F("knee-push-ups")]);
-        Assert.Equal("cable-fly", last.SelectedId);
+        var last = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, 1), [F("chest-press-machine", t: ToleranceState.Discouraged), F("knee-push-ups")]);
+        Assert.Equal("chest-press-machine", last.SelectedId);
         // A lone discouraged candidate is used: tolerance never excludes.
-        Assert.Equal("cable-fly", PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, 1), [F("cable-fly", t: ToleranceState.Discouraged)]).SelectedId);
+        Assert.Equal("chest-press-machine", PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, 1), [F("chest-press-machine", t: ToleranceState.Discouraged)]).SelectedId);
     }
 
     [Fact]
     public void PrincipalSlotsKeepTheBlocksExerciseAndAccessoriesRenewIt()
     {
-        var pool = new[] { F("cable-fly", prev: true), F("incline-db-press"), F("db-bench-press") };
+        var pool = new[] { F("chest-press-machine", prev: true), F("incline-db-press"), F("db-bench-press") };
         var principal = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", principalSlot: true, 3), pool);
-        Assert.Equal("cable-fly", principal.SelectedId);
+        Assert.Equal("chest-press-machine", principal.SelectedId);
         Assert.Equal(DecisiveCriterion.Continuity, principal.Decisive);
         var accessory = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", principalSlot: false, 3), pool);
-        Assert.NotEqual("cable-fly", accessory.SelectedId);
+        Assert.NotEqual("chest-press-machine", accessory.SelectedId);
         Assert.Equal(DecisiveCriterion.Rotation, accessory.Decisive);
         // Continuity never lifts an exercise out of its tier: a Medium one used before does not beat a High one.
-        var tier = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", true, 3), [F("pec-deck", prev: true), F("cable-fly")]);
-        Assert.Equal("cable-fly", tier.SelectedId);
+        var tier = PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", true, 3), [F("pec-deck", prev: true), F("chest-press-machine")]);
+        Assert.Equal("chest-press-machine", tier.SelectedId);
     }
 
     [Fact]
     public void TheOrderOfPreferencesIsFixedToleranceThenContinuityThenWeekThenTieBreak()
     {
         var gap = PriorityGap.ForGroup("Chest", principalSlot: true, 7);
-        var d = PriorityCandidateSelector.Decide(Set, gap, [F("cable-fly", t: ToleranceState.Discouraged, prev: true), F("incline-db-press", uses: 2), F("db-bench-press", prev: true, uses: 3)]);
+        var d = PriorityCandidateSelector.Decide(Set, gap, [F("chest-press-machine", t: ToleranceState.Discouraged, prev: true), F("incline-db-press", uses: 2), F("db-bench-press", prev: true, uses: 3)]);
         Assert.Equal("db-bench-press", d.SelectedId); // tolerance first, then continuity, then fewer uses
         var weekly = PriorityCandidateSelector.Decide(Set, gap, [F("incline-db-press", uses: 2), F("db-bench-press", uses: 1)]);
         Assert.Equal("db-bench-press", weekly.SelectedId);
@@ -289,10 +289,10 @@ public sealed class PriorityCandidateTests
     [Fact]
     public void TheSeedBreaksTiesAndOnlyTiesAndDifferentSeedsReachDifferentChoices()
     {
-        var pool = new[] { F("incline-db-press"), F("db-bench-press"), F("cable-fly") };
+        var pool = new[] { F("incline-db-press"), F("db-bench-press"), F("chest-press-machine") };
         var chosen = Enumerable.Range(1, 40).Select(seed => PriorityCandidateSelector.Decide(Set, PriorityGap.ForGroup("Chest", false, seed), pool).SelectedId).Distinct().ToArray();
         Assert.True(chosen.Length > 1, "equally good exercises must not always resolve to the same one");
-        Assert.All(chosen, id => Assert.Contains(id, new[] { "incline-db-press", "db-bench-press", "cable-fly" }));
+        Assert.All(chosen, id => Assert.Contains(id, new[] { "incline-db-press", "db-bench-press", "chest-press-machine" }));
     }
 
     [Fact]
@@ -345,7 +345,7 @@ public sealed class PriorityCandidateTests
         var str = PriorityCandidateProjection.ForStrength(Set, legacy, PriorityCandidateFixture.PatternOf);
         Assert.Equal(before, legacy.Hash());
         Assert.Equal(legacy.LegacyPriority.Count, hyp.LegacyPriority.Count);
-        Assert.Equal(96, hyp.LegacyPriority["cable-fly"]);
+        Assert.Equal(96, hyp.LegacyPriority["chest-press-machine"]);
         Assert.Equal(44, hyp.LegacyPriority["knee-push-ups"]);
         Assert.Equal(legacy.LegacyPriority["rowing-machine"], hyp.LegacyPriority["rowing-machine"]);
         Assert.Equal(96, str.LegacyPriority["squat"]);

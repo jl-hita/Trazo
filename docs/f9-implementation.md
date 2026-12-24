@@ -80,7 +80,7 @@ always does (`F9CatalogIdentityTests`). The plan stamp itself is unchanged (it i
 the minute (`<seeded>`) and keeps the seed version, so two catalogs that differ in content never give the same digest.
 
 Only *active* exercises are classified (the cells of the evaluations were always for the selectable catalog): 205 hypertrophy cells and 612 lift cells for the 153
-active exercises of the seed; set hash `e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b`.
+active exercises of the seed; set hash `98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca` (`e8861ce8…` before decision D-43).
 
 ### 2.4 Validators (pure, `EngineConfigValidator`)
 

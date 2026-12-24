@@ -72,7 +72,7 @@ Preconditions: a verified backup of the database (the Drive backup job); the pro
    dotnet Trazo.Api.dll --engine-config status
    dotnet Trazo.Api.dll --engine-config validate
    ```
-   Check: configuration in force 1, no findings, candidate set hash `e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b` (it will be another if the catalog or
+   Check: configuration in force 1, no findings, candidate set hash `98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca` (it will be another if the catalog or
    the cells changed since: the new hash is what the owner authorizes). `status` shows `writesAllowed: False` on a real database.
 2. Publish (writes rows, changes nothing the engine does): `publish --expect-manifest-hash <hash from validate>` through the authenticated path.
 3. Authorization. The owner writes down, outside the system, the configuration id and the manifest hash printed in step 2.

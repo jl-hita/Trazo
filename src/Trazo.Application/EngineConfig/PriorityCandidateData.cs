@@ -20,6 +20,8 @@ public static class PriorityCandidateData
         ["STRETCH-LOADABLE"] = "Loadable with progressive overload, repeatable execution and a position that loads the target muscle at a long length; indirect: range-of-motion reviews find full range slightly ahead or lengthened partials equal or ahead (Wolf et al. 2023; Kassiano et al., J Strength Cond Res 2023;37:1746-1753, gastrocnemius).",
         ["STABLE-LOADABLE"] = "Loadable, stable and repeatable through a full range; no known advantage or disadvantage in muscle length or resistance profile, so it is graded on tension and overload potential only (reasoned inference).",
         ["OVERHEAD-ANALOGY"] = "Dumbbell triceps extension with the arm overhead and the back supported. The only trial on this position compared cable extensions overhead and neutral (Maeo et al., Eur J Sport Sci 2023) and found more triceps growth overhead; it did not test a seated dumbbell version, so the evidence is indirect and applies to the shoulder position, not to this exercise. Ranked Medium out of prudence, as a provisional owner-authorised addition; no direct trial of the seated dumbbell variant is known (indirect evidence, low confidence).",
+        ["PAIR-FLY"] = "Same tier as the dumbbell fly (decision D-43, F9.6): both are single-joint horizontal shoulder adduction for the pectoralis major, so nothing demonstrated separates their hypertrophy potential. The cable keeps tension near the long length and the dumbbell does not (a difference in resistance profile); that is recorded as biomechanical information, not as a proven difference. No trial compares the two for hypertrophy (reasoned inference, equivalence of function and of mechanism, NOT of demonstrated hypertrophy).",
+        ["PAIR-LATERAL"] = "Same tier as the dumbbell lateral raise (decision D-43, F9.6): both abduct the arm against resistance and train the lateral deltoid directly. One within-participant trial found similar lateral-deltoid growth with cable and dumbbell (Larsen et al., Front Physiol 2025;16:1611468, 24 resistance-trained adults, 8 weeks), so a higher tier for the cable is not supported; the cable's flatter resistance profile is recorded as biomechanical information. One small trial: similar, not proven identical (reasoned inference with one supporting trial).",
         ["ISOLATION"] = "Single-joint exercise that places the target muscle under tension with a stable, repeatable execution; the resistance profile is the main thing that varies and is not graded here (reasoned inference).",
         ["SHORT-LENGTH"] = "Emphasises the target muscle at a short length or with the resistance peaking where the muscle is shortest; the long-versus-short contrasts that exist favour long (Maeo 2021, hamstrings), so it is ranked below its long-length counterparts (indirect).",
         ["PARTIAL-SHORT"] = "Reduced range at the shortened end or a lockout-only movement; partial range at short lengths is the weakest case in the range-of-motion reviews (indirect).",
@@ -49,9 +51,9 @@ barbell-standing-calf-raise|A|I|L|STRETCH-LOADABLE
 bodyweight-calf-raise|B|R|L|BW-LIMITED
 cable-curl|M|R|L|ISOLATION
 cable-external-rotation|N|R|L|SMALL-NOT-EVALUATED
-cable-fly|A|I|L|STRETCH-LOADABLE
+cable-fly|M|R|L|PAIR-FLY
 cable-front-raise|M|R|L|ISOLATION
-cable-lateral-raise|A|I|L|STRETCH-LOADABLE
+cable-lateral-raise|M|R|L|PAIR-LATERAL
 cable-overhead-tricep-extension|A|D|M|LONG-TRI
 cable-reverse-fly|M|R|L|ISOLATION
 db-fly|M|R|L|ISOLATION

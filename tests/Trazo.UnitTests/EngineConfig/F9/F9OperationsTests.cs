@@ -27,7 +27,7 @@ public sealed class F9OperationsTests : F9Base
         Assert.False(report.Executed);
         Assert.Equal((2, 1, 1, "priorities"), (report.Manifest!.ConfigId, report.Manifest.PriorityModel, report.Manifest.ContributionSet, report.Manifest.ChangeKind));
         Assert.Equal(1, report.Manifest.ParentConfigId);
-        Assert.Equal("e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b", report.Details["candidateSetHash"]);
+        Assert.Equal("98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca", report.Details["candidateSetHash"]);
         Assert.Equal(before, (await RowCountAsync("engine_priority_models"), await RowCountAsync("engine_selection_rules"), await RowCountAsync("engine_configs"), await RowCountAsync("engine_activations")));
     }
 

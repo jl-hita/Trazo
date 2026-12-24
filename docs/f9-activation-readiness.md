@@ -10,7 +10,7 @@ Status of this document: a preparation report. It activates nothing, publishes n
 
 * `main` = `05c3e7f5…` (merge of #417). Engine 0.42.0. Last deployment `4fd8348d…` (2026-12-20). `Deploy TRAZO` has only `workflow_dispatch`. PR #409 open and untouched.
 * Active configuration: `configId 1` (legacy: contribution set 1, priority model 0, selection rule 0), written by the publisher at start-up. The activation log can hold only that line (`EngineConfigPolicy.F3` and the publisher).
-* The candidate: rule `f5.7-candidate-1`, set id `priority-candidate-f5.7-1`, 205 hypertrophy cells and 612 lift cells, canonical hash `e8861ce857feda3211c775c573310251a64f624d77cf50ff51ffbe986f595a2b` (the set of the 152 exercises of the historical D-35 report: `2d3079ad…`; see `seated-calf-evidence-d38.md` for a correction about which hash is which).
+* The candidate: rule `f5.7-candidate-1`, set id `priority-candidate-f5.7-1`, 205 hypertrophy cells and 612 lift cells, canonical hash `98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca` (the set of the 152 exercises of the historical D-35 report: `2d3079ad…`; see `seated-calf-evidence-d38.md` for a correction about which hash is which).
 
 ## 2. Readiness of the candidate
 

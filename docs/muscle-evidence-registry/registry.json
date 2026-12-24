@@ -1,0 +1,42 @@
+{
+ "registryVersion": 1,
+ "schemaVersion": 1,
+ "createdOn": "2026-12-24",
+ "basis": "Muscle-model proposal of 2026-12-20 (audit dossier, outside the repository) and the scientific source register of the same dossier (REF-0001 to REF-0091). Nothing was added or re-graded.",
+ "coefficientsIncluded": false,
+ "files": {
+  "sources.json": "88c3fcc0199fc6325b4da1de2ade6b10a940a33c2ba0ad472163eda605c2161b",
+  "evidence.json": "a109602517276ed5115cc0d81774af6c10b60d871f9bc2a890d894b092c932b2",
+  "inferences.json": "b5ca58d6ba76b4d4ad6aa805d21180af9bd80556cb123d32a6a799362cdb2c75"
+ },
+ "counts": {
+  "sources": 91,
+  "evidence": 365,
+  "inferences": 479
+ },
+ "byClass": {
+  "Marginal": 50,
+  "NotInvolved": 15,
+  "Principal": 96,
+  "RelevantSynergist": 57,
+  "Unknown": 261
+ },
+ "byFoundation": {
+  "Insufficient": 251,
+  "Reasonable": 115,
+  "Solid": 9,
+  "Weak": 104
+ },
+ "byEvidenceState": {
+  "AbsentNotLocated": 192,
+  "Direct": 142,
+  "Indirect": 20,
+  "Inferred": 74,
+  "NotEvaluated": 51
+ },
+ "byCatalogStatus": {
+  "InCatalog": 456,
+  "OutsideModel": 7,
+  "ProposedNewRelation": 16
+ }
+}

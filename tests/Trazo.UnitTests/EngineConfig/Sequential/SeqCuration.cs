@@ -143,7 +143,7 @@ public sealed class CurationTests
         Assert.All(set.Hypertrophy.Where(c => c.Group == "Biceps"), c => Assert.Equal(original.HypertrophyOf(c.ExerciseId, c.Group)!.Tier, c.Tier));
         Assert.Equal(original.Lifts, set.Lifts);
         Assert.Equal(HypertrophyTier.Medium, set.HypertrophyOf("lateral-raise", "Deltoids")!.Tier);
-        Assert.Equal(HypertrophyTier.High, set.HypertrophyOf("cable-lateral-raise", "Deltoids")!.Tier);
+        Assert.Equal(HypertrophyTier.Medium, set.HypertrophyOf("cable-lateral-raise", "Deltoids")!.Tier); // D-43: equalised with the dumbbell lateral raise
         Assert.Empty(PriorityCandidateValidator.Validate(set, PriorityCandidateFixture.PrimaryPairs.ToList(), PriorityCandidateFixture.Catalog.Select(i => i.Id).ToList(), PriorityCandidateFixture.PatternOf));
     }
 
