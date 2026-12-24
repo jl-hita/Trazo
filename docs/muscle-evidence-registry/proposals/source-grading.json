@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "gradingVersion": 1,
   "registryVersion": 2,
-  "sourcesHash": "837503ee93bbec02e0878eb32161e6239eeac0f25140265183c199e9e51942d5",
+  "sourcesHash": "76be4e6784389037c8808fed95e583b66fcc53fcd072e1b3e542941eccdd30e1",
   "rule": "Quality tier comes from design and measurement; the document read sets only the confidence of the grade; neither is the foundation of an inference.",
   "grades": [
     {
@@ -1383,6 +1383,36 @@
       "Applicability": "GrowthQuestions",
       "DocumentLimit": "None",
       "GradingConfidence": "Full",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0002",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0003",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
         "SampleSize"

@@ -18,30 +18,46 @@ Each arrow is a step that can be reviewed and refused. No step is automatic and 
 * **Comparison (F12.4).** The candidate against set 1 on the real engine: plans, volumes and selection (the same sequential evaluator). Reports are new files; historical reports and their hashes stay as they are.
 * **Publication and activation (F12.6).** A separate decision of the owner, under the F9 operating procedure and D-28.
 
-## Done in this change (F12.2)
+## State (registry version 2, proposal set version 1)
 
-* The registry (479 relations, 365 evidence links, 91 sources) and its validator with 13 tests.
-* The coverage and gaps report (`docs/muscle-evidence-registry/COVERAGE.md`) and the list of legacy relations with no evidence located (192).
-* The comparison with set 1 is a method, not a result yet: by class there is **no** relation with a `Reasonable` or better foundation that contradicts the legacy class; the differences the 2026-12-20 proposal had are of degree inside the principal band.
+| Phase | State | What exists | What is not done |
+|---|---|---|---|
+| F12.0, F12.1 | Completed | Decimal scale contract and validator. | - |
+| F12.2 | Completed | Registry: 94 sources, 366 evidence links, 479 inferences; validator and 13 tests; coverage reports. | Per-link grading by reading each abstract-only source. |
+| F12.3 | Implemented, research scope | Rule F12.3-1 (`ProposalRules`), proposals, source grading, review approvals; 12 tests. Result: 1 proposed change, 2 pending review, 121 retained, 348 not eligible, 7 not evaluable. | Nothing is approved. The value inside a plausible range is chosen by reasoning, not computed. |
+| F12.4 | Implemented as comparison and simulation | Comparison with set 1, sensitivity by size of change, isolated selector simulation (`EVALUATION.txt`). | Comparison on the real, active engine and on real histories (needs approved values). |
+| F12.5 | Prepared | Coherence checks (family spread, exercises with several changes, traceability to graded sources); reviewer approval record bound to the proposal hash. | The review itself: it needs a reviewer. |
+| F12.6 | Not started | Prerequisites below. | Owner decision. |
 
-## What is not done and why
+F12 is **not complete**.
 
-| Phase | State | Depends on |
-|---|---|---|
-| Per-link grading by reading each source (the 262 abstract-only links) | Not done | Access to the full texts; it can raise or lower foundations. |
-| F12.3 rule and candidate set | Not started | The grading above and an owner decision on the permitted bands. |
-| F12.4 comparison on the real engine | Not started | F12.3. |
-| F12.5 review | Not started | A reviewer. |
-| F12.6 publication and activation | Not started | An owner decision; F9 operating procedure. |
+## F12.3 rule
 
-F12 is **not complete**: only F12.0, F12.1 and F12.2 are done.
+* Foundation Solid or Reasonable is the minimum to modify a value (the owner's threshold); Weak and Insufficient never do. Unknown is not zero and absence of evidence is not evidence of absence.
+* Even then a value changes only if the legacy value lies outside the plausible range of the evidence; inside the range the evidence cannot distinguish it from its neighbours, so the legacy value is retained.
+* A change needs evidence traceable to a source graded Moderate or High; otherwise it is `PendingReview`.
+* A proposed value is a tenth in [0, 1] and inside the band of its class: Principal 0.7 to 1.0, RelevantSynergist 0.5 to 0.6, Marginal 0.1 to 0.4, NotInvolved 0.0. A class is a band, not a value.
+* Four things stay apart: legacy value, proposal, approved value (`approvals.json`, tied to the proposal hash), activated value (an engine configuration; never here).
+
+## What the comparison found
+
+* The 2026-12-20 proposal differs from set 1 in 124 relations; the rule lets 1 through (`seated-calf-raise` / Calves 1.0 to 0.7, supported by the within-participant trial of Kinoshita 2023, one small untrained trial); 6 more with an eligible foundation stay at the legacy value because it lies inside the plausible range; 116 are blocked by the foundation threshold (52 of them in the deltoids, all Weak).
+* No relation with an eligible foundation contradicts the class of its legacy value.
+* **Engine finding for F12.6:** the planning code treats a contribution of exactly 1.0 as the primary muscle. The 2026-12-20 proposal would take 48 relations out of 1.0; simulated in isolation, 93 % of the blocks would pick a different exercise list. The rule's single change alone changes no block (the calf is covered by other exercises). A decimal set therefore cannot be activated until the engine's definition of "primary" is decided: that is an engineering and owner decision, not a data one.
+
+## Before F12.6 (publication and activation)
+
+1. A reviewer approves, rejects or defers each proposal (`approvals.json`), with name and date.
+2. The engine's use of `== 1.0` for "primary" is replaced by a rule on the class band, tested against the legacy set (no change for set 1).
+3. A candidate set is built from legacy plus approved values, immutable and with its own hash, compared on the real engine (F12.4) and on real histories.
+4. The owner decides publication and activation under the F9 operating procedure (D-28). None is authorised.
 
 ## Decisions that remain with the owner
 
-* The permitted band for each class and foundation (F12.3), including whether `Weak` foundations may move a value at all.
-* Whether relations with an `Insufficient` foundation should be searched further before any proposal, and in which order (the list is `legacy-without-evidence.txt`; the biggest groups are Lats, UpperBack, Abdominals and Erector spinae).
-* Publication and activation (F12.6).
+* Whether the engine's definition of primary muscle moves from `== 1.0` to the class band.
+* Size threshold for relevant changes: none is adopted; `PROPOSALS.md` shows 0.1, 0.2, 0.3 and 0.5.
+* Whether the 6 relations held at the legacy value should be searched further.
 
 ## History of versions
 
-Registry version 1 is dated 2026-12-24 and comes from the proposal of 2026-12-20. Later versions keep the same ids; a changed inference is a new commit that bumps `registryVersion` and records the reason here.
+Registry version 1 (24-12-2026, PR 426) is the proposal of 2026-12-20 restated; version 2 (same day) adds the changes listed in the manifest (`supersedes`). A later version keeps the ids, bumps `registryVersion` and records the reason here; git keeps the older files.

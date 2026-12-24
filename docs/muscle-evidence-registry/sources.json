@@ -2036,5 +2036,49 @@
   "verifiedOn": "2026-12-22",
   "language": "es",
   "identification": "Verified"
+ },
+ {
+  "id": "RX-0002",
+  "authors": "Morin T; Doguet V; Nordez A; Caillet A; Lacourpaille L",
+  "year": 2025,
+  "title": "Minimal Role of Hamstring Hypertrophy in Strength Transfer Between Nordic Hamstring and Stiff-Leg Deadlift: A Blinded Randomized Controlled Trial",
+  "journal": "Journal of Strength and Conditioning Research",
+  "doi": "10.1519/jsc.0000000000005159",
+  "pmid": "40644669",
+  "studyType": "Ensayo aleatorizado con control, ciego",
+  "population": "36 personas sin entrenamiento de fuerza (sexo no indicado en el resumen)",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Resumen (Europe PMC, leido 2026-12-24)",
+  "publicationState": "Publicado",
+  "observedResult": "Nueve semanas, tres sesiones por semana. Volumen de isquios (ecografia 3D): nordico +11,4 % y peso muerto con piernas rigidas +7,0 % (similares); hipertrofia selectiva: semitendinoso +24,3 % (nordico), semimembranoso +11,2 % (peso muerto). El resumen no da n por grupo.",
+  "limitations": "Solo resumen leido; personas sin entrenar; 9 semanas; una sola muestra descrita tambien en PMID 40586278.",
+  "verifiedOn": "2026-12-24",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0003",
+  "authors": "Pereira NDS; Chaffe LP; Marques MI; Guimaraes RF; Geremia JM; Vaz MA; Baroni BM; Rodrigues R",
+  "year": 2024,
+  "title": "Reverse Nordic Curl Does Not Generate Superior Eccentric Activation of the Quadriceps Muscle Than Bodyweight Squat-Based Exercises",
+  "journal": "Journal of Sport Rehabilitation",
+  "doi": "10.1123/jsr.2023-0431",
+  "pmid": "39214520",
+  "studyType": "Estudio EMG transversal",
+  "population": "23 voluntarios sanos (15 varones); nivel de entrenamiento no indicado",
+  "dimensions": [
+   "Emg"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Resumen (Europe PMC, leido 2026-12-24)",
+  "publicationState": "Publicado",
+  "observedResult": "EMG excentrica de recto femoral, vasto lateral y vasto medial (10 repeticiones): curl nordico inverso similar a sentadillas con peso corporal en recto femoral y vasto medial, menor vasto lateral que la sentadilla a una pierna; menor rango de flexion de rodilla.",
+  "limitations": "Solo resumen leido; EMG no demuestra hipertrofia; una sola sesion de medicion.",
+  "verifiedOn": "2026-12-24",
+  "language": "es",
+  "identification": "Verified"
  }
 ]
