@@ -24,6 +24,8 @@ Update 25-12-2026: the chain #428 to #435 is integrated in `main`. Research on t
 
 Update 25-12-2026 (second round): registry version 5 (100 sources, 387 evidence links) and proposal edition 3 (one proposed change: the seated machine calf raise; the seated dumbbell calf raise is held at the legacy 1.0). Five pending sources looked up again (three read in part, two abstract only); no longitudinal trial was found for the upper back or the shoulder press; all sixteen high-sensitivity relations below the threshold remain below it. Nothing is approved. See `docs/decimal-contributions/research/RESEARCH-V3.md`.
 
+Update 25-12-2026 (third round): registry version 6 (109 sources, 400 evidence links) and proposal edition 4: no proposed change. Lanza 2024 could be read only as an abstract; the 19 links of bench press variants are now `Indirect`; both seated calf raises have a `Weak` foundation because 0.7 is not supported by the trial (about 0.4 of the standing change for the whole triceps surae); `UpperBack` has a proposed definition and an extrapolation vocabulary is proposed, both pending the owner. See `docs/decimal-contributions/research/RESEARCH-V4.md`. No real coefficient changed.
+
 | Phase | State | What exists | What is not done |
 |---|---|---|---|
 | F12.0, F12.1 | Completed | Decimal scale contract and validator. | - |

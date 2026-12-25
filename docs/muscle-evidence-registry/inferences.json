@@ -1195,21 +1195,23 @@
   "class": "Unknown",
   "classHint": "Principal",
   "foundation": "Insufficient",
-  "evidenceState": "AbsentNotLocated",
-  "evidenceIds": [],
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0014-barbell-row-UpperBack"
+  ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of a prone barbell row (Fischer 2025, abstract): the transverse trapezius, the posterior deltoid and the latissimus were recorded; it shows loading, not participation in growth; the support of the trunk of that exercise is not described, so it is not read as the bent-over row of the catalog. Class and foundation unchanged (EMG alone cannot declare a class).",
   "flags": [
    "search-v4",
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
+  "registryVersion": 6,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -1229,6 +1231,18 @@
     "evidenceState": "AbsentNotLocated",
     "evidenceIds": [],
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 5,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [
+     "EV-RX-0014-barbell-row-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-25"
    }
@@ -1275,12 +1289,26 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
+  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas. | v6: the complete abstract of Lanza 2024 was read: in 13 trained participants the pectoralis major, the pectoralis minor, the anterior deltoid and the triceps grew more than in 11 controls (P<=0.019); within the trained group the pectoralis major grew more than the pectoralis minor and the triceps (P<=0.030) and every muscle more than the medial deltoid (P<=0.016). The full text, the figures and the effect sizes were not obtained.",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-bench-press-Chest"
+    ],
+    "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-bench-press-Deltoids",
@@ -1300,12 +1328,27 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v6: the complete abstract of Lanza 2024 was read: in 13 trained participants the pectoralis major, the pectoralis minor, the anterior deltoid and the triceps grew more than in 11 controls (P<=0.019); within the trained group the pectoralis major grew more than the pectoralis minor and the triceps (P<=0.030) and every muscle more than the medial deltoid (P<=0.016). The full text, the figures and the effect sizes were not obtained.",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Marginal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-bench-press-Deltoids",
+     "EV-REF-0019-bench-press-Deltoids"
+    ],
+    "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-bench-press-Triceps",
@@ -1325,12 +1368,27 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
+  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible. | v6: the complete abstract of Lanza 2024 was read: in 13 trained participants the pectoralis major, the pectoralis minor, the anterior deltoid and the triceps grew more than in 11 controls (P<=0.019); within the trained group the pectoralis major grew more than the pectoralis minor and the triceps (P<=0.030) and every muscle more than the medial deltoid (P<=0.016). The full text, the figures and the effect sizes were not obtained.",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-bench-press-Triceps",
+     "EV-REF-0001-bench-press-Triceps"
+    ],
+    "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-bent-knee-inverted-row-Biceps",
@@ -2358,19 +2416,35 @@
   "class": "Principal",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-chest-press-machine-Chest"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
-  "flags": [],
+  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-chest-press-machine-Chest"
+    ],
+    "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-chest-press-machine-Deltoids",
@@ -2382,7 +2456,7 @@
   "class": "Marginal",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-chest-press-machine-Deltoids",
    "EV-REF-0019-chest-press-machine-Deltoids"
@@ -2390,12 +2464,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
-  "flags": [],
+  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Marginal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-chest-press-machine-Deltoids",
+     "EV-REF-0019-chest-press-machine-Deltoids"
+    ],
+    "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-chest-press-machine-Triceps",
@@ -2407,7 +2498,7 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-chest-press-machine-Triceps",
    "EV-REF-0001-chest-press-machine-Triceps"
@@ -2415,12 +2506,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
-  "flags": [],
+  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-chest-press-machine-Triceps",
+     "EV-REF-0001-chest-press-machine-Triceps"
+    ],
+    "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-chest-supported-db-row-Biceps",
@@ -2975,19 +3083,35 @@
   "class": "Marginal",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-close-grip-bench-press-Deltoids"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
-  "flags": [],
+  "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Marginal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-close-grip-bench-press-Deltoids"
+    ],
+    "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-close-grip-bench-press-Triceps",
@@ -3031,13 +3155,14 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewedPlusV4",
-  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas. | v4: dumbbell press grew the pectoralis major (Dell'Avanzi 2026, abstract only), alike to the dumbbell fly.",
+  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas. | v4: dumbbell press grew the pectoralis major (Dell'Avanzi 2026, abstract only), alike to the dumbbell fly. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
   "flags": [
-   "evidence-added-v4"
+   "evidence-added-v4",
+   "evidence-regraded-v6"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 6,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -3052,6 +3177,19 @@
     "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-db-bench-press-Chest",
+     "EV-RX-0006-db-bench-press-Chest"
+    ],
+    "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas. | v4: dumbbell press grew the pectoralis major (Dell'Avanzi 2026, abstract only), alike to the dumbbell fly.",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -3065,7 +3203,7 @@
   "class": "Marginal",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-db-bench-press-Deltoids",
    "EV-REF-0019-db-bench-press-Deltoids"
@@ -3073,12 +3211,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
-  "flags": [],
+  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Marginal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-db-bench-press-Deltoids",
+     "EV-REF-0019-db-bench-press-Deltoids"
+    ],
+    "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-db-bench-press-Triceps",
@@ -3090,7 +3245,7 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-db-bench-press-Triceps",
    "EV-REF-0001-db-bench-press-Triceps"
@@ -3098,12 +3253,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
-  "flags": [],
+  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-db-bench-press-Triceps",
+     "EV-REF-0001-db-bench-press-Triceps"
+    ],
+    "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-db-fly-Chest",
@@ -4188,21 +4360,37 @@
   "class": "Unknown",
   "classHint": "RelevantSynergist",
   "foundation": "Insufficient",
-  "evidenceState": "NotEvaluated",
+  "evidenceState": "Indirect",
   "evidenceIds": [
-   "EV-REF-0015-dumbbell-reverse-fly-UpperBack"
+   "EV-REF-0015-dumbbell-reverse-fly-UpperBack",
+   "EV-RX-0013-dumbbell-reverse-fly-UpperBack"
   ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: fine-wire EMG of prone horizontal abduction with external rotation (Berckmans 2021, abstract): rhomboid major and levator scapulae at 25-45 % of the maximal voluntary contraction; the loaded reverse fly was not studied; class and foundation unchanged.",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "NotEvaluated",
+    "evidenceIds": [
+     "EV-REF-0015-dumbbell-reverse-fly-UpperBack",
+     "EV-RX-0013-dumbbell-reverse-fly-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-dumbbell-romanian-deadlift-ErectorSpinae",
@@ -4496,19 +4684,37 @@
   "class": "Unknown",
   "classHint": "Principal",
   "foundation": "Insufficient",
-  "evidenceState": "AbsentNotLocated",
-  "evidenceIds": [],
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0011-dumbbell-shrug-UpperBack",
+   "EV-RX-0016-dumbbell-shrug-UpperBack"
+  ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: see the shrug (Ekstrom 2003, Johnson 1994, abstracts).",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [
+     "EV-RX-0011-dumbbell-shrug-UpperBack",
+     "EV-RX-0016-dumbbell-shrug-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-dumbbell-single-leg-calf-raise-Calves",
@@ -4620,22 +4826,23 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "NotEvaluated",
+  "evidenceState": "Indirect",
   "evidenceIds": [
-   "EV-REF-0015-face-pull-Deltoids"
+   "EV-REF-0015-face-pull-Deltoids",
+   "EV-RX-0019-face-pull-Deltoids"
   ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: a musculoskeletal model (Zhu 2025, abstract, 10 men) estimated a higher posterior deltoid force in the standing face pull than in a bent-over dumbbell row; modelled force, not growth.",
   "flags": [
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
+  "registryVersion": 6,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -4649,6 +4856,19 @@
     "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 5,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "NotEvaluated",
+    "evidenceIds": [
+     "EV-REF-0015-face-pull-Deltoids",
+     "EV-RX-0019-face-pull-Deltoids"
+    ],
+    "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -4693,14 +4913,14 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: no EMG or trial of the face pull for the trapezius was found in a second search (Europe PMC, 25-12-2026: face pull in title or abstract returns a modelling study of the posterior deltoid and nothing else); the class rests on the movement (horizontal abduction and external rotation with scapular retraction).",
   "flags": [
    "search-v4",
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
+  "registryVersion": 6,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -4720,6 +4940,16 @@
     "evidenceState": "Inferred",
     "evidenceIds": [],
     "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 5,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-25"
    }
@@ -5989,19 +6219,35 @@
   "class": "Principal",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-incline-bench-press-Chest"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados.",
-  "flags": [],
+  "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-incline-bench-press-Chest"
+    ],
+    "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-incline-bench-press-Deltoids",
@@ -6038,7 +6284,7 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-incline-bench-press-Triceps",
    "EV-REF-0001-incline-bench-press-Triceps"
@@ -6046,12 +6292,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Idem press plano.",
-  "flags": [],
+  "limitations": "Idem press plano. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-incline-bench-press-Triceps",
+     "EV-REF-0001-incline-bench-press-Triceps"
+    ],
+    "limitations": "Idem press plano.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-incline-bench-y-raise-Deltoids",
@@ -6089,21 +6352,25 @@
   "class": "Unknown",
   "classHint": "Principal",
   "foundation": "Insufficient",
-  "evidenceState": "AbsentNotLocated",
-  "evidenceIds": [],
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0011-incline-bench-y-raise-UpperBack",
+   "EV-RX-0012-incline-bench-y-raise-UpperBack",
+   "EV-RX-0018-incline-bench-y-raise-UpperBack"
+  ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of prone and Y exercises (Ekstrom 2003, Adachi 2022, Hwang 2025; abstracts and open text of one): the lower trapezius at 46-63 % and the rhomboid major at 35-54 % of the maximal voluntary contraction without external load, the middle trapezius in prone horizontal extension; none is the loaded incline bench Y-raise. It shows that the movement loads the lower and middle trapezius and the rhomboids; class and foundation unchanged.",
   "flags": [
    "search-v4",
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
+  "registryVersion": 6,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -6123,6 +6390,20 @@
     "evidenceState": "AbsentNotLocated",
     "evidenceIds": [],
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 5,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [
+     "EV-RX-0011-incline-bench-y-raise-UpperBack",
+     "EV-RX-0012-incline-bench-y-raise-UpperBack",
+     "EV-RX-0018-incline-bench-y-raise-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-25"
    }
@@ -6162,19 +6443,35 @@
   "class": "Principal",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-incline-db-press-Chest"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados.",
-  "flags": [],
+  "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-incline-db-press-Chest"
+    ],
+    "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-incline-db-press-Deltoids",
@@ -6211,7 +6508,7 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-incline-db-press-Triceps",
    "EV-REF-0001-incline-db-press-Triceps"
@@ -6219,12 +6516,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Idem press plano.",
-  "flags": [],
+  "limitations": "Idem press plano. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-incline-db-press-Triceps",
+     "EV-REF-0001-incline-db-press-Triceps"
+    ],
+    "limitations": "Idem press plano.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-incline-push-ups-Chest",
@@ -8090,19 +8404,35 @@
   "class": "Principal",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-paused-bench-press-Chest"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
-  "flags": [],
+  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-paused-bench-press-Chest"
+    ],
+    "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-paused-bench-press-Deltoids",
@@ -8114,7 +8444,7 @@
   "class": "Marginal",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-paused-bench-press-Deltoids",
    "EV-REF-0019-paused-bench-press-Deltoids"
@@ -8122,12 +8452,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
-  "flags": [],
+  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Marginal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-paused-bench-press-Deltoids",
+     "EV-REF-0019-paused-bench-press-Deltoids"
+    ],
+    "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-paused-bench-press-Triceps",
@@ -8139,7 +8486,7 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-paused-bench-press-Triceps",
    "EV-REF-0001-paused-bench-press-Triceps"
@@ -8147,12 +8494,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
-  "flags": [],
+  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-paused-bench-press-Triceps",
+     "EV-REF-0001-paused-bench-press-Triceps"
+    ],
+    "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-pec-deck-Chest",
@@ -9861,27 +10225,26 @@
   "family": "F13",
   "researchLevel": "Referencia",
   "catalogStatus": "InCatalog",
-  "class": "Unknown",
+  "class": "Principal",
   "classHint": "Principal",
-  "foundation": "Insufficient",
+  "foundation": "Weak",
   "evidenceState": "Direct",
   "evidenceIds": [
    "EV-RX-0009-seated-cable-row-UpperBack",
-   "EV-RX-0010-seated-cable-row-UpperBack"
+   "EV-RX-0010-seated-cable-row-UpperBack",
+   "EV-RX-0017-seated-cable-row-UpperBack"
   ],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
-  ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion. | v5: two surface-EMG studies of the seated row (Padovan 2026, two reports, 14 trained men, read in open text) show that the upper, middle and lower trapezius, the posterior and lateral deltoid and the latissimus dorsi are excited in the exercise, the trapezius more with a wide grip and the latissimus more with a narrow one. EMG shows excitation, not growth, and cannot set a class or a value; no trial measures growth of a trapezius or rhomboid after a row. Class Unknown and foundation Insufficient are unchanged.",
+  "basis": "ProposalReviewedPlusV6",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion. | v5: two surface-EMG studies of the seated row (Padovan 2026, two reports, 14 trained men, read in open text) show that the upper, middle and lower trapezius, the posterior and lateral deltoid and the latissimus dorsi are excited in the exercise, the trapezius more with a wide grip and the latissimus more with a narrow one. EMG shows excitation, not growth, and cannot set a class or a value; no trial measures growth of a trapezius or rhomboid after a row. Class Unknown and foundation Insufficient are unchanged. | v6: the group is read as the trapezius (upper, middle and lower) and the rhomboids (proposal pending approval, see docs/decimal-contributions/research/UPPERBACK-DEFINITION.md). Evidence: surface EMG of the exercise itself (Padovan 2026, two reports: all three parts of the trapezius excited, more with a wide grip) and a whole-programme trial in which the upper trapezius area grew 10-14 % in 11 weeks with a seated row among the upper-body exercises (Rønnestad 2007, abstract and open dataset; not attributable to the row). The class Principal rests on anatomy (the exercise is scapular retraction against load) and EMG; no trial of rows measures the middle or lower trapezius or the rhomboids. Class Unknown to Principal and foundation Insufficient to Weak; no value follows from a Weak foundation.",
   "flags": [
    "search-v4",
    "emg-added-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
+  "registryVersion": 6,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -9906,6 +10269,20 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 5,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-RX-0009-seated-cable-row-UpperBack",
+     "EV-RX-0010-seated-cable-row-UpperBack",
+     "EV-RX-0017-seated-cable-row-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion. | v5: two surface-EMG studies of the seated row (Padovan 2026, two reports, 14 trained men, read in open text) show that the upper, middle and lower trapezius, the posterior and lateral deltoid and the latissimus dorsi are excited in the exercise, the trapezius more with a wide grip and the latissimus more with a narrow one. EMG shows excitation, not growth, and cannot set a class or a value; no trial measures growth of a trapezius or rhomboid after a row. Class Unknown and foundation Insufficient are unchanged.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -9918,22 +10295,37 @@
   "catalogStatus": "InCatalog",
   "class": "Principal",
   "classHint": null,
-  "foundation": "Reasonable",
+  "foundation": "Weak",
   "evidenceState": "Direct",
   "evidenceIds": [
    "EV-RX-0001-seated-calf-raise-Calves"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusD38",
-  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas.",
+  "basis": "ProposalReviewedPlusV6",
+  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v6 decision (third round, full text re-read): the seated machine calf raise is the exercise Kinoshita 2023 trained, so the link is Direct. The size of the effect does not support 0.7 for the group: in 12 weeks of 5x10 at 70 % of 1RM, twice a week, the whole triceps surae grew +2.1 % seated against +5.6 % standing (between legs p=0.011, d=0.88), a ratio of about 0.4 of the standing change; the lateral and medial gastrocnemius did not grow significantly seated (+1.7 % and +0.6 %, within-leg p=0.147-0.508) and the soleus grew as much as standing (+2.9 % against +2.1 %, p=0.410, d=0.2). A ratio of 0.4 lies in the band of a Marginal relation (0.1 to 0.4), not in the band of the Principal class the relation carries (0.7 to 1.0), so class and value are not coherent with the data; the group value also depends on how the catalog weighs the gastrocnemius and the soleus inside Calves, which it does not state. It is one within-participant trial of 14 untrained adults with no control group (the authors argue the repeatability of the measures), unreplicated, and the interval of the ratio was not read (the intervals of the changes are in the figures of the paper). The foundation is lowered from Reasonable to Weak: the direction (less than standing, in the gastrocnemius) is supported, the magnitude of 0.7 is not. The legacy value 1.0 is kept as a provisional working value; the trial points to a lower figure for the group, and the owner decides whether to weigh Calves by muscle or to split it.",
   "flags": [
-   "evidence-added-v2"
+   "evidence-added-v2",
+   "magnitude-not-supported"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-RX-0001-seated-calf-raise-Calves"
+    ],
+    "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas.",
+    "basis": "ProposalReviewedPlusD38",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-seated-dumbbell-calf-raise-Calves",
@@ -9944,22 +10336,22 @@
   "catalogStatus": "InCatalog",
   "class": "Principal",
   "classHint": null,
-  "foundation": "Reasonable",
+  "foundation": "Weak",
   "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-RX-0001-seated-dumbbell-calf-raise-Calves"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV4",
-  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not. | v5 decision: the link to the seated machine calf raise of Kinoshita 2023 (full text) is kept as Indirect, but the extrapolation is held as insufficient to move the value (flag extrapolation-held): the position of knee, hip and ankle and the vertical load on the thighs are the same as in the machine (functional equivalence and mechanical similarity), but no study compares or measures the dumbbell variant (equivalence of growth is not demonstrated), the dumbbell on the knees limits load, stability and range, and the study is one within-participant comparison of muscle volume in 14 untrained adults with no control group. The value 0.7 is the reference of 2026-12-20, not a measured one. The legacy value 1.0 stays as a provisional working value; the absence of evidence for the variant does not show that 1.0 is right either.",
+  "basis": "ProposalReviewedPlusV6",
+  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not. | v5 decision: the link to the seated machine calf raise of Kinoshita 2023 (full text) is kept as Indirect, but the extrapolation is held as insufficient to move the value (flag extrapolation-held): the position of knee, hip and ankle and the vertical load on the thighs are the same as in the machine (functional equivalence and mechanical similarity), but no study compares or measures the dumbbell variant (equivalence of growth is not demonstrated), the dumbbell on the knees limits load, stability and range, and the study is one within-participant comparison of muscle volume in 14 untrained adults with no control group. The value 0.7 is the reference of 2026-12-20, not a measured one. The legacy value 1.0 stays as a provisional working value; the absence of evidence for the variant does not show that 1.0 is right either. | v6: the extrapolation from the seated machine calf raise is kept as Indirect and the foundation is lowered from Reasonable to Weak, with the machine relation (the trial points to about 0.4 of the standing change for the whole triceps surae, not 0.7, and nobody measured the dumbbell variant). The hold flag stays as a record of the decision of 25-12-2026; the value no longer depends on it.",
   "flags": [
    "evidence-added-v4",
    "extrapolation-held"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
+  "registryVersion": 6,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -9983,6 +10375,18 @@
      "EV-RX-0001-seated-dumbbell-calf-raise-Calves"
     ],
     "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not.",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 5,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0001-seated-dumbbell-calf-raise-Calves"
+    ],
+    "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not. | v5 decision: the link to the seated machine calf raise of Kinoshita 2023 (full text) is kept as Indirect, but the extrapolation is held as insufficient to move the value (flag extrapolation-held): the position of knee, hip and ankle and the vertical load on the thighs are the same as in the machine (functional equivalence and mechanical similarity), but no study compares or measures the dumbbell variant (equivalence of growth is not demonstrated), the dumbbell on the knees limits load, stability and range, and the study is one within-participant comparison of muscle volume in 14 untrained adults with no control group. The value 0.7 is the reference of 2026-12-20, not a measured one. The legacy value 1.0 stays as a provisional working value; the absence of evidence for the variant does not show that 1.0 is right either.",
     "basis": "ProposalReviewedPlusV4",
     "evaluatedOn": "2026-12-25"
    }
@@ -10122,19 +10526,37 @@
   "class": "Unknown",
   "classHint": "Principal",
   "foundation": "Insufficient",
-  "evidenceState": "AbsentNotLocated",
-  "evidenceIds": [],
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0011-shrug-UpperBack",
+   "EV-RX-0016-shrug-UpperBack"
+  ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: the shrug is an exercise of the catalog whose only group is UpperBack; its activity is of the upper trapezius (Ekstrom 2003, abstract); anatomy: Johnson 1994 (abstract). Class and foundation unchanged (EMG and anatomy cannot declare a class).",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [
+     "EV-RX-0011-shrug-UpperBack",
+     "EV-RX-0016-shrug-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-side-lying-hip-abduction-Abductors",
@@ -10387,21 +10809,23 @@
   "class": "Unknown",
   "classHint": "Principal",
   "foundation": "Insufficient",
-  "evidenceState": "AbsentNotLocated",
-  "evidenceIds": [],
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0015-single-arm-db-row-UpperBack"
+  ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of a one-arm row (Andersen 2012, abstract, 17 women): the lower and middle trapezius were more active than the upper trapezius; the implement is not named. It shows loading, not growth; class and foundation unchanged.",
   "flags": [
    "search-v4",
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
+  "registryVersion": 6,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -10421,6 +10845,18 @@
     "evidenceState": "AbsentNotLocated",
     "evidenceIds": [],
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 5,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [
+     "EV-RX-0015-single-arm-db-row-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-25"
    }
@@ -10632,19 +11068,35 @@
   "class": "Principal",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-smith-machine-bench-press-Chest"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
-  "flags": [],
+  "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-smith-machine-bench-press-Chest"
+    ],
+    "limitations": "Un estudio con un solo ejercicio y muestra pequeña; no mide la magnitud relativa frente a aperturas.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-smith-machine-bench-press-Deltoids",
@@ -10656,7 +11108,7 @@
   "class": "Marginal",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-smith-machine-bench-press-Deltoids",
    "EV-REF-0019-smith-machine-bench-press-Deltoids"
@@ -10664,12 +11116,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
-  "flags": [],
+  "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Marginal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-smith-machine-bench-press-Deltoids",
+     "EV-REF-0019-smith-machine-bench-press-Deltoids"
+    ],
+    "limitations": "El factor de porción es inferencia; el estudio no distingue magnitud ni compara con el press militar. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-smith-machine-bench-press-Triceps",
@@ -10681,7 +11150,7 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-smith-machine-bench-press-Triceps",
    "EV-REF-0001-smith-machine-bench-press-Triceps"
@@ -10689,12 +11158,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
-  "flags": [],
+  "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-smith-machine-bench-press-Triceps",
+     "EV-REF-0001-smith-machine-bench-press-Triceps"
+    ],
+    "limitations": "Un estudio de un ejercicio; Schoenfeld 2019 propone 1:1 provisional para multiarticulares: extremo alto del rango plausible.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-smith-machine-calf-raise-Calves",
@@ -10730,19 +11216,35 @@
   "class": "Principal",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-smith-machine-incline-bench-press-Chest"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados.",
-  "flags": [],
+  "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-smith-machine-incline-bench-press-Chest"
+    ],
+    "limitations": "Solo uno de tres sitios de medida; 8 semanas, 1 sesión semanal, no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-smith-machine-incline-bench-press-Deltoids",
@@ -10779,7 +11281,7 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0009-smith-machine-incline-bench-press-Triceps",
    "EV-REF-0001-smith-machine-incline-bench-press-Triceps"
@@ -10787,12 +11289,29 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Idem press plano.",
-  "flags": [],
+  "limitations": "Idem press plano. | v6: REF-0009 (Lanza 2024, abstract only) trained the bench press; this link was regraded from Direct to Indirect because the exercise is a variant of it.",
+  "flags": [
+   "evidence-regraded-v6"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0009-smith-machine-incline-bench-press-Triceps",
+     "EV-REF-0001-smith-machine-incline-bench-press-Triceps"
+    ],
+    "limitations": "Idem press plano.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-smith-machine-squat-Adductors",
@@ -11202,19 +11721,33 @@
   "class": "Principal",
   "classHint": null,
   "foundation": "Reasonable",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Direct",
+  "evidenceIds": [
+   "EV-RX-0001-standing-calf-raise-Calves"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v6: Kinoshita 2023 (full text) is the Direct evidence of the standing calf raise it compared with the seated one: whole triceps surae volume +5.6 % in 12 weeks (14 untrained adults, one leg each); it is the reference the seated variants are read against.",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 6,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [
+     "EV-RX-0001-standing-calf-raise-Calves"
+    ],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-standing-hip-abduction-Abductors",

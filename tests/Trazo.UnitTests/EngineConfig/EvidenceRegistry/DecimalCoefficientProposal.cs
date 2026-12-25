@@ -300,6 +300,45 @@ public sealed class DecimalCoefficientProposalTests
     }
 
     [Fact]
+    public void TheFourthEditionBuiltOnRegistryVersion6IsDeterministicAndTheCommittedCopiesAreTheOnesARunProduces()
+    {
+        var (reg, set, records) = Load(6);
+        var json = DecimalCoefficientProposal.ToJson(reg, set, records);
+        var md = DecimalCoefficientProposal.ToMarkdown(reg, set, records, 4);
+        var other = Environment.GetEnvironmentVariable("TRAZO_DECIMALPROPOSAL4_OUT");
+        if (!string.IsNullOrEmpty(other)) { File.WriteAllText(other, json + "\n----\n" + md); return; }
+        if (Environment.GetEnvironmentVariable("TRAZO_DECIMALPROPOSAL4_WRITE") == "1")
+        {
+            File.WriteAllText(Path.Combine(Folder, "COEFFICIENTS-V4.json"), json);
+            File.WriteAllText(Path.Combine(Folder, "COEFFICIENTS-V4.md"), md);
+            return;
+        }
+        Assert.Equal(json, File.ReadAllText(Path.Combine(Folder, "COEFFICIENTS-V4.json")).ReplaceLineEndings("\n"));
+        Assert.Equal(md, File.ReadAllText(Path.Combine(Folder, "COEFFICIENTS-V4.md")).ReplaceLineEndings("\n"));
+        Assert.Contains(reg.Manifest.Files["inferences.json"], json);
+    }
+
+    [Fact]
+    public void TheFourthEditionProposesNoChangeBecauseNoRelationWithASufficientFoundationMovesAndNeedsNoHold()
+    {
+        var (reg, set, records) = Load(6);
+        // The seated calf raises: the trial points to about 0.4 of the standing change for the whole triceps surae, not to 0.7; the foundation of the value is Weak.
+        foreach (var id in new[] { "INF-seated-calf-raise-Calves", "INF-seated-dumbbell-calf-raise-Calves" })
+        {
+            var inf = reg.Inferences.Single(i => i.Id == id);
+            Assert.Equal("Weak", inf.Foundation);
+            var r = records.Single(x => $"INF-{x.ExerciseId}-{x.Group}" == id);
+            Assert.Equal(r.LegacyValue, r.ProposedValue);
+        }
+        Assert.Equal(0, records.Count(r => r.ProposedValue != r.LegacyValue));
+        Assert.DoesNotContain(set.Proposals, p => p.Decision == "ProposeChange");
+        // The hold of the second round is not what keeps any value in this edition: a relation with a sufficient foundation never carries it.
+        Assert.DoesNotContain(reg.Inferences, i => i.Flags.Contains("extrapolation-held") && ProposalRules.EligibleFoundations.Contains(i.Foundation));
+        // The rule, the thresholds and the bands are those of F12.3.
+        Assert.Equal(["Solid", "Reasonable"], ProposalRules.EligibleFoundations);
+    }
+
+    [Fact]
     public void AnExtrapolationTheReviewHeldProposesNoChangeAndNoOtherRuleOrThresholdWasTouched()
     {
         var (reg, set, records) = Load(5);
@@ -322,7 +361,9 @@ public sealed class DecimalCoefficientProposalTests
     [Fact]
     public void EveryRelationHasOneRecordAndTheValuesAreTenthsThatTheRuleAllows()
     {
-        var (reg, set, records) = Load(5);
+        foreach (var version in new[] { 5, 6 })
+        {
+        var (reg, set, records) = Load(version);
         Assert.Equal(reg.Inferences.Count, records.Count);
         Assert.Equal(records.Count, records.Select(r => (r.ExerciseId, r.Group)).Distinct().Count());
         foreach (var r in records)
@@ -342,5 +383,6 @@ public sealed class DecimalCoefficientProposalTests
             Assert.Equal(DecimalCoefficientProposal.Confidence(r.Foundation), r.Confidence);
         }
         Assert.Empty(set.ApprovedValues().Where(p => p.Value != set.Inputs.First(i => (i.ExerciseId, i.Group) == p.Key).LegacyValue));
+        }
     }
 }
