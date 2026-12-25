@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gradingVersion": 1,
-  "registryVersion": 8,
-  "sourcesHash": "686f2431bc008dfbddc8d860c6a7641240da791a06451e2e3b2751b22c2b8d15",
+  "registryVersion": 9,
+  "sourcesHash": "748a1d85be5ae9345a3c26cf899a145437ae4c94d1f1554e47837bbeb3923c8b",
   "rule": "Quality tier comes from design and measurement; the document read sets only the confidence of the grade; neither is the foundation of an inference.",
   "grades": [
     {
@@ -1757,6 +1757,66 @@
       "QualityTier": "Low",
       "Applicability": "ContextOnly",
       "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0028",
+      "DesignClass": "WithinParticipantTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0029",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0030",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "ContextOnly",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Low",
+      "Applicability": "ContextOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0031",
+      "DesignClass": "NarrativeOrCommentary",
+      "MeasurementClass": "ContextOnly",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Low",
+      "Applicability": "ContextOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",

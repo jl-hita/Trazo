@@ -30,7 +30,7 @@ public sealed class FifthRoundTests
         Assert.Equal(28, was.Count);
         var expected = BicepsRows.Select(x => $"INF-{x}-Biceps").Concat(Curls.Select(x => $"INF-{x}-Biceps")).Concat(KneeExtendedCalves.Select(x => $"INF-{x}-Calves")).Append("INF-bodyweight-calf-raise-Calves").OrderBy(x => x, StringComparer.Ordinal).ToList();
         Assert.Equal(expected, was);
-        var reg = EvidenceRegistryData.Load();
+        var reg = EvidenceRegistryData.LoadVersion(8);
         Assert.DoesNotContain(reg.Inferences, i => i.Flags.Contains("foundation-without-link"));
         foreach (var id in was)
         {
@@ -57,7 +57,7 @@ public sealed class FifthRoundTests
     [Fact]
     public void EveryRelationWithASufficientFoundationHasATraceableLinkAndTheOnlyOnesWithoutHypertrophyEvidenceAreLabelled()
     {
-        var reg = EvidenceRegistryData.Load();
+        var reg = EvidenceRegistryData.LoadVersion(8);
         Assert.All(reg.Inferences.Where(i => ProposalRules.EligibleFoundations.Contains(i.Foundation)), i => Assert.True(HasLink(reg, i), i.Id));
         var noHypertrophy = reg.Inferences.Where(i => ProposalRules.EligibleFoundations.Contains(i.Foundation)
             && !i.EvidenceIds.Any(id => reg.Evidence.First(e => e.Id == id) is { Dimension: "LongitudinalHypertrophy", Nature: "Direct" or "Indirect" })).Select(i => i.Id).OrderBy(x => x, StringComparer.Ordinal).ToList();
@@ -71,7 +71,7 @@ public sealed class FifthRoundTests
     [Fact]
     public void NoClassAndNoCoefficientMovedBetweenRegistryVersion7And8AndTheOnlyFoundationChangesAreTheSeventeenDecided()
     {
-        var v7 = EvidenceRegistryData.LoadVersion(7).Inferences.ToDictionary(i => i.Id); var reg = EvidenceRegistryData.Load();
+        var v7 = EvidenceRegistryData.LoadVersion(7).Inferences.ToDictionary(i => i.Id); var reg = EvidenceRegistryData.LoadVersion(8);
         Assert.Equal(v7.Count, reg.Inferences.Count);
         Assert.All(reg.Inferences, i => { Assert.Equal(v7[i.Id].Class, i.Class); Assert.Equal(v7[i.Id].ClassHint, i.ClassHint); });
         var changed = reg.Inferences.Where(i => i.Foundation != v7[i.Id].Foundation).Select(i => i.Id).OrderBy(x => x, StringComparer.Ordinal).ToList();
@@ -89,7 +89,7 @@ public sealed class FifthRoundTests
     [Fact]
     public void TheNewSourcesAreIdentifiedAndNoneIsPresentedAsReadInFullAndTheOpenTextsReadArePartial()
     {
-        var reg = EvidenceRegistryData.Load();
+        var reg = EvidenceRegistryData.LoadVersion(8);
         foreach (var id in new[] { "RX-0021", "RX-0022", "RX-0023", "RX-0024", "RX-0025", "RX-0026", "RX-0027" })
         {
             var s = reg.Sources.Single(x => x.Id == id);
@@ -111,7 +111,7 @@ public sealed class FifthRoundTests
     [Fact]
     public void TheReviewDocumentsNameEveryRelationAndTheCountsOfTheRegistry()
     {
-        var reg = EvidenceRegistryData.Load();
+        var reg = EvidenceRegistryData.LoadVersion(8);
         var quality = Doc("decimal-contributions", "research", "INFERENCE-QUALITY-REVIEW.md");
         foreach (var i in reg.Inferences.Where(i => i.Flags.Contains("quality-review-v8"))) Assert.Contains($"| {i.ExerciseId} / {i.Group} |", quality);
         Assert.Equal(30, reg.Inferences.Count(i => i.Flags.Contains("quality-review-v8")));
@@ -124,13 +124,13 @@ public sealed class FifthRoundTests
     [Fact]
     public void TheHistoricalRegistriesAndTheSetsCannotMoveAndTheLegacyHashIsTheSameInEveryEvaluation()
     {
-        foreach (var v in new[] { 3, 4, 5, 6, 7 })
+        foreach (var v in new[] { 3, 4, 5, 6, 7, 8 })
         {
             var h = EvidenceRegistryData.LoadVersion(v);
             Assert.Equal(v, h.Manifest.RegistryVersion);
             foreach (var (name, hash) in h.Manifest.Files) Assert.Equal(hash, EvidenceRegistryData.Sha256OfText(h.RawFiles[name]));
         }
-        Assert.Equal(8, EvidenceRegistryData.Load().Manifest.RegistryVersion);
+        Assert.Equal(9, EvidenceRegistryData.Load().Manifest.RegistryVersion);
         string Hash(string file, string tag) => System.Text.RegularExpressions.Regex.Match(Doc("decimal-contributions", "proposal", file), $@"{tag} ([0-9a-f]{{16}})").Groups[1].Value;
         Assert.Equal("1f18485ab8a3b807", Hash("EVALUATION-V6.txt", "A"));
         Assert.Equal("1f18485ab8a3b807", Hash("EVALUATION-V6.txt", "P7"));

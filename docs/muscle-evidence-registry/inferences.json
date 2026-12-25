@@ -207,19 +207,33 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0029-assisted-pull-ups-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewed",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
+  "flags": [
+   "quality-review-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-assisted-pull-ups-Deltoids",
@@ -376,20 +390,38 @@
   "catalogStatus": "InCatalog",
   "class": "Principal",
   "classHint": null,
-  "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "foundation": "Weak",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0047-ball-leg-curl-Hamstrings"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia. | v9 individual review (sixth round): the link to Maeo 2021 was labelled Direct and is relabelled Indirect (category E4): the trial trained a seated and a prone machine leg curl, not this exercise. Curl on a stability ball with the hips bridged: the same demand as the sliding curl with a ball under the heels; more instability and a rolling path. The trial supports that knee flexion training grows the hamstrings, and that the hip position changes the amount (seated +14 %, prone +9 %), which is a statement about the intrinsic potential of the exercise (where the priority model grades it) and not about how much of a hamstring set the exercise counts for. Foundation lowered from Reasonable to Weak: no study trained this exercise or a closed-chain curl. The class Principal and the inherited 1.0 are kept; the 0.8 of the 2026-12-20 reference is not supported by any measure of this exercise and the relation no longer carries a sufficient foundation.",
+  "flags": [
+   "quality-review-v9",
+   "foundation-lowered-v9",
+   "link-relabelled-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0047-ball-leg-curl-Hamstrings"
+    ],
+    "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-band-lat-pulldown-Biceps",
@@ -401,19 +433,33 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0029-band-lat-pulldown-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewed",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
+  "flags": [
+   "quality-review-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-band-lat-pulldown-Deltoids",
@@ -599,22 +645,24 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-band-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a band anchored at the feet; the resistance rises toward the end of the pull, with the elbow most flexed; forearm usually neutral or pronated. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a band anchored at the feet; the resistance rises toward the end of the pull, with the elbow most flexed; forearm usually neutral or pronated. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation kept at Weak. Seated row with a band: the resistance rises toward the end of the pull, with the elbow most flexed, and the load cannot be raised in small steps: another resistance profile. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E4. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -634,6 +682,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a band anchored at the feet; the resistance rises toward the end of the pull, with the elbow most flexed; forearm usually neutral or pronated. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -922,20 +980,38 @@
   "catalogStatus": "InCatalog",
   "class": "Principal",
   "classHint": null,
-  "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "foundation": "Weak",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0047-banded-standing-curl-Hamstrings"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia. | v9 individual review (sixth round): the link to Maeo 2021 was labelled Direct and is relabelled Indirect (category E4): the trial trained a seated and a prone machine leg curl, not this exercise. Standing curl against a band: the resistance rises toward the end of the pull, at the shortened position, and the load cannot be raised in small steps. The trial supports that knee flexion training grows the hamstrings, and that the hip position changes the amount (seated +14 %, prone +9 %), which is a statement about the intrinsic potential of the exercise (where the priority model grades it) and not about how much of a hamstring set the exercise counts for. Foundation lowered from Reasonable to Weak: no study trained this exercise or a closed-chain curl. The class Principal and the inherited 1.0 are kept; the 0.8 of the 2026-12-20 reference is not supported by any measure of this exercise and the relation no longer carries a sufficient foundation.",
+  "flags": [
+   "quality-review-v9",
+   "foundation-lowered-v9",
+   "link-relabelled-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0047-banded-standing-curl-Hamstrings"
+    ],
+    "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-barbell-bulgarian-split-squat-Glutes",
@@ -1143,23 +1219,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-barbell-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Bent-over barbell row, usually a pronated grip: the elbow flexes against a heavy load while the shoulder extends; the pronated forearm lowers the biceps' leverage. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Bent-over barbell row, usually a pronated grip: the elbow flexes against a heavy load while the shoulder extends; the pronated forearm lowers the biceps' leverage. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Bent-over barbell row, pronated grip: the same joint configuration and a heavier load line; the pronated forearm lowers the biceps' leverage, so the brachialis and the brachioradialis take more of the elbow flexion. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -1179,6 +1257,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Bent-over barbell row, usually a pronated grip: the elbow flexes against a heavy load while the shoulder extends; the pronated forearm lowers the biceps' leverage. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -1351,16 +1439,17 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). A barbell on the back instead of a machine: the same joint configuration (knee extended) and the same plantarflexion; the stability demand and the resistance path differ. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). A barbell on the back instead of a machine: the same joint configuration (knee extended) and the same plantarflexion; the stability demand and the resistance path differ. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little). | v9 review (sixth round): the foundation and the link set of the fifth round are kept after an individual re-check; the owner's decisions on the seated variants (1.0 provisional, no 0.7, no 0.4, no split of Calves) are not reopened and the growth ratio of Kinoshita 2023 is not used as a coefficient.",
   "flags": [
    "quality-review-v8",
-   "evidence-added-v8"
+   "evidence-added-v8",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -1380,6 +1469,18 @@
     "evidenceIds": [],
     "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0001-barbell-standing-calf-raise-Calves"
+    ],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). A barbell on the back instead of a machine: the same joint configuration (knee extended) and the same plantarflexion; the stability demand and the resistance path differ. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -1512,22 +1613,24 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-bent-knee-inverted-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Easier version of the inverted row (bent knees), lighter than the straight-body version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Easier version of the inverted row (bent knees), lighter than the straight-body version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation kept at Weak. Easier version of the inverted row with the knees bent: lighter than the straight-body version; the same different loading regime. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E4. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -1547,6 +1650,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Easier version of the inverted row (bent knees), lighter than the straight-body version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -1641,17 +1754,18 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation lowered from Reasonable to Weak. The joint configuration is that of the standing calf raise (knee extended), so the functional equivalence is clear (Kinoshita 2023, E3), but the resistance is the person's own weight: it cannot be set at the repetition-maximum loads the trials used (80 % to 85 % of 1RM in Kinoshita; 15 to 25 repetition maximum in the leg-press trials) and the registry has no trial of a body-weight calf raise. Mechanical similarity (the second dimension) is not met for the dose, so the extrapolation stays a hypothesis. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation lowered from Reasonable to Weak. The joint configuration is that of the standing calf raise (knee extended), so the functional equivalence is clear (Kinoshita 2023, E3), but the resistance is the person's own weight: it cannot be set at the repetition-maximum loads the trials used (80 % to 85 % of 1RM in Kinoshita; 15 to 25 repetition maximum in the leg-press trials) and the registry has no trial of a body-weight calf raise. Mechanical similarity (the second dimension) is not met for the dose, so the extrapolation stays a hypothesis. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little). | v9 review (sixth round): the foundation and the link set of the fifth round are kept after an individual re-check; the owner's decisions on the seated variants (1.0 provisional, no 0.7, no 0.4, no split of Calves) are not reopened and the growth ratio of Kinoshita 2023 is not used as a coefficient.",
   "flags": [
    "quality-review-v8",
    "evidence-added-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -1671,6 +1785,18 @@
     "evidenceIds": [],
     "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0001-bodyweight-calf-raise-Calves"
+    ],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation lowered from Reasonable to Weak. The joint configuration is that of the standing calf raise (knee extended), so the functional equivalence is clear (Kinoshita 2023, E3), but the resistance is the person's own weight: it cannot be set at the repetition-maximum loads the trials used (80 % to 85 % of 1RM in Kinoshita; 15 to 25 repetition maximum in the leg-press trials) and the registry has no trial of a body-weight calf raise. Mechanical similarity (the second dimension) is not met for the dose, so the extrapolation stays a hypothesis. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -2728,23 +2854,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-chest-supported-db-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Dumbbell row with the chest supported, neutral forearm; no trunk work, so the elbow flexor demand is the same as in the free version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Dumbbell row with the chest supported, neutral forearm; no trunk work, so the elbow flexor demand is the same as in the free version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Dumbbell row with the chest supported: the same joint configuration; the support removes the trunk demand, so the elbow flexors are not limited by the back. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -2764,6 +2892,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Dumbbell row with the chest supported, neutral forearm; no trunk work, so the elbow flexor demand is the same as in the free version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -2851,23 +2989,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-chest-supported-kettlebell-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Kettlebell row with the chest supported, neutral or suspended handle; the same demand as the dumbbell version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Kettlebell row with the chest supported, neutral or suspended handle; the same demand as the dumbbell version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Kettlebell row with the chest supported: the same joint configuration; another implement. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -2887,6 +3027,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Kettlebell row with the chest supported, neutral or suspended handle; the same demand as the dumbbell version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -2974,23 +3124,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-chest-supported-machine-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Machine row with a chest pad; the handle (neutral or pronated) is fixed by the machine; the demand on the elbow flexors depends on that handle and the registry does not know it. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Machine row with a chest pad; the handle (neutral or pronated) is fixed by the machine; the demand on the elbow flexors depends on that handle and the registry does not know it. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Machine row with a chest pad: the same joint configuration with a guided path; the handle is fixed by the machine. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -3010,6 +3162,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Machine row with a chest pad; the handle (neutral or pronated) is fixed by the machine; the demand on the elbow flexors depends on that handle and the registry does not know it. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -3097,23 +3259,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-chest-supported-t-bar-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. T-bar row with the chest supported, neutral handle: the trunk does not have to hold the position, so the elbow flexors are not asked for more than in the free version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. T-bar row with the chest supported, neutral handle: the trunk does not have to hold the position, so the elbow flexors are not asked for more than in the free version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. T-bar row with the chest supported: the same joint configuration with the trunk supported. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -3133,6 +3297,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. T-bar row with the chest supported, neutral handle: the trunk does not have to hold the position, so the elbow flexors are not asked for more than in the free version. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -3223,20 +3397,22 @@
   "foundation": "Weak",
   "evidenceState": "Indirect",
   "evidenceIds": [
-   "EV-RX-0005-chin-ups-Biceps"
+   "EV-RX-0005-chin-ups-Biceps",
+   "EV-RX-0029-chin-ups-Biceps"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV4",
-  "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
   "flags": [
    "evidence-added-v4",
-   "search-v5"
+   "search-v5",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -3259,6 +3435,18 @@
      "EV-RX-0005-chin-ups-Biceps"
     ],
     "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test.",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 5,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0005-chin-ups-Biceps"
+    ],
+    "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "ProposalReviewedPlusV4",
     "evaluatedOn": "2026-12-25"
    }
@@ -4272,23 +4460,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-dumbbell-bent-over-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Two-dumbbell row with the trunk inclined, neutral or pronated forearm; the same elbow-flexion demand as the barbell row with a freer path. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Two-dumbbell row with the trunk inclined, neutral or pronated forearm; the same elbow-flexion demand as the barbell row with a freer path. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Two-dumbbell row with the trunk inclined: the same joint configuration and load line as the one-arm row, bilateral and with the trunk held without a support. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -4308,6 +4498,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Two-dumbbell row with the trunk inclined, neutral or pronated forearm; the same elbow-flexion demand as the barbell row with a freer path. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -4797,22 +4997,25 @@
   "evidenceIds": [
    "EV-REF-0048-dumbbell-romanian-deadlift-Glutes",
    "EV-REF-0026-dumbbell-romanian-deadlift-Glutes",
-   "EV-REF-0046-dumbbell-romanian-deadlift-Glutes"
+   "EV-REF-0046-dumbbell-romanian-deadlift-Glutes",
+   "EV-REF-0006-dumbbell-romanian-deadlift-Glutes",
+   "EV-REF-0005-dumbbell-romanian-deadlift-Glutes"
   ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Sin estudio longitudinal del glúteo. | v8 individual review: foundation kept at Reasonable and made explicit: it rests on EMG (two studies), a musculoskeletal model and a critical review of biomechanics, all of which agree that the hip extensors, the gluteus maximus among them, are loaded in a hip hinge; no trial measures the growth of the gluteus after this exercise. It is an inference from anatomy and biomechanics, not a measurement of hypertrophy, and it is not carried to the other glute exercises.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Sin estudio longitudinal del glúteo. | v8 individual review: foundation kept at Reasonable and made explicit: it rests on EMG (two studies), a musculoskeletal model and a critical review of biomechanics, all of which agree that the hip extensors, the gluteus maximus among them, are loaded in a hip hinge; no trial measures the growth of the gluteus after this exercise. It is an inference from anatomy and biomechanics, not a measurement of hypertrophy, and it is not carried to the other glute exercises. | v9 individual review (sixth round): foundation kept at Reasonable as an inference of participation, not of magnitude. The hip extension of this exercise loads the gluteus maximus (EMG of the Romanian, step-Romanian and stiff-leg deadlift in bodybuilders, a musculoskeletal model and a critical review of the biomechanics of the hinge) and the exercise is a long-length hip extension, which is the position in which the gluteus maximus has its largest hip-extension moment arm at the start of the lift. What is not known is how much of a hamstring-led hinge's stimulus reaches the gluteus maximus: the only longitudinal result that contains a stiff-leg deadlift (Kassiano 2024: 45-degree leg press plus stiff-leg deadlift, two sets each, three days a week, 10 weeks; gluteus maximus thickness +6.0 % in untrained women) cannot separate the deadlift from the leg press, which grows the gluteus too, and is not attributed to it. The class Principal and the inherited 1.0 stay as a provisional value; the priority model grades the gluteus Medium and the hamstrings High for this exercise, which is what separates the two.",
   "flags": [
    "quality-review-v8",
-   "reasonable-without-hypertrophy-evidence"
+   "reasonable-without-hypertrophy-evidence",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -4827,6 +5030,20 @@
     "limitations": "Sin estudio longitudinal del glúteo.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 8,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0048-dumbbell-romanian-deadlift-Glutes",
+     "EV-REF-0026-dumbbell-romanian-deadlift-Glutes",
+     "EV-REF-0046-dumbbell-romanian-deadlift-Glutes"
+    ],
+    "limitations": "Sin estudio longitudinal del glúteo. | v8 individual review: foundation kept at Reasonable and made explicit: it rests on EMG (two studies), a musculoskeletal model and a critical review of biomechanics, all of which agree that the hip extensors, the gluteus maximus among them, are loaded in a hip hinge; no trial measures the growth of the gluteus after this exercise. It is an inference from anatomy and biomechanics, not a measurement of hypertrophy, and it is not carried to the other glute exercises.",
+    "basis": "ProposalReviewedPlusV8",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -5104,16 +5321,17 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). One leg at a time with a dumbbell on a step: the same joint configuration; the stability demand is higher and the load is limited by the dumbbell and the hand-held balance. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). One leg at a time with a dumbbell on a step: the same joint configuration; the stability demand is higher and the load is limited by the dumbbell and the hand-held balance. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little). | v9 review (sixth round): the foundation and the link set of the fifth round are kept after an individual re-check; the owner's decisions on the seated variants (1.0 provisional, no 0.7, no 0.4, no split of Calves) are not reopened and the growth ratio of Kinoshita 2023 is not used as a coefficient.",
   "flags": [
    "quality-review-v8",
-   "evidence-added-v8"
+   "evidence-added-v8",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -5133,6 +5351,18 @@
     "evidenceIds": [],
     "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0001-dumbbell-single-leg-calf-raise-Calves"
+    ],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). One leg at a time with a dumbbell on a step: the same joint configuration; the stability demand is higher and the load is limited by the dumbbell and the hand-held balance. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -7092,22 +7322,24 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-inverted-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Body-weight row under a fixed bar, usually pronated: the load is the body's inclination; the elbow flexors work against a load that cannot be raised beyond the user's weight. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Body-weight row under a fixed bar, usually pronated: the load is the body's inclination; the elbow flexors work against a load that cannot be raised beyond the user's weight. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation kept at Weak. Body-weight row under a bar: the load is the inclination of the body and cannot be raised beyond the user's weight, so the elbow flexors may be loaded far less than in the trial's 8 to 12 repetitions to failure for a strong person, or far more for a weak one: a different loading regime. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E4. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -7127,6 +7359,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Body-weight row under a fixed bar, usually pronated: the load is the body's inclination; the elbow flexors work against a load that cannot be raised beyond the user's weight. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -7334,23 +7576,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-kneeling-cable-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Cable row from a kneeling position: the same pull as the seated row without the hip drive. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Cable row from a kneeling position: the same pull as the seated row without the hip drive. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Cable row kneeling: the same pull as the seated cable row without the hip drive. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -7370,6 +7614,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Cable row from a kneeling position: the same pull as the seated row without the hip drive. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -7457,22 +7711,26 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
+  "foundation": "Reasonable",
   "evidenceState": "Direct",
   "evidenceIds": [
-   "EV-RX-0005-lat-pulldown-Biceps"
+   "EV-RX-0005-lat-pulldown-Biceps",
+   "EV-RX-0029-lat-pulldown-Biceps",
+   "EV-RX-0031-lat-pulldown-Biceps"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV4",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: lat pulldown plus bench press grew the elbow flexors (+6.5 %) as much as adding curls (+7.04 %) in untrained men (Gentil 2013, abstract only); the added-exercise group did more sets and the test is not a measure of the pulldown share, so the foundation stays Weak.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: lat pulldown plus bench press grew the elbow flexors (+6.5 %) as much as adding curls (+7.04 %) in untrained men (Gentil 2013, abstract only); the added-exercise group did more sets and the test is not a measure of the pulldown share, so the foundation stays Weak. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Gentil 2015 (open text read; 29 untrained men; 3 sets of 8 to 12 to failure, twice a week for 10 weeks, the same other exercises in both groups) found elbow flexor thickness +6.10 % with the wide-grip pronated lat pulldown and +5.83 % with the barbell curl, without difference. With Gentil 2013 (abstract) there are two Direct trials of the exercise. The class RelevantSynergist and the inherited 0.5 are kept: with groups of 14 and 15 the result cannot exclude 0.5 and it cannot show equivalence; the plausible range of 0.3 to 0.9 stands and the upper half is where a future review should look first.",
   "flags": [
-   "evidence-added-v4"
+   "evidence-added-v4",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -7485,6 +7743,18 @@
     "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-RX-0005-lat-pulldown-Biceps"
+    ],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: lat pulldown plus bench press grew the elbow flexors (+6.5 %) as much as adding curls (+7.04 %) in untrained men (Gentil 2013, abstract only); the added-exercise group did more sets and the test is not a measure of the pulldown share, so the foundation stays Weak.",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -7628,13 +7898,29 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia. | v9 review (sixth round): foundation kept at Reasonable with a Direct link (Maeo 2021 trained the prone machine leg curl). The 0.8 of the 2026-12-20 reference is not supported: the trial shows that the prone curl grows the hamstrings less than the seated one (+9 % against +14 %), which the priority model expresses as an intrinsic potential (Medium against High), and the plausible range of the relation contains both 0.8 and 1.0; the inherited 1.0 stays.",
+  "flags": [
+   "quality-review-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0047-leg-curl-Hamstrings"
+    ],
+    "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-leg-extension-Quadriceps",
@@ -7794,16 +8080,17 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with two Direct links. Two independent trials trained the calf raise on a seated horizontal leg press (knee extended, hip flexed) and measured the gastrocnemius by ultrasound: +6.7 % medial and +7.3 % lateral with the full range in 42 young women in 8 weeks (Kassiano 2023, abstract), and +5.8 % and +6.4 % with the foot forward in 22 young men in 9 weeks (Nunes 2020, abstract). Gastrocnemius only (the soleus was not measured); abstracts only; no control without exercise. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with two Direct links. Two independent trials trained the calf raise on a seated horizontal leg press (knee extended, hip flexed) and measured the gastrocnemius by ultrasound: +6.7 % medial and +7.3 % lateral with the full range in 42 young women in 8 weeks (Kassiano 2023, abstract), and +5.8 % and +6.4 % with the foot forward in 22 young men in 9 weeks (Nunes 2020, abstract). Gastrocnemius only (the soleus was not measured); abstracts only; no control without exercise. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little). | v9 review (sixth round): the foundation and the link set of the fifth round are kept after an individual re-check; the owner's decisions on the seated variants (1.0 provisional, no 0.7, no 0.4, no split of Calves) are not reopened and the growth ratio of Kinoshita 2023 is not used as a coefficient.",
   "flags": [
    "quality-review-v8",
-   "evidence-added-v8"
+   "evidence-added-v8",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -7823,6 +8110,19 @@
     "evidenceIds": [],
     "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-RX-0025-leg-press-calf-raise-Calves",
+     "EV-RX-0026-leg-press-calf-raise-Calves"
+    ],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with two Direct links. Two independent trials trained the calf raise on a seated horizontal leg press (knee extended, hip flexed) and measured the gastrocnemius by ultrasound: +6.7 % medial and +7.3 % lateral with the full range in 42 young women in 8 weeks (Kassiano 2023, abstract), and +5.8 % and +6.4 % with the foot forward in 22 young men in 9 weeks (Nunes 2020, abstract). Gastrocnemius only (the soleus was not measured); abstracts only; no control without exercise. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -8040,16 +8340,17 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with a Direct link. The catalog exercise is the standing calf-raise machine, which is the exercise Kinoshita 2023 (full text) trained with the standing leg: whole triceps surae +5.6 % (lateral gastrocnemius +12.4 %, medial +9.2 %, soleus +2.1 %) in 12 weeks in 14 untrained adults; one small within-participant trial. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with a Direct link. The catalog exercise is the standing calf-raise machine, which is the exercise Kinoshita 2023 (full text) trained with the standing leg: whole triceps surae +5.6 % (lateral gastrocnemius +12.4 %, medial +9.2 %, soleus +2.1 %) in 12 weeks in 14 untrained adults; one small within-participant trial. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little). | v9 review (sixth round): the foundation and the link set of the fifth round are kept after an individual re-check; the owner's decisions on the seated variants (1.0 provisional, no 0.7, no 0.4, no split of Calves) are not reopened and the growth ratio of Kinoshita 2023 is not used as a coefficient.",
   "flags": [
    "quality-review-v8",
-   "evidence-added-v8"
+   "evidence-added-v8",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -8069,6 +8370,18 @@
     "evidenceIds": [],
     "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-RX-0001-machine-calf-raise-Calves"
+    ],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with a Direct link. The catalog exercise is the standing calf-raise machine, which is the exercise Kinoshita 2023 (full text) trained with the standing leg: whole triceps surae +5.6 % (lateral gastrocnemius +12.4 %, medial +9.2 %, soleus +2.1 %) in 12 weeks in 14 untrained adults; one small within-participant trial. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -8353,19 +8666,33 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0029-negative-pull-up-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewed",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
+  "flags": [
+   "quality-review-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-negative-pull-up-Deltoids",
@@ -8636,23 +8963,26 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-one-arm-seated-cable-row-Biceps",
+   "EV-RX-0030-one-arm-seated-cable-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. One-arm cable row, neutral forearm (supinated in some executions): unilateral, with a long path. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. One-arm cable row, neutral forearm (supinated in some executions): unilateral, with a long path. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. One-arm cable row: the same joint configuration, unilateral, with a cable. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -8672,6 +9002,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. One-arm cable row, neutral forearm (supinated in some executions): unilateral, with a long path. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -9214,23 +9554,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-pendlay-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Barbell row from the floor on every repetition, pronated grip: short, heavy pulls with a stop between repetitions; the elbow flexors work in a short, heavy range. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Barbell row from the floor on every repetition, pronated grip: short, heavy pulls with a stop between repetitions; the elbow flexors work in a short, heavy range. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Barbell row from the floor on every repetition, pronated grip: the same joint configuration; a shorter, heavier pull with a stop between repetitions. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -9250,6 +9592,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Barbell row from the floor on every repetition, pronated grip: short, heavy pulls with a stop between repetitions; the elbow flexors work in a short, heavy range. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -9812,20 +10164,22 @@
   "foundation": "Weak",
   "evidenceState": "Indirect",
   "evidenceIds": [
-   "EV-RX-0005-pull-up-Biceps"
+   "EV-RX-0005-pull-up-Biceps",
+   "EV-RX-0029-pull-up-Biceps"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV4",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
   "flags": [
    "evidence-added-v4",
-   "search-v5"
+   "search-v5",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 5,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -9848,6 +10202,18 @@
      "EV-RX-0005-pull-up-Biceps"
     ],
     "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ.",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 5,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0005-pull-up-Biceps"
+    ],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "ProposalReviewedPlusV4",
     "evaluatedOn": "2026-12-25"
    }
@@ -10430,22 +10796,25 @@
   "evidenceIds": [
    "EV-REF-0048-romanian-deadlift-Glutes",
    "EV-REF-0026-romanian-deadlift-Glutes",
-   "EV-REF-0046-romanian-deadlift-Glutes"
+   "EV-REF-0046-romanian-deadlift-Glutes",
+   "EV-REF-0006-romanian-deadlift-Glutes",
+   "EV-REF-0005-romanian-deadlift-Glutes"
   ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Sin estudio longitudinal del glúteo. | v8 individual review: foundation kept at Reasonable and made explicit: it rests on EMG (two studies), a musculoskeletal model and a critical review of biomechanics, all of which agree that the hip extensors, the gluteus maximus among them, are loaded in a hip hinge; no trial measures the growth of the gluteus after this exercise. It is an inference from anatomy and biomechanics, not a measurement of hypertrophy, and it is not carried to the other glute exercises.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Sin estudio longitudinal del glúteo. | v8 individual review: foundation kept at Reasonable and made explicit: it rests on EMG (two studies), a musculoskeletal model and a critical review of biomechanics, all of which agree that the hip extensors, the gluteus maximus among them, are loaded in a hip hinge; no trial measures the growth of the gluteus after this exercise. It is an inference from anatomy and biomechanics, not a measurement of hypertrophy, and it is not carried to the other glute exercises. | v9 individual review (sixth round): foundation kept at Reasonable as an inference of participation, not of magnitude. The hip extension of this exercise loads the gluteus maximus (EMG of the Romanian, step-Romanian and stiff-leg deadlift in bodybuilders, a musculoskeletal model and a critical review of the biomechanics of the hinge) and the exercise is a long-length hip extension, which is the position in which the gluteus maximus has its largest hip-extension moment arm at the start of the lift. What is not known is how much of a hamstring-led hinge's stimulus reaches the gluteus maximus: the only longitudinal result that contains a stiff-leg deadlift (Kassiano 2024: 45-degree leg press plus stiff-leg deadlift, two sets each, three days a week, 10 weeks; gluteus maximus thickness +6.0 % in untrained women) cannot separate the deadlift from the leg press, which grows the gluteus too, and is not attributed to it. The class Principal and the inherited 1.0 stay as a provisional value; the priority model grades the gluteus Medium and the hamstrings High for this exercise, which is what separates the two.",
   "flags": [
    "quality-review-v8",
-   "reasonable-without-hypertrophy-evidence"
+   "reasonable-without-hypertrophy-evidence",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -10460,6 +10829,20 @@
     "limitations": "Sin estudio longitudinal del glúteo.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 8,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0048-romanian-deadlift-Glutes",
+     "EV-REF-0026-romanian-deadlift-Glutes",
+     "EV-REF-0046-romanian-deadlift-Glutes"
+    ],
+    "limitations": "Sin estudio longitudinal del glúteo. | v8 individual review: foundation kept at Reasonable and made explicit: it rests on EMG (two studies), a musculoskeletal model and a critical review of biomechanics, all of which agree that the hip extensors, the gluteus maximus among them, are loaded in a hip hinge; no trial measures the growth of the gluteus after this exercise. It is an inference from anatomy and biomechanics, not a measurement of hypertrophy, and it is not carried to the other glute exercises.",
+    "basis": "ProposalReviewedPlusV8",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -10797,23 +11180,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-seated-cable-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a neutral or pronated handle, elbows close to the body, large elbow flexion; EMG studies of the exercise recorded the biceps (RX-0009, RX-0010) without a stated result for it. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a neutral or pronated handle, elbows close to the body, large elbow flexion; EMG studies of the exercise recorded the biceps (RX-0009, RX-0010) without a stated result for it. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Seated cable row, neutral or pronated handle: the same joint configuration; the trunk is held by the seat and the cable keeps the load constant through the pull. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -10833,6 +11218,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a neutral or pronated handle, elbows close to the body, large elbow flexion; EMG studies of the exercise recorded the biceps (RX-0009, RX-0010) without a stated result for it. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -11481,25 +11876,27 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "NotEvaluated",
+  "foundation": "Reasonable",
+  "evidenceState": "Direct",
   "evidenceIds": [
-   "EV-RX-0027-single-arm-db-row-Biceps"
+   "EV-RX-0027-single-arm-db-row-Biceps",
+   "EV-RX-0028-single-arm-db-row-Biceps",
+   "EV-RX-0031-single-arm-db-row-Biceps"
   ],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
-  ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. One-arm dumbbell row, neutral forearm, a long path. The only measurement of the biceps in a row is in Leitão 2024 (RX-0027, abstract): after four sets to failure the biceps thickened acutely 12.2 % after a dumbbell row against 18.7 % after a dumbbell curl in well-trained men; acute swelling shows that the muscle was loaded, not that it grows. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. One-arm dumbbell row, neutral forearm, a long path. The only measurement of the biceps in a row is in Leitão 2024 (RX-0027, abstract): after four sets to failure the biceps thickened acutely 12.2 % after a dumbbell row against 18.7 % after a dumbbell curl in well-trained men; acute swelling shows that the muscle was loaded, not that it grows. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. One-arm dumbbell row: the exercise Mannarino 2021 trained (E1). Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E1. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -11519,6 +11916,18 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "NotEvaluated",
+    "evidenceIds": [
+     "EV-RX-0027-single-arm-db-row-Biceps"
+    ],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. One-arm dumbbell row, neutral forearm, a long path. The only measurement of the biceps in a row is in Leitão 2024 (RX-0027, abstract): after four sets to failure the biceps thickened acutely 12.2 % after a dumbbell row against 18.7 % after a dumbbell curl in well-trained men; acute swelling shows that the muscle was loaded, not that it grows. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -11829,20 +12238,38 @@
   "catalogStatus": "InCatalog",
   "class": "Principal",
   "classHint": null,
-  "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "foundation": "Weak",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0047-sliding-leg-curl-Hamstrings"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia. | v9 individual review (sixth round): the link to Maeo 2021 was labelled Direct and is relabelled Indirect (category E4): the trial trained a seated and a prone machine leg curl, not this exercise. Closed-chain curl on a floor slider with the hips bridged: the hamstrings work with the hip extended (the short length at the hip, as in the prone curl) and the hip extensors hold the bridge isometrically; the load is the body's and cannot be raised in small steps. The trial supports that knee flexion training grows the hamstrings, and that the hip position changes the amount (seated +14 %, prone +9 %), which is a statement about the intrinsic potential of the exercise (where the priority model grades it) and not about how much of a hamstring set the exercise counts for. Foundation lowered from Reasonable to Weak: no study trained this exercise or a closed-chain curl. The class Principal and the inherited 1.0 are kept; the 0.8 of the 2026-12-20 reference is not supported by any measure of this exercise and the relation no longer carries a sufficient foundation.",
+  "flags": [
+   "quality-review-v9",
+   "foundation-lowered-v9",
+   "link-relabelled-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0047-sliding-leg-curl-Hamstrings"
+    ],
+    "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-smith-machine-bench-press-Chest",
@@ -11984,16 +12411,17 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). A guided bar on the shoulders instead of the standing machine: the same joint configuration and a similar guided path. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). A guided bar on the shoulders instead of the standing machine: the same joint configuration and a similar guided path. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little). | v9 review (sixth round): the foundation and the link set of the fifth round are kept after an individual re-check; the owner's decisions on the seated variants (1.0 provisional, no 0.7, no 0.4, no split of Calves) are not reopened and the growth ratio of Kinoshita 2023 is not used as a coefficient.",
   "flags": [
    "quality-review-v8",
-   "evidence-added-v8"
+   "evidence-added-v8",
+   "quality-review-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -12013,6 +12441,18 @@
     "evidenceIds": [],
     "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0001-smith-machine-calf-raise-Calves"
+    ],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v8 individual review: foundation kept at Reasonable, now with an indirect link of the category E3 (the same joint configuration, another implement). A guided bar on the shoulders instead of the standing machine: the same joint configuration and a similar guided path. Kinoshita 2023 (full text, one trial, 14 untrained adults): whole triceps surae +5.6 %, lateral gastrocnemius +12.4 %, medial +9.2 %. The class Principal and the inherited 1.0 stay; the owner's decision on the seated variants (1.0 provisional, no 0.7, no 0.4) is not reopened. The group Calves aggregates the gastrocnemii and the soleus: the evidence below is for the gastrocnemii (and, in Kinoshita 2023, the soleus grew little).",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -12990,23 +13430,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "foundation": "Reasonable",
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-t-bar-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. T-bar row with a neutral handle: the neutral forearm favours the brachialis and the brachioradialis over the biceps; heavy loads, inclined trunk. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. T-bar row with a neutral handle: the neutral forearm favours the brachialis and the brachioradialis over the biceps; heavy loads, inclined trunk. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. T-bar row with a neutral handle: the same joint configuration; the neutral forearm favours the brachialis and the brachioradialis. Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E3. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -13026,6 +13468,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. T-bar row with a neutral handle: the neutral forearm favours the brachialis and the brachioradialis over the biceps; heavy loads, inclined trunk. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -13228,20 +13680,38 @@
   "catalogStatus": "InCatalog",
   "class": "Principal",
   "classHint": null,
-  "foundation": "Reasonable",
-  "evidenceState": "Direct",
+  "foundation": "Weak",
+  "evidenceState": "Indirect",
   "evidenceIds": [
    "EV-REF-0047-trx-hamstring-curl-Hamstrings"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia. | v9 individual review (sixth round): the link to Maeo 2021 was labelled Direct and is relabelled Indirect (category E4): the trial trained a seated and a prone machine leg curl, not this exercise. Curl with the heels in straps and the hips bridged: the same demand as the sliding curl, suspended; the load is the body's and the instability is high. The trial supports that knee flexion training grows the hamstrings, and that the hip position changes the amount (seated +14 %, prone +9 %), which is a statement about the intrinsic potential of the exercise (where the priority model grades it) and not about how much of a hamstring set the exercise counts for. Foundation lowered from Reasonable to Weak: no study trained this exercise or a closed-chain curl. The class Principal and the inherited 1.0 are kept; the 0.8 of the 2026-12-20 reference is not supported by any measure of this exercise and the relation no longer carries a sufficient foundation.",
+  "flags": [
+   "quality-review-v9",
+   "foundation-lowered-v9",
+   "link-relabelled-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0047-trx-hamstring-curl-Hamstrings"
+    ],
+    "limitations": "Un estudio; las variantes de bola/deslizamiento comparten clase por inferencia.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-v-bar-lat-pulldown-Biceps",
@@ -13252,22 +13722,25 @@
   "catalogStatus": "InCatalog",
   "class": "RelevantSynergist",
   "classHint": null,
-  "foundation": "Weak",
+  "foundation": "Reasonable",
   "evidenceState": "Indirect",
   "evidenceIds": [
-   "EV-RX-0005-v-bar-lat-pulldown-Biceps"
+   "EV-RX-0005-v-bar-lat-pulldown-Biceps",
+   "EV-RX-0029-v-bar-lat-pulldown-Biceps"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV4",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only).",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only). | v9 individual review (sixth round): foundation raised from Weak to Reasonable through an indirect link of the category E3 (the same pull with a neutral close handle; Gentil 2015 used a wide pronated bar and Gentil 2013 a pulldown too). The class and the inherited 0.5 are kept.",
   "flags": [
-   "evidence-added-v4"
+   "evidence-added-v4",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -13280,6 +13753,18 @@
     "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0005-v-bar-lat-pulldown-Biceps"
+    ],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only).",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -13537,19 +14022,33 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0029-weighted-pull-up-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewed",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
+  "flags": [
+   "quality-review-v9"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-weighted-pull-up-Deltoids",
@@ -13635,22 +14134,24 @@
   "class": "RelevantSynergist",
   "classHint": null,
   "foundation": "Weak",
-  "evidenceState": "Inferred",
-  "evidenceIds": [],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
+  "evidenceState": "Indirect",
+  "evidenceIds": [
+   "EV-RX-0028-wide-grip-seated-cable-row-Biceps"
   ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV8",
-  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a wide pronated bar, elbows flared: the shoulder's horizontal abduction replaces part of the elbow flexion, so the elbow flexors are asked for less than in a close or neutral grip; the wide grip raised the activation of the trapezius and the lateral deltoid and the close grip that of the latissimus (RX-0010, EMG), which points the same way. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+  "basis": "ProposalReviewedPlusV9",
+  "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a wide pronated bar, elbows flared: the shoulder's horizontal abduction replaces part of the elbow flexion, so the elbow flexors are asked for less than in a close or neutral grip; the wide grip raised the activation of the trapezius and the lateral deltoid and the close grip that of the latissimus (RX-0010, EMG), which points the same way. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding. | v9 individual review (sixth round): foundation kept at Weak. Wide pronated bar with the elbows flared: the shoulder's horizontal abduction takes part of the work that elbow flexion does in a close grip, so the elbow flexors are asked for less (a different mechanical function). Mannarino 2021 (abstract only; ten untrained men; within-subject; 4 to 6 sets of 8 to 12 repetitions to failure, twice a week for 8 weeks) trained one arm with the one-arm dumbbell row and the other with the biceps curl and measured the elbow flexors by ultrasound: +5.16 % with the row and +11.06 % with the curl (a ratio of 0.47 in that design, not a transferable coefficient). The measure is the thickness of the elbow flexors together (biceps brachii and brachialis), not of the biceps alone. This is the first longitudinal measurement of an elbow flexor after a row in the registry and corrects the statement of the fifth round that no registered trial measured one. Category E4. The class RelevantSynergist and the inherited 0.5 are kept: the only paired measure (0.47 of a curl per set, same sets to failure) is consistent with 0.5, it does not support 0.6 or 0.7, and the evidence does not separate one row from another; a plausible range of 0.3 to 0.7 stays.",
   "flags": [
    "quality-review-v8",
-   "foundation-lowered-v8"
+   "foundation-lowered-v8",
+   "quality-review-v9",
+   "evidence-added-v9"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 8,
-  "evaluatedOn": "2026-12-25",
+  "registryVersion": 9,
+  "evaluatedOn": "2026-12-26",
   "previous": [
    {
     "registryVersion": 3,
@@ -13670,6 +14171,16 @@
     "evidenceIds": [],
     "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
     "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 8,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados. | v8 individual review (fifth round): foundation lowered from Reasonable to Weak. Seated row with a wide pronated bar, elbows flared: the shoulder's horizontal abduction replaces part of the elbow flexion, so the elbow flexors are asked for less than in a close or neutral grip; the wide grip raised the activation of the trapezius and the lateral deltoid and the close grip that of the latissimus (RX-0010, EMG), which points the same way. Anatomy and mechanics, reasoned and not measured: the biceps brachii is one of three elbow flexors (with the brachialis and the brachioradialis); with a pronated or neutral forearm its leverage is lower than with a supinated one, so a row asks the biceps for less than a curl does. No trial in the registry measures an elbow flexor after a row. Gentil 2013 (RX-0005) is about the lat pulldown and is not carried over to rows (a different pattern, another resistance profile). The surface EMG of the seated rows (RX-0009, RX-0010) recorded the biceps but the abstract states no biceps result; EMG is not growth either way. The class RelevantSynergist and the inherited 0.5 are not changed: a Weak foundation cannot move a value and the class is what the catalog already says (anatomy), not a finding.",
+    "basis": "ProposalReviewedPlusV8",
     "evaluatedOn": "2026-12-25"
    }
   ]
