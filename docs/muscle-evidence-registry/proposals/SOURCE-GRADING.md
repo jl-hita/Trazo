@@ -9,8 +9,8 @@ Quality is judged from design and measurement; the document read only sets the c
 | Value | Count |
 |---|---|
 | High | 3 |
-| Low | 56 |
-| Moderate | 39 |
+| Low | 57 |
+| Moderate | 45 |
 | NotAssessable | 12 |
 
 ### Grading confidence
@@ -18,7 +18,7 @@ Quality is judged from design and measurement; the document read only sets the c
 | Value | Count |
 |---|---|
 | Full | 8 |
-| Limited | 99 |
+| Limited | 106 |
 | None | 3 |
 
 ### Design
@@ -27,8 +27,8 @@ Quality is judged from design and measurement; the document read only sets the c
 |---|---|
 | Modelling | 2 |
 | NarrativeOrCommentary | 3 |
-| ObservationalMeasurement | 51 |
-| RandomizedTrial | 23 |
+| ObservationalMeasurement | 52 |
+| RandomizedTrial | 29 |
 | SystematicReview | 11 |
 | Trial | 3 |
 | Unclassified | 12 |
@@ -40,8 +40,8 @@ Quality is judged from design and measurement; the document read only sets the c
 |---|---|
 | ActivationQuestionsOnly | 49 |
 | AnatomicalQuestions | 3 |
-| ContextOnly | 7 |
-| GrowthQuestions | 36 |
+| ContextOnly | 8 |
+| GrowthQuestions | 42 |
 | MechanicsQuestionsOnly | 15 |
 
 ### Pending, with the reason

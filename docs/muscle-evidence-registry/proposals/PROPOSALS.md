@@ -8,8 +8,8 @@ Rule F12.3-1: a foundation of Solid or Reasonable is the minimum to modify a val
 
 | Decision | Relations |
 |---|---|
-| Retain | 121 |
-| NotEligible | 350 |
+| Retain | 104 |
+| NotEligible | 367 |
 | NotEvaluable | 7 |
 | PendingReview | 1 |
 
@@ -86,4 +86,4 @@ The planning code treats a contribution of exactly 1.0 as the primary muscle of 
 
 ### Versions and reproduction
 
-Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`04890ed8e1e702c3945635fd5c0404b474f4a82496dbf742e4eb278b46ceba65`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.
+Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`d524065749ff4160b9ecc795b6331f1a6a9a0f763a473f34c4d98365173849ed`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.

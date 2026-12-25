@@ -81,3 +81,8 @@ A new registry version never overwrites the previous one: bump `registryVersion`
 ### Version 7 (fourth research round, 2026-12-25)
 
 110 sources, 400 evidence links, 479 inferences. Decisions of the owner recorded (the definition of UpperBack, the keeping of 1.0 and the withdrawal of 0.7 for both seated calf raises); the seated cable row returns to Unknown / Insufficient (the hint stays Principal); 28 inferences with a Reasonable foundation and no evidence link carry the flag `foundation-without-link`; the per-muscle results of Kinoshita 2023 are in its links; one source added (RX-0020); Lanza 2024 stays abstract only. Version 6 is kept in `history/registry-v6/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V5.md`.
+
+### Version 8 (fifth research round, 2026-12-25)
+
+117 sources, 418 evidence links, 479 inferences. The 28 inferences labelled `foundation-without-link` in version 7 are decided one by one: 16 biceps relations of rows lowered to Weak, six curls and five knee-extended calf raises kept at Reasonable with links found in this round, the body-weight calf raise lowered to Weak; no Solid or Reasonable foundation lacks a Direct or Indirect link. Two hip-hinge relations with a Reasonable foundation resting on EMG and biomechanics are labelled `reasonable-without-hypertrophy-evidence`. Seven sources added (RX-0021 to RX-0027); REF-0016 and RX-0019 read in open text (PartialText). No class and no coefficient changed. Version 7 is kept in `history/registry-v7/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V6.md` and the decisions in `docs/decimal-contributions/research/INFERENCE-QUALITY-REVIEW.md`.
+

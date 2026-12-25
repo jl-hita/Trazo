@@ -190,7 +190,7 @@
    "LongitudinalHypertrophy"
   ],
   "textAccess": "AbstractOnly",
-  "textAccessNote": "Abstract only (the complete abstract was read). 25-12-2026, third round: closed access; Europe PMC (not in PMC, no open PDF), OpenAlex (oa_status closed, no repository copy) and Semantic Scholar (closed) give no legal full text; three later papers cite it (a 2026 hybrid open-access trial of the bench press range of motion, whose publisher host answered the automated request with a security check that was not bypassed; a 2026 SportRxiv preprint; a 2026 EMG paper) and none was needed to read it. Tables, region figures, effect sizes and group means were not read. Fourth round (25-12-2026): the access routes were tried again. Europe PMC lists one full-text link (the publisher, subscription required) and no PDF; OpenAlex lists two locations (the publisher's DOI and PubMed, both closed) and no repository copy; no preprint, accepted manuscript or supplementary file was found. A copy can only be obtained through an institutional library, an interlibrary loan or a request to the corresponding author; no automated request was made.",
+  "textAccessNote": "Abstract only (the complete abstract was read). 25-12-2026, third round: closed access; Europe PMC (not in PMC, no open PDF), OpenAlex (oa_status closed, no repository copy) and Semantic Scholar (closed) give no legal full text; three later papers cite it (a 2026 hybrid open-access trial of the bench press range of motion, whose publisher host answered the automated request with a security check that was not bypassed; a 2026 SportRxiv preprint; a 2026 EMG paper) and none was needed to read it. Tables, region figures, effect sizes and group means were not read. Fourth round (25-12-2026): the access routes were tried again. Europe PMC lists one full-text link (the publisher, subscription required) and no PDF; OpenAlex lists two locations (the publisher's DOI and PubMed, both closed) and no repository copy; no preprint, accepted manuscript or supplementary file was found. A copy can only be obtained through an institutional library, an interlibrary loan or a request to the corresponding author; no automated request was made. Fifth round (25-12-2026): Semantic Scholar reports no open-access copy (status closed); Crossref lists only the publisher's text-and-data-mining licence; OpenAlex still lists two locations (publisher, PubMed) and no repository copy. No request to the authors was made by this project. A copy can only be obtained through an institutional library, an interlibrary loan or the corresponding author.",
   "publicationState": "Publicado",
   "observedResult": "10 semanas de press de banca, 3 sesiones por semana, 3-4 series de 12 repeticiones (36 s bajo tensión por serie) al 50-55 % del 1RM con 3 min de descanso; área de sección por resonancia magnética. El grupo entrenado aumentó más que el control el área del pectoral mayor, del pectoral menor, del deltoides anterior y del tríceps (P≤0,019). Dentro del grupo entrenado todos los músculos aumentaron más que el deltoides medio (P≤0,016) y el pectoral mayor más que el pectoral menor y el tríceps (P≤0,030). El resumen no da cifras por región ni tamaños del efecto.",
   "limitations": "Directo solo para el press de banca (el resumen no dice si con barra o guiado); n=13 entrenados frente a 11 controles; 50-55 % del 1RM con 36 s de tensión por serie; sin texto completo. Las comparaciones entre músculos son dentro del grupo entrenado: ordenan la respuesta de los músculos a un mismo ejercicio, no comparan ejercicios; que el deltoides medio no aumente más que el control no equivale a que no creciera.",
@@ -345,12 +345,12 @@
   "dimensions": [
    "Emg"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Resumen Open-access full text consulted (PMC7503819, 25-12-2026): abstract, results and limitations; tables not extracted. EMG amplitude only: not evidence of growth.",
   "publicationState": "Publicado",
   "observedResult": "El deltoides medio mostró más RMS en elevación lateral neutra que en rotación externa, codo flexionado y elevación frontal; la rotación interna aumentó el deltoides posterior, trapecio superior y tríceps; elevación frontal activó sobre todo deltoides anterior y pectoral",
   "limitations": "n=10 culturistas varones; EMG de superficie con normalización propia; no mide hipertrofia",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -2402,8 +2402,8 @@
   "dimensions": [
    "Biomechanics"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Abstract read in Europe PMC (25-12-2026); no full text consulted.",
+  "textAccess": "PartialText",
+  "textAccessNote": "Abstract read in Europe PMC (25-12-2026); no full text consulted. Open-access full text consulted (publisher diamond open access, 25-12-2026): abstract, introduction, methods summary and limitations. Muscle forces come from a musculoskeletal simulation (OpenSim static optimisation, ten healthy men) without EMG validation, as the authors say; not evidence of growth.",
   "publicationState": "Publicado",
   "observedResult": "Con tres ejercicios (elevación lateral inclinada con mancuernas, face pull de pie y remo inclinado con mancuernas) las fuerzas musculares estimadas del deltoides posterior fueron mayores en la elevación lateral inclinada y en el face pull que en el remo (hasta unos 48 N de diferencia).",
   "limitations": "Fuerzas estimadas por modelo, no medidas; 10 varones; solo el deltoides posterior; no mide el trapecio ni el crecimiento.",
@@ -2429,6 +2429,160 @@
   "publicationState": "Published",
   "observedResult": "Con 4 series de 10 repeticiones al 75 % del 1RM, 5 sesiones por semana durante 4 semanas, el sóleo ganó entre un 12 y un 15 % con ambos regímenes (alta carga y baja carga con restricción de flujo); el gastrocnemio lateral ganó cerca del 12 % solo con alta carga (frente a un 4 % con baja carga y restricción); el gastrocnemio medial no mostró cambios significativos con ninguno.",
   "limitations": "Resumen solo; 4 semanas de alta frecuencia; ecografía; no distingue rodilla extendida o flexionada en el resumen; no sustituye a un ensayo de ejercicios del catálogo.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0021",
+  "authors": "Kobayashi Y; Maeo S; Eihara Y; Ono M; Sato M; Sugiyama T; Kanehisa H; Isaka T",
+  "year": 2026,
+  "title": "Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training",
+  "journal": "Journal of sports sciences",
+  "doi": "10.1080/02640414.2026.2741751",
+  "pmid": "42829982",
+  "studyType": "Ensayo intraindividuo aleatorizado (un brazo con curl inclinado, otro con curl predicador con mancuerna), resonancia magnética, 12 semanas",
+  "population": "21 adultos sin entrenamiento previo",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Abstract read in Europe PMC (25-12-2026); OpenAlex lists a hybrid open-access location at the publisher (Taylor & Francis), which answers automated requests with a bot check; the full text was not retrieved and the check was not bypassed.",
+  "publicationState": "Publicado",
+  "observedResult": "Volumen del bíceps braquial: +22,1 % con curl inclinado frente a +18,9 % con curl predicador (g de Hedges 0,33); braquial: +17,1 % frente a +21,1 %; braquiorradial: +13,5 % frente a +17,6 %; flexores del codo en conjunto +17,6 % frente a +19,2 % (sin diferencia). 5 series de 10 repeticiones al 70 % de 1RM, dos veces por semana.",
+  "limitations": "Solo resumen; sin grupo control; no entrenados; un solo ensayo; mancuernas (no barra EZ ni máquina); los autores concluyen que la configuración del ejercicio influye poco en el crecimiento total de los flexores del codo.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0022",
+  "authors": "Larsen S; Sandvik Kristiansen B; Østerås Sandberg N; Bao Fredriksen A; van den Tillaar R; Wolf M; Swinton PA; Nygaard Falch H",
+  "year": 2026,
+  "title": "The effects of shoulder extension angle on elbow flexor hypertrophy in the cable curl exercise",
+  "journal": "Frontiers in physiology",
+  "doi": "10.3389/fphys.2026.1750722",
+  "pmid": "41988507",
+  "studyType": "Ensayo aleatorizado intraindividuo (un brazo con el hombro en extensión máxima, el otro neutro), ecografía, 10 semanas",
+  "population": "24 varones sin entrenamiento de fuerza (de 30 reclutados), de 18 a 50 años",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC13076143, 25-12-2026): abstract, participants, results, discussion and limitations; tables and figures not extracted.",
+  "publicationState": "Publicado",
+  "observedResult": "Curl unilateral en polea, de 6 a 8 series semanales hasta el fallo: el grosor de los flexores del codo aumentó de 7 % a 9 % en ambas condiciones (pico distal 7,2 % y proximal 7,9 %; neutro 6,3 % y 9,2 %), sin diferencia entre posiciones del hombro (evidencia bayesiana anecdótica a moderada a favor de la hipótesis nula).",
+  "limitations": "Mide los flexores del codo en conjunto (no el bíceps por separado); no entrenados; sin grupo control sin ejercicio (ambos brazos entrenan); 10 semanas; el diseño compara posiciones del hombro, no el curl en polea con otros ejercicios.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0023",
+  "authors": "Nunes JP; Jacinto JL; Ribeiro AS; Mayhew JL; Nakamura M; Capel DMG; Santos LR; Santos L; Cyrino ES; Aguiar AF",
+  "year": 2020,
+  "title": "Placing Greater Torque at Shorter or Longer Muscle Lengths? Effects of Cable vs. Barbell Preacher Curl Training on Muscular Strength and Hypertrophy in Young Adults",
+  "journal": "International journal of environmental research and public health",
+  "doi": "10.3390/ijerph17165859",
+  "pmid": "32823490",
+  "studyType": "Ensayo aleatorizado de dos grupos paralelos (curl predicador en polea frente a con barra), ecografía, 10 semanas",
+  "population": "35 adultos jóvenes sin entrenamiento de fuerza (de 18 a 35 años; 25 varones y 10 mujeres)",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC7460162, 25-12-2026): abstract, participants, results, discussion; tables not extracted.",
+  "publicationState": "Publicado",
+  "observedResult": "Grosor del bíceps braquial: +7 % con polea y +8 % con barra (sin diferencia entre grupos); par máximo de flexión del codo +17 % a +39 % según el ángulo; la fuerza a codo extendido mejoró algo más con barra.",
+  "limitations": "No entrenados; 10 semanas; ambos grupos entrenan (no hay grupo sin ejercicio); mide el grosor del bíceps, no el volumen; compara dos implementos del mismo ejercicio, no el curl con otros ejercicios.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0024",
+  "authors": "Havers T; Wagner N; Held S; Geisler S; Wiewelhove T",
+  "year": 2025,
+  "title": "Partial Range, Full Gains? The Effect of 8 Weeks of Partial Range of Motion Training at Long Muscle Lengths on Elbow Flexor Hypertrophy and Strength in Trained Individuals",
+  "journal": "European journal of sport science",
+  "doi": "10.1002/ejsc.70087",
+  "pmid": "41247250",
+  "studyType": "Ensayo aleatorizado intraindividuo (curl predicador unilateral con recorrido parcial inicial o completo), ecografía, 8 semanas",
+  "population": "13 personas entrenadas (11 varones y 2 mujeres)",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC12621570, 25-12-2026): abstract, design, results, discussion and limitations; supplementary material not consulted.",
+  "publicationState": "Publicado",
+  "observedResult": "Curl predicador unilateral: el grosor de los flexores del codo aumentó con ambas condiciones (efecto del tiempo con probabilidad posterior de 98,4 % a 50 % de la longitud del húmero y de 95,3 % a 70 %); a 50 %: +2,87 % con recorrido completo y +5,06 % con recorrido parcial inicial; sin diferencia clara entre condiciones.",
+  "limitations": "Muestra pequeña de 13; 8 semanas; ambos brazos entrenan; el implemento del curl predicador no se indica en el resumen; compara recorridos, no ejercicios; entrenados: el aumento es modesto.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0025",
+  "authors": "Kassiano W; Costa B; Kunevaliki G; Soares D; Zacarias G; Manske I; Takaki Y; Ruggiero MF; Stavinski N; Francsuel J; Tricoli I; Carneiro MAS; Cyrino ES",
+  "year": 2023,
+  "title": "Greater Gastrocnemius Muscle Hypertrophy After Partial Range of Motion Training Performed at Long Muscle Lengths",
+  "journal": "Journal of strength and conditioning research",
+  "doi": "10.1519/jsc.0000000000004460",
+  "pmid": "37015016",
+  "studyType": "Ensayo aleatorizado de tres grupos (elevación de talones en prensa horizontal con recorrido completo, parcial inicial o parcial final), ecografía, 8 semanas",
+  "population": "42 mujeres jóvenes",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Abstract read in Europe PMC (25-12-2026); the publisher full text is not open access.",
+  "publicationState": "Publicado",
+  "observedResult": "Grosor del gastrocnemio: con recorrido completo +6,7 % el medial y +7,3 % el lateral; con recorrido parcial inicial (alargado) +15,2 % y +14,9 %; con parcial final +3,4 % y +6,2 %. Elevación de talones en prensa horizontal con carga de pasador, 3 series de 15 a 20 RM, tres días por semana.",
+  "limitations": "Solo resumen; solo mujeres jóvenes; mide los gastrocnemios (no el sóleo); ecografía; sin grupo control sin ejercicio; compara recorridos, no ejercicios.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0026",
+  "authors": "Nunes JP; Costa BDV; Kassiano W; Kunevaliki G; Castro-E-Souza P; Rodacki ALF; Fortes LS; Cyrino ES",
+  "year": 2020,
+  "title": "Different Foot Positioning During Calf Training to Induce Portion-Specific Gastrocnemius Muscle Hypertrophy",
+  "journal": "Journal of strength and conditioning research",
+  "doi": "10.1519/jsc.0000000000003674",
+  "pmid": "32735428",
+  "studyType": "Ensayo aleatorizado intraindividuo (tres posiciones del pie por pierna), ecografía, 9 semanas",
+  "population": "22 varones jóvenes",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Abstract read in Europe PMC (25-12-2026); the publisher full text is not open access.",
+  "publicationState": "Publicado",
+  "observedResult": "Elevación de talones unilateral en prensa horizontal sentada, 3 a 4 series de 20 a 25 repeticiones, tres días por semana: el grosor del gastrocnemio aumentó con las tres posiciones del pie (con el pie hacia delante +5,8 % el medial y +6,4 % el lateral; con la punta hacia fuera +8,4 % y +5,5 %; hacia dentro +3,8 % y +9,1 %).",
+  "limitations": "Solo resumen; varones jóvenes; mide los gastrocnemios (no el sóleo); ecografía; sin grupo control sin ejercicio; compara posiciones del pie, no ejercicios.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0027",
+  "authors": "Leitão BFM; Albarello JCS; Halmenschlager GH; de Salles BF; Matta TT",
+  "year": 2024,
+  "title": "Exercise selection plays an important role in inducing non-uniform acute responses on elbow flexors muscle thickness",
+  "journal": "Journal of bodywork and movement therapies",
+  "doi": "10.1016/j.jbmt.2024.07.028",
+  "pmid": "39593419",
+  "studyType": "Estudio transversal agudo con medidas repetidas (curl con mancuerna frente a remo con mancuerna unilaterales), ecografía antes y después",
+  "population": "16 varones jóvenes bien entrenados",
+  "dimensions": [
+   "Context"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Abstract read in Europe PMC (25-12-2026); the publisher full text is closed.",
+  "publicationState": "Publicado",
+  "observedResult": "Cuatro series al fallo con la carga de 10 RM: el grosor agudo del bíceps braquial aumentó 18,67 % tras el curl con mancuerna y 12,23 % tras el remo con mancuerna; el del braquial 12,27 % tras el curl y valores similares tras el remo.",
+  "limitations": "Hinchazón aguda (un indicador del estímulo, no crecimiento); un solo día; sin seguimiento; no demuestra hipertrofia.",
   "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
