@@ -33,19 +33,14 @@ public sealed class ThirdRoundTests
         // The exercises whose only counted group is UpperBack are the two shrugs and the Y-raise: the usage that puts the upper trapezius inside the group.
         var only = counted.Where(e => e.Contributions.Where(p => p.Key != "UpperBack").All(p => p.Value == 0m)).Select(e => e.Id).OrderBy(x => x, StringComparer.Ordinal).ToArray();
         Assert.Equal(["dumbbell-shrug", "incline-bench-y-raise", "shrug"], only);
-        // A proposal of the researcher, never a decision of the owner.
-        Assert.Contains("proposal of the researcher", doc);
-        Assert.Contains("pending the owner's approval", doc);
+        // Approved by the owner on 2026-12-25 (fourth round); the document still states the facts of the seed it was written against.
         Assert.Contains("Nothing in the catalog, the engine or the registry coefficients was changed", doc);
-        // The registry says the same of the reading.
-        var reg = EvidenceRegistryData.Load();
-        Assert.Contains("pending approval", reg.Inferences.Single(i => i.Id == "INF-seated-cable-row-UpperBack").Limitations);
     }
 
     [Fact]
     public void TheDecisionsOfTheThirdRoundAreInTheRegistryAndNoLegacyValueMoves()
     {
-        var reg = EvidenceRegistryData.Load();
+        var reg = EvidenceRegistryData.LoadVersion(6);   // the third round is read in the registry it produced; the fourth round is tested on its own
         // Lanza 2024: complete abstract only; Direct links only for the bench press itself (the 19 variants were regraded to Indirect).
         var lanza = reg.Sources.Single(s => s.Id == "REF-0009");
         Assert.Equal("AbstractOnly", lanza.TextAccess);

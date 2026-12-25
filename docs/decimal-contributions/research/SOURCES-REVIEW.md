@@ -1,4 +1,4 @@
-# Sources review (research of 2026-12-25, first, second and third rounds)
+# Sources review (research of 2026-12-25, first to fourth rounds)
 
 What was retrieved, what was read and what each source can and cannot say about an exercise-to-muscle relation. Open copies were looked up through Europe PMC and OpenAlex; a copy is counted as read only when the text was obtained and consulted. Where a publisher or repository answered an automated request with a security check or an access refusal, the check was not bypassed and the source stays as it was.
 
@@ -160,3 +160,10 @@ Also read as abstracts and not linked (they inform the definition only): Mendez-
 ### Searches of the third round (Europe PMC, OpenAlex, Semantic Scholar, OSF; 25-12-2026)
 
 Trapezius, rhomboid, "lower trapezius", "middle trapezius", "scapular retraction", shrug, row, face pull, Y-raise, "prone" and "incline" with hypertrophy, muscle thickness, cross-sectional area, volume, ultrasound and MRI; EMG of the trapezius, rhomboids and rear deltoid in rows, one-arm rows, barbell rows, face pulls and Y exercises; anatomy of the trapezius and rhomboids. **No longitudinal trial of any exercise that measures the middle or lower trapezius or the rhomboids was found**; the results above are what exists in those databases. Not searched: Google Scholar, publishers' own search engines, grey literature, and the full texts of the reviews listed in the first round.
+
+## Fourth round (registry version 7)
+
+* **Lanza 2024 (REF-0009):** the access routes were tried again (Europe PMC: the only full-text link is the publisher, subscription required; OpenAlex: two locations, both closed, no repository copy). State unchanged, abstract only; the registry note records the retry. Not done: an institutional or interlibrary request and a request to the author.
+* **Added: RX-0020**, Cidrais M, Teodósio C, Correia JM, Vila-Chã C, Pezarat-Correia P, Bruno PM, Mendonca GV. Adaptation of Muscles With Different Physiological Properties to Resistance Training With and Without Bloodflow Restriction. Sports Health 2026, doi 10.1177/19417381261459244, PMID 42396840. Abstract read (28 adults, 4 weeks of unilateral plantar flexion, ultrasound: soleus about +12 to +15 % with both regimens; lateral gastrocnemius about +12 % only with high load; medial gastrocnemius no significant change). The abstract does not say whether the knee was flexed or extended, so **no relation is linked**.
+* **Found, abstract not read or not used:** Chiddarwar 2026 (systematic review of exercises that selectively activate lower-limb muscles, Sports Health, PMID 42803111; only the beginning of the abstract was seen) and a 2026 review of muscle length, range of motion and exercise selection (PMID 41777276; title only). Neither is in the registry.
+* **Search of the fourth round:** Europe PMC, with terms for gastrocnemius, soleus, knee angle, seated and standing calf raise, regional hypertrophy. No new longitudinal trial of calf-raise variants was found; this says nothing about other databases. The upper-back search of the third round was not repeated.

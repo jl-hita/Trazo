@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gradingVersion": 1,
-  "registryVersion": 6,
-  "sourcesHash": "358de18c7a3a63ffea80553ee4a21731a9520a526c139cfd9c025e334e8e6025",
+  "registryVersion": 7,
+  "sourcesHash": "d3553081294decfd585d6bbdc85e6434dfe54b4ed217bb9f69ed4aa8e066073a",
   "rule": "Quality tier comes from design and measurement; the document read sets only the confidence of the grade; neither is the foundation of an inference.",
   "grades": [
     {
@@ -1636,6 +1636,21 @@
       "PopulationClass": "TrainingStatusNotStated/Men",
       "QualityTier": "Low",
       "Applicability": "MechanicsQuestionsOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0020",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
       "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [

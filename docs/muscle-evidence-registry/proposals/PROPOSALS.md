@@ -55,7 +55,7 @@ The legacy value lies inside the plausible range, so the evidence does not disti
 
 ### Relations not evaluated
 
-* Class Unknown (no value can be proposed): 257.
+* Class Unknown (no value can be proposed): 258.
 * Outside the model: 7. New relations proposed 2026-12-20 and not eligible: 15.
 * Contradictions between class and legacy (eligible foundation): 0.
 * Relations of the catalog with no inference (not covered): 11.
@@ -86,4 +86,4 @@ The planning code treats a contribution of exactly 1.0 as the primary muscle of 
 
 ### Versions and reproduction
 
-Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`6516025e10a3d536f1692571347f59cfe85ce84dad237406940f51dc45ea22b9`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.
+Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`04890ed8e1e702c3945635fd5c0404b474f4a82496dbf742e4eb278b46ceba65`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.

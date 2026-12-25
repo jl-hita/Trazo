@@ -1,6 +1,6 @@
 # What `UpperBack` means in TRAZO: audit, options and a proposed definition
 
-Status: **proposal of the researcher (2026-12-25, third round), pending the owner's approval.** Nothing in the catalog, the engine or the registry coefficients was changed by this document. Registry version 6 records the reading as a note, not as a rule.
+Status: **option A approved by the owner on 2026-12-25 (fourth round).** The recommendation of the third round is now the definition. Nothing in the catalog, the engine or the registry coefficients was changed by this document or by the approval: no group, identifier, coefficient or relation moved and the 26 exercises were not migrated.
 
 ## 1. What the catalog says today
 
@@ -44,28 +44,37 @@ Measurability: surface EMG separates the three parts of the trapezius (Padovan 2
 | Migration | None | Reassign 2 shrugs (and decide a new group for them) | 26 exercises, stored prescriptions keep the old key, a new priority entry, 28 languages, selection and quality code | None now |
 | Risk | Imprecision remains | Orphan exercises | Large; the generator would read a new group with no data | Small; mirrors an existing pattern |
 
-## 4. Recommendation
+## 4. Definition (approved)
 
-**A, with D as the next documentary step:** keep `UpperBack` as it is and state its composition, because the catalog's own usage (shrugs, rows, Y-raise, face pull, pull-apart) already is that composition, the evidence cannot support more than one group, and a split would cost a migration that buys no measurable difference.
+**Option A: keep `UpperBack` as it is and state its composition.**
 
-Proposed wording for the catalog documentation:
+> **Upper back (`UpperBack`, "Espalda alta")** is a **muscle group of the catalog, not a homogeneous anatomical muscle**. It aggregates the **upper, middle and lower trapezius** and the **major and minor rhomboids**. It does **not** include the latissimus dorsi (`Lats`), the posterior deltoid (`Deltoids`), the serratus anterior (`Serratus`) or the erector spinae (`ErectorSpinae`). The levator scapulae, which the registry cannot tell apart, is not listed as a member.
 
-> **Upper back (`UpperBack`, "Espalda alta")** stands for the **trapezius** (upper, middle and lower parts) **and the rhomboids** (major and minor), with the levator scapulae as a minor associated structure. It does **not** include the latissimus dorsi (`Lats`), the posterior deltoid (`Deltoids`), the serratus anterior (`Serratus`) or the erector spinae (`ErectorSpinae`). A set counts for the group when the exercise loads the scapula against resistance through retraction, depression, elevation or upward rotation. The group does not say which part is loaded; that is a question for a later functions layer.
+Consequences of the definition:
 
-What this does **not** decide: whether a row should count 1.0 or less for the group, whether a shrug, a row and a Y-raise should weigh the same, or whether the posterior deltoid and the upper back should both count a full set for a face pull. Those are coefficient questions that need evidence and stay with the legacy values.
+* A coefficient of an exercise for `UpperBack` is a **contribution to the aggregate group**. It does not say that every structure of the group receives the same stimulus, and it does not allow inferring equivalent hypertrophy in all its parts.
+* Independent contributions for each structure are **not** created: that needs evidence and a later decision.
+* An exercise may load one structure strongly and another barely (a shrug loads the upper trapezius; a Y-raise loads mostly the lower trapezius) and still carry the same coefficient for the group: the coefficient is a counting convention of the group, not a measurement of each structure.
+* The registry reads evidence **by structure** and asks whether the contribution to the aggregate is justified (see [UPPERBACK-EVIDENCE.md](UPPERBACK-EVIDENCE.md)).
 
-Consequences of approving A: none in code, seed or tests; a paragraph in `exercise-muscle-contributions.md`. Consequences of rejecting it for B: two exercises (the shrugs) would have no group and the group "Traps" would have to be created, which is option C in disguise. Consequences of C: see the table; and registry relations (53) would need to be assigned to the new groups before any evidence could say anything.
+Check against the catalog (done by a test against the seed): the 21 exercises that count 1.0, the 5 that count 0.5 and the 27 that list the group at 0 are the ones in section 1; the shrugs and the Y-raise have the group as their only counted group, which is coherent with the upper trapezius, the lower trapezius and the rhomboids belonging to it; the rows count the group together with `Lats`, which is a convention of counting both; the face pull counts the group together with `Deltoids` (posterior deltoid, outside the group).
+
+What this does **not** decide: whether a row should count 1.0 or less for the group, or whether a shrug, a row and a Y-raise should weigh the same. Those are coefficient questions that need evidence and stay with the legacy values.
+
+Alternatives considered and rejected: B (excluding the upper trapezius) leaves the shrugs without a group; C (splitting into groups) needs a migration of 26 exercises, stored prescriptions, a new priority entry and translations, and no trial separates the parts; D (a functions layer) remains possible later for documentation, with no coefficient.
 
 ## 5. The five sensitive relations read under this definition
 
-| Exercise (plans moved by 0.1) | Structures that receive a relevant share | Evidence (by dimension) | Class and foundation (registry v6) | Conclusion |
-|---|---|---|---|---|
-| Seated cable row (62) | Middle and lower trapezius, rhomboids; upper trapezius isometrically; the latissimus (own group) | EMG of the exercise (Padovan 2026, two reports); whole-programme trapezius growth (Rønnestad 2007, upper trapezius only, not attributable); anatomy | Principal / Weak (was Unknown / Insufficient) | Loading is shown, growth of these structures is not; value unchanged |
-| Y-raise (52) | Lower trapezius (greatest EMG, Ekstrom 2003), middle trapezius, rhomboids; posterior deltoid and supraspinatus in part | EMG of related movements (Ekstrom 2003, Adachi 2022, Hwang 2025: lower trapezius 46-63 % MVIC); none is the loaded incline bench raise; no growth data | Unknown / Insufficient | Loading plausible; load is light (G14); no basis for a value |
-| Barbell row (46) | Middle trapezius and rhomboids; the latissimus (own group); upper trapezius and erectors isometrically | EMG of a "prone barbell row" (Fischer 2025); anatomy | Unknown / Insufficient | As above; the support of the trunk differs between rows and is not measured |
-| Single-arm dumbbell row (35) | Middle and lower trapezius, rhomboids (Andersen 2012: lower and middle trapezius over upper) | EMG of a one-arm row, women, implement not named | Unknown / Insufficient | As above |
-| Face pull (22) | Middle trapezius, rhomboids, posterior deltoid (own group), external rotators | A musculoskeletal model for the posterior deltoid (Zhu 2025); nothing for the trapezius | Principal / Weak | Anatomy only; the double full count (Deltoids and UpperBack) is a convention |
+The evidence is read by structure in [UPPERBACK-EVIDENCE.md](UPPERBACK-EVIDENCE.md). Summary of the registry (version 7):
+
+| Exercise (plans moved by 0.1) | Class and foundation | Why |
+|---|---|---|
+| Seated cable row (62) | **Unknown / Insufficient**, hint Principal (version 6 had Principal / Weak: withdrawn) | EMG shows the trapezius loaded; no evidence on the rhomboids; the only growth link is a whole-programme result for the upper trapezius, not attributable to the row; EMG alone cannot declare a class |
+| Y-raise (52) | Unknown / Insufficient | EMG of related unloaded movements; none is the loaded exercise |
+| Barbell row (46) | Unknown / Insufficient | EMG of a prone barbell row, one structure |
+| Single-arm dumbbell row (35) | Unknown / Insufficient | EMG of a one-arm row, two structures, women |
+| Face pull (22) | Principal / Weak | Anatomy of the movement only |
 
 ## 6. Approval
 
-Owner's decision: approve A (and say whether to start D), or choose B or C. Until then the registry and the catalog behave as before. The registry v6 notes call the reading "pending approval".
+Approved by the owner on 2026-12-25. Registry version 7 records the approval in the inference notes. The earlier approval-pending wording of version 6 is kept only in the history of each inference.
