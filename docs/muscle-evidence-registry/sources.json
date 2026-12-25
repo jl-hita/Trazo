@@ -12,12 +12,12 @@
   "dimensions": [
    "Context"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Preprint of the same work consulted (SportRxiv, doi 10.51224/srxiv.460): methods, the direct/indirect classification of sets (Table 1A), the comparison of quantification methods and the limits. The published Sports Medicine version was not consulted.",
   "publicationState": "Publicado",
   "observedResult": "Las series indirectas se cuantificaron como 1 (total), 0,5 (fraccional) o 0 (directa); la evidencia relativa fue mayor para el esquema fraccional; relación dosis-respuesta positiva de volumen con hipertrofia y fuerza",
   "limitations": "Compara esquemas de conteo (total/fraccional/directo); no estima un coeficiente por ejercicio. Mide dosis, no estímulo regional",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -123,12 +123,12 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen (metadatos de Crossref con licencia CC BY 4.0)",
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (IJSC 2024): abstract, design and the limitations; tables not extracted. Both groups also performed 45-degree leg press and stiff-leg deadlift: the hip thrust effect is the addition, not the stiff-leg deadlift alone.",
   "publicationState": "Publicado",
   "observedResult": "Ambos grupos aumentaron el grosor (P<0,001); +9,3 % con hip thrust añadido frente a +6,0 % (P=0,016)",
   "limitations": "Estudio directo, un solo músculo, población no entrenada; el diseño añade un ejercicio al grupo (no iguala volumen)",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -367,12 +367,12 @@
   "dimensions": [
    "Emg"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC9354811): abstract, discussion and limitations. Surface EMG only: it says nothing about hypertrophy.",
   "publicationState": "Publicado",
   "observedResult": "El press detrás de la nuca elevó la excitación del deltoides medio y posterior (y en parte anterior) frente al press frontal; el press frontal favorece al pectoral",
   "limitations": "n=8; variantes poco usuales; EMG no hipertrofia",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -523,12 +523,12 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC10043166): abstract and methods summary. Quadriceps volume by MRI in 12 participants, open versus closed kinetic chain, 8 weeks.",
   "publicationState": "Publicado",
   "observedResult": "Aumentos de volumen similares; patrones de hipertrofia distintos (cambio distal del centro de masa solo en cadena abierta)",
   "limitations": "n pequeño; el cuádriceps como conjunto",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -567,12 +567,12 @@
   "dimensions": [
    "Biomechanics"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC11036218): abstract, results on modelled forces and the limits of EMG. Musculoskeletal model of female participants; no hypertrophy outcome.",
   "publicationState": "Publicado",
   "observedResult": "Mayor fuerza del cuádriceps (sobre todo recto femoral) en la sentadilla; glúteos más activos en buenos días y pierna delantera de la dividida; mayores fuerzas de isquios en la pierna delantera de la dividida (semimembranoso)",
   "limitations": "n=8; fuerzas estimadas, no hipertrofia; cargas bajas (25 % del peso corporal)",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -787,12 +787,12 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "3 Solo resumen y metadatos",
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC9180184): abstract, conclusions and limitations. 45 active men, 8 weeks of Copenhagen adduction plus 4 of detraining, ultrasound thickness of the adductor longus only.",
   "publicationState": "Publicado",
   "observedResult": "Grosor +17,8 % y +18,4 %; volvió al valor inicial tras desentrenar",
   "limitations": "Cambios grandes en 8 semanas; músculo medido no detallado en el resumen",
-  "verifiedOn": "2026-12-17",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -809,12 +809,12 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "3 Solo resumen y metadatos",
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC8701296): abstract and limitations. 12 under-17 male soccer players, 8 weeks of Copenhagen adduction against a control group, ultrasound thickness of the adductor longus only.",
   "publicationState": "Publicado",
   "observedResult": "Aumento en ambos grupos, sin efecto adicional del ejercicio",
   "limitations": "n = 12; el control también aumentó",
-  "verifiedOn": "2026-12-17",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -854,12 +854,12 @@
    "LongitudinalHypertrophy",
    "Biomechanics"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Preprint of the same work consulted (medRxiv 2024.12.17.24319207): abstract, methods, results and limitations. The training exercise is the stiff-leg deadlift, not the Romanian deadlift; the peer-reviewed JSCR version was not consulted.",
   "publicationState": "Publicado",
   "observedResult": "Hipertrofia global de isquios similar (nórdico +11,4 ± 6,5 %; SLD +7,0 ± 8,1 %); hipertrofia selectiva del semitendinoso con nórdico (+24,3 %) y del semimembranoso con SLD (+11,2 ± 12,7 %); transferencia de fuerza sin diferencia entre grupos (p = 0,06; IC 0,3–20,4 %); correlaciones no significativas salvo bíceps femoral en SLD (r = 0,60)",
   "limitations": "SLD ≠ rumano (rodilla extendida); no entrenados; DE grande (variabilidad individual); ecografía 3D de mano; solo resumen",
-  "verifiedOn": "2026-12-17",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -2056,6 +2056,116 @@
   "observedResult": "EMG excentrica de recto femoral, vasto lateral y vasto medial (10 repeticiones): curl nordico inverso similar a sentadillas con peso corporal en recto femoral y vasto medial, menor vasto lateral que la sentadilla a una pierna; menor rango de flexion de rodilla.",
   "limitations": "Solo resumen leido; EMG no demuestra hipertrofia; una sola sesion de medicion.",
   "verifiedOn": "2026-12-24",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0004",
+  "authors": "Maeo S; Wu Y; Huang M; Sakurai H; Kusagawa Y; Sugiyama T; Kanehisa H; Isaka T",
+  "year": 2023,
+  "title": "Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",
+  "journal": "European journal of sport science",
+  "doi": "10.1080/17461391.2022.2100279",
+  "pmid": "35819335",
+  "studyType": "Ensayo intraindividuo (un brazo con la extensión de codo sobre la cabeza y el otro en posición neutra), máquina de poleas, resonancia magnética, 12 semanas",
+  "population": "21 adultos (sexo y nivel de entrenamiento no indicados en el resumen)",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Resumen consultado (Europe PMC); texto completo no abierto",
+  "publicationState": "Publicado",
+  "observedResult": "Volumen del tríceps: cabeza larga +28,5 % sobre la cabeza frente a +19,6 % en neutro; cabezas lateral y medial +14,6 % frente a +10,5 %; tríceps completo +19,9 % frente a +13,9 % (todas p<0,01). Ambos brazos mejoraron la carga y el 1RM de forma similar, con cargas absolutas menores sobre la cabeza.",
+  "limitations": "Un ensayo; solo extensión de codo en polea (no un press ni un pushdown con barra); métodos completos sin leer; la población no consta en el resumen.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0005",
+  "authors": "Gentil P; Soares SR; Pereira MC; da Cunha RR; Martorelli SS; Martorelli AS; Bottaro M",
+  "year": 2013,
+  "title": "Effect of adding single-joint exercises to a multi-joint exercise resistance-training program on strength and hypertrophy in untrained subjects",
+  "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+  "doi": "10.1139/apnm-2012-0176",
+  "pmid": "23537028",
+  "studyType": "Ensayo aleatorizado de dos grupos (multiarticular frente a multiarticular más monoarticular), ecografía, 10 semanas",
+  "population": "29 varones jóvenes sin entrenamiento previo de fuerza",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Resumen consultado (Europe PMC)",
+  "publicationState": "Publicado",
+  "observedResult": "Grosor muscular de los flexores del codo: +6,5 % con jalón al pecho y press de banca; +7,04 % al añadir flexión y extensión de codo; sin diferencia entre grupos. El par máximo mejoró 10,40 % frente a 12,85 %, sin diferencia.",
+  "limitations": "Principiantes; un ensayo; el grupo con ejercicios añadidos hizo más series, de modo que la igualdad no mide por sí sola cuánto aporta el jalón; solo se midieron los flexores del codo; métodos completos sin leer.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0006",
+  "authors": "Dell'Avanzi FG; Enes A; Alves-Marques F; Costa-Rodrigues J; Bello G; Seima G; Nass G; Moreira NF; Santana C; Mohan AE; Piñero A; Schoenfeld BJ; Souza-Junior TP",
+  "year": 2026,
+  "title": "Dumbbell Bench Press and Dumbbell Fly Elicit Similar Pectoralis Major Muscle Hypertrophy in Recreationally Trained Men",
+  "journal": "Journal of strength and conditioning research",
+  "doi": "10.1519/jsc.0000000000005739",
+  "pmid": "43044059",
+  "studyType": "Ensayo aleatorizado de dos grupos (press de banca con mancuernas frente a aperturas con mancuernas), ecografía en tres puntos del pectoral mayor, 10 semanas",
+  "population": "26 varones jóvenes con experiencia moderada en entrenamiento de fuerza (3,3 años de media)",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Resumen consultado (Europe PMC)",
+  "publicationState": "Publicado",
+  "observedResult": "Grosor del pectoral mayor en los puntos medial, intermedio y lateral y suma de los tres: efecto del tiempo en todos, sin interacción tiempo por grupo (p entre 0,50 y 0,99). Ambos ejercicios produjeron una hipertrofia similar.",
+  "limitations": "Un ensayo; ecografía de grosor, no volumen; hombres; mancuernas, no polea ni máquina; el número de series se individualizó; métodos completos sin leer.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0007",
+  "authors": "Wang Y; Zhao X; Zhang L; Gao X; Zheng Z; Wang S",
+  "year": 2026,
+  "title": "Unilateral low-load blood flow restriction vs. high-load training in the Bulgarian split squat: a randomized within-subject design on strength, hypertrophy, and asymmetry",
+  "journal": "Frontiers in physiology",
+  "doi": "10.3389/fphys.2026.1786733",
+  "pmid": "41983008",
+  "studyType": "Ensayo aleatorizado intraindividuo (una pierna con baja carga y restricción del flujo sanguíneo, la otra con carga alta) en sentadilla búlgara unilateral, ecografía del vasto lateral, 6 semanas",
+  "population": "24 varones con experiencia en entrenamiento de fuerza (21,0 años de media)",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Texto completo abierto consultado (PMC13070802): métodos y limitaciones; el resumen se contrastó con el texto",
+  "publicationState": "Publicado",
+  "observedResult": "Grosor del vasto lateral: +8,1 % con baja carga y restricción del flujo y +9,3 % con carga alta, ambos significativos; el 1RM de la sentadilla búlgara subió 10,7 % y 13,0 %.",
+  "limitations": "Seis semanas; solo el vasto lateral a mitad del fémur (ni el recto femoral, ni los glúteos, ni los isquiosurales); la comparación es entre cargas, no entre ejercicios; el estímulo de una pierna no separa el de la sentadilla búlgara de un efecto cruzado.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0008",
+  "authors": "Pedrosa GF; Pereira MR; Kassiano W",
+  "year": 2026,
+  "title": "The interplay between muscle length, range of motion, and exercise selection: a review",
+  "journal": "Sports medicine international open",
+  "doi": "10.1055/a-2733-7605",
+  "pmid": "41777276",
+  "studyType": "Revisión narrativa de la longitud muscular, el rango de movimiento y la selección de ejercicios",
+  "population": "Estudios de entrenamiento de fuerza en adultos (no se reproduce un recuento)",
+  "dimensions": [
+   "Context"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Texto completo abierto consultado (PMC12951042): tablas de estudios, discusión y la lista de músculos aún sin estudiar",
+  "publicationState": "Publicado",
+  "observedResult": "Resume los ensayos de longitud muscular y rango de movimiento por músculo (tríceps, bíceps, gemelos, deltoides lateral, isquiosurales, cuádriceps). Señala que el pectoral, el dorsal ancho y el trapecio no se han investigado todavía en esta literatura.",
+  "limitations": "Revisión narrativa no sistemática; no incluye una síntesis cuantitativa; no sustituye a los estudios originales.",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  }

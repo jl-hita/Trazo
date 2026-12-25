@@ -1,0 +1,76 @@
+DECIMAL COEFFICIENT PROPOSAL, EDITION 2 (registry version 4) against EDITION 1 (registry version 3): real generator, experimental values, nothing approved, published, sealed or activated
+scenarios=134 relations=479 variants=4
+
+STATUS AND CONFIDENCE (relations)
+                           edition 1 edition 2
+InheritedKeptSupported           121       121
+InheritedProvisional             217       217
+NotEvaluable                       7         7
+PendingEvidence                  133       132
+ProposedNew                        1         2
+confidence High                   9         9
+confidence Medium               115       115
+confidence Low                  104       105
+confidence Very low             251       250
+foundation sufficient            124       124
+proposed value moves               1         2
+D-variant value moves              7         8
+
+RELATIONS WHOSE RECORD CHANGED BETWEEN THE EDITIONS (status / foundation / class / decision / proposed value / evidence type)
+bulgarian-split-squat/Quadriceps: InheritedProvisional/Insufficient/Unknown/1.0 -> InheritedProvisional/Weak/Principal/1.0; D 1.0 -> 1.0; evidence: No evidence located (absence is not zero) -> Direct hypertrophy evidence
+cable-fly/Chest: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Linked sources not graded for this relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+cable-overhead-tricep-extension/Triceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Direct hypertrophy evidence
+chin-ups/Biceps: PendingEvidence/Weak/Principal/0.5 -> PendingEvidence/Weak/Principal/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+db-fly/Chest: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Linked sources not graded for this relation -> Direct hypertrophy evidence with supporting EMG or biomechanics
+hip-adduction/Adductors: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Direct hypertrophy evidence with supporting EMG or biomechanics -> Indirect evidence (biomechanics, muscle length or resistance profile)
+lat-pulldown/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5 -> PendingEvidence/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Direct hypertrophy evidence
+machine-chest-fly/Chest: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Linked sources not graded for this relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+overhead-tricep-extension/Triceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+pec-deck/Chest: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Linked sources not graded for this relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+pull-up/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5 -> PendingEvidence/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+seated-dumbbell-calf-raise/Calves: PendingEvidence/Reasonable/Principal/1.0 -> ProposedNew/Reasonable/Principal/0.7; D 1.0 -> 0.7; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+side-lying-hip-adduction/Adductors: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Direct hypertrophy evidence with supporting EMG or biomechanics -> Indirect evidence (biomechanics, muscle length or resistance profile)
+tricep-pushdown/Triceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 0.9 -> 0.9; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+v-bar-lat-pulldown/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5 -> PendingEvidence/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+relations changed: 15
+
+variant                changed  dPlan  dSel  eff/wk  cover  hinge hamPri access superset  dStats  unexpl  dVx
+A legacy                     0      0     0  105.52  10.52   8.00  10.57  40.78     0.00    0.00       0    0
+P1 prior proposal            7     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0
+P2 updated proposal          8     61     8  105.24  10.52   8.00  10.69  40.90     0.00   -1.14       0    0
+P3 conservative              2     37     4  105.46  10.52   8.00  10.57  40.78     0.00   -0.57       0    0
+columns: changed = relations whose value differs from A; dPlan/dSel = plans (of 134) that differ from A in sets or only in the selection of exercises; eff/wk, cover, hinge, hamPri, access, superset = means per plan;
+dStats = change in effective sets per week when the plans of A are read with the variant (the same workouts, another set); unexpl = plans that differ from A although neither contains an exercise the variant touched;
+dVx = plans whose result differs when the relations no catalog list names are dropped: the variants change values of relations the lists already name, so the V-X effect is expected to be 0.
+
+PLANS THAT DIFFER BETWEEN THE VARIANTS (of 134)
+   P1 prior proposal vs P2 updated proposal: 37
+   P1 prior proposal vs P3 conservative: 61
+   P2 updated proposal vs P3 conservative: 52
+
+RELATIONS THE VARIANTS CHANGE (value in A -> variant), with the foundation of the relation
+P1 prior proposal:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P2 updated proposal:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   seated-dumbbell-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P3 conservative:
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   seated-dumbbell-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+
+set hashes: A 1f18485ab8a3b807, P1 46e37219b56c8a1d, P2 084d684004109f4a, P3 3adbdc5af09e9176
+history: a workout is read with the configuration it was made under and a block keeps the coefficients it was planned with, so none of the variants changes a recorded workout; dStats is what a re-read would say.
+Limits: a simulation of the selector and of the counting on synthetic scenarios; more cover or volume is not demonstrated hypertrophy; no coefficient was chosen to make plans look better; the variants are experiments, none is a candidate for activation and none is approved.
+sha256=f2ad2ebc03d6415f99e9f5042f545a44e71ab3e06fe39762c32e22d385db534b

@@ -1,42 +1,42 @@
 {
- "registryVersion": 3,
+ "registryVersion": 4,
  "schemaVersion": 1,
- "createdOn": "2026-12-24",
+ "createdOn": "2026-12-25",
  "basis": "Muscle-model proposal of 2026-12-20 (audit dossier, outside the repository) and the scientific source register of the same dossier (REF-0001 to REF-0091). Version 2 adds only what is listed under supersedes; nothing else was added or re-graded.",
  "coefficientsIncluded": false,
  "supersedes": {
-  "registryVersion": 2,
-  "note": "Versions 1 and 2 (PR 426, PR 427) are kept in the repository history. Changes in version 3: REF-0047 (Maeo 2021) and REF-0005 (Krause Neto 2025) read as partial text; source RX-0002 of version 2 removed because it duplicated REF-0039 (Morin 2025), and RX-0003 (Pereira 2024) keeps its id. Changes in version 2, kept: REF-0007 read in full; source RX-0001 and its evidence link added for seated-calf-raise / Calves (review D-38); source RX-0003 (Pereira 2024) added from the D-31 search, not yet linked to any relation."
+  "registryVersion": 3,
+  "note": "Version 3 and earlier are kept in the repository history. Changes in version 4 (research of 2026-12-25): eight sources read from an open copy (REF-0001 and REF-0039 as preprints, REF-0006, REF-0017, REF-0024, REF-0026, REF-0036, REF-0037), five sources added (RX-0004 to RX-0008), 14 evidence links added (13 from the five new sources and one from RX-0001), class and foundation of one inference changed (bulgarian-split-squat / Quadriceps), the evidence of 14 inferences revised, a search note on seven relations without evidence and a limits note on two Romanian deadlift relations and four links of two adduction relations regraded from Direct to Indirect (the two trials trained the Copenhagen adduction exercise); the earlier state of each inference is kept in its previous field. Versions 1 and 2 (PR 426, PR 427) are kept in the repository history. Changes in version 3: REF-0047 (Maeo 2021) and REF-0005 (Krause Neto 2025) read as partial text; source RX-0002 of version 2 removed because it duplicated REF-0039 (Morin 2025), and RX-0003 (Pereira 2024) keeps its id. Changes in version 2, kept: REF-0007 read in full; source RX-0001 and its evidence link added for seated-calf-raise / Calves (review D-38); source RX-0003 (Pereira 2024) added from the D-31 search, not yet linked to any relation."
  },
  "files": {
-  "sources.json": "b7c70a75566e44d45835d2592e783fa738c331b3dda014b9a740f56983f14537",
-  "evidence.json": "2289bea2f8fa7517c83abde22689f893e67fdb12382091a0c29351da00858a98",
-  "inferences.json": "3f2e8687162841124e8399c4bc4464ef596766f7b9170358adcea4cb9a1b808c"
+  "sources.json": "28c80cf09792d70502910e1bf7ebcef396a5238e61a14f05fb1c2478faf221f5",
+  "evidence.json": "ce1f94d75ff599afe41711635e8b47e7aafa6eda2ed9e8c5bbedb525346421de",
+  "inferences.json": "2feb7e1a123794982d6dfe84a1557f58fb65b06c9681a9a46e82b34d3e14a6f1"
  },
  "counts": {
-  "sources": 93,
-  "evidence": 366,
+  "sources": 98,
+  "evidence": 380,
   "inferences": 479
  },
  "byClass": {
   "Marginal": 50,
   "NotInvolved": 15,
-  "Principal": 96,
+  "Principal": 97,
   "RelevantSynergist": 57,
-  "Unknown": 261
+  "Unknown": 260
  },
  "byFoundation": {
-  "Insufficient": 251,
+  "Insufficient": 250,
   "Reasonable": 115,
   "Solid": 9,
-  "Weak": 104
+  "Weak": 105
  },
  "byEvidenceState": {
-  "AbsentNotLocated": 192,
-  "Direct": 143,
-  "Indirect": 20,
-  "Inferred": 73,
-  "NotEvaluated": 51
+  "AbsentNotLocated": 191,
+  "Direct": 145,
+  "Indirect": 31,
+  "Inferred": 65,
+  "NotEvaluated": 47
  },
  "byCatalogStatus": {
   "InCatalog": 456,
