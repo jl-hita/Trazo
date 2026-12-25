@@ -33,7 +33,7 @@ public sealed class FourthRoundTests
     [Fact]
     public void ARelationWithASufficientFoundationAndNoEvidenceLinkIsLabelledAndCanNeverMoveAValue()
     {
-        var reg = EvidenceRegistryData.Load();
+        var reg = EvidenceRegistryData.LoadVersion(7);        // the state of the fourth round, kept frozen; the fifth round resolved the 28 (see FifthRoundTests)
         var expected = reg.Inferences.Where(i => ProposalRules.EligibleFoundations.Contains(i.Foundation) && !HasLink(reg, i)).Select(i => i.Id).OrderBy(x => x, StringComparer.Ordinal).ToList();
         var labelled = reg.Inferences.Where(i => i.Flags.Contains("foundation-without-link")).Select(i => i.Id).OrderBy(x => x, StringComparer.Ordinal).ToList();
         Assert.Equal(28, expected.Count);
@@ -114,13 +114,13 @@ public sealed class FourthRoundTests
     [Fact]
     public void TheHistoricalRegistriesAndTheLegacySetCannotMove()
     {
-        foreach (var v in new[] { 3, 4, 5, 6 })
+        foreach (var v in new[] { 3, 4, 5, 6, 7 })
         {
             var h = EvidenceRegistryData.LoadVersion(v);
             Assert.Equal(v, h.Manifest.RegistryVersion);
             foreach (var (name, hash) in h.Manifest.Files) Assert.Equal(hash, EvidenceRegistryData.Sha256OfText(h.RawFiles[name]));
         }
-        Assert.Equal(7, EvidenceRegistryData.Load().Manifest.RegistryVersion);
+        Assert.Equal(8, EvidenceRegistryData.Load().Manifest.RegistryVersion);
         // The legacy set hash printed by every evaluation is the same and the conservative variant is the legacy set.
         string Hash(string file, string tag) => System.Text.RegularExpressions.Regex.Match(Doc("decimal-contributions", "proposal", file), $@"{tag} ([0-9a-f]{{16}})").Groups[1].Value;
         Assert.Equal("1f18485ab8a3b807", Hash("EVALUATION-V4.txt", "A"));

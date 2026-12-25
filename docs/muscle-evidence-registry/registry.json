@@ -1,21 +1,21 @@
 {
- "registryVersion": 7,
+ "registryVersion": 8,
  "schemaVersion": 1,
  "createdOn": "2026-12-25",
  "basis": "Muscle-model proposal of 2026-12-20 (audit dossier, outside the repository) and the scientific source register of the same dossier (REF-0001 to REF-0091). Version 2 adds only what is listed under supersedes; nothing else was added or re-graded.",
  "coefficientsIncluded": false,
  "supersedes": {
-  "registryVersion": 6,
-  "note": "Changes in version 7 (research of 2026-12-25, fourth round): the definition of UpperBack, the keeping of the inherited 1.0 of both seated calf raises (and the withdrawal of 0.7) and the non-adoption of 0.4 are recorded as decisions of the owner; the seated cable row returns to Unknown/Insufficient (EMG and a whole-programme result do not support Principal for the aggregate group); 28 inferences with a Reasonable foundation and no evidence link are labelled foundation-without-link (no value effect); REF-0009 attempts repeated, state unchanged (abstract only); the per-muscle results of Kinoshita 2023 are written in the links; one source added (RX-0020). Changes in version 6 (research of 2026-12-25, third round): nine sources added (RX-0011 to RX-0019: EMG and anatomy of the upper back, the Y-raise and the face pull; a whole-programme trial of the trapezius; a model of the posterior deltoid); REF-0009 (Lanza 2024) read as a complete abstract only, full text not obtainable; its links to variants of the bench press regraded from Direct to Indirect; the Direct evidence of the standing calf raise linked; the foundation of the seated machine calf raise and of the seated dumbbell calf raise lowered from Reasonable to Weak because the whole-triceps-surae ratio of the trial (about 0.4 of the standing change) does not support 0.7; the seated cable row of the upper back moved from Unknown/Insufficient to Principal/Weak. The complete version 5 is in history/registry-v5. Changes in version 5 (research of 2026-12-25, second round): REF-0012, REF-0043 and REF-0023 read as partial text from legal open copies; two sources added (RX-0009, RX-0010: surface EMG of the seated row); two links of each Romanian deadlift relation regraded from Direct to Indirect (REF-0012 is the same trial as REF-0039; REF-0043 is a secondary analysis of the 45-degree hip extension trial); links added for the overhead presses (Indirect, REF-0009) and the Smith machine squat (Direct, REF-0023); class and foundation of the triceps relations of two presses revised (Unknown/Insufficient to RelevantSynergist/Weak); the extrapolation to the seated dumbbell calf raise held (flag extrapolation-held); search notes on eleven relations. The earlier state of each inference is kept in its previous field and the complete version 4 is kept in history/registry-v4. Version 3 and earlier are kept in the repository history. Changes in version 4 (research of 2026-12-25): eight sources read from an open copy (REF-0001 and REF-0039 as preprints, REF-0006, REF-0017, REF-0024, REF-0026, REF-0036, REF-0037), five sources added (RX-0004 to RX-0008), 14 evidence links added (13 from the five new sources and one from RX-0001), class and foundation of one inference changed (bulgarian-split-squat / Quadriceps), the evidence of 14 inferences revised, a search note on seven relations without evidence and a limits note on two Romanian deadlift relations and four links of two adduction relations regraded from Direct to Indirect (the two trials trained the Copenhagen adduction exercise); the earlier state of each inference is kept in its previous field. Versions 1 and 2 (PR 426, PR 427) are kept in the repository history. Changes in version 3: REF-0047 (Maeo 2021) and REF-0005 (Krause Neto 2025) read as partial text; source RX-0002 of version 2 removed because it duplicated REF-0039 (Morin 2025), and RX-0003 (Pereira 2024) keeps its id. Changes in version 2, kept: REF-0007 read in full; source RX-0001 and its evidence link added for seated-calf-raise / Calves (review D-38); source RX-0003 (Pereira 2024) added from the D-31 search, not yet linked to any relation."
+  "registryVersion": 7,
+  "note": "Changes in version 8 (research of 2026-12-25, fifth round): the 28 inferences labelled foundation-without-link are decided one by one (16 biceps relations of rows and pulls lowered to Weak; six curls and five knee-extended calf raises kept at Reasonable with evidence links found in this round; the body-weight calf raise lowered to Weak; the label is gone and no Reasonable or Solid foundation lacks a Direct or Indirect link); seven sources added (RX-0021 to RX-0027); two sources read in open text (REF-0016, RX-0019: now PartialText); REF-0009 routes tried again, state unchanged (abstract only); two hip-hinge relations whose Reasonable rests on EMG and biomechanics are labelled reasonable-without-hypertrophy-evidence. No class and no coefficient changed. Changes in version 7 (research of 2026-12-25, fourth round): the definition of UpperBack, the keeping of the inherited 1.0 of both seated calf raises (and the withdrawal of 0.7) and the non-adoption of 0.4 are recorded as decisions of the owner; the seated cable row returns to Unknown/Insufficient (EMG and a whole-programme result do not support Principal for the aggregate group); 28 inferences with a Reasonable foundation and no evidence link are labelled foundation-without-link (no value effect); REF-0009 attempts repeated, state unchanged (abstract only); the per-muscle results of Kinoshita 2023 are written in the links; one source added (RX-0020). Changes in version 6 (research of 2026-12-25, third round): nine sources added (RX-0011 to RX-0019: EMG and anatomy of the upper back, the Y-raise and the face pull; a whole-programme trial of the trapezius; a model of the posterior deltoid); REF-0009 (Lanza 2024) read as a complete abstract only, full text not obtainable; its links to variants of the bench press regraded from Direct to Indirect; the Direct evidence of the standing calf raise linked; the foundation of the seated machine calf raise and of the seated dumbbell calf raise lowered from Reasonable to Weak because the whole-triceps-surae ratio of the trial (about 0.4 of the standing change) does not support 0.7; the seated cable row of the upper back moved from Unknown/Insufficient to Principal/Weak. The complete version 5 is in history/registry-v5. Changes in version 5 (research of 2026-12-25, second round): REF-0012, REF-0043 and REF-0023 read as partial text from legal open copies; two sources added (RX-0009, RX-0010: surface EMG of the seated row); two links of each Romanian deadlift relation regraded from Direct to Indirect (REF-0012 is the same trial as REF-0039; REF-0043 is a secondary analysis of the 45-degree hip extension trial); links added for the overhead presses (Indirect, REF-0009) and the Smith machine squat (Direct, REF-0023); class and foundation of the triceps relations of two presses revised (Unknown/Insufficient to RelevantSynergist/Weak); the extrapolation to the seated dumbbell calf raise held (flag extrapolation-held); search notes on eleven relations. The earlier state of each inference is kept in its previous field and the complete version 4 is kept in history/registry-v4. Version 3 and earlier are kept in the repository history. Changes in version 4 (research of 2026-12-25): eight sources read from an open copy (REF-0001 and REF-0039 as preprints, REF-0006, REF-0017, REF-0024, REF-0026, REF-0036, REF-0037), five sources added (RX-0004 to RX-0008), 14 evidence links added (13 from the five new sources and one from RX-0001), class and foundation of one inference changed (bulgarian-split-squat / Quadriceps), the evidence of 14 inferences revised, a search note on seven relations without evidence and a limits note on two Romanian deadlift relations and four links of two adduction relations regraded from Direct to Indirect (the two trials trained the Copenhagen adduction exercise); the earlier state of each inference is kept in its previous field. Versions 1 and 2 (PR 426, PR 427) are kept in the repository history. Changes in version 3: REF-0047 (Maeo 2021) and REF-0005 (Krause Neto 2025) read as partial text; source RX-0002 of version 2 removed because it duplicated REF-0039 (Morin 2025), and RX-0003 (Pereira 2024) keeps its id. Changes in version 2, kept: REF-0007 read in full; source RX-0001 and its evidence link added for seated-calf-raise / Calves (review D-38); source RX-0003 (Pereira 2024) added from the D-31 search, not yet linked to any relation."
  },
  "files": {
-  "sources.json": "d3553081294decfd585d6bbdc85e6434dfe54b4ed217bb9f69ed4aa8e066073a",
-  "evidence.json": "d041405bb60099ae514612b5394b7b1705476af7268bf21921e5985870ca8ce9",
-  "inferences.json": "04890ed8e1e702c3945635fd5c0404b474f4a82496dbf742e4eb278b46ceba65"
+  "sources.json": "686f2431bc008dfbddc8d860c6a7641240da791a06451e2e3b2751b22c2b8d15",
+  "evidence.json": "f75b6332ce47065065bee6ad088c28de2fa694aa735d31c65dc1082891a604a0",
+  "inferences.json": "d524065749ff4160b9ecc795b6331f1a6a9a0f763a473f34c4d98365173849ed"
  },
  "counts": {
-  "sources": 110,
-  "evidence": 400,
+  "sources": 117,
+  "evidence": 418,
   "inferences": 479
  },
  "byClass": {
@@ -27,16 +27,16 @@
  },
  "byFoundation": {
   "Insufficient": 248,
-  "Reasonable": 113,
+  "Reasonable": 96,
   "Solid": 9,
-  "Weak": 109
+  "Weak": 126
  },
  "byEvidenceState": {
   "AbsentNotLocated": 185,
-  "Direct": 129,
-  "Indirect": 58,
-  "Inferred": 64,
-  "NotEvaluated": 43
+  "Direct": 133,
+  "Indirect": 66,
+  "Inferred": 51,
+  "NotEvaluated": 44
  },
  "byCatalogStatus": {
   "InCatalog": 456,
