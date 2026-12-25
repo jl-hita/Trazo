@@ -2586,5 +2586,93 @@
   "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
+ },
+ {
+  "id": "RX-0028",
+  "authors": "Mannarino P; Matta T; Lima J; Simão R; Freitas de Salles B",
+  "year": 2021,
+  "title": "Single-Joint Exercise Results in Higher Hypertrophy of Elbow Flexors Than Multijoint Exercise",
+  "journal": "Journal of strength and conditioning research",
+  "doi": "10.1519/jsc.0000000000003234",
+  "pmid": "31268995",
+  "studyType": "Ensayo intraindividuo (un brazo con remo unilateral con mancuerna, el otro con curl de bíceps unilateral), ecografía, 8 semanas",
+  "population": "10 varones sin entrenamiento previo",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Abstract read in Europe PMC (26-12-2026); the publisher full text is closed (OpenAlex: closed, no repository copy).",
+  "publicationState": "Publicado",
+  "observedResult": "Grosor muscular de los flexores del codo: +11,06 % con curl frente a +5,16 % con remo con mancuerna (p = 0,009) tras 8 semanas, 4-6 series de 8-12 repeticiones al fallo concéntrico, 2 sesiones por semana; la mejora de 10RM fue mayor en la prueba del ejercicio entrenado.",
+  "limitations": "Solo resumen (agarre y apoyo del tronco del remo no indicados); 10 varones sin entrenamiento; ecografía del conjunto de flexores del codo (bíceps braquial y braquial juntos, no el bíceps solo); 8 semanas; un solo estudio; el cociente 0,47 es de este diseño y no es un coeficiente transferible.",
+  "verifiedOn": "2026-12-26",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0029",
+  "authors": "Gentil P; Soares SRS; Bottaro M",
+  "year": 2015,
+  "title": "Single vs. Multi-Joint Resistance Exercises: Effects on Muscle Strength and Hypertrophy",
+  "journal": "Asian journal of sports medicine",
+  "doi": "10.5812/asjsm.24057",
+  "pmid": "26446291",
+  "studyType": "Ensayo aleatorizado de dos grupos paralelos (jalón al pecho con agarre ancho en pronación frente a curl de bíceps con barra), ecografía, 10 semanas",
+  "population": "29 varones jóvenes sin entrenamiento previo (14 y 15)",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text read in Europe PMC (PMC4592763, 26-12-2026): abstract, methods, results and discussion.",
+  "publicationState": "Publicado",
+  "observedResult": "Grosor muscular de los flexores del codo: +6,10 % con jalón al pecho y +5,83 % con curl de bíceps; sin diferencia entre grupos (ni en par máximo: +10,40 % y +11,87 %). Tres series de 8 a 12 repeticiones al fallo, dos veces por semana; ambos grupos hacían además prensa, flexión de rodilla y press de banca.",
+  "limitations": "Sin entrenamiento previo; un solo ensayo con grupos de 14 y 15; ecografía del conjunto de flexores del codo; el jalón es multiarticular de espalda y no un remo; no demuestra equivalencia (diferencia no significativa en grupos pequeños).",
+  "verifiedOn": "2026-12-26",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0030",
+  "authors": "Marchetti PH; Cook K; Neely RC; Martinez VG; Lhanre L; Awakimian S; Marchetti PN",
+  "year": 2020,
+  "title": "Seated row and biceps curl exercises present similar acute responses on muscle thickness, arm circumference, and peak force for elbow flexors after a resistance training session in recreationally-trained subjects",
+  "journal": "The Journal of sports medicine and physical fitness",
+  "doi": "10.23736/s0022-4707.20.10996-4",
+  "pmid": "32586082",
+  "studyType": "Estudio agudo transversal (remo sentado unilateral frente a curl de bíceps unilateral, seis series de 10RM), ecografía antes y después",
+  "population": "14 varones recreativamente entrenados",
+  "dimensions": [
+   "Context"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Abstract read in Europe PMC (26-12-2026); the publisher full text is closed (OpenAlex: closed).",
+  "publicationState": "Publicado",
+  "observedResult": "Tras seis series de 10RM el grosor del conjunto de flexores del codo y el perímetro del brazo aumentaron de forma similar con el remo sentado unilateral y con el curl unilateral; la fuerza máxima bajó en ambos.",
+  "limitations": "Respuesta aguda (hinchazón), no crecimiento; un solo día; sin seguimiento; se aplica a un remo sentado unilateral y no a los demás.",
+  "verifiedOn": "2026-12-26",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0031",
+  "authors": "Schoenfeld BJ; Grgic J; Haun C; Itagaki T; Helms ER",
+  "year": 2019,
+  "title": "Calculating Set-Volume for the Limb Muscles with the Performance of Multi-Joint Exercises: Implications for Resistance Training Prescription",
+  "journal": "Sports (Basel, Switzerland)",
+  "doi": "10.3390/sports7070177",
+  "pmid": "31336594",
+  "studyType": "Revisión narrativa de la proporción de series entre ejercicios multiarticulares y monoarticulares (biomecánica, estudios agudos y longitudinales)",
+  "population": "Sin población propia (revisión)",
+  "dimensions": [
+   "Context"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text read in Europe PMC (PMC6681288, 26-12-2026): abstract and the section on longitudinal research.",
+  "publicationState": "Publicado",
+  "observedResult": "Propone contar las series multiarticulares como fracción de las monoarticulares para ciertos músculos, pero recomienda partir de una proporción 1:1 mientras no haya más datos; la investigación longitudinal se limita a los flexores del codo y es contradictoria (Gentil 2013 y 2015 sin diferencia; Mannarino 2021 con el doble de crecimiento con curl); el agarre del ejercicio multiarticular (supinado, pronado o neutro) puede cambiar el resultado.",
+  "limitations": "Revisión narrativa, no evidencia primaria; fue escrita antes de varios ensayos recientes; no da coeficientes.",
+  "verifiedOn": "2026-12-26",
+  "language": "es",
+  "identification": "Verified"
  }
 ]

@@ -175,3 +175,9 @@ Trapezius, rhomboid, "lower trapezius", "middle trapezius", "scapular retraction
 * **Lanza 2024 (REF-0009):** Semantic Scholar (closed), Crossref (only the publisher's text-and-data-mining licence) and OpenAlex (publisher and PubMed) checked again; unchanged.
 * **Not retrieved because of a bot check or script-rendered pages (not bypassed):** Maeo 2023, Hecker 2021, Fischer 2025, Burke 2024, Kobayashi 2026, Andersen 2012 and McGill 2009. They are listed with the reason in `EVIDENCE-PRIORITY-REVIEW.md`.
 * **Searches of the fifth round (Europe PMC, OpenAlex, Semantic Scholar, Crossref; 25-12-2026):** elbow flexor and biceps hypertrophy with preacher, incline, shoulder position and range of motion; gastrocnemius and calf raise with range of motion, foot position and training; elbow flexors with rows, pull-ups, chin-ups and pulldowns. No longitudinal trial of any row measuring an elbow flexor was found; this says nothing about other databases.
+
+## Sixth round (registry version 9)
+
+* **Added:** RX-0028 Mannarino 2021 (unilateral dumbbell row against unilateral biceps curl, elbow-flexor thickness; abstract only, publisher closed), RX-0029 Gentil 2015 (wide-grip lat pulldown against barbell curl; partial text, PMC4592763), RX-0030 Marchetti 2020 (acute row against curl; abstract only), RX-0031 Schoenfeld 2019 (set-volume review; partial text, PMC6681288). Krause Neto 2025 and Kassiano 2024 were already REF-0005 and REF-0006 and were not added again.
+* **Searched without result:** longitudinal trials of the sliding, ball, TRX or banded leg curl; trials of the Romanian deadlift alone for the glute; trials of a barbell or cable row that measure an elbow flexor.
+* No full-text PDF is committed; sources that could not be opened are listed with their access level.
