@@ -5,6 +5,8 @@
 | [PROPOSAL.md](PROPOSAL.md) | Technical proposal: diagnosis, map of restrictions and consumers, representation, changes by project, history, evaluation, tests, risks, delivery sequence, acceptance criteria, decisions |
 | [FUNCTIONAL.md](FUNCTIONAL.md) | The same in plain language |
 | [proposal/COEFFICIENTS-V1.md](proposal/COEFFICIENTS-V1.md) | The decimal coefficient proposal: one record per relation of the evidence registry (`COEFFICIENTS-V1.json`), statuses, distribution of evidence and confidence, what has been read. A PROPOSAL, nothing approved |
+| [PROPOSAL-EVALUATION.md](PROPOSAL-EVALUATION.md) | Evaluation of the proposal with the real generator (variants A to E, sensitivity to one tenth) and the experimental set `proposal/candidate/`; nothing approved |
+| [SHADOW-AND-ROLLBACK.md](SHADOW-AND-ROLLBACK.md) | The procedure, not executed, to evaluate a decimal set in shadow and roll it back; what is missing (policy, approvals) and the decisions for the owner |
 | [REVIEW.md](REVIEW.md) | Integrated review of #428 to #432, history of prescriptions, V-X before and after, exact integration plan (not authorised); evaluation `review/` |
 | [DELIVERY-3.md](DELIVERY-3.md) | Delivery 3 (implemented): the catalog column admits the tenths, role apart from size, no migration; evaluation `delivery-3/` |
 | [DELIVERY-2.md](DELIVERY-2.md) | Delivery 2 (implemented): V-X, relation states, role apart from size, one validation definition; evaluation `delivery-2/` |

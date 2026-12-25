@@ -1,0 +1,365 @@
+DECIMAL COEFFICIENT PROPOSAL: sensitivity to one tenth (real generator, 134 scenarios, against the legacy set; experimental, nothing approved)
+relations measured=273 (legacy value above zero, exercise planned by the engine); each is moved down and up by 0.1 where the result stays on the scale and above zero; the other relations stay at their legacy value
+columns: legacy value, foundation, width of the plausible range, scenarios (of 134) whose plan contains the exercise, plans that change when the value goes down / up (plans/selection of exercises changed)
+
+relation                                             legacy foundation    range exposed     -0.1     +0.1
+ab-wheel-rollout/Abdominals                             1.0 Insufficient    0.3       0      0/0        -
+arnold-press/Deltoids                                   1.0 Weak            0.4      10      6/0        -
+arnold-press/Triceps                                    0.5 Insufficient    0.6      10      4/0      4/0
+assisted-pull-ups/Biceps                                0.5 Weak            0.6       0      0/0      0/0
+assisted-pull-ups/Lats                                  1.0 Insufficient    0.3       0      0/0        -
+ball-leg-curl/Hamstrings                                1.0 Reasonable      0.4       0      0/0        -
+band-lat-pulldown/Biceps                                0.5 Weak            0.6       0      0/0      0/0
+band-lat-pulldown/Lats                                  1.0 Insufficient    0.3       0      0/0        -
+band-lateral-raise/Deltoids                             1.0 Reasonable      0.2       0      0/0        -
+band-pull-apart/Deltoids                                1.0 Weak            0.6       0      2/2        -
+band-pull-apart/UpperBack                               1.0 Insufficient    0.3       0      2/2        -
+band-row/Biceps                                         0.5 Reasonable      0.4       0      0/0      0/0
+band-row/Lats                                           1.0 Insufficient    0.3       0      0/0        -
+band-row/UpperBack                                      1.0 Insufficient    0.3       0      0/0        -
+band-shoulder-press/Deltoids                            1.0 Weak            0.4       0      0/0        -
+band-shoulder-press/Triceps                             0.5 Insufficient    0.6       0      0/0      0/0
+band-straight-arm-pulldown/Lats                         1.0 Insufficient    0.3       0      0/0        -
+banded-standing-curl/Hamstrings                         1.0 Reasonable      0.4       0      0/0        -
+barbell-bulgarian-split-squat/Glutes                    1.0 Insufficient    0.3      10      1/0        -
+barbell-bulgarian-split-squat/Quadriceps                1.0 Insufficient    0.3      10      1/0        -
+barbell-curl/Biceps                                     1.0 Reasonable      0.2       0      0/0        -
+barbell-glute-bridge/Glutes                             1.0 Reasonable      0.2       0      0/0        -
+barbell-row/Biceps                                      0.5 Reasonable      0.4      51    42/39      5/5
+barbell-row/Lats                                        1.0 Insufficient    0.3      51      5/4        -
+barbell-row/UpperBack                                   1.0 Insufficient    0.3      51    46/35        -
+barbell-standing-calf-raise/Calves                      1.0 Reasonable      0.2       0      0/0        -
+bench-press/Chest                                       1.0 Reasonable      0.2      66    36/22        -
+bench-press/Triceps                                     0.5 Reasonable      0.4      66     21/0    41/12
+bent-knee-inverted-row/Biceps                           0.5 Reasonable      0.4       0      0/0      0/0
+bent-knee-inverted-row/Lats                             1.0 Insufficient    0.3       0      0/0        -
+bent-knee-inverted-row/UpperBack                        1.0 Insufficient    0.3       0      0/0        -
+bodyweight-calf-raise/Calves                            1.0 Reasonable      0.2       8      6/0        -
+bodyweight-reverse-lunge/Glutes                         1.0 Insufficient    0.3      12      2/2        -
+bodyweight-reverse-lunge/Quadriceps                     1.0 Insufficient    0.3      12      0/0        -
+bodyweight-squat/Adductors                              0.5 Reasonable      0.4      16      0/0      0/0
+bodyweight-squat/Glutes                                 1.0 Reasonable      0.2      16      8/4        -
+bodyweight-squat/Quadriceps                             1.0 Solid           0.1      16      4/0        -
+bulgarian-split-squat/Glutes                            1.0 Insufficient    0.3      60    32/30        -
+bulgarian-split-squat/Quadriceps                        1.0 Insufficient    0.3      60      3/1        -
+cable-crunch/Abdominals                                 1.0 Insufficient    0.3       0      0/0        -
+cable-curl/Biceps                                       1.0 Reasonable      0.2       0      0/0        -
+cable-external-rotation/RotatorCuff                     1.0 Insufficient    0.3       0      0/0        -
+cable-fly/Chest                                         1.0 Reasonable      0.2      87    48/24        -
+cable-front-raise/Deltoids                              1.0 Weak            0.6       0      0/0        -
+cable-lateral-raise/Deltoids                            1.0 Reasonable      0.2       0      0/0        -
+cable-overhead-tricep-extension/Triceps                 1.0 Reasonable      0.2      49     31/0        -
+cable-pallof-press/Abdominals                           1.0 Insufficient    0.8       0      0/0        -
+cable-pallof-press/Obliques                             1.0 Weak            0.6       0      0/0        -
+cable-reverse-fly/Deltoids                              1.0 Weak            0.6       0      0/0        -
+cable-reverse-fly/UpperBack                             0.5 Insufficient    0.6       0      5/5      0/0
+captains-chair-knee-raise/Abdominals                    1.0 Weak            0.6       0      0/0        -
+captains-chair-knee-raise/HipFlexors                    1.0 Insufficient    0.3       0      0/0        -
+chest-press-machine/Chest                               1.0 Reasonable      0.2       0      0/0        -
+chest-press-machine/Triceps                             0.5 Reasonable      0.4       0      0/0      0/0
+chest-supported-db-row/Biceps                           0.5 Reasonable      0.4      18     18/3     14/6
+chest-supported-db-row/Lats                             1.0 Insufficient    0.3      18      5/0        -
+chest-supported-db-row/UpperBack                        1.0 Insufficient    0.3      18    14/10        -
+chest-supported-kettlebell-row/Biceps                   0.5 Reasonable      0.4       2      2/0      2/1
+chest-supported-kettlebell-row/Lats                     1.0 Insufficient    0.3       2      2/0        -
+chest-supported-kettlebell-row/UpperBack                1.0 Insufficient    0.3       2      2/1        -
+chest-supported-machine-row/Biceps                      0.5 Reasonable      0.4       2      0/0      0/0
+chest-supported-machine-row/Lats                        1.0 Insufficient    0.3       2      0/0        -
+chest-supported-machine-row/UpperBack                   1.0 Insufficient    0.3       2      0/0        -
+chest-supported-t-bar-row/Biceps                        0.5 Reasonable      0.4       0      0/0      0/0
+chest-supported-t-bar-row/Lats                          1.0 Insufficient    0.3       0      0/0        -
+chest-supported-t-bar-row/UpperBack                     1.0 Insufficient    0.3       0      0/0        -
+chin-ups/Biceps                                         0.5 Weak            0.6      56    53/40      2/2
+chin-ups/Lats                                           1.0 Insufficient    0.3      56      1/1        -
+close-grip-bench-press/Chest                            1.0 Weak            0.5       0      0/0        -
+close-grip-bench-press/Triceps                          1.0 Weak            0.4       0      0/0        -
+db-bench-press/Chest                                    1.0 Reasonable      0.2      55    37/14        -
+db-bench-press/Triceps                                  0.5 Reasonable      0.4      55     23/7    38/16
+db-fly/Chest                                            1.0 Reasonable      0.2      31    20/13        -
+db-squat/Adductors                                      0.5 Reasonable      0.4      32      0/0      0/0
+db-squat/Glutes                                         1.0 Reasonable      0.2      32      6/2        -
+db-squat/Quadriceps                                     1.0 Solid           0.1      32     12/0        -
+dead-bug/Abdominals                                     1.0 Weak            0.6       0      0/0        -
+deadlift/ErectorSpinae                                  0.5 Insufficient    0.6      41      0/0      0/0
+deadlift/Glutes                                         1.0 Insufficient    0.3      41    28/28        -
+deadlift/Hamstrings                                     0.5 Weak            0.6      41    41/41      4/3
+deficit-deadlift/ErectorSpinae                          0.5 Insufficient    0.6       0      0/0      0/0
+deficit-deadlift/Glutes                                 1.0 Insufficient    0.3       0      0/0        -
+deficit-deadlift/Hamstrings                             0.5 Weak            0.6       0      0/0      0/0
+dragon-flag/Abdominals                                  1.0 Insufficient    0.3       0      0/0        -
+dumbbell-bent-over-row/Biceps                           0.5 Reasonable      0.4       6      2/2      0/0
+dumbbell-bent-over-row/Lats                             1.0 Insufficient    0.3       6      0/0        -
+dumbbell-bent-over-row/UpperBack                        1.0 Insufficient    0.3       6      0/0        -
+dumbbell-curl/Biceps                                    1.0 Reasonable      0.2      36     13/0        -
+dumbbell-farmers-walk/Forearms                          1.0 Insufficient    0.6       0      0/0        -
+dumbbell-farmers-walk/UpperBack                         0.5 Insufficient    0.7       0      0/0      0/0
+dumbbell-front-raise/Deltoids                           1.0 Weak            0.6       0      0/0        -
+dumbbell-reverse-fly/Deltoids                           1.0 Weak            0.6      31     15/6        -
+dumbbell-reverse-fly/UpperBack                          0.5 Insufficient    0.6      31    13/13     10/2
+dumbbell-romanian-deadlift/Glutes                       1.0 Reasonable      0.2      73     22/4        -
+dumbbell-romanian-deadlift/Hamstrings                   1.0 Reasonable      0.2      73     51/6        -
+dumbbell-shoulder-press/Deltoids                        1.0 Weak            0.4      69    56/29        -
+dumbbell-shoulder-press/Triceps                         0.5 Insufficient    0.6      69     34/6    50/18
+dumbbell-shrug/UpperBack                                1.0 Insufficient    0.3       0      0/0        -
+dumbbell-single-leg-calf-raise/Calves                   1.0 Reasonable      0.2       0      0/0        -
+elevated-pike-push-up/Deltoids                          1.0 Weak            0.4       0      0/0        -
+elevated-pike-push-up/Triceps                           0.5 Insufficient    0.6       0      0/0      0/0
+face-pull/Deltoids                                      1.0 Weak            0.6      42    25/21        -
+face-pull/UpperBack                                     1.0 Weak            0.5      42    22/22        -
+front-squat/Adductors                                   0.5 Reasonable      0.4      62      0/0      0/0
+front-squat/Glutes                                      1.0 Reasonable      0.2      62      7/1        -
+front-squat/Quadriceps                                  1.0 Solid           0.1      62     27/2        -
+glute-bridge/Glutes                                     1.0 Reasonable      0.2      16      4/4        -
+goblet-squat/Adductors                                  0.5 Reasonable      0.4       3      0/0      0/0
+goblet-squat/Glutes                                     1.0 Reasonable      0.2       3      1/0        -
+goblet-squat/Quadriceps                                 1.0 Solid           0.1       3      3/1        -
+good-morning/Glutes                                     1.0 Weak            0.3       0      0/0        -
+good-morning/Hamstrings                                 1.0 Weak            0.3       0      0/0        -
+hack-squat/Adductors                                    0.5 Reasonable      0.4      14      0/0      0/0
+hack-squat/Glutes                                       1.0 Reasonable      0.2      14      5/0        -
+hack-squat/Quadriceps                                   1.0 Reasonable      0.2      14      8/2        -
+hammer-curl/Biceps                                      1.0 Weak            0.5      38     28/2        -
+handstand-push-up/Deltoids                              1.0 Weak            0.4       1      0/0        -
+handstand-push-up/Triceps                               0.5 Insufficient    0.6       1      0/0      0/0
+hanging-knee-raise/Abdominals                           1.0 Weak            0.6       0      0/0        -
+hanging-knee-raise/HipFlexors                           1.0 Insufficient    0.3       0      0/0        -
+hanging-leg-raise/Abdominals                            1.0 Weak            0.6       0      0/0        -
+hanging-leg-raise/HipFlexors                            1.0 Insufficient    0.3       0      0/0        -
+hex-bar-deadlift/Glutes                                 1.0 Insufficient    0.3       8      1/1        -
+hex-bar-deadlift/Hamstrings                             0.5 Insufficient    0.6       8      8/8      3/1
+hex-bar-deadlift/Quadriceps                             1.0 Weak            0.6       8      2/1        -
+hip-abduction/Abductors                                 1.0 Insufficient    0.3       0      0/0        -
+hip-abduction/Glutes                                    1.0 Insufficient    0.7       0      0/0        -
+hip-adduction/Adductors                                 1.0 Reasonable      0.2       0      0/0        -
+hip-thrust/Glutes                                       1.0 Reasonable      0.2       0      0/0        -
+horizontal-leg-press/Adductors                          0.5 Reasonable      0.4       0      0/0      0/0
+horizontal-leg-press/Glutes                             1.0 Reasonable      0.2       0      0/0        -
+horizontal-leg-press/Quadriceps                         1.0 Reasonable      0.2       0      0/0        -
+incline-bench-press/Chest                               1.0 Reasonable      0.2      60    44/23        -
+incline-bench-press/Triceps                             0.5 Reasonable      0.4      60     12/0     27/2
+incline-bench-y-raise/UpperBack                         1.0 Insufficient    0.3     103    52/27        -
+incline-db-curl/Biceps                                  1.0 Reasonable      0.2       0      0/0        -
+incline-db-press/Chest                                  1.0 Reasonable      0.2      27    17/10        -
+incline-db-press/Triceps                                0.5 Reasonable      0.4      27     10/1     15/2
+incline-push-ups/Chest                                  1.0 Weak            0.3       0      0/0        -
+incline-push-ups/Triceps                                0.5 Weak            0.6       0      0/0      0/0
+inverted-row/Biceps                                     0.5 Reasonable      0.4       0      0/0      0/0
+inverted-row/Lats                                       1.0 Insufficient    0.3       0      0/0        -
+inverted-row/UpperBack                                  1.0 Insufficient    0.3       0      0/0        -
+kettlebell-tibialis-raise/TibialisAnterior              1.0 Insufficient    0.3       0      0/0        -
+knee-push-ups/Chest                                     1.0 Weak            0.3      16      2/0        -
+knee-push-ups/Triceps                                   0.5 Weak            0.6      16      2/0      0/0
+kneeling-cable-row/Biceps                               0.5 Reasonable      0.4       0      0/0      0/0
+kneeling-cable-row/Lats                                 1.0 Insufficient    0.3       0      0/0        -
+kneeling-cable-row/UpperBack                            1.0 Insufficient    0.3       0      0/0        -
+lat-pulldown/Biceps                                     0.5 Weak            0.6      20     10/6      9/8
+lat-pulldown/Lats                                       1.0 Insufficient    0.3      20      4/2        -
+lateral-raise/Deltoids                                  1.0 Reasonable      0.2      11      4/0        -
+leg-curl/Hamstrings                                     1.0 Reasonable      0.4       0      0/0        -
+leg-extension/Quadriceps                                1.0 Solid           0.1      22      9/3        -
+leg-press/Adductors                                     0.5 Reasonable      0.4      17      0/0      0/0
+leg-press/Glutes                                        1.0 Reasonable      0.2      17      7/2        -
+leg-press/Quadriceps                                    1.0 Reasonable      0.2      17      9/3        -
+leg-press-calf-raise/Calves                             1.0 Reasonable      0.2       0      0/0        -
+lying-leg-raise/Abdominals                              1.0 Weak            0.6       0      0/0        -
+lying-leg-raise/HipFlexors                              1.0 Insufficient    0.3       0      0/0        -
+machine-back-extension/ErectorSpinae                    1.0 Insufficient    0.3       0      0/0        -
+machine-bicep-curl/Biceps                               1.0 Reasonable      0.2       0      0/0        -
+machine-calf-raise/Calves                               1.0 Reasonable      0.2      12      6/0        -
+machine-chest-fly/Chest                                 1.0 Reasonable      0.2       0      0/0        -
+machine-reverse-fly/Deltoids                            1.0 Weak            0.6       6      6/3        -
+machine-reverse-fly/UpperBack                           0.5 Insufficient    0.6       6      2/2      5/3
+machine-seated-crunch/Abdominals                        1.0 Insufficient    0.3       0      0/0        -
+machine-shoulder-press/Deltoids                         1.0 Weak            0.4       9      8/3        -
+machine-shoulder-press/Triceps                          0.5 Insufficient    0.6       9      5/0      7/4
+negative-pull-up/Biceps                                 0.5 Weak            0.6       8      2/1      5/3
+negative-pull-up/Lats                                   1.0 Insufficient    0.3       8      2/2        -
+nordic-hamstring-curl/Hamstrings                        1.0 Reasonable      0.2       0      0/0        -
+ohp/Deltoids                                            1.0 Weak            0.4      54    33/18        -
+ohp/Triceps                                             0.5 Insufficient    0.6      54      4/0     31/2
+one-arm-seated-cable-row/Biceps                         0.5 Reasonable      0.4      15     10/8      5/1
+one-arm-seated-cable-row/Lats                           1.0 Insufficient    0.3      15      2/1        -
+one-arm-seated-cable-row/UpperBack                      1.0 Insufficient    0.3      15      9/5        -
+overhead-tricep-extension/Triceps                       1.0 Reasonable      0.2      18     10/2        -
+parallel-bar-dips/Chest                                 1.0 Insufficient    0.3       0      0/0        -
+parallel-bar-dips/Triceps                               1.0 Insufficient    0.3       0      0/0        -
+pause-squat/Adductors                                   0.5 Reasonable      0.4       0      0/0      0/0
+pause-squat/Glutes                                      1.0 Reasonable      0.2       0      0/0        -
+pause-squat/Quadriceps                                  1.0 Solid           0.1       0      0/0        -
+paused-bench-press/Chest                                1.0 Reasonable      0.2       0      0/0        -
+paused-bench-press/Triceps                              0.5 Reasonable      0.4       0      0/0      0/0
+pec-deck/Chest                                          1.0 Reasonable      0.2       0      0/0        -
+pendlay-row/Biceps                                      0.5 Reasonable      0.4      10      6/5      4/2
+pendlay-row/Lats                                        1.0 Insufficient    0.3      10      1/1        -
+pendlay-row/UpperBack                                   1.0 Insufficient    0.3      10      6/6        -
+pike-push-up/Deltoids                                   1.0 Weak            0.4      11      0/0        -
+pike-push-up/Triceps                                    0.5 Insufficient    0.6      11      0/0      0/0
+pistol-squat/Glutes                                     1.0 Insufficient    0.3       9      7/2        -
+pistol-squat/Quadriceps                                 1.0 Insufficient    0.3       9      5/0        -
+plank/Abdominals                                        1.0 Weak            0.6       0      0/0        -
+plate-loaded-glute-drive/Glutes                         1.0 Reasonable      0.2       0      0/0        -
+preacher-curl/Biceps                                    1.0 Reasonable      0.2       0      0/0        -
+pull-up/Biceps                                          0.5 Weak            0.6      53    42/29    13/11
+pull-up/Lats                                            1.0 Insufficient    0.3      53      1/0        -
+push-press/Deltoids                                     1.0 Weak            0.5       0      0/0        -
+push-press/Triceps                                      0.5 Insufficient    0.6       0      0/0      0/0
+push-up/Chest                                           1.0 Weak            0.3      16      2/0        -
+push-up/Triceps                                         0.5 Weak            0.6      16      2/0      0/0
+rack-pull/ErectorSpinae                                 0.5 Insufficient    0.6       0      0/0      0/0
+rack-pull/Glutes                                        1.0 Insufficient    0.3       0      0/0        -
+rack-pull/UpperBack                                     0.5 Insufficient    0.6       0      0/0      0/0
+reverse-lunge/Glutes                                    1.0 Insufficient    0.3      58     10/0        -
+reverse-lunge/Quadriceps                                1.0 Insufficient    0.3      58     16/5        -
+reverse-nordic-curl/Quadriceps                          1.0 Insufficient    0.3      90     14/2        -
+romanian-deadlift/Glutes                                1.0 Reasonable      0.2      39     18/1        -
+romanian-deadlift/Hamstrings                            1.0 Reasonable      0.2      39     30/0        -
+seated-barbell-overhead-press/Deltoids                  1.0 Weak            0.4      21    15/13        -
+seated-barbell-overhead-press/Triceps                   0.5 Insufficient    0.6      21     12/0    15/11
+seated-cable-row/Biceps                                 0.5 Reasonable      0.4      77    52/28    30/25
+seated-cable-row/Lats                                   1.0 Insufficient    0.3      77     13/3        -
+seated-cable-row/UpperBack                              1.0 Insufficient    0.3      77    62/35        -
+seated-calf-raise/Calves                                1.0 Reasonable      0.4       0      0/0        -
+seated-dumbbell-calf-raise/Calves                       1.0 Reasonable      0.4      45     33/0        -
+seated-dumbbell-lateral-raise/Deltoids                  1.0 Reasonable      0.2      97    53/12        -
+seated-leg-curl/Hamstrings                              1.0 Reasonable      0.2      24     10/2        -
+shrug/UpperBack                                         1.0 Insufficient    0.3       0      0/0        -
+side-lying-hip-abduction/Abductors                      1.0 Insufficient    0.3      20      0/0        -
+side-lying-hip-abduction/Glutes                         1.0 Insufficient    0.7      20      4/4        -
+side-lying-hip-adduction/Adductors                      1.0 Reasonable      0.2       0      0/0        -
+side-plank/Abdominals                                   1.0 Insufficient    0.7       0      0/0        -
+side-plank/Obliques                                     1.0 Weak            0.6       0      0/0        -
+single-arm-db-row/Biceps                                0.5 Reasonable      0.4      39     23/5    18/11
+single-arm-db-row/Lats                                  1.0 Insufficient    0.3      39      6/1        -
+single-arm-db-row/UpperBack                             1.0 Insufficient    0.3      39    35/19        -
+single-arm-plate-loaded-lateral-raise/Deltoids          1.0 Reasonable      0.2       0      0/0        -
+single-leg-glute-bridge/Glutes                          1.0 Reasonable      0.2       0      0/0        -
+skull-crusher/Triceps                                   1.0 Weak            0.4       0      0/0        -
+sliding-leg-curl/Hamstrings                             1.0 Reasonable      0.4      90     16/4        -
+smith-machine-bench-press/Chest                         1.0 Reasonable      0.2       0      0/0        -
+smith-machine-bench-press/Triceps                       0.5 Reasonable      0.4       0      0/0      0/0
+smith-machine-calf-raise/Calves                         1.0 Reasonable      0.2       0      0/0        -
+smith-machine-incline-bench-press/Chest                 1.0 Reasonable      0.2      14      5/1        -
+smith-machine-incline-bench-press/Triceps               0.5 Reasonable      0.4      14      5/0     10/3
+smith-machine-squat/Adductors                           0.5 Reasonable      0.4       0      0/0      0/0
+smith-machine-squat/Glutes                              1.0 Reasonable      0.2       0      0/0        -
+smith-machine-squat/Quadriceps                          1.0 Solid           0.1       0      0/0        -
+squat/Adductors                                         0.5 Reasonable      0.4      76      0/0      0/0
+squat/Glutes                                            1.0 Reasonable      0.2      76    36/29        -
+squat/Quadriceps                                        1.0 Solid           0.1      76     31/3        -
+standing-ab-wheel-rollout/Abdominals                    1.0 Insufficient    0.3       0      0/0        -
+standing-hip-abduction/Abductors                        1.0 Insufficient    0.3       0      0/0        -
+standing-hip-abduction/Glutes                           1.0 Insufficient    0.7       0      0/0        -
+step-ups/Glutes                                         1.0 Insufficient    0.3       7      0/0        -
+step-ups/Quadriceps                                     1.0 Insufficient    0.3       7      3/2        -
+straight-arm-pulldown/Lats                              1.0 Insufficient    0.3      94      8/6        -
+sumo-deadlift/Adductors                                 1.0 Weak            0.6       0      0/0        -
+sumo-deadlift/Glutes                                    1.0 Insufficient    0.3       0      0/0        -
+sumo-deadlift/Quadriceps                                1.0 Weak            0.6       0      0/0        -
+t-bar-row/Biceps                                        0.5 Reasonable      0.4      10      6/4      3/3
+t-bar-row/Lats                                          1.0 Insufficient    0.3      10      2/2        -
+t-bar-row/UpperBack                                     1.0 Insufficient    0.3      10     10/9        -
+tricep-pushdown/Triceps                                 1.0 Reasonable      0.3       0      0/0        -
+trx-hamstring-curl/Hamstrings                           1.0 Reasonable      0.4       0      0/0        -
+v-bar-lat-pulldown/Biceps                               0.5 Weak            0.6       9      8/3      5/3
+v-bar-lat-pulldown/Lats                                 1.0 Insufficient    0.3       9      3/0        -
+walking-lunge/Glutes                                    1.0 Insufficient    0.3      50      6/2        -
+walking-lunge/Quadriceps                                1.0 Insufficient    0.3      50      6/3        -
+weighted-dip/Chest                                      1.0 Insufficient    0.3       0      0/0        -
+weighted-dip/Triceps                                    1.0 Insufficient    0.3       0      0/0        -
+weighted-pull-up/Biceps                                 0.5 Weak            0.6       8      5/4      4/3
+weighted-pull-up/Lats                                   1.0 Insufficient    0.3       8      3/1        -
+wide-grip-seated-cable-row/Biceps                       0.5 Reasonable      0.4       0      0/0      0/0
+wide-grip-seated-cable-row/Lats                         0.5 Insufficient    0.6       0      0/0      0/0
+wide-grip-seated-cable-row/UpperBack                    1.0 Insufficient    0.3       0      0/0        -
+z-press/Deltoids                                        1.0 Weak            0.4       0      0/0        -
+z-press/Triceps                                         0.5 Insufficient    0.6       0      0/0      0/0
+zercher-squat/Adductors                                 0.5 Reasonable      0.4       0      0/0      0/0
+zercher-squat/Glutes                                    1.0 Reasonable      0.2       0      0/0        -
+zercher-squat/Quadriceps                                1.0 Solid           0.1       0      0/0        -
+
+DISTRIBUTION (worst direction, plans of 134 that change)
+effect             sufficient foundation   below the threshold
+0 plans                               59                    90
+1 to 5                                 9                    33
+6 to 20                               23                    24
+more than 20                          19                    16
+
+MOST SENSITIVE RELATIONS (plans of 134 changed by one tenth)
+seated-cable-row/UpperBack                              1.0 Insufficient    0.3      77    62/35        -
+dumbbell-shoulder-press/Deltoids                        1.0 Weak            0.4      69    56/29        -
+chin-ups/Biceps                                         0.5 Weak            0.6      56    53/40      2/2
+seated-dumbbell-lateral-raise/Deltoids                  1.0 Reasonable      0.2      97    53/12        -
+incline-bench-y-raise/UpperBack                         1.0 Insufficient    0.3     103    52/27        -
+seated-cable-row/Biceps                                 0.5 Reasonable      0.4      77    52/28    30/25
+dumbbell-romanian-deadlift/Hamstrings                   1.0 Reasonable      0.2      73     51/6        -
+dumbbell-shoulder-press/Triceps                         0.5 Insufficient    0.6      69     34/6    50/18
+cable-fly/Chest                                         1.0 Reasonable      0.2      87    48/24        -
+barbell-row/UpperBack                                   1.0 Insufficient    0.3      51    46/35        -
+incline-bench-press/Chest                               1.0 Reasonable      0.2      60    44/23        -
+barbell-row/Biceps                                      0.5 Reasonable      0.4      51    42/39      5/5
+pull-up/Biceps                                          0.5 Weak            0.6      53    42/29    13/11
+bench-press/Triceps                                     0.5 Reasonable      0.4      66     21/0    41/12
+deadlift/Hamstrings                                     0.5 Weak            0.6      41    41/41      4/3
+
+DISPROPORTIONATE: relations whose tenth moves more than 20 plans although the foundation is below the threshold: 16
+seated-cable-row/UpperBack                              1.0 Insufficient    0.3      77    62/35        -
+dumbbell-shoulder-press/Deltoids                        1.0 Weak            0.4      69    56/29        -
+chin-ups/Biceps                                         0.5 Weak            0.6      56    53/40      2/2
+incline-bench-y-raise/UpperBack                         1.0 Insufficient    0.3     103    52/27        -
+dumbbell-shoulder-press/Triceps                         0.5 Insufficient    0.6      69     34/6    50/18
+barbell-row/UpperBack                                   1.0 Insufficient    0.3      51    46/35        -
+pull-up/Biceps                                          0.5 Weak            0.6      53    42/29    13/11
+deadlift/Hamstrings                                     0.5 Weak            0.6      41    41/41      4/3
+single-arm-db-row/UpperBack                             1.0 Insufficient    0.3      39    35/19        -
+ohp/Deltoids                                            1.0 Weak            0.4      54    33/18        -
+bulgarian-split-squat/Glutes                            1.0 Insufficient    0.3      60    32/30        -
+ohp/Triceps                                             0.5 Insufficient    0.6      54      4/0     31/2
+deadlift/Glutes                                         1.0 Insufficient    0.3      41    28/28        -
+hammer-curl/Biceps                                      1.0 Weak            0.5      38     28/2        -
+face-pull/Deltoids                                      1.0 Weak            0.6      42    25/21        -
+
+A DECIMAL THE EVIDENCE CANNOT RESOLVE: sufficiently founded relations whose plausible range is 0.3 or wider and whose tenth does move plans: 16
+seated-cable-row/Biceps                                 0.5 Reasonable      0.4      77    52/28    30/25
+barbell-row/Biceps                                      0.5 Reasonable      0.4      51    42/39      5/5
+bench-press/Triceps                                     0.5 Reasonable      0.4      66     21/0    41/12
+db-bench-press/Triceps                                  0.5 Reasonable      0.4      55     23/7    38/16
+seated-dumbbell-calf-raise/Calves                       1.0 Reasonable      0.4      45     33/0        -
+incline-bench-press/Triceps                             0.5 Reasonable      0.4      60     12/0     27/2
+single-arm-db-row/Biceps                                0.5 Reasonable      0.4      39     23/5    18/11
+chest-supported-db-row/Biceps                           0.5 Reasonable      0.4      18     18/3     14/6
+sliding-leg-curl/Hamstrings                             1.0 Reasonable      0.4      90     16/4        -
+incline-db-press/Triceps                                0.5 Reasonable      0.4      27     10/1     15/2
+one-arm-seated-cable-row/Biceps                         0.5 Reasonable      0.4      15     10/8      5/1
+smith-machine-incline-bench-press/Triceps               0.5 Reasonable      0.4      14      5/0     10/3
+pendlay-row/Biceps                                      0.5 Reasonable      0.4      10      6/5      4/2
+t-bar-row/Biceps                                        0.5 Reasonable      0.4      10      6/4      3/3
+chest-supported-kettlebell-row/Biceps                   0.5 Reasonable      0.4       2      2/0      2/1
+
+WHERE A TENTH BARELY MATTERS: 149 of 273 relations move no plan in either direction; 129 of them because no plan of the 134 contains the exercise, 20 although plans contain it (the counting absorbs the tenth).
+
+MUSCLE BY MUSCLE (every relation of the muscle moved by one tenth at once; plans of 134 that change / selection changed)
+muscle           relations      -0.1      +0.1
+Abdominals              13       0/0         -
+Abductors                3       0/0         -
+Adductors               14       0/0       0/0
+Biceps                  31    102/65     54/40
+Calves                   8      45/0         -
+Chest                   18     82/37         -
+Deltoids                23     91/61         -
+ErectorSpinae            4       0/0       0/0
+Forearms                 1       0/0         -
+Glutes                  34    104/38         -
+Hamstrings              13    102/55       7/4
+HipFlexors               4       0/0         -
+Lats                    26      51/8       0/0
+Obliques                 2       0/0         -
+Quadriceps              22      67/6         -
+RotatorCuff              1       0/0         -
+TibialisAnterior         1       0/0         -
+Triceps                 29     71/10    102/35
+UpperBack               26    108/81      10/0
+
+reading: the engine counts sets in proportion to the value and compares it with a few thresholds (0.5 for a superset or a glute-only hinge, 1.0 for a full hamstring hinge, 0.7 for a principal role); a tenth that crosses none of them only shifts the volume, which the 20 % plan ceilings and the rounding of sets often absorb.
+A relation that moves many plans although its foundation is below the threshold is where the engine needs better information before a tenth is trusted; a relation whose plausible range is wide is where one decimal promises more precision than the evidence has. The scale stays at eleven values: no relation shows a need for a finer one.
+Limits: a simulation of the selector and of the counting on synthetic scenarios; a plan that changes is not a plan that improves; nothing here is an approval.
+sha256=b7af68ef015f0dbddb4d4a583f7c5f4eb52ac521dcc8021630dc84a2ee72f791
