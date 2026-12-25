@@ -51,9 +51,9 @@ internal static class DecimalContributionStudy
     internal static IReadOnlyDictionary<string, CatalogEntry> CatalogEntries(IEnumerable<ExerciseCatalogItem> items) =>
         items.ToDictionary(i => i.Id, i => new CatalogEntry(i.MovementPattern, i.IsActive, 0, i.PrimaryMuscles), StringComparer.Ordinal);
 
-    private static List<ExerciseCatalogItem> Copy() => RealCatalog.Items().Select(HypotheticalAlternatives.Clone).ToList();
+    internal static List<ExerciseCatalogItem> Copy() => RealCatalog.Items().Select(HypotheticalAlternatives.Clone).ToList();
 
-    private static World Make(string name, string meaning, List<ExerciseCatalogItem> items) =>
+    internal static World Make(string name, string meaning, List<ExerciseCatalogItem> items) =>
         new(name, meaning, items, ExerciseCandidateMapper.MapCatalogFacts(items).Candidates);
 
     /// <summary>Integer tenths: the representation proposed for a contribution. A value that is not a multiple of 0.1 has no representation (null).</summary>
