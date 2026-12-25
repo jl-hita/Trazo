@@ -26,6 +26,8 @@ Update 25-12-2026 (second round): registry version 5 (100 sources, 387 evidence 
 
 Update 25-12-2026 (third round): registry version 6 (109 sources, 400 evidence links) and proposal edition 4: no proposed change. Lanza 2024 could be read only as an abstract; the 19 links of bench press variants are now `Indirect`; both seated calf raises have a `Weak` foundation because 0.7 is not supported by the trial (about 0.4 of the standing change for the whole triceps surae); `UpperBack` has a proposed definition and an extrapolation vocabulary is proposed, both pending the owner. See `docs/decimal-contributions/research/RESEARCH-V4.md`. No real coefficient changed.
 
+Update 25-12-2026 (fourth round): registry version 7 (110 sources) and proposal edition 5: no proposed change. The owner approved the definition of `UpperBack` (option A), the keeping of the inherited 1.0 for both seated calf raises (0.7 withdrawn, 0.4 not adopted) and the extrapolation vocabulary (documentation only). The seated cable row returns to Unknown / Insufficient; 28 relations with a Reasonable foundation and no evidence link are labelled; a ledger of withdrawn values and protection tests for the historical registries were added. Open: F12.5 needs a reviewer; per-link grading of 76 abstract-only sources; F12.6 (publication and activation) is the owner's decision. See `docs/decimal-contributions/research/RESEARCH-V5.md`. No real coefficient changed.
+
 | Phase | State | What exists | What is not done |
 |---|---|---|---|
 | F12.0, F12.1 | Completed | Decimal scale contract and validator. | - |

@@ -77,3 +77,7 @@ A new registry version never overwrites the previous one: bump `registryVersion`
 ### Version 6 (third research round, 2026-12-25)
 
 109 sources, 400 evidence links, 479 inferences. Lanza 2024 was read as a complete abstract (the full text is closed); 19 links of bench press variants went from `Direct` to `Indirect`; nine upper-back sources were added (RX-0011 to RX-0019); both seated calf raises have a `Weak` foundation (the magnitude 0.7 is not supported by Kinoshita 2023), so the rule of F12.3, unchanged, proposes no change. Version 5 is kept in `history/registry-v5/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V4.md`.
+
+### Version 7 (fourth research round, 2026-12-25)
+
+110 sources, 400 evidence links, 479 inferences. Decisions of the owner recorded (the definition of UpperBack, the keeping of 1.0 and the withdrawal of 0.7 for both seated calf raises); the seated cable row returns to Unknown / Insufficient (the hint stays Principal); 28 inferences with a Reasonable foundation and no evidence link carry the flag `foundation-without-link`; the per-muscle results of Kinoshita 2023 are in its links; one source added (RX-0020); Lanza 2024 stays abstract only. Version 6 is kept in `history/registry-v6/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V5.md`.

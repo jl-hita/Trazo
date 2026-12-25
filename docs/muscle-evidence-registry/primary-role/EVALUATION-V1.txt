@@ -1,5 +1,5 @@
 F12.6 PRIMARY-ROLE EVALUATION v1 (research; catalog, set 1 and registry as committed; nothing is applied, approved or activated)
-registry-version=6 rule=f5.7-candidate-1 engine=0.42.0
+registry-version=7 rule=f5.7-candidate-1 engine=0.42.0
 catalog-identity=18038e314e6c015f4d88ef94fa93cbc3f9b34708d6dc0956077f5346ea6f9bce
 contribution-set=1f18485ab8a3b8077b0355c1a561357e568bc073aaf0c577d94fea4c05feaef6
 candidate-set=98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca
@@ -30,15 +30,15 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    Serratus | 0 | 0 | 0/0/0 | 0/0/0/0/4 | 0 / 4 | 4 | 0  [reduced primary coverage]
    TibialisAnterior | 1 | 1 | 0/1/0 | 0/0/0/0/1 | 0 / 1 | 1 | 0  [reduced primary coverage]
    Triceps | 8 | 30 | 22/8/0 | 5/13/0/0/13 | 11 / 20 | 8 | 0  [many quantitative relations, few primary]
-   UpperBack | 21 | 26 | 5/21/0 | 2/0/8/0/42 | 0 / 52 | 33 | 0
+   UpperBack | 21 | 26 | 5/21/0 | 1/0/8/0/43 | 0 / 52 | 33 | 0
    Primary coverage is the number of exercises that declare the group primary: it is not volume and not the direct coverage of the selector. A reduced count is information, not a recommendation to change a coefficient.
 
 3. BY PARTICIPATION CLASS (registry class of each relation of the catalog; Unknown keeps its hint and is never read as zero)
-   Principal: relations=98 coefficients=[0.5x1 1.0x97] foundation S/R/W/I=9/65/24/0 evidence-state=Directx60 Indirectx19 Inferredx18 NotEvaluatedx1 read-differently-without-1.0=0
+   Principal: relations=97 coefficients=[0.5x1 1.0x96] foundation S/R/W/I=9/65/23/0 evidence-state=Directx59 Indirectx19 Inferredx18 NotEvaluatedx1 read-differently-without-1.0=0
    RelevantSynergist: relations=59 coefficients=[0.5x49 1.0x10] foundation S/R/W/I=0/35/24/0 evidence-state=Directx13 Indirectx15 Inferredx28 NotEvaluatedx3 read-differently-without-1.0=0
    Marginal: relations=42 coefficients=[0.0x42] foundation S/R/W/I=0/0/42/0 evidence-state=Directx20 Indirectx8 Inferredx8 NotEvaluatedx6 read-differently-without-1.0=0
    NotInvolved: relations=15 coefficients=[0.0x15] foundation S/R/W/I=0/12/3/0 evidence-state=Directx15 read-differently-without-1.0=0
-   Unknown: relations=242 coefficients=[0.0x125 0.5x19 1.0x98] foundation S/R/W/I=0/0/10/232 evidence-state=AbsentNotLocatedx178 Directx15 Indirectx13 Inferredx9 NotEvaluatedx27 read-differently-without-1.0=0
+   Unknown: relations=243 coefficients=[0.0x125 0.5x19 1.0x99] foundation S/R/W/I=0/0/10/233 evidence-state=AbsentNotLocatedx178 Directx16 Indirectx13 Inferredx9 NotEvaluatedx27 read-differently-without-1.0=0
    Principal may take less than 1.0 (bands: Principal 0.7-1.0, Synergist 0.5-0.6, Marginal 0.1-0.4, NotInvolved 0.0); a synergist never becomes primary by value; Unknown is not NotInvolved.
    Unknown relations holding a coefficient of exactly 0 in the catalog=125 (kept as legacy; this evaluation assigns none)
    NotInvolved relations whose evidence state is AbsentNotLocated=0 (absence of evidence is never read as absence of participation)
@@ -165,7 +165,7 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    romanian-deadlift | Romanian Deadlift | declared=[Glutes,Hamstrings] | role=Glutes,Hamstrings | ErectorSpinae=0.0[Unknown/Insufficient/Direct] Glutes=1.0[Principal/Reasonable/Direct] Hamstrings=1.0[Principal/Reasonable/Direct]
    rowing-machine | Rowing Machine | declared=[Lats,Quadriceps] | role= | Biceps=0.0[no-inference] ErectorSpinae=0.0[no-inference] Glutes=0.0[no-inference] Hamstrings=0.0[no-inference] Lats=0.0[no-inference] Quadriceps=0.0[no-inference] UpperBack=0.0[no-inference]
    seated-barbell-overhead-press | Seated Barbell Overhead Press | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Weak/Direct] Triceps=0.5[Unknown/Insufficient/NotEvaluated] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
-   seated-cable-row | Seated Cable Row | declared=[Lats,UpperBack] | role=Lats,UpperBack | Biceps=0.5[RelevantSynergist/Reasonable/Inferred] Deltoids=0.0[Marginal/Weak/Direct] ErectorSpinae=0.0[Unknown/Insufficient/AbsentNotLocated] Lats=1.0[Unknown/Insufficient/AbsentNotLocated] UpperBack=1.0[Principal/Weak/Direct]
+   seated-cable-row | Seated Cable Row | declared=[Lats,UpperBack] | role=Lats,UpperBack | Biceps=0.5[RelevantSynergist/Reasonable/Inferred] Deltoids=0.0[Marginal/Weak/Direct] ErectorSpinae=0.0[Unknown/Insufficient/AbsentNotLocated] Lats=1.0[Unknown/Insufficient/AbsentNotLocated] UpperBack=1.0[Unknown/Insufficient/Direct]
    seated-calf-raise | Seated Calf Raise | declared=[Calves] | role=Calves | Calves=1.0[Principal/Weak/Direct]
    seated-dumbbell-calf-raise | Seated Dumbbell Calf Raise | declared=[Calves] | role=Calves | Calves=1.0[Principal/Weak/Indirect]
    seated-dumbbell-lateral-raise | Seated Dumbbell Lateral Raise | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Reasonable/Direct] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
@@ -221,4 +221,4 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    H (Unknown without an inferred coefficient): no relation is created, no value is assigned and the role is not primary; the engine reads an absent relation as not taking part, which is the pre-existing behaviour for relations the catalog lacks.
 
 Limits: a catalog and registry evaluation, not a physiological result. Quantity consumers (volume, delivery, the half-set relevance threshold) read the coefficient by design and are not changed.
-sha256=7095f152b66a532f1bb7c9445f68af23bf130ae1f53f4253874d7e95e3a92a2b
+sha256=7904ad3b9b33a517f7f5384be24b29c36b52cdecc1dd109b6b177434fc3031c5

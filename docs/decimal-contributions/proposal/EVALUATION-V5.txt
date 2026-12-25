@@ -1,0 +1,97 @@
+DECIMAL COEFFICIENT PROPOSAL, EDITION 5 (registry version 7) against EDITIONS 4, 3, 2 and 1 (registry versions 6, 5, 4 and 3): real generator, experimental values, nothing approved, published, sealed or activated
+scenarios=134 relations=479 variants=7
+
+STATUS AND CONFIDENCE (relations)
+                           edition 1 edition 2 edition 3 edition 4 edition 5
+InheritedKeptSupported           121       121       121       121       121
+InheritedProvisional             217       217       217       217       217
+NotEvaluable                       7         7         7         7         7
+PendingEvidence                  133       132       133       134       134
+ProposedNew                        1         2         1         0         0
+confidence High                    9         9         9         9         9
+confidence Medium                115       115       115       113       113
+confidence Low                   104       105       107       110       109
+confidence Very low              251       250       248       247       248
+foundation sufficient            124       124       124       122       122
+proposed value moves               1         2         1         0         0
+D-variant value moves              7         8         7         6         6
+
+RELATIONS WHOSE RECORD CHANGED BETWEEN EDITION 4 AND EDITION 5 (status / foundation / class / decision / proposed value / evidence type)
+seated-cable-row/UpperBack: InheritedProvisional/Weak/Principal/1.0 -> InheritedProvisional/Insufficient/Unknown/1.0; D 1.0 -> 1.0; evidence: Direct on a non-hypertrophy dimension (EMG or biomechanics; not proof of growth) -> Direct on a non-hypertrophy dimension (EMG or biomechanics; not proof of growth)
+relations changed: 1
+
+variant                changed  dPlan  dSel  eff/wk  cover  hinge hamPri access superset  dStats  unexpl  dVx
+A legacy                     0      0     0  105.52  10.52   8.00  10.57  40.78     0.00    0.00       0    0
+P1 edition 1                 7     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0
+P2 edition 2                 8     61     8  105.24  10.52   8.00  10.69  40.90     0.00   -1.14       0    0
+P3 edition 3                 7     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0
+P4 edition 4                 6     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0
+P5 edition 5                 6     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0
+P6 conservative              0      0     0  105.52  10.52   8.00  10.57  40.78     0.00    0.00       0    0
+columns: changed = relations whose value differs from A; dPlan/dSel = plans (of 134) that differ from A in sets or only in the selection of exercises; eff/wk, cover, hinge, hamPri, access, superset = means per plan;
+dStats = change in effective sets per week when the plans of A are read with the variant (the same workouts, another set); unexpl = plans that differ from A although neither contains an exercise the variant touched;
+dVx = plans whose result differs when the relations no catalog list names are dropped: the variants change values of relations the lists already name, so the V-X effect is expected to be 0.
+
+PLANS THAT DIFFER BETWEEN THE VARIANTS (of 134)
+   P1 edition 1 vs P2 edition 2: 37
+   P1 edition 1 vs P3 edition 3: 0
+   P1 edition 1 vs P4 edition 4: 0
+   P1 edition 1 vs P5 edition 5: 0
+   P1 edition 1 vs P6 conservative: 53
+   P2 edition 2 vs P3 edition 3: 37
+   P2 edition 2 vs P4 edition 4: 37
+   P2 edition 2 vs P5 edition 5: 37
+   P2 edition 2 vs P6 conservative: 61
+   P3 edition 3 vs P4 edition 4: 0
+   P3 edition 3 vs P5 edition 5: 0
+   P3 edition 3 vs P6 conservative: 53
+   P4 edition 4 vs P5 edition 5: 0
+   P4 edition 4 vs P6 conservative: 53
+   P5 edition 5 vs P6 conservative: 53
+
+RELATIONS THE VARIANTS CHANGE (value in A -> variant), with the foundation of the relation
+P1 edition 1:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P2 edition 2:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   seated-dumbbell-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P3 edition 3:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P4 edition 4:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P5 edition 5:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P6 conservative:
+
+set hashes: A 1f18485ab8a3b807, P1 46e37219b56c8a1d, P2 084d684004109f4a, P3 46e37219b56c8a1d, P4 10bdf97506f16068, P5 10bdf97506f16068, P6 1f18485ab8a3b807
+history: a workout is read with the configuration it was made under and a block keeps the coefficients it was planned with, so none of the variants changes a recorded workout; dStats is what a re-read would say.
+Limits: a simulation of the selector and of the counting on synthetic scenarios; more cover or volume is not demonstrated hypertrophy; no coefficient was chosen to make plans look better; the variants are experiments, none is a candidate for activation and none is approved.
+sha256=b32329354645f8f58aae2334978d828b0c5beb432e929827e0f4a0153872b72b

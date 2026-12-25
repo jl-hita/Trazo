@@ -190,7 +190,7 @@
    "LongitudinalHypertrophy"
   ],
   "textAccess": "AbstractOnly",
-  "textAccessNote": "Abstract only (the complete abstract was read). 25-12-2026, third round: closed access; Europe PMC (not in PMC, no open PDF), OpenAlex (oa_status closed, no repository copy) and Semantic Scholar (closed) give no legal full text; three later papers cite it (a 2026 hybrid open-access trial of the bench press range of motion, whose publisher host answered the automated request with a security check that was not bypassed; a 2026 SportRxiv preprint; a 2026 EMG paper) and none was needed to read it. Tables, region figures, effect sizes and group means were not read.",
+  "textAccessNote": "Abstract only (the complete abstract was read). 25-12-2026, third round: closed access; Europe PMC (not in PMC, no open PDF), OpenAlex (oa_status closed, no repository copy) and Semantic Scholar (closed) give no legal full text; three later papers cite it (a 2026 hybrid open-access trial of the bench press range of motion, whose publisher host answered the automated request with a security check that was not bypassed; a 2026 SportRxiv preprint; a 2026 EMG paper) and none was needed to read it. Tables, region figures, effect sizes and group means were not read. Fourth round (25-12-2026): the access routes were tried again. Europe PMC lists one full-text link (the publisher, subscription required) and no PDF; OpenAlex lists two locations (the publisher's DOI and PubMed, both closed) and no repository copy; no preprint, accepted manuscript or supplementary file was found. A copy can only be obtained through an institutional library, an interlibrary loan or a request to the corresponding author; no automated request was made.",
   "publicationState": "Publicado",
   "observedResult": "10 semanas de press de banca, 3 sesiones por semana, 3-4 series de 12 repeticiones (36 s bajo tensión por serie) al 50-55 % del 1RM con 3 min de descanso; área de sección por resonancia magnética. El grupo entrenado aumentó más que el control el área del pectoral mayor, del pectoral menor, del deltoides anterior y del tríceps (P≤0,019). Dentro del grupo entrenado todos los músculos aumentaron más que el deltoides medio (P≤0,016) y el pectoral mayor más que el pectoral menor y el tríceps (P≤0,030). El resumen no da cifras por región ni tamaños del efecto.",
   "limitations": "Directo solo para el press de banca (el resumen no dice si con barra o guiado); n=13 entrenados frente a 11 controles; 50-55 % del 1RM con 36 s de tensión por serie; sin texto completo. Las comparaciones entre músculos son dentro del grupo entrenado: ordenan la respuesta de los músculos a un mismo ejercicio, no comparan ejercicios; que el deltoides medio no aumente más que el control no equivale a que no creciera.",
@@ -2407,6 +2407,28 @@
   "publicationState": "Publicado",
   "observedResult": "Con tres ejercicios (elevación lateral inclinada con mancuernas, face pull de pie y remo inclinado con mancuernas) las fuerzas musculares estimadas del deltoides posterior fueron mayores en la elevación lateral inclinada y en el face pull que en el remo (hasta unos 48 N de diferencia).",
   "limitations": "Fuerzas estimadas por modelo, no medidas; 10 varones; solo el deltoides posterior; no mide el trapecio ni el crecimiento.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0020",
+  "authors": "Cidrais M; Teodósio C; Correia JM; Vila-Chã C; Pezarat-Correia P; Bruno PM; Mendonca GV",
+  "year": 2026,
+  "title": "Adaptation of Muscles With Different Physiological Properties to Resistance Training With and Without Bloodflow Restriction",
+  "journal": "Sports health",
+  "doi": "10.1177/19417381261459244",
+  "pmid": "42396840",
+  "studyType": "Ensayo aleatorizado con control activo (dos regímenes unilaterales de flexión plantar), ecografía panorámica, 4 semanas",
+  "population": "28 adultos sanos",
+  "dimensions": [
+   "LongitudinalHypertrophy"
+  ],
+  "textAccess": "AbstractOnly",
+  "textAccessNote": "Abstract read in Europe PMC (25-12-2026); no full text consulted. No relation is linked: the abstract does not say whether the plantar flexion was standing or seated.",
+  "publicationState": "Published",
+  "observedResult": "Con 4 series de 10 repeticiones al 75 % del 1RM, 5 sesiones por semana durante 4 semanas, el sóleo ganó entre un 12 y un 15 % con ambos regímenes (alta carga y baja carga con restricción de flujo); el gastrocnemio lateral ganó cerca del 12 % solo con alta carga (frente a un 4 % con baja carga y restricción); el gastrocnemio medial no mostró cambios significativos con ninguno.",
+  "limitations": "Resumen solo; 4 semanas de alta frecuencia; ecografía; no distingue rodilla extendida o flexionada en el resumen; no sustituye a un ensayo de ejercicios del catálogo.",
   "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"

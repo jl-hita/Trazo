@@ -1,0 +1,46 @@
+{
+ "registryVersion": 6,
+ "schemaVersion": 1,
+ "createdOn": "2026-12-25",
+ "basis": "Muscle-model proposal of 2026-12-20 (audit dossier, outside the repository) and the scientific source register of the same dossier (REF-0001 to REF-0091). Version 2 adds only what is listed under supersedes; nothing else was added or re-graded.",
+ "coefficientsIncluded": false,
+ "supersedes": {
+  "registryVersion": 5,
+  "note": "Changes in version 6 (research of 2026-12-25, third round): nine sources added (RX-0011 to RX-0019: EMG and anatomy of the upper back, the Y-raise and the face pull; a whole-programme trial of the trapezius; a model of the posterior deltoid); REF-0009 (Lanza 2024) read as a complete abstract only, full text not obtainable; its links to variants of the bench press regraded from Direct to Indirect; the Direct evidence of the standing calf raise linked; the foundation of the seated machine calf raise and of the seated dumbbell calf raise lowered from Reasonable to Weak because the whole-triceps-surae ratio of the trial (about 0.4 of the standing change) does not support 0.7; the seated cable row of the upper back moved from Unknown/Insufficient to Principal/Weak. The complete version 5 is in history/registry-v5. Changes in version 5 (research of 2026-12-25, second round): REF-0012, REF-0043 and REF-0023 read as partial text from legal open copies; two sources added (RX-0009, RX-0010: surface EMG of the seated row); two links of each Romanian deadlift relation regraded from Direct to Indirect (REF-0012 is the same trial as REF-0039; REF-0043 is a secondary analysis of the 45-degree hip extension trial); links added for the overhead presses (Indirect, REF-0009) and the Smith machine squat (Direct, REF-0023); class and foundation of the triceps relations of two presses revised (Unknown/Insufficient to RelevantSynergist/Weak); the extrapolation to the seated dumbbell calf raise held (flag extrapolation-held); search notes on eleven relations. The earlier state of each inference is kept in its previous field and the complete version 4 is kept in history/registry-v4. Version 3 and earlier are kept in the repository history. Changes in version 4 (research of 2026-12-25): eight sources read from an open copy (REF-0001 and REF-0039 as preprints, REF-0006, REF-0017, REF-0024, REF-0026, REF-0036, REF-0037), five sources added (RX-0004 to RX-0008), 14 evidence links added (13 from the five new sources and one from RX-0001), class and foundation of one inference changed (bulgarian-split-squat / Quadriceps), the evidence of 14 inferences revised, a search note on seven relations without evidence and a limits note on two Romanian deadlift relations and four links of two adduction relations regraded from Direct to Indirect (the two trials trained the Copenhagen adduction exercise); the earlier state of each inference is kept in its previous field. Versions 1 and 2 (PR 426, PR 427) are kept in the repository history. Changes in version 3: REF-0047 (Maeo 2021) and REF-0005 (Krause Neto 2025) read as partial text; source RX-0002 of version 2 removed because it duplicated REF-0039 (Morin 2025), and RX-0003 (Pereira 2024) keeps its id. Changes in version 2, kept: REF-0007 read in full; source RX-0001 and its evidence link added for seated-calf-raise / Calves (review D-38); source RX-0003 (Pereira 2024) added from the D-31 search, not yet linked to any relation."
+ },
+ "files": {
+  "sources.json": "358de18c7a3a63ffea80553ee4a21731a9520a526c139cfd9c025e334e8e6025",
+  "evidence.json": "6eb1868a8295fd547ea5831a517172fac019d46cbcb2b858833c7323cbb49cfb",
+  "inferences.json": "6516025e10a3d536f1692571347f59cfe85ce84dad237406940f51dc45ea22b9"
+ },
+ "counts": {
+  "sources": 109,
+  "evidence": 400,
+  "inferences": 479
+ },
+ "byClass": {
+  "Marginal": 50,
+  "NotInvolved": 15,
+  "Principal": 98,
+  "RelevantSynergist": 59,
+  "Unknown": 257
+ },
+ "byFoundation": {
+  "Insufficient": 247,
+  "Reasonable": 113,
+  "Solid": 9,
+  "Weak": 110
+ },
+ "byEvidenceState": {
+  "AbsentNotLocated": 185,
+  "Direct": 129,
+  "Indirect": 58,
+  "Inferred": 64,
+  "NotEvaluated": 43
+ },
+ "byCatalogStatus": {
+  "InCatalog": 456,
+  "OutsideModel": 7,
+  "ProposedNewRelation": 16
+ }
+}

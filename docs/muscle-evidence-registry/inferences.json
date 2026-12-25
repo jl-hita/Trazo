@@ -606,12 +606,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-band-row-Deltoids",
@@ -1003,12 +1017,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
-  "flags": [],
+  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-barbell-curl-Forearms",
@@ -1101,12 +1129,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-barbell-row-Deltoids",
@@ -1204,14 +1246,14 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of a prone barbell row (Fischer 2025, abstract): the transverse trapezius, the posterior deltoid and the latissimus were recorded; it shows loading, not participation in growth; the support of the trunk of that exercise is not described, so it is not read as the bent-over row of the catalog. Class and foundation unchanged (EMG alone cannot declare a class).",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of a prone barbell row (Fischer 2025, abstract): the transverse trapezius, the posterior deltoid and the latissimus were recorded; it shows loading, not participation in growth; the support of the trunk of that exercise is not described, so it is not read as the bent-over row of the catalog. Class and foundation unchanged (EMG alone cannot declare a class). | v7 per structure: transverse (middle) trapezius recorded (EMG of a prone barbell row); upper trapezius and rhomboids not recorded in the abstract. Aggregate group: loading shown for one structure, participation and growth not shown.",
   "flags": [
    "search-v4",
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -1245,6 +1287,18 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0014-barbell-row-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of a prone barbell row (Fischer 2025, abstract): the transverse trapezius, the posterior deltoid and the latissimus were recorded; it shows loading, not participation in growth; the support of the trunk of that exercise is not described, so it is not read as the bent-over row of the catalog. Class and foundation unchanged (EMG alone cannot declare a class).",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -1265,12 +1319,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
-  "flags": [],
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-bench-press-Chest",
@@ -1407,12 +1475,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-bent-knee-inverted-row-Deltoids",
@@ -1505,12 +1587,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
-  "flags": [],
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-bodyweight-reverse-lunge-Glutes",
@@ -1896,12 +1992,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
-  "flags": [],
+  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-cable-external-rotation-Deltoids",
@@ -2547,12 +2657,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-chest-supported-db-row-Deltoids",
@@ -2645,12 +2769,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-chest-supported-kettlebell-row-Deltoids",
@@ -2743,12 +2881,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-chest-supported-machine-row-Deltoids",
@@ -2841,12 +2993,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-chest-supported-t-bar-row-Deltoids",
@@ -3991,12 +4157,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-dumbbell-bent-over-row-Deltoids",
@@ -4116,12 +4296,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
-  "flags": [],
+  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-dumbbell-curl-Forearms",
@@ -4694,11 +4888,11 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: see the shrug (Ekstrom 2003, Johnson 1994, abstracts).",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: see the shrug (Ekstrom 2003, Johnson 1994, abstracts). | v7: as the shrug.",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -4713,6 +4907,19 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0011-dumbbell-shrug-UpperBack",
+     "EV-RX-0016-dumbbell-shrug-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: see the shrug (Ekstrom 2003, Johnson 1994, abstracts).",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -4733,12 +4940,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
-  "flags": [],
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-elevated-pike-push-up-Deltoids",
@@ -4913,14 +5134,14 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: no EMG or trial of the face pull for the trapezius was found in a second search (Europe PMC, 25-12-2026: face pull in title or abstract returns a modelling study of the posterior deltoid and nothing else); the class rests on the movement (horizontal abduction and external rotation with scapular retraction).",
+  "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: no EMG or trial of the face pull for the trapezius was found in a second search (Europe PMC, 25-12-2026: face pull in title or abstract returns a modelling study of the posterior deltoid and nothing else); the class rests on the movement (horizontal abduction and external rotation with scapular retraction). | v7 per structure: no study of the trapezius or the rhomboids in the face pull; the movement (horizontal abduction with external rotation) is the one in which the middle and lower trapezius and the rhomboid major were active in other studies. Aggregate group: anatomy only.",
   "flags": [
    "search-v4",
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -4950,6 +5171,16 @@
     "evidenceState": "Inferred",
     "evidenceIds": [],
     "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: no EMG or trial of the face pull for the trapezius was found in a second search (Europe PMC, 25-12-2026: face pull in title or abstract returns a modelling study of the posterior deltoid and nothing else); the class rests on the movement (horizontal abduction and external rotation with scapular retraction).",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-25"
    }
@@ -6363,14 +6594,14 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of prone and Y exercises (Ekstrom 2003, Adachi 2022, Hwang 2025; abstracts and open text of one): the lower trapezius at 46-63 % and the rhomboid major at 35-54 % of the maximal voluntary contraction without external load, the middle trapezius in prone horizontal extension; none is the loaded incline bench Y-raise. It shows that the movement loads the lower and middle trapezius and the rhomboids; class and foundation unchanged.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of prone and Y exercises (Ekstrom 2003, Adachi 2022, Hwang 2025; abstracts and open text of one): the lower trapezius at 46-63 % and the rhomboid major at 35-54 % of the maximal voluntary contraction without external load, the middle trapezius in prone horizontal extension; none is the loaded incline bench Y-raise. It shows that the movement loads the lower and middle trapezius and the rhomboids; class and foundation unchanged. | v7 per structure: lower trapezius, loaded in unloaded or prone Y variants (EMG); middle trapezius and rhomboids, probable (EMG of related movements); upper trapezius, no support. Aggregate group: loading plausible, participation and growth not shown.",
   "flags": [
    "search-v4",
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -6406,6 +6637,20 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0011-incline-bench-y-raise-UpperBack",
+     "EV-RX-0012-incline-bench-y-raise-UpperBack",
+     "EV-RX-0018-incline-bench-y-raise-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of prone and Y exercises (Ekstrom 2003, Adachi 2022, Hwang 2025; abstracts and open text of one): the lower trapezius at 46-63 % and the rhomboid major at 35-54 % of the maximal voluntary contraction without external load, the middle trapezius in prone horizontal extension; none is the loaded incline bench Y-raise. It shows that the movement loads the lower and middle trapezius and the rhomboids; class and foundation unchanged.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -6426,12 +6671,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
-  "flags": [],
+  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-incline-db-press-Chest",
@@ -6653,12 +6912,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-inverted-row-Deltoids",
@@ -6871,12 +7144,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-kneeling-cable-row-Deltoids",
@@ -7298,12 +7585,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
-  "flags": [],
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-lying-leg-raise-Abdominals",
@@ -7470,12 +7771,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
-  "flags": [],
+  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-machine-calf-raise-Calves",
@@ -7494,12 +7809,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
-  "flags": [],
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-machine-chest-fly-Chest",
@@ -8072,12 +8401,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-one-arm-seated-cable-row-Deltoids",
@@ -8625,12 +8968,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-pendlay-row-Deltoids",
@@ -9144,12 +9501,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
-  "flags": [],
+  "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Estudios en no entrenados; la diferencia por longitud muscular es discutida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-pull-up-Biceps",
@@ -10137,12 +10508,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-seated-cable-row-Deltoids",
@@ -10225,9 +10610,9 @@
   "family": "F13",
   "researchLevel": "Referencia",
   "catalogStatus": "InCatalog",
-  "class": "Principal",
+  "class": "Unknown",
   "classHint": "Principal",
-  "foundation": "Weak",
+  "foundation": "Insufficient",
   "evidenceState": "Direct",
   "evidenceIds": [
    "EV-RX-0009-seated-cable-row-UpperBack",
@@ -10236,15 +10621,16 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewedPlusV6",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion. | v5: two surface-EMG studies of the seated row (Padovan 2026, two reports, 14 trained men, read in open text) show that the upper, middle and lower trapezius, the posterior and lateral deltoid and the latissimus dorsi are excited in the exercise, the trapezius more with a wide grip and the latissimus more with a narrow one. EMG shows excitation, not growth, and cannot set a class or a value; no trial measures growth of a trapezius or rhomboid after a row. Class Unknown and foundation Insufficient are unchanged. | v6: the group is read as the trapezius (upper, middle and lower) and the rhomboids (proposal pending approval, see docs/decimal-contributions/research/UPPERBACK-DEFINITION.md). Evidence: surface EMG of the exercise itself (Padovan 2026, two reports: all three parts of the trapezius excited, more with a wide grip) and a whole-programme trial in which the upper trapezius area grew 10-14 % in 11 weeks with a seated row among the upper-body exercises (Rønnestad 2007, abstract and open dataset; not attributable to the row). The class Principal rests on anatomy (the exercise is scapular retraction against load) and EMG; no trial of rows measures the middle or lower trapezius or the rhomboids. Class Unknown to Principal and foundation Insufficient to Weak; no value follows from a Weak foundation.",
+  "basis": "ProposalReviewedPlusV7",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion. | v5: two surface-EMG studies of the seated row (Padovan 2026, two reports, 14 trained men, read in open text) show that the upper, middle and lower trapezius, the posterior and lateral deltoid and the latissimus dorsi are excited in the exercise, the trapezius more with a wide grip and the latissimus more with a narrow one. EMG shows excitation, not growth, and cannot set a class or a value; no trial measures growth of a trapezius or rhomboid after a row. Class Unknown and foundation Insufficient are unchanged. | v6: the group is read as the trapezius (upper, middle and lower) and the rhomboids (definition approved by the owner on 2026-12-25, see docs/decimal-contributions/research/UPPERBACK-DEFINITION.md). Evidence: surface EMG of the exercise itself (Padovan 2026, two reports: all three parts of the trapezius excited, more with a wide grip) and a whole-programme trial in which the upper trapezius area grew 10-14 % in 11 weeks with a seated row among the upper-body exercises (Rønnestad 2007, abstract and open dataset; not attributable to the row). The class Principal rests on anatomy (the exercise is scapular retraction against load) and EMG; no trial of rows measures the middle or lower trapezius or the rhomboids. Class Unknown to Principal and foundation Insufficient to Weak; no value follows from a Weak foundation. | v7 critical review (fourth round): the class Principal and the foundation Weak given in version 6 are withdrawn and the relation returns to Unknown/Insufficient with the hint Principal. Reason: for the aggregate group the evidence shows relevant loading of some structures (surface EMG of the exercise itself: the trapezius, in the studies of Padovan 2026) and shows nothing about the rhomboids; the only growth link (Rønnestad 2007) is a whole-programme result for the upper trapezius that cannot be attributed to the row; EMG alone cannot declare a class (rule of the registry). Scapular movement, EMG amplitude, participation and growth stimulus are four different things and the registry only has the first two. The legacy 1.0 stays as an inherited provisional value.",
   "flags": [
    "search-v4",
-   "emg-added-v5"
+   "emg-added-v5",
+   "emg-alone-cannot-declare-principal"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -10283,6 +10669,20 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion. | v5: two surface-EMG studies of the seated row (Padovan 2026, two reports, 14 trained men, read in open text) show that the upper, middle and lower trapezius, the posterior and lateral deltoid and the latissimus dorsi are excited in the exercise, the trapezius more with a wide grip and the latissimus more with a narrow one. EMG shows excitation, not growth, and cannot set a class or a value; no trial measures growth of a trapezius or rhomboid after a row. Class Unknown and foundation Insufficient are unchanged.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-RX-0009-seated-cable-row-UpperBack",
+     "EV-RX-0010-seated-cable-row-UpperBack",
+     "EV-RX-0017-seated-cable-row-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion. | v5: two surface-EMG studies of the seated row (Padovan 2026, two reports, 14 trained men, read in open text) show that the upper, middle and lower trapezius, the posterior and lateral deltoid and the latissimus dorsi are excited in the exercise, the trapezius more with a wide grip and the latissimus more with a narrow one. EMG shows excitation, not growth, and cannot set a class or a value; no trial measures growth of a trapezius or rhomboid after a row. Class Unknown and foundation Insufficient are unchanged. | v6: the group is read as the trapezius (upper, middle and lower) and the rhomboids (definition approved by the owner on 2026-12-25, see docs/decimal-contributions/research/UPPERBACK-DEFINITION.md). Evidence: surface EMG of the exercise itself (Padovan 2026, two reports: all three parts of the trapezius excited, more with a wide grip) and a whole-programme trial in which the upper trapezius area grew 10-14 % in 11 weeks with a seated row among the upper-body exercises (Rønnestad 2007, abstract and open dataset; not attributable to the row). The class Principal rests on anatomy (the exercise is scapular retraction against load) and EMG; no trial of rows measures the middle or lower trapezius or the rhomboids. Class Unknown to Principal and foundation Insufficient to Weak; no value follows from a Weak foundation.",
+    "basis": "ProposalReviewedPlusV6",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -10303,14 +10703,15 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewedPlusV6",
-  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v6 decision (third round, full text re-read): the seated machine calf raise is the exercise Kinoshita 2023 trained, so the link is Direct. The size of the effect does not support 0.7 for the group: in 12 weeks of 5x10 at 70 % of 1RM, twice a week, the whole triceps surae grew +2.1 % seated against +5.6 % standing (between legs p=0.011, d=0.88), a ratio of about 0.4 of the standing change; the lateral and medial gastrocnemius did not grow significantly seated (+1.7 % and +0.6 %, within-leg p=0.147-0.508) and the soleus grew as much as standing (+2.9 % against +2.1 %, p=0.410, d=0.2). A ratio of 0.4 lies in the band of a Marginal relation (0.1 to 0.4), not in the band of the Principal class the relation carries (0.7 to 1.0), so class and value are not coherent with the data; the group value also depends on how the catalog weighs the gastrocnemius and the soleus inside Calves, which it does not state. It is one within-participant trial of 14 untrained adults with no control group (the authors argue the repeatability of the measures), unreplicated, and the interval of the ratio was not read (the intervals of the changes are in the figures of the paper). The foundation is lowered from Reasonable to Weak: the direction (less than standing, in the gastrocnemius) is supported, the magnitude of 0.7 is not. The legacy value 1.0 is kept as a provisional working value; the trial points to a lower figure for the group, and the owner decides whether to weigh Calves by muscle or to split it.",
+  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v6 decision (third round, full text re-read): the seated machine calf raise is the exercise Kinoshita 2023 trained, so the link is Direct. The size of the effect does not support 0.7 for the group: in 12 weeks of 5x10 at 70 % of 1RM, twice a week, the whole triceps surae grew +2.1 % seated against +5.6 % standing (between legs p=0.011, d=0.88), a ratio of about 0.4 of the standing change; the lateral and medial gastrocnemius did not grow significantly seated (+1.7 % and +0.6 %, within-leg p=0.147-0.508) and the soleus grew as much as standing (+2.9 % against +2.1 %, p=0.410, d=0.2). A ratio of 0.4 lies in the band of a Marginal relation (0.1 to 0.4), not in the band of the Principal class the relation carries (0.7 to 1.0), so class and value are not coherent with the data; the group value also depends on how the catalog weighs the gastrocnemius and the soleus inside Calves, which it does not state. It is one within-participant trial of 14 untrained adults with no control group (the authors argue the repeatability of the measures), unreplicated, and the interval of the ratio was not read (the intervals of the changes are in the figures of the paper). The foundation is lowered from Reasonable to Weak: the direction (less than standing, in the gastrocnemius) is supported, the magnitude of 0.7 is not. The legacy value 1.0 is kept as a provisional working value; the trial points to a lower figure for the group, and the owner decides whether to weigh Calves by muscle or to split it. | v7: owner decision of 2026-12-25 (approved): the inherited 1.0 stays as a provisional, undemonstrated value; the 0.7 is withdrawn; 0.4 is not adopted; the ratio of growth seen by Kinoshita 2023 is not a contribution coefficient of the model. Per muscle in that trial (standing / seated change of muscle volume, 12 weeks, 14 untrained adults, one leg each): lateral gastrocnemius +12.4 % / +1.7 %, medial gastrocnemius +9.2 % / +0.6 %, soleus +2.1 % / +2.9 %, whole triceps surae +5.6 % / +2.1 %.",
   "flags": [
    "evidence-added-v2",
-   "magnitude-not-supported"
+   "magnitude-not-supported",
+   "owner-decision-2026-12-25"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -10324,6 +10725,18 @@
     "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas.",
     "basis": "ProposalReviewedPlusD38",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-RX-0001-seated-calf-raise-Calves"
+    ],
+    "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v6 decision (third round, full text re-read): the seated machine calf raise is the exercise Kinoshita 2023 trained, so the link is Direct. The size of the effect does not support 0.7 for the group: in 12 weeks of 5x10 at 70 % of 1RM, twice a week, the whole triceps surae grew +2.1 % seated against +5.6 % standing (between legs p=0.011, d=0.88), a ratio of about 0.4 of the standing change; the lateral and medial gastrocnemius did not grow significantly seated (+1.7 % and +0.6 %, within-leg p=0.147-0.508) and the soleus grew as much as standing (+2.9 % against +2.1 %, p=0.410, d=0.2). A ratio of 0.4 lies in the band of a Marginal relation (0.1 to 0.4), not in the band of the Principal class the relation carries (0.7 to 1.0), so class and value are not coherent with the data; the group value also depends on how the catalog weighs the gastrocnemius and the soleus inside Calves, which it does not state. It is one within-participant trial of 14 untrained adults with no control group (the authors argue the repeatability of the measures), unreplicated, and the interval of the ratio was not read (the intervals of the changes are in the figures of the paper). The foundation is lowered from Reasonable to Weak: the direction (less than standing, in the gastrocnemius) is supported, the magnitude of 0.7 is not. The legacy value 1.0 is kept as a provisional working value; the trial points to a lower figure for the group, and the owner decides whether to weigh Calves by muscle or to split it.",
+    "basis": "ProposalReviewedPlusV6",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -10344,14 +10757,15 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewedPlusV6",
-  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not. | v5 decision: the link to the seated machine calf raise of Kinoshita 2023 (full text) is kept as Indirect, but the extrapolation is held as insufficient to move the value (flag extrapolation-held): the position of knee, hip and ankle and the vertical load on the thighs are the same as in the machine (functional equivalence and mechanical similarity), but no study compares or measures the dumbbell variant (equivalence of growth is not demonstrated), the dumbbell on the knees limits load, stability and range, and the study is one within-participant comparison of muscle volume in 14 untrained adults with no control group. The value 0.7 is the reference of 2026-12-20, not a measured one. The legacy value 1.0 stays as a provisional working value; the absence of evidence for the variant does not show that 1.0 is right either. | v6: the extrapolation from the seated machine calf raise is kept as Indirect and the foundation is lowered from Reasonable to Weak, with the machine relation (the trial points to about 0.4 of the standing change for the whole triceps surae, not 0.7, and nobody measured the dumbbell variant). The hold flag stays as a record of the decision of 25-12-2026; the value no longer depends on it.",
+  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not. | v5 decision: the link to the seated machine calf raise of Kinoshita 2023 (full text) is kept as Indirect, but the extrapolation is held as insufficient to move the value (flag extrapolation-held): the position of knee, hip and ankle and the vertical load on the thighs are the same as in the machine (functional equivalence and mechanical similarity), but no study compares or measures the dumbbell variant (equivalence of growth is not demonstrated), the dumbbell on the knees limits load, stability and range, and the study is one within-participant comparison of muscle volume in 14 untrained adults with no control group. The value 0.7 is the reference of 2026-12-20, not a measured one. The legacy value 1.0 stays as a provisional working value; the absence of evidence for the variant does not show that 1.0 is right either. | v6: the extrapolation from the seated machine calf raise is kept as Indirect and the foundation is lowered from Reasonable to Weak, with the machine relation (the trial points to about 0.4 of the standing change for the whole triceps surae, not 0.7, and nobody measured the dumbbell variant). The hold flag stays as a record of the decision of 25-12-2026; the value no longer depends on it. | v7: owner decision of 2026-12-25 (approved): the inherited 1.0 stays as a provisional, undemonstrated value; the 0.7 is withdrawn; 0.4 is not adopted; the ratio of growth seen by Kinoshita 2023 is not a contribution coefficient of the model. Per muscle in that trial (standing / seated change of muscle volume, 12 weeks, 14 untrained adults, one leg each): lateral gastrocnemius +12.4 % / +1.7 %, medial gastrocnemius +9.2 % / +0.6 %, soleus +2.1 % / +2.9 %, whole triceps surae +5.6 % / +2.1 %. This relation was never measured: it is an extrapolation of the stimulus from the machine exercise (same joint configuration, another implement).",
   "flags": [
    "evidence-added-v4",
-   "extrapolation-held"
+   "extrapolation-held",
+   "owner-decision-2026-12-25"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -10388,6 +10802,18 @@
     ],
     "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not. | v5 decision: the link to the seated machine calf raise of Kinoshita 2023 (full text) is kept as Indirect, but the extrapolation is held as insufficient to move the value (flag extrapolation-held): the position of knee, hip and ankle and the vertical load on the thighs are the same as in the machine (functional equivalence and mechanical similarity), but no study compares or measures the dumbbell variant (equivalence of growth is not demonstrated), the dumbbell on the knees limits load, stability and range, and the study is one within-participant comparison of muscle volume in 14 untrained adults with no control group. The value 0.7 is the reference of 2026-12-20, not a measured one. The legacy value 1.0 stays as a provisional working value; the absence of evidence for the variant does not show that 1.0 is right either.",
     "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0001-seated-dumbbell-calf-raise-Calves"
+    ],
+    "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not. | v5 decision: the link to the seated machine calf raise of Kinoshita 2023 (full text) is kept as Indirect, but the extrapolation is held as insufficient to move the value (flag extrapolation-held): the position of knee, hip and ankle and the vertical load on the thighs are the same as in the machine (functional equivalence and mechanical similarity), but no study compares or measures the dumbbell variant (equivalence of growth is not demonstrated), the dumbbell on the knees limits load, stability and range, and the study is one within-participant comparison of muscle volume in 14 untrained adults with no control group. The value 0.7 is the reference of 2026-12-20, not a measured one. The legacy value 1.0 stays as a provisional working value; the absence of evidence for the variant does not show that 1.0 is right either. | v6: the extrapolation from the seated machine calf raise is kept as Indirect and the foundation is lowered from Reasonable to Weak, with the machine relation (the trial points to about 0.4 of the standing change for the whole triceps surae, not 0.7, and nobody measured the dumbbell variant). The hold flag stays as a record of the decision of 25-12-2026; the value no longer depends on it.",
+    "basis": "ProposalReviewedPlusV6",
     "evaluatedOn": "2026-12-25"
    }
   ]
@@ -10536,11 +10962,11 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: the shrug is an exercise of the catalog whose only group is UpperBack; its activity is of the upper trapezius (Ekstrom 2003, abstract); anatomy: Johnson 1994 (abstract). Class and foundation unchanged (EMG and anatomy cannot declare a class).",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: the shrug is an exercise of the catalog whose only group is UpperBack; its activity is of the upper trapezius (Ekstrom 2003, abstract); anatomy: Johnson 1994 (abstract). Class and foundation unchanged (EMG and anatomy cannot declare a class). | v7: the definition approved by the owner includes the upper trapezius, which the shrug loads; the group has no other evidence for it than EMG and anatomy.",
   "flags": [],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -10555,6 +10981,19 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0011-shrug-UpperBack",
+     "EV-RX-0016-shrug-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v6: the shrug is an exercise of the catalog whose only group is UpperBack; its activity is of the upper trapezius (Ekstrom 2003, abstract); anatomy: Johnson 1994 (abstract). Class and foundation unchanged (EMG and anatomy cannot declare a class).",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -10742,12 +11181,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-single-arm-db-row-Deltoids",
@@ -10818,14 +11271,14 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of a one-arm row (Andersen 2012, abstract, 17 women): the lower and middle trapezius were more active than the upper trapezius; the implement is not named. It shows loading, not growth; class and foundation unchanged.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of a one-arm row (Andersen 2012, abstract, 17 women): the lower and middle trapezius were more active than the upper trapezius; the implement is not named. It shows loading, not growth; class and foundation unchanged. | v7 per structure: lower and middle trapezius more active than the upper (EMG, women); rhomboids not recorded. Aggregate group: loading shown for two structures, participation and growth not shown.",
   "flags": [
    "search-v4",
    "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 6,
+  "registryVersion": 7,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -10857,6 +11310,18 @@
      "EV-RX-0015-single-arm-db-row-UpperBack"
     ],
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 6,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0015-single-arm-db-row-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v6: EMG of a one-arm row (Andersen 2012, abstract, 17 women): the lower and middle trapezius were more active than the upper trapezius; the implement is not named. It shows loading, not growth; class and foundation unchanged.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-25"
    }
@@ -11199,12 +11664,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
-  "flags": [],
+  "limitations": "No entrenados; 14 participantes; comparación pierna a pierna. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "No entrenados; 14 participantes; comparación pierna a pierna.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-smith-machine-incline-bench-press-Chest",
@@ -12187,12 +12666,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-t-bar-row-Deltoids",
@@ -12806,12 +13299,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Un ensayo en no entrenados.",
-  "flags": [],
+  "limitations": "Un ensayo en no entrenados. | v7: the foundation Reasonable was inherited from the confidence of the 2026-12-20 proposal and no evidence link supports it; the relation is not traceable under F12.3, so the foundation cannot move any value. Whether to lower it to Weak is a decision of the owner (no value effect).",
+  "flags": [
+   "foundation-without-link"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 7,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Un ensayo en no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-wide-grip-seated-cable-row-Deltoids",

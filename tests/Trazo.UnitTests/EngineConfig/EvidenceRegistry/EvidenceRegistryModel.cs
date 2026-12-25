@@ -42,7 +42,7 @@ public sealed class EvidenceRegistryData
 
     /// <summary>The registry as it was in an earlier version (kept under history/ so the reports built on it stay reproducible); the current one when the version is the current one.</summary>
     public static EvidenceRegistryData LoadVersion(int registryVersion) =>
-        registryVersion is 3 or 4 or 5 ? Load(Path.Combine(Folder(), "history", $"registry-v{registryVersion}")) : Load();
+        registryVersion is 3 or 4 or 5 or 6 ? Load(Path.Combine(Folder(), "history", $"registry-v{registryVersion}")) : Load();
 
     public static EvidenceRegistryData Load(string? folder = null)
     {

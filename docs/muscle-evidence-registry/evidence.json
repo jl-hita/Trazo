@@ -5118,7 +5118,7 @@
   "nature": "Direct",
   "documentConsulted": "FullText",
   "population": "14 adultos sanos no entrenados (7 mujeres, 7 varones)",
-  "design": "Ensayo intraindividuo (una pierna de pie, otra sentada), sin grupo control",
+  "design": "Ensayo intraindividuo (una pierna de pie, otra sentada), sin grupo control | v7 per muscle (standing / seated): lateral gastrocnemius +12.4 % / +1.7 %, medial gastrocnemius +9.2 % / +0.6 %, soleus +2.1 % / +2.9 %, whole triceps surae +5.6 % / +2.1 % (muscle volume by MRI); the group Calves aggregates muscles that responded differently.",
   "supports": "INF-seated-calf-raise-Calves",
   "gradedBy": "review-D-38",
   "reviewState": "Provisional"
@@ -5426,7 +5426,7 @@
   "nature": "Direct",
   "documentConsulted": "FullText",
   "population": "14 adultos sanos no entrenados, 12 semanas",
-  "design": "Within-participant comparison of the standing (knee extended) and seated calf raise on machines; the standing leg is the reference of the study, so this link is the Direct evidence of the standing exercise: whole triceps surae volume +5.6 % (lateral gastrocnemius +12.4 %, medial +9.2 %, soleus +2.1 %)",
+  "design": "Within-participant comparison of the standing (knee extended) and seated calf raise on machines; the standing leg is the reference of the study, so this link is the Direct evidence of the standing exercise: whole triceps surae volume +5.6 % (lateral gastrocnemius +12.4 %, medial +9.2 %, soleus +2.1 %) | v7 per muscle (standing / seated): lateral gastrocnemius +12.4 % / +1.7 %, medial gastrocnemius +9.2 % / +0.6 %, soleus +2.1 % / +2.9 %, whole triceps surae +5.6 % / +2.1 % (muscle volume by MRI); the group Calves aggregates muscles that responded differently.",
   "supports": "INF-standing-calf-raise-Calves",
   "gradedBy": "review-2026-12-25c",
   "reviewState": "Provisional"

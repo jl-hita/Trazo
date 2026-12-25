@@ -1,56 +1,67 @@
-# Extrapolating a result from one exercise or apparatus to another: a proposed vocabulary
+# Extrapolating a result from one exercise or apparatus to another
 
-Status: **proposal of the researcher (2026-12-25, third round), pending the owner's decision.** No rule, threshold or eligibility criterion of F12.3 was changed, and no category was added to the registry schema.
+Status: **the concept and the development of the vocabulary were approved by the owner on 2026-12-25 (fourth round).** This document is documentation. No rule, threshold or eligibility criterion of F12.3 changed, no engine rule was added, and no data was migrated.
 
-## The problem
+## 1. The three dimensions (approved)
 
-The registry has two link natures for a longitudinal result: `Direct` (the source trained the exercise of the relation) and `Indirect` (it did not). That is too coarse for cases like these:
-
-* the seated calf raise on a **machine** was trained (Kinoshita 2023) and the seated calf raise with a **dumbbell** was not;
-* the bench press was trained (Lanza 2024) and the dumbbell press, the incline press and the Smith press were not;
-* the stiff-leg deadlift was trained (Kassiano 2024, Morin 2025) and the Romanian deadlift was not.
-
-A reviewer reading "Indirect" cannot tell a near neighbour (same joint configuration, another implement) from a far one (another pattern).
-
-## What the three levels mean
-
-| Level | Question | How it is established |
-|---|---|---|
-| Functional equivalence | Does the exercise ask the same joint action of the same muscles? | Anatomy and mechanics: joint positions, line of load, muscle length at the loaded range |
-| Mechanical similarity | Is the external moment, the range, the resistance profile and the stability demand comparable? | Biomechanics, EMG of both exercises in the same study when it exists |
-| Equivalence of growth | Does the exercise produce the same growth per set? | **Only a study that measures both** (or the same exercise on both implements) |
-
-The first two are reasoning and measurement of the **stimulus**; the third is the measurement of the **response**. A result can be carried across the first two levels as a hypothesis; it becomes a finding about the new exercise only with the third.
-
-## Proposed categories of an `Indirect` link
-
-| Category | Definition | Example | What may it do |
+| Dimension | Question | How it is established | What it can and cannot say |
 |---|---|---|---|
-| 1. Same exercise, same implement | The source trained exactly this exercise | Seated machine calf raise (Kinoshita) | Direct (unchanged) |
-| 2. Same pattern, another variant | Same pattern and muscles; another grip, angle, tempo or technique | Paused bench press from the bench press | Indirect; a value follows only if the plausible range is narrow |
-| 3. Same joint configuration, another implement | Same joint positions and load line; the implement, the support or the stability demand differ | Dumbbell on the knees from the seated machine | Indirect; **never moves a value**; flagged as extrapolation of the stimulus, not of the response |
-| 4. Same muscle, another mechanical function | The muscle is trained but the lengthened position, the range or the resistance profile differ | Stiff-leg to Romanian deadlift; cable to dumbbell fly | Indirect; contributes to confidence only |
-| 5. Indirect between exercises | The result is borrowed from a different exercise of the same muscle | Lat pulldown for the biceps in a pull-up | Indirect; context only |
+| 1. Functional equivalence | Does the exercise ask the same joint action of the same muscles? | Anatomy and mechanics: joint positions, line of load, muscle length at the loaded range | Says the exercise **can** train the muscle; does not say how well, or how the stimulus compares |
+| 2. Mechanical similarity | Are the external moment, the range, the resistance profile and the stability demand comparable? | Biomechanics; EMG of both exercises in one study when it exists | Says the **stimulus** of the two exercises may be alike; does not say the growth is |
+| 3. Demonstrated hypertrophic equivalence | Does the exercise produce the same growth per set? | **Only** a study that measures the growth of both, or of the same exercise on both implements | The only dimension that lets a result be carried over as a finding about the response |
 
-Two points keep it honest: category 3 and below are **hypotheses about the new exercise**, and the same result may not be used twice (the stiff-leg deadlift trial of Morin counts once, whatever number of papers report it).
+The three are independent. The first does not demonstrate the second; neither of the first two demonstrates the third. A result borrowed through dimensions 1 and 2 is a hypothesis about the new exercise.
 
-## Problems it would solve
+## 2. Link categories (approved as vocabulary)
 
-* A near neighbour is told apart from a far one when a reviewer weighs foundation; the second round of this research needed a one-off flag (`extrapolation-held`) for exactly this.
-* The 19 links of Lanza 2024 to variants of the bench press (regraded from `Direct` to `Indirect` in registry version 6) would be labelled category 2 (same pattern) or 3 (another implement) instead of an undifferentiated `Indirect`.
+A category describes **how far an `Indirect` link is from the exercise the source studied**. It is a label of the distance between two exercises. It is not a level of evidence, it is not a coefficient and it does not decide the class of participation.
 
-## Errors it could introduce
+| Category | Definition | Dimensions it typically rests on |
+|---|---|---|
+| E1. Same exercise, same implement | The source trained exactly this exercise. This is `Direct`, not a category of `Indirect` | 3 (measured) |
+| E2. Same pattern, another variant | Same pattern and muscles; another grip, angle, tempo, range or technique | 1; 2 only partly |
+| E3. Same joint configuration, another implement | The same joint positions and load line; the implement, the support or the stability demand differ | 1 and 2 |
+| E4. Same muscle, another mechanical function | The muscle is trained but the lengthened position, the range or the resistance profile differ | 1 |
+| E5. Indirect between exercises | The result is borrowed from a different exercise that trains the same muscle | 1 |
 
-* A category read as a quantity ("category 3 = 0.9 of the original"): there is no such measurement; the category is a label, never a coefficient.
-* A new mechanism for moving values around a rule that requires evidence of the relation: categories must not make an extrapolation eligible.
-* One more field to maintain on 82 links.
+### Rules of use
 
-## Compatibility with the current registry and a minimum migration
+1. A category is **not an evidence level**: `Direct` and `Indirect` and the dimension of the link (hypertrophy, EMG, biomechanics, context, anatomy) remain the fields of evidence and are not replaced.
+2. A category is **not a coefficient** and has no numerical weight: "E3" never means "0.9 of the original".
+3. A category **does not set the class of participation**: classes follow F12.3's inputs, not the distance between exercises.
+4. A category **does not change F12.3**: eligibility needs a Solid or Reasonable foundation, a source graded Moderate or High, a value inside the band of the class.
+5. A category **does not imply hypertrophic equivalence**: E2 to E5 are mechanical or functional similarity; only dimension 3 is equivalence of growth.
+6. The same trial counts once however many exercises it is extrapolated to, and however many papers report it.
 
-* The registry already has `nature` (`Direct`, `Indirect`, `NotEvaluated`) and free text in `design`. A category can be added as an optional field `extrapolation` (values 2 to 5) on `Indirect` links only; the validator would reject it on a `Direct` link. No inference, class, foundation or rule changes.
-* Migration: of the 82 `Indirect` links of registry version 6 (47 of longitudinal hypertrophy, 27 of biomechanics, 8 of EMG), the 19 of Lanza 2024 are categories 2 or 3, the 4 of REF-0012 and REF-0043 for the Romanian deadlifts are category 4 and the one of Kinoshita for the dumbbell calf raise is category 3; the others keep the free text until a reviewer assigns them. A test would check that the field appears only on `Indirect` links and that every value is in 2 to 5.
-* The `extrapolation-held` flag of the second round and the `Traceable` condition that reads it (kept in the test helper so that edition 3 stays reproducible) could be retired once the owner approves the vocabulary: with the foundation of the two seated calf raise relations at `Weak`, the flag changes no value in edition 4.
+## 3. Concrete examples from the registry (version 7)
 
-## Recommendation
+| Relation | Source | Studied exercise | Category | Dimensions supported | What the link allows | What it does not allow |
+|---|---|---|---|---|---|---|
+| bench-press / Chest, Triceps, Deltoids | Lanza 2024 (abstract) | bench press | E1 (Direct) | 3 | Direction and order of the response of the chest, anterior deltoid and triceps to this exercise | Magnitudes (not read); the medial deltoid's growth |
+| paused-bench-press / Chest | Lanza 2024 | bench press | E2 | 1, part of 2 | A hypothesis that the paused bench press trains the pectoral | A growth equivalent to the bench press |
+| incline-bench-press / Chest | Lanza 2024 | bench press | E2 | 1 | The same | A claim about the upper pectoral |
+| db-bench-press / Chest; smith-machine-bench-press / Chest | Lanza 2024 | bench press | E3 | 1, 2 | The stimulus may be alike (same joint configuration) | That dumbbells, a guided bar and a barbell are equivalent for growth |
+| chest-press-machine / Chest | Lanza 2024 | bench press | E3 | 1 | Same | Same; a machine changes the resistance profile |
+| seated-dumbbell-calf-raise / Calves | Kinoshita 2023 | seated machine calf raise | E3 | 1, 2 | The knee is flexed in both: the gastrocnemii are shortened | That the dumbbell exercise grows the triceps surae as the machine does; and the study measured a different response in each muscle |
+| cable-fly, machine-chest-fly, pec-deck / Chest | Dell'Avanzi 2026 | dumbbell fly | E3 | 1; the resistance profile differs | A hypothesis of a chest stimulus | An equal result: machine and cable resistance profiles differ |
+| overhead-tricep-extension; tricep-pushdown / Triceps | Maeo 2023 | cable elbow extension (overhead and neutral arm) | E3 for the cable overhead, E4 for free weights | 1 | The elbow extensors are trained | The same distribution between heads |
+| lat-pulldown, pull-up, chin-ups, v-bar-lat-pulldown / Biceps | Gentil 2013 | lat pulldown | E4 (pull-ups and chin-ups: another resistance profile), E3 (V-bar) | 1 | The biceps works as an elbow flexor | An equal growth |
+| romanian-deadlift, dumbbell-romanian-deadlift / Hamstrings | Morin 2025; Lazarczuk 2024 | stiff-leg deadlift, 45-degree hip extension | E4 | 1 | The hip-extensor action loads the hamstrings | That the lengthened position and the range are equivalent |
+| seated-cable-row / UpperBack | Rønnestad 2007 | a whole-programme with five upper-body exercises | E5 and not attributable | 1 | Nothing about the row | Any share of the growth |
 
-Adopt the vocabulary as **documentation** first (in the registry README and in the relation sheets) and add the optional field only if the owner wants the registry to carry it. It does not change any value.
+The categories above are a **reading proposed in this document**; they are not stored in the registry (see section 5).
+
+## 4. Problems it solves and errors it could introduce
+
+* Solves: the near neighbour (a dumbbell for a barbell) is told apart from the far one (another pattern or another muscle function). The second round needed a one-off flag (`extrapolation-held`) to say it; the vocabulary names it.
+* Could introduce: reading a category as a quantity, or as permission to move a value, or as hypertrophic equivalence. The rules in section 2 forbid all three. A further risk is growth of the registry's text fields; the vocabulary is optional on 82 `Indirect` links.
+
+## 5. Compatibility with the registry and the minimal documentary migration
+
+* The registry already says `nature` (`Direct`, `Indirect`, `NotEvaluated`) and `design` in free text; the free text of the relations above already says "extrapolated from...".
+* **Not done, not authorised:** adding a field to the schema or migrating data. If the owner later wants the registry to carry the category, the minimal change is an optional `extrapolation` field with the values E2 to E5, valid only on `Indirect` links, with a validator that rejects it elsewhere. The category never enters the eligibility rule.
+* **Done now:** documentary integrity checks in the tests: every relation named in the example table exists in the registry as an `Indirect` link of the source named (and `bench-press` as `Direct`), so the examples cannot drift from the data.
+
+## 6. Status of the `extrapolation-held` flag
+
+The flag was a hold driven by the registry that the second round added to the test helper of the F12.3 rule (`Traceable`). The foundation of the two seated calf raises is now Weak, no relation with a sufficient foundation carries the flag, and edition 5 does not depend on it. It stays only so that edition 3 (registry version 5) is reproducible. It is not part of the vocabulary above.
