@@ -1,0 +1,187 @@
+INTEGRATED MODEL OF PARTICIPATION, MAGNITUDE AND RESOLUTION (F12.16): candidate layer over registry version 10, edition 8. Nothing here is read by the engine; no value moves.
+schema relation-estimates/1; relations 462 (positive legacy relations 273, marginal participation with none assigned 42, reasoned no participation 15, not evaluated 132); references 15
+companion canonical hash (unbound): 7398cc402e6bd4b9; validation problems: 0
+
+PARTICIPATION: Marginal 42, NotInvolved 15, Principal 96, RelevantSynergist 59, Unknown 250
+RESOLUTION: NotEvaluated 149, ParticipationOnlyMagnitudeNotEstimable 51, ProvisionalLowConfidence 184, ReasonedEstimate 78
+KNOWLEDGE (the five readings): NotInvolved 15, ParticipatesMagnitudeNotEstimated 51, ParticipationUnknown 134, Valued 262
+RELATIONS THAT CARRY A NUMBER: 262; relations that carry none: 200
+NUMERIC PROJECTION (IncludeProvisional): 262 relations; (ReasonedAndQuantifiedOnly): 78 relations
+
+REFERENCE FAMILIES (nothing is Established: no growth trial compares equivalent sets of two exercises for any muscle)
+REF-Chest-1        Chest        -        Provisional    Low   exercises bench-press+db-bench-press; limits: The clavicular and sternal portions are not separated; the conventional press is a convention, not a measured equivalence.
+REF-Lats-1         Lats         -        Provisional    Low   exercises pull-up+lat-pulldown; limits: Only two studies compare pulldown and rows against a curl; the lats are never measured against a pull-up in a growth trial.
+REF-UpperBack-0    UpperBack    -        NotEstablished Low   exercises -; limits: The group aggregates the upper, middle and lower trapezius and the rhomboid major and minor; they are not interchangeable and no single family stands for all of them.
+REF-Deltoids-0     Deltoids     -        NotEstablished Low   exercises -; limits: The group aggregates the anterior, lateral and posterior portions; a reference exists only per portion.
+REF-Deltoids-LAT   Deltoids     lateral  Provisional    Low   exercises lateral-raise; limits: Valid for the lateral portion only; it is not a reference for the anterior or the posterior portion.
+REF-Biceps-1       Biceps       -        Provisional    Low   exercises barbell-curl+dumbbell-curl; limits: The heads and the brachialis are not separated.
+REF-Triceps-1      Triceps      -        Provisional    Low   exercises overhead-tricep-extension+tricep-pushdown; limits: The long head and the other heads are not separated.
+REF-Quadriceps-1   Quadriceps   -        Provisional    Low   exercises squat+leg-press; limits: The rectus femoris is not separated from the vasti.
+REF-Hamstrings-1   Hamstrings   -        Provisional    Low   exercises seated-leg-curl+leg-curl; limits: Hip-hinge work trains the hamstrings at another muscle length: it is not an equivalent of a leg curl.
+REF-Glutes-1       Glutes       -        Provisional    Low   exercises hip-thrust+squat; limits: The portions of the gluteus maximus and the medius are not separated.
+REF-Calves-0       Calves       -        NotEstablished Low   exercises -; limits: The group aggregates gastrocnemius and soleus; standing and seated work load them differently and no single family stands for both.
+REF-Abdominals-0   Abdominals   -        NotEstablished Low   exercises -; limits: No growth reference exists for trunk work; the group is not graded.
+REF-Obliques-0     Obliques     -        NotEstablished Low   exercises -; limits: No growth reference exists for trunk work; the group is not graded.
+REF-Adductors-0    Adductors    -        NotEstablished Low   exercises -; limits: The adductors are a group of several muscles with no growth reference.
+REF-Forearms-0     Forearms     -        NotEstablished Low   exercises -; limits: Forearm flexors and extensors are not separated and no reference exists.
+
+RESOLUTION BY GROUP (relations that carry a number)
+Abdominals         5  ProvisionalLowConfidence 5
+Abductors          3  ProvisionalLowConfidence 3
+Adductors         14  ProvisionalLowConfidence 14
+Biceps            31  ProvisionalLowConfidence 11, ReasonedEstimate 20
+Calves             8  ProvisionalLowConfidence 8
+Chest             18  ProvisionalLowConfidence 6, ReasonedEstimate 12
+Deltoids          21  ProvisionalLowConfidence 21
+ErectorSpinae      4  ProvisionalLowConfidence 4
+Forearms           1  ProvisionalLowConfidence 1
+Glutes            34  ProvisionalLowConfidence 16, ReasonedEstimate 18
+Hamstrings        13  ProvisionalLowConfidence 8, ReasonedEstimate 5
+HipFlexors         4  ProvisionalLowConfidence 4
+Lats              26  ProvisionalLowConfidence 26
+Obliques           1  ProvisionalLowConfidence 1
+Quadriceps        22  ProvisionalLowConfidence 10, ReasonedEstimate 12
+RotatorCuff        1  ProvisionalLowConfidence 1
+TibialisAnterior   1  ProvisionalLowConfidence 1
+Triceps           29  ProvisionalLowConfidence 18, ReasonedEstimate 11
+UpperBack         26  ProvisionalLowConfidence 26
+
+HYPERTROPHIC POTENTIAL, candidate rule P2-candidate-1: active tier (rows) against candidate level (columns), over the 273 positive relations
+active \ candidate              High        Medium           Low  NotEvaluated
+High                              40            10             0             0
+Medium                             7            94             0             0
+Low                                0             0            24             0
+NotEvaluated                       0             0             0            29
+NotGraded                          0            14             0            55
+potential problems: 0; graded targets that changed: 17; synergists graded Medium: 14
+
+CHANGES OF TIER (targets): the isolation exercises raised by direct growth evidence and the High that rested on reasoning only
+cable-curl                                Biceps      Medium  > High     ISOLATION        evidence Direct
+cable-lateral-raise                       Deltoids    Medium  > High     PAIR-LATERAL     evidence Direct
+chest-supported-db-row                    UpperBack   High    > Medium   STABLE-LOADABLE  evidence None
+chest-supported-kettlebell-row            UpperBack   High    > Medium   STABLE-LOADABLE  evidence None
+chest-supported-machine-row               UpperBack   High    > Medium   STABLE-LOADABLE  evidence None
+chest-supported-t-bar-row                 UpperBack   High    > Medium   STABLE-LOADABLE  evidence None
+db-fly                                    Chest       Medium  > High     ISOLATION        evidence Direct
+dumbbell-shoulder-press                   Deltoids    High    > Medium   STABLE-LOADABLE  evidence None
+lateral-raise                             Deltoids    Medium  > High     ISOLATION        evidence Direct
+leg-press-calf-raise                      Calves      Medium  > High     ISOLATION        evidence Direct
+machine-shoulder-press                    Deltoids    High    > Medium   STABLE-LOADABLE  evidence None
+ohp                                       Deltoids    High    > Medium   STABLE-LOADABLE  evidence None
+seated-barbell-overhead-press             Deltoids    High    > Medium   STABLE-LOADABLE  evidence None
+seated-cable-row                          UpperBack   High    > Medium   STABLE-LOADABLE  evidence None
+seated-dumbbell-lateral-raise             Deltoids    Medium  > High     ISOLATION        evidence Direct
+single-arm-plate-loaded-lateral-raise     Deltoids    Medium  > High     ISOLATION        evidence Direct
+wide-grip-seated-cable-row                UpperBack   High    > Medium   STABLE-LOADABLE  evidence None
+
+SYNERGISTS GRADED (not targets, direct growth evidence of the relation): Medium at most
+bench-press                               Triceps
+bodyweight-squat                          Adductors
+db-squat                                  Adductors
+front-squat                               Adductors
+goblet-squat                              Adductors
+hack-squat                                Adductors
+horizontal-leg-press                      Adductors
+lat-pulldown                              Biceps
+leg-press                                 Adductors
+pause-squat                               Adductors
+single-arm-db-row                         Biceps
+smith-machine-squat                       Adductors
+squat                                     Adductors
+zercher-squat                             Adductors
+
+NAMED REVIEW: targets of the exercises named by the round (lateral raises, overhead presses, chest presses, rows, pulldowns and pull-ups, curls, triceps work)
+assisted-pull-ups                         Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+ball-leg-curl                             Hamstrings  Low     > Low          SHORT-LENGTH     evidence Indirect participation Principal
+band-lat-pulldown                         Lats        Low     > Low          BAND-LIMITED     evidence None     participation Unknown
+band-lateral-raise                        Deltoids    Low     > Low          BAND-LIMITED     evidence Direct   participation Principal
+band-row                                  Lats        Low     > Low          BAND-LIMITED     evidence None     participation Unknown
+band-row                                  UpperBack   Low     > Low          BAND-LIMITED     evidence None     participation Unknown
+band-shoulder-press                       Deltoids    Low     > Low          BAND-LIMITED     evidence None     participation Principal
+band-straight-arm-pulldown                Lats        Low     > Low          BAND-LIMITED     evidence None     participation Unknown
+banded-standing-curl                      Hamstrings  Low     > Low          BAND-LIMITED     evidence Indirect participation Principal
+barbell-curl                              Biceps      Medium  > Medium       ISOLATION        evidence Indirect participation Principal
+barbell-row                               Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+barbell-row                               UpperBack   Medium  > Medium       STABLE-LOADABLE  evidence Indirect participation Unknown
+bench-press                               Chest       High    > High         STABLE-LOADABLE  evidence Direct   participation Principal
+bent-knee-inverted-row                    Lats        Medium  > Medium       BW-LIMITED       evidence None     participation Unknown
+bent-knee-inverted-row                    UpperBack   Medium  > Medium       BW-LIMITED       evidence None     participation Unknown
+cable-curl                                Biceps      Medium  > High         ISOLATION        evidence Direct   participation Principal
+cable-lateral-raise                       Deltoids    Medium  > High         PAIR-LATERAL     evidence Direct   participation Principal
+cable-overhead-tricep-extension           Triceps     High    > High         LONG-TRI         evidence Direct   participation Principal
+chest-press-machine                       Chest       High    > High         STABLE-LOADABLE  evidence Indirect participation Principal
+chest-supported-db-row                    Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+chest-supported-db-row                    UpperBack   High    > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+chest-supported-kettlebell-row            Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+chest-supported-kettlebell-row            UpperBack   High    > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+chest-supported-machine-row               Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+chest-supported-machine-row               UpperBack   High    > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+chest-supported-t-bar-row                 Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+chest-supported-t-bar-row                 UpperBack   High    > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+close-grip-bench-press                    Chest       Medium  > Medium       COMPOUND-SHARED  evidence None     participation Principal
+close-grip-bench-press                    Triceps     Medium  > Medium       COMPOUND-SHARED  evidence None     participation Principal
+db-bench-press                            Chest       High    > High         STRETCH-LOADABLE evidence Direct   participation Principal
+dumbbell-bent-over-row                    Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+dumbbell-bent-over-row                    UpperBack   Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+dumbbell-curl                             Biceps      Medium  > Medium       ISOLATION        evidence Indirect participation Principal
+dumbbell-shoulder-press                   Deltoids    High    > Medium       STABLE-LOADABLE  evidence None     participation Principal
+hammer-curl                               Biceps      Medium  > Medium       ISOLATION        evidence None     participation Principal
+incline-bench-press                       Chest       High    > High         STRETCH-LOADABLE evidence Indirect participation Principal
+incline-db-curl                           Biceps      High    > High         REGION-BICEPS    evidence Direct   participation Principal
+incline-db-press                          Chest       High    > High         STRETCH-LOADABLE evidence Indirect participation Principal
+inverted-row                              Lats        Medium  > Medium       BW-LIMITED       evidence None     participation Unknown
+inverted-row                              UpperBack   Medium  > Medium       BW-LIMITED       evidence None     participation Unknown
+kneeling-cable-row                        Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+kneeling-cable-row                        UpperBack   Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+lat-pulldown                              Lats        High    > High         STRETCH-LOADABLE evidence None     participation Unknown
+lateral-raise                             Deltoids    Medium  > High         ISOLATION        evidence Direct   participation Principal
+leg-curl                                  Hamstrings  Medium  > Medium       LONG-HAM         evidence Direct   participation Principal
+machine-bicep-curl                        Biceps      Medium  > Medium       ISOLATION        evidence Indirect participation Principal
+machine-shoulder-press                    Deltoids    High    > Medium       STABLE-LOADABLE  evidence None     participation Principal
+negative-pull-up                          Lats        Medium  > Medium       BW-LIMITED       evidence None     participation Unknown
+nordic-hamstring-curl                     Hamstrings  Medium  > Medium       BW-LIMITED       evidence Direct   participation Principal
+ohp                                       Deltoids    High    > Medium       STABLE-LOADABLE  evidence None     participation Principal
+one-arm-seated-cable-row                  Lats        High    > High         STRETCH-LOADABLE evidence None     participation Unknown
+one-arm-seated-cable-row                  UpperBack   High    > High         STRETCH-LOADABLE evidence None     participation Unknown
+overhead-tricep-extension                 Triceps     High    > High         LONG-TRI         evidence Indirect participation Principal
+paused-bench-press                        Chest       Medium  > Medium       STABLE-LOADABLE  evidence Indirect participation Principal
+pendlay-row                               Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+pendlay-row                               UpperBack   Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+preacher-curl                             Biceps      Medium  > Medium       REGION-BICEPS    evidence Indirect participation Principal
+pull-up                                   Lats        High    > High         STRETCH-LOADABLE evidence None     participation Unknown
+reverse-nordic-curl                       Quadriceps  Medium  > Medium       BW-LIMITED       evidence None     participation Unknown
+seated-barbell-overhead-press             Deltoids    High    > Medium       STABLE-LOADABLE  evidence None     participation Principal
+seated-cable-row                          Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+seated-cable-row                          UpperBack   High    > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+seated-dumbbell-lateral-raise             Deltoids    Medium  > High         ISOLATION        evidence Direct   participation Principal
+seated-leg-curl                           Hamstrings  High    > High         LONG-HAM         evidence Direct   participation Principal
+single-arm-db-row                         Lats        High    > High         STRETCH-LOADABLE evidence None     participation Unknown
+single-arm-db-row                         UpperBack   Medium  > Medium       STRETCH-LOADABLE evidence Indirect participation Unknown
+single-arm-plate-loaded-lateral-raise     Deltoids    Medium  > High         ISOLATION        evidence Direct   participation Principal
+sliding-leg-curl                          Hamstrings  Low     > Low          SHORT-LENGTH     evidence Indirect participation Principal
+smith-machine-bench-press                 Chest       High    > High         STABLE-LOADABLE  evidence Indirect participation Principal
+smith-machine-incline-bench-press         Chest       High    > High         STABLE-LOADABLE  evidence Indirect participation Principal
+straight-arm-pulldown                     Lats        Medium  > Medium       ISOLATION        evidence None     participation Unknown
+t-bar-row                                 Lats        Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+t-bar-row                                 UpperBack   Medium  > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+tricep-pushdown                           Triceps     Medium  > Medium       LONG-TRI         evidence Indirect participation Principal
+trx-hamstring-curl                        Hamstrings  Low     > Low          SHORT-LENGTH     evidence Indirect participation Principal
+v-bar-lat-pulldown                        Lats        High    > High         STRETCH-LOADABLE evidence None     participation Unknown
+weighted-pull-up                          Lats        High    > High         STRETCH-LOADABLE evidence None     participation Unknown
+wide-grip-seated-cable-row                UpperBack   High    > Medium       STABLE-LOADABLE  evidence None     participation Unknown
+
+THE 14 INHERITED VALUES ABOVE THEIR JUDGEMENT RANGE (the value does not move; the proposal is a state in the candidate layer)
+band-pull-apart/Deltoids: 100 % against 30-90 %; class RelevantSynergist, foundation Weak, state D; evidence: Linked sources not graded for this relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: The same as the face pull, with the band's own resistance profile.
+cable-pallof-press/Abdominals: 100 % against 0-80 %; class Unknown, foundation Insufficient, state D; evidence: Reasoned inference (anatomy and function); no source measures the relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: Evidence of participation first (the registry class is Unknown), then a trunk reference family.
+cable-pallof-press/Obliques: 100 % against 30-90 %; class RelevantSynergist, foundation Weak, state D; evidence: Reasoned inference (anatomy and function); no source measures the relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: Growth evidence for anti-rotation work and a reference family for the obliques.
+captains-chair-knee-raise/Abdominals: 100 % against 30-90 %; class RelevantSynergist, foundation Weak, state D; evidence: Reasoned inference (anatomy and function); no source measures the relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: The same as the hanging knee raise.
+dead-bug/Abdominals: 100 % against 20-80 %; class RelevantSynergist, foundation Weak, state D; evidence: Linked sources not graded for this relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: A growth trial of the exercise or a defensible comparison with another trunk exercise, and a trunk reference family.
+face-pull/Deltoids: 100 % against 30-90 %; class RelevantSynergist, foundation Weak, state C; evidence: Indirect evidence (biomechanics, muscle length or resistance profile). Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: A portion reference for the posterior deltoid (the group has none) and a measurement of the exercise against it.
+hanging-knee-raise/Abdominals: 100 % against 30-90 %; class RelevantSynergist, foundation Weak, state D; evidence: Reasoned inference (anatomy and function); no source measures the relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: Measurements of the rectus abdominis in hanging raises against a trunk reference with a growth outcome.
+hanging-leg-raise/Abdominals: 100 % against 30-90 %; class RelevantSynergist, foundation Weak, state D; evidence: Reasoned inference (anatomy and function); no source measures the relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: The same as the hanging knee raise; the hip flexors dominate the movement and are not separated.
+lying-leg-raise/Abdominals: 100 % against 30-90 %; class RelevantSynergist, foundation Weak, state D; evidence: Reasoned inference (anatomy and function); no source measures the relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: The same as the hanging knee raise.
+plank/Abdominals: 100 % against 20-80 %; class RelevantSynergist, foundation Weak, state D; evidence: Linked sources not graded for this relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: A growth trial of isometric trunk work against a direct trunk reference; until the abdominals have a reference family, 100 % has no meaning for them.
+seated-calf-raise/Calves: 100 % against 50-90 %; class Principal, foundation Weak, state C; evidence: Direct hypertrophy evidence. Proposal: Keep the inherited value, flagged provisional. Resolves with: Owner decision of F12.14: both seated calf exercises keep 1.0 for now. Resolves with a gastrocnemius and soleus subdivision of the calves and a growth trial per portion.
+seated-dumbbell-calf-raise/Calves: 100 % against 50-90 %; class Principal, foundation Weak, state C; evidence: Indirect evidence (biomechanics, muscle length or resistance profile). Proposal: Keep the inherited value, flagged provisional. Resolves with: The same as the seated calf raise.
+side-plank/Abdominals: 100 % against 0-70 %; class Unknown, foundation Insufficient, state D; evidence: Reasoned inference (anatomy and function); no source measures the relation. Proposal: Mark pending: participation kept, magnitude not estimable. Resolves with: Evidence of participation first (the registry class is Unknown), then a trunk reference family.
+sumo-deadlift/Adductors: 100 % against 20-80 %; class RelevantSynergist, foundation Weak, state C; evidence: Indirect evidence (biomechanics, muscle length or resistance profile). Proposal: Keep the inherited value, flagged provisional. Resolves with: A direct measurement of the adductors in sumo against conventional deadlift with a growth outcome; the 0.5 kept for the other eleven adductor relations is not touched.
