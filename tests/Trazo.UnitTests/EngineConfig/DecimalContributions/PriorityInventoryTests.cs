@@ -15,6 +15,8 @@ public sealed class PriorityInventoryTests
     private static readonly string Docs = Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "docs");
     private static JsonElement Inventory() => JsonDocument.Parse(File.ReadAllText(Path.Combine(Docs, "decimal-contributions", "research", "PRIORITY-INVENTORY.json"))).RootElement.GetProperty("relations");
 
+    private static JsonElement InventoryV2() => JsonDocument.Parse(File.ReadAllText(Path.Combine(Docs, "decimal-contributions", "research", "PRIORITY-INVENTORY-V2.json"))).RootElement.GetProperty("relations");
+
     private static Dictionary<string, (int Down, int Up)> Sensitivity()
     {
         var rx = new Regex(@"^(\S+/\S+)\s+[\d.]+\s+\w+\s+[\d.]+\s+\d+\s+(\d+)/\d+\s+(?:(\d+)/\d+|-)\s*$", RegexOptions.Multiline);
@@ -80,5 +82,35 @@ public sealed class PriorityInventoryTests
             // Nothing is promoted to FullText without a statement of what was read.
             if (old is not null && old.TextAccess != s.TextAccess) Assert.NotEqual("FullText", s.TextAccess);
         }
+    }
+
+    [Fact]
+    public void TheSecondInventoryReadsRegistryVersion5AgainstVersions4And3AndItsFiguresAreTheOnesOfTheFiles()
+    {
+        var sens = Sensitivity();
+        var expected = sens.Where(p => Math.Max(p.Value.Down, p.Value.Up) > 20).Select(p => p.Key).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        var listed = InventoryV2().EnumerateArray().Select(r => r.GetProperty("relation").GetString()!).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        Assert.Equal(35, listed.Count);
+        Assert.Equal(expected, listed);
+        var v3 = EvidenceRegistryData.LoadVersion(3); var v4 = EvidenceRegistryData.LoadVersion(4); var v5 = EvidenceRegistryData.LoadVersion(5);
+        var proposal = JsonDocument.Parse(File.ReadAllText(Path.Combine(Docs, "decimal-contributions", "proposal", "COEFFICIENTS-V3.json"))).RootElement.GetProperty("relations").EnumerateArray()
+            .ToDictionary(r => r.GetProperty("ExerciseId").GetString() + "/" + r.GetProperty("Group").GetString());
+        foreach (var r in InventoryV2().EnumerateArray())
+        {
+            var key = r.GetProperty("relation").GetString()!; var (ex, group) = (key.Split('/')[0], key.Split('/')[1]);
+            Assert.Equal(Math.Max(sens[key].Down, sens[key].Up), r.GetProperty("plansOneTenth").GetInt32());
+            var i3 = v3.Inferences.Single(i => i.ExerciseId == ex && i.Group == group); var i4 = v4.Inferences.Single(i => i.ExerciseId == ex && i.Group == group); var i5 = v5.Inferences.Single(i => i.ExerciseId == ex && i.Group == group);
+            Assert.Equal(i3.Foundation, r.GetProperty("foundationV3").GetString()); Assert.Equal(i4.Foundation, r.GetProperty("foundationV4").GetString()); Assert.Equal(i5.Foundation, r.GetProperty("foundation").GetString());
+            Assert.Equal(i5.Class, r.GetProperty("class").GetString()); Assert.Equal(i4.Class, r.GetProperty("classV4").GetString()); Assert.Equal(i5.EvidenceState, r.GetProperty("evidenceState").GetString()); Assert.Equal(i4.EvidenceState, r.GetProperty("evidenceStateV4").GetString()); Assert.Equal(i3.EvidenceState, r.GetProperty("evidenceStateV3").GetString());
+            Assert.Equal(!ProposalRules.EligibleFoundations.Contains(i3.Foundation), r.GetProperty("belowThresholdV3").GetBoolean()); Assert.Equal(!ProposalRules.EligibleFoundations.Contains(i5.Foundation), r.GetProperty("belowThreshold").GetBoolean());
+            var p = proposal[key];
+            // Conclusion B (the evidence allows proposing a change) is exactly where the proposal moves the value; no other conclusion moves one.
+            var moves = p.GetProperty("ProposedValue").GetDecimal() != p.GetProperty("LegacyValue").GetDecimal();
+            Assert.Equal(r.GetProperty("conclusion").GetString() == "B", moves);
+            Assert.Contains(r.GetProperty("conclusion").GetString(), new[] { "A", "B", "C", "D", "E" });
+            // A relation below the threshold never reaches conclusion A or B: the foundation is what the rule asks for.
+            if (r.GetProperty("belowThreshold").GetBoolean()) Assert.DoesNotContain(r.GetProperty("conclusion").GetString(), new[] { "A", "B" });
+        }
+        Assert.Equal(16, InventoryV2().EnumerateArray().Count(r => r.GetProperty("belowThresholdV3").GetBoolean()));
     }
 }

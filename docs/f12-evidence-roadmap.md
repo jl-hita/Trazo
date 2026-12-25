@@ -22,6 +22,8 @@ Each arrow is a step that can be reviewed and refused. No step is automatic and 
 
 Update 25-12-2026: the chain #428 to #435 is integrated in `main`. Research on the 35 relations that move the generator most produced registry version 4 (98 sources, 380 evidence links, 25 revised inferences) and proposal edition 2 (two proposed changes instead of one, both of the seated calf raise family); no relation reached a sufficient foundation that did not have one, 355 of 479 remain provisional and all sixteen high-sensitivity relations below the threshold remain below it. Nothing is approved. See `docs/decimal-contributions/research/RESEARCH-V2.md`.
 
+Update 25-12-2026 (second round): registry version 5 (100 sources, 387 evidence links) and proposal edition 3 (one proposed change: the seated machine calf raise; the seated dumbbell calf raise is held at the legacy 1.0). Five pending sources looked up again (three read in part, two abstract only); no longitudinal trial was found for the upper back or the shoulder press; all sixteen high-sensitivity relations below the threshold remain below it. Nothing is approved. See `docs/decimal-contributions/research/RESEARCH-V3.md`.
+
 | Phase | State | What exists | What is not done |
 |---|---|---|---|
 | F12.0, F12.1 | Completed | Decimal scale contract and validator. | - |

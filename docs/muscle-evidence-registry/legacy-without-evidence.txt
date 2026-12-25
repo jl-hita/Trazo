@@ -148,7 +148,6 @@ rowing-machine|UpperBack
 seated-barbell-overhead-press|UpperBack
 seated-cable-row|ErectorSpinae
 seated-cable-row|Lats
-seated-cable-row|UpperBack
 seated-dumbbell-lateral-raise|UpperBack
 seated-leg-curl|Calves
 shrug|UpperBack

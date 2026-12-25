@@ -1202,13 +1202,14 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
   "flags": [
-   "search-v4"
+   "search-v4",
+   "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -1220,6 +1221,16 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -1663,13 +1674,14 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. Wang 2026 measured the vastus lateralis only.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. Wang 2026 measured the vastus lateralis only. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
   "flags": [
-   "search-v4"
+   "search-v4",
+   "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -1681,6 +1693,16 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. Wang 2026 measured the vastus lateralis only.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -2809,13 +2831,14 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewedPlusV4",
-  "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test.",
+  "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
   "flags": [
-   "evidence-added-v4"
+   "evidence-added-v4",
+   "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -2829,6 +2852,18 @@
     "limitations": "El incremento sobre 0,6 es inferencia.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0005-chin-ups-Biceps"
+    ],
+    "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test.",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -3387,13 +3422,14 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. The one trial with a stiff-leg deadlift (Kassiano 2024) also trained the leg press in both groups, so it cannot be attributed to the deadlift and is not linked.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. The one trial with a stiff-leg deadlift (Kassiano 2024) also trained the leg press in both groups, so it cannot be attributed to the deadlift and is not linked. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
   "flags": [
-   "search-v4"
+   "search-v4",
+   "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -3405,6 +3441,16 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. The one trial with a stiff-leg deadlift (Kassiano 2024) also trained the leg press in both groups, so it cannot be attributed to the deadlift and is not linked.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -3428,12 +3474,29 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Modelo, no hipertrofia.",
-  "flags": [],
+  "limitations": "Modelo, no hipertrofia. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "flags": [
+   "search-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-REF-0064-deadlift-Hamstrings",
+     "EV-REF-0020-deadlift-Hamstrings"
+    ],
+    "limitations": "Modelo, no hipertrofia.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-deadlift-Quadriceps",
@@ -4241,13 +4304,14 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; variable según el músculo concreto. | v4: the Morin 2025 trial (preprint read) trained the stiff-leg deadlift, not the Romanian deadlift: 9 weeks, 12 untrained participants in that group, whole-hamstring volume +7.0 % (p=0.044), semimembranosus +11.2 %, biceps femoris without a significant change. The registry link is an extrapolation by similar hip-dominant mechanics.",
+  "limitations": "No entrenados; variable según el músculo concreto. | v4: the Morin 2025 trial (preprint read) trained the stiff-leg deadlift, not the Romanian deadlift: 9 weeks, 12 untrained participants in that group, whole-hamstring volume +7.0 % (p=0.044), semimembranosus +11.2 %, biceps femoris without a significant change. The registry link is an extrapolation by similar hip-dominant mechanics. | v5: REF-0012 is the same trial as REF-0039 (it counts once) and REF-0043 is a secondary analysis of the 45-degree hip extension trial of REF-0011; both links are now Indirect. The one trial that grew the hamstrings with a hinge trained the stiff-leg deadlift (nine weeks, 12 untrained people). The foundation Reasonable rests on that trial, the hip extension trial (REF-0011, abstract only), anatomy and EMG; it is the most fragile of the sufficient foundations that rest on a proxy exercise.",
   "flags": [
-   "limits-v4"
+   "limits-v4",
+   "links-regraded-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -4265,6 +4329,22 @@
     "limitations": "No entrenados; variable según el músculo concreto.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0041-dumbbell-romanian-deadlift-Hamstrings",
+     "EV-REF-0043-dumbbell-romanian-deadlift-Hamstrings",
+     "EV-REF-0012-dumbbell-romanian-deadlift-Hamstrings",
+     "EV-REF-0039-dumbbell-romanian-deadlift-Hamstrings",
+     "EV-REF-0046-dumbbell-romanian-deadlift-Hamstrings"
+    ],
+    "limitations": "No entrenados; variable según el músculo concreto. | v4: the Morin 2025 trial (preprint read) trained the stiff-leg deadlift, not the Romanian deadlift: 9 weeks, 12 untrained participants in that group, whole-hamstring volume +7.0 % (p=0.044), semimembranosus +11.2 %, biceps femoris without a significant change. The registry link is an extrapolation by similar hip-dominant mechanics.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -4282,19 +4362,37 @@
   "evidenceIds": [
    "EV-REF-0015-dumbbell-shoulder-press-Deltoids",
    "EV-REF-0017-dumbbell-shoulder-press-Deltoids",
-   "EV-REF-0019-dumbbell-shoulder-press-Deltoids"
+   "EV-REF-0019-dumbbell-shoulder-press-Deltoids",
+   "EV-REF-0009-dumbbell-shoulder-press-Deltoids"
   ],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
-  ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "EMG y modelo, sin estudio longitudinal. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV5",
+  "limitations": "EMG y modelo, sin estudio longitudinal. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v5: the bench press trial of Lanza 2024 (abstract only) enlarged the anterior deltoid (and not the middle deltoid) in untrained men; the overhead press loads the anterior deltoid more and the lateral deltoid in part, which no trial of an overhead press has measured. EMG (Coratella 2022, read) shows the anterior deltoid excited alike across presses and the lateral and posterior portions as stabilisers of the path. The group is one catalog muscle: a value between 0.6 and 1.0 cannot be told apart by the evidence. Class and foundation unchanged.",
+  "flags": [
+   "evidence-added-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0015-dumbbell-shoulder-press-Deltoids",
+     "EV-REF-0017-dumbbell-shoulder-press-Deltoids",
+     "EV-REF-0019-dumbbell-shoulder-press-Deltoids",
+     "EV-REF-0009-dumbbell-shoulder-press-Deltoids"
+    ],
+    "limitations": "EMG y modelo, sin estudio longitudinal. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-dumbbell-shoulder-press-Triceps",
@@ -4303,24 +4401,40 @@
   "family": "F05",
   "researchLevel": "Variante",
   "catalogStatus": "InCatalog",
-  "class": "Unknown",
+  "class": "RelevantSynergist",
   "classHint": "RelevantSynergist",
-  "foundation": "Insufficient",
-  "evidenceState": "NotEvaluated",
+  "foundation": "Weak",
+  "evidenceState": "Indirect",
   "evidenceIds": [
-   "EV-REF-0001-dumbbell-shoulder-press-Triceps"
+   "EV-REF-0001-dumbbell-shoulder-press-Triceps",
+   "EV-REF-0009-dumbbell-shoulder-press-Triceps"
   ],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
-  ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV5",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v5: the bench press trial of Lanza 2024 (abstract only) grew the triceps; an overhead press loads the elbow extensors in a similar dynamic way, so the link is Indirect (extrapolated from another press). A meta-regression (Pelland 2026, preprint read) found that counting pressing sets as half a set for the triceps fitted better than counting them as zero or as one, which is a convention and not a measurement of this exercise. Class RelevantSynergist, foundation Weak: provisional.",
+  "flags": [
+   "evidence-added-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "NotEvaluated",
+    "evidenceIds": [
+     "EV-REF-0001-dumbbell-shoulder-press-Triceps",
+     "EV-REF-0009-dumbbell-shoulder-press-Triceps"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-dumbbell-shoulder-press-UpperBack",
@@ -4515,12 +4629,28 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
-  "flags": [],
+  "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "flags": [
+   "search-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "NotEvaluated",
+    "evidenceIds": [
+     "EV-REF-0015-face-pull-Deltoids"
+    ],
+    "limitations": "Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-face-pull-RotatorCuff",
@@ -4563,13 +4693,14 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+  "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
   "flags": [
-   "search-v4"
+   "search-v4",
+   "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -4581,6 +4712,16 @@
     "limitations": "Sin estudio longitudinal.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Sin estudio longitudinal. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -5111,12 +5252,26 @@
   ],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewed",
-  "limitations": "Sin estudio longitudinal.",
-  "flags": [],
+  "limitations": "Sin estudio longitudinal. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
+  "flags": [
+   "search-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Inferred",
+    "evidenceIds": [],
+    "limitations": "Sin estudio longitudinal.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-hammer-curl-Forearms",
@@ -5941,13 +6096,14 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
   "flags": [
-   "search-v4"
+   "search-v4",
+   "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -5959,6 +6115,16 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -6679,12 +6845,30 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; extensión de rodilla concreta.",
-  "flags": [],
+  "limitations": "No entrenados; extensión de rodilla concreta. | v5: REF-0023 read in open text: in 27 trained men the rectus femoris grew in all three regions with the leg extension (5 weeks); the vastus lateralis did not; between the groups no region differed (small effect sizes).",
+  "flags": [
+   "source-read-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Solid",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0021-leg-extension-Quadriceps",
+     "EV-REF-0023-leg-extension-Quadriceps",
+     "EV-REF-0024-leg-extension-Quadriceps"
+    ],
+    "limitations": "No entrenados; extensión de rodilla concreta.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-leg-press-Adductors",
@@ -7459,19 +7643,37 @@
   "evidenceIds": [
    "EV-REF-0015-ohp-Deltoids",
    "EV-REF-0017-ohp-Deltoids",
-   "EV-REF-0019-ohp-Deltoids"
+   "EV-REF-0019-ohp-Deltoids",
+   "EV-REF-0009-ohp-Deltoids"
   ],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
-  ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "EMG y modelo, sin estudio longitudinal. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV5",
+  "limitations": "EMG y modelo, sin estudio longitudinal. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo. | v5: the bench press trial of Lanza 2024 (abstract only) enlarged the anterior deltoid (and not the middle deltoid) in untrained men; the overhead press loads the anterior deltoid more and the lateral deltoid in part, which no trial of an overhead press has measured. EMG (Coratella 2022, read) shows the anterior deltoid excited alike across presses and the lateral and posterior portions as stabilisers of the path. The group is one catalog muscle: a value between 0.6 and 1.0 cannot be told apart by the evidence. Class and foundation unchanged.",
+  "flags": [
+   "evidence-added-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0015-ohp-Deltoids",
+     "EV-REF-0017-ohp-Deltoids",
+     "EV-REF-0019-ohp-Deltoids",
+     "EV-REF-0009-ohp-Deltoids"
+    ],
+    "limitations": "EMG y modelo, sin estudio longitudinal. Regla de porción (inferencia): el deltoides se cuenta como un grupo, pero cada ejercicio estimula sobre todo una porción; se aplica un factor 0,7 a las porciones anterior y posterior frente a la lateral (referencia 1,0). Es un supuesto de producto, no un hallazgo.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-ohp-Triceps",
@@ -7480,24 +7682,40 @@
   "family": "F05",
   "researchLevel": "Referencia",
   "catalogStatus": "InCatalog",
-  "class": "Unknown",
+  "class": "RelevantSynergist",
   "classHint": "RelevantSynergist",
-  "foundation": "Insufficient",
-  "evidenceState": "NotEvaluated",
+  "foundation": "Weak",
+  "evidenceState": "Indirect",
   "evidenceIds": [
-   "EV-REF-0001-ohp-Triceps"
+   "EV-REF-0001-ohp-Triceps",
+   "EV-REF-0009-ohp-Triceps"
   ],
-  "relevantDimensionsLacking": [
-   "LongitudinalHypertrophy"
-  ],
+  "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV5",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v5: the bench press trial of Lanza 2024 (abstract only) grew the triceps; an overhead press loads the elbow extensors in a similar dynamic way, so the link is Indirect (extrapolated from another press). A meta-regression (Pelland 2026, preprint read) found that counting pressing sets as half a set for the triceps fitted better than counting them as zero or as one, which is a convention and not a measurement of this exercise. Class RelevantSynergist, foundation Weak: provisional.",
+  "flags": [
+   "evidence-added-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "NotEvaluated",
+    "evidenceIds": [
+     "EV-REF-0001-ohp-Triceps",
+     "EV-REF-0009-ohp-Triceps"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-ohp-UpperBack",
@@ -8586,13 +8804,14 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewedPlusV4",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ.",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
   "flags": [
-   "evidence-added-v4"
+   "evidence-added-v4",
+   "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -8606,6 +8825,18 @@
     "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0005-pull-up-Biceps"
+    ],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ.",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -9221,13 +9452,14 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "No entrenados; variable según el músculo concreto. | v4: the Morin 2025 trial (preprint read) trained the stiff-leg deadlift, not the Romanian deadlift: 9 weeks, 12 untrained participants in that group, whole-hamstring volume +7.0 % (p=0.044), semimembranosus +11.2 %, biceps femoris without a significant change. The registry link is an extrapolation by similar hip-dominant mechanics.",
+  "limitations": "No entrenados; variable según el músculo concreto. | v4: the Morin 2025 trial (preprint read) trained the stiff-leg deadlift, not the Romanian deadlift: 9 weeks, 12 untrained participants in that group, whole-hamstring volume +7.0 % (p=0.044), semimembranosus +11.2 %, biceps femoris without a significant change. The registry link is an extrapolation by similar hip-dominant mechanics. | v5: REF-0012 is the same trial as REF-0039 (it counts once) and REF-0043 is a secondary analysis of the 45-degree hip extension trial of REF-0011; both links are now Indirect. The one trial that grew the hamstrings with a hinge trained the stiff-leg deadlift (nine weeks, 12 untrained people). The foundation Reasonable rests on that trial, the hip extension trial (REF-0011, abstract only), anatomy and EMG; it is the most fragile of the sufficient foundations that rest on a proxy exercise.",
   "flags": [
-   "limits-v4"
+   "limits-v4",
+   "links-regraded-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -9245,6 +9477,22 @@
     "limitations": "No entrenados; variable según el músculo concreto.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0041-romanian-deadlift-Hamstrings",
+     "EV-REF-0043-romanian-deadlift-Hamstrings",
+     "EV-REF-0012-romanian-deadlift-Hamstrings",
+     "EV-REF-0039-romanian-deadlift-Hamstrings",
+     "EV-REF-0046-romanian-deadlift-Hamstrings"
+    ],
+    "limitations": "No entrenados; variable según el músculo concreto. | v4: the Morin 2025 trial (preprint read) trained the stiff-leg deadlift, not the Romanian deadlift: 9 weeks, 12 untrained participants in that group, whole-hamstring volume +7.0 % (p=0.044), semimembranosus +11.2 %, biceps femoris without a significant change. The registry link is an extrapolation by similar hip-dominant mechanics.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -9616,20 +9864,24 @@
   "class": "Unknown",
   "classHint": "Principal",
   "foundation": "Insufficient",
-  "evidenceState": "AbsentNotLocated",
-  "evidenceIds": [],
+  "evidenceState": "Direct",
+  "evidenceIds": [
+   "EV-RX-0009-seated-cable-row-UpperBack",
+   "EV-RX-0010-seated-cable-row-UpperBack"
+  ],
   "relevantDimensionsLacking": [
    "LongitudinalHypertrophy"
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion. | v5: two surface-EMG studies of the seated row (Padovan 2026, two reports, 14 trained men, read in open text) show that the upper, middle and lower trapezius, the posterior and lateral deltoid and the latissimus dorsi are excited in the exercise, the trapezius more with a wide grip and the latissimus more with a narrow one. EMG shows excitation, not growth, and cannot set a class or a value; no trial measures growth of a trapezius or rhomboid after a row. Class Unknown and foundation Insufficient are unchanged.",
   "flags": [
-   "search-v4"
+   "search-v4",
+   "emg-added-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -9641,6 +9893,19 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [
+     "EV-RX-0009-seated-cable-row-UpperBack",
+     "EV-RX-0010-seated-cable-row-UpperBack"
+    ],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. A meta-regression (Pelland 2026, preprint read) counted the seated row and the lat pulldown only as indirect sets for trapezius area and found no study in which the trapezius was the direct target; a review (Pedrosa 2026) lists the trapezius and the latissimus among muscles not yet studied for muscle length and range of motion.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -9687,13 +9952,14 @@
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
   "basis": "ProposalReviewedPlusV4",
-  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not.",
+  "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not. | v5 decision: the link to the seated machine calf raise of Kinoshita 2023 (full text) is kept as Indirect, but the extrapolation is held as insufficient to move the value (flag extrapolation-held): the position of knee, hip and ankle and the vertical load on the thighs are the same as in the machine (functional equivalence and mechanical similarity), but no study compares or measures the dumbbell variant (equivalence of growth is not demonstrated), the dumbbell on the knees limits load, stability and range, and the study is one within-participant comparison of muscle volume in 14 untrained adults with no control group. The value 0.7 is the reference of 2026-12-20, not a measured one. The legacy value 1.0 stays as a provisional working value; the absence of evidence for the variant does not show that 1.0 is right either.",
   "flags": [
-   "evidence-added-v4"
+   "evidence-added-v4",
+   "extrapolation-held"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -9707,6 +9973,18 @@
     "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas.",
     "basis": "ProposalReviewed",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Principal",
+    "foundation": "Reasonable",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0001-seated-dumbbell-calf-raise-Calves"
+    ],
+    "limitations": "Un estudio, n=14; el valor 0,7 mezcla un gemelo casi nulo y un sóleo equivalente: a revisar si se subdividen las pantorrillas. | v4: extrapolated from the seated machine calf raise of Kinoshita 2023 (full text), where the seated position grew the gastrocnemius little (+1.7 % lateral, +0.6 % medial) and the soleus as much as standing (+2.9 %); the knee position is shared, the loading device is not.",
+    "basis": "ProposalReviewedPlusV4",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -10116,13 +10394,14 @@
   ],
   "anatomyReasoningUsed": false,
   "basis": "LegacyAssignmentRetained",
-  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+  "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
   "flags": [
-   "search-v4"
+   "search-v4",
+   "search-v5"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 4,
+  "registryVersion": 5,
   "evaluatedOn": "2026-12-25",
   "previous": [
    {
@@ -10134,6 +10413,16 @@
     "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding.",
     "basis": "LegacyAssignmentRetained",
     "evaluatedOn": "2026-12-24"
+   },
+   {
+    "registryVersion": 4,
+    "class": "Unknown",
+    "foundation": "Insufficient",
+    "evidenceState": "AbsentNotLocated",
+    "evidenceIds": [],
+    "limitations": "No new evidence located for this relation; the legacy assignment is retained as a working value, not as a finding. | v4 search 2026-12-25 (PubMed and Europe PMC by title and abstract; full texts read where open): no longitudinal trial that isolates this exercise and measures this muscle was located.",
+    "basis": "LegacyAssignmentRetained",
+    "evaluatedOn": "2026-12-25"
    }
   ]
  },
@@ -10622,17 +10911,37 @@
   "evidenceIds": [
    "EV-REF-0004-smith-machine-squat-Quadriceps",
    "EV-REF-0022-smith-machine-squat-Quadriceps",
-   "EV-REF-0021-smith-machine-squat-Quadriceps"
+   "EV-REF-0021-smith-machine-squat-Quadriceps",
+   "EV-REF-0023-smith-machine-squat-Quadriceps"
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
   "basis": "ProposalReviewed",
-  "limitations": "Varios estudios en no entrenados; el recto femoral crece poco en sentadilla (REF-0004, REF-0021).",
-  "flags": [],
+  "limitations": "Varios estudios en no entrenados; el recto femoral crece poco en sentadilla (REF-0004, REF-0021). | v5: REF-0023 read in open text: the Smith machine squat grew only the central vastus lateralis significantly in 5 weeks (the rectus femoris and other regions did not); within-group results; the groups did not differ in any region.",
+  "flags": [
+   "source-read-v5"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 5,
+  "evaluatedOn": "2026-12-25",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "Principal",
+    "foundation": "Solid",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-smith-machine-squat-Quadriceps",
+     "EV-REF-0022-smith-machine-squat-Quadriceps",
+     "EV-REF-0021-smith-machine-squat-Quadriceps",
+     "EV-REF-0023-smith-machine-squat-Quadriceps"
+    ],
+    "limitations": "Varios estudios en no entrenados; el recto femoral crece poco en sentadilla (REF-0004, REF-0021).",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-squat-Adductors",

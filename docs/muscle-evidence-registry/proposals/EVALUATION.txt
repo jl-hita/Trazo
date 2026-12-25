@@ -2,7 +2,7 @@ F12.4 INTEGRATED EVALUATION (isolated simulation; strict F5.7 rule; synthetic sc
 start=e5db218f scenarios=65
 A = current catalog read as before F12.6 (primary = exactly 1.0). A2 = the same catalog with the role semantics of F12.6 (must equal A: it is the semantics-only attribution). B = A with only the changes the F12.3 rule proposes. C = A with every difference of the 2026-12-20 proposal (B2 and C2 repeat B and C with the role semantics, so the effect of the coefficients is separated from the effect of the semantics; sizes what the foundation threshold and the plausible ranges hold back). Nothing is applied to any catalog, set or configuration.
 Under the 1.0 reading a value below 1.0 removes the exercise from the candidates of that muscle's holes (B, C). Under the role semantics a principal relation stays a candidate whatever its decimal value (B2, C2).
-changes: B=2 relations (seated-calf-raise/Calves=0.7, seated-dumbbell-calf-raise/Calves=0.7); C=124 relations of which 48 leave 1.0
+changes: B=1 relations (seated-calf-raise/Calves=0.7); C=124 relations of which 48 leave 1.0
 
 A current catalog              blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0
 A2 A + role semantics          blocks=260 blocks-with-another-exercise-list-than-A=0 (0.0 %) distinct-exercises-per-scenario=24.05 faults=0

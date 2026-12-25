@@ -1,4 +1,4 @@
-# Sources review (research of 2026-12-25)
+# Sources review (research of 2026-12-25, first and second rounds)
 
 What was retrieved, what was read and what each source can and cannot say about an exercise-to-muscle relation. Open copies were looked up through Europe PMC and OpenAlex; a copy is counted as read only when the text was obtained and consulted. Where a publisher or repository answered an automated request with a security check or an access refusal, the check was not bypassed and the source stays as it was.
 
@@ -63,3 +63,46 @@ Five of the thirteen were obtained (four open-access articles and one preprint),
 ## Search log
 
 Europe PMC (which indexes PubMed) by title and abstract terms for each priority relation: pull-up and lat pulldown with biceps; rows with back muscles, trapezius, rhomboid and latissimus; bench press and triceps; shoulder press and deltoid; deadlift, split squat and glutes; hammer curl and brachialis; face pull and rear deltoid; pectoralis with fly and press; elbow flexors with muscle length. OpenAlex and Semantic Scholar for open-access locations. Not searched: Google Scholar and the publishers' own search (no interface that returns results without a security check), and no database of preprints other than through the two indexes. A relation recorded as without evidence means that nothing was located by these routes, not that nothing exists.
+
+## Second round (registry version 5)
+
+The five sources that had a legal open copy which an automated request could not retrieve were looked up again by exact reference (title, authors, year, journal, DOI and PMID as in `sources.json`), through Europe PMC and OpenAlex only. Where the host answered with a security check, a refusal or an institutional sign-in, nothing was bypassed.
+
+| Source (exact reference) | Result | Text now |
+|---|---|---|
+| REF-0012 Morin T, Caillet AH, Nordez A, Doguet V, Lacourpaille L. Robustness of hamstring muscle activation strategies following selective hypertrophy induced by Nordic hamstring curl and stiff-leg deadlift exercises. J Appl Physiol 2025, doi 10.1152/japplphysiol.00237.2025, PMID 40586278 | The publisher refused the automated request (HTTP 403); the author's version in HAL (hal-05147674v2) answered. Read: abstract, participants, parts of the methods, the limitations; not every section or table | Partial text |
+| REF-0043 Lazarczuk SL, Collings TJ, Hams AH, Timmins RG, Shield AJ, Barrett RS, Bourne MN. Hamstring muscle-tendon geometric adaptations to resistance training using the hip extension and Nordic hamstring exercises. Scand J Med Sci Sports 2024, doi 10.1111/sms.14728, PMID 39297348 | The publisher and the Solent copy refused the request (403); the open version of record in the Griffith repository answered. Read: abstract, participants, the description of the intervention, parts of the introduction and discussion; not every section or table | Partial text |
+| REF-0023 Zabaleta-Korta A, Fernández-Peña E, Torres-Unda J, Garbisu-Hualde A, Santos-Concejero J. The role of exercise selection in regional muscle hypertrophy: a randomized controlled trial. J Sports Sci 2021, doi 10.1080/02640414.2021.1929736, PMID 34743671 | The Zenodo record (19735725) answered. Read: abstract, participants, procedures, the results text on regional growth, parts of the discussion and the limitations; tables not extracted | Partial text |
+| REF-0030 Burke R, Piñero A, Mohan AE, Hermann T, Sapuppo M, Augustin M, Coleman M, Korakakis V, et al. Exercise selection differentially influences lower body regional muscle development. J Sci Sport Exerc 2024, doi 10.1007/s42978-024-00299-4 | An accepted manuscript is listed by the Robert Gordon University repository; the host answered with a security page (403), which was not bypassed | Abstract only |
+| REF-0011 Bourne MN, Duhig SJ, Timmins RG, Williams MD, Opar DA, Al Najjar A, Kerr GK, Shield AJ. Impact of the Nordic hamstring and hip extension exercises on hamstring architecture and morphology. Br J Sports Med 2017, doi 10.1136/bjsports-2016-096130, PMID 27660368 | Accepted manuscripts are listed at QUT, ACU and Griffith; the QUT request got no answer, the ACU host was unreachable and the Griffith copy led to an institutional sign-in | Abstract only |
+
+**Three of five were read, in part (none in full); two remain abstract only.** The three closed sources (REF-0004 Kubo 2019, REF-0009 Lanza 2024, REF-0022 Chiu and Fry 2025) have no legal open copy in Europe PMC or OpenAlex.
+
+What the reading changed:
+
+* **REF-0012 and REF-0039 are the same trial.** Both describe 36 resistance-untrained people, 9 weeks, the stiff-leg deadlift or the Nordic exercise against a control group, by the same authors; the report says that part of its data were published before in a paper on strength transfer between the exercises, which is the preprint of REF-0039. The registry counted them as two Direct links for each Romanian deadlift relation. They count once, and REF-0012, whose main outcome is EMG, is now Indirect.
+* **REF-0043 is a secondary analysis of the trial of REF-0011** (the article calls itself a secondary analysis of previously published MRI data of a three-arm trial of 30 men over 10 weeks) and its exercise is the 45-degree hip extension (lowering the trunk through hip flexion to 90 degrees with the legs fixed), not a barbell or dumbbell hinge. Its outcomes are tendon and aponeurosis geometry and regional muscle area. It is now Indirect for the Romanian deadlift relations. The earlier note in the registry that it was not a free-bar hinge was right; the nature of the link had not followed it.
+* **REF-0023 was read critically.** The abstract and the discussion say that exercise selection shaped the regional pattern: within the leg extension group the three regions of the rectus femoris grew, within the Smith squat group only the central vastus lateralis did. The results text also states that no region differed between the groups (p above 0.05, small effect sizes). A difference between within-group significances is not a difference between groups: the study does not show that either exercise grew a region more than the other. It does show growth of the rectus femoris with the leg extension and of the central vastus lateralis with the squat in 27 trained men after 5 weeks, and a Direct link for the Smith machine squat was added. The authors list the short duration among the limitations.
+
+## Studies added in the second round
+
+* **Padovan and colleagues 2026, two EMG reports of the seated row (RX-0009, RX-0010).** Both are crossover studies of 14 resistance-trained men at 8 repetition maximum with high-density surface EMG of the upper, middle and lower trapezius, the latissimus, the lateral and posterior deltoid, the biceps, the triceps and the erector spinae. With the scapulae fixed or free the global excitation was comparable, with differences in single muscles and phases; the wide grip excited the three trapezius parts and the lateral deltoid more, the narrow grip the latissimus more. They show that the seated row loads the structures the catalog may mean by the upper back; they measure acute excitation, not growth (the authors of the first report state it as a limitation). Dimension EMG: they cannot set a class or a value.
+
+## Screened by title and abstract line and not read
+
+These hits of the second search were looked at as titles and abstract lines only. None was read, none was added, and the reasons are what the title or the abstract line says, not an appraisal.
+
+| Study | Why it was left out |
+|---|---|
+| Di Fonza 2026, narrative review of EMG of the latissimus (abstract read) | The latissimus only; EMG amplitude |
+| Pedrosa 2026 (already RX-0008) | Already in; the full text states that the pectoral, the latissimus and the trapezius have not been studied for muscle length |
+| Gavanda 2026 (two), Wu 2026, Coskun 2026, Haugen 2023 | Titles and abstract lines name whole-program, repetition-target, set-number or free-weight against machine comparisons, not an exercise-to-muscle comparison for the upper back or the deltoid; not read |
+| Blood flow restriction reviews and trials of the upper body (several) | Titles name the effect of restriction, not of an exercise; not read |
+| Valle 2023 (professional baseball pitchers, scapular muscle thickness) | A title about a sport, not a training intervention; not read |
+| Corrective-exercise and scapular-stabilisation trials (several) | Titles name pain, posture or function; not read |
+
+Pelland 2026 (REF-0001, partial text already read) lists, in the text extraction of its Table 1A, anterior deltoid thickness with the barbell shoulder press and front raise as the direct exercises and the bench press among the indirect ones, and trapezius area with the lat pulldown and the seated row as indirect. The extraction of a table is ambiguous and the table names no trial: the primary studies are in the supplementary data, which were not consulted.
+
+## Search log (second round)
+
+Europe PMC and OpenAlex, 25-12-2026, by title, abstract and keywords: trapezius, rhomboid and upper back with hypertrophy, muscle thickness or cross-sectional area and rowing, face pull, prone Y raise or shrug; posterior, lateral and anterior deltoid with shoulder press, overhead press, lateral raise and thickness or area; pull-up and chin-up with elbow flexors; bench press and close grip with triceps; hammer curl and neutral grip with the brachialis; deadlift with hamstrings or gluteus and hypertrophy; Bulgarian split squat with the gluteus; seated calf raise with dumbbell or machine. Not searched: Google Scholar, the publishers' own search engines, grey literature and the supplementary data of the meta-regressions; the reference lists of the full texts were not systematically scanned.

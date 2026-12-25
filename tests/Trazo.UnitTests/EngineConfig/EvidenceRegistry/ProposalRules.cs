@@ -18,8 +18,11 @@ public sealed record ReviewApproval(string ProposalId, string ProposalHash, stri
 public static class ProposalRules
 {
     public static readonly string[] EligibleFoundations = ["Solid", "Reasonable"];   // owner's threshold: Weak and Insufficient never modify a value
-    /// <summary>An inference is traceable when at least one linked evidence is Direct or Indirect and comes from a source graded Moderate or High.</summary>
-    public static bool Traceable(EvidenceRegistryData reg, RegistryInference inf) => inf.EvidenceIds.Any(id =>
+    /// <summary>
+    /// An inference is traceable when at least one linked evidence is Direct or Indirect and comes from a source graded Moderate or High.
+    /// A review may record that an Indirect link is an extrapolation too far to move a value (flag <c>extrapolation-held</c>): the link stays in the registry as context, the inference is not traceable and the rule proposes no change.
+    /// </summary>
+    public static bool Traceable(EvidenceRegistryData reg, RegistryInference inf) => !inf.Flags.Contains("extrapolation-held") && inf.EvidenceIds.Any(id =>
     {
         var e = reg.Evidence.First(x => x.Id == id);
         return e.Nature is "Direct" or "Indirect" && SourceGrading.Grade(reg.Sources.First(s => s.Id == e.SourceId)).QualityTier is "Moderate" or "High";

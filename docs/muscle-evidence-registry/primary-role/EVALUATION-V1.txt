@@ -1,5 +1,5 @@
 F12.6 PRIMARY-ROLE EVALUATION v1 (research; catalog, set 1 and registry as committed; nothing is applied, approved or activated)
-registry-version=4 rule=f5.7-candidate-1 engine=0.42.0
+registry-version=5 rule=f5.7-candidate-1 engine=0.42.0
 catalog-identity=18038e314e6c015f4d88ef94fa93cbc3f9b34708d6dc0956077f5346ea6f9bce
 contribution-set=1f18485ab8a3b8077b0355c1a561357e568bc073aaf0c577d94fea4c05feaef6
 candidate-set=98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca
@@ -29,16 +29,16 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    RotatorCuff | 1 | 1 | 0/1/0 | 0/0/0/0/2 | 0 / 2 | 1 | 0  [reduced primary coverage]
    Serratus | 0 | 0 | 0/0/0 | 0/0/0/0/4 | 0 / 4 | 4 | 0  [reduced primary coverage]
    TibialisAnterior | 1 | 1 | 0/1/0 | 0/0/0/0/1 | 0 / 1 | 1 | 0  [reduced primary coverage]
-   Triceps | 8 | 30 | 22/8/0 | 5/11/0/0/15 | 11 / 20 | 8 | 0  [many quantitative relations, few primary]
-   UpperBack | 21 | 26 | 5/21/0 | 1/0/8/0/43 | 0 / 52 | 39 | 0
+   Triceps | 8 | 30 | 22/8/0 | 5/13/0/0/13 | 11 / 20 | 8 | 0  [many quantitative relations, few primary]
+   UpperBack | 21 | 26 | 5/21/0 | 1/0/8/0/43 | 0 / 52 | 38 | 0
    Primary coverage is the number of exercises that declare the group primary: it is not volume and not the direct coverage of the selector. A reduced count is information, not a recommendation to change a coefficient.
 
 3. BY PARTICIPATION CLASS (registry class of each relation of the catalog; Unknown keeps its hint and is never read as zero)
    Principal: relations=97 coefficients=[0.5x1 1.0x96] foundation S/R/W/I=9/67/21/0 evidence-state=Directx64 Indirectx13 Inferredx19 NotEvaluatedx1 read-differently-without-1.0=0
-   RelevantSynergist: relations=57 coefficients=[0.5x47 1.0x10] foundation S/R/W/I=0/35/22/0 evidence-state=Directx20 Indirectx5 Inferredx28 NotEvaluatedx4 read-differently-without-1.0=0
+   RelevantSynergist: relations=59 coefficients=[0.5x49 1.0x10] foundation S/R/W/I=0/35/24/0 evidence-state=Directx20 Indirectx7 Inferredx28 NotEvaluatedx4 read-differently-without-1.0=0
    Marginal: relations=42 coefficients=[0.0x42] foundation S/R/W/I=0/0/42/0 evidence-state=Directx25 Indirectx3 Inferredx8 NotEvaluatedx6 read-differently-without-1.0=0
    NotInvolved: relations=15 coefficients=[0.0x15] foundation S/R/W/I=0/12/3/0 evidence-state=Directx15 read-differently-without-1.0=0
-   Unknown: relations=245 coefficients=[0.0x125 0.5x21 1.0x99] foundation S/R/W/I=0/0/10/235 evidence-state=AbsentNotLocatedx184 Directx15 Indirectx7 Inferredx9 NotEvaluatedx30 read-differently-without-1.0=0
+   Unknown: relations=243 coefficients=[0.0x125 0.5x19 1.0x99] foundation S/R/W/I=0/0/10/233 evidence-state=AbsentNotLocatedx183 Directx16 Indirectx7 Inferredx9 NotEvaluatedx28 read-differently-without-1.0=0
    Principal may take less than 1.0 (bands: Principal 0.7-1.0, Synergist 0.5-0.6, Marginal 0.1-0.4, NotInvolved 0.0); a synergist never becomes primary by value; Unknown is not NotInvolved.
    Unknown relations holding a coefficient of exactly 0 in the catalog=125 (kept as legacy; this evaluation assigns none)
    NotInvolved relations whose evidence state is AbsentNotLocated=0 (absence of evidence is never read as absence of participation)
@@ -99,7 +99,7 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    dumbbell-pullover | Dumbbell Pullover | declared=[Lats] | role=(inactive: not selectable) | Chest=0.0[no-inference] Lats=1.0[no-inference] Triceps=0.0[no-inference]
    dumbbell-reverse-fly | Dumbbell Reverse Fly | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Unknown/Weak/Direct] UpperBack=0.5[Unknown/Insufficient/NotEvaluated]
    dumbbell-romanian-deadlift | Dumbbell Romanian Deadlift | declared=[Glutes,Hamstrings] | role=Glutes,Hamstrings | ErectorSpinae=0.0[Unknown/Insufficient/Direct] Forearms=0.0[Unknown/Insufficient/AbsentNotLocated] Glutes=1.0[Principal/Reasonable/Direct] Hamstrings=1.0[Principal/Reasonable/Direct]
-   dumbbell-shoulder-press | Dumbbell Shoulder Press | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Weak/Direct] Triceps=0.5[Unknown/Insufficient/NotEvaluated] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
+   dumbbell-shoulder-press | Dumbbell Shoulder Press | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Weak/Direct] Triceps=0.5[RelevantSynergist/Weak/Indirect] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
    dumbbell-shrug | Dumbbell Shrug | declared=[UpperBack] | role=UpperBack | Forearms=0.0[Unknown/Insufficient/NotEvaluated] UpperBack=1.0[Unknown/Insufficient/AbsentNotLocated]
    dumbbell-single-leg-calf-raise | Dumbbell Single-Leg Calf Raise | declared=[Calves] | role=Calves | Calves=1.0[Principal/Reasonable/Inferred]
    elevated-pike-push-up | Elevated Pike Push-Up | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Unknown/Weak/NotEvaluated] Triceps=0.5[Unknown/Insufficient/AbsentNotLocated] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
@@ -143,7 +143,7 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    machine-shoulder-press | Machine Shoulder Press | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Weak/Direct] Triceps=0.5[Unknown/Insufficient/NotEvaluated] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
    negative-pull-up | Negative Pull-Up | declared=[Lats] | role=Lats | Biceps=0.5[RelevantSynergist/Weak/Inferred] Deltoids=0.0[Marginal/Weak/Direct] Lats=1.0[Unknown/Insufficient/AbsentNotLocated] UpperBack=0.0[Marginal/Weak/Inferred]
    nordic-hamstring-curl | Nordic Hamstring Curl | declared=[Hamstrings] | role=Hamstrings | Calves=0.0[Unknown/Insufficient/AbsentNotLocated] Glutes=0.0[Unknown/Insufficient/AbsentNotLocated] Hamstrings=1.0[Principal/Reasonable/Direct]
-   ohp | Barbell Overhead Press | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Weak/Direct] Triceps=0.5[Unknown/Insufficient/NotEvaluated] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
+   ohp | Barbell Overhead Press | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Weak/Direct] Triceps=0.5[RelevantSynergist/Weak/Indirect] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
    one-arm-seated-cable-row | One-Arm Seated Cable Row | declared=[Lats,UpperBack] | role=Lats,UpperBack | Biceps=0.5[RelevantSynergist/Reasonable/Inferred] Deltoids=0.0[Marginal/Weak/Direct] Lats=1.0[Unknown/Insufficient/AbsentNotLocated] UpperBack=1.0[Unknown/Insufficient/AbsentNotLocated]
    overhead-tricep-extension | Dumbbell Overhead Triceps Extension | declared=[Triceps] | role=Triceps | Triceps=1.0[Principal/Reasonable/Indirect]
    parallel-bar-dips | Parallel Bar Dips | declared=[Chest,Triceps] | role=Chest,Triceps | Chest=1.0[Unknown/Insufficient/NotEvaluated] Deltoids=0.0[Marginal/Weak/NotEvaluated] Triceps=1.0[Unknown/Insufficient/AbsentNotLocated]
@@ -165,7 +165,7 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    romanian-deadlift | Romanian Deadlift | declared=[Glutes,Hamstrings] | role=Glutes,Hamstrings | ErectorSpinae=0.0[Unknown/Insufficient/Direct] Glutes=1.0[Principal/Reasonable/Direct] Hamstrings=1.0[Principal/Reasonable/Direct]
    rowing-machine | Rowing Machine | declared=[Lats,Quadriceps] | role= | Biceps=0.0[no-inference] ErectorSpinae=0.0[no-inference] Glutes=0.0[no-inference] Hamstrings=0.0[no-inference] Lats=0.0[no-inference] Quadriceps=0.0[no-inference] UpperBack=0.0[no-inference]
    seated-barbell-overhead-press | Seated Barbell Overhead Press | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Weak/Direct] Triceps=0.5[Unknown/Insufficient/NotEvaluated] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
-   seated-cable-row | Seated Cable Row | declared=[Lats,UpperBack] | role=Lats,UpperBack | Biceps=0.5[RelevantSynergist/Reasonable/Inferred] Deltoids=0.0[Marginal/Weak/Direct] ErectorSpinae=0.0[Unknown/Insufficient/AbsentNotLocated] Lats=1.0[Unknown/Insufficient/AbsentNotLocated] UpperBack=1.0[Unknown/Insufficient/AbsentNotLocated]
+   seated-cable-row | Seated Cable Row | declared=[Lats,UpperBack] | role=Lats,UpperBack | Biceps=0.5[RelevantSynergist/Reasonable/Inferred] Deltoids=0.0[Marginal/Weak/Direct] ErectorSpinae=0.0[Unknown/Insufficient/AbsentNotLocated] Lats=1.0[Unknown/Insufficient/AbsentNotLocated] UpperBack=1.0[Unknown/Insufficient/Direct]
    seated-calf-raise | Seated Calf Raise | declared=[Calves] | role=Calves | Calves=1.0[Principal/Reasonable/Direct]
    seated-dumbbell-calf-raise | Seated Dumbbell Calf Raise | declared=[Calves] | role=Calves | Calves=1.0[Principal/Reasonable/Indirect]
    seated-dumbbell-lateral-raise | Seated Dumbbell Lateral Raise | declared=[Deltoids] | role=Deltoids | Deltoids=1.0[Principal/Reasonable/Direct] UpperBack=0.0[Unknown/Insufficient/AbsentNotLocated]
@@ -221,4 +221,4 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    H (Unknown without an inferred coefficient): no relation is created, no value is assigned and the role is not primary; the engine reads an absent relation as not taking part, which is the pre-existing behaviour for relations the catalog lacks.
 
 Limits: a catalog and registry evaluation, not a physiological result. Quantity consumers (volume, delivery, the half-set relevance threshold) read the coefficient by design and are not changed.
-sha256=9db509601d04d6cf8028075021416c892c9edf3e36de0b87c2256988f322fd87
+sha256=240c3588698ea9d565383298893f56ca4a75676aaf36d71eed0bb27fbfe507d1
