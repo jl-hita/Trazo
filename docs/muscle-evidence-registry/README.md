@@ -73,3 +73,7 @@ The data files are produced from the dossier by a deterministic script and then 
 ## History
 
 A new registry version never overwrites the previous one: bump `registryVersion`, keep the older inference by id and version in the repository history (git is the history), and record why in `docs/f12-evidence-roadmap.md`. An inference changes state `Provisional` -> `Reviewed` only with a reviewer and a date recorded in the same change.
+
+### Version 6 (third research round, 2026-12-25)
+
+109 sources, 400 evidence links, 479 inferences. Lanza 2024 was read as a complete abstract (the full text is closed); 19 links of bench press variants went from `Direct` to `Indirect`; nine upper-back sources were added (RX-0011 to RX-0019); both seated calf raises have a `Weak` foundation (the magnitude 0.7 is not supported by Kinoshita 2023), so the rule of F12.3, unchanged, proposes no change. Version 5 is kept in `history/registry-v5/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V4.md`.

@@ -1,4 +1,4 @@
-# Sources review (research of 2026-12-25, first and second rounds)
+# Sources review (research of 2026-12-25, first, second and third rounds)
 
 What was retrieved, what was read and what each source can and cannot say about an exercise-to-muscle relation. Open copies were looked up through Europe PMC and OpenAlex; a copy is counted as read only when the text was obtained and consulted. Where a publisher or repository answered an automated request with a security check or an access refusal, the check was not bypassed and the source stays as it was.
 
@@ -106,3 +106,57 @@ Pelland 2026 (REF-0001, partial text already read) lists, in the text extraction
 ## Search log (second round)
 
 Europe PMC and OpenAlex, 25-12-2026, by title, abstract and keywords: trapezius, rhomboid and upper back with hypertrophy, muscle thickness or cross-sectional area and rowing, face pull, prone Y raise or shrug; posterior, lateral and anterior deltoid with shoulder press, overhead press, lateral raise and thickness or area; pull-up and chin-up with elbow flexors; bench press and close grip with triceps; hammer curl and neutral grip with the brachialis; deadlift with hamstrings or gluteus and hypertrophy; Bulgarian split squat with the gluteus; seated calf raise with dumbbell or machine. Not searched: Google Scholar, the publishers' own search engines, grey literature and the supplementary data of the meta-regressions; the reference lists of the full texts were not systematically scanned.
+
+## Third round (registry version 6)
+
+### Lanza 2024 (REF-0009)
+
+Exact reference in the registry: Lanza MB, Prado GC, Lacerda LT, Dinardi RR, Carvalho Junior LH, Diniz RC, Lima FV, Chagas MH, Martins-Costa HC. Muscle hypertrophy response across four muscles involved in the bench press exercise: randomized 10 weeks training intervention. J Bodyw Mov Ther 2024;40:1417-1422, doi 10.1016/j.jbmt.2024.07.054, PMID 39593465.
+
+Access attempts (25-12-2026), none bypassing a restriction: Europe PMC (record found, `inPMC` N, `isOpenAccess` N, no PDF), OpenAlex (`oa_status` closed, no repository holds a full text), Semantic Scholar (`CLOSED`), the publisher page by DOI (closed). The three works that cite it (OpenAlex) are a 2026 hybrid open-access bench press trial whose publisher host answered the automated request with a security check (not bypassed), a 2026 SportRxiv preprint and a 2026 EMG paper; none was needed. Unpaywall was not used because it asks for an e-mail address. **Result: the full text was not obtained.** What was read is the **complete abstract** (background, methods, results, conclusion), which carries the design and the statistics below; tables, figures by region, effect sizes and group means were not read.
+
+| Item | What the abstract says |
+|---|---|
+| Design | Randomized trial with a control group; 24 healthy men, 13 trained and 11 controls |
+| Intervention | 10 weeks of bench press, 3 sessions a week, 3-4 sets of 12 repetitions at 50-55 % of 1RM, 36 s under tension per set, 3 min rest |
+| Measure | Cross-sectional area by MRI of the pectoralis major, pectoralis minor, anterior deltoid, medial (lateral) deltoid and triceps brachii |
+| Training against control | Pectoralis major, pectoralis minor, anterior deltoid and triceps grew more than in the controls (P ≤ 0.019); the medial deltoid is not among them |
+| Between muscles, trained group | Every muscle grew more than the medial deltoid (P ≤ 0.016); the pectoralis major more than the pectoralis minor and the triceps (P ≤ 0.030) |
+| Not in the abstract | Whether the bench press was done with a barbell or a guided machine; the size of each change; the confidence intervals |
+
+Reading with care: "the medial deltoid did not grow more than the control" is not "it did not grow", and the comparisons between muscles order the response of the muscles **to one exercise**, they do not compare exercises. The trial has one exercise and 13 trained participants at a light-to-moderate load.
+
+Relations it supports, and how:
+
+| Relations | Link | What follows |
+|---|---|---|
+| bench-press / Chest, Triceps, Deltoids | Direct (the exercise it trained) | Chest: grew; Triceps: grew, less than the chest; Deltoids: only the anterior head grew, so for a group value the link is partial. Classes and foundations unchanged (Principal / RelevantSynergist / Marginal) |
+| 19 links to variants of the bench press (dumbbell, incline, Smith, machine, paused and close-grip) | **Regraded from Direct to Indirect in version 6**: the trial trained the bench press, these are other exercises | The evidence state of those inferences changes from Direct to Indirect; no class, foundation or value changes |
+| Push-ups, knee and incline push-ups | Indirect (unchanged) | |
+| Flys, dips | Not evaluated (unchanged) | A bench press result does not describe a fly |
+| Dumbbell shoulder press and overhead press (Triceps, Deltoids) | Indirect (version 5) | The bench press loaded the anterior deltoid and the triceps; an overhead press is another movement |
+| Barbell and dumbbell shoulder press, Deltoids value | no new information | The legacy 1.0 stays inside the plausible range |
+
+Conclusion on Lanza: it is useful direct evidence for **three relations of one exercise** and indirect support for the pressing family; it cannot say anything on flys, on overhead presses, on the medial deltoid's behaviour in other exercises or on the magnitude of a tenth. It does not justify any change of value.
+
+### Sources added for the upper back (RX-0011 to RX-0019)
+
+| Id | Reference | Dimension | Access | What it gives |
+|---|---|---|---|---|
+| RX-0011 | Ekstrom RA, Donatelli RA, Soderberg GL. J Orthop Sports Phys Ther 2003;33(5):247-258, doi 10.2519/jospt.2003.33.5.247, PMID 12774999 | EMG | Abstract | Greatest upper trapezius activity in the unilateral shrug; greatest middle trapezius in prone horizontal extension with external rotation; greatest lower trapezius in the prone overhead raise (30 healthy subjects) |
+| RX-0012 | Adachi G, Oshikawa T, Akuzawa H, Kaneoka K. Orthop J Sports Med 2022;10(11), doi 10.1177/23259671221132194, PMID 36425012 | EMG (fine wire) | Partial text (PMC9679346) | Rhomboid major 35-54 % MVIC and lower trapezius up to 63 % in the Y-exercise and trunk rotation; unloaded; 16 men |
+| RX-0013 | Berckmans KR, Castelein B, Borms D, Parlevliet T, Cools A. Am J Sports Med 2021;49(10):2729-2736, doi 10.1177/03635465211025002, PMID 34279126 | EMG (fine wire) | Abstract | Rhomboid major and levator scapulae at 25-45 % MVIC in four scapular exercises including prone horizontal abduction with external rotation; 26 participants |
+| RX-0014 | Fischer J, Burger C, Seguel JM, Rodoplu C, Paternoster FK, Tilp M, Konrad A. J Electromyogr Kinesiol 2025;83:103025, doi 10.1016/j.jelekin.2025.103025, PMID 40513198 | EMG | Abstract | Transverse trapezius, posterior deltoid, latissimus and biceps in a "prone barbell row" at three ranges; 16 trained men |
+| RX-0015 | Andersen CH, Zebis MK, Saervoll C, Sundstrup E, Jakobsen MD, Sjøgaard G, Andersen LL. J Strength Cond Res 2012;26(9):2408-2416, doi 10.1519/jsc.0b013e31823f8d24, PMID 22076101 | EMG | Abstract | The one-arm row activated the lower and middle trapezius more than the upper; 17 women |
+| RX-0016 | Johnson G, Bogduk N, Nowitzke A, House D. Clin Biomech 1994;9(1):44-50, doi 10.1016/0268-0033(94)90057-4, PMID 23916077 | Anatomy | Abstract | Fibre orientation of the trapezius; the upper and middle fibres run transversely |
+| RX-0017 | Rønnestad BR, Egeland W, Kvamme NH, Refsnes PE, Kadi F, Raastad T. J Strength Cond Res 2007;21(1):157-163, doi 10.1519/00124278-200702000-00028, PMID 17313291 | Hypertrophy (whole programme) | Abstract plus means of the open dataset of Pelland 2026 (OSF) | Upper trapezius area grew about 10-14 % in 11 weeks of a programme with five upper-body exercises; 1 and 3 sets did not differ; not attributable to any exercise |
+| RX-0018 | Hwang BH, Jeon IC. J Back Musculoskelet Rehabil 2025;38(5):968-973, doi 10.1177/10538127251320329, PMID 40101273 | EMG | Abstract | Lower trapezius 46-58 % MVIC in three Y-raise variants; 15 men |
+| RX-0019 | Zhu Q, Chen Z, Feng L. Acta Bioeng Biomech 2025;27(4):135-147, doi 10.37190/abb/217836, PMID 41964926 | Biomechanics (model) | Abstract | Modelled posterior deltoid force: face pull and bent-over lateral raise above a bent-over row; 10 men |
+
+The open dataset of the meta-regression of Pelland 2026 (OSF, "Extracted Data.xlsx") was read to find the primary studies behind its trapezius and anterior deltoid rows: **the trapezius outcome comes from one whole-programme trial (Rønnestad 2007, 2 groups of 5 participants in that measure) and the anterior deltoid outcome from one whole-programme study of training volume and frequency (Yue 2018, 6 weeks, trained men)**. Neither compares an exercise for the upper back or an overhead press; the "direct" and "indirect" labels of its Table 1A are the authors' classification of the exercises in those programmes, not trials of the exercises.
+
+Also read as abstracts and not linked (they inform the definition only): Mendez-Rebolledo 2024 (prone horizontal abduction with external rotation gives high middle and lower trapezius amplitude and a low upper-to-middle ratio in 27 healthy participants), Berckmans 2020 (fine-wire EMG of scapular exercises), Lim 2015 (trapezius activity rises with the abduction angle in prone horizontal abduction).
+
+### Searches of the third round (Europe PMC, OpenAlex, Semantic Scholar, OSF; 25-12-2026)
+
+Trapezius, rhomboid, "lower trapezius", "middle trapezius", "scapular retraction", shrug, row, face pull, Y-raise, "prone" and "incline" with hypertrophy, muscle thickness, cross-sectional area, volume, ultrasound and MRI; EMG of the trapezius, rhomboids and rear deltoid in rows, one-arm rows, barbell rows, face pulls and Y exercises; anatomy of the trapezius and rhomboids. **No longitudinal trial of any exercise that measures the middle or lower trapezius or the rhomboids was found**; the results above are what exists in those databases. Not searched: Google Scholar, publishers' own search engines, grey literature, and the full texts of the reviews listed in the first round.
