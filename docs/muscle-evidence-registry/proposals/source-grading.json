@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gradingVersion": 1,
-  "registryVersion": 4,
-  "sourcesHash": "28c80cf09792d70502910e1bf7ebcef396a5238e61a14f05fb1c2478faf221f5",
+  "registryVersion": 5,
+  "sourcesHash": "b55ab1a80b71fbae01022124d761a590e9db114b78ad715b79884bd708e51134",
   "rule": "Quality tier comes from design and measurement; the document read sets only the confidence of the grade; neither is the foundation of an inference.",
   "grades": [
     {
@@ -177,7 +177,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -343,7 +343,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -645,7 +645,7 @@
       "PopulationClass": "TrainingStatusNotStated/Men",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -1471,6 +1471,36 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Low",
       "Applicability": "ContextOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0009",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0010",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
       "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [

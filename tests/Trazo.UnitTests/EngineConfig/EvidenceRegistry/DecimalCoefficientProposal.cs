@@ -281,9 +281,48 @@ public sealed class DecimalCoefficientProposalTests
     }
 
     [Fact]
+    public void TheThirdEditionBuiltOnRegistryVersion5IsDeterministicAndTheCommittedCopiesAreTheOnesARunProduces()
+    {
+        var (reg, set, records) = Load(5);
+        var json = DecimalCoefficientProposal.ToJson(reg, set, records);
+        var md = DecimalCoefficientProposal.ToMarkdown(reg, set, records, 3);
+        var other = Environment.GetEnvironmentVariable("TRAZO_DECIMALPROPOSAL3_OUT");
+        if (!string.IsNullOrEmpty(other)) { File.WriteAllText(other, json + "\n----\n" + md); return; }
+        if (Environment.GetEnvironmentVariable("TRAZO_DECIMALPROPOSAL3_WRITE") == "1")
+        {
+            File.WriteAllText(Path.Combine(Folder, "COEFFICIENTS-V3.json"), json);
+            File.WriteAllText(Path.Combine(Folder, "COEFFICIENTS-V3.md"), md);
+            return;
+        }
+        Assert.Equal(json, File.ReadAllText(Path.Combine(Folder, "COEFFICIENTS-V3.json")).ReplaceLineEndings("\n"));
+        Assert.Equal(md, File.ReadAllText(Path.Combine(Folder, "COEFFICIENTS-V3.md")).ReplaceLineEndings("\n"));
+        Assert.Contains(reg.Manifest.Files["inferences.json"], json);
+    }
+
+    [Fact]
+    public void AnExtrapolationTheReviewHeldProposesNoChangeAndNoOtherRuleOrThresholdWasTouched()
+    {
+        var (reg, set, records) = Load(5);
+        var held = reg.Inferences.Where(i => i.Flags.Contains("extrapolation-held")).ToList();
+        Assert.Equal(["INF-seated-dumbbell-calf-raise-Calves"], held.Select(i => i.Id).ToArray());
+        foreach (var h in held)
+        {
+            var r = records.Single(x => $"INF-{x.ExerciseId}-{x.Group}" == h.Id);
+            Assert.Equal(r.LegacyValue, r.ProposedValue);                 // the legacy value stays
+            Assert.NotEqual(nameof(RelationStatus.ProposedNew), r.Status);
+            Assert.Contains(h.EvidenceIds, id => reg.Evidence.First(e => e.Id == id).Nature == "Indirect");   // the link stays as context
+        }
+        // The same relation without the hold would have been proposed: the hold is the only reason (the rule itself is unchanged).
+        var without = reg.Inferences.Select(i => i.Id == "INF-seated-dumbbell-calf-raise-Calves" ? i with { Flags = i.Flags.Where(f => f != "extrapolation-held").ToList() } : i).ToList();
+        var regWithout = new EvidenceRegistryData { Manifest = reg.Manifest, Sources = reg.Sources, Evidence = reg.Evidence, Inferences = without, RawFiles = reg.RawFiles };
+        Assert.Equal("ProposeChange", ProposalSet.Derive(regWithout).Proposals.Single(p => p.InferenceId == "INF-seated-dumbbell-calf-raise-Calves").Decision);
+        Assert.Equal(["Solid", "Reasonable"], ProposalRules.EligibleFoundations);
+    }
+
+    [Fact]
     public void EveryRelationHasOneRecordAndTheValuesAreTenthsThatTheRuleAllows()
     {
-        var (reg, set, records) = Load(4);
+        var (reg, set, records) = Load(5);
         Assert.Equal(reg.Inferences.Count, records.Count);
         Assert.Equal(records.Count, records.Select(r => (r.ExerciseId, r.Group)).Distinct().Count());
         foreach (var r in records)

@@ -17,7 +17,7 @@ Evidence  ->  Inference  ->  Coefficient (future, separate, reviewable)
 | File | Content |
 |---|---|
 | `registry.json` | Manifest: registry and schema version, basis, counts, SHA-256 of each data file (LF-normalised), `coefficientsIncluded: false`. |
-| `sources.json` | 98 sources (`REF-0001` to `REF-0091`, the ids of the audit source register, plus `RX-0001`, `RX-0003` and `RX-0004` to `RX-0008` added from reviews) with normalised citation data, what was actually read (`textAccess`) and the verified result and limits as the register states them. `RX-nnnn` is reserved for sources added later. |
+| `sources.json` | 100 sources (`REF-0001` to `REF-0091`, the ids of the audit source register, plus `RX-0001`, `RX-0003` and `RX-0004` to `RX-0010` added from reviews) with normalised citation data, what was actually read (`textAccess`) and the verified result and limits as the register states them. `RX-nnnn` is reserved for sources added later. |
 | `evidence.json` | Evidence links. Id `EV-<source>-<exercise>-<group>`. |
 | `inferences.json` | One inference per relation. Id `INF-<exercise>-<group>`. |
 | `COVERAGE.md`, `legacy-without-evidence.txt` | Generated coverage and gap reports (see below). |
@@ -48,6 +48,10 @@ The registry stores neither the legacy coefficient nor the catalog data: the cat
 ## Version 4 (25-12-2026)
 
 Research of the relations that move the generator most (`docs/decimal-contributions/research/RESEARCH-V2.md`). Eight sources were read from an open copy and their state is now `PartialText` with a note of what was read (REF-0001 and REF-0039 as preprints; REF-0006, REF-0017, REF-0024, REF-0026, REF-0036, REF-0037); five sources were added (`RX-0004` to `RX-0008`); 14 evidence links were added and four were regraded from `Direct` to `Indirect` (REF-0036 and REF-0037 trained the Copenhagen adduction exercise, not the exercises they were linked to); 25 inferences were revised. The earlier state of every revised inference is kept in its `previous` field, and the complete files and generated reports of version 3 are kept in `history/registry-v3/` (the reports built on version 3 stay reproducible from there). No class changed except bulgarian-split-squat / Quadriceps (Unknown to Principal on a Weak foundation); no coefficient is stored here.
+
+## Version 5 (25-12-2026, second round)
+
+Details in `docs/decimal-contributions/research/RESEARCH-V3.md`. REF-0012, REF-0043 and REF-0023 were read in part from legal open copies; two sources were added (`RX-0009`, `RX-0010`: surface EMG of the seated row); four links of the Romanian deadlift relations were regraded from `Direct` to `Indirect` (REF-0012 is the same trial as REF-0039; REF-0043 is a secondary analysis of the 45-degree hip extension trial); links were added for the overhead presses (`Indirect`, REF-0009) and for the Smith machine squat (`Direct`, REF-0023); the class and foundation of two press / Triceps relations became RelevantSynergist and Weak; the extrapolation from the seated machine calf raise to the dumbbell variant was recorded with the flag `extrapolation-held`, which makes the inference not traceable for a proposal (the link stays as context). The complete version 4 is in `history/registry-v4/`, next to `history/registry-v3/`; the earlier state of each revised inference is in its `previous` field.
 
 ## Provenance and limits of version 1
 

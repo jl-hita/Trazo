@@ -9,10 +9,10 @@ Rule F12.3-1: a foundation of Solid or Reasonable is the minimum to modify a val
 | Decision | Relations |
 |---|---|
 | Retain | 121 |
-| ProposeChange | 2 |
+| ProposeChange | 1 |
 | NotEligible | 348 |
 | NotEvaluable | 7 |
-| PendingReview | 1 |
+| PendingReview | 2 |
 
 Approved by a reviewer: 0. Rejected: 0.
 
@@ -21,7 +21,6 @@ Approved by a reviewer: 0. Rejected: 0.
 | Relation | Legacy | Proposed | Class | Foundation | Plausible range | Value chosen by |
 |---|---|---|---|---|---|---|
 | seated-calf-raise / Calves | 1.0 | 0.7 | Principal | Reasonable | 0.5 to 0.9 | ReasonedByProposal20261220 |
-| seated-dumbbell-calf-raise / Calves | 1.0 | 0.7 | Principal | Reasonable | 0.5 to 0.9 | ReasonedByProposal20261220 |
 
 ### Eligible foundation, legacy retained although the 2026-12-20 proposal differed (6)
 
@@ -57,7 +56,7 @@ The legacy value lies inside the plausible range, so the evidence does not disti
 
 ### Relations not evaluated
 
-* Class Unknown (no value can be proposed): 260.
+* Class Unknown (no value can be proposed): 258.
 * Outside the model: 7. New relations proposed 2026-12-20 and not eligible: 15.
 * Contradictions between class and legacy (eligible foundation): 0.
 * Relations of the catalog with no inference (not covered): 11.
@@ -68,26 +67,26 @@ The 2026-12-20 proposal differs from the legacy set in 124 relations. No size th
 
 | Minimum change | Differences kept | Of which the rule would propose | Of which blocked by the foundation | Of which the class changes |
 |---|---|---|---|---|
-| 0.1 | 124 | 2 | 116 | 81 |
-| 0.2 | 103 | 2 | 96 | 80 |
-| 0.3 | 72 | 2 | 70 | 59 |
+| 0.1 | 124 | 1 | 116 | 81 |
+| 0.2 | 103 | 1 | 96 | 80 |
+| 0.3 | 72 | 1 | 70 | 59 |
 | 0.5 | 5 | 0 | 5 | 5 |
 
-What-if, not adopted: if Weak foundations could also modify values, the rule would propose 2 changes instead of 2. The owner's threshold stays at Reasonable.
+What-if, not adopted: if Weak foundations could also modify values, the rule would propose 1 changes instead of 1. The owner's threshold stays at Reasonable.
 
 ### What would change for the engine if values were ever activated
 
-The planning code treats a contribution of exactly 1.0 as the primary muscle of an exercise. Relations that would stop being 1.0: 2 under this rule, 48 under the 2026-12-20 proposal as a whole. That is a change of behaviour, not only of degree, and is why activation is a separate decision (F12.6).
+The planning code treats a contribution of exactly 1.0 as the primary muscle of an exercise. Relations that would stop being 1.0: 1 under this rule, 48 under the 2026-12-20 proposal as a whole. That is a change of behaviour, not only of degree, and is why activation is a separate decision (F12.6).
 
 * seated-calf-raise / Calves: 1.0 to 0.7
-* seated-dumbbell-calf-raise / Calves: 1.0 to 0.7
 
 ### Review coherence (F12.5)
 
-* Families in which a proposed change would widen the spread of one group between members: 0.
+* Families in which a proposed change would widen the spread of one group between members: 1.
+  * F28 / Calves: 0.0 to 0.3
 * Exercises with more than one proposed change: 0.
 * Proposals whose evidence includes sources graded Low or NotAssessable only: 0.
 
 ### Versions and reproduction
 
-Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`2feb7e1a123794982d6dfe84a1557f58fb65b06c9681a9a46e82b34d3e14a6f1`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.
+Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`6c0926f372ce1d2491081b5de8dc550072741c13076536d14aaa4f9adffeac79`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.

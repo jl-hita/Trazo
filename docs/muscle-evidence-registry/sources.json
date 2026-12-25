@@ -80,11 +80,11 @@
    "LongitudinalHypertrophy"
   ],
   "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccessNote": "Resumen | 25-12-2026: closed access and no legal open copy located by Europe PMC or OpenAlex.",
   "publicationState": "Publicado",
   "observedResult": "Volumen de extensores de rodilla +4,9 % (completa) y +4,6 % (media); recto femoral e isquios sin cambio en ningún grupo; aductores +6,2 % y glúteo mayor +6,7 % (completa) frente a +2,7 % y +2,2 % (media), con diferencia significativa entre grupos",
   "limitations": "Estudio directo con RM, n pequeño (8-9 por grupo), solo varones jóvenes",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -190,11 +190,11 @@
    "LongitudinalHypertrophy"
   ],
   "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccessNote": "Resumen | 25-12-2026: closed access and no legal open copy located by Europe PMC or OpenAlex.",
   "publicationState": "Publicado",
   "observedResult": "El grupo de entrenamiento aumentó más que el control el área del pectoral mayor, pectoral menor, deltoides anterior y tríceps (P≤0,019); el deltoides medio no figura entre los músculos con aumento mayor que el control y los demás aumentaron más que el medio",
   "limitations": "Directo, un ejercicio, n=13 entrenados; 50-55 % del 1RM",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -235,11 +235,11 @@
    "AnatomyFunction"
   ],
   "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccessNote": "Abstract only. 25-12-2026: accepted manuscripts are listed in the QUT, ACU and Griffith repositories; the QUT host did not answer, the ACU host was unreachable and the Griffith copy requires an institutional sign-in; nothing was bypassed; not read. What Lazarczuk 2024 (REF-0043, read) says of it: 10 weeks of the 45-degree hip extension gave more biceps femoris long head hypertrophy than the nordic exercise (a mean difference of 7 %).",
   "publicationState": "Publicado con fe de erratas",
   "observedResult": "Longitud de fascículos aumentó en ambos; volumen de la cabeza larga aumentó más con extensión de cadera que con nórdico; semitendinoso aumentó en ambos frente a control",
   "limitations": "Estudio con RM; el documento del proyecto lo cita para el rumano y el peso muerto rígido, pero este estudio comparó nórdico y extensión de cadera, no esos ejercicios",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -257,12 +257,12 @@
    "LongitudinalHypertrophy",
    "Emg"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Author's accepted version consulted (HAL, hal-05147674v2, 25-12-2026): abstract, participants, training and limitations; the full methods and results tables were not all extracted. Same trial as REF-0039 (the companion report cites the medRxiv preprint of that trial): 36 resistance-untrained students, 9 weeks, 3 sessions a week, nordic hamstring exercise or stiff-leg deadlift against control, 3D freehand ultrasound muscle volume; selective hypertrophy of the semitendinosus (+24.3 %, nordic) and the semimembranosus (+11.2 %, stiff-leg deadlift); the primary outcome of this report is the surface EMG distribution, which did not change. It counts once with REF-0039.",
   "publicationState": "Publicado",
   "observedResult": "Hipertrofia selectiva: semitendinoso +24,3 % (nórdico) y semimembranoso +11,2 % (peso muerto rígido); la distribución de activación EMG no cambió con el entrenamiento",
   "limitations": "Directo para el peso muerto con piernas rígidas; no estudia la sentadilla ni la prensa; no entrenados",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -480,11 +480,11 @@
    "LongitudinalHypertrophy"
   ],
   "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccessNote": "Resumen | 25-12-2026: closed access and no legal open copy located by Europe PMC or OpenAlex.",
   "publicationState": "Publicado",
   "observedResult": "Aumentó el volumen de los vastos en ambos grupos; ningún músculo con acción extensora de cadera aumentó; el glúteo mayor disminuyó en el grupo 'hacia dentro'",
   "limitations": "n=11, 6 semanas, sin control; autores advierten que la interpretación de la disminución del glúteo es incierta",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -501,12 +501,12 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access copy consulted (Zenodo record 19735725, 25-12-2026): abstract, methods, results and limitations; supplementary tables not extracted. 34 trained men started and 27 finished (at least two years of training), 5 weeks, three sessions a week of 4 sets of 12 to failure, Smith machine squat or leg extension, B-mode ultrasound cross-sectional area of the rectus femoris and vastus lateralis in three regions. Within groups the three regions of the rectus femoris grew with leg extension and only the central vastus lateralis with the squat; between groups no region differed (p above 0.05, effect sizes small), so the claim that exercise selection changed the regional pattern rests on a difference between within-group significances.",
   "publicationState": "Publicado con carta al editor",
   "observedResult": "Las tres regiones del recto femoral crecieron en extensión de rodilla; solo la región central del vasto lateral creció en la sentadilla en multipower",
   "limitations": "Directo y regional; la carta publicada indica discusión metodológica pendiente",
-  "verifiedOn": "2026-12-16",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -656,11 +656,11 @@
    "LongitudinalHypertrophy"
   ],
   "textAccess": "AbstractOnly",
-  "textAccessNote": "3 Solo resumen y metadatos (página del editor)",
+  "textAccessNote": "Abstract only. 25-12-2026: an accepted manuscript is listed in the Robert Gordon University repository (worktribe 2368176) but the host answered the automated request with a security check, which was not bypassed; not read.",
   "publicationState": "Publicado",
   "observedResult": "Recto femoral favorece la extensión (P posterior 0,91–0,99); vasto lateral favorece la prensa (0,875–0,994)",
   "limitations": "Solo resumen",
-  "verifiedOn": "2026-12-17",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -943,12 +943,12 @@
   "dimensions": [
    "LongitudinalHypertrophy"
   ],
-  "textAccess": "AbstractOnly",
-  "textAccessNote": "Resumen",
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access version of record consulted (Griffith repository copy, 25-12-2026): abstract, participants, intervention, discussion; tables not all extracted. A secondary analysis of the MRI data of the trial of Bourne 2017 (REF-0011): 30 recreationally active men, 10 weeks, nordic exercise or the 45-degree hip extension exercise (lowering the trunk to 90 degrees of hip flexion with the legs fixed) against control; outcomes are tendon and aponeurosis volume, the biceps femoris long head interface area and regional muscle area. It is not a trial of a barbell or dumbbell hinge.",
   "publicationState": "Publicado",
   "observedResult": "Sin diferencias entre grupos salvo mayor aumento del cociente volumen/área de interfaz del bíceps femoral cabeza larga con extensión de cadera; mayor cambio de área en la porción media del semitendinoso en ambos grupos y del bíceps femoral cabeza larga con extensión de cadera",
   "limitations": "No es una bisagra de barra libre: extensión de cadera en banco (F25); solo resumen",
-  "verifiedOn": "2026-12-17",
+  "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
  },
@@ -2165,6 +2165,50 @@
   "publicationState": "Publicado",
   "observedResult": "Resume los ensayos de longitud muscular y rango de movimiento por músculo (tríceps, bíceps, gemelos, deltoides lateral, isquiosurales, cuádriceps). Señala que el pectoral, el dorsal ancho y el trapecio no se han investigado todavía en esta literatura.",
   "limitations": "Revisión narrativa no sistemática; no incluye una síntesis cuantitativa; no sustituye a los estudios originales.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0009",
+  "authors": "Padovan R; Cè E; Longo S; Tornatore G; Esposito F; Coratella G",
+  "year": 2026,
+  "title": "High-Density Surface Electromyography Excitation of Prime Movers Across Scapular Positions in the Seated Row",
+  "journal": "Journal of functional morphology and kinesiology",
+  "doi": "10.3390/jfmk11010006",
+  "pmid": "41562724",
+  "studyType": "Estudio cruzado aleatorizado de EMG de alta densidad (remo sentado con las escápulas fijas o libres)",
+  "population": "14 varones entrenados (25 ± 4 años), carga de 8 repeticiones máximas",
+  "dimensions": [
+   "Emg"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC12821611, 25-12-2026): abstract, methods and limitations; tables not extracted.",
+  "publicationState": "Publicado",
+  "observedResult": "Trapecio superior, medio e inferior, dorsal ancho, deltoides lateral y posterior, bíceps, tríceps y erector de la columna se registraron en cada fase; la excitación global fue comparable con escápulas fijas o libres; con las escápulas fijas el deltoides posterior (fase concéntrica) y el trapecio medio y el dorsal ancho (fase excéntrica) tuvieron mayor amplitud (tamaños del efecto 0,66, 0,67 y 0,85).",
+  "limitations": "EMG de superficie: amplitud aguda, no fuerza ni crecimiento; 14 varones entrenados; los autores lo advierten expresamente.",
+  "verifiedOn": "2026-12-25",
+  "language": "es",
+  "identification": "Verified"
+ },
+ {
+  "id": "RX-0010",
+  "authors": "Padovan R; Cè E; Longo S; Tornatore G; Trentin C; Esposito F; Coratella G",
+  "year": 2026,
+  "title": "High-Density Surface Electromyography Excitation of Prime Movers in the Narrow vs. Wide Grip Seated Row Exercise",
+  "journal": "Journal of human kinetics",
+  "doi": "10.5114/jhk/209550",
+  "pmid": "43081124",
+  "studyType": "Estudio cruzado aleatorizado de EMG de alta densidad (remo sentado con agarre estrecho o ancho)",
+  "population": "14 varones entrenados, carga de 8 repeticiones máximas",
+  "dimensions": [
+   "Emg"
+  ],
+  "textAccess": "PartialText",
+  "textAccessNote": "Open-access full text consulted (PMC13795292, 25-12-2026): abstract and the discussion of the limits; tables not extracted.",
+  "publicationState": "Publicado",
+  "observedResult": "El agarre ancho dio mayor excitación del trapecio superior, medio e inferior (tamaños del efecto de 0,90 a 2,79 según la fase) y del deltoides lateral; el estrecho, mayor excitación del dorsal ancho (1,08); ambos reclutan varios grupos y la especificidad de uno no implica la ausencia de los otros.",
+  "limitations": "EMG de superficie: amplitud aguda, no crecimiento; 14 varones entrenados.",
   "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
