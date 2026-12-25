@@ -40,6 +40,10 @@ public sealed class EvidenceRegistryData
 
     public static string Folder() => Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "docs", "muscle-evidence-registry");
 
+    /// <summary>The registry as it was in an earlier version (kept under history/ so the reports built on it stay reproducible); the current one when the version is the current one.</summary>
+    public static EvidenceRegistryData LoadVersion(int registryVersion) =>
+        registryVersion == 3 ? Load(Path.Combine(Folder(), "history", "registry-v3")) : Load();
+
     public static EvidenceRegistryData Load(string? folder = null)
     {
         folder ??= Folder();

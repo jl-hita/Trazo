@@ -27,7 +27,6 @@ bent-knee-inverted-row|UpperBack
 bodyweight-reverse-lunge|Glutes
 bodyweight-reverse-lunge|Quadriceps
 bulgarian-split-squat|Glutes
-bulgarian-split-squat|Quadriceps
 cable-crunch|Abdominals
 cable-crunch|Obliques
 cable-external-rotation|Deltoids

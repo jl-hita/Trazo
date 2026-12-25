@@ -17,7 +17,7 @@ Evidence  ->  Inference  ->  Coefficient (future, separate, reviewable)
 | File | Content |
 |---|---|
 | `registry.json` | Manifest: registry and schema version, basis, counts, SHA-256 of each data file (LF-normalised), `coefficientsIncluded: false`. |
-| `sources.json` | 94 sources (`REF-0001` to `REF-0091`, the ids of the audit source register, plus `RX-0001` to `RX-0003` added from reviews) with normalised citation data, what was actually read (`textAccess`) and the verified result and limits as the register states them. `RX-nnnn` is reserved for sources added later. |
+| `sources.json` | 98 sources (`REF-0001` to `REF-0091`, the ids of the audit source register, plus `RX-0001`, `RX-0003` and `RX-0004` to `RX-0008` added from reviews) with normalised citation data, what was actually read (`textAccess`) and the verified result and limits as the register states them. `RX-nnnn` is reserved for sources added later. |
 | `evidence.json` | Evidence links. Id `EV-<source>-<exercise>-<group>`. |
 | `inferences.json` | One inference per relation. Id `INF-<exercise>-<group>`. |
 | `COVERAGE.md`, `legacy-without-evidence.txt` | Generated coverage and gap reports (see below). |
@@ -44,6 +44,10 @@ The registry stores neither the legacy coefficient nor the catalog data: the cat
 6. With an `Insufficient` foundation the class stays `Unknown`.
 7. EMG alone cannot declare `Principal`; a `Solid` foundation needs direct longitudinal hypertrophy evidence; a relation without such evidence says so (`relevantDimensionsLacking`).
 8. No inference carries a coefficient proposal; the manifest hashes pin the content; the set 1 contributions, the priority model and the selection rule are not touched.
+
+## Version 4 (25-12-2026)
+
+Research of the relations that move the generator most (`docs/decimal-contributions/research/RESEARCH-V2.md`). Eight sources were read from an open copy and their state is now `PartialText` with a note of what was read (REF-0001 and REF-0039 as preprints; REF-0006, REF-0017, REF-0024, REF-0026, REF-0036, REF-0037); five sources were added (`RX-0004` to `RX-0008`); 14 evidence links were added and four were regraded from `Direct` to `Indirect` (REF-0036 and REF-0037 trained the Copenhagen adduction exercise, not the exercises they were linked to); 25 inferences were revised. The earlier state of every revised inference is kept in its `previous` field, and the complete files and generated reports of version 3 are kept in `history/registry-v3/` (the reports built on version 3 stay reproducible from there). No class changed except bulgarian-split-squat / Quadriceps (Unknown to Principal on a Weak foundation); no coefficient is stored here.
 
 ## Provenance and limits of version 1
 

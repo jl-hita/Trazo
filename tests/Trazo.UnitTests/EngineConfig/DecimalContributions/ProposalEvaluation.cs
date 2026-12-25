@@ -28,9 +28,10 @@ internal static class ProposalEvaluation
     private static string F(double v) => v.ToString("0.00", CultureInfo.InvariantCulture);
     private static string F1(decimal v) => v.ToString("0.0", CultureInfo.InvariantCulture);
 
-    internal static (List<RelationRecord> Records, List<Variant> Variants) Load()
+    internal static (List<RelationRecord> Records, List<Variant> Variants) Load(int registryVersion = 3)
     {
-        var reg = EvidenceRegistryData.Load();
+        // Edition 1 of the evaluation was built on registry version 3 and stays reproducible from the copy kept in the repository.
+        var reg = EvidenceRegistryData.LoadVersion(registryVersion);
         var set = ProposalSet.Derive(reg);
         var records = DecimalCoefficientProposal.Build(reg, set);
         var legacy = records.Where(r => r.LegacyValue is not null).ToDictionary(r => (r.ExerciseId, r.Group), r => r.LegacyValue!.Value);

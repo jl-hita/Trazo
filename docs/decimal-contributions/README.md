@@ -6,6 +6,7 @@
 | [FUNCTIONAL.md](FUNCTIONAL.md) | The same in plain language |
 | [proposal/COEFFICIENTS-V1.md](proposal/COEFFICIENTS-V1.md) | The decimal coefficient proposal: one record per relation of the evidence registry (`COEFFICIENTS-V1.json`), statuses, distribution of evidence and confidence, what has been read. A PROPOSAL, nothing approved |
 | [PROPOSAL-EVALUATION.md](PROPOSAL-EVALUATION.md) | Evaluation of the proposal with the real generator (variants A to E, sensitivity to one tenth) and the experimental set `proposal/candidate/`; nothing approved |
+| [research/RESEARCH-V2.md](research/RESEARCH-V2.md) | Research of 2026-12-25: registry version 4, proposal edition 2, evaluation `proposal/EVALUATION-V2.txt`; [priority inventory](research/PRIORITY-INVENTORY.md) of the 35 relations that move the generator most, [sources review](research/SOURCES-REVIEW.md), [43 relation sheets](research/RELATION-SHEETS.md); nothing approved |
 | [SHADOW-AND-ROLLBACK.md](SHADOW-AND-ROLLBACK.md) | The procedure, not executed, to evaluate a decimal set in shadow and roll it back; what is missing (policy, approvals) and the decisions for the owner |
 | [REVIEW.md](REVIEW.md) | Integrated review of #428 to #432, history of prescriptions, V-X before and after, exact integration plan (not authorised); evaluation `review/` |
 | [DELIVERY-3.md](DELIVERY-3.md) | Delivery 3 (implemented): the catalog column admits the tenths, role apart from size, no migration; evaluation `delivery-3/` |
@@ -15,7 +16,7 @@
 
 Code: `tests/Trazo.UnitTests/EngineConfig/DecimalContributions/DecimalContributionStudy.cs` (test project only; no product code is changed).
 
-State (24-12-2026): proposal **Designed and Evaluated**; delivery 1 (named predicates) **Implemented and Tested**. No decimal coefficient approved, no set published, sealed or activated. The study reads the catalog seed and builds in-memory copies; it changes no catalog row, set, configuration or migration.
+State (25-12-2026: the chain #428 to #435 is integrated in `main`; research of 25-12 adds registry version 4 and proposal edition 2, edition 1 kept as it was; 24-12-2026): proposal **Designed and Evaluated**; delivery 1 (named predicates) **Implemented and Tested**. No decimal coefficient approved, no set published, sealed or activated. The study reads the catalog seed and builds in-memory copies; it changes no catalog row, set, configuration or migration.
 
 Regenerate the report: `TRAZO_DECIMAL_WRITE=1 dotnet test tests/Trazo.UnitTests --filter FullyQualifiedName~DecimalContributionStudyTests`.
 Compare two independent runs: set `TRAZO_DECIMAL_OUT` to a path in each run and compare the files byte for byte.
