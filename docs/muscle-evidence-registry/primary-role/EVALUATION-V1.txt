@@ -1,5 +1,5 @@
 F12.6 PRIMARY-ROLE EVALUATION v1 (research; catalog, set 1 and registry as committed; nothing is applied, approved or activated)
-registry-version=9 rule=f5.7-candidate-1 engine=0.42.0
+registry-version=10 rule=f5.7-candidate-1 engine=0.42.0
 catalog-identity=18038e314e6c015f4d88ef94fa93cbc3f9b34708d6dc0956077f5346ea6f9bce
 contribution-set=1f18485ab8a3b8077b0355c1a561357e568bc073aaf0c577d94fea4c05feaef6
 candidate-set=98e588ae6e09fdaf21efeeaea4cfe4d3085273a760d32681ac562332ecd40bca
@@ -221,4 +221,4 @@ exercises=155 active=153 inactive=2 relations=467 muscle-groups=20
    H (Unknown without an inferred coefficient): no relation is created, no value is assigned and the role is not primary; the engine reads an absent relation as not taking part, which is the pre-existing behaviour for relations the catalog lacks.
 
 Limits: a catalog and registry evaluation, not a physiological result. Quantity consumers (volume, delivery, the half-set relevance threshold) read the coefficient by design and are not changed.
-sha256=28fc3a7a1eb8fef786ae52c96d36cec5e65574098af461d3cd31992b3fdcd3c5
+sha256=d1a21e09ea69b8a99175f058bb7175ff7d6e6e6e8ac3675b03b0b1990246be67

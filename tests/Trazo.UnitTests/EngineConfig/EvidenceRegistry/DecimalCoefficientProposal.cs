@@ -240,8 +240,8 @@ public static class WithdrawnValues
 {
     public static List<WithdrawnRow> Rows()
     {
-        var editions = new[] { 3, 4, 5, 6, 7, 8 }.Select(v => DecimalCoefficientProposal.Build(EvidenceRegistryData.LoadVersion(v), ProposalSet.Derive(EvidenceRegistryData.LoadVersion(v)))).ToList();
-        var reg = EvidenceRegistryData.LoadVersion(9);
+        var editions = new[] { 3, 4, 5, 6, 7, 8, 9 }.Select(v => DecimalCoefficientProposal.Build(EvidenceRegistryData.LoadVersion(v), ProposalSet.Derive(EvidenceRegistryData.LoadVersion(v)))).ToList();
+        var reg = EvidenceRegistryData.LoadVersion(10);
         var current = DecimalCoefficientProposal.Build(reg, ProposalSet.Derive(reg)).ToDictionary(r => (r.ExerciseId, r.Group));
         var rows = new List<WithdrawnRow>();
         foreach (var (key, now) in current.OrderBy(p => p.Key.ExerciseId, StringComparer.Ordinal).ThenBy(p => p.Key.Group, StringComparer.Ordinal))
@@ -272,7 +272,7 @@ public static class WithdrawnValues
         foreach (var r in Rows())
             sb.AppendLine($"| {r.ExerciseId} / {r.Group} | {r.CurrentValue.ToString("0.0", CultureInfo.InvariantCulture)} | {r.WithdrawnValue.ToString("0.0", CultureInfo.InvariantCulture)} | {string.Join(", ", r.Editions)} | {r.Foundation} | {r.Reason} | {r.Approval} |");
         sb.AppendLine();
-        sb.AppendLine("Vocabulary: value in force = the coefficient of the active set (set 1, unchanged); inherited provisional value = a value of that set that the registry does not demonstrate; proposed value = what an edition would change under F12.3 (none in edition 7); withdrawn value = a proposed value an edition no longer proposes.");
+        sb.AppendLine("Vocabulary: value in force = the coefficient of the active set (set 1, unchanged); inherited provisional value = a value of that set that the registry does not demonstrate; proposed value = what an edition would change under F12.3 (none in edition 8); withdrawn value = a proposed value an edition no longer proposes.");
         return sb.ToString().ReplaceLineEndings("\n");
     }
 }
@@ -502,6 +502,44 @@ public sealed class DecimalCoefficientProposalTests
     }
 
     [Fact]
+    public void TheEighthEditionBuiltOnRegistryVersion10IsDeterministicAndTheCommittedCopiesAreTheOnesARunProduces()
+    {
+        var (reg, set, records) = Load(10);
+        var json = DecimalCoefficientProposal.ToJson(reg, set, records);
+        var md = DecimalCoefficientProposal.ToMarkdown(reg, set, records, 8);
+        var other = Environment.GetEnvironmentVariable("TRAZO_DECIMALPROPOSAL8_OUT");
+        if (!string.IsNullOrEmpty(other)) { File.WriteAllText(other, json + "\n----\n" + md); return; }
+        if (Environment.GetEnvironmentVariable("TRAZO_DECIMALPROPOSAL8_WRITE") == "1")
+        {
+            File.WriteAllText(Path.Combine(Folder, "COEFFICIENTS-V8.json"), json);
+            File.WriteAllText(Path.Combine(Folder, "COEFFICIENTS-V8.md"), md);
+            return;
+        }
+        Assert.Equal(json, File.ReadAllText(Path.Combine(Folder, "COEFFICIENTS-V8.json")).ReplaceLineEndings("\n"));
+        Assert.Equal(md, File.ReadAllText(Path.Combine(Folder, "COEFFICIENTS-V8.md")).ReplaceLineEndings("\n"));
+        Assert.Contains(reg.Manifest.Files["inferences.json"], json);
+    }
+
+    [Fact]
+    public void TheEighthEditionProposesNoChangeAndKeepsEveryInheritedValueAndTheRuleIsTheOneOfF123()
+    {
+        var (reg, set, records) = Load(10);
+        Assert.Equal(0, records.Count(r => r.ProposedValue != r.LegacyValue));
+        Assert.DoesNotContain(set.Proposals, p => p.Decision == "ProposeChange");
+        Assert.Equal(["Solid", "Reasonable"], ProposalRules.EligibleFoundations);
+        Assert.Equal((0.7m, 1.0m), ProposalRules.Band("Principal"));
+        Assert.Equal((0.5m, 0.6m), ProposalRules.Band("RelevantSynergist"));
+        Assert.Equal((0.1m, 0.4m), ProposalRules.Band("Marginal"));
+        Assert.Null(ProposalRules.Band("Unknown"));
+        foreach (var r in records.Where(r => r.Class == "Unknown")) Assert.Equal(r.LegacyValue, r.ProposedValue);
+        foreach (var id in new[] { "seated-calf-raise", "seated-dumbbell-calf-raise" })
+        {
+            var r = records.Single(x => x.ExerciseId == id && x.Group == "Calves");
+            Assert.Equal(1.0m, r.LegacyValue); Assert.Equal(1.0m, r.ProposedValue);
+        }
+    }
+
+    [Fact]
     public void TheLedgerOfWithdrawnValuesIsDeterministicTiesEveryWithdrawalToAnEarlierEditionAndKeepsTheLegacyValue()
     {
         var md = WithdrawnValues.ToMarkdown();
@@ -544,7 +582,7 @@ public sealed class DecimalCoefficientProposalTests
     [Fact]
     public void EveryRelationHasOneRecordAndTheValuesAreTenthsThatTheRuleAllows()
     {
-        foreach (var version in new[] { 5, 6, 7, 8, 9 })
+        foreach (var version in new[] { 5, 6, 7, 8, 9, 10 })
         {
         var (reg, set, records) = Load(version);
         Assert.Equal(reg.Inferences.Count, records.Count);

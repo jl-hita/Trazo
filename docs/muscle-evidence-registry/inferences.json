@@ -1893,13 +1893,32 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-bodyweight-squat-Adductors",
+     "EV-REF-0003-bodyweight-squat-Adductors",
+     "EV-REF-0021-bodyweight-squat-Adductors"
+    ],
+    "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-bodyweight-squat-ErectorSpinae",
@@ -3402,16 +3421,18 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV9",
-  "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved. | v10 review (seventh round): foundation kept at Weak. The pulldown results are not extended to a pull-up: the body weight is the load, the range and the trunk path differ, and the supinated grip of the chin-up shifts the forearm to the position of a curl, which has no trial. 0.5 kept. The two Gentil papers (2013, RX-0005, and 2015, RX-0029) are not counted as two independent trials: their groups may overlap.",
   "flags": [
    "evidence-added-v4",
    "search-v5",
-   "quality-review-v9"
+   "quality-review-v9",
+   "quality-review-v10",
+   "evidence-not-independent-v10"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 9,
+  "registryVersion": 10,
   "evaluatedOn": "2026-12-26",
   "previous": [
    {
@@ -3449,6 +3470,19 @@
     "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "ProposalReviewedPlusV4",
     "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 9,
+    "class": "Principal",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0005-chin-ups-Biceps",
+     "EV-RX-0029-chin-ups-Biceps"
+    ],
+    "limitations": "El incremento sobre 0,6 es inferencia. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); the supinated grip is expected to load the elbow flexors more, which the study does not test. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
+    "basis": "ProposalReviewedPlusV9",
+    "evaluatedOn": "2026-12-26"
    }
   ]
  },
@@ -3838,13 +3872,32 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-db-squat-Adductors",
+     "EV-REF-0003-db-squat-Adductors",
+     "EV-REF-0021-db-squat-Adductors"
+    ],
+    "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-db-squat-ErectorSpinae",
@@ -5610,13 +5663,32 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-front-squat-Adductors",
+     "EV-REF-0003-front-squat-Adductors",
+     "EV-REF-0021-front-squat-Adductors"
+    ],
+    "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-front-squat-ErectorSpinae",
@@ -5789,13 +5861,32 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-goblet-squat-Adductors",
+     "EV-REF-0003-goblet-squat-Adductors",
+     "EV-REF-0021-goblet-squat-Adductors"
+    ],
+    "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-goblet-squat-ErectorSpinae",
@@ -5997,13 +6088,30 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Un estudio, no entrenados.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Un estudio, no entrenados. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0021-hack-squat-Adductors"
+    ],
+    "limitations": "Un estudio, no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-hack-squat-Calves",
@@ -6765,13 +6873,30 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Un estudio, no entrenados.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Un estudio, no entrenados. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0021-horizontal-leg-press-Adductors"
+    ],
+    "limitations": "Un estudio, no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-horizontal-leg-press-Glutes",
@@ -7720,16 +7845,18 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV9",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: lat pulldown plus bench press grew the elbow flexors (+6.5 %) as much as adding curls (+7.04 %) in untrained men (Gentil 2013, abstract only); the added-exercise group did more sets and the test is not a measure of the pulldown share, so the foundation stays Weak. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Gentil 2015 (open text read; 29 untrained men; 3 sets of 8 to 12 to failure, twice a week for 10 weeks, the same other exercises in both groups) found elbow flexor thickness +6.10 % with the wide-grip pronated lat pulldown and +5.83 % with the barbell curl, without difference. With Gentil 2013 (abstract) there are two Direct trials of the exercise. The class RelevantSynergist and the inherited 0.5 are kept: with groups of 14 and 15 the result cannot exclude 0.5 and it cannot show equivalence; the plausible range of 0.3 to 0.9 stands and the upper half is where a future review should look first.",
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: lat pulldown plus bench press grew the elbow flexors (+6.5 %) as much as adding curls (+7.04 %) in untrained men (Gentil 2013, abstract only); the added-exercise group did more sets and the test is not a measure of the pulldown share, so the foundation stays Weak. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Gentil 2015 (open text read; 29 untrained men; 3 sets of 8 to 12 to failure, twice a week for 10 weeks, the same other exercises in both groups) found elbow flexor thickness +6.10 % with the wide-grip pronated lat pulldown and +5.83 % with the barbell curl, without difference. With Gentil 2013 (abstract) there are two Direct trials of the exercise. The class RelevantSynergist and the inherited 0.5 are kept: with groups of 14 and 15 the result cannot exclude 0.5 and it cannot show equivalence; the plausible range of 0.3 to 0.9 stands and the upper half is where a future review should look first. | v10 individual review (seventh round): the 'two Direct trials' of the sixth round are one body of evidence (Gentil 2013 has no curl group, so it gives no ratio; Gentil 2015 gives the only ratio, 1.05 in groups of 14 and 15, 95 % range from about 0.3 without an upper limit, central 80 % about 0.5 to 2.7, under an assumed pre-post correlation of 0.8). Row ratio of Mannarino 2021 (0.47, within-subject, abstract only) and pulldown ratio of Gentil 2015 (1.05, between groups) differ, but neither interval excludes the other, and no biomechanical reason separates a wide pronated pulldown from a one-arm row at the elbow. The value 0.5 is kept provisionally: the evidence supports a wide range, not a tenth. What would allow a decision: a within-subject pulldown against curl trial, or the individual data of Gentil 2015. The two Gentil papers (2013, RX-0005, and 2015, RX-0029) are not counted as two independent trials: their groups may overlap.",
   "flags": [
    "evidence-added-v4",
    "quality-review-v9",
-   "evidence-added-v9"
+   "evidence-added-v9",
+   "quality-review-v10",
+   "evidence-not-independent-v10"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 9,
+  "registryVersion": 10,
   "evaluatedOn": "2026-12-26",
   "previous": [
    {
@@ -7755,6 +7882,20 @@
     "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: lat pulldown plus bench press grew the elbow flexors (+6.5 %) as much as adding curls (+7.04 %) in untrained men (Gentil 2013, abstract only); the added-exercise group did more sets and the test is not a measure of the pulldown share, so the foundation stays Weak.",
     "basis": "ProposalReviewedPlusV4",
     "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 9,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-RX-0005-lat-pulldown-Biceps",
+     "EV-RX-0029-lat-pulldown-Biceps",
+     "EV-RX-0031-lat-pulldown-Biceps"
+    ],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: lat pulldown plus bench press grew the elbow flexors (+6.5 %) as much as adding curls (+7.04 %) in untrained men (Gentil 2013, abstract only); the added-exercise group did more sets and the test is not a measure of the pulldown share, so the foundation stays Weak. | v9 individual review (sixth round): foundation raised from Weak to Reasonable. Gentil 2015 (open text read; 29 untrained men; 3 sets of 8 to 12 to failure, twice a week for 10 weeks, the same other exercises in both groups) found elbow flexor thickness +6.10 % with the wide-grip pronated lat pulldown and +5.83 % with the barbell curl, without difference. With Gentil 2013 (abstract) there are two Direct trials of the exercise. The class RelevantSynergist and the inherited 0.5 are kept: with groups of 14 and 15 the result cannot exclude 0.5 and it cannot show equivalence; the plausible range of 0.3 to 0.9 stands and the upper half is where a future review should look first.",
+    "basis": "ProposalReviewedPlusV9",
+    "evaluatedOn": "2026-12-26"
    }
   ]
  },
@@ -7982,13 +8123,30 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Un estudio, no entrenados.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Un estudio, no entrenados. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0021-leg-press-Adductors"
+    ],
+    "limitations": "Un estudio, no entrenados.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-leg-press-Glutes",
@@ -9220,13 +9378,32 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-pause-squat-Adductors",
+     "EV-REF-0003-pause-squat-Adductors",
+     "EV-REF-0021-pause-squat-Adductors"
+    ],
+    "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-pause-squat-ErectorSpinae",
@@ -10169,16 +10346,18 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV9",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved. | v10 review (seventh round): foundation kept at Weak. The pulldown results are not extended to a pull-up: the body weight is the load, the range and the trunk path differ, and the supinated grip of the chin-up shifts the forearm to the position of a curl, which has no trial. 0.5 kept. The two Gentil papers (2013, RX-0005, and 2015, RX-0029) are not counted as two independent trials: their groups may overlap.",
   "flags": [
    "evidence-added-v4",
    "search-v5",
-   "quality-review-v9"
+   "quality-review-v9",
+   "quality-review-v10",
+   "evidence-not-independent-v10"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 9,
+  "registryVersion": 10,
   "evaluatedOn": "2026-12-26",
   "previous": [
    {
@@ -10216,6 +10395,19 @@
     "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value.",
     "basis": "ProposalReviewedPlusV4",
     "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 9,
+    "class": "RelevantSynergist",
+    "foundation": "Weak",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0005-pull-up-Biceps",
+     "EV-RX-0029-pull-up-Biceps"
+    ],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only); grip and load differ. | v5 search 2026-12-25 (second round: Europe PMC, OpenAlex; terms for the exercise, the muscle and a measure of size or thickness): no new longitudinal study that measures this muscle after this exercise or an equivalent was located; surface-EMG studies of the seated row and reviews of EMG exist but do not set a class or a value. | v9 review (sixth round): foundation kept at Weak; Gentil 2015 is the same vertical pull on a machine with a wide pronated bar, so the link to this exercise stays E4 (another resistance profile, another load). The value is not moved.",
+    "basis": "ProposalReviewedPlusV9",
+    "evaluatedOn": "2026-12-26"
    }
   ]
  },
@@ -12582,13 +12774,32 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-smith-machine-squat-Adductors",
+     "EV-REF-0003-smith-machine-squat-Adductors",
+     "EV-REF-0021-smith-machine-squat-Adductors"
+    ],
+    "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-smith-machine-squat-ErectorSpinae",
@@ -12731,13 +12942,32 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-squat-Adductors",
+     "EV-REF-0003-squat-Adductors",
+     "EV-REF-0021-squat-Adductors"
+    ],
+    "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-squat-ErectorSpinae",
@@ -13730,16 +13960,18 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": true,
-  "basis": "ProposalReviewedPlusV9",
-  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only). | v9 individual review (sixth round): foundation raised from Weak to Reasonable through an indirect link of the category E3 (the same pull with a neutral close handle; Gentil 2015 used a wide pronated bar and Gentil 2013 a pulldown too). The class and the inherited 0.5 are kept.",
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only). | v9 individual review (sixth round): foundation raised from Weak to Reasonable through an indirect link of the category E3 (the same pull with a neutral close handle; Gentil 2015 used a wide pronated bar and Gentil 2013 a pulldown too). The class and the inherited 0.5 are kept. | v10 individual review (seventh round): extrapolation E3 (neutral close handle, a longer elbow-flexion arc and a neutral forearm that favours the brachioradialis and brachialis); no trial used it. 0.5 kept; it cannot be set apart from the wide-grip pulldown by evidence. The two Gentil papers (2013, RX-0005, and 2015, RX-0029) are not counted as two independent trials: their groups may overlap.",
   "flags": [
    "evidence-added-v4",
    "quality-review-v9",
-   "evidence-added-v9"
+   "evidence-added-v9",
+   "quality-review-v10",
+   "evidence-not-independent-v10"
   ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 9,
+  "registryVersion": 10,
   "evaluatedOn": "2026-12-26",
   "previous": [
    {
@@ -13765,6 +13997,19 @@
     "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only).",
     "basis": "ProposalReviewedPlusV4",
     "evaluatedOn": "2026-12-25"
+   },
+   {
+    "registryVersion": 9,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Indirect",
+    "evidenceIds": [
+     "EV-RX-0005-v-bar-lat-pulldown-Biceps",
+     "EV-RX-0029-v-bar-lat-pulldown-Biceps"
+    ],
+    "limitations": "Un ensayo, 29 hombres no entrenados, 10 semanas; el ejercicio multiarticular fue el jalón. | v4: extrapolated from the lat pulldown result of Gentil 2013 (untrained men, abstract only). | v9 individual review (sixth round): foundation raised from Weak to Reasonable through an indirect link of the category E3 (the same pull with a neutral close handle; Gentil 2015 used a wide pronated bar and Gentil 2013 a pulldown too). The class and the inherited 0.5 are kept.",
+    "basis": "ProposalReviewedPlusV9",
+    "evaluatedOn": "2026-12-26"
    }
   ]
  },
@@ -14403,13 +14648,32 @@
   ],
   "relevantDimensionsLacking": [],
   "anatomyReasoningUsed": false,
-  "basis": "ProposalReviewed",
-  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
-  "flags": [],
+  "basis": "ProposalReviewedPlusV10",
+  "limitations": "Magnitud relativa a un aislamiento de aductores desconocida. | v10 review (seventh round): scale candidate. Kubo 2019 (REF-0004, abstract) found adductor volume +6.2 % after full squats against +4.9 % for the knee extensors, and Kinoshita 2026 (REF-0021, full text) +6.2 % of the adductor magnus after the leg press but not after the knee extension: the adductors grow about as much as the muscles the exercise trains. No trial compares the squat with direct adduction, so the set-for-set ratio is not measured and 0.5 is kept; the observation says the stimulus is notable and that the upper side of the plausible range is the one a future review should check.",
+  "flags": [
+   "quality-review-v10",
+   "scale-candidate-v10"
+  ],
   "coefficientProposal": null,
   "reviewState": "Provisional",
-  "registryVersion": 3,
-  "evaluatedOn": "2026-12-24"
+  "registryVersion": 10,
+  "evaluatedOn": "2026-12-26",
+  "previous": [
+   {
+    "registryVersion": 3,
+    "class": "RelevantSynergist",
+    "foundation": "Reasonable",
+    "evidenceState": "Direct",
+    "evidenceIds": [
+     "EV-REF-0004-zercher-squat-Adductors",
+     "EV-REF-0003-zercher-squat-Adductors",
+     "EV-REF-0021-zercher-squat-Adductors"
+    ],
+    "limitations": "Magnitud relativa a un aislamiento de aductores desconocida.",
+    "basis": "ProposalReviewed",
+    "evaluatedOn": "2026-12-24"
+   }
+  ]
  },
  {
   "id": "INF-zercher-squat-ErectorSpinae",

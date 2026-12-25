@@ -26,7 +26,7 @@ public sealed class SixthRoundTests
     [Fact]
     public void TheSixteenRowsAreDecidedOneByOneAndTheOnlyDirectLinkIsTheExerciseTheTrialTrained()
     {
-        var reg = EvidenceRegistryData.Load(); var v8 = EvidenceRegistryData.LoadVersion(8).Inferences.ToDictionary(i => i.Id);
+        var reg = EvidenceRegistryData.LoadVersion(9); var v8 = EvidenceRegistryData.LoadVersion(8).Inferences.ToDictionary(i => i.Id);
         Assert.Equal(16, RowsReasonable.Length + RowsWeak.Length);
         foreach (var (ex, fnd) in RowsReasonable.Select(x => (x, "Reasonable")).Concat(RowsWeak.Select(x => (x, "Weak"))))
         {
@@ -42,7 +42,7 @@ public sealed class SixthRoundTests
     [Fact]
     public void TheClosedChainCurlsHaveTheirLinkRelabelledIndirectAndAWeakFoundationAndTheMachineCurlsKeepTheirDirectLink()
     {
-        var reg = EvidenceRegistryData.Load(); var v8 = EvidenceRegistryData.LoadVersion(8);
+        var reg = EvidenceRegistryData.LoadVersion(9); var v8 = EvidenceRegistryData.LoadVersion(8);
         foreach (var ex in ClosedChainCurls)
         {
             var i = reg.Inferences.Single(x => x.Id == $"INF-{ex}-Hamstrings");
@@ -66,7 +66,7 @@ public sealed class SixthRoundTests
     [Fact]
     public void TheRomanianDeadliftsKeepAnInferenceOfParticipationWithTheProgrammeResultsAsContextOnly()
     {
-        var reg = EvidenceRegistryData.Load();
+        var reg = EvidenceRegistryData.LoadVersion(9);
         foreach (var ex in new[] { "romanian-deadlift", "dumbbell-romanian-deadlift" })
         {
             var i = reg.Inferences.Single(x => x.Id == $"INF-{ex}-Glutes");
@@ -84,7 +84,7 @@ public sealed class SixthRoundTests
     [Fact]
     public void TheCalfRaisesAreReCheckedAndNoFoundationClassOrLinkMovedAndTheOwnersDecisionsStand()
     {
-        var reg = EvidenceRegistryData.Load(); var v8 = EvidenceRegistryData.LoadVersion(8);
+        var reg = EvidenceRegistryData.LoadVersion(9); var v8 = EvidenceRegistryData.LoadVersion(8);
         foreach (var ex in Calves)
         {
             var now = reg.Inferences.Single(x => x.Id == $"INF-{ex}-Calves"); var was = v8.Inferences.Single(x => x.Id == now.Id);
@@ -100,7 +100,7 @@ public sealed class SixthRoundTests
     [Fact]
     public void NoClassNoValueAndNoOtherFoundationMovedBetweenRegistryVersion8And9AndTheLegacyValuesAreTheCatalogSeed()
     {
-        var v8 = EvidenceRegistryData.LoadVersion(8).Inferences.ToDictionary(i => i.Id); var reg = EvidenceRegistryData.Load();
+        var v8 = EvidenceRegistryData.LoadVersion(8).Inferences.ToDictionary(i => i.Id); var reg = EvidenceRegistryData.LoadVersion(9);
         Assert.Equal(v8.Count, reg.Inferences.Count);
         var changed = new List<string>();
         foreach (var i in reg.Inferences)
@@ -124,7 +124,7 @@ public sealed class SixthRoundTests
     [Fact]
     public void TheFourNewSourcesAreIdentifiedNotReadInFullAndTheirLinksCarryTheAccessOfTheSource()
     {
-        var reg = EvidenceRegistryData.Load(); var v8 = EvidenceRegistryData.LoadVersion(8);
+        var reg = EvidenceRegistryData.LoadVersion(9); var v8 = EvidenceRegistryData.LoadVersion(8);
         var added = reg.Sources.Where(s => v8.Sources.All(o => o.Id != s.Id)).ToList();
         Assert.Equal(["RX-0028", "RX-0029", "RX-0030", "RX-0031"], added.Select(s => s.Id).OrderBy(x => x, StringComparer.Ordinal).ToList());
         foreach (var s in added)
@@ -189,18 +189,14 @@ public sealed class SixthRoundTests
     }
 
     [Fact]
-    public void TheCommittedEstimatesAndThePrioritiesDocumentAreTheOnesTheRegistryAndTheProposalProduce()
+    public void TheFirstEditionOfTheEstimatesAndOfThePrioritiesDocumentIsKeptIntactAndTheGeneratorStaysDeterministic()
     {
-        var (reg, estimates, catalog) = StimulusEstimates.Build();
-        var json = StimulusEstimates.ToJson(reg, estimates); var md = StimulusEstimates.PrioritiesMarkdown(reg, estimates, catalog);
-        Assert.Equal(json, StimulusEstimates.ToJson(reg, StimulusEstimates.Build().Estimates));                    // deterministic
-        var other = Environment.GetEnvironmentVariable("TRAZO_STIMULUS_OUT");
-        if (!string.IsNullOrEmpty(other)) { File.WriteAllText(other, json + "\n----\n" + md); return; }
-        var jsonPath = Path.Combine(Root, "docs", "decimal-contributions", "proposal", "STIMULUS-ESTIMATES-V1.json"); var mdPath = Path.Combine(Root, "docs", "decimal-contributions", "HYPERTROPHIC-EXERCISE-PRIORITIES.md");
-        if (Environment.GetEnvironmentVariable("TRAZO_STIMULUS_WRITE") == "1") { File.WriteAllText(jsonPath, json); File.WriteAllText(mdPath, md); return; }
-        Assert.Equal(json, File.ReadAllText(jsonPath).ReplaceLineEndings("\n"));
-        Assert.Equal(md, File.ReadAllText(mdPath).ReplaceLineEndings("\n"));
-        Assert.Contains(reg.Manifest.Files["inferences.json"], json);
+        // version 1 was produced from registry version 9; it is a historical copy and the seventh round writes version 2 next to it
+        static string Sha(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(File.ReadAllText(path).ReplaceLineEndings("\n")))).ToLowerInvariant();
+        Assert.Equal("56304b8968aae97a82c8d960d1501dd11bbd627dc53c87bfb80f88b1f8fba869", Sha(Path.Combine(Root, "docs", "decimal-contributions", "proposal", "STIMULUS-ESTIMATES-V1.json")));
+        Assert.Equal("7059fa5cb3b502a3b456ec97f27c6dcd95ab7118d6cbc354749e07c04d52a113", Sha(Path.Combine(Root, "docs", "decimal-contributions", "HYPERTROPHIC-EXERCISE-PRIORITIES.md")));
+        var (reg, estimates, _) = StimulusEstimates.Build();
+        Assert.Equal(StimulusEstimates.ToJson(reg, estimates), StimulusEstimates.ToJson(reg, StimulusEstimates.Build().Estimates));
     }
 
     [Fact]
@@ -219,7 +215,7 @@ public sealed class SixthRoundTests
     [Fact]
     public void TheHistoricalRegistriesCannotMoveAndTheLegacyHashIsTheSameInEveryEvaluation()
     {
-        foreach (var v in new[] { 3, 4, 5, 6, 7, 8 })
+        foreach (var v in new[] { 3, 4, 5, 6, 7, 8, 9 })
         {
             var h = EvidenceRegistryData.LoadVersion(v);
             Assert.Equal(v, h.Manifest.RegistryVersion);

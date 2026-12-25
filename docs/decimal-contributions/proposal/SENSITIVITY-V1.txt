@@ -1,0 +1,67 @@
+SENSITIVITY OF THE GENERATOR TO ONE TENTH ON ONE RELATION (registry version 10, edition 8): real generator, one relation of the legacy set changed at a time, nothing approved
+scenarios=134 relations with a sufficient foundation and a value above zero=102 variants=135 baselineFailures=0
+A plan counts when it differs from the legacy plan in sets or in the exercises (the first block of the scenario). A high count is a property of the generator, not an argument for changing a value.
+
+relation                                              from    to  foundation  dPlan  dSel  dGroup
+seated-dumbbell-lateral-raise/Deltoids                 1.0   0.9  Reasonable     53    12    0.15
+seated-cable-row/Biceps                                0.5   0.4  Reasonable     52    28    0.32
+dumbbell-romanian-deadlift/Hamstrings                  1.0   0.9  Reasonable     51     6    0.15
+cable-fly/Chest                                        1.0   0.9  Reasonable     48    24    0.23
+incline-bench-press/Chest                              1.0   0.9  Reasonable     44    23    0.28
+barbell-row/Biceps                                     0.5   0.4  Reasonable     42    39    0.46
+bench-press/Triceps                                    0.5   0.6  Reasonable     41    12    0.04
+db-bench-press/Triceps                                 0.5   0.6  Reasonable     38    16   -0.10
+db-bench-press/Chest                                   1.0   0.9  Reasonable     37    14    0.14
+bench-press/Chest                                      1.0   0.9  Reasonable     36    22    0.20
+squat/Glutes                                           1.0   0.9  Reasonable     36    29   -0.18
+cable-overhead-tricep-extension/Triceps                1.0   0.9  Reasonable     31     0   -0.03
+squat/Quadriceps                                       1.0   0.9       Solid     31     3   -0.10
+romanian-deadlift/Hamstrings                           1.0   0.9  Reasonable     30     0    0.16
+seated-cable-row/Biceps                                0.5   0.6  Reasonable     30    25    0.06
+front-squat/Quadriceps                                 1.0   0.9       Solid     27     2   -0.01
+incline-bench-press/Triceps                            0.5   0.6  Reasonable     27     2    0.16
+db-bench-press/Triceps                                 0.5   0.4  Reasonable     23     7   -0.09
+single-arm-db-row/Biceps                               0.5   0.4  Reasonable     23     5    0.02
+dumbbell-romanian-deadlift/Glutes                      1.0   0.9  Reasonable     22     4   -0.21
+bench-press/Triceps                                    0.5   0.4  Reasonable     21     0   -0.10
+db-fly/Chest                                           1.0   0.9  Reasonable     20    13    0.11
+chest-supported-db-row/Biceps                          0.5   0.4  Reasonable     18     3    0.03
+romanian-deadlift/Glutes                               1.0   0.9  Reasonable     18     1   -0.07
+single-arm-db-row/Biceps                               0.5   0.6  Reasonable     18    11    0.09
+incline-db-press/Chest                                 1.0   0.9  Reasonable     17    10    0.10
+incline-db-press/Triceps                               0.5   0.6  Reasonable     15     2    0.01
+chest-supported-db-row/Biceps                          0.5   0.6  Reasonable     14     6    0.04
+dumbbell-curl/Biceps                                   1.0   0.9  Reasonable     13     0   -0.08
+db-squat/Quadriceps                                    1.0   0.9       Solid     12     0   -0.09
+incline-bench-press/Triceps                            0.5   0.4  Reasonable     12     0   -0.17
+incline-db-press/Triceps                               0.5   0.4  Reasonable     10     1   -0.03
+lat-pulldown/Biceps                                    0.5   0.4  Reasonable     10     6    0.05
+one-arm-seated-cable-row/Biceps                        0.5   0.4  Reasonable     10     8    0.09
+overhead-tricep-extension/Triceps                      1.0   0.9  Reasonable     10     2   -0.01
+seated-leg-curl/Hamstrings                             1.0   0.9  Reasonable     10     2   -0.00
+smith-machine-incline-bench-press/Triceps              0.5   0.6  Reasonable     10     3   -0.03
+lat-pulldown/Biceps                                    0.5   0.6  Reasonable      9     8    0.02
+leg-extension/Quadriceps                               1.0   0.9       Solid      9     3    0.01
+leg-press/Quadriceps                                   1.0   0.9  Reasonable      9     3    0.04
+dGroup = mean change in the effective weekly sets of the relation's own muscle group per plan, over the plans that exist in both; only the 40 largest of the plan counts are listed.
+
+DISTRIBUTION OF THE PLAN COUNT OVER ALL VARIANTS
+   0 plans        70
+   1 to 4         10
+   5 to 14        28
+   15 to 29       12
+   30 or more     15
+
+THE SAME, BY MUSCLE GROUP OF THE RELATION: variants, and the largest plan count of the group
+   Adductors          24     0
+   Biceps             34    52
+   Calves              6     6
+   Chest              12    48
+   Deltoids            5    53
+   Glutes             18    36
+   Hamstrings          5    51
+   Quadriceps         12    31
+   Triceps            19    41
+
+Limits: a simulation on synthetic scenarios; only relations with a sufficient foundation are scanned (the provisional ones have no evidence that could distinguish a tenth); one relation at a time, so interactions between relations are not shown.
+sha256=a9bced3d5717a6fd6527016ebe624f0312f489040721f4dd2389dfaa4b0a034d
