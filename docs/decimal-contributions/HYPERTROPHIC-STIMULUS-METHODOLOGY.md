@@ -110,3 +110,9 @@ The percentage is for a set executed as the exercise is intended: a full or usef
 * The interval shown is a **judgement range** (the band the F12.3 rule gives the class, widened to what the evidence cannot tell apart), never a statistical interval; no relation has an empirical one.
 * A zero in the catalogue means *none assigned*. Version 2 tells apart: no contribution (reasoned), not evaluated, marginal participation indicated by the registry but none assigned, exercise not evaluated, registry relation without a catalogue value, and relation not included.
 * Why the catalogue uses two values, and where a finer scale could be informative: [research/SCALE-DIAGNOSTIC.md](research/SCALE-DIAGNOSTIC.md).
+
+## 9. Update of the eighth round
+
+* The percentage is read as an **equivalent-set weight** against a reference family of the muscle, never as a percentage of growth; the definition, the reference, the comparability rules and the interval vocabulary are in [HYPERTROPHIC-CALIBRATION-FRAMEWORK.md](HYPERTROPHIC-CALIBRATION-FRAMEWORK.md); the eleven values in [HYPERTROPHIC-COEFFICIENT-RUBRIC.md](HYPERTROPHIC-COEFFICIENT-RUBRIC.md); the priority audit in [HYPERTROPHIC-PRIORITY-AUDIT.md](HYPERTROPHIC-PRIORITY-AUDIT.md).
+* The **calibration state** A to E is an auxiliary classification of every positive relation (2, 99, 51, 38 and 83 relations) independent of the class, the inference category, the foundation and the priority tier.
+* A zero in the catalogue means *none assigned*; the representation of *participation present, magnitude not estimated* is a proposal that needs a schema change.
