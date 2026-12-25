@@ -2098,7 +2098,7 @@
   "textAccessNote": "Resumen consultado (Europe PMC)",
   "publicationState": "Publicado",
   "observedResult": "Grosor muscular de los flexores del codo: +6,5 % con jalón al pecho y press de banca; +7,04 % al añadir flexión y extensión de codo; sin diferencia entre grupos. El par máximo mejoró 10,40 % frente a 12,85 %, sin diferencia.",
-  "limitations": "Principiantes; un ensayo; el grupo con ejercicios añadidos hizo más series, de modo que la igualdad no mide por sí sola cuánto aporta el jalón; solo se midieron los flexores del codo; métodos completos sin leer.",
+  "limitations": "Principiantes; un ensayo; el grupo con ejercicios añadidos hizo más series, de modo que la igualdad no mide por sí sola cuánto aporta el jalón; solo se midieron los flexores del codo; métodos completos sin leer. | v10 (seventh round): this is Gentil 2013 (Appl Physiol Nutr Metab 38:341-4, PMID 23537028), a DIFFERENT paper from Gentil 2015 (RX-0029, Asian J Sports Med, PMID 26446291). It compared the lat pulldown plus bench press with the same plus elbow flexion and extension; it has no group trained with a curl alone, so it gives no ratio between the pulldown and a direct elbow-flexor exercise. Both papers come from the same research group, both report 29 untrained young men over 10 weeks, and the peak torque of the pulldown group is the same in both (+10.40 %); the 2015 paper calls the earlier study 'a previous study' and does not state whether participants overlap. Until the overlap is excluded the two are counted as ONE body of evidence, not two independent trials. Abstract only.",
   "verifiedOn": "2026-12-25",
   "language": "es",
   "identification": "Verified"
@@ -2626,7 +2626,7 @@
   "textAccessNote": "Open-access full text read in Europe PMC (PMC4592763, 26-12-2026): abstract, methods, results and discussion.",
   "publicationState": "Publicado",
   "observedResult": "Grosor muscular de los flexores del codo: +6,10 % con jalón al pecho y +5,83 % con curl de bíceps; sin diferencia entre grupos (ni en par máximo: +10,40 % y +11,87 %). Tres series de 8 a 12 repeticiones al fallo, dos veces por semana; ambos grupos hacían además prensa, flexión de rodilla y press de banca.",
-  "limitations": "Sin entrenamiento previo; un solo ensayo con grupos de 14 y 15; ecografía del conjunto de flexores del codo; el jalón es multiarticular de espalda y no un remo; no demuestra equivalencia (diferencia no significativa en grupos pequeños).",
+  "limitations": "Sin entrenamiento previo; un solo ensayo con grupos de 14 y 15; ecografía del conjunto de flexores del codo; el jalón es multiarticular de espalda y no un remo; no demuestra equivalencia (diferencia no significativa en grupos pequeños). | v10 (seventh round): the paper does not report the standard deviation of the individual changes, so the precision of the ratio of 1.05 between the pulldown and the curl cannot be computed from it; with the pre and post standard deviations given, the 95 % range of the ratio starts near 0.3 and has no upper limit and the central 80 % runs from about 0.5 to 2.7 (a judgement calculation under an assumed correlation of 0.8 between pre and post, not an empirical interval). It does not say whether its participants overlap with Gentil 2013 (RX-0005); treated as one body of evidence with it.",
   "verifiedOn": "2026-12-26",
   "language": "es",
   "identification": "Verified"

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gradingVersion": 1,
-  "registryVersion": 9,
-  "sourcesHash": "748a1d85be5ae9345a3c26cf899a145437ae4c94d1f1554e47837bbeb3923c8b",
+  "registryVersion": 10,
+  "sourcesHash": "7045a7e261208e47cb8de8a38b826cfab8519a6ee3c3c0e29f84060b5a8c6ab6",
   "rule": "Quality tier comes from design and measurement; the document read sets only the confidence of the grade; neither is the foundation of an inference.",
   "grades": [
     {

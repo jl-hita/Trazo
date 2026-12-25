@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "proposalSetVersion": 1,
   "registryVersion": 1,
-  "registryInferencesHash": "940fe0e708a2ddd21d87f34957890df8915d76912fd2f6afb4cd9e4be393d365",
+  "registryInferencesHash": "e3476bd45efa1fa08a512b5b01ff133792098696380cededcdcf5312319ac238",
   "rule": "F12.3-1: foundation Solid or Reasonable is the minimum; a change is proposed only when the legacy value lies outside the plausible range and the evidence traces to a source graded Moderate or High; otherwise the legacy value is retained.",
   "proposals": [
     {
@@ -25,7 +25,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f64731182dfc54aa9c953b715603929b4b9d3365b284eb90f92aa7190ac4c419"
+      "Hash": "93b3619ab449cf966040786abc65279c2b633a9c9a6c120ebe171a6289546ba4"
     },
     {
       "Id": "PRP-ab-wheel-rollout-Deltoids",
@@ -47,7 +47,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "545fdbe1bc273f4030fb4bb68c5b3d2522cd77ff37266cac836bb95e1c5619f2"
+      "Hash": "f6d8f529c82a93c04dcf63c0c48accdfc2c2dc9a0b45a165f2b29ad36ee99a73"
     },
     {
       "Id": "PRP-ab-wheel-rollout-Lats",
@@ -69,7 +69,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ea39bf79bb0be309bf9e7ed6dd3bb636f4b9cf45411f11085a16d90ac7c87457"
+      "Hash": "8539e915cecf246221b1f0d370f3c6fd7fa498f5fc1ebc9631000eaf6c3b3f70"
     },
     {
       "Id": "PRP-ab-wheel-rollout-Obliques",
@@ -91,7 +91,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "93f6c469c9c5cdeade605935b38b9abfb2d0dcd42f3b383e673c67a436c12fa4"
+      "Hash": "d8d8982e2060069e2220399178d8d9e86fbebfab4b0088d47d22d383ca604d9b"
     },
     {
       "Id": "PRP-ab-wheel-rollout-Serratus",
@@ -113,7 +113,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1c81c430fd71a169f841078cb4fc86946060a4bee8160d8d37866d4c8ea990eb"
+      "Hash": "55a57bdc8bfcf561434f3eb7cc686332a38b1840a52e0f3686d46161349c4257"
     },
     {
       "Id": "PRP-arnold-press-Deltoids",
@@ -136,7 +136,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7e9d563f046ccb240d66e7f8f0b3527248ed23820ca4bc25384ba71660f0200a"
+      "Hash": "6ef8c5cee74556a4d0c1978b252ad39fe4fd084fbfe1308d4f8f11cff8b992bf"
     },
     {
       "Id": "PRP-arnold-press-Triceps",
@@ -158,7 +158,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "960f267a34b3ff75b6007473a4fb783d0a8d5c8de33ce29e2485cd538635626e"
+      "Hash": "b8f02d2e40771efe2b63219b8b53c06e662fbb79d9a02e87cbfdbb7ac957eff6"
     },
     {
       "Id": "PRP-arnold-press-UpperBack",
@@ -180,7 +180,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d72eb04bd4d6d4aa8d7311cc5b5fb84137a6321a3e5468f17658f85ca7d08e8b"
+      "Hash": "f080e4b5f586436c6a18affb547a9a0a446ce5e51782b72e1be2e2f86f98a040"
     },
     {
       "Id": "PRP-assisted-pull-ups-Biceps",
@@ -203,7 +203,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "2dca9dc911f7b72800011621ef602b6f8feebf76a6a1e47def397c074b92a452"
+      "Hash": "31c0d080f7df5aaac9445e9a05cc89e4114898c723b8411c3b924e800d9f2d07"
     },
     {
       "Id": "PRP-assisted-pull-ups-Deltoids",
@@ -226,7 +226,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a55c0a89fa9a1a3668602e249205ea217b68df7ef2b0d5ae8efd61aa4d80f9be"
+      "Hash": "53606701fc2748ff2b0bac0afe8376b96e3f33a4fd78a227e5989d72254e8c76"
     },
     {
       "Id": "PRP-assisted-pull-ups-Forearms",
@@ -248,7 +248,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b3d795d8cb79322ef6dbeeecb96153505169a5878d653fb9fb6890bf72aa8e82"
+      "Hash": "bd273571abbe5125906a397f0a811a36b783dbd43a3aae84959b6ae66248a7e4"
     },
     {
       "Id": "PRP-assisted-pull-ups-Lats",
@@ -270,7 +270,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0800996c6a004e4086df843c599cb768a285207605f39cee0356776f18493064"
+      "Hash": "76415e18c38884cc36e03812cfa1ffcc977291766f9fc39a9affd89d11c3ee8d"
     },
     {
       "Id": "PRP-assisted-pull-ups-UpperBack",
@@ -293,7 +293,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3d105225e01e096a279c50da69d652f38bc0545236c56218416336cb424a07ed"
+      "Hash": "5eb9bc4bb90ac053bd0d7e444eddab91c58c3f7511fe7e3726b0bc9deaa13c1f"
     },
     {
       "Id": "PRP-ball-leg-curl-Calves",
@@ -315,7 +315,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "774f41b8d0c65689b8e90cf12eaea27b11005213f7a8711ffb19c8ea74e5a104"
+      "Hash": "4c3fb5e668106cfdc8aa40c2201a8e0cea3cc7cc175d7b24de851b8cd3f063b3"
     },
     {
       "Id": "PRP-ball-leg-curl-Glutes",
@@ -337,7 +337,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a049a5467929aaf1704c8959c120e3416cebe8b93d98013ef14480423418d122"
+      "Hash": "581615ff3cd84af52e43020ff298e272210f588b501ab49b2eabfca473965cf3"
     },
     {
       "Id": "PRP-ball-leg-curl-Hamstrings",
@@ -360,7 +360,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "224ece729bbe9fd8a425276b04d8140f58d2ea2a44aec576a406919eb8c8a3ba"
+      "Hash": "afbd355e7becfc6b2d52b51742175d7a2102fd5adb09fefb4e9cb18f9780f9fb"
     },
     {
       "Id": "PRP-band-lat-pulldown-Biceps",
@@ -383,7 +383,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9a5b3b173b0387115c0db1f45d5a555ea0eb697304d6ec9ffa84957233a152d3"
+      "Hash": "e8350eafa0ac37fb1f0e7b873c8dce0f93eab1e61e0db40f639ae8f102acff4a"
     },
     {
       "Id": "PRP-band-lat-pulldown-Deltoids",
@@ -403,7 +403,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0411b0ce71b472fc1f3b1af404207a72d220e64e4a7b50dee24e9313c7c51b04"
+      "Hash": "f2c077d0868d9cbe78f334bc47b895074a945e341f02470e98f16883082c2dae"
     },
     {
       "Id": "PRP-band-lat-pulldown-Lats",
@@ -425,7 +425,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1796a26b4ba92d83cdda722744114362ab6c33900d9d9f3eb4c4e230e765bbeb"
+      "Hash": "2e39c127072e5e49418e494605bac4a2d5d60e52cbfbf8d03b711c2566aac95a"
     },
     {
       "Id": "PRP-band-lat-pulldown-UpperBack",
@@ -448,7 +448,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1eeac194ea6b06fad2739494e9ee55ab172c1d5eaae65bf6cbdd8dcd2e63d6c9"
+      "Hash": "36d576163186c092017e69756142316d5767c6df856c32fc8e2eecb6fe65dbfb"
     },
     {
       "Id": "PRP-band-lateral-raise-Deltoids",
@@ -470,7 +470,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "493fd596c40e9ea6e30c01fb4db45ed00d0239d7708db6c1036eae305f330063"
+      "Hash": "e7f2693db97d4369f0f3ba41b28145b6f26858caa98af610f93e3bd8450894b5"
     },
     {
       "Id": "PRP-band-pull-apart-Deltoids",
@@ -493,7 +493,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "727084882a83d73b708fb92534d718743e01195106c88351222e1b7161399365"
+      "Hash": "118f6aad4321c8e2964b31f9186da7c8a22f4f3bb2d8dee653f28070750827a4"
     },
     {
       "Id": "PRP-band-pull-apart-RotatorCuff",
@@ -516,7 +516,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f789ef5986a8c284f41a4ff4b9164237148ab476d2cc4df283828e9c6776b537"
+      "Hash": "e0a10a12fe2ea34cbe313fd8cad3328ad13f776052740cfc2cf99121e0e5d014"
     },
     {
       "Id": "PRP-band-pull-apart-UpperBack",
@@ -538,7 +538,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "770d8132585c669cefdb113e2a33297c2adda5ec86e53aa728d040684b668366"
+      "Hash": "b1e627e68d11e8cf6c1964d1f7d5fbf42341a3dfd5213bf44db00967837d06af"
     },
     {
       "Id": "PRP-band-row-Biceps",
@@ -560,7 +560,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5a21e8f217f044f9ec439725efe7af6e952fbcb9e2bdba34b3162255c96f148e"
+      "Hash": "e750adea16599b3cbb602ef5021a0ff75591132eaeffb1bc93b3b77e4f586a2e"
     },
     {
       "Id": "PRP-band-row-Deltoids",
@@ -583,7 +583,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ba149e86e394937aef9a2c78e0e9c62cd6219e8e7b52264a87fa0f6b9da34148"
+      "Hash": "ac46505edc369e2895a70949bde729532dc2610631ab7d33725e8672a81cf820"
     },
     {
       "Id": "PRP-band-row-ErectorSpinae",
@@ -603,7 +603,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e15b3f44df7adbfb150ad6bfd23e781b6d27bd8c96d3bbeca06e5a6ba5aff98a"
+      "Hash": "ded31c561fb026407d63c8e7a70fec22403285b00c3f22a3fa3e4c80c06d4c3c"
     },
     {
       "Id": "PRP-band-row-Lats",
@@ -625,7 +625,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4aa7e517a88fc53c2ce7fff4be97ba191d15e6e542d476b3468f0348a28d2bf8"
+      "Hash": "0793729488bf74e7d98e868b9de88cab1f6186781666ef1bc346469bd0c0aa26"
     },
     {
       "Id": "PRP-band-row-UpperBack",
@@ -647,7 +647,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0fee980632d66abae27008a6cee58c836e603fde77ede009bec1820055b64c2e"
+      "Hash": "3ccc8681f6bcc5251432865abb3c17771e10ba7dd2a3ab88fe568a4a1e754c0c"
     },
     {
       "Id": "PRP-band-shoulder-press-Deltoids",
@@ -670,7 +670,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6b7821cbbf5d047d5a2364a48c7d41d81895de268e56df61ccb5b83ececbbe74"
+      "Hash": "9d9c1ed9ef77db5212bf44db8d65b4057f620a03ad9e15c251c5a734df682beb"
     },
     {
       "Id": "PRP-band-shoulder-press-Triceps",
@@ -692,7 +692,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a03d5aebfa82a3066d3ffb5382e7000141ff5ad261491aac883c04cee6d40f89"
+      "Hash": "336881434c80c457a9e4467df0090039030d032d9dd58adbee6333fb6c59a982"
     },
     {
       "Id": "PRP-band-shoulder-press-UpperBack",
@@ -714,7 +714,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "abd6693ed43262303c2e4a7ba9a7d29b59f2732c09d249e89c94d114da1f437d"
+      "Hash": "a9be718f1201ab11497f644430fcf3ff89052e689ea414abd989c91c7f2da5e6"
     },
     {
       "Id": "PRP-band-straight-arm-pulldown-Deltoids",
@@ -736,7 +736,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9cc6d6bef2332b33ee5a31a0f047b39a9b98430f4afa6bee58deaaa8a89caf8c"
+      "Hash": "453cc000a054086f969342a901042876cbe3491ef4c3c3599e904fccb217291a"
     },
     {
       "Id": "PRP-band-straight-arm-pulldown-Lats",
@@ -758,7 +758,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "90e6e437c618fa055446c734c75ca58d25ae623594a33279169a8e3a41fa2e30"
+      "Hash": "2fbc22f307fab915833ce4364a16c38133a8309edea9cb13eca0ca1131203818"
     },
     {
       "Id": "PRP-band-straight-arm-pulldown-Triceps",
@@ -780,7 +780,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "23e065956cca0573c154eac0a057c7ecdaa0bd626b7d6a7bf5a3d1d34c058222"
+      "Hash": "236c0bc07988ca57283b59e7c896c9b7ea1a38b0cf6db6fca4b2a1ebc8a2da92"
     },
     {
       "Id": "PRP-banded-standing-curl-Calves",
@@ -802,7 +802,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "05464a8f3e10f981bb07e8c0281b9687b744d45b93e0e862dc8388c03a9a7450"
+      "Hash": "ca61e502f11ff39e689866fc1a7db34cde61381eabe88995b26fc226a6b556a5"
     },
     {
       "Id": "PRP-banded-standing-curl-Hamstrings",
@@ -825,7 +825,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fc27f1e51f26797ea52f412b04fb4e694ee905d668d7ee509e3c371b8eee12e0"
+      "Hash": "c3653cc4bf9b8de8a4822d13cd922c1c8cbe1ff2d18d1b7b718f450fcdd4ed60"
     },
     {
       "Id": "PRP-barbell-bulgarian-split-squat-Glutes",
@@ -847,7 +847,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "71e49bbb4fbc742d950a72326d1063fa236a1dce9b2b45b0294b1a3384830502"
+      "Hash": "2b7b6391d96b4233b765e467e48ee81434f975f2bd579c6a8476f51bb0cfdf1e"
     },
     {
       "Id": "PRP-barbell-bulgarian-split-squat-Hamstrings",
@@ -870,7 +870,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c5467a864a13f88711a8297a643c980b8930378757ff776444a73a98f3374bf0"
+      "Hash": "f00ce4ddf8724b9467e70c21171e571337dfa79f8c7dad051a21ff29fb095d53"
     },
     {
       "Id": "PRP-barbell-bulgarian-split-squat-Quadriceps",
@@ -892,7 +892,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c5b2ccc4046e2884b5dd96e3a89c402b3967a89212c73777e08829f0e3db27c0"
+      "Hash": "a703c7e4a917f6e56ec67b5caf9224bd425b5338d0b4fe191043c617be72aeb4"
     },
     {
       "Id": "PRP-barbell-curl-Biceps",
@@ -914,7 +914,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "57248c0519c1c1df3025bbfb66e4704c055d2cf17a261831f0cec9c8bf438904"
+      "Hash": "f9ac2a01b03d8eac89bb1b7364f1363335462041be463f01acec29c1e2615397"
     },
     {
       "Id": "PRP-barbell-curl-Forearms",
@@ -936,7 +936,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c86465965d3d4b34d668fb37ba744d90c5d9b7631ae3bbf22c42a33c8187793b"
+      "Hash": "04fc31f00e5d1ff2331b79403123ed80f296b7900e2bfe02dd8633e3614df2a3"
     },
     {
       "Id": "PRP-barbell-glute-bridge-Glutes",
@@ -958,7 +958,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5f169b613258f7938790289084ae78842546b7c9a8f73fe705c926f62c1189ca"
+      "Hash": "caec2316c01552ab76eed4cb5ed40be05cb578f41ae92f48e565c5c6fd09aa97"
     },
     {
       "Id": "PRP-barbell-glute-bridge-Hamstrings",
@@ -980,7 +980,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "977ed64d68c33a263a98151f3637d2cd2a2a7d0c40497f30f4f6c925d2e0faa4"
+      "Hash": "15ff0b428bb0a5c61bf07e4d23adfc26d9cfa49434589a9a966e9fbc43b4be1c"
     },
     {
       "Id": "PRP-barbell-row-Biceps",
@@ -1002,7 +1002,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "90d67899595beec97048348ef5274af4e5ef3cb579d47defa983f995cb2c76f3"
+      "Hash": "33a2c9749563fa317a90493b811642852219ed4ae96b2b1ed181861b5f3600ab"
     },
     {
       "Id": "PRP-barbell-row-Deltoids",
@@ -1025,7 +1025,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a7c693a51c77a1faa1943979fefc4422ae7658b29df6491f6faa5548e69af773"
+      "Hash": "860ac69d59215542d91127d9d0c115b8b43003db7ab397f7754f88a2cabefebf"
     },
     {
       "Id": "PRP-barbell-row-ErectorSpinae",
@@ -1048,7 +1048,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "16fe05c30f30472368d3ad7fdac13794eb19149877792472ff52299be143d41a"
+      "Hash": "b3241b73278aaad770263bac7643e1770b9262524db1c50c69e0604834f0f19a"
     },
     {
       "Id": "PRP-barbell-row-Lats",
@@ -1070,7 +1070,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4d0ccaaa992b2705b32b787a277ba594b4489155daba1dd266dfb1b1558a4268"
+      "Hash": "0e6cb746edddeebbd08b5ebc862545ef61422223b561dc9daaae66133ac9c494"
     },
     {
       "Id": "PRP-barbell-row-UpperBack",
@@ -1092,7 +1092,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f89173fe648b8d7f2448229a6b5c89a604c387c52f6e924bc4f2a09d61edacc2"
+      "Hash": "fca790857c725711004c2bca815771705ce470073d8df14fe0878ebc3ea70f2d"
     },
     {
       "Id": "PRP-barbell-standing-calf-raise-Calves",
@@ -1114,7 +1114,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6c5d60a0f57932633e57b352c0556d4947813d6cea2d968ce7c2b143e7afd5a3"
+      "Hash": "0f5ca67a0705e8428a8d8a8dbb1ff866c9a8d0bbded65787acc8b6fd01ed0eb7"
     },
     {
       "Id": "PRP-bench-press-Chest",
@@ -1136,7 +1136,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "766371b11925a4304925d9f3f6543b8b31ef0de8bd65f96fd928996bf0020e00"
+      "Hash": "71018e357c3b4a12fb61dfa5b89645bc4721caf4ca2fdd21ec08ffaedcc4922d"
     },
     {
       "Id": "PRP-bench-press-Deltoids",
@@ -1159,7 +1159,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "30cd6bf3ef7c5b70fc640e65b597fce43b1bead127d814b95405fb6ae1698907"
+      "Hash": "0de2f1ed302146cde77144d3b19cec0d98337f073b1bacf3a4179a32452a837a"
     },
     {
       "Id": "PRP-bench-press-Triceps",
@@ -1181,7 +1181,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c8c4429c75830b9ed44a5d21908540522fd34f7304427fc56a292e05b177ae6d"
+      "Hash": "53dfcf0335575ba83a79d7e8598d76163e1a8a3ef1d9b442d158b84f16abc570"
     },
     {
       "Id": "PRP-bent-knee-inverted-row-Biceps",
@@ -1203,7 +1203,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "614f20a66bec764ca836bd81c2b262c0185ee7e1d24f88cf3460c98c726c7588"
+      "Hash": "905f5ddff686c723d433df409c9cb83979c62c4c19ecafdc32458eb911e5b829"
     },
     {
       "Id": "PRP-bent-knee-inverted-row-Deltoids",
@@ -1226,7 +1226,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "87f8a704c02b4cd5cfec925d4a925a6a3c0a9ac435c57efc9b38403d9e645db1"
+      "Hash": "633673830bf47d6aaa9f4188ef01d4909e04112c3aff1cd98671a0064d586cf3"
     },
     {
       "Id": "PRP-bent-knee-inverted-row-Lats",
@@ -1248,7 +1248,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5ba865ba97a56525cff6652c781b4f959a708e2aabcb284381fa781fd8fa3c21"
+      "Hash": "eecef3b6f1378dc75b73a0d77f4e88b7e17190c5203b71cf6bf39222131f6633"
     },
     {
       "Id": "PRP-bent-knee-inverted-row-UpperBack",
@@ -1270,7 +1270,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fcf61705cf4e5bbc85c47baa97beaafbb55501c999fe08544faf3d977f2661da"
+      "Hash": "77cd275c0d5fd1765d9003a0c54d98e9fb52442991a182aff00930ef962a3562"
     },
     {
       "Id": "PRP-bodyweight-calf-raise-Calves",
@@ -1292,7 +1292,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "65da8a1077a21fc24c56cf1ef466b2a9b70e5681bedf241bce6a52678ecd8ab1"
+      "Hash": "5a4ae5b5068e531059cd6079cde204e0654579686dbca80d05bd81383d70b546"
     },
     {
       "Id": "PRP-bodyweight-reverse-lunge-Glutes",
@@ -1314,7 +1314,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a1fbf694bbdf74d6c361cb789c1c47b818e3c9dffae59f64109dd778e6e35ba8"
+      "Hash": "91c92528d7edf8314e7b394e772995a42817a5a82af64eb82b05ae86a6161dc0"
     },
     {
       "Id": "PRP-bodyweight-reverse-lunge-Hamstrings",
@@ -1337,7 +1337,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5e022f951a470f27ec09c124bc669e12440c52d8d7ab508e001a1f03e1b31030"
+      "Hash": "23021c63aaf9a3f6b01a0a5db02b2b539cfb31647e30ba0a07d9eed8a7ac9ccd"
     },
     {
       "Id": "PRP-bodyweight-reverse-lunge-Quadriceps",
@@ -1359,7 +1359,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d7933762b4a0c91f3adb736ba006825296158b72382a8906d45dfb0af089d992"
+      "Hash": "6a79432815e2993e77b4ef85b72e066b3e5000c99d48b43f831cc6b9121a766d"
     },
     {
       "Id": "PRP-bodyweight-squat-Adductors",
@@ -1381,7 +1381,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "68d2473f821cf5790fced4101bebac4bd60a88e9eef0c74240ccdfbca511c555"
+      "Hash": "e573341720f568fe5a67f534b5698916c2c85d25966207d1897aa2bfc94b0af7"
     },
     {
       "Id": "PRP-bodyweight-squat-ErectorSpinae",
@@ -1403,7 +1403,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3ec130427a12edac16bf7edd3706c78707cfe7b6f01a4eb8f9417f3f9dd7e22d"
+      "Hash": "830c549749734b7565a35788ad44c77cd04384baf04e3ed15cc745a9f15d2e4b"
     },
     {
       "Id": "PRP-bodyweight-squat-Glutes",
@@ -1425,7 +1425,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a5a011aeca99ce682a28803c6e8d82b7d565c5e7b53ee3b6507c4b25fa710cbe"
+      "Hash": "b3d3463db8e464fdeb3390e5895ec214a19c0ff163f430b1f6ab5df87494fcb7"
     },
     {
       "Id": "PRP-bodyweight-squat-Hamstrings",
@@ -1447,7 +1447,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7077660b6e3a411a78255b6e17c66a0142cfdb46640d5a204d88cc363d1c1eda"
+      "Hash": "6876706ef08749cea0852bbba71fc454ec1cb6739b2d58f8ce88a081e75d571a"
     },
     {
       "Id": "PRP-bodyweight-squat-Quadriceps",
@@ -1469,7 +1469,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0b139a8b475d08703b9340c19288c2d6e7983e04156143b08fe1df9d189022d9"
+      "Hash": "da3ccbc8244d92c4316326ed06cad62fe222708c6a60ca62391ebc48a43f4f73"
     },
     {
       "Id": "PRP-bulgarian-split-squat-Glutes",
@@ -1491,7 +1491,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "493f69e6e3993c4ce98e44863340be21363d6a5cd06e4fdbeb9441bbeb08460c"
+      "Hash": "9eedf4bada707c657beb66d11277de823a1d42863000255aa41331db355610bc"
     },
     {
       "Id": "PRP-bulgarian-split-squat-Hamstrings",
@@ -1514,7 +1514,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b13de5c71fd6eb9d4fcfb7465ae36af8b78b96053240bf62da84ad11c4ded433"
+      "Hash": "5d3e539eb227f2fc19259bee9b55f95000f548476d3d9b36dea0331245131b9c"
     },
     {
       "Id": "PRP-bulgarian-split-squat-Quadriceps",
@@ -1536,7 +1536,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7664cfd5e95921c21df9b54484a80fe64e8d038085fdb2db1e398819fe0d107b"
+      "Hash": "c84b7dd0db2f54b054ec08aade3094e5df896ea8de1d253d54f627ca0b56bb43"
     },
     {
       "Id": "PRP-cable-crunch-Abdominals",
@@ -1558,7 +1558,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ba816303d145cb5e2e97d87c14d189dbd96c64544569d4e73dc6b7313b35c7fe"
+      "Hash": "67f8095cbd5c42d0a4cf00ffeac7918ec9ab496cae59591c09dfb9b72b6317c6"
     },
     {
       "Id": "PRP-cable-crunch-Obliques",
@@ -1580,7 +1580,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c1d83e3cc5e35775a5bb22fd1b5f6ac10f1d661bc5dde4946cdf1f5a7a1aa31a"
+      "Hash": "e7e15e2bb32cd56d4a671e7aacc5db0a38ebf54b884f246a99a2becb34af0f82"
     },
     {
       "Id": "PRP-cable-curl-Biceps",
@@ -1602,7 +1602,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "25da4fb5172279c9949751c946860d5794e4beb04c54d8cc7ea67f7b7b1bb554"
+      "Hash": "ffe83923400d1a40033d108f752c3773d12b827abc9982f5e535824711e3527d"
     },
     {
       "Id": "PRP-cable-external-rotation-Deltoids",
@@ -1624,7 +1624,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b3929449ee5a9f91cf63731f6cd08345388a5c2ae4fc68813e03ed1e1bd129f3"
+      "Hash": "d75ffa6606e89670d88f4b0339efc2e165854784c046dd04304491e3db809703"
     },
     {
       "Id": "PRP-cable-external-rotation-RotatorCuff",
@@ -1646,7 +1646,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "895e156706d720bc1371f055079fa1ce3333bb87e3ac2000dca926db17c47db7"
+      "Hash": "9761f63cdece079663f02087fedbd5e31a722dfd8632df4b73ea32a5cc5d9ad8"
     },
     {
       "Id": "PRP-cable-fly-Chest",
@@ -1668,7 +1668,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1e84e22417f8e6246a77a2e77da2f7c8cc14ba135a0683ef5ca0352b28d3763d"
+      "Hash": "b54d57c759fd540918cfaf7b20740bb22a809d4fe6fa838bd7a368f447618b1f"
     },
     {
       "Id": "PRP-cable-fly-Deltoids",
@@ -1690,7 +1690,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "36fc1144c85e3f64f22db6f1732636ebd73cd554efbb92d8ed5ee56f67cdad21"
+      "Hash": "546f9a2bf99e247c9126db4b7e64099b9e822f9a6da2cf14fece2ed72e582f5e"
     },
     {
       "Id": "PRP-cable-front-raise-Deltoids",
@@ -1713,7 +1713,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "17199932717567f0098784f70d58c9c2bd2f11fff1ef330955f2b9a2bcc1c864"
+      "Hash": "7204509b5a52fc9d40721fe140fe8aaf223e10b8aba46e1c5df40a28e75e88f1"
     },
     {
       "Id": "PRP-cable-lateral-raise-Deltoids",
@@ -1735,7 +1735,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "79f2ef38b1006fb8689106c0dd8ade6543380cfeb8e042fb30060fc6293c2648"
+      "Hash": "eb34d62c4e6e93def94f5cf38b05f64d2be454395cad7395dda44204fedddc33"
     },
     {
       "Id": "PRP-cable-lateral-raise-UpperBack",
@@ -1757,7 +1757,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4e23841450b902428596d95dad8e7d0e2deb6d0e51b66d6eca91e4432abdfdb5"
+      "Hash": "b198a03f897128d8d808cdb3fad1f08dc3bd97c71830b3b8d3a7c79c69d33a41"
     },
     {
       "Id": "PRP-cable-overhead-tricep-extension-Deltoids",
@@ -1779,7 +1779,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "2fc1c7fe019459fc6e35496a57cbb4ba0cfe98c0db8dc61012eee3336eadbd94"
+      "Hash": "7fdf659b8e610b8d2e912cbd47f01d6a3f95c864ef27c76d208657e46e437bd1"
     },
     {
       "Id": "PRP-cable-overhead-tricep-extension-Triceps",
@@ -1801,7 +1801,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "88699473f739a67569c6c56fad15258036259443f74732e7ea563f8a179e5790"
+      "Hash": "fd928abe77038dafc241595519b4c9769b2e442314566d6a4aec390a9c27c133"
     },
     {
       "Id": "PRP-cable-pallof-press-Abdominals",
@@ -1824,7 +1824,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "43bc7e115b25bab0d5cb1510439682c1e6cf4f9877bcc53f814ac766c593713c"
+      "Hash": "ea3033ad6a341f55a6615a22f99d21e12b5f401f41fa0fec0bb13b7ab10313db"
     },
     {
       "Id": "PRP-cable-pallof-press-Deltoids",
@@ -1846,7 +1846,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1df55defa148ad6c19e5db6d1171309c32a4b5a318d0ef13c9096bbcec28d7e7"
+      "Hash": "e1d405239c03929f8cdc376f8f369ef0df7f6428e1ed7099620dd04c6faf0018"
     },
     {
       "Id": "PRP-cable-pallof-press-ErectorSpinae",
@@ -1868,7 +1868,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6b9b1476dd54c3a1978b31dc6f1d3eed175404621a67add4f78dcef8d945efdd"
+      "Hash": "1325a22a5f0694f4de674702646ce01b314b7181ead1af3a57dbfaa8edb2354c"
     },
     {
       "Id": "PRP-cable-pallof-press-Glutes",
@@ -1890,7 +1890,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "394c1908729251c45f7f5408e3c7f0bf1cb60edf481fb75feb3c011f1bdbdd43"
+      "Hash": "0da3db64974bceb2eaae2e38d890ef2ea05727db6a1fe5366df798a96bb1abbe"
     },
     {
       "Id": "PRP-cable-pallof-press-Obliques",
@@ -1913,7 +1913,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "09a75ed686112b273f3c5073ebe6924e876065edf34f3f2b777237312e24ec38"
+      "Hash": "c39091555ceef9f74bb3bb63cec83123111b2561b6dd7ee7a969494671d6422a"
     },
     {
       "Id": "PRP-cable-reverse-fly-Deltoids",
@@ -1936,7 +1936,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4bcff3dcbec6bd7c1940d846addc691e3c2145fdcb7694b18e9555b6404712e8"
+      "Hash": "d59a6f4e0e4c6b9d83becf173bd9944d0b15e1b47bb2115b6a11bf2567d30967"
     },
     {
       "Id": "PRP-cable-reverse-fly-UpperBack",
@@ -1958,7 +1958,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fc2bd6e4bb52ff81292ac6b0cecb08628f46934700e221d98cfc188856ee7a7d"
+      "Hash": "f40fd44c58e327df130f4e04161dfd8ff2c71760e04c8ec36f6e1134b3285e37"
     },
     {
       "Id": "PRP-captains-chair-knee-raise-Abdominals",
@@ -1981,7 +1981,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0de29d5b251ca12148e0cbc7df07123759dc98af2cf7c016c21bde32e4925141"
+      "Hash": "4d03d0457845fac407d363af1edbff2b40233eb1139d5779d1dc0ed87e80d9bb"
     },
     {
       "Id": "PRP-captains-chair-knee-raise-HipFlexors",
@@ -2003,7 +2003,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e3864cb403308f490d1023e616e7ea75888730917baed7c5229eddafa17c4319"
+      "Hash": "0912304158730c0e688b2a4fe3496802b3f5faeb0b3da093a6a81e2d0cde202c"
     },
     {
       "Id": "PRP-captains-chair-knee-raise-Obliques",
@@ -2025,7 +2025,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "704bee5aacd371ae54ee45cc0408f9e575b2559338859c55d595305ee03a041f"
+      "Hash": "ca5ad2e2915b54f323b1afdd30a4738e5bc26a5d23d04a8e6a6cfcb7aa9a093a"
     },
     {
       "Id": "PRP-chest-press-machine-Chest",
@@ -2047,7 +2047,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1e66e88e9354453eab62ffd7459457dc7f376d6b05be14031d373e76ce2ebb7c"
+      "Hash": "6213ca24c049d4ebc20394d35d70501bb6c210e084dbddd26c91d3d51738d70e"
     },
     {
       "Id": "PRP-chest-press-machine-Deltoids",
@@ -2070,7 +2070,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3deeacbd2a1ff5a797b7e4761c5f6f81c2f697e574d00981c43fe4de583135cc"
+      "Hash": "d453d100ffdaae995208d6b435998e2867d88ec15a2f45ad15c0bb9ef2080d86"
     },
     {
       "Id": "PRP-chest-press-machine-Triceps",
@@ -2092,7 +2092,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3fbe41fe3cce446684810977b04ac4ace513a8573d608c7e5700e3acefe4d273"
+      "Hash": "d97b9f25b841cdf37957ddb9f57fec7bc87afbd7aacac9911a98ac8203ede380"
     },
     {
       "Id": "PRP-chest-supported-db-row-Biceps",
@@ -2114,7 +2114,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "cc8047163735911b40c8f8a812773f630d821edb4cc803e83da5beea9bf4869b"
+      "Hash": "eb32f2c1abdadbaa23b1cef56b676a09b501a86c1975586e56b2561d03b14b86"
     },
     {
       "Id": "PRP-chest-supported-db-row-Deltoids",
@@ -2137,7 +2137,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f6e93bd6d2343ae39dacc2146b4efbe46923ed95a9cbcf4ad10e7a8adf61d787"
+      "Hash": "bfb5b40e0ac94f220d6662a05d65f002d5eaa956e1f7d45ccf0e565554c35758"
     },
     {
       "Id": "PRP-chest-supported-db-row-Lats",
@@ -2159,7 +2159,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9048ea8e330dcdc5dca3fae3f303cfcf46698c696b06d5926bc7168c9170c763"
+      "Hash": "149883e873ffc47f5c55b90fb15aa2c706d74ccab009ec8a9bd1975a8c087016"
     },
     {
       "Id": "PRP-chest-supported-db-row-UpperBack",
@@ -2181,7 +2181,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "384583fcc74da45a39d40a84b93896c4de67761db0c759b8e7c2b9451191c53c"
+      "Hash": "011beacabb2b9c99eb0eba57ba4fe7a75331aa934832b2bb339176de6f32f95e"
     },
     {
       "Id": "PRP-chest-supported-kettlebell-row-Biceps",
@@ -2203,7 +2203,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9e7b7617f9af16a81da07ea9aa0f52c4b1d21ca67aba386c05d1ac6faca30bd2"
+      "Hash": "ff3540cf55dee058b17707b5c25f4eb605e1c4e5b9a6419573e0ef7ac38f3e57"
     },
     {
       "Id": "PRP-chest-supported-kettlebell-row-Deltoids",
@@ -2226,7 +2226,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1d1e81632d82198f82921b90d2bd21b33d872a00cf6da2379f5fe3e4a71bed70"
+      "Hash": "738d91546fb2e41204b355a70726cd5b1cf9b0d19ea6b900931a55cc11415d4d"
     },
     {
       "Id": "PRP-chest-supported-kettlebell-row-Lats",
@@ -2248,7 +2248,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b6bdea5f6e51c3b491e3a232bf11f4ad710cb7f4066f9b9c5223e3893683a0cf"
+      "Hash": "707dfc9195d265bd6bc77abbcb72cfc185c44a8083e0d5d24e9b9a018ed2e6ee"
     },
     {
       "Id": "PRP-chest-supported-kettlebell-row-UpperBack",
@@ -2270,7 +2270,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "aa252cf050eda6f4bffa4465b9fbad7726d5df85e8d32847245b6e647e86b1ed"
+      "Hash": "184c4497b8b51d8af28176d6eef3460ad9e4df5b3f009020d69a0235950cbc4c"
     },
     {
       "Id": "PRP-chest-supported-machine-row-Biceps",
@@ -2292,7 +2292,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9c218ef12ba3dd920c8b3d150ada1888fa77f1e429c11aaddeb22fb0d37b7f61"
+      "Hash": "733b12d8a8d9fa141afa4f539817e9dbed08f6c5c4e489d826f4508c33167651"
     },
     {
       "Id": "PRP-chest-supported-machine-row-Deltoids",
@@ -2315,7 +2315,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b4e4309408eb1deeae132373866d239dec2b24b5ad28919393eae75ab4519b0c"
+      "Hash": "b9a6967824c7290ebcffd922a250e8c3f9b16d723ce0e92c374087c53581622c"
     },
     {
       "Id": "PRP-chest-supported-machine-row-Lats",
@@ -2337,7 +2337,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8b669c65c0f78fa830aaa2a79a130bf2ccdbe86b6955cfec1f4f8aa85a19f79a"
+      "Hash": "1e13d1ce0923a91dc8909173b68dae46371e9bd231528dd95911bb2a43042a67"
     },
     {
       "Id": "PRP-chest-supported-machine-row-UpperBack",
@@ -2359,7 +2359,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "67d36ad83a18b675e7d9385e7dac331dc32d9a2ff340be613443f48753416be4"
+      "Hash": "1f896ff2ea7fe92aff7e5eef20f1b18b5b1f77db68bfdabe2e3a66e2e03d17fc"
     },
     {
       "Id": "PRP-chest-supported-t-bar-row-Biceps",
@@ -2381,7 +2381,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "997e8cc3c9bc06e5e226d8fcd8961e7175f84dd1bb9ee7fef3a05c2d0eb88bf3"
+      "Hash": "27be33d6228d24d83718bd9d85ea7f2f3293258e408a33cfefdc4ce22083711d"
     },
     {
       "Id": "PRP-chest-supported-t-bar-row-Deltoids",
@@ -2404,7 +2404,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3b9f739ef127ce224f89d38bd8957b162fa06540bda9617be9e91e6818e00a70"
+      "Hash": "0b3ada9e2b2bf2bb26678f4472b185fb9d88d1c3d206b50cc032d01a779d3945"
     },
     {
       "Id": "PRP-chest-supported-t-bar-row-Lats",
@@ -2426,7 +2426,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3778d879d9f38f4e4b15f552d3b0765da57826c193d83d5ee09f83f6da3c2603"
+      "Hash": "5e02c14188be519aec367542e66acb4930ee9d989d353ecfab8c547ac966bd97"
     },
     {
       "Id": "PRP-chest-supported-t-bar-row-UpperBack",
@@ -2448,7 +2448,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e4b4b309a06c30d7c4857b560c5621a090acd94b2e1167acb6213bdacc548c3b"
+      "Hash": "c130cb9674c8d1775a3f07bdca138b77d7e4e079f5addc7e015f208b6f6b0f40"
     },
     {
       "Id": "PRP-chin-ups-Biceps",
@@ -2471,7 +2471,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9615f986fefcb1c95212f2ac4825e9800e6e4d000c47b1a565284cb814295a71"
+      "Hash": "67baf2610398817b2ad667316402c530d793f846d60933d16c35111584ff5282"
     },
     {
       "Id": "PRP-chin-ups-Deltoids",
@@ -2491,7 +2491,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "55719a91e1da3944662976417f837ecc557903c0b3ff5c0eba1969f9075fe647"
+      "Hash": "de4cb7713014bb16a31a688caa3c469a47810d6751c9f3a01bd9e264084338cb"
     },
     {
       "Id": "PRP-chin-ups-Lats",
@@ -2513,7 +2513,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f71508f745114a9515d1a2628abfba1181098f3939b26645d5d203d14fd1b481"
+      "Hash": "4f82bb62b7c3ab3e7b35599e8d9d1b7c614f1a3a2138e8475c1720ba37eb4f18"
     },
     {
       "Id": "PRP-chin-ups-UpperBack",
@@ -2536,7 +2536,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9ec3c5e8894f649e43a88d684d1d4360bb063918d0e78c1bc3814a0ef78ba936"
+      "Hash": "876b8c815fbc1161890c53cbd3eb7da3d2cd14043f0a502545b0e41caac3cbd3"
     },
     {
       "Id": "PRP-close-grip-bench-press-Chest",
@@ -2559,7 +2559,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e5eea093e7b9e9aab4371e5dce505ff9692f6f42d2569ee2cad3e73051fd5fc6"
+      "Hash": "bc5db45404d7a9e9dcf9cf188e61f15db72c2d44afb54adf6d96ddd068e1981e"
     },
     {
       "Id": "PRP-close-grip-bench-press-Deltoids",
@@ -2582,7 +2582,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f2e5d8c019474f3b141553398de0712c4bfe504700eb452caf8cb710e25594a2"
+      "Hash": "7e5da1dda9c050c440b6d22d43a38a984ab888c5fd90a2443a3e8327850c2d62"
     },
     {
       "Id": "PRP-close-grip-bench-press-Triceps",
@@ -2605,7 +2605,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0aeac8182f0c164c881157d4a072b4cb05d20fdd8ec97b25869208790ffd18dd"
+      "Hash": "2bed3e0e55675c7e87b66801c52b6749148993406e7b12720c0fb809515a018d"
     },
     {
       "Id": "PRP-db-bench-press-Chest",
@@ -2627,7 +2627,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9634c6e420b962c974852ca43df582537fb7fe78c117f4d799fdfc32b0f20dac"
+      "Hash": "3bc44e75791115749730cb416bb2322cadf8db470fe65173b2c63797b7847f8a"
     },
     {
       "Id": "PRP-db-bench-press-Deltoids",
@@ -2650,7 +2650,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0765a448cec585600da2a99ce7f100b4b0863facdf684fd0643cdff0934285ff"
+      "Hash": "7c64d4c5a04a50f2144b0f250d50cfc5a92407350d91a96daa18aadd115a8245"
     },
     {
       "Id": "PRP-db-bench-press-Triceps",
@@ -2672,7 +2672,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "564ba04a6b1773d123039aa7540a7fc1e1a5816bdee4f081a08a38403a8eb17c"
+      "Hash": "2eb95c063f93af7b89b6573a276c2727de5b384072eafc566c379975af83e28e"
     },
     {
       "Id": "PRP-db-fly-Chest",
@@ -2694,7 +2694,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "773468b98551850aa0c32521eb7a9e6b695460cf58be43fa3c93adffd64e0283"
+      "Hash": "f55e90cb020dd9614c1e4ac51a00ae1bef4d5bc2c59a03ec710eaa04ab6cf0f8"
     },
     {
       "Id": "PRP-db-fly-Deltoids",
@@ -2716,7 +2716,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f647972efe9d2498c534b582a568d3085bbe98adbf79fede2bf9d670ceb1d869"
+      "Hash": "67a2ba06c03fa7de929c7d942d655ba1b5262f948f1ecf02b812a8ee9e7c8bb1"
     },
     {
       "Id": "PRP-db-squat-Adductors",
@@ -2738,7 +2738,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "858a5883816f159225c5ade534ed200858542decfdb09d463fdb276a8725dfdd"
+      "Hash": "180a2a8bbecd0511a3b41b90fe289da99e1138eed9fb9ec80fc585187c5430e5"
     },
     {
       "Id": "PRP-db-squat-ErectorSpinae",
@@ -2758,7 +2758,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ed08708482a070aa4cc1a1f91f54409017fdb191beac9423839628860a22915a"
+      "Hash": "e159dc3afc0846ad05f9ea2e4b58789cb98bfd0bc6b806d6d4f60f6c4f5d640a"
     },
     {
       "Id": "PRP-db-squat-Glutes",
@@ -2780,7 +2780,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e5d5039e817a9fd26a17e8e8bc365bf1cb81928617a0c8256ab9ba2985afc0c9"
+      "Hash": "4cee1006f9eab336d83c47b2ae8fe8a43f5a194bc5dd30af0bec2aceb055857d"
     },
     {
       "Id": "PRP-db-squat-Hamstrings",
@@ -2802,7 +2802,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ed9ad4251874be3fd9fb959f40952632d9afe6251891d1d42ca7389bcb7cc41d"
+      "Hash": "decb3ef9fabe670b1b652af20b8a8f6b31a76848a8a0d1c647381f9a37ce9119"
     },
     {
       "Id": "PRP-db-squat-Quadriceps",
@@ -2824,7 +2824,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8cf3111ed34e6229ac2963774d5cd99d84907885ffc56e1cb1d8269a3f1e56dd"
+      "Hash": "fb2fec48d7c3fea8eaaa5d69a2e0de6bb64842859a51aa2f222b6d221653e541"
     },
     {
       "Id": "PRP-dead-bug-Abdominals",
@@ -2847,7 +2847,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "bb56bbc4d7a4ecdb6d1b9393423d651bfcc5c5d261eace48eb4925e36bf5bb5e"
+      "Hash": "0ee06c15ebbb70bc7bff4130231a629327b155b7d7b07db563ee8de9a0105a83"
     },
     {
       "Id": "PRP-dead-bug-HipFlexors",
@@ -2869,7 +2869,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ca92b53b034a2e3587c65d50beecd7849f582e5c3df11696dda8445b654a65db"
+      "Hash": "3d9ff3c1ddd7d5f3bb895ce2e77d97420a529271d7052994f428987c1ae5bbd3"
     },
     {
       "Id": "PRP-deadlift-Adductors",
@@ -2889,7 +2889,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8dc680dbc07d629473e98d33b785b482257bbc2540f05bec6a5287578a26d3e1"
+      "Hash": "d63cf29fb28a6ea874370c1a1cc7b7f387bdfdac4e65c9da9fe9359632c47487"
     },
     {
       "Id": "PRP-deadlift-ErectorSpinae",
@@ -2911,7 +2911,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "77736cc4c97af8b586734fac730776fc26252c365fef1654da6226270e8d7b0a"
+      "Hash": "cd2f3abf03f6730ae6bf2006aa67199fa7df21e4693df96b9aa70d0eabf9517c"
     },
     {
       "Id": "PRP-deadlift-Glutes",
@@ -2933,7 +2933,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a1c551a1ac23f21097df997f91ed5b9e2e21d45827f4a355ef2a9d4b41c9491f"
+      "Hash": "2a7f8a5f9bbb540f767ec37bc4f20d120443d0ee75516803d54c0a8949e15270"
     },
     {
       "Id": "PRP-deadlift-Hamstrings",
@@ -2955,7 +2955,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9200f82daf843c7ad86a75c76de10153d407d80180cf98be4c7581e286aed606"
+      "Hash": "edea1318d3bf23b0877a3edc2f337f3d324a9b22b1b2338f520d0e85a56f8f89"
     },
     {
       "Id": "PRP-deadlift-Quadriceps",
@@ -2978,7 +2978,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "51f960239d1fa57fe2e400adc08aba94c835524738d65b5791490383c76b65d0"
+      "Hash": "be0c18331ff0f05bde522c8a9954c24ae023425e72c4eea70711d703fe898704"
     },
     {
       "Id": "PRP-deadlift-UpperBack",
@@ -3000,7 +3000,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "37c84e29be532fa3db6e7594d222f9c2027e61db8bd07128a1658f5c4ff29a6a"
+      "Hash": "11236cb3ba37e02630e0f55b84e2e5efb316ca92077e35177e6f6b9d85001ee7"
     },
     {
       "Id": "PRP-deficit-deadlift-Adductors",
@@ -3020,7 +3020,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0720f3d1c8cb381226330f8caa84ef3fc7c77a0d83fbde3e5f809de83ea8dbc4"
+      "Hash": "8b4b9ffa4e1476aa9df572aaf440b7bccd969f2b9e13a3fb8e80817eb6c11b77"
     },
     {
       "Id": "PRP-deficit-deadlift-ErectorSpinae",
@@ -3042,7 +3042,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "02b3754abf09fd24507bec32a45a140bb8baefd45eee7c8f3ca73cfce729ec36"
+      "Hash": "23cd1333702d073296d2994cb1984d1067dc6be282b8301e242941174eccca5b"
     },
     {
       "Id": "PRP-deficit-deadlift-Glutes",
@@ -3064,7 +3064,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f76f86cd2a7b8ba0c17052f877464cb35129096006c4771c5a6cdb9896f73c17"
+      "Hash": "8cb924467c4fe9e24ccff6687d333b08e9bceea1243d15dc070b77221e4d9282"
     },
     {
       "Id": "PRP-deficit-deadlift-Hamstrings",
@@ -3086,7 +3086,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e771d7d412b554f62b820aad67e0cd878d6c766aabb58131abe5984e648d244f"
+      "Hash": "afb8eb768a15758a00095d96e68f6f9a9a74e81c4d977ba3b655639eeb7d83bf"
     },
     {
       "Id": "PRP-deficit-deadlift-Quadriceps",
@@ -3109,7 +3109,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "31adb01794cc186702de22a31b4cadfebe48e77f0ebeb3758981082be2dd31c7"
+      "Hash": "50707fc1ccf0c5ca8bea8d8deb3ef24a68f9eee772382dff28dc0d8fbcecd8f7"
     },
     {
       "Id": "PRP-deficit-deadlift-UpperBack",
@@ -3131,7 +3131,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "71c1be9e0cca6560bef6b5a5f05b0bafd37667ea6599a4703946ce71dc1f9878"
+      "Hash": "59d007a7fe28239d865a24b4be07d3830fea23c2b97d8cc4a792ed712a9584ee"
     },
     {
       "Id": "PRP-dragon-flag-Abdominals",
@@ -3153,7 +3153,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d7c9818d14733f4a2a9c602c6184fa452d06adc902df046af1264d216af5f58d"
+      "Hash": "21d26005f2739dd7600e0db304413bc4ec55e7898cb93e96edca2baeb6a124c2"
     },
     {
       "Id": "PRP-dragon-flag-HipFlexors",
@@ -3175,7 +3175,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6dfc005ab17b1175695db54cb190567580a8bf6c46637dcbb59d0854a41231d3"
+      "Hash": "7dce43da57ae6d275dfc6131baa45191047afe0736bc1ea3a6f2cb344996d811"
     },
     {
       "Id": "PRP-dragon-flag-Lats",
@@ -3197,7 +3197,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4f99cb4f4681e6befc6124d97483629d6918bda4e2f1cdb055487a18694c3d03"
+      "Hash": "9855dbd6c946afb6d8ae212a3174d98a2b5fc93a8c4730b5ffd3bb0997c4f9bb"
     },
     {
       "Id": "PRP-dragon-flag-Obliques",
@@ -3219,7 +3219,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6f1866b53e2bad320c74cdb1e6a124ed0d45fce8900238670312a7e10d913bc1"
+      "Hash": "8b7e58be9ce6478f7109ac5ada64dc4d79a2d9fd6769e7c3a308f4afc7f281b8"
     },
     {
       "Id": "PRP-dumbbell-bent-over-row-Biceps",
@@ -3241,7 +3241,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5af057a08fc9e16ef84ebf236f5c9d04e9aacea833b74c93e8b39e77eaad8e03"
+      "Hash": "1fa99fa80192c3e5539efcf36c5fb35b9252f9656b16991ad440726a299f56a3"
     },
     {
       "Id": "PRP-dumbbell-bent-over-row-Deltoids",
@@ -3264,7 +3264,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "627f129fb48f7775f057a97b64e0d935011a02ff33d6e74d19308417a8c2ba3c"
+      "Hash": "649fb0ad2b4b88281376296978642699d80d82a9585c81ba01523aeeec1cd9ad"
     },
     {
       "Id": "PRP-dumbbell-bent-over-row-ErectorSpinae",
@@ -3284,7 +3284,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0c0aaf7d667851a6a228750f437613e130a6608c00499482a8a86ab3a358ba61"
+      "Hash": "515aac589edfac4299d34748b41bed766024c97d0fd6c4b915411aa613548d4b"
     },
     {
       "Id": "PRP-dumbbell-bent-over-row-Lats",
@@ -3306,7 +3306,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1f48fca7087a531f9e35d4b30cd5f2b7d5f612455c86f650fc8532f9d9858454"
+      "Hash": "784611ca4ef2c40dd988e545a847a567e495764628fbc8a710d5628d1823727f"
     },
     {
       "Id": "PRP-dumbbell-bent-over-row-UpperBack",
@@ -3328,7 +3328,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "975285a173197bb17ea07d6f871dd403225748179a89b4ecc76f556cf3a97839"
+      "Hash": "ce6234a06a5831099b6b9c325ff63e3e9594eb23e45b0b329d2fbb81cc5f2075"
     },
     {
       "Id": "PRP-dumbbell-curl-Biceps",
@@ -3350,7 +3350,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e5c6e6f9d916968e21bc3124a8091f8587e2ada60e410c47a55fa0d8f1c90978"
+      "Hash": "1f5f2e4cc1b4ae00fc67a0dff785b761efc9a67a9f89b7d6405413633bdc16a0"
     },
     {
       "Id": "PRP-dumbbell-curl-Forearms",
@@ -3372,7 +3372,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5099f29becf32cb1cfb0b46feb10f060767c2c595f013558ce6ee6cde65af70c"
+      "Hash": "8b2cd9168339b4eb047385933572d7025b2f8cbfcec437d89ea39389d8fa3b80"
     },
     {
       "Id": "PRP-dumbbell-farmers-walk-Abdominals",
@@ -3394,7 +3394,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8f89ecdba54de1e0c378e68e1028ec3c662cd5ad7804d9ba4c88b313e7fecfff"
+      "Hash": "c6a8558874bb7f475d26ac7433e7f7f197ed1dcafab6fdf74964dded3a2eb1a7"
     },
     {
       "Id": "PRP-dumbbell-farmers-walk-Forearms",
@@ -3417,7 +3417,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ec4b6ed202a2016ee0ba29101055deec632e535095630f97abca9dab0dc83620"
+      "Hash": "87a3f2d941b0a26264618deda6fc530a4e0e571dde9b91f1ac0dbec83ad7c69c"
     },
     {
       "Id": "PRP-dumbbell-farmers-walk-Glutes",
@@ -3439,7 +3439,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "542c60298b392a6caaf118aa00067ab522b8f2772ac4cb98bca76e02e3f87d99"
+      "Hash": "dc01fd6be8617141d8599a5634e5da61bf42560d40f783d871c1aee5fbfc9353"
     },
     {
       "Id": "PRP-dumbbell-farmers-walk-Obliques",
@@ -3461,7 +3461,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4cccee009620816661e294b9c93bfcb15ecc50a6a77ee00abdc945379f6ef5e5"
+      "Hash": "f7af00a795a427fd4ce1be279e93af778dd9636976247d575aa20958a62ccce0"
     },
     {
       "Id": "PRP-dumbbell-farmers-walk-Quadriceps",
@@ -3483,7 +3483,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7cd1edab2ba7be74935e83e9a004653cddbbd6192d9475790bf49a31bb22a4d2"
+      "Hash": "8d255326eb435535095b177020032ff5bbd867dc4aaa16d6700ef4f13796c212"
     },
     {
       "Id": "PRP-dumbbell-farmers-walk-UpperBack",
@@ -3506,7 +3506,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4074cafb12fd18e2ba42c14010899e3c28a3e68aab477c8b470b2a8aba73ca3f"
+      "Hash": "03fdc2461d0c604f35a7fcbd7a769f5186a1a28490fe7892b08b12b4591b0625"
     },
     {
       "Id": "PRP-dumbbell-front-raise-Deltoids",
@@ -3529,7 +3529,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "94f852327225aba95d80dc51a57e328abc5e3ce4fdd67a4f76c9635f508991d2"
+      "Hash": "7f64de503490fc4991277c7c4d1294fd5b5011279125de043454ede69313532c"
     },
     {
       "Id": "PRP-dumbbell-reverse-fly-Deltoids",
@@ -3552,7 +3552,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8d8aa394c7693291532fe799bc93e7b50bc98a009a0c3ae240dc41585297372c"
+      "Hash": "b794b3ac7543763a0eaaaeafbf262ecd8d19a6ab649bacc27fbcd04d0ebf6493"
     },
     {
       "Id": "PRP-dumbbell-reverse-fly-UpperBack",
@@ -3574,7 +3574,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7a34a2f38cf4409c21d544f8163c7b5c4b337edc97fd5c43fc74d2bc9fe7d0ea"
+      "Hash": "4da18f0e6b0cd38f4e087f5dc7203fce5ef64d56a53d64db0d377695cd5992fb"
     },
     {
       "Id": "PRP-dumbbell-romanian-deadlift-ErectorSpinae",
@@ -3597,7 +3597,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3051fab69745df82a66f5070ef9c5d5ef5d329b280ccfecf6b6d407994671dc9"
+      "Hash": "74c2ebd7b49b098d3e93d835b53a34b22d7c6ef527294807f6694a65ed1acd0c"
     },
     {
       "Id": "PRP-dumbbell-romanian-deadlift-Forearms",
@@ -3619,7 +3619,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "29889abf7f3fc81fda3e5b0b50e66d88b9a6a80796f7cb38333f701e768cd669"
+      "Hash": "d9f255ca80a493049fd23d449b34a850221e308395f7fce41f10c6e216e24ab2"
     },
     {
       "Id": "PRP-dumbbell-romanian-deadlift-Glutes",
@@ -3641,7 +3641,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b55ac73781127ae87ed9da8d4fd2c9fe6bbe3527b1cfb2c813f9ecb8af724602"
+      "Hash": "fd442f69f867635756cd98ca02c204eb71427e57eaf067d3bd70e1edb0858565"
     },
     {
       "Id": "PRP-dumbbell-romanian-deadlift-Hamstrings",
@@ -3663,7 +3663,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d97bcf043c3fd88a5ca3df42114f8aaa07dc49aa79422b8fc024c3c821e58e10"
+      "Hash": "167235e0705c8056d6489766efd5af6d18e16bd6cd33c9e43b966a257864ec8f"
     },
     {
       "Id": "PRP-dumbbell-shoulder-press-Deltoids",
@@ -3686,7 +3686,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d8ae262de2329a3feaff58a4eb4a53a3ddf33eb1b52f2968b0d71a6346e08d8f"
+      "Hash": "c91b4a786425abda6d7c81e75e998c7139cc751c4c7ba68116d69c42a2c42ff9"
     },
     {
       "Id": "PRP-dumbbell-shoulder-press-Triceps",
@@ -3708,7 +3708,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5284344845e3a23580448e8ec97318bb1d62b515b0dbc9a1bfffb3d6828af03d"
+      "Hash": "4fafac183576f70479a26112b56fab4117bb337de4516f0f62c5250c8d2602ba"
     },
     {
       "Id": "PRP-dumbbell-shoulder-press-UpperBack",
@@ -3730,7 +3730,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d672271a1d51ed1014173b069ee069473f68c78a126b43a8c09a7ef8334c06ac"
+      "Hash": "cafc9985598d521d6643c11ecf6ed42990a06099384f62bba517c3211e6e27f8"
     },
     {
       "Id": "PRP-dumbbell-shrug-Forearms",
@@ -3753,7 +3753,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "82204d368b977aac0661fafcdf5e6426e52b337c85ad58f87a076e4f6b650530"
+      "Hash": "e378fa1541f4c19492f82eff5d14eb2e963a7ae67f4c2ce2fabb7c776dc223fe"
     },
     {
       "Id": "PRP-dumbbell-shrug-UpperBack",
@@ -3775,7 +3775,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "732324a6f745c6962d87ad270a0b1b4bd9f61646b80616dca5b979668be57819"
+      "Hash": "4ad2286def696fba0c780e256829cb18856c51e6eb9f631ea3b175c1eb24dadc"
     },
     {
       "Id": "PRP-dumbbell-single-leg-calf-raise-Calves",
@@ -3797,7 +3797,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fd4cd5e37cbd2c92d6d0736aecfd5923e4c1f4c760091f7191613175f19fa845"
+      "Hash": "ff222b3f36fb85084f5a4947848aba77391c8b1b6b61686f207401fe5cae7ca0"
     },
     {
       "Id": "PRP-elevated-pike-push-up-Deltoids",
@@ -3820,7 +3820,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7d0d29c50ed3cb72e13c2e453a79d941c377252cd8170ab906c3321f2396f582"
+      "Hash": "a46abdad1c4a88cfceb42dad0606c4f0f63534c9f9f7b0a2132040047a1ff62b"
     },
     {
       "Id": "PRP-elevated-pike-push-up-Triceps",
@@ -3842,7 +3842,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6f00f736525b0e9e28da30a7b69a8d9fdd02646280e55c00acfc4cb8abcc5c5c"
+      "Hash": "54084be39fa9764c81e558f4fa0a961d96355cd9ae2a873192006caa0ac5174b"
     },
     {
       "Id": "PRP-elevated-pike-push-up-UpperBack",
@@ -3864,7 +3864,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "18bc7b72dcdc84576c55f9189f8dd4d2242e725505998b4dbb0eabf3b7072a1e"
+      "Hash": "ded04f3c753659e971385b87dd4882e3bd86e5a9621339e3bde5fa639bf29bd4"
     },
     {
       "Id": "PRP-face-pull-Deltoids",
@@ -3887,7 +3887,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "78607e16ae2a7309ae3b29819054514e78f06e77923d1400cc50e2fa354b2d5e"
+      "Hash": "2331d9bad01a9f62d5752cf122aaaee1687cb7225dd84f448c5f15d9acfbb524"
     },
     {
       "Id": "PRP-face-pull-RotatorCuff",
@@ -3907,7 +3907,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3f5b12b97dab8782279440f3e6f87874e14a0a546d6248bdb8b152531d0febf5"
+      "Hash": "15a73579afc032b7b9042ba43f5b245b669b838e392366e98f066cc3f1858e77"
     },
     {
       "Id": "PRP-face-pull-UpperBack",
@@ -3930,7 +3930,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "49f281db41195be6dd09751bfaad2096f68864dd4d0897e236591be88115358c"
+      "Hash": "ea7b2f6d8913f1967feb26e5de9dc679c3f875cdecbd42cb7499bcc402f92bea"
     },
     {
       "Id": "PRP-front-squat-Adductors",
@@ -3952,7 +3952,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "32308bd76382decfcb4dfe33a568e1cc93efc9f4d47ba909c234c9315e829919"
+      "Hash": "264964a543533ff5a5651529c14ca54038aafb48bac3c4a595fe8e7796ab98c3"
     },
     {
       "Id": "PRP-front-squat-ErectorSpinae",
@@ -3974,7 +3974,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7cc1cb8fd2d0433b33c91e7947dcea87eca10eb357d3599fab65505d45d5db7f"
+      "Hash": "ab037b2bf851f7411524a6299a2c097681f529b910d8e6dae87f986e4e46983d"
     },
     {
       "Id": "PRP-front-squat-Glutes",
@@ -3996,7 +3996,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1e7bb9980a20dbadea461d500af1dcfc36a1176a1a1e80213a5e5fc0ed5a72af"
+      "Hash": "94b2f2f34e32660241f848775a73aaf20a84d7642fecad6a537486d63d87deae"
     },
     {
       "Id": "PRP-front-squat-Hamstrings",
@@ -4018,7 +4018,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fcbad5405a8cbde111022a6a6cc9ce299cd5823a587cd41dc189a7bbd072d658"
+      "Hash": "8dc57e8b913317ca9e2dbc3a4695666b10232cbd42707175f284ad9ec11da26f"
     },
     {
       "Id": "PRP-front-squat-Quadriceps",
@@ -4040,7 +4040,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "36b9fbad5fdee97503cd8a7e8c4ab5ddffb42edc5ae1874c272af2df3a6c79e3"
+      "Hash": "2349522ac8bad46cfc39cc90bda2be88edbcf304483036d0e3bc3ee5cae7aa16"
     },
     {
       "Id": "PRP-glute-bridge-Glutes",
@@ -4062,7 +4062,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ad9fdab8ce2dee4991b3e78371aca98377925084d2910d798b56c8138726d676"
+      "Hash": "840255eae637c047dc83553ea1fdd193792ed9aa659cdb84e01cf79a2578f597"
     },
     {
       "Id": "PRP-glute-bridge-Hamstrings",
@@ -4084,7 +4084,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "44fc8d0f0a90e5acac6f840631ac84228da7401f3d37d51d4dcf90675476be76"
+      "Hash": "21db79631a478bb8735b584b767821b07e7a4796e2e18a89b8bc2767791c338c"
     },
     {
       "Id": "PRP-goblet-squat-Adductors",
@@ -4106,7 +4106,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "691355bc4a20b2136fc1384f73ed31e02104ead12b0a69a19a178eb698f7375a"
+      "Hash": "d6e6b3d8bc87491b3b2ab6ab891a9f9583848584f89d60181f6fa55ccd07ffd2"
     },
     {
       "Id": "PRP-goblet-squat-ErectorSpinae",
@@ -4126,7 +4126,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f537d19a5d08c6049ef4e1bfdfc64f06fd49d265855e055295f712260a293e27"
+      "Hash": "f3cfe54266f93913eb6b5c7af6b741325d6b69bd342b4d9ff522ad0a775e7ae1"
     },
     {
       "Id": "PRP-goblet-squat-Glutes",
@@ -4148,7 +4148,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f9ddae0331b40322a10a9db5aaa4c58119c1f96568cd6ddcf2de126c70d1ed25"
+      "Hash": "5d3dd2d895aface9709c87b4c0447fa678d919b5a1d170f5c16e60f45203bb8e"
     },
     {
       "Id": "PRP-goblet-squat-Hamstrings",
@@ -4170,7 +4170,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "33b1e72ff99f4e9b572199c7563267b0d232ad4621aa316e123095090c53875a"
+      "Hash": "8011ca0e311aa9b0cca9046044376c49e17fc33e65f3f78286059451ec004f89"
     },
     {
       "Id": "PRP-goblet-squat-Quadriceps",
@@ -4192,7 +4192,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f95b6b4712ecac0258fc471ec7b59c563dbbc7cec3ce9330cf231aa9a3536b70"
+      "Hash": "4f62115caad04c24745f1440e3294853a2393e44a0d0e15073365c1aa4f53f97"
     },
     {
       "Id": "PRP-good-morning-ErectorSpinae",
@@ -4215,7 +4215,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "54344b4ff96b3ac4e094395d261992a3e7e82843397477846e2f137f1c3ffe73"
+      "Hash": "5bcf2aa09b4d22b1451493cd025dde8f98d9113f871b698708f51f136e51db30"
     },
     {
       "Id": "PRP-good-morning-Glutes",
@@ -4237,7 +4237,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "de034fa0f79957cb662252e9e3606ff28830666b247f35955918b2ecace4a01f"
+      "Hash": "271c9038c8376d1fd6ca39e14deac3bf1a589ba5aab80d281ccdb03df31197c4"
     },
     {
       "Id": "PRP-good-morning-Hamstrings",
@@ -4259,7 +4259,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f3e2c15ff041db63fc1e49e05244cd544ca7e5198d9a9f04ebbc0c6b36129677"
+      "Hash": "b1a09eec4b62b2584ceb25a9908d0fc3acd725aff413c06facbcd9f39f7832fa"
     },
     {
       "Id": "PRP-hack-squat-Adductors",
@@ -4281,7 +4281,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5f89cd36df8f70d8284dd1cdf14bb34095a4f9c4bee57a92ced0b0b4d2c8e8cf"
+      "Hash": "f45d2c9227e373c23642889ba0acabc85a2bca4a0aeeca280902b0577eb6e223"
     },
     {
       "Id": "PRP-hack-squat-Calves",
@@ -4303,7 +4303,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "258051df7633f17bd544a27af1477bd75b5f578000d164b18d956b42df628e10"
+      "Hash": "d94a56ef96258893623faf0d0c739dd5065424c2ae787c7e61affe1822d35372"
     },
     {
       "Id": "PRP-hack-squat-Glutes",
@@ -4325,7 +4325,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "816b3c802d8a9298ce16739f1a5bcf8903c51fc38120954b84c1855d265f0af3"
+      "Hash": "5dc2aa0f539eae649e15a28db6f2aa0ecf52d53a37692272bdeda5070001ed96"
     },
     {
       "Id": "PRP-hack-squat-Hamstrings",
@@ -4347,7 +4347,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "bb4829577e839b32a37687eb818d8ce5f8d10fe9fbba7f4028cf07760b6d9779"
+      "Hash": "4b847e5e8cde8f16aed1c50af3541c78b73da1f1cc959759b6ebb5525a5021e9"
     },
     {
       "Id": "PRP-hack-squat-Quadriceps",
@@ -4369,7 +4369,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3865a5af4109dad3c5244d8c562d9b2a6c077c5e47c0cddf2e3c28c8bc24c8c2"
+      "Hash": "6c618df615e241143a3c431152929b8b01dd1afad6ffb87ba70bde410e54d5bd"
     },
     {
       "Id": "PRP-hammer-curl-Biceps",
@@ -4392,7 +4392,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ef59fc0768400208adedad5a622a5bebe6a22d91332a28e0845bb89a0821c121"
+      "Hash": "4691a84856df3b808d5ba561cec75b2d5fef36390b0dc41976f337eed833e93b"
     },
     {
       "Id": "PRP-hammer-curl-Forearms",
@@ -4415,7 +4415,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8522c461daeff958b1fb4c075bb7c8a9d82fabd6ba2023539b52de8ce1fdd121"
+      "Hash": "c9bd8d5d82f45e4d6094d563e85e5b0b4a452ab448a656e8850f6286e378c8ea"
     },
     {
       "Id": "PRP-handstand-push-up-Deltoids",
@@ -4438,7 +4438,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8cfb60412624a2ca043fd7f5001b704377716579c1062dd4267b8e5e66525aa5"
+      "Hash": "3bd5f625d611e2c5d7bdfb89d7ec098d8d76636921bb283ce0e2d7b1698dd0a0"
     },
     {
       "Id": "PRP-handstand-push-up-Triceps",
@@ -4460,7 +4460,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "dab859c1b4622604e44aeba1270734b0e13e2faa0b0ab14db60d1e2b344071c9"
+      "Hash": "218ee4e4b70a7f9590de4388fa2f4cb396b7ffa1a7e0c99f4405275d0820dc73"
     },
     {
       "Id": "PRP-handstand-push-up-UpperBack",
@@ -4482,7 +4482,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "67879aa23ba8a856a63c31fc9332b8d67fb2b4cd952671acdb41e5fea651d107"
+      "Hash": "dc8efd960a2b2bfbe8fbe0d326d5a092dce63558d058a5403415ea0cf1e69926"
     },
     {
       "Id": "PRP-hanging-knee-raise-Abdominals",
@@ -4505,7 +4505,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8b56a1e36ef69dfaea65828c87907bceb5db57ab2cf261f0ad6213775405c0d2"
+      "Hash": "8b516cd35fc21c4e2ba2fabd1d76f7f3ba841f7cb8629f6c39dcc0a43d956e81"
     },
     {
       "Id": "PRP-hanging-knee-raise-Forearms",
@@ -4527,7 +4527,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "25f088470853564183ecd29d513192af05268de24f1d96854c121611adf090a2"
+      "Hash": "368027fc3e6536fa115a76e9c0c1036fd86cad3af19ff4650529809e3e28290d"
     },
     {
       "Id": "PRP-hanging-knee-raise-HipFlexors",
@@ -4549,7 +4549,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4546d6b1aea95b728f617244db57e61a1c0aeb63a1f0c636a339ce84c7d411d8"
+      "Hash": "03a7fb9b510bc8ae33925f5d3fee4f472d84415eee9850575343dd042a64cf9b"
     },
     {
       "Id": "PRP-hanging-knee-raise-Obliques",
@@ -4571,7 +4571,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "861be1f21ce420b0512bfe0274bec26889ddded4d412085938dbba9ba8f51445"
+      "Hash": "464a830518488c48bbc4ee01c144d10521794eeeebac8bc9ceb5ef49811c12b9"
     },
     {
       "Id": "PRP-hanging-leg-raise-Abdominals",
@@ -4594,7 +4594,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "337389dc9aec0f73c2ecdc087efa8e20b0dab1b9c14e0c54b8893402c4f7397d"
+      "Hash": "7362f5dbb7e211b0e7fbb27bb386ea8bbd0f6cc68c27e8c58e414d0ccdddd85c"
     },
     {
       "Id": "PRP-hanging-leg-raise-Forearms",
@@ -4616,7 +4616,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c24ced7cd3c144c13023fdb19f26ae1884160a10f0ce9662c8f9cdb3fa7c624d"
+      "Hash": "e030bf1e2698294093e81b52d1ac52f874e00369d57e40260e5e2f4cf99152db"
     },
     {
       "Id": "PRP-hanging-leg-raise-HipFlexors",
@@ -4638,7 +4638,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "acaeb011dcc0ab0d46e0896e76be259f27de0286cd12f2d5f572e447e4df2a84"
+      "Hash": "7a6c9ce14e2e0c731f8746cf48b403fcd83dd878f51aa4373aac74e793dfdc8d"
     },
     {
       "Id": "PRP-hanging-leg-raise-Obliques",
@@ -4660,7 +4660,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "264f72d6e70087b06f4ca676a6050041e09b198c9030f20acb832ea0b17987fd"
+      "Hash": "3a798f8a44ebb57db93c9d1ad382f0cda65a0d687c1ffd24dc40d3b74706953f"
     },
     {
       "Id": "PRP-hex-bar-deadlift-Adductors",
@@ -4680,7 +4680,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "40179164da61295aae526aac5d64b2107df0feced6cefb40eb1e89d126a6a284"
+      "Hash": "6a5c607620041b02fae39d9960d3328bf585d37c969e65b8ebabbd93ed23a5d3"
     },
     {
       "Id": "PRP-hex-bar-deadlift-ErectorSpinae",
@@ -4703,7 +4703,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ea9c6c47fec872e8de9dad8cf76913ccfdcad7f453ff1bbd65bc78319a80b14e"
+      "Hash": "f57d59394797a101caec504aafd64f849780fea24d50914516a9008931a97a89"
     },
     {
       "Id": "PRP-hex-bar-deadlift-Forearms",
@@ -4725,7 +4725,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "12632e203bfea8ee17ddbb3d6ca0f6b0240752960e70779cfb057fe7743314d1"
+      "Hash": "fe359d80d2ef0437d426d84f6748065b81435b3d1a27724d141ea6901f728d0f"
     },
     {
       "Id": "PRP-hex-bar-deadlift-Glutes",
@@ -4747,7 +4747,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "150a27c2abf6205d776b124e8424483c9f2ee43ed343688eb4672749c2336356"
+      "Hash": "63ac6093fe6d5020e3517439010e98aea26f65f260482e2c6c5637e39697e144"
     },
     {
       "Id": "PRP-hex-bar-deadlift-Hamstrings",
@@ -4769,7 +4769,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "06a2fed860f4c11f2e9bac1da1f5f633d300118288beebf800dc73b242c8f7cc"
+      "Hash": "b2ccd32573c6c0b4077a1db429049b5b773ecf42a1025677b19f5eca1c75a0d7"
     },
     {
       "Id": "PRP-hex-bar-deadlift-Quadriceps",
@@ -4792,7 +4792,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fbe00a4897c13cc9cee66bdaeca2ef241e241c453e08abb6352007a2597eb450"
+      "Hash": "6300c327668746515fc6e0cfcda06e0cdc72a800cbee8e95b39d80114093bcf0"
     },
     {
       "Id": "PRP-hex-bar-deadlift-UpperBack",
@@ -4814,7 +4814,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "21ba23ee76f1ea6f68da736446af14035b155066c5b1ef902acb1b97161e0247"
+      "Hash": "eceac5399b2900c283c3e262e1e8b16d47ac06b029b76a34c66c631cea1844c8"
     },
     {
       "Id": "PRP-hip-abduction-Abductors",
@@ -4836,7 +4836,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "db1768a1a77b2390fe953450cfd2b6f06e54429a40cc125d006aab49d964fee4"
+      "Hash": "13160cf7ae997b5f42386b717617b6ccb79bc32429de35d1ef219ecf78701a22"
     },
     {
       "Id": "PRP-hip-abduction-Glutes",
@@ -4859,7 +4859,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fd29a8a63ac1c6ad409d5f4498c5cf5946d7076332c3b9b820d5f7032d696e5f"
+      "Hash": "449f5a1397b50ce9214485af3050ea0bc04b416ea824c47c938e81d539d67e09"
     },
     {
       "Id": "PRP-hip-adduction-Adductors",
@@ -4881,7 +4881,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "72917cbb97b42c208551813a666de2e16843cbcbe494addf4bbe7db43dc2bb7f"
+      "Hash": "47924742cd66bd4c4f6c64288eb81d16312e46f0150d502cf2a9dc98eeb960f6"
     },
     {
       "Id": "PRP-hip-thrust-Glutes",
@@ -4903,7 +4903,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0b2410126134c9a14c703f9ea817f3cb30e31e8e4b20bc78f435502e99727e76"
+      "Hash": "52520e5963a62c85cb3f09b76520fda8d9fbb83d93cfa67d267c165b1fa8d8ac"
     },
     {
       "Id": "PRP-hip-thrust-Hamstrings",
@@ -4925,7 +4925,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "54482a65fe56596a05fc00840cf00d0e014e23e71e6408f78ac1ffb9748f6d8c"
+      "Hash": "013f50e4aa72429742528b93ff37591cb1413a9abe42ed87658a2a0f57c02f15"
     },
     {
       "Id": "PRP-horizontal-leg-press-Adductors",
@@ -4947,7 +4947,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "134ccf9ccad7682e37fdb3880c83098870e3f6114716822d31a795c36f2bdb9e"
+      "Hash": "55f2cdbf6f093322f6ed7246919503aea8cc73e9f2a5c7aae16b0d464719e390"
     },
     {
       "Id": "PRP-horizontal-leg-press-Glutes",
@@ -4969,7 +4969,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b6279b2c61a88114fbbfcdd1a456884622dc1842ecd957c5985613581566f6c3"
+      "Hash": "417f1b6fdfd448eec657d30f7f9eb1cf1fabdb069538bff4f19a08066866cec1"
     },
     {
       "Id": "PRP-horizontal-leg-press-Hamstrings",
@@ -4991,7 +4991,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "16267ca90ba38453b92052c29807268200ed47b28647911fc9844a03fe60d582"
+      "Hash": "c3f7c771584ad1c73c37d186e1c3d8ffa29facbf8679618905039e95d0595c06"
     },
     {
       "Id": "PRP-horizontal-leg-press-Quadriceps",
@@ -5013,7 +5013,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c20e2ef493bbd36e385d1cc532aa3fdcba603005ec85a0aa5d62f5b1943dd064"
+      "Hash": "e57a5994f49cc427f3eea55dde873dfd878963f2d31fdafea127d58b4d4320d6"
     },
     {
       "Id": "PRP-incline-bench-press-Chest",
@@ -5035,7 +5035,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fedcaf39a009d03053c45e3b9f7b25eceeb25f92d5654ce8e967201b4bf4b647"
+      "Hash": "ed28be945069fd003d7bcd2198d422b480240e3847544f24e1b6d47f31bd4478"
     },
     {
       "Id": "PRP-incline-bench-press-Deltoids",
@@ -5058,7 +5058,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6e7734e0ac1d8740d34dad112ce0860fb15d325822c6ecd5d6433abdab426d21"
+      "Hash": "859ce971a571ec9a487ba6cb3d005bd513148577f66014edc3ff56acb13504d2"
     },
     {
       "Id": "PRP-incline-bench-press-Triceps",
@@ -5080,7 +5080,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9cb17a40ed82261f90bb54a79402d7c211678efa39d85ada057aa725ad2404ac"
+      "Hash": "1df6581355382a62b2952613384f080de9c945368e674a072d0d142f6d30b6c9"
     },
     {
       "Id": "PRP-incline-bench-y-raise-Deltoids",
@@ -5103,7 +5103,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "17261f7dc61d3cb474044520686b551e0c077152424a76ec0cd82053e3317f64"
+      "Hash": "3595af3a433dae445549e18f214c1a27aa38cac9e7425113cd105d617fa44fcc"
     },
     {
       "Id": "PRP-incline-bench-y-raise-UpperBack",
@@ -5125,7 +5125,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4dbd496051822d5e21b3f01704770ff065a115b641e00e8dec76cd1910e0b65e"
+      "Hash": "5ad410c243a16ab27f4cc3438be4637dd4eb92bb7e023d986747d809d3eed57d"
     },
     {
       "Id": "PRP-incline-db-curl-Biceps",
@@ -5147,7 +5147,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "44c469b402520ad2150ed4d68ad63c922a036fc12448bf47c99bf786723def6b"
+      "Hash": "e7492a1dbb5c4f10967c056b6e34248041082e8385c9f5a47ebbf4b62def767e"
     },
     {
       "Id": "PRP-incline-db-press-Chest",
@@ -5169,7 +5169,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "32a7d2fd95c21e4d5d2feeeb5362e59fce7926cdf53d97487f342eaed193e7e1"
+      "Hash": "d1028ebc27a66bf4830e47b34f6d1ea2eb5e92ff837d39353b8b7f2cf073551b"
     },
     {
       "Id": "PRP-incline-db-press-Deltoids",
@@ -5192,7 +5192,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fb7f17fe44525a72ab18597b2ab14f64191b8ebe6fd74afe9038d43a044779ab"
+      "Hash": "89be3020020c2b8e1869c07cbad7d1dd438ab8c08e4a41da4aab2e20d3056ea9"
     },
     {
       "Id": "PRP-incline-db-press-Triceps",
@@ -5214,7 +5214,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3881c0524882fd7cb6528bdee209f2b8b8ad42f069391132112fda4ecb840e35"
+      "Hash": "913956c57ea71eff0c4807c78da61730454bd0a48d7421225bd2eea2430402c1"
     },
     {
       "Id": "PRP-incline-push-ups-Chest",
@@ -5236,7 +5236,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "91d840077d6b0fde8722c15fca04ad5252f319cf70c70fc20a4e6b3c28e0b3be"
+      "Hash": "42fda84320a8e6498edf4a189784a7ddfd8877992c69be1f05e0809b792eba53"
     },
     {
       "Id": "PRP-incline-push-ups-Deltoids",
@@ -5259,7 +5259,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "82b30b2a07807272fa1b590c900ee80c31ec58f144eb4cec9db5597dbeb1c0aa"
+      "Hash": "e891305f1c0f2fd38027fc945849ff8294a0b2784bf333a215ae6f079bd14984"
     },
     {
       "Id": "PRP-incline-push-ups-Triceps",
@@ -5281,7 +5281,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f8ca663fb95c97e8e58db70f281d36b607e5317b1f5ac43f82b525a87cf2b0b0"
+      "Hash": "c408d763ccf4e046151efeba7e78294b028053a6f8f1fec8a762d56dacb2ff93"
     },
     {
       "Id": "PRP-inverted-row-Abdominals",
@@ -5303,7 +5303,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8a0ded63dbbbc4ec334334aac471e3912eea633168c82d9bdcfae1b37a753955"
+      "Hash": "754bc70c5f973c09c06cb5fa5da675666f0793ec15b78d25753b12f3d5c8d447"
     },
     {
       "Id": "PRP-inverted-row-Biceps",
@@ -5325,7 +5325,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "50238dd07ee4fa110bd333eb9f4a922898545bdb3b2e7edfcb0e40f25c240227"
+      "Hash": "cba231dcc6bf0470002fb6e80696f26a86de154373ea718afe9879d253247986"
     },
     {
       "Id": "PRP-inverted-row-Deltoids",
@@ -5348,7 +5348,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f00b6420af972c9cb408cc37d6a1e8e970f93c135deda2bee44a9f8c0c2e48bf"
+      "Hash": "ec46c63a24e1a3e1cd5445f0954bf82f7260ca680e1756289cf26aa02429d29b"
     },
     {
       "Id": "PRP-inverted-row-Lats",
@@ -5370,7 +5370,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "df5e8c8a145d872a05c1e1388adb315d963473023e5559ae5c48fcff5bc0f3ab"
+      "Hash": "4d8d64aa03bf2aaf75e7be08689d3d3d888cdd2e063929adf9c1d91be501604a"
     },
     {
       "Id": "PRP-inverted-row-UpperBack",
@@ -5392,7 +5392,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "442abcaed69d988f18fef55d3fdd1d7a29d15a267c367dff396ab600d5696eac"
+      "Hash": "0a0665c3ab1434c853f3700bf79051de3abbfc31b30008cc9efaa3a17bab8121"
     },
     {
       "Id": "PRP-kettlebell-tibialis-raise-TibialisAnterior",
@@ -5414,7 +5414,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "168413d5a9f3379a956cd80c7182a733a5c2e718033bb45546823cc26e8e6d4c"
+      "Hash": "aac0363233729b2d1ba1c8e7540394f90fa3fb605fff710a0b099afde72f6207"
     },
     {
       "Id": "PRP-knee-push-ups-Abdominals",
@@ -5436,7 +5436,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "34645234c308dca512de728c7902c7b9e01575085c57eb5d9e0fe5b595eec743"
+      "Hash": "ded12ffd4bdf83b560c0a4af98863af7e0d647b28cc71066b21e146c4f0cf849"
     },
     {
       "Id": "PRP-knee-push-ups-Chest",
@@ -5458,7 +5458,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "528e73bd8e7bef064327b7d1f2e8010dc5aa067b9143737ee5d862a2327effc6"
+      "Hash": "0ecf9fad94e8dfe7e993d71387d6e64f725539905b2c32ce6d71acc65687196d"
     },
     {
       "Id": "PRP-knee-push-ups-Deltoids",
@@ -5481,7 +5481,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "dbcf3e525d23e6d55a8fb3ad4476635610ef8750c47b600dbbec090d37b04452"
+      "Hash": "28293ba804a8b06279bb9154f2da7e503155d99575dfbdfea900cc802dfd5402"
     },
     {
       "Id": "PRP-knee-push-ups-Triceps",
@@ -5503,7 +5503,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8633064c473866f48479406a4410c823d0a697dca35e94374fd0b1aecb5efd68"
+      "Hash": "28c28e63f661c027108c0a76a38fb6962c1663fa7bf5ea27ce4371c7e5697fa9"
     },
     {
       "Id": "PRP-kneeling-cable-row-Biceps",
@@ -5525,7 +5525,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "553c4d25b8cc3761dcc4208f32ad6070da92398a4cf4b097b191f6afaab97370"
+      "Hash": "b061dfeef4e520f812ef3162e989d24e9fd03ed0d7b726b8c6026d6ff0501146"
     },
     {
       "Id": "PRP-kneeling-cable-row-Deltoids",
@@ -5548,7 +5548,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4e7d940da96553b7a90ae72c29bdba4a9d21b33e48d66d45690a945eee5aa003"
+      "Hash": "ce5f98623b92387a7227f7f09f967e40a51a25901f51745fbf190b9dfbdc99f9"
     },
     {
       "Id": "PRP-kneeling-cable-row-Lats",
@@ -5570,7 +5570,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "2982c7c1f751cd994e4751bda41b042fef2b435e21138c45024a4d9d5dcbb795"
+      "Hash": "7f420d9f0a9eeefa52b4cd26575bd9468793fde70f543a1e2dd545e1818334b1"
     },
     {
       "Id": "PRP-kneeling-cable-row-UpperBack",
@@ -5592,7 +5592,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "edd7601d256af7a3a54593732435dbf6e4b8632c3145d9a0d207cee21e32d0dc"
+      "Hash": "617a33a34ba1f6621935ed473255686a33fd423a42ca0793781d259621540ec6"
     },
     {
       "Id": "PRP-lat-pulldown-Biceps",
@@ -5615,7 +5615,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "233ca8606efbd0cca228ffde3ae12c7a3e795103850b2cf5bbf23ea2e980b06d"
+      "Hash": "660115ec4c0ca594078e406d8da04efdbd5cc21c40223d514bf3e34ea0ee7c38"
     },
     {
       "Id": "PRP-lat-pulldown-Deltoids",
@@ -5638,7 +5638,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3732c070f2f0a2524a6f968bdd5dae66ab60d9f9eed5587d286c2a9319cf38f4"
+      "Hash": "0641248270cf05eabafc094f1057bb6bc3e9c7c67ae99e0bf5f5ddb28d9e0263"
     },
     {
       "Id": "PRP-lat-pulldown-Lats",
@@ -5660,7 +5660,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6d7e70a39956da5a4afe2ab54ae6e5692e08fd31bb89931fd69739c27d2e1bcc"
+      "Hash": "a8b8c2e6838d9818f7200b86fc1667af6a49d284ebe95bdbe91a66ec441ffe1e"
     },
     {
       "Id": "PRP-lat-pulldown-UpperBack",
@@ -5683,7 +5683,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "dea250df9789f4d7802fd9a8a96df02215ca519f77a3e3d5edec5666a9c83967"
+      "Hash": "0ae8b90527208446ffa5a2aa2f43424c055a1649177c925e1098fbcb6eaf4d8b"
     },
     {
       "Id": "PRP-lateral-raise-Deltoids",
@@ -5705,7 +5705,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d04d730936d4107e8906af4587179f7232c69a8dde9c5cbd0bcaa44506610eb0"
+      "Hash": "2deae000bba703f31b13eee25b167cf834d88530d65b6f99ae2894b17d775a7d"
     },
     {
       "Id": "PRP-leg-curl-Calves",
@@ -5727,7 +5727,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "98559df4a8233797dec9fbebc49a95f256442c7d2c4d87fbf183b7e7f3225c26"
+      "Hash": "6fc79dcf6feb5f7ea6b30a08943f11a3fdaba24cf95b495f3c197f100e21f9e4"
     },
     {
       "Id": "PRP-leg-curl-Hamstrings",
@@ -5750,7 +5750,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c34030590c1321f07ee010b65bfb5422ecb3e676e72b0c431a1bc956339abeff"
+      "Hash": "8c82592d6d8b8af5016806c47516ab192260975bf851a3575594ce2d6539bdbc"
     },
     {
       "Id": "PRP-leg-extension-Quadriceps",
@@ -5772,7 +5772,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b16cb353414c2666a4bca709a4098566f9a3ae87be8bc54da1e7a3cf1c2a44ad"
+      "Hash": "166b86b982a55e50394fbdb6d3d0a4ac0d59c61b235b913318f25886a389bc3f"
     },
     {
       "Id": "PRP-leg-press-Adductors",
@@ -5794,7 +5794,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4f70669706094b964941689c819aa3411929f9fa64f6d67b1c66972179af61a0"
+      "Hash": "619320ac6403c263f8d4712113dc7353f17874142f410e345ead0990271d4ea4"
     },
     {
       "Id": "PRP-leg-press-Glutes",
@@ -5816,7 +5816,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9a40ea645430e289a4af220a20e676bc3c51b4310857fad3c4d084d11d89f96b"
+      "Hash": "1ab7512b15554c23cce103940a823e32b424ef407026578c5943ad1bc28ffb1a"
     },
     {
       "Id": "PRP-leg-press-Hamstrings",
@@ -5838,7 +5838,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3a9363059391c84a5d808134bb8e3b2ffc736260cfb6e0b57fc94df2d08606bc"
+      "Hash": "fc16e17fadb1810d7f1b7a4ce553652574c0a4c5bce8011452e5453c0a1c9cd3"
     },
     {
       "Id": "PRP-leg-press-Quadriceps",
@@ -5860,7 +5860,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3f1077540844a9d2c3dce8dbac486432ad24285691f464975b159ddc812d444f"
+      "Hash": "16b876bac63a661626fefa15a600edcdd12075206ec9599f634f0417ca61124d"
     },
     {
       "Id": "PRP-leg-press-calf-raise-Calves",
@@ -5882,7 +5882,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ef4b0af6dc305be2bbeac911bf94df57014968cfbec69170ba99f9c696920bc9"
+      "Hash": "be6aa40051573ff918dff48c8a7f552c22d9280f7f0c65368750ce30503d48fe"
     },
     {
       "Id": "PRP-lying-leg-raise-Abdominals",
@@ -5905,7 +5905,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a79dbef7d516585ba8fd04a84041ea595f41cff0b3cb351ef4ea11181048cf0c"
+      "Hash": "061e661f1f91f1b72093ab6953f931f59a785b6b8c066f8e3b5818da5126bc97"
     },
     {
       "Id": "PRP-lying-leg-raise-HipFlexors",
@@ -5927,7 +5927,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4862b781b66257430aa959486a4925b6efa8eb70c03bbeea266b952d95878cff"
+      "Hash": "8b8a89c85cdf926cf827237d385a60b240c5f3be522eb2648d28ba0254692eb3"
     },
     {
       "Id": "PRP-lying-leg-raise-Obliques",
@@ -5949,7 +5949,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "503b3f533fa1ad0c8639e6cd853ceb936b3090961d47f79d1a6ed143b7c9809e"
+      "Hash": "3fbb998453454f95dff4dd6e2fcdfd9769e5c7ecdb7a9cb32375894628f39921"
     },
     {
       "Id": "PRP-machine-back-extension-ErectorSpinae",
@@ -5971,7 +5971,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "261e44cf034fca76dd79d502fb6aa759d8c1b8e43550798ecb0a8d562c9d8b1f"
+      "Hash": "b8b242fa5a6c4f3cdb84c2f3da6ddb40b2f1ddf8fde1bd6c4fc1e6d4f6c40e35"
     },
     {
       "Id": "PRP-machine-back-extension-Glutes",
@@ -5994,7 +5994,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "60220bc0358383663b94c88e298ae4afefc771be0c8a28ff2cebc1d6f54eb37c"
+      "Hash": "e21d8bf3b0215d1d40de290f20a2a37425b5870bd41e8ac40c9da136775d6965"
     },
     {
       "Id": "PRP-machine-back-extension-Hamstrings",
@@ -6017,7 +6017,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "65a502e26cda87985ed60c15508b25b9fd7fca29ec7ba977d6d1d9aeb69e669c"
+      "Hash": "0b58b5abc856459bdbcad686a724ffa3f5b90d59440ab9fe0dcb0c2c09f0aa84"
     },
     {
       "Id": "PRP-machine-bicep-curl-Biceps",
@@ -6039,7 +6039,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f11a79669cf65a9d9b1615d3d943bf79526bbcdaf9e3f3b8990df363c14df9ae"
+      "Hash": "c90e159f851824561838023954a12282379d26e9f84e9f992b100cda43c63506"
     },
     {
       "Id": "PRP-machine-calf-raise-Calves",
@@ -6061,7 +6061,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b538f9570131bad627ec0019edd48214cbfaea90625896ada48bfea37b4af83e"
+      "Hash": "f0587ab16a83a8bc692f4f45db4a0675b0ebe7aa521ad64adbb9223b4a11e1dc"
     },
     {
       "Id": "PRP-machine-chest-fly-Chest",
@@ -6083,7 +6083,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "62be7fafb03ad41f53eba1987bf84b178dae3267c71be947c3ce0cf4d6d552cd"
+      "Hash": "cf9e574fac03562d94152d081b42541d6fef74073fa7e53948d96204f661a1b5"
     },
     {
       "Id": "PRP-machine-chest-fly-Deltoids",
@@ -6105,7 +6105,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b8965c390d58b29a05a43956a2e0d6654451be0364731220e7495966f1da55c0"
+      "Hash": "129d9a950c02c884f9553a90507f9992e33b057e5fde19ce9c7cc7bd57c6df84"
     },
     {
       "Id": "PRP-machine-chest-fly-Serratus",
@@ -6127,7 +6127,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7e7cfe7987513a8867edf93c8d5e60872f3f9c6266635f0454a66717e05caa4c"
+      "Hash": "cd5952ca335b94a57fbb4936e773d64dba2699d45452496b26b2ccaffad9f736"
     },
     {
       "Id": "PRP-machine-reverse-fly-Deltoids",
@@ -6150,7 +6150,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b7c594291463c3856873603872bafd376cb4e0f11e450928bf5b8756a7910b3c"
+      "Hash": "061124cad6c82a5147ca8ce1d0b1d732b9e2f13b6286a3891f401b1a3cbafc49"
     },
     {
       "Id": "PRP-machine-reverse-fly-UpperBack",
@@ -6172,7 +6172,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a1c2e865f77379b69f2f3c5e91e951336e5785c9729b983fca342b9c99fc0d84"
+      "Hash": "4ba4b2e0cb5f008093832b77876004658657dd82798006df784c7ea957241a11"
     },
     {
       "Id": "PRP-machine-seated-crunch-Abdominals",
@@ -6194,7 +6194,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ab285d7275c925c73628de9c80e118fe2e1009bdbfeaf5b17c11b61ebde15782"
+      "Hash": "2e47f7dbfa3f260172e0b8b67ae974811b022989c6aa3e94e703342fc4e756ab"
     },
     {
       "Id": "PRP-machine-seated-crunch-Obliques",
@@ -6216,7 +6216,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7f3da95e22f96d36daf66798a15e70c761b27d3d6a05d951e4882ccec2c8b2ba"
+      "Hash": "ea0bbb28ac4e02636f890204a7d978d4f35915d9ab483900d4b8ca54c66e2f23"
     },
     {
       "Id": "PRP-machine-shoulder-press-Deltoids",
@@ -6239,7 +6239,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "33ec022bcee83ab30287ec4b17328767267fb4d8347633f9cdf24fd9ac4911d7"
+      "Hash": "e855ef52839138507a05c990b8d768858921f7fefb556bc6659ffefee212eef4"
     },
     {
       "Id": "PRP-machine-shoulder-press-Triceps",
@@ -6261,7 +6261,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "15e4401625294acca2682f67acd5b93f5157889803a4b45917fcacce5f786b21"
+      "Hash": "503b09e1bfed6b9c5076cc79ef8175dbb18c20aebab22af9d49c60540404f961"
     },
     {
       "Id": "PRP-machine-shoulder-press-UpperBack",
@@ -6283,7 +6283,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6282d42eaf5ff25214c3b5a76735ef4893d157421f3f1d776111069156374599"
+      "Hash": "a68cf57e8abade9e539d0ada5ada5acfc76810d2f4e752dc7f939c01281f46b1"
     },
     {
       "Id": "PRP-negative-pull-up-Biceps",
@@ -6306,7 +6306,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6cff5b1cc81efb15569feaf9f2d26d5bef31d0d23e2a6461f7e25a99018bc247"
+      "Hash": "d19ee241a8ea0d33f1a5bd93876b7571cce45702e66896359943e50b96d8d3ee"
     },
     {
       "Id": "PRP-negative-pull-up-Deltoids",
@@ -6329,7 +6329,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "89cf8cc5e0ff611cb8fd846f5570fa8578180d1e3567e5f51b4b30f9d3f9796b"
+      "Hash": "201b4c9d2e7ef04624c98db5e3c21582a1c2dfe329575de03275c39968849be1"
     },
     {
       "Id": "PRP-negative-pull-up-Lats",
@@ -6351,7 +6351,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "de961eec02f249e121ea20e625f3a3779705f0dcfd8dd8a60d71591c00bfb876"
+      "Hash": "539d445e9bbc978b60704c23b4055b4923c2c6ba21a21da1c9ac9fbcf9119dbc"
     },
     {
       "Id": "PRP-negative-pull-up-UpperBack",
@@ -6374,7 +6374,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "324b41c17ece9c6ba28a91cc07edc5bf94d73160c4d182f73db1193fd78b2f40"
+      "Hash": "2f5b7b77fc9001c3fe9159824bb7cb271b815cb12f64ba419929dafca0b8b90a"
     },
     {
       "Id": "PRP-nordic-hamstring-curl-Calves",
@@ -6396,7 +6396,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6e621714ac0c3423c27f6aac2e682d282c55da6a5e1dbd74751c9c6ae338f9b7"
+      "Hash": "eb4cbe1770bb162fba9595e2f18fa68ae6528a9e15bd87ccef29c7a9bb890f33"
     },
     {
       "Id": "PRP-nordic-hamstring-curl-Glutes",
@@ -6418,7 +6418,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f24ef0acc2da902854876c2c186a16e597e120b4b6043e691f6e315e98751c19"
+      "Hash": "8175a165b46ff633850c0f27d37ad33f5178f68c3ebe6abdd9a1f10903a1d94d"
     },
     {
       "Id": "PRP-nordic-hamstring-curl-Hamstrings",
@@ -6440,7 +6440,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e80abf53e19ecc8406a09eba9b96c891f199c2f763784aa9710a6c2d7277a447"
+      "Hash": "d15d1fcfa78184a576f1bf6c793c177f5eac984d97122ce7a69da14744fddd9c"
     },
     {
       "Id": "PRP-ohp-Deltoids",
@@ -6463,7 +6463,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "54eb7f28f0815415b5474be5f80c165b33c722c12a11199d2ae1f1b983940948"
+      "Hash": "83b248ed38c3058ef52895d320c8af12924147beec67eacdf2d8d8a1c6bae093"
     },
     {
       "Id": "PRP-ohp-Triceps",
@@ -6485,7 +6485,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d8d8b2ae9101eb55f3064467856691fb21128514fedee651e41a1d5393128d01"
+      "Hash": "cf032b265474fc09256f7d9aa7d612f6ee4e1812593ae33fb49951d2264448eb"
     },
     {
       "Id": "PRP-ohp-UpperBack",
@@ -6507,7 +6507,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "13f769de447fcf6c3357827665fe06c3b23696a025a7ee9333d344b56d24ead8"
+      "Hash": "e27f52f1a888f901e4669a91fdecbaf41f45050745491a3b43d36f5b744e8ae5"
     },
     {
       "Id": "PRP-one-arm-seated-cable-row-Biceps",
@@ -6529,7 +6529,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c097c87a1942c31af2c20e0ec26eb199f24c7624c99ab0f46664d587a0dd04bc"
+      "Hash": "a8c8a7ae4bd7d3bb39efb9e1f9299d324d0b1110d58f81fb995d0b5bee2eec9c"
     },
     {
       "Id": "PRP-one-arm-seated-cable-row-Deltoids",
@@ -6552,7 +6552,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "eec3cdfeb4472d2bca65f6be9345a3a0ee22366c068ec673cbaf22bbbfae9b26"
+      "Hash": "eeb1c0bf7a7c7c88b30901fb57d9ab3634acd6b87e359473506cddbc50a13d2f"
     },
     {
       "Id": "PRP-one-arm-seated-cable-row-Lats",
@@ -6574,7 +6574,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "46ac5b8e77be85d2f5771034de5284887f23ecb020f6463e313eb36928146931"
+      "Hash": "42ca1960ed3a3097d4cc578e502791e8c55b7f7a0707a5bdf31833c1f60922a0"
     },
     {
       "Id": "PRP-one-arm-seated-cable-row-UpperBack",
@@ -6596,7 +6596,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "07399d866890d6241204ca96c53ce9e5d1b2ef67fe8797bdeea8ef34270b04cb"
+      "Hash": "d93dbb022143e237c9aece46ebc26a68465004e44737b7769d9657110c2fab66"
     },
     {
       "Id": "PRP-overhead-tricep-extension-Triceps",
@@ -6618,7 +6618,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "579440fd463b72f76769033603603c2df5926ca14108615da30e5b1760ea359c"
+      "Hash": "1483285c7fb73ffc70b424b556913ca0a40bc027204923dadd160d990c6b05d6"
     },
     {
       "Id": "PRP-parallel-bar-dips-Chest",
@@ -6640,7 +6640,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6fd326e41d7c34fb98a96cec7441674c4eb5def1aac0a5a8fbbfd2506b24e89b"
+      "Hash": "90f54b923dc63f1fa843583f5125c8b55fd64b4cc27b6012d336757a003faf75"
     },
     {
       "Id": "PRP-parallel-bar-dips-Deltoids",
@@ -6663,7 +6663,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a291d6619727d8d3eca462470e6d2d0c5f1d5f6d53a28b1125447b5bfb978748"
+      "Hash": "c6b7de669c1b740e31434ef9036b38e4094ee36690096e633b593fe422d1dda8"
     },
     {
       "Id": "PRP-parallel-bar-dips-Triceps",
@@ -6685,7 +6685,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "bf6e059ea6c3003c1611e485b74643051f80fead43f3e2b2baaaf30cc2118c3a"
+      "Hash": "13a479eac4956c0cb0256f51bef1463754cb6a1812408acae92f68784313cc82"
     },
     {
       "Id": "PRP-pause-squat-Adductors",
@@ -6707,7 +6707,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "af18f62d39bbda2b8b63b49bc8b1c73ca4bd3dfe3e1bd28a559d7afaa0a045f0"
+      "Hash": "4d6e754c1767623fa809107d971bf5ff2e0b04c0b313d867d2193fe87b27c7fd"
     },
     {
       "Id": "PRP-pause-squat-ErectorSpinae",
@@ -6729,7 +6729,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9c4693fb2d576fac0bbf24bed647f702123330bc78a64ea3e0c0f0481d59fb0c"
+      "Hash": "d033fc1e3cb30ae1f52198a1d33422b7a980bffb473de50bd2770d65084e46d6"
     },
     {
       "Id": "PRP-pause-squat-Glutes",
@@ -6751,7 +6751,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3593b1f2287620f0399af3f3ef313c70ca7bb06851aedb8c9c16ac1ef7bec98a"
+      "Hash": "9f973674d0c8eadb3f2de401fda08c8fc24ede91bcd840d077f8c01fc3d2a174"
     },
     {
       "Id": "PRP-pause-squat-Hamstrings",
@@ -6773,7 +6773,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "da1a951c9adb4c2ed91c974848470edc19158ce85358503df82b8e8acff6083d"
+      "Hash": "9f6f7de4587cc450bca58191e2590cf74a7339b4506a7e3d1647e7a5e41c96d3"
     },
     {
       "Id": "PRP-pause-squat-Quadriceps",
@@ -6795,7 +6795,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ef994434490f3cfcdf373daa1ef1d5a61d6cd79b46a68bcb6b6bc4573f7f6083"
+      "Hash": "176bcfd0d4b2fd6c00e02ca9c8df70f3f1f05a0101edb7358d35fa2be1677deb"
     },
     {
       "Id": "PRP-paused-bench-press-Chest",
@@ -6817,7 +6817,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "cb29e9af6b0bf47e4251403c044ea85dc772569ee92a46bb8792b478df302c1c"
+      "Hash": "658af1d837bdcc909177afcd5004af14ae94bd1ecf04a044695619fa5574d637"
     },
     {
       "Id": "PRP-paused-bench-press-Deltoids",
@@ -6840,7 +6840,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ca61fd2e93866cfa41b4af125eb6dbbbd71996b89ad330e81071101e535ef7a0"
+      "Hash": "c46c15c2f684d8e5fc650596c71bd3c1e0616f17ea656173a5848004b134b406"
     },
     {
       "Id": "PRP-paused-bench-press-Triceps",
@@ -6862,7 +6862,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d7a1af7b748d2fd089f442740e611d97c31e9aac6a82c047edb25618bc463fef"
+      "Hash": "ff18041db6ffbc38547d74e2df293ed8c25b970e8fca7fb4ecce1cf63284f6d7"
     },
     {
       "Id": "PRP-pec-deck-Chest",
@@ -6884,7 +6884,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f1dc94900cdcee66e772e3142a99261903704f0eb325a0b602c6981a10268360"
+      "Hash": "b5a8ea7bd0d8aa3af0bdb6ccbcc1ce74bc80fcf81f1d674d0d777ec46ceaccc8"
     },
     {
       "Id": "PRP-pec-deck-Deltoids",
@@ -6906,7 +6906,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7ccc96cc0aa4891c82e20ff0e4a041efdb7ddf39f53a2cd4d5edeb31f4103e30"
+      "Hash": "91de558a5e94c1ba4b5e44fc0890715150fc6e44783b7027358a0a10b56928c3"
     },
     {
       "Id": "PRP-pec-deck-Serratus",
@@ -6928,7 +6928,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "294fc86a37edabc7bf49b209128653d12e7caa3afa31f8cba906de9746b63618"
+      "Hash": "33620714d9e3680d745386049193f1eebf6e7e48d7fda8c1e7c972d2156da801"
     },
     {
       "Id": "PRP-pendlay-row-Biceps",
@@ -6950,7 +6950,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e301cb425379640166701a55ac732cb402fd98fe17d0b4b86425e1c239cffb0c"
+      "Hash": "e2d272755207c40a04f94f0380739aa06622b13db1de72646a7ada4ef1dd5d68"
     },
     {
       "Id": "PRP-pendlay-row-Deltoids",
@@ -6970,7 +6970,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "50a85739cee177d720f5b1ff12bd238d5817906eb2a1ea361859e58dd810540d"
+      "Hash": "2cea5074283edd1e24279d22aa4faaa71813c6f7f8b611df82445fa9f1937199"
     },
     {
       "Id": "PRP-pendlay-row-ErectorSpinae",
@@ -6993,7 +6993,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "cb1a27db114c2bcb8c9229ebfc0724a8350d054fcead0793e2275f06c91de5a2"
+      "Hash": "6e3cb04eb3a480cab1c04120ce8f38b4ebcb6650d95ae9543fb7323082a3eaef"
     },
     {
       "Id": "PRP-pendlay-row-Forearms",
@@ -7015,7 +7015,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "2e63ec2b262466596df243e1bb70421e873198900688c964f00079bb38feb5fb"
+      "Hash": "d8db1952094ed91cb826cba3cc4c1abedb9c09862e793d63bb0e58f432d10ad7"
     },
     {
       "Id": "PRP-pendlay-row-Lats",
@@ -7037,7 +7037,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "657d58f3c991b9c9f456803517499a32bd338c716cd10af66d70dcb590dd531b"
+      "Hash": "8c21aa413e9d7f14df14f916df7c79ff5f0ec04d3fdffd0b43858feebbc91e64"
     },
     {
       "Id": "PRP-pendlay-row-UpperBack",
@@ -7059,7 +7059,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "11af3eb90e4db05ccb0aa2440260a233f3223537e72c5e37ef19e891cfd2cba7"
+      "Hash": "451e210d42b32bb27f19c3c646043136ecb01b99d6238da42874c117d9800502"
     },
     {
       "Id": "PRP-pike-push-up-Deltoids",
@@ -7082,7 +7082,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ea2986535e19ee4bb06ee2567cb73cb279d34332a26ae23b45719a3d598445fb"
+      "Hash": "169f3847ee155e86bc74ffa2eb0c6cd5971d93d3769d6f7d9300af089700cb8a"
     },
     {
       "Id": "PRP-pike-push-up-Triceps",
@@ -7104,7 +7104,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "90c4a7bd807dcc0c262fedeb749d33c8bd1102245e10c1f236f26ae4bcfc00d2"
+      "Hash": "d0a15944ee6925feb1e9f1727934bfa55c31b819e0fef868e50df8b624c9de49"
     },
     {
       "Id": "PRP-pike-push-up-UpperBack",
@@ -7126,7 +7126,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "14af1583156c977c320d1c9e10f792cc9f77b0fd9a8fbc0e27fc97afed26065f"
+      "Hash": "b84ee9b3f2b74d0e265452949b81c698461af1ac2dcc3ead40f059a1829317db"
     },
     {
       "Id": "PRP-pistol-squat-Abdominals",
@@ -7148,7 +7148,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6753eded7349f926084ac02f1abe37b808514b50dac65abdd757603f18aae04e"
+      "Hash": "cb51000b6be32c87d84223dfb08babfa0cef0bcae98ccd7ec6198abc4d81b09e"
     },
     {
       "Id": "PRP-pistol-squat-Glutes",
@@ -7170,7 +7170,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ee3eb82577011f403c6db5b4f217766e5740c526a4606c31df74b54aa5346877"
+      "Hash": "a8d53587ff439c70bfb15a2f262f649372496af4569779fad11b13b6da50370d"
     },
     {
       "Id": "PRP-pistol-squat-Hamstrings",
@@ -7193,7 +7193,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "bdbfeae6cc1573a78d9480dae5b9dedb31d890582c323263deb2660136ee40f5"
+      "Hash": "e53d5ba9d6e1371d130645797077f8c14cf1574807d85ae048c897cc58d45b80"
     },
     {
       "Id": "PRP-pistol-squat-Quadriceps",
@@ -7215,7 +7215,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "394622010415ae845306d821c7df9f35598c0e9e828a3493269b44f1f8a559df"
+      "Hash": "d8b3e9b5ed7565998fafa45b5bba89ad37bb824b8c89e698339970f27d58121e"
     },
     {
       "Id": "PRP-plank-Abdominals",
@@ -7238,7 +7238,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "beaeab6076e5d3a5a46e9e35ff6110258fdf8a7030f1246f7ac6d27072c1e93e"
+      "Hash": "3ef680430300162656b358395e2f1ce49f23819f573139b7432366b993268331"
     },
     {
       "Id": "PRP-plank-Deltoids",
@@ -7260,7 +7260,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "de08d001cde5442c06c30394150cf7c1939705b0618d4e8d6c2d46cb9fe8c41c"
+      "Hash": "3bd36fe3b544b6a0af1a78a03586a4b2ab1fe8d40cef5ad797b90d5623f9011f"
     },
     {
       "Id": "PRP-plank-ErectorSpinae",
@@ -7282,7 +7282,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5b69bd8bed0d27bedd4a2d1f50863edcc379c8a95a762d21fe78f57db17e76f4"
+      "Hash": "8433886b6677257f5b5a8fb0abb6a8fcbf13222ef5ebffec66aba0465c7d68a6"
     },
     {
       "Id": "PRP-plank-Glutes",
@@ -7304,7 +7304,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3854a8d6b50a483c73cd37fa914c993c3281d0b182fc3bf4e9df417c0ffb1947"
+      "Hash": "da5ec4c4ad946ed1e5d745c3e6fdcd6f02881e32dcc88656eda9dfcf631617ae"
     },
     {
       "Id": "PRP-plank-Obliques",
@@ -7326,7 +7326,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a04f73c462e7fc7ff4acf60d3edc271441ebf342da1d7534498cffdf261bb28c"
+      "Hash": "6d5a00cec49fdeb5020a9d4b69dfb759cea28784ed1f84d9290f6fd66e84dbf5"
     },
     {
       "Id": "PRP-plate-loaded-glute-drive-Glutes",
@@ -7348,7 +7348,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b041d1eb64ec0daca2bd0d33cc3707d5a3a06d2bc2c6af09267db1c0222553ba"
+      "Hash": "61e64d023a68559b1bc096f82df516072f6831f87ef18aeae34bccafd823f54b"
     },
     {
       "Id": "PRP-plate-loaded-glute-drive-Hamstrings",
@@ -7370,7 +7370,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b83d8b4050c9e4491094496c68157b6b59cb70a361de53f9aba5f6384e51fc41"
+      "Hash": "89d836004537e4561f67b1092778fda3cc430bb1d04bd2ebd4c33b75218cfe88"
     },
     {
       "Id": "PRP-plate-loaded-glute-drive-Quadriceps",
@@ -7392,7 +7392,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "562dd388fc65bb7457bf6ec415071db2f1c7b047a577cfa36855edbe65f99325"
+      "Hash": "11fb48ffe69ee425547725b2c00a103426f8517414f7c8dcd3ed4545bab2d58c"
     },
     {
       "Id": "PRP-preacher-curl-Biceps",
@@ -7414,7 +7414,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7d0398390cff2e902f38bcb3bcdd20ab9440adf7c52a86f3c64c8e38a4441b65"
+      "Hash": "03b3c6660c4bc96406e8e9ad0fba7d9bde247a78066f43d5044b317c5b7e671c"
     },
     {
       "Id": "PRP-pull-up-Biceps",
@@ -7437,7 +7437,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "735da9e7f1549ae0c6c1c019b54da56144ff74bbedbc43978e9a1fd285092daa"
+      "Hash": "4cfcb4eba5c3e3c29654b7820d032ff7e50b0d5f7d4fc7658e7e357c066d728a"
     },
     {
       "Id": "PRP-pull-up-Deltoids",
@@ -7460,7 +7460,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a469b05ea65595cff84f1a2c19feb0a8f0bc5efd104cd3c5b6687c1ae6136651"
+      "Hash": "6c9a4bafa0fc6530a92f5d1691793f0b6868730569ccf0c5f062912ef329aac0"
     },
     {
       "Id": "PRP-pull-up-Lats",
@@ -7482,7 +7482,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ea8d48b99002efed2716bc5f002dadca5de46eee439db4b45e136cf34ddb845f"
+      "Hash": "599f14a287e456d47f306c734991957032f3f93efd6a479c3a2c08d0136cdc10"
     },
     {
       "Id": "PRP-pull-up-UpperBack",
@@ -7505,7 +7505,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "67dab1d713f38e357f50509dd4d097d7a86767514736a69dc29c64f989216dd5"
+      "Hash": "1e0d1cefdc9b92ed36f3c77236056f8d8bac51fd96725f843c8fcf3867eaf078"
     },
     {
       "Id": "PRP-push-press-Deltoids",
@@ -7528,7 +7528,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "69a50b04f5bc48e9c4d7a99210d15c0e074f609dc657b7eab73ad799b6890c51"
+      "Hash": "6ca290b10ccf4f4a9083b30d3afdca9f7454b85d3768ed5fd63d1314f9d8bd24"
     },
     {
       "Id": "PRP-push-press-Quadriceps",
@@ -7550,7 +7550,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a35b66cd87756823f86a3ca037b946f24d5261a415874a3eec8edc63bb2a5ca6"
+      "Hash": "6fae017381445bd3bc4c761dfe8dd9ce4adc70e8e1c9f45c5ac5df9e53099ada"
     },
     {
       "Id": "PRP-push-press-Triceps",
@@ -7572,7 +7572,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9754265a8ddad5113995f82e95efdf768ba8119dca7b1257b444ccd8563dcfaf"
+      "Hash": "b1bc0699c88d8ba42444ad777a70c59852c04b22a25e3d257b36de634c55eed8"
     },
     {
       "Id": "PRP-push-press-UpperBack",
@@ -7594,7 +7594,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "396f173adcd07b4bfe50243b15725b2c9572de51cabdd9b8353343fbf0a9d360"
+      "Hash": "eaff02a252cd23485351ea62a345db43e4e9d179eb53c334f93afd2dab3411c5"
     },
     {
       "Id": "PRP-push-up-Chest",
@@ -7616,7 +7616,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8ec92059251501f7848a105f91c77f4ac32ab76cefe0971191fd83e6b49a3f2c"
+      "Hash": "e29c2455bd723be02a81f3ddf59687667249f96e027779ff6e1433906d6d33e4"
     },
     {
       "Id": "PRP-push-up-Deltoids",
@@ -7639,7 +7639,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0e2494ff03441cfe60f4c8c80f347bfd8bfdf4e7be451d3c663817d7033e5cba"
+      "Hash": "0607b1cc6592eeef97c2a592039f7c9fe16499ba0843988c15e88b3163ec9cf7"
     },
     {
       "Id": "PRP-push-up-Triceps",
@@ -7661,7 +7661,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c6f26b6a8f7b7548d8635653a5a0b6492c8272c75d25fc6a8c0c19ff562eb138"
+      "Hash": "0904414774bf8bd9bd15087f2582c0cd04cc9eb4d5b4ccac884d769c4188c8d8"
     },
     {
       "Id": "PRP-rack-pull-ErectorSpinae",
@@ -7683,7 +7683,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7167857f935bbc66db8c5adc7bdf66b55eb013f2e9e44e9b413e46b9ab471cb9"
+      "Hash": "65177a2d0e7f3710ecf27c2d197adf8087353041913ba34a210463e8c33f43fc"
     },
     {
       "Id": "PRP-rack-pull-Forearms",
@@ -7705,7 +7705,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4d29a0621501fd945c18cf1a32f8421fdfe5b04c18db6869d3980333884ee550"
+      "Hash": "39dd72f9c370046b48ba4316dd8d41190b325c6c97ce96b2ceb5039b46a7df52"
     },
     {
       "Id": "PRP-rack-pull-Glutes",
@@ -7727,7 +7727,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "22efbe5ccf544584c38c162acd156dfbb3af0484db7b3a2edee7cd80ebad4a46"
+      "Hash": "859d6b0788cfb563cbcefe7783ea2fd5131e458a8b586adae10c048a400c3da1"
     },
     {
       "Id": "PRP-rack-pull-Hamstrings",
@@ -7750,7 +7750,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d0106090093edb1d3e9b1175e5adbefa2e92a5a70385d31b0e25cd77d56b46ff"
+      "Hash": "aed70a4e13b8fc61bb47d0ea623eaaf68c198b6521f4f9e28210fdf098b06127"
     },
     {
       "Id": "PRP-rack-pull-Lats",
@@ -7772,7 +7772,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "cf9f9f838a6fe19e749aa12e22581a90e1d6851a351a05093a8d3fb0571d233f"
+      "Hash": "265434d96b3bd3569f437ca9c0db209c564f8066cbcaa1166e973ffa4eedf785"
     },
     {
       "Id": "PRP-rack-pull-UpperBack",
@@ -7794,7 +7794,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5a5a860217affef22c18b98d7574ace2666ec5304abce140e56adbf98a341077"
+      "Hash": "911de110d766aef2be26bddb7932d2a57b536e5b7a4d6d1c84428c28fefb34f9"
     },
     {
       "Id": "PRP-reverse-lunge-Glutes",
@@ -7816,7 +7816,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "aa8a69fe6fcad9edfcfb2d29cf464beadf21762dc8571a627c5e06e25f5f90a8"
+      "Hash": "4ebeac32bb392a0b03fc5a9189eadb9d7212542802850c1e95b94cbc95edc336"
     },
     {
       "Id": "PRP-reverse-lunge-Hamstrings",
@@ -7839,7 +7839,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e0d10a4199f7f55a8e685018d4bb41f39cfd4ffc4973bc179ef019d294abee84"
+      "Hash": "99c71a6149f251bc1e69d32da77659c6dae8d0aca42df30c2e875cb557e0569a"
     },
     {
       "Id": "PRP-reverse-lunge-Quadriceps",
@@ -7861,7 +7861,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7455b348ac3977657ec5b53bdc7e3249e536b4a289c293cd60bf05c29e4c8b02"
+      "Hash": "3c8d3b2e36a7296089159a68c097671bab23961c8939f93b2f7968399c201754"
     },
     {
       "Id": "PRP-reverse-nordic-curl-Abdominals",
@@ -7883,7 +7883,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "050864f10d8e4b7fa113fa3604d8fe675b3d1867ba78f482c7759a9a3be8b5b4"
+      "Hash": "a197154cf7af020623dc167a787522e047d8b105bcdf057c6fc60a8a64da74fc"
     },
     {
       "Id": "PRP-reverse-nordic-curl-HipFlexors",
@@ -7905,7 +7905,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "26c6b78c1fde920eeafb306b953e2645dd64ec0832000e8183ecca545268a7d9"
+      "Hash": "9f4b66557469f57bdfed0ae5f9e825c1ee5b9950f76c22b623460d5ec12b9339"
     },
     {
       "Id": "PRP-reverse-nordic-curl-Quadriceps",
@@ -7927,7 +7927,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f3fb415793147b580b1ef641b1638b44504143d2225cd41c36f751f9cfba6e0d"
+      "Hash": "16bb3d69976d5266451525467ae7e47fe37cea725f4475096b67d7364265540c"
     },
     {
       "Id": "PRP-romanian-deadlift-ErectorSpinae",
@@ -7950,7 +7950,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4170c1b87dd77f466ecf34ad01c196faa2f3dd6dd8fc71337353e8c075391314"
+      "Hash": "6049fe14bb3d32168c57d77dc060ba43955af97eb357cfcdb168563a41904048"
     },
     {
       "Id": "PRP-romanian-deadlift-Glutes",
@@ -7972,7 +7972,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3690e1849ba8ddb3d543e75765ea636cc6b400311dc55974038be658569dd0bb"
+      "Hash": "7639667dd96fab40e8953fd529c86d74e2cce7ee98c473204512e60b75985c45"
     },
     {
       "Id": "PRP-romanian-deadlift-Hamstrings",
@@ -7994,7 +7994,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d9dceced4a17716f5af9e2eab83039c1fa02b6f25bb09983c21fe21be928bca2"
+      "Hash": "81048325c9f97e6d864084e7fc8e95f315a08ed7ee4b30f78829808a667d2f02"
     },
     {
       "Id": "PRP-rowing-machine-Biceps",
@@ -8016,7 +8016,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0dcc2cc100be298d810d5a5654006435df3273ddc108f5d418f588f7426901c9"
+      "Hash": "9bdc67f3174e23d2a76cd7ade7428f81665a0358d7341814a23ed1573e8e9b07"
     },
     {
       "Id": "PRP-rowing-machine-ErectorSpinae",
@@ -8038,7 +8038,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "77abe82d8b63f871859f418e3b09b11af7688f21153df2688c5d6f200bada8b9"
+      "Hash": "5f66e36c81d4732cc9ec5161ce4ee290b282abec329846920d0581263ac4a970"
     },
     {
       "Id": "PRP-rowing-machine-Glutes",
@@ -8060,7 +8060,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f263ee9f29016ac66939f740959eb91aa1bf4d9911bb2ec51c29fa958076aae7"
+      "Hash": "7bbe0bfb13bfa160af25591f26895b597369b953968185285aceda1589b1bd8e"
     },
     {
       "Id": "PRP-rowing-machine-Hamstrings",
@@ -8082,7 +8082,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "aa6c99f4317c21abdda7fa37aa0f0100a1b0f4b23ac8515f17c3635d4c085de2"
+      "Hash": "1b030b56cce89292feddb221e5dd19fafdc6d2896887105f5a31e662d9af718a"
     },
     {
       "Id": "PRP-rowing-machine-Lats",
@@ -8104,7 +8104,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6327b15aaf6811e8e62e0be1eb639318b09303e1db7732e72e0a33789371828c"
+      "Hash": "4c1d45f017a2ac929d2af6a1b947d0a35b4e2d66f0f1dad3f9d5782e1157fc5f"
     },
     {
       "Id": "PRP-rowing-machine-Quadriceps",
@@ -8126,7 +8126,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f4d2448d8244a07d5622f63e9525196acb1905a017db69eab9de0f7687774e9d"
+      "Hash": "d37cfa1e05726cc322d925ee1a5ceb825e8a8940460828c98c8fe6af1bec7a41"
     },
     {
       "Id": "PRP-rowing-machine-UpperBack",
@@ -8148,7 +8148,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "73d7b26372093b6d4c728c741230911f84cebe211e5f26ea1209df62902b7c04"
+      "Hash": "d750f8388c79d0e22f6c8ff67c35e2fcd8ae3935f671387c9af14150cbc62fcd"
     },
     {
       "Id": "PRP-seated-barbell-overhead-press-Deltoids",
@@ -8171,7 +8171,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "de193163f451f0aa52a924512689ec2dc8657cb7f2278d3b0434ce828e240b3f"
+      "Hash": "39be0221fad6062d45bb1db3804312d683498c9b741444c4004d4ae5f4573369"
     },
     {
       "Id": "PRP-seated-barbell-overhead-press-Triceps",
@@ -8193,7 +8193,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "dcd668b6a2e740d017e2f51a94ba23a9e39603c1ef3273c8f5466baf2e0402fd"
+      "Hash": "fd31320f31a25bacfc24e03a5fe418a9fad2490348b7e1a6b4fbea2fa54e343e"
     },
     {
       "Id": "PRP-seated-barbell-overhead-press-UpperBack",
@@ -8215,7 +8215,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ce015b04fd4db550db854b4a42bc82b245cf7deee7d22981aefd3c89c2a207e2"
+      "Hash": "6559e2ab89c2222b840fcee70129bcc01a9925f35d6023d5dd9c7f6ff9be3faa"
     },
     {
       "Id": "PRP-seated-cable-row-Biceps",
@@ -8237,7 +8237,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4ed8b36ec7a700b83f8e571ef4ac666b615d713b6aca9af2bb531f58cc3a6a5e"
+      "Hash": "b1b4296c1944e7a56000f9d387e75ada07edd56a7e53fba59f43a8dd01442999"
     },
     {
       "Id": "PRP-seated-cable-row-Deltoids",
@@ -8260,7 +8260,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a06fadd2aedf720cb1ae0bafc2c086f4b09d70b60ebe0ff939f1a9885fcd1b4f"
+      "Hash": "5a6ba18fc14d42d93bb0b832d39c014abd4e1d0072285f69257bb2414db3de38"
     },
     {
       "Id": "PRP-seated-cable-row-ErectorSpinae",
@@ -8282,7 +8282,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9dbfdf6ac39c33388c8046239c14b2bbd111c8f8fbc8c89dbea8eb86d9f49122"
+      "Hash": "3bfd8b07c2c7de1cc4a08b9f56f67c17d0408f96651ca54404be8f7da351df34"
     },
     {
       "Id": "PRP-seated-cable-row-Lats",
@@ -8304,7 +8304,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "039510457cf4128f6270a498205e7a0e7945c5f68e93fa92d70a1316534e7997"
+      "Hash": "8bc87fe8ac7457e1b46a08ee0bc823d3221765152b6376fe4de70bd54c7fbd9d"
     },
     {
       "Id": "PRP-seated-cable-row-UpperBack",
@@ -8326,7 +8326,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "37a12c2f8494d15a17c95aebfff8f2a95fa80dae0a4f1916101abe63d8323843"
+      "Hash": "6bc87d29369fa5c6e085726edbb20b1b34e797313692a5a1091f7192c150c3b2"
     },
     {
       "Id": "PRP-seated-calf-raise-Calves",
@@ -8349,7 +8349,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "78a33b2a2c25f8e683a3f03a1a1b4bbab25cec7029ab14ff6cf55d55193b7f6a"
+      "Hash": "8850f73fa48b85a4fc084b74df74470f308c396af1504cee4cb6ff5e68487205"
     },
     {
       "Id": "PRP-seated-dumbbell-calf-raise-Calves",
@@ -8372,7 +8372,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c43c96855a1ee6b7a6ee1fce43e86d0ebbf660d4f129d30b3538acde4f085b21"
+      "Hash": "59189b18e85c12a49671ecf0c3b08512470d569e85ec18108e9bf56e092fe0df"
     },
     {
       "Id": "PRP-seated-dumbbell-lateral-raise-Deltoids",
@@ -8394,7 +8394,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "cc00f6b252090f7734d3b22fbd80316101cfd4c10e89b8c7a523e7ad56bcefb7"
+      "Hash": "008453bdf7ff0b36c681f0e6b15a60a0bb99025e609c5a5456c44008e1737589"
     },
     {
       "Id": "PRP-seated-dumbbell-lateral-raise-UpperBack",
@@ -8416,7 +8416,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "54be82cc8ba62a49b6621f34108542c7ebcaa1470025b3d94c7297bab368df70"
+      "Hash": "a9bf5650f05247e32165e17f0ce8d6f019a71526a77ac425427a926a3e43e6d2"
     },
     {
       "Id": "PRP-seated-leg-curl-Calves",
@@ -8438,7 +8438,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d75c92beac480b0255ae47f48e8a1d2846aba4e938c819899f4503e6beab4368"
+      "Hash": "a44f36d5c9bbbe6ad70380435fba36e70e9e2374efab9254f9c7e67e6aa976be"
     },
     {
       "Id": "PRP-seated-leg-curl-Hamstrings",
@@ -8460,7 +8460,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c7e03eab00a7ac2c46d1f20f7f08ba269e9e1d466e018259ef3ef94d90bf00af"
+      "Hash": "f4301fe9157f3fe77cfbad55802102b04f61d5174bfb31ced5eeee5c9d8340d2"
     },
     {
       "Id": "PRP-shrug-Forearms",
@@ -8480,7 +8480,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "bab2d38eea80d610493210c761be5a81194aaaa50ac961a2973bc8c487a92f6b"
+      "Hash": "9178c0cbc630d07ac0495ba99f8489444b7ba3ecf86e6605c29d5d83fb7a7592"
     },
     {
       "Id": "PRP-shrug-UpperBack",
@@ -8502,7 +8502,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1eb5dead34e5858cb5244c11da957c372a4d1d4cc24eb34de7804507e427061c"
+      "Hash": "3b41b9703f39db5259cea5cfeb65ad54d96ba65be06a327298ff0a7c5e626707"
     },
     {
       "Id": "PRP-side-lying-hip-abduction-Abductors",
@@ -8524,7 +8524,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "40c46d0f118ee7335a8ee97ba04a0b19940fdc622b771075541e8158086dca48"
+      "Hash": "792a3112449a182f1d5eb1fb2ecf7f3ad484c3951272a72344f123921aab97b7"
     },
     {
       "Id": "PRP-side-lying-hip-abduction-Glutes",
@@ -8547,7 +8547,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a09e861282032eecc4c97ebc14c1a02b92228958fc1672473a26b86f33dd259d"
+      "Hash": "dc9ee25542454bb342acdf9af49992af8bbd5a264c0b6f904be44ec60c5cdb50"
     },
     {
       "Id": "PRP-side-lying-hip-adduction-Adductors",
@@ -8569,7 +8569,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "376092373cb31a268312293bdf9f5f11df193c12fa24852b882c39781fde6b7d"
+      "Hash": "23a73c2cd32d4f8efbdac00fd5bda2b49a9a46ea2d0930b753e25334036d6de9"
     },
     {
       "Id": "PRP-side-plank-Abdominals",
@@ -8592,7 +8592,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "386feb7b165fc2292714699eed0ec75fd87b6706eafeded260db7f4723f5107c"
+      "Hash": "d10e9445d3fa79069ea1702ad94c954079f66e9d0855b8635bd451201ed4b99b"
     },
     {
       "Id": "PRP-side-plank-Glutes",
@@ -8615,7 +8615,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7f3389ea1e44ad3e78714e21e02c20062413c0626091020d78ef5632b66c43ae"
+      "Hash": "2c0c1ebb799d986302618bbf9a3a6b884e1b83c020d50a85ed3fa17f861bd8fa"
     },
     {
       "Id": "PRP-side-plank-Obliques",
@@ -8638,7 +8638,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fa990a0286427529072f24078331d7e3e7405938b70d83c43ffdbf2285a85a1f"
+      "Hash": "f429874f604058593069f18db39b582eddc5d458f3516cbef0dcbc4b6e66daaa"
     },
     {
       "Id": "PRP-single-arm-db-row-Biceps",
@@ -8660,7 +8660,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "718b5481fb65118239705e681723a914c134698b4405681d4ff5a309ab38008f"
+      "Hash": "3364934e9ec0811fb2014f160dbaf41511dff44e8c62b85f0818598c320540e4"
     },
     {
       "Id": "PRP-single-arm-db-row-Deltoids",
@@ -8683,7 +8683,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "99113f39cc31eeb8fe2c7c451db3886fed4f8314bca01e921005946f98b71ee4"
+      "Hash": "e33ca088a6683b402a54f1d8d3dc47b1c5205a2a0f41d202ce739797583bd8b0"
     },
     {
       "Id": "PRP-single-arm-db-row-Lats",
@@ -8705,7 +8705,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6ec0b689892fef01648b2e8d483ff0555946687d3c301874fbfceaa58e30846d"
+      "Hash": "e4a683b2a1412d3751bc5c7503a839f73165f76b87e59dd7207574e0756b5f58"
     },
     {
       "Id": "PRP-single-arm-db-row-UpperBack",
@@ -8727,7 +8727,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1f4bc435d9d3c8c68a2beca0ea8dd3d3f093c301297fdc3ec0051b57f3584cb9"
+      "Hash": "85d7a88b3ba9d8456a4b9161c1a0f685755a9f1d8b72b382cc915e67de903861"
     },
     {
       "Id": "PRP-single-arm-plate-loaded-lateral-raise-Deltoids",
@@ -8749,7 +8749,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9d9ac03f9eecc3464befb1e2a1914c04cc45bf60ab79d6b0d10330be9eec2d04"
+      "Hash": "9bcd6f053031f0cf6370b1b134d7562726b8cf3f996bc000ca8bad1a07564c4d"
     },
     {
       "Id": "PRP-single-arm-plate-loaded-lateral-raise-UpperBack",
@@ -8771,7 +8771,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "725e9210ec02ce563828f7e86904cb26298db75e5b96e96785330759ee012233"
+      "Hash": "1a6b0268abaf075dc9bd7600c0671e881feb2817b39acf18811d73f683f79558"
     },
     {
       "Id": "PRP-single-leg-glute-bridge-Glutes",
@@ -8793,7 +8793,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "4eb3a25d9d956b906679d842837994e45457970e93380c1e59f6a4e0a29e415f"
+      "Hash": "ec71ba74ab08c06e085df1efbe227eaf67402afea50ad92dcbe3883f75cfb03f"
     },
     {
       "Id": "PRP-single-leg-glute-bridge-Hamstrings",
@@ -8815,7 +8815,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5d6f4f83541530b403b54a07c1a5977b827c7d52a182a863edbefd0e8ced49bf"
+      "Hash": "fc136c67180811cb72120877ab1d0dad04904c29ccb466e5f1b5e0cbeeda6bbe"
     },
     {
       "Id": "PRP-skull-crusher-Triceps",
@@ -8838,7 +8838,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c0b5ae2343c436faaa8afc63f277413ed0593b76eb5a7c1464109a0cb5ce7187"
+      "Hash": "97c461ece9a54e179055c92b6d462d6ce7f0c16fd7da6d55e5da7dc4a12ec1ce"
     },
     {
       "Id": "PRP-sliding-leg-curl-Calves",
@@ -8860,7 +8860,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "70f3e7dca963aa86f8842b9713443c6273ca1bc08bcaf6ac83ebfe3826452f59"
+      "Hash": "e33fbd43fb1f0c281de54ab73dbb194bb3a8374ee70616cb09060f39b3cc5e36"
     },
     {
       "Id": "PRP-sliding-leg-curl-Glutes",
@@ -8882,7 +8882,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c74871ed204a2ccd5434a4969f18422aec1eabd165f1fbf860875dfe16adef72"
+      "Hash": "407d54ac60f8a12c6b4f7ae762e3cb9b875d5ff5d9501913f37ba2098c0dcaa3"
     },
     {
       "Id": "PRP-sliding-leg-curl-Hamstrings",
@@ -8905,7 +8905,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "21018eb6e40c04370310ec41bc3f63f718f90bcf84383773e168e2ede2f5fa99"
+      "Hash": "9bf0bc5113335c0f70d5c2dee11117fd4b8af9297a9c082da2c02baf6d2175a6"
     },
     {
       "Id": "PRP-smith-machine-bench-press-Chest",
@@ -8927,7 +8927,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "21a28288ae6acc5f885235587af18d2c7582fdf56a371f82e7a8ed62567be2cb"
+      "Hash": "7aa2adde3a3ae6bea450d3628d6042e02cbaad6c820d04c245f09750ee9db581"
     },
     {
       "Id": "PRP-smith-machine-bench-press-Deltoids",
@@ -8950,7 +8950,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c971abc1018d4845d801de822ab2ccc85e89fe06e4ccff7bbf3a5048a0ea438d"
+      "Hash": "85f627be5ec580df69ef2101a43048b58402313f7967846d77f2eec36cb7e02f"
     },
     {
       "Id": "PRP-smith-machine-bench-press-Triceps",
@@ -8972,7 +8972,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "760e418ec435a86fce1ae1b142cbf348a9c19b5bc1eeffe230f1ea10da35c499"
+      "Hash": "2affa9fb7067346abbf759c308413611ee2dd184067a47691c12b097f7b0e172"
     },
     {
       "Id": "PRP-smith-machine-calf-raise-Calves",
@@ -8994,7 +8994,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d55414b80686258dfbc97445aa1fd2633c94ed0a444ea0d73f6aea3b1756c23b"
+      "Hash": "1e27de785c5db0954ff17c24d78462d4e42e284c3423c36fc95e449ae3f25ee3"
     },
     {
       "Id": "PRP-smith-machine-incline-bench-press-Chest",
@@ -9016,7 +9016,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "57bbcebe2e128bb1ee8db93fc07d8ec8b6341b4b9a95b956e4625022ac1c0d2f"
+      "Hash": "12579927e94387ba1d0f97a239366855a3b270da044961b62684ec70b5e82ca6"
     },
     {
       "Id": "PRP-smith-machine-incline-bench-press-Deltoids",
@@ -9039,7 +9039,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "aecbecfab409c33a92df5739e260ea8fd4c666c7cd4ef011e3d57266d66afaef"
+      "Hash": "f7c193820da8292cea8ee7143a8af4fc4d1afd3a95825afc146be559baaca397"
     },
     {
       "Id": "PRP-smith-machine-incline-bench-press-Triceps",
@@ -9061,7 +9061,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6e2c83d5f7e51db2ad0ce10cb944671b1912adafc17e3a512cd7dec7046d7c88"
+      "Hash": "a2fad15f404eb141eaf6a8dc4fe7c0b102af7c099b6497917c00948d1eddee2f"
     },
     {
       "Id": "PRP-smith-machine-squat-Adductors",
@@ -9083,7 +9083,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "850e464935a163893d098a06f3ce60d9cc361429383e8917d513eccfacd02b29"
+      "Hash": "14c9c396747986e427fc0e10d0a8f036805c68a43f7de17310f49c42b2b86735"
     },
     {
       "Id": "PRP-smith-machine-squat-ErectorSpinae",
@@ -9103,7 +9103,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "550cfde12ce72ddc2ee91c06455b9d5842779ba8924778536bd9c2989e6cab62"
+      "Hash": "d4bca2272129c5b1bf356cd941da7638628496a704609d6aed9d537079c768a2"
     },
     {
       "Id": "PRP-smith-machine-squat-Glutes",
@@ -9125,7 +9125,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "bc66ec2ecbbadf019577c0981ced6bf54d9adb02647895cf9ed8c347118a8cc4"
+      "Hash": "8e8343fbb06aaa3eb53f05fdec5a26d158ddd51215ed3177f8c4912a06bf53f9"
     },
     {
       "Id": "PRP-smith-machine-squat-Hamstrings",
@@ -9147,7 +9147,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9d309b294b5bc05ed9405b5b91c16d660eb5ce9bc0574692fa6aaf641dd34e0b"
+      "Hash": "e805e4ddd4b9a809cc1820f31874083cdcb1ad19a7b9c11e42b4e709c77b0650"
     },
     {
       "Id": "PRP-smith-machine-squat-Quadriceps",
@@ -9169,7 +9169,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f59f3a2a1d127c8fe78c4ed13774db8501220c18ec6da784d836171166857e2f"
+      "Hash": "21f1531e54e02f49c818682200274de79094c9f6cdfdb5f88ae8887614633a47"
     },
     {
       "Id": "PRP-squat-Adductors",
@@ -9191,7 +9191,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d9583dc90ebdc1596492794ae5d59b3eb488c747c3fe1d235c59d8380aa49e86"
+      "Hash": "e50c3e742b5c612b25fca0ec8c666db7d1ab8d752e4eab23a8c29eff005744e1"
     },
     {
       "Id": "PRP-squat-ErectorSpinae",
@@ -9213,7 +9213,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "97f343e2c7b0984791cd33842eadddeaf4989f7409ac40cac8c45da152d25879"
+      "Hash": "8288d91715fc431308493e00fab20b7b8804bbaaa90b63ff762d3ac3c4992004"
     },
     {
       "Id": "PRP-squat-Glutes",
@@ -9235,7 +9235,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7ac3c6d3d155c25baa88097eb42337ae80cae86daac469b54e4be0359770f9c6"
+      "Hash": "57d2952821ccf6297136fda16d6ebbc171871de65dcc4e7bb6037d326df84a96"
     },
     {
       "Id": "PRP-squat-Hamstrings",
@@ -9257,7 +9257,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "75c9c99d5ffd1304ebb0efd30279effd98958018e8b213576667cb47a2063330"
+      "Hash": "003a31792b78532e2b21b87bfade22689a8c4d7517bea3e142caeb52d89b6ff6"
     },
     {
       "Id": "PRP-squat-Quadriceps",
@@ -9279,7 +9279,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "54dea0938e32d169ad00daa8a54d2458ecb7292ffead8f7790735790d39efa5c"
+      "Hash": "d0a5dacd61682b5c3bcea93cf274e032340e01a425401c9abf9fc3981b4366e5"
     },
     {
       "Id": "PRP-standing-ab-wheel-rollout-Abdominals",
@@ -9301,7 +9301,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "845461d29a5c9185396b9c0cb7d395cf4c3143fff7a89501da2e873048180ec6"
+      "Hash": "93bc9c48b7bfa8f135fc70610ab973f8bae72353754d6a72e58074e58298f728"
     },
     {
       "Id": "PRP-standing-ab-wheel-rollout-Deltoids",
@@ -9323,7 +9323,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9c1339b4fa57eea4efd60cf2fe2145ad499c79fb64d881c4672d5ff97c752045"
+      "Hash": "cb2b310a972689fd1e4a5f4b6e38720b5122bb2a20b411afa026c8381c0b0ae9"
     },
     {
       "Id": "PRP-standing-ab-wheel-rollout-Lats",
@@ -9345,7 +9345,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "37c80b5eb2b13fd31de1e24aafab8656e78de9944a24da0d968cdcdf5f9595cd"
+      "Hash": "5fd9493a9cb1f9a408fd597436fb30fdd14a13a77f0d4bff3c59b9be504b058e"
     },
     {
       "Id": "PRP-standing-ab-wheel-rollout-Obliques",
@@ -9367,7 +9367,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "2cea88888b5829643c603352cb58f7a85e2c782e1a100aee1c2abef6dc3b4d4f"
+      "Hash": "5569570e9f5a9243cd8854f45bf51ac3af5e5ab7c0df3ccc20788f0c93865d62"
     },
     {
       "Id": "PRP-standing-ab-wheel-rollout-Serratus",
@@ -9389,7 +9389,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "efd15b5cbb684097c0281c92677c011efa7e861408bfc24a12c87425ecae48c6"
+      "Hash": "27e8d29807ee0271052c4962b4764eb9f9338389a7ad41d3b80b97e35e46ea41"
     },
     {
       "Id": "PRP-standing-calf-raise-Calves",
@@ -9411,7 +9411,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "36b253a229b8934fe63cf6b3186dfd1f8399d2b6981a157e62b28399903ffa99"
+      "Hash": "5406ebc1789e8c32c21578534208d583787f40d5259abee1bf7b052528923696"
     },
     {
       "Id": "PRP-standing-hip-abduction-Abductors",
@@ -9433,7 +9433,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f45b1583a0d3ad154345aae81b940e8a0728ea4ff569c2a58b97bba38200bf00"
+      "Hash": "8961e7d6cb64661295cb63e9830c82252348f29d5fa40fdeae13ac0387b5e1b6"
     },
     {
       "Id": "PRP-standing-hip-abduction-ErectorSpinae",
@@ -9455,7 +9455,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "6a6d1257f3a872b51cf34050d16eac11cc015576b8fab74012d1b0e206252a5d"
+      "Hash": "a31633a2f211de42a8d5fa0b0a992b3d5f52b1043eef825426952d240a02f3eb"
     },
     {
       "Id": "PRP-standing-hip-abduction-Glutes",
@@ -9478,7 +9478,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "9a44489e6b0ef7fae6da4fe04e7fcb822bec03a40fc117b92f2b7e27b33425f1"
+      "Hash": "7fa20b8690e1d95e2058993147277bcdb7bef63458f810d5e61f17e290c56d5d"
     },
     {
       "Id": "PRP-step-ups-Calves",
@@ -9500,7 +9500,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "2b832daca8ab9561f2bbe2e2e1f0996d803a6f94e9298aaa988b3fdebae9a616"
+      "Hash": "4e02e984b2f8db0bf529239efc438e3357b540f033fcff0686487fd7c1951938"
     },
     {
       "Id": "PRP-step-ups-Glutes",
@@ -9522,7 +9522,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0a066acb17fa28105aef11ff1102d9419759da14ac96687a7da35628e749d251"
+      "Hash": "e3df1bdcd44e153a3af445d1bfaeece6cfae7a15a53748023d53bb1a46300913"
     },
     {
       "Id": "PRP-step-ups-Hamstrings",
@@ -9545,7 +9545,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "42d43b9912ce8bb81609205ceb0c1d968274d4ae4d3553a9d33fb9ccf825abf8"
+      "Hash": "a18207cf06258dc56a5bb0c8103df6b76b38b1d80c0170d5a265afc3823b3ec2"
     },
     {
       "Id": "PRP-step-ups-Quadriceps",
@@ -9567,7 +9567,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ca1c1e4f11d0fada5acbce6ccc4c0d66b994c729a9ade9ad6b35675455a78d26"
+      "Hash": "c20b409b220dceedfb3a3e876ec9af8d44e9645de96606c6791df325cedba4cc"
     },
     {
       "Id": "PRP-straight-arm-pulldown-Deltoids",
@@ -9589,7 +9589,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5935af8083dc41142cb3d289305b33818ac4fd8c7f00b19f1c6f15bd4f172e6e"
+      "Hash": "b19577a017ab697d83e86539cd6bd7a708a7a7680829f8661e8a5b9e51197b8f"
     },
     {
       "Id": "PRP-straight-arm-pulldown-Lats",
@@ -9611,7 +9611,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7e053e42fea52c140a9ccdc5df9724c91bcd637339de41f09b7bfa76f97c615d"
+      "Hash": "da5429c48f804168c3382a5a50ac7e9eeee4ed91fa45bee222db2a7158429952"
     },
     {
       "Id": "PRP-straight-arm-pulldown-Triceps",
@@ -9633,7 +9633,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "d4f3224ca90a8b14656344cc31482c8513f081833442e89d058eb47c1301a432"
+      "Hash": "ad3ca3819f36be6c49cd0f79463ac0dc309b7a0a9f7a846c752ee0f7f7c9236a"
     },
     {
       "Id": "PRP-sumo-deadlift-Adductors",
@@ -9656,7 +9656,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0b6b69730661a0aad98b6c16f6809b89af3aaa1b9434ac0e6b941b9f01d15c2d"
+      "Hash": "1a2a42943fd5963cbe05e718240e922a094641e8cd3fbfe1c48108e320b5e07c"
     },
     {
       "Id": "PRP-sumo-deadlift-ErectorSpinae",
@@ -9679,7 +9679,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e1863fd2e3d20970938ab755e7d2e24b01cf52c66b2f11af0dc8d4d92051172e"
+      "Hash": "c4f2990bdc8629fa9f237990bc4fe695c064ab95959c175ec696d21feedb18bc"
     },
     {
       "Id": "PRP-sumo-deadlift-Forearms",
@@ -9701,7 +9701,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "bdd390b6282ddd70b393a3745fe5b59b80395f55c3a1e83b2b7a06756d7d6379"
+      "Hash": "80947bef94d0ed71e776108307c7f05a30c55dad778d682be7d2796a50c35f54"
     },
     {
       "Id": "PRP-sumo-deadlift-Glutes",
@@ -9723,7 +9723,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a37556261d1efd54094fa323e24bb904a1ed63d64788f70236876228b47e547e"
+      "Hash": "cd38eb6ec69b72287078e5984b678f2680253e008a3b1ace6b805c1357778812"
     },
     {
       "Id": "PRP-sumo-deadlift-Hamstrings",
@@ -9746,7 +9746,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c08ec9ff84adc9ca6a37e460815968de743c15a8604f213e9d7cc632b8586380"
+      "Hash": "4a319ec13af9e89eeed4e467d7f2ace118f446f3c800e2e29f7985e45ba6b30b"
     },
     {
       "Id": "PRP-sumo-deadlift-Quadriceps",
@@ -9769,7 +9769,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "80b89c1a10c53c4f257ee228fa1a36139536f3a3ae4533d051acf9f27f745ceb"
+      "Hash": "024c0ed611a30a19c0de535038bd473f0024f16e485fed0e5876a99a6c6c2463"
     },
     {
       "Id": "PRP-sumo-deadlift-UpperBack",
@@ -9791,7 +9791,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "8d3d5e5e228f5d1439ada90a98582c3f93fb8668142319532f3a6d3c6a5037a4"
+      "Hash": "7af0957b00db5bb909503c0a0b2d5eb5fa4ecff86f84975977ce9ce4fc791590"
     },
     {
       "Id": "PRP-t-bar-row-Biceps",
@@ -9813,7 +9813,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c90c925ec65670241bc9c4b69b3b03bf6fe5598e6fd5bddd26109f36abfdfe9b"
+      "Hash": "cdfb0d04df3db4f61f02e33c8979997b552e3ede675c2e3b4fdb648866af1912"
     },
     {
       "Id": "PRP-t-bar-row-Deltoids",
@@ -9833,7 +9833,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ae798d7343c9138cb67c1271e2da28f355af73ecb554cbc4d6762a72d846d2ba"
+      "Hash": "9eb207e81e1aed78f104bef5fd81a63452bbdf59869d78356d7c866b8fdffa6c"
     },
     {
       "Id": "PRP-t-bar-row-ErectorSpinae",
@@ -9856,7 +9856,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a10988f35c4a1497de5884aeec994b3407257e203dbd2a9e915ab242b09d4199"
+      "Hash": "afbb5e6c08e02b3f5232cb8d23fbd1ec3e08e16c19551852d9107ced42cea708"
     },
     {
       "Id": "PRP-t-bar-row-Lats",
@@ -9878,7 +9878,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "c12ba258bf494e74621e5da1fb59b3216b9fe35e06025314f0a8d139bfc085c3"
+      "Hash": "46f24b6a7375182ca61221f03259f008ed31f4d73377539ede34c24732d8f9fc"
     },
     {
       "Id": "PRP-t-bar-row-UpperBack",
@@ -9900,7 +9900,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "5db75c8a7eeb4bf64abb44794a5b195171477e14c14447b0e20d59569e42fb2d"
+      "Hash": "286de68b2d37883ee66d544fa7097c0127a9eba36597a728b3a6fe695e8d4da1"
     },
     {
       "Id": "PRP-tricep-pushdown-Triceps",
@@ -9923,7 +9923,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "966c5c31fb3b5a9718773768d6d8cf2344743b80738cfc2f89b7e3f0a4bb81c4"
+      "Hash": "642dcbf38f6a5a2a7becb28623a4a7dd347284308ec1ccf2aab507490074e858"
     },
     {
       "Id": "PRP-trx-hamstring-curl-Calves",
@@ -9945,7 +9945,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "2d7cb8894c4048ed9c3f46e84560d34eb57a33a0989fac495de61bb44ceab0fc"
+      "Hash": "4600416b8e10a29fd8444ce6a37245ae19715d33f7fabffda50a9798822a6ae1"
     },
     {
       "Id": "PRP-trx-hamstring-curl-Glutes",
@@ -9967,7 +9967,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ae555f5be7be0ff4484a3d85cc601fa72a817bcfc59c2fa001bcfab3bd315db3"
+      "Hash": "516be9efa942009f664a7447b95129e230dafbf5f9fedd49b58ec863d3387090"
     },
     {
       "Id": "PRP-trx-hamstring-curl-Hamstrings",
@@ -9990,7 +9990,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3c394801c49d9a7809a42432f1d4068e314ac9d1859e756bd14f7f410f442d35"
+      "Hash": "fba27c8f18c7812e3b6c6481c262ab24a3d637ea1ee8257bc14202b682522872"
     },
     {
       "Id": "PRP-v-bar-lat-pulldown-Biceps",
@@ -10013,7 +10013,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "78e227b394ad4b8160d5ae572e9dae350271c79a81bfbe812356cf6e3057a822"
+      "Hash": "3b27b6f24173f5ba749770756a3cc50182c03a74a161d951ef203b334cab5799"
     },
     {
       "Id": "PRP-v-bar-lat-pulldown-Deltoids",
@@ -10033,7 +10033,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "18ee32ec3ffbbeeac1b6d14958f93df8dda5d09814d67b3fb50a2fa5f4849abe"
+      "Hash": "3555260fe30a0d7ad0aa379e63ab1182e8ea3774c7b8d3390491228f33430ecc"
     },
     {
       "Id": "PRP-v-bar-lat-pulldown-Lats",
@@ -10055,7 +10055,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "fdf696f16a8a113dcbdb9716c297a24530a16e7a7ff681262b142aea3965b838"
+      "Hash": "23d38074f5f5d063c0050354b1e44a307d542c6841c40f50470149b3debd9364"
     },
     {
       "Id": "PRP-v-bar-lat-pulldown-UpperBack",
@@ -10078,7 +10078,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "3b9a44f3c7b696f1098035a239b46e68b81fa8d1d0c6b68b7ab6f9316b6d7161"
+      "Hash": "65e473880f921f966e9dc973f3081062165407c513666b5eb5a6e8c9c1fda2a7"
     },
     {
       "Id": "PRP-walking-lunge-Calves",
@@ -10100,7 +10100,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e4464e705fff61572329e7d90f34fb1b74c94817f8cf48ac2009163c6f619648"
+      "Hash": "e6e45d7d9292af7c5b841d2b8dbb84a75f7e6870c5cebd5796cea36d882a8f4e"
     },
     {
       "Id": "PRP-walking-lunge-Glutes",
@@ -10122,7 +10122,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1c697f9cbc703aba7c39349bf7cc5de64275d208c4b34684fb1853176ab37a2a"
+      "Hash": "c44fdca160d5ef567789d595e9dd6f929dd5ccbc6cd650b50f1aab24a037d3ee"
     },
     {
       "Id": "PRP-walking-lunge-Hamstrings",
@@ -10145,7 +10145,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "cfdca4284d11f043d87ad3f45484a02154bfce432b47080121559031dfe5624d"
+      "Hash": "fd0d6bb9200cd3d5d8457b0c31c57130d07db776ed44a319b522d28561b51460"
     },
     {
       "Id": "PRP-walking-lunge-Quadriceps",
@@ -10167,7 +10167,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "815d82ec0b2f4ad9ebf9a20880c04ec20c8f3563898187bc505e95290c862c45"
+      "Hash": "4432ee8591dd0bf19e7f1ba969951e2f6464e1d7254f5b75ba1a77858565290a"
     },
     {
       "Id": "PRP-weighted-dip-Chest",
@@ -10189,7 +10189,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "e6f8ced5051ba00b49acea055f604fed57ebd2a8c871b16b29a2588923e7bf3f"
+      "Hash": "c05e37068ddac398c89411d8db8e6f780d705dd8d46413e7db427859adb94e75"
     },
     {
       "Id": "PRP-weighted-dip-Deltoids",
@@ -10212,7 +10212,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f1d8f3389bf3df90293859a1688e9b1113967713a86d5cfbabeb8bacd434fb28"
+      "Hash": "b3f7209ba4da7be5fceb1141c416bed233f2e34a31d9ed7892acc9125576c954"
     },
     {
       "Id": "PRP-weighted-dip-Triceps",
@@ -10234,7 +10234,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a1034adafc43ef22e4bd54a3bf590079a47738c52dc6e185d675945a9f3e0df5"
+      "Hash": "66d152c9b7ae323cb04f1652efae70af97bcfe729b237c9edb76cbdce5f497de"
     },
     {
       "Id": "PRP-weighted-pull-up-Biceps",
@@ -10257,7 +10257,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "87f1825e4aba328d6dc66eb4e7c531eef13a530fe3f4b5ff7ee7f1375e768994"
+      "Hash": "32056b101d0c60d46c9732308bca5c22b876cc552f4e42e3a3824f4b5f2baea1"
     },
     {
       "Id": "PRP-weighted-pull-up-Deltoids",
@@ -10280,7 +10280,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "22857eacfda2f6f375185530084a5ec7382cdf0f8abba0d422f5dd4742d8513a"
+      "Hash": "3ca020b6f8bd2b6bbd97c3b20a68844b5e4e60d234c41a5541ca5357e66c1065"
     },
     {
       "Id": "PRP-weighted-pull-up-Lats",
@@ -10302,7 +10302,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "a270d1bef38bd86fbaa4fb0f1cb5e368327c282481a676d8ee08062d2d36c87d"
+      "Hash": "2ba4154c763b9d9426a43ad8616ca633216f50e71481296b1132179f56cb5a1b"
     },
     {
       "Id": "PRP-weighted-pull-up-UpperBack",
@@ -10325,7 +10325,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b3d2c504365b9e7520ed97b230d3bdee5027c8a15823606a50d40a6e47fc63ec"
+      "Hash": "e427353cef352387722db8927123453b0b4a6aa2f18794ba0b35b3340b242fd7"
     },
     {
       "Id": "PRP-wide-grip-seated-cable-row-Biceps",
@@ -10347,7 +10347,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "70d2907f55bb57be301dfc1336ff1987bd3e059488692b5a277adf7750eeeb93"
+      "Hash": "e45c59a2b500026cf1a023151baa831eb66d083f6585a98848fd9709efdea674"
     },
     {
       "Id": "PRP-wide-grip-seated-cable-row-Deltoids",
@@ -10370,7 +10370,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0b4908f6862cfa042959b7a95ad327986829e13bcd01fadb4fe200e706e19c33"
+      "Hash": "30e7439778ab25059b974707e4a57b4a0f6cd8ac73a868896257e30679b2b22b"
     },
     {
       "Id": "PRP-wide-grip-seated-cable-row-Lats",
@@ -10392,7 +10392,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "78c4885aebf29bd95113727b6740c960e4cceaa1a61ff9f2d919d5399fcec226"
+      "Hash": "7d40b8897a006fefb1d3805078bc12d5ba8a0621e1583bb2368ec0e11d2b6110"
     },
     {
       "Id": "PRP-wide-grip-seated-cable-row-UpperBack",
@@ -10414,7 +10414,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "7d75f2b305a4080046d151e32c4d6247c4c7fc15aeace8fee98d24defe13dc50"
+      "Hash": "af1e6e194ca5960382965779c3221e8f79b56165dddb70a5d720001efc70d599"
     },
     {
       "Id": "PRP-z-press-Abdominals",
@@ -10436,7 +10436,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "0f0f09972b468c89051f80246c330bbddc025f25b44e80b920957b6f6970cb88"
+      "Hash": "4361e918c30785b58a754d94f15d94c511413bf935275c131bf9e9e10404884f"
     },
     {
       "Id": "PRP-z-press-Deltoids",
@@ -10459,7 +10459,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "10199fee5cf6fd2b159692a8507317c04a6f7d59f4670ed920065170c2d7988e"
+      "Hash": "fe597c2b17b088e0b7402dae96018a59fa90dc775df1eefc04f248600893ae65"
     },
     {
       "Id": "PRP-z-press-Triceps",
@@ -10481,7 +10481,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "cc6b5429e49c0d7ef487d488cdec9ff844668d33c356383d130fb976270ae038"
+      "Hash": "52d9b6e3f4d4d40c23a02b5f191e3a593e99b38e74fe07fe64f49fca231a7daf"
     },
     {
       "Id": "PRP-z-press-UpperBack",
@@ -10503,7 +10503,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "acc6ca4cd3aa10fd7e98fafc93b1266e85c252c22c8d8dae4c12805fbf6004cf"
+      "Hash": "b01da3d353efd33525a31c0671d302d34c15153b3eb55a807bb9a1d455d6518f"
     },
     {
       "Id": "PRP-zercher-squat-Abdominals",
@@ -10525,7 +10525,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "63949d9eec016e2135ce5ffe5a1cd3693522bd2068a377e41ae3e8493b28a542"
+      "Hash": "6375b69dea93c25d91152037a32ec506f8d9a9eb79d91a9c0acc95379d76b777"
     },
     {
       "Id": "PRP-zercher-squat-Adductors",
@@ -10547,7 +10547,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "ce376f312125af7bd7644cdd30fd1bb72950700b1cef7ec29ed1064ee07a9b5f"
+      "Hash": "39803168dce2e976985268010597aca5a812780d05b525e33b9cff0f83a22181"
     },
     {
       "Id": "PRP-zercher-squat-ErectorSpinae",
@@ -10569,7 +10569,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "f1b6cdd38339c7c0c9b4efcb1a53b63e273ec0df2bf96e8ea37ca2a6d9cb8484"
+      "Hash": "24256bf8cde3b6ef590fb682588e39f02c366de201c71b2b0d794facc3e44f30"
     },
     {
       "Id": "PRP-zercher-squat-Glutes",
@@ -10591,7 +10591,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "1cc141262c5728dff5482ed9b99bbee07eafbc2aebbfc9242e8fbce2d2e81599"
+      "Hash": "9f84dfc4b2fe6c3225bdab18e59e29c908c3ab4889bfe27d3cd1ce9f1b64ba91"
     },
     {
       "Id": "PRP-zercher-squat-Hamstrings",
@@ -10610,7 +10610,7 @@
       "PlausibleRange": null,
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "da66efa7a502084adcfc95393a0f987ecdb95b7012e12eaabe4bc37d366bfb68"
+      "Hash": "b587dca2ba1d74d5f638faadacde202e8923d8246e714180c97a90d2d207508b"
     },
     {
       "Id": "PRP-zercher-squat-Quadriceps",
@@ -10632,7 +10632,7 @@
       ],
       "ValueChoice": null,
       "State": "Proposed",
-      "Hash": "b03f0b8c77ef049f0382d61780b3f9901d7bee0980b2bd17bb8279bc0198b38f"
+      "Hash": "bf975b43c49318c2d21e6e352d6e70b0f69d2c3f2408aea14fce6b9f5bdab062"
     }
   ]
 }

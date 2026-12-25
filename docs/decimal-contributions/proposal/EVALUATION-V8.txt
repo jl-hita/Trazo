@@ -1,0 +1,181 @@
+DECIMAL COEFFICIENT PROPOSAL, EDITION 8 (registry version 10) against EDITION 7 (registry version 9): real generator, experimental values, nothing approved, published, sealed or activated
+scenarios=134 relations=479 variants=12 baselineFailures=0
+
+STATUS AND CONFIDENCE (relations)
+                           edition 7 edition 8
+InheritedKeptSupported           114       114
+InheritedProvisional             222       222
+NotEvaluable                       7         7
+PendingEvidence                  136       136
+confidence High                    9         9
+confidence Medium                106       106
+confidence Low                   116       116
+confidence Very low              248       248
+foundation sufficient            115       115
+proposed value moves               0         0
+reference variant moves            4         4
+
+RELATIONS WHOSE RECORD CHANGED BETWEEN EDITION 7 AND EDITION 8 (status / foundation / class / decision / proposed value / reference-sufficient value)
+relations changed: 0; of them with a different proposed or legacy value: 0
+
+variant              changed  dPlan  dSel  eff/wk  unexpl  dVx  fail
+A legacy                   0      0     0  105.52       0    0     0
+P7 edition 7               4     12    11  105.58       0    0     0
+P8 edition 8               4     12    11  105.58       0    0     0
+P9 conservative            0      0     0  105.52       0    0     0
+W1 pulldown 0.6            2     12    11  105.58       0    0     0
+W2 pulldown 0.7            2     12    11  105.66       0    0     0
+W3 vertical 0.6            8     34    30  105.69       0    0     0
+W4 pulls 0.6              18     54    40  105.90       0    0     0
+W5 all pulls 0.6          24     54    40  106.08       0    0     0
+W6 rows 0.4               16    100    58  105.99       0    0     0
+W7 adductors 0.7          11      0     0  107.02       0    0     0
+W8 adductors 1.0          11      1     0  109.25       0    0     0
+columns: changed = relations whose value differs from A; dPlan/dSel = plans (of 134) that differ from A in sets or only in the selection of exercises (a plan is the first block of the scenario); eff/wk = mean effective sets per week per plan.
+unexpl = plans that differ from A although neither contains an exercise the variant touches (expected 0); dVx = plans whose result differs when the relations no catalog list names are dropped (expected 0); fail = scenarios for which the generator produced no plan (technical errors).
+
+PLANS THAT DIFFER BETWEEN THE FORMAL VARIANTS (of 134)
+   P7 edition 7 vs P8 edition 8: 0
+   P7 edition 7 vs P9 conservative: 12
+   P8 edition 8 vs P9 conservative: 12
+   set hashes equal, A and P9: True
+
+RELATIONS THE FORMAL VARIANTS CHANGE (value in A -> variant), with the foundation of the relation
+P7 edition 7:
+   lat-pulldown/Biceps: 0.5 -> 0.6 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   v-bar-lat-pulldown/Biceps: 0.5 -> 0.6 (Reasonable, Medium)
+P8 edition 8:
+   lat-pulldown/Biceps: 0.5 -> 0.6 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   v-bar-lat-pulldown/Biceps: 0.5 -> 0.6 (Reasonable, Medium)
+
+EFFECT BY MUSCLE GROUP, PLANS OF THE GENERATOR: mean change in effective sets per week per plan against A (each plan read with its own set), over the plans that exist in both
+group                  A      P7      P8      P9      W1      W2      W3      W4      W5      W6      W7      W8
+Abductors           0.39    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Adductors           3.74    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    1.49    3.73
+Biceps              7.71    0.02    0.02    0.00    0.02    0.09    0.16    0.47    0.70    0.38    0.00    0.00
+Calves              2.76    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Chest              10.42    0.00    0.00    0.00    0.00    0.00   -0.01   -0.02   -0.02    0.01    0.00    0.00
+Deltoids            9.70    0.01    0.01    0.00    0.01    0.01    0.06    0.06    0.05   -0.06    0.00    0.00
+ErectorSpinae       0.99    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Glutes             17.61    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   -0.00
+Hamstrings          8.18    0.02    0.02    0.00    0.02    0.02    0.04    0.04    0.04   -0.01    0.00    0.00
+Lats               11.60    0.03    0.03    0.00    0.03    0.03    0.03   -0.01   -0.04    0.04    0.00    0.00
+Quadriceps         13.66    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   -0.00
+Triceps             8.93   -0.01   -0.01    0.00   -0.01   -0.01   -0.10   -0.10   -0.10    0.10    0.00    0.00
+UpperBack           9.83   -0.00   -0.00    0.00   -0.00   -0.00   -0.01   -0.04   -0.06   -0.00    0.00    0.00
+columns: the variants in the order of the table above without A; P7 to P9 are the formal variants, W1 to W8 the one-family what-ifs.
+
+EFFECT BY MUSCLE GROUP, RE-READ: the plans of A read with the coefficients of the variant (the same workouts, another accounting): mean change in effective sets per week
+group                 P7      P8      P9      W1      W2      W3      W4      W5      W6      W7      W8
+Abductors           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Adductors           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    1.49    3.74
+Biceps              0.07    0.07    0.00    0.07    0.15    0.33    0.76    1.01   -0.68    0.00    0.00
+Calves              0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Chest               0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Deltoids            0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+ErectorSpinae       0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Glutes              0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Hamstrings          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Lats                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Quadriceps          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Triceps             0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+UpperBack           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+A group moves in the re-read when its coefficients change, whatever the generator does; a group that moves in the plans and not in the re-read moved because the generator chose other exercises.
+
+EFFECT BY EXERCISE: plans (of 134) that contain the exercise under A and under the variant; only exercises whose count differs (up to 12 per variant, the largest changes first)
+P7 edition 7: exercises whose count differs 1; hammer-curl 38->37
+P8 edition 8: exercises whose count differs 1; hammer-curl 38->37
+P9 conservative: exercises whose count differs 0
+W1 pulldown 0.6: exercises whose count differs 1; hammer-curl 38->37
+W2 pulldown 0.7: exercises whose count differs 1; hammer-curl 38->37
+W3 vertical 0.6: exercises whose count differs 1; hammer-curl 38->37
+W4 pulls 0.6: exercises whose count differs 1; hammer-curl 38->37
+W5 all pulls 0.6: exercises whose count differs 1; hammer-curl 38->37
+W6 rows 0.4: exercises whose count differs 3; dumbbell-curl 36->57, hammer-curl 38->57, cable-overhead-tricep-extension 49->48
+W7 adductors 0.7: exercises whose count differs 0
+W8 adductors 1.0: exercises whose count differs 0
+
+EFFECT BY GOAL: plans that differ from A, per goal (scenarios per goal in the first column)
+variant              Hypertrophy(65)    Strength(69)
+P7 edition 7                       9               3
+P8 edition 8                       9               3
+P9 conservative                    0               0
+W1 pulldown 0.6                    9               3
+W2 pulldown 0.7                    9               3
+W3 vertical 0.6                   27               7
+W4 pulls 0.6                      41              13
+W5 all pulls 0.6                  41              13
+W6 rows 0.4                       55              45
+W7 adductors 0.7                   0               0
+W8 adductors 1.0                   1               0
+
+DECOMPOSITION BY FAMILY: the plans that contain the family, how they differ and what enters and leaves them
+Elbow-flexor relations of the lat pulldown and the V-bar pulldown at 0.6 (W1 pulldown 0.6, relations lat-pulldown, v-bar-lat-pulldown / Biceps):
+   plans that contain one of the exercises under A or the variant: 24; plans that differ: 12; of them only in sets: 11, in the selection of exercises: 1; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.81, variant 10.52
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 1
+Elbow-flexor relations of the lat pulldown and the V-bar pulldown at 0.7 (W2 pulldown 0.7, relations lat-pulldown, v-bar-lat-pulldown / Biceps):
+   plans that contain one of the exercises under A or the variant: 24; plans that differ: 12; of them only in sets: 11, in the selection of exercises: 1; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.81, variant 10.89
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 1
+Elbow-flexor relations of the eight vertical pulls at 0.6 (W3 vertical 0.6, relations assisted-pull-ups, band-lat-pulldown, chin-ups, lat-pulldown, negative-pull-up, pull-up, v-bar-lat-pulldown, weighted-pull-up / Biceps):
+   plans that contain one of the exercises under A or the variant: 94; plans that differ: 34; of them only in sets: 33, in the selection of exercises: 1; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.93, variant 10.66
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 1
+Elbow-flexor relations of the 16 rows and the two pulldowns at 0.6 (W4 pulls 0.6, relations band-row, barbell-row, bent-knee-inverted-row, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, dumbbell-bent-over-row, inverted-row, kneeling-cable-row, lat-pulldown, one-arm-seated-cable-row, pendlay-row, seated-cable-row, single-arm-db-row, t-bar-row, v-bar-lat-pulldown, wide-grip-seated-cable-row / Biceps):
+   plans that contain one of the exercises under A or the variant: 118; plans that differ: 54; of them only in sets: 53, in the selection of exercises: 1; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.76, variant 10.99
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 1
+Elbow-flexor relations of the 16 rows and the eight vertical pulls at 0.6 (W5 all pulls 0.6, relations assisted-pull-ups, band-lat-pulldown, band-row, barbell-row, bent-knee-inverted-row, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, chin-ups, dumbbell-bent-over-row, inverted-row, kneeling-cable-row, lat-pulldown, negative-pull-up, one-arm-seated-cable-row, pendlay-row, pull-up, seated-cable-row, single-arm-db-row, t-bar-row, v-bar-lat-pulldown, weighted-pull-up, wide-grip-seated-cable-row / Biceps):
+   plans that contain one of the exercises under A or the variant: 118; plans that differ: 54; of them only in sets: 53, in the selection of exercises: 1; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.76, variant 11.10
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 1
+Elbow-flexor relations of the 16 rows at 0.4 (W6 rows 0.4, relations band-row, barbell-row, bent-knee-inverted-row, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, dumbbell-bent-over-row, inverted-row, kneeling-cable-row, one-arm-seated-cable-row, pendlay-row, seated-cable-row, single-arm-db-row, t-bar-row, wide-grip-seated-cable-row / Biceps):
+   plans that contain one of the exercises under A or the variant: 118; plans that differ: 100; of them only in sets: 60, in the selection of exercises: 40; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 9.14, variant 9.77
+   exercises that enter the plans that differ: dumbbell-curl 21, hammer-curl 19
+   exercises that leave them: cable-overhead-tricep-extension 1
+Adductor relations of squats and leg presses at 0.7 (W7 adductors 0.7, relations bodyweight-squat, db-squat, front-squat, goblet-squat, hack-squat, horizontal-leg-press, leg-press, pause-squat, smith-machine-squat, squat, zercher-squat / Adductors):
+   plans that contain one of the exercises under A or the variant: 134; plans that differ: 0; of them only in sets: 0, in the selection of exercises: 0; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Adductors: A 0.00, variant 0.00
+   exercises that enter the plans that differ: none
+   exercises that leave them: none
+Adductor relations of squats and leg presses at 1.0 (W8 adductors 1.0, relations bodyweight-squat, db-squat, front-squat, goblet-squat, hack-squat, horizontal-leg-press, leg-press, pause-squat, smith-machine-squat, squat, zercher-squat / Adductors):
+   plans that contain one of the exercises under A or the variant: 134; plans that differ: 1; of them only in sets: 1, in the selection of exercises: 0; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Adductors: A 3.75, variant 7.00
+   exercises that enter the plans that differ: none
+   exercises that leave them: none
+
+PLAN DIVERSITY (not a quality measure): mean number of distinct exercises per plan and mean number of exercises per plan that load the muscle with a contribution of at least 0.5
+   A legacy               17.69
+   P7 edition 7           17.68
+   P8 edition 8           17.68
+   P9 conservative        17.69
+   W1 pulldown 0.6        17.68
+   W2 pulldown 0.7        17.68
+   W3 vertical 0.6        17.68
+   W4 pulls 0.6           17.68
+   W5 all pulls 0.6       17.68
+   W6 rows 0.4            17.98
+   W7 adductors 0.7       17.69
+   W8 adductors 1.0       17.69
+A larger number of different exercises is not presented as an improvement: the generator moves, and whether it moves toward a better representation of the stimulus is a question for the contribution estimates and their evidence, not for this count.
+
+WHAT THE SEVENTH ROUND CHANGED IN BEHAVIOUR (the formal variants)
+   relations with another proposed or legacy value: 0
+   plans that differ between P7 and P8: 0 (of 134)
+   plans that differ between A and P9: 0 (of 134)
+
+set hashes: A 1f18485ab8a3b807, P7 8ec99b07aadf2bc0, P8 8ec99b07aadf2bc0, P9 1f18485ab8a3b807, W1 c51ab9186478cd14, W2 ca7fe1cd7a93c5ed, W3 d24fca0aeddd4bc5, W4 bf69c9d1767d39b5, W5 051e5e16d68ffd44, W6 2df70b523e2d7787, W7 e234c41b256f6f07, W8 ea8f0c2e2eb56f2a
+history: a workout is read with the configuration it was made under and a block keeps the coefficients it was planned with, so none of the variants changes a recorded workout; the re-read table is what a re-accounting would say.
+Limits: a simulation of the selector and of the counting on synthetic scenarios; more cover or volume is not demonstrated hypertrophy; the aggregate numbers say how much the generator moves, not whether a variant is better; no variant is approved.
+sha256=8ac71b92a2dd05b131d193180423a44930cbecd2ddb3494445ad7ae58eeda70a

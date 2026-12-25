@@ -103,3 +103,10 @@ The percentage is for a set executed as the exercise is intended: a full or usef
 * A percentage is a property of an exercise and a muscle, not of a person. Fatigue, technique and proximity to failure make the realised stimulus differ.
 * The model has one group per muscle region it knows (for example Deltoids and UpperBack); a head or a region has no estimate of its own.
 * Whether a percentage (or an interval and confidence) should be stored by the engine, or served by the API, is a schema and contract question. It is **not implemented here**; it would need an optional per-relation interval and confidence field in the contribution set, a validator and a migration, and an owner decision.
+
+## 8. Update of the seventh round
+
+* The **role** shown next to an estimate is a function of the intrinsic priority tier alone (High = Priority, Medium = Alternative, Low = Lower priority, NotEvaluated, no cell = Not graded). It never reads the percentage; version 1 of the classification did, and version 2 ([HYPERTROPHIC-EXERCISE-PRIORITIES-V2.md](HYPERTROPHIC-EXERCISE-PRIORITIES-V2.md)) corrects it. A test checks that the same percentage carries every role.
+* The interval shown is a **judgement range** (the band the F12.3 rule gives the class, widened to what the evidence cannot tell apart), never a statistical interval; no relation has an empirical one.
+* A zero in the catalogue means *none assigned*. Version 2 tells apart: no contribution (reasoned), not evaluated, marginal participation indicated by the registry but none assigned, exercise not evaluated, registry relation without a catalogue value, and relation not included.
+* Why the catalogue uses two values, and where a finer scale could be informative: [research/SCALE-DIAGNOSTIC.md](research/SCALE-DIAGNOSTIC.md).

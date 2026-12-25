@@ -114,13 +114,13 @@ public sealed class FourthRoundTests
     [Fact]
     public void TheHistoricalRegistriesAndTheLegacySetCannotMove()
     {
-        foreach (var v in new[] { 3, 4, 5, 6, 7, 8 })
+        foreach (var v in new[] { 3, 4, 5, 6, 7, 8, 9 })
         {
             var h = EvidenceRegistryData.LoadVersion(v);
             Assert.Equal(v, h.Manifest.RegistryVersion);
             foreach (var (name, hash) in h.Manifest.Files) Assert.Equal(hash, EvidenceRegistryData.Sha256OfText(h.RawFiles[name]));
         }
-        Assert.Equal(9, EvidenceRegistryData.Load().Manifest.RegistryVersion);
+        Assert.Equal(10, EvidenceRegistryData.Load().Manifest.RegistryVersion);
         // The legacy set hash printed by every evaluation is the same and the conservative variant is the legacy set.
         string Hash(string file, string tag) => System.Text.RegularExpressions.Regex.Match(Doc("decimal-contributions", "proposal", file), $@"{tag} ([0-9a-f]{{16}})").Groups[1].Value;
         Assert.Equal("1f18485ab8a3b807", Hash("EVALUATION-V4.txt", "A"));

@@ -181,3 +181,8 @@ Trapezius, rhomboid, "lower trapezius", "middle trapezius", "scapular retraction
 * **Added:** RX-0028 Mannarino 2021 (unilateral dumbbell row against unilateral biceps curl, elbow-flexor thickness; abstract only, publisher closed), RX-0029 Gentil 2015 (wide-grip lat pulldown against barbell curl; partial text, PMC4592763), RX-0030 Marchetti 2020 (acute row against curl; abstract only), RX-0031 Schoenfeld 2019 (set-volume review; partial text, PMC6681288). Krause Neto 2025 and Kassiano 2024 were already REF-0005 and REF-0006 and were not added again.
 * **Searched without result:** longitudinal trials of the sliding, ball, TRX or banded leg curl; trials of the Romanian deadlift alone for the glute; trials of a barbell or cable row that measure an elbow flexor.
 * No full-text PDF is committed; sources that could not be opened are listed with their access level.
+
+## Seventh round (registry version 10)
+
+* **Gentil 2013 (RX-0005) and Gentil 2015 (RX-0029):** two different papers (PMID 23537028 and 26446291); the 2015 open text (PMC4592763) was read in full; the 2013 paper is abstract only (Europe PMC, closed). Same peak-torque change in the pulldown groups, no statement about overlap: counted as one body of evidence.
+* **Not added:** no new source. Searches were limited to the identification of the two papers and the observed results already registered for the adductors (REF-0004, REF-0021).
