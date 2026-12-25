@@ -186,3 +186,7 @@ Trapezius, rhomboid, "lower trapezius", "middle trapezius", "scapular retraction
 
 * **Gentil 2013 (RX-0005) and Gentil 2015 (RX-0029):** two different papers (PMID 23537028 and 26446291); the 2015 open text (PMC4592763) was read in full; the 2013 paper is abstract only (Europe PMC, closed). Same peak-torque change in the pulldown groups, no statement about overlap: counted as one body of evidence.
 * **Not added:** no new source. Searches were limited to the identification of the two papers and the observed results already registered for the adductors (REF-0004, REF-0021).
+
+## Eighth round
+
+No source was added. Three searches (posterior deltoid trials, adductor magnus with squat against adduction, validation of the 0.5 weight of fractional counting) found nothing beyond the registered Larsen 2025, Plotkin 2023 and Pelland; the 0.5 is a coding convention of the meta-regression.

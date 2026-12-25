@@ -82,6 +82,10 @@ A new registry version never overwrites the previous one: bump `registryVersion`
 
 110 sources, 400 evidence links, 479 inferences. Decisions of the owner recorded (the definition of UpperBack, the keeping of 1.0 and the withdrawal of 0.7 for both seated calf raises); the seated cable row returns to Unknown / Insufficient (the hint stays Principal); 28 inferences with a Reasonable foundation and no evidence link carry the flag `foundation-without-link`; the per-muscle results of Kinoshita 2023 are in its links; one source added (RX-0020); Lanza 2024 stays abstract only. Version 6 is kept in `history/registry-v6/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V5.md`.
 
+### Eighth research round (2026-12-26): no new version
+
+Registry version 10 is unchanged. The round audited the 273 positive relations with an auxiliary calibration state (A to E, outside the registry) in `docs/decimal-contributions/proposal/CALIBRATION-AUDIT.json`.
+
 ### Version 10 (seventh research round, 2026-12-26)
 
 121 sources, 449 evidence links, 479 inferences; no source, link, class, foundation or coefficient changed. Gentil 2013 (RX-0005) and Gentil 2015 (RX-0029) are two different papers whose pulldown groups report the same peak-torque change and whose participants may overlap: they are counted as one body of evidence (a note on both sources and on the lat pulldown, V-bar pulldown, pull-up and chin-up relations). The 11 adductor relations of squats and leg presses carry the observation that the adductors grow about as much as the muscles the exercise trains (scale candidates). Version 9 is kept in `history/registry-v9/`; the narrative is in `docs/decimal-contributions/research/RESEARCH-V8.md`.
