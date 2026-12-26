@@ -11,6 +11,12 @@ public interface IMuscleContributionProvider
 
     /// <param name="catalogValue">What the catalog row holds. The live passthrough returns it; sealed content ignores it.</param>
     IReadOnlyDictionary<string, decimal> Contributions(string exerciseId, IReadOnlyDictionary<string, decimal> catalogValue);
+
+    /// <summary>
+    /// The muscles the configuration says take part in the exercise with no reliable magnitude (F12.19). They are not in <see cref="Contributions"/> (no number is invented) and they are not a stated zero.
+    /// No configuration in force states any, so every provider answers an empty list today; a provider over an integrated configuration (manifest schema 2) is the one that would answer it.
+    /// </summary>
+    IReadOnlyList<string> ParticipatingWithoutMagnitude(string exerciseId) => [];
 }
 
 /// <summary>The single way to ask for the priority and the lift specificity of an exercise, in the form the catalog, the API and the apps know them.</summary>

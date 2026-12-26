@@ -41,7 +41,7 @@ public sealed record ProgressSetRow(
 
 public sealed record ProgressExerciseInfo(
     string Name, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles,
-    IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null, IReadOnlyList<string>? ParticipatingWithoutMagnitude = null);
 
 /// <summary>Pure computation of the progress tab from the completed sets the user logged.</summary>
 public static class ProgressCalculator
@@ -105,7 +105,7 @@ public static class ProgressCalculator
             var exercises = workout.Where(r => known.ContainsKey(r.ExerciseId)).GroupBy(r => r.ExerciseId).Select(g => new DoseExercise(
                 g.Key, known[g.Key].PrimaryMuscles, known[g.Key].EffectiveSecondaryMuscles,
                 g.Count(r => r.Segment == 0) + LoggedSets.SegmentsWeight * g.Where(r => r.Segment > 0).Select(r => r.SetNumber).Distinct().Count(),
-                known[g.Key].MuscleContributions)).ToList();
+                known[g.Key].MuscleContributions, known[g.Key].ParticipatingWithoutMagnitude)).ToList();
             foreach (var (muscle, amount) in LoadMetrics.Direct(exercises))
             {
                 if (!direct.TryGetValue(muscle, out var values)) direct[muscle] = values = new decimal[Weeks];

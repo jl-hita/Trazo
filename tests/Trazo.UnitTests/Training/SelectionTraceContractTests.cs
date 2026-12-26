@@ -226,7 +226,7 @@ public sealed class SelectionTraceContractTests
             ["ExerciseId", "CatalogVersion", "Name", "MovementPattern", "RequiredEquipment", "SuitableGoals", "MinimumExperience", "SelectionPriority", "IsReviewed",
              "PrimaryMuscleGroups", "SecondaryMuscleGroups", "IsOwnedByCurrentProfessional", "EffectiveSecondaryMuscleGroups", "Emphasis", "LimitationAreas",
              "AllowedTechniques", "MuscleContributions", "HypertrophyPreferredRepRange", "HypertrophyAllowedRepRange", "IsUnilateral", "StrengthAptitude",
-             "LiftSpecificity", "Functions"],
+             "LiftSpecificity", "Functions", "ParticipatingWithoutMagnitude"],
             typeof(TrainingExerciseCandidate).GetProperties().Where(p => p.Name != "EqualityContract").Select(p => p.Name));
     }
 

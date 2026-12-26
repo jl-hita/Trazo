@@ -21,7 +21,12 @@ public enum RelationState
     /// <summary>The set states 0: the muscle was evaluated and does not count, whatever the lists say.</summary>
     StatedZero,
     /// <summary>The set states a value above 0: the muscle counts, whether or not the catalog lists name it.</summary>
-    StatedPositive
+    StatedPositive,
+    /// <summary>
+    /// The muscle takes part but the model has no reliable magnitude for it (F12.19). It counts nothing, it is NOT a stated zero (a zero says the muscle was evaluated and does not count) and the default
+    /// of the lists does not apply. It is a different thing from NotStated (nothing was evaluated, so nothing is claimed either way).
+    /// </summary>
+    ParticipatesMagnitudeNotEstimated
 }
 
 /// <summary>

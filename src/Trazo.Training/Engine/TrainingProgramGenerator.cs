@@ -632,7 +632,7 @@ public static partial class TrainingProgramGenerator
                     candidate.PrimaryMuscleGroups.ToArray(),
                     candidate.SecondaryMuscleGroups.ToArray(),
                     EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [],
-                    MuscleContributions: candidate.MuscleContributions,
+                    MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude,
                     Role: request.RulesBeforeRoles ? null : role));
             }
 
@@ -1917,7 +1917,7 @@ public static partial class TrainingProgramGenerator
                     candidate.PrimaryMuscleGroups.ToArray(),
                     candidate.SecondaryMuscleGroups.ToArray(),
                     EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [],
-                    MuscleContributions: candidate.MuscleContributions,
+                    MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude,
                     Role: request.RulesBeforeRoles ? null : role);
                 var (accessoryMin, accessoryMax) = RepetitionsFor(request.Goal, request.Experience, candidate, minReps, maxReps);
                 prescription = prescription with { MinRepetitions = accessoryMin, MaxRepetitions = accessoryMax };
@@ -2271,7 +2271,10 @@ public sealed record TrainingExerciseCandidate(
     // Whether this is the lift people mean by its family, or a variation of it (catalog metadata). Null: neither.
     LiftSpecificity? LiftSpecificity = null,
     // The functions of its muscles the exercise serves (see TrainingMuscleFunction). Null: none stated.
-    IReadOnlyDictionary<TrainingMuscleFunction, TrainingFunctionRole>? Functions = null);
+    IReadOnlyDictionary<TrainingMuscleFunction, TrainingFunctionRole>? Functions = null,
+    // Muscles the exercise takes part in whose contribution has no reliable magnitude (the state "participates, magnitude not estimated"). They count nothing in the volume, they are not a stated zero
+    // and no default of the lists applies to them (see TrainingStimulus). Null: none. No active configuration states any yet.
+    IReadOnlyList<TrainingMuscleGroup>? ParticipatingWithoutMagnitude = null);
 
 /// <summary>A part of a muscle group that an exercise trains and that the plan reserves direct work for.</summary>
 public enum TrainingExerciseEmphasis

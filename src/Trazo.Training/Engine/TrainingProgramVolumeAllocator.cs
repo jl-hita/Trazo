@@ -318,7 +318,11 @@ public static class TrainingProgramVolumeAllocator
         var volume = new Dictionary<TrainingMuscleGroup, decimal>();
         foreach (var exercise in sessions.SelectMany(x => x.Exercises))
         foreach (var muscle in exercise.PrimaryMuscleGroups.Distinct())
+        {
+            // A muscle that takes part with no estimable magnitude is not direct work the model can count (F12.19): the same reading as TrainingVolumeBreakdown.
+            if (exercise.ParticipatingWithoutMagnitude?.Contains(muscle) == true) continue;
             volume[muscle] = volume.GetValueOrDefault(muscle) + exercise.Sets;
+        }
         return volume;
     }
 

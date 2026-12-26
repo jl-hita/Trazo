@@ -16,7 +16,7 @@ public enum RecoveryState
 /// <summary>What the user did to one exercise in a past workout, reduced to what recovery needs.</summary>
 public sealed record RecoveryExercise(
     IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, decimal CompletedSets, decimal? AverageRir, bool LoadedBefore, string ExerciseId = "",
-    IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null, IReadOnlyList<string>? ParticipatingWithoutMagnitude = null);
 
 /// <summary>A past workout: when it happened, what was done and how the user reported to feel.</summary>
 public sealed record RecoveryExposure(
@@ -24,7 +24,7 @@ public sealed record RecoveryExposure(
 
 public sealed record RecoveryPlannedExercise(
     IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, int Sets, string ExerciseId = "",
-    IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null, IReadOnlyList<string>? ParticipatingWithoutMagnitude = null);
 
 /// <summary>An aerobic activity the user wrote down: "run", "walk", "bike" or "swim".</summary>
 public sealed record RecoveryCardio(DateTimeOffset At, string Kind, int Minutes, bool Hard);
@@ -87,7 +87,7 @@ public static class RecoveryAdvisor
     private static RecoveryAssessment Assess(RecoveryCandidate candidate, Dictionary<string, Readiness> readyAt, DateTimeOffset now, AppLanguage language)
     {
         var limiting = new List<(string Muscle, Readiness Readiness)>();
-        foreach (var (muscle, sets) in EffectiveSets(candidate.Exercises.Select(e => (e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions, (double)e.Sets))))
+        foreach (var (muscle, sets) in EffectiveSets(candidate.Exercises.Select(e => (e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions, e.ParticipatingWithoutMagnitude, (double)e.Sets))))
             if (sets >= MeaningfulSets && readyAt.TryGetValue(muscle, out var readiness) && readiness.At > now)
                 limiting.Add((muscle, readiness));
 
@@ -152,7 +152,7 @@ public static class RecoveryAdvisor
             foreach (var exercise in exposure.Exercises.Where(e => e.CompletedSets > 0))
             {
                 var factor = IntensityFactor(exercise.AverageRir) * (exercise.LoadedBefore ? 1.1 : 1.0);
-                foreach (var (muscle, sets) in EffectiveSets([(exercise.PrimaryMuscles, exercise.EffectiveSecondaryMuscles, exercise.MuscleContributions, (double)exercise.CompletedSets)]))
+                foreach (var (muscle, sets) in EffectiveSets([(exercise.PrimaryMuscles, exercise.EffectiveSecondaryMuscles, exercise.MuscleContributions, exercise.ParticipatingWithoutMagnitude, (double)exercise.CompletedSets)]))
                 {
                     effective[muscle] = effective.GetValueOrDefault(muscle) + sets;
                     weighted[muscle] = weighted.GetValueOrDefault(muscle) + sets * factor;
@@ -175,11 +175,11 @@ public static class RecoveryAdvisor
     /// generator plans with and the load chart measures, so the volume, the dose and the recovery never disagree about one workout.
     /// </summary>
     private static Dictionary<string, double> EffectiveSets(
-        IEnumerable<(IReadOnlyList<string> Primary, IReadOnlyList<string> EffectiveSecondary, IReadOnlyDictionary<string, decimal>? Stated, double Sets)> work)
+        IEnumerable<(IReadOnlyList<string> Primary, IReadOnlyList<string> EffectiveSecondary, IReadOnlyDictionary<string, decimal>? Stated, IReadOnlyList<string>? WithoutMagnitude, double Sets)> work)
     {
         var total = new Dictionary<string, double>(StringComparer.Ordinal);
-        foreach (var (primary, effectiveSecondary, stated, sets) in work)
-            foreach (var (muscle, contribution) in Trazo.Training.TrainingStimulus.ByName(primary, effectiveSecondary, stated))
+        foreach (var (primary, effectiveSecondary, stated, withoutMagnitude, sets) in work)
+            foreach (var (muscle, contribution) in Trazo.Training.TrainingStimulus.ByName(primary, effectiveSecondary, stated, withoutMagnitude))
                 total[muscle] = total.GetValueOrDefault(muscle) + sets * (double)contribution;
         return total;
     }

@@ -3,7 +3,7 @@ namespace Trazo.Application.Planning;
 /// <summary>The work done (or prescribed) on one exercise, reduced to what dose needs.</summary>
 public sealed record DoseExercise(
     string ExerciseId, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles, decimal Sets,
-    IReadOnlyDictionary<string, decimal>? MuscleContributions = null);
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null, IReadOnlyList<string>? ParticipatingWithoutMagnitude = null);
 
 /// <summary>A workout that really happened: its instant and what was done.</summary>
 public sealed record DoseWorkout(DateTimeOffset PerformedAt, IReadOnlyList<DoseExercise> Exercises);
@@ -62,7 +62,7 @@ public static class LoadMetrics
     }
 
     private static IReadOnlyDictionary<string, decimal> Coefficients(DoseExercise exercise) =>
-        Trazo.Training.TrainingStimulus.ByName(exercise.PrimaryMuscles, exercise.EffectiveSecondaryMuscles, exercise.MuscleContributions);
+        Trazo.Training.TrainingStimulus.ByName(exercise.PrimaryMuscles, exercise.EffectiveSecondaryMuscles, exercise.MuscleContributions, exercise.ParticipatingWithoutMagnitude);
 
     /// <summary>Dose received over the given workouts: effective sets and exposures per muscle, most worked first.</summary>
     public static IReadOnlyList<MuscleDoseView> Dose(IEnumerable<DoseWorkout> workouts) => Accumulate(workouts.Select(w => w.Exercises));
