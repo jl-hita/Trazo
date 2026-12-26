@@ -67,7 +67,10 @@ public sealed record TrainingExercisePrescription(
     // The muscles that take part with no reliable magnitude, as the catalog or the configuration said when the exercise was prescribed. They count nothing and are not a zero (TrainingStimulus).
     // Null (not written) in every prescription made before the state existed, so stored plans read and write exactly as before.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    IReadOnlyList<TrainingMuscleGroup>? ParticipatingWithoutMagnitude = null);
+    IReadOnlyList<TrainingMuscleGroup>? ParticipatingWithoutMagnitude = null,
+    // The muscles whose participation the configuration declares unknown (D-129). They count nothing, are not a zero and take no default. Null (not written) when there are none.
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<TrainingMuscleGroup>? ParticipationUnknown = null);
 
 /// <summary>Controlled vocabulary for reviewed exercise muscle metadata.</summary>
 public enum TrainingMuscleGroup
@@ -206,6 +209,15 @@ public static class TrainingPrescriptionValidator
                     if (exercise.MuscleContributions is { } stated && withoutMagnitude.Any(stated.ContainsKey))
                         errors.Add($"{exercisePrefix}: un músculo no puede participar sin magnitud estimada y tener a la vez un coeficiente declarado.");
                 }
+                if (exercise.ParticipationUnknown is { Count: > 0 } unknownParticipation)
+                {
+                    if (unknownParticipation.Any(muscle => !Enum.IsDefined(muscle)) || unknownParticipation.Distinct().Count() != unknownParticipation.Count)
+                        errors.Add($"{exercisePrefix}: la lista de músculos con participación desconocida no es válida.");
+                    if (exercise.MuscleContributions is { } statedUnknown && unknownParticipation.Any(statedUnknown.ContainsKey))
+                        errors.Add($"{exercisePrefix}: un músculo no puede tener participación desconocida y un coeficiente declarado a la vez.");
+                    if (exercise.ParticipatingWithoutMagnitude is { } both && unknownParticipation.Any(both.Contains))
+                        errors.Add($"{exercisePrefix}: un músculo no puede participar sin magnitud estimada y tener la participación desconocida a la vez.");
+                }
                 if (exercise.SecondaryMuscleGroups is not null)
                 {
                     if (exercise.SecondaryMuscleGroups.Any(muscle => !Enum.IsDefined(muscle)))
@@ -278,28 +290,34 @@ public static class TrainingStimulus
     public static ContributionReading Read(
         IEnumerable<TrainingMuscleGroup> primary, IEnumerable<TrainingMuscleGroup>? effectiveSecondary,
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated, TrainingMuscleGroup muscle,
-        IReadOnlyCollection<TrainingMuscleGroup>? participatingWithoutMagnitude = null)
+        IReadOnlyCollection<TrainingMuscleGroup>? participatingWithoutMagnitude = null,
+        IReadOnlyCollection<TrainingMuscleGroup>? participationUnknown = null)
     {
         var state = stated is not null && stated.TryGetValue(muscle, out var own)
             ? (MuscleContribution.HasAny(own) ? RelationState.StatedPositive : RelationState.StatedZero)
             : participatingWithoutMagnitude is { Count: > 0 } && participatingWithoutMagnitude.Contains(muscle) ? RelationState.ParticipatesMagnitudeNotEstimated
+            : participationUnknown is { Count: > 0 } && participationUnknown.Contains(muscle) ? RelationState.ParticipationUnknown
             : RelationState.NotStated;
-        var value = Of(primary, effectiveSecondary, stated, participatingWithoutMagnitude).GetValueOrDefault(muscle);
+        var value = Of(primary, effectiveSecondary, stated, Excluded(participatingWithoutMagnitude, participationUnknown)).GetValueOrDefault(muscle);
         return new ContributionReading(state, value, MuscleContribution.BandOf(value), primary.Contains(muscle), (effectiveSecondary ?? []).Contains(muscle));
     }
 
+    /// <summary>The muscles that take no default and count nothing: those that participate without a magnitude and those whose participation is unknown. What differs between them is reported, not counted.</summary>
+    public static IReadOnlyCollection<TrainingMuscleGroup>? Excluded(IReadOnlyCollection<TrainingMuscleGroup>? withoutMagnitude, IReadOnlyCollection<TrainingMuscleGroup>? unknown) =>
+        withoutMagnitude is not { Count: > 0 } ? unknown : unknown is not { Count: > 0 } ? withoutMagnitude : withoutMagnitude.Concat(unknown).Distinct().ToList();
+
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Contributions(this TrainingExercisePrescription exercise) =>
-        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, exercise.ParticipatingWithoutMagnitude);
+        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, Excluded(exercise.ParticipatingWithoutMagnitude, exercise.ParticipationUnknown));
 
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Contributions(this TrainingExerciseCandidate exercise) =>
-        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, exercise.ParticipatingWithoutMagnitude);
+        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, Excluded(exercise.ParticipatingWithoutMagnitude, exercise.ParticipationUnknown));
 
     /// <summary>One muscle of one exercise read in all its states, including <see cref="RelationState.ParticipatesMagnitudeNotEstimated"/>.</summary>
     public static ContributionReading ReadingOf(this TrainingExercisePrescription exercise, TrainingMuscleGroup muscle) =>
-        Read(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, muscle, exercise.ParticipatingWithoutMagnitude);
+        Read(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, muscle, exercise.ParticipatingWithoutMagnitude, exercise.ParticipationUnknown);
 
     public static ContributionReading ReadingOf(this TrainingExerciseCandidate exercise, TrainingMuscleGroup muscle) =>
-        Read(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, muscle, exercise.ParticipatingWithoutMagnitude);
+        Read(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, muscle, exercise.ParticipatingWithoutMagnitude, exercise.ParticipationUnknown);
 
     /// <summary>What one set counts for a muscle; zero when it does not count.</summary>
     public static decimal Contribution(this TrainingExercisePrescription exercise, TrainingMuscleGroup muscle) =>
@@ -324,12 +342,12 @@ public static class TrainingStimulus
     /// <summary>The coefficients by muscle name, for the parts of the application that read the catalog and must agree with the plan.</summary>
     public static IReadOnlyDictionary<string, decimal> ByName(
         IEnumerable<string> primary, IEnumerable<string> effectiveSecondary, IReadOnlyDictionary<string, decimal>? stated = null,
-        IEnumerable<string>? participatingWithoutMagnitude = null)
+        IEnumerable<string>? participatingWithoutMagnitude = null, IEnumerable<string>? participationUnknown = null)
     {
         static IEnumerable<TrainingMuscleGroup> Names(IEnumerable<string> names) =>
             names.Select(name => Enum.TryParse<TrainingMuscleGroup>(name, out var muscle) ? (TrainingMuscleGroup?)muscle : null)
                 .Where(muscle => muscle is not null).Select(muscle => muscle!.Value);
-        return Of(Names(primary), Names(effectiveSecondary), Parse(stated), participatingWithoutMagnitude is null ? null : Names(participatingWithoutMagnitude).ToList())
+        return Of(Names(primary), Names(effectiveSecondary), Parse(stated), Excluded(participatingWithoutMagnitude is null ? null : Names(participatingWithoutMagnitude).ToList(), participationUnknown is null ? null : Names(participationUnknown).ToList()))
             .ToDictionary(pair => pair.Key.ToString(), pair => pair.Value, StringComparer.Ordinal);
     }
 

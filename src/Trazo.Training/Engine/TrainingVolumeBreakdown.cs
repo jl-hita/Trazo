@@ -9,7 +9,12 @@ namespace Trazo.Training;
 /// </list>
 /// A muscle the exercise does not touch, a stated zero and a relation nobody evaluated have no entry: they are three different statements (see <see cref="RelationState"/>) and none of them is work.
 /// </summary>
-public enum VolumeWorkKind { Direct, Secondary, ParticipatesNotEstimated }
+public enum VolumeWorkKind
+{
+    Direct, Secondary, ParticipatesNotEstimated,
+    /// <summary>The configuration declares that it is not known whether the muscle takes part (D-129). Reported beside the volume, never added to it and never read as zero.</summary>
+    ParticipationUnknown
+}
 
 /// <summary>One exercise's share of the volume of one muscle. <see cref="Sets"/> adds the sets of every appearance of the exercise (one exercise listed once, whatever the number of sessions).</summary>
 public sealed record VolumeSource(string ExerciseId, VolumeWorkKind Kind, decimal Contribution, int Sets, decimal Credited);
@@ -21,7 +26,7 @@ public sealed record VolumeSource(string ExerciseId, VolumeWorkKind Kind, decima
 /// cannot turn into volume: it is reported beside the volume and is never added to it.
 /// </summary>
 public sealed record MuscleVolume(
-    TrainingMuscleGroup Muscle, int DirectSets, decimal DirectCredited, int SecondarySets, decimal SecondaryCredited, int SetsParticipatingNotEstimated, IReadOnlyList<VolumeSource> Sources)
+    TrainingMuscleGroup Muscle, int DirectSets, decimal DirectCredited, int SecondarySets, decimal SecondaryCredited, int SetsParticipatingNotEstimated, IReadOnlyList<VolumeSource> Sources, int SetsParticipationUnknown = 0)
 {
     /// <summary>The credited volume: direct plus secondary. The same number <see cref="TrainingStimulus.Volume"/> gives.</summary>
     public decimal TotalEquivalent => DirectCredited + SecondaryCredited;
@@ -45,11 +50,13 @@ public static class TrainingVolumeBreakdown
             // Every muscle the exercise says anything about, in the vocabulary of the contribution reading.
             var muscles = new HashSet<TrainingMuscleGroup>(exercise.Contributions().Keys);
             foreach (var m in exercise.ParticipatingWithoutMagnitude ?? []) muscles.Add(m);
+            foreach (var m in exercise.ParticipationUnknown ?? []) muscles.Add(m);
             foreach (var muscle in muscles)
             {
                 var reading = exercise.ReadingOf(muscle);
                 VolumeWorkKind kind; decimal value;
                 if (reading.State == RelationState.ParticipatesMagnitudeNotEstimated) { kind = VolumeWorkKind.ParticipatesNotEstimated; value = 0m; }
+                else if (reading.State == RelationState.ParticipationUnknown) { kind = VolumeWorkKind.ParticipationUnknown; value = 0m; }
                 else if (!reading.Counts) continue;
                 else { kind = exercise.PrimaryMuscleGroups.Contains(muscle) ? VolumeWorkKind.Direct : VolumeWorkKind.Secondary; value = reading.Value; }
                 if (!sources.TryGetValue(muscle, out var bag)) sources[muscle] = bag = [];
@@ -65,7 +72,8 @@ public static class TrainingVolumeBreakdown
             result[muscle] = new MuscleVolume(muscle,
                 list.Where(s => s.Kind == VolumeWorkKind.Direct).Sum(s => s.Sets), list.Where(s => s.Kind == VolumeWorkKind.Direct).Sum(s => s.Credited),
                 list.Where(s => s.Kind == VolumeWorkKind.Secondary).Sum(s => s.Sets), list.Where(s => s.Kind == VolumeWorkKind.Secondary).Sum(s => s.Credited),
-                list.Where(s => s.Kind == VolumeWorkKind.ParticipatesNotEstimated).Sum(s => s.Sets), list);
+                list.Where(s => s.Kind == VolumeWorkKind.ParticipatesNotEstimated).Sum(s => s.Sets), list,
+                list.Where(s => s.Kind == VolumeWorkKind.ParticipationUnknown).Sum(s => s.Sets));
         }
         return result;
     }

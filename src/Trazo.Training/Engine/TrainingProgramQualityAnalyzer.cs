@@ -79,7 +79,7 @@ public static class TrainingProgramQualityAnalyzer
                     input.Sets, 8, 12, null, 90, TrainingProgressionRule.None,
                     "Prescripción manual; metadatos declarados del catálogo.",
                     candidate.PrimaryMuscleGroups, candidate.SecondaryMuscleGroups,
-                    EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude));
+                    EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude, ParticipationUnknown: candidate.ParticipationUnknown));
             }
 
             var title = string.IsNullOrWhiteSpace(inputSession.Title) ? "Sesión manual" : inputSession.Title.Trim();

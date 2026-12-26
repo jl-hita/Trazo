@@ -17,6 +17,12 @@ public interface IMuscleContributionProvider
     /// No configuration in force states any, so every provider answers an empty list today; a provider over an integrated configuration (manifest schema 2) is the one that would answer it.
     /// </summary>
     IReadOnlyList<string> ParticipatingWithoutMagnitude(string exerciseId) => [];
+
+    /// <summary>
+    /// The muscles for which the configuration declares that it is NOT KNOWN whether they take part (D-129). Like <see cref="ParticipatingWithoutMagnitude"/> they are in no number: they count nothing, are not a
+    /// zero and get no default from the lists. The difference between the two is reported, never counted.
+    /// </summary>
+    IReadOnlyList<string> ParticipationUnknown(string exerciseId) => [];
 }
 
 /// <summary>The single way to ask for the priority and the lift specificity of an exercise, in the form the catalog, the API and the apps know them.</summary>
@@ -52,10 +58,28 @@ public sealed class CatalogFactsProvider : IMuscleContributionProvider, IExercis
 /// <summary>Reads only the sealed content of a contribution set, never the catalog columns.</summary>
 public sealed class SealedContributionProvider(ContributionSetContent set) : IMuscleContributionProvider
 {
-    public bool Covers(string exerciseId) => set.Exercises.ContainsKey(exerciseId);
+    public bool Covers(string exerciseId) => set.Knows(exerciseId);
 
-    public IReadOnlyDictionary<string, decimal> Contributions(string exerciseId, IReadOnlyDictionary<string, decimal> catalogValue) =>
-        set.Exercises.TryGetValue(exerciseId, out var values) ? values : throw new UnknownExerciseInConfigurationException(exerciseId, "contributions");
+    /// <summary>
+    /// The numbers of the set. A muscle declared as not participating is an explicit zero here (the engine reads it as a stated zero); the other two declarations have no number and are answered by their
+    /// own methods, so no consumer can read them as a value.
+    /// </summary>
+    public IReadOnlyDictionary<string, decimal> Contributions(string exerciseId, IReadOnlyDictionary<string, decimal> catalogValue)
+    {
+        if (!set.Knows(exerciseId)) throw new UnknownExerciseInConfigurationException(exerciseId, "contributions");
+        var numbers = set.Exercises.TryGetValue(exerciseId, out var values) ? values : new Dictionary<string, decimal>();
+        var absent = set.Declared(exerciseId, ContributionDeclaration.NotParticipating);
+        if (absent.Count == 0) return numbers;
+        var merged = new Dictionary<string, decimal>(numbers, StringComparer.Ordinal);
+        foreach (var muscle in absent) merged.TryAdd(muscle, 0m);
+        return merged;
+    }
+
+    public IReadOnlyList<string> ParticipatingWithoutMagnitude(string exerciseId) =>
+        set.Declared(exerciseId, ContributionDeclaration.ParticipatesMagnitudeNotEstimated);
+
+    public IReadOnlyList<string> ParticipationUnknown(string exerciseId) =>
+        set.Declared(exerciseId, ContributionDeclaration.ParticipationUnknown);
 }
 
 /// <summary>Reads only the sealed content of a priority model, never the catalog columns.</summary>

@@ -227,6 +227,6 @@ public static partial class TrainingProgramGenerator
             $"Accesorio añadido porque {muscle} quedaba por debajo de su rango semanal y había tiempo; metadatos {(candidate.IsReviewed ? "revisados" : "aportados por el profesional propietario")}.",
             candidate.PrimaryMuscleGroups.ToArray(), candidate.SecondaryMuscleGroups.ToArray(),
             EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [],
-            MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude, Role: role);
+            MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude, ParticipationUnknown: candidate.ParticipationUnknown, Role: role);
     }
 }

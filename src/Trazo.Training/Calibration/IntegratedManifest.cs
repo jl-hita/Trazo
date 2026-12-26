@@ -41,7 +41,30 @@ public sealed record IntegratedManifest(
 }
 
 /// <summary>A numeric contribution set as a source hands it over: its number, the hash it was sealed with and its values (exercise to muscle to value; an explicit zero is a zero).</summary>
-public sealed record NumericSetComponent(int Id, string Hash, IReadOnlyDictionary<string, IReadOnlyDictionary<string, decimal>> Values);
+public sealed record NumericSetComponent(
+    int Id, string Hash, IReadOnlyDictionary<string, IReadOnlyDictionary<string, decimal>> Values,
+    IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? States = null);
+
+/// <summary>
+/// The spellings a numeric set uses to declare, for one muscle of one exercise, what it has no number for (D-129). They are the ones the engine's reader accepts (<c>ContributionDeclarations</c> in the application);
+/// a test keeps the two lists equal, because this layer cannot reference that one.
+/// </summary>
+public static class DeclaredStates
+{
+    public const string NotParticipating = "notParticipating";
+    public const string ParticipatesMagnitudeNotEstimated = "participatesMagnitudeNotEstimated";
+    public const string ParticipationUnknown = "participationUnknown";
+    public static readonly IReadOnlyList<string> All = [NotParticipating, ParticipatesMagnitudeNotEstimated, ParticipationUnknown];
+
+    /// <summary>The declaration a companion relation without a number projects to, or null when the relation has a number (or says something no declaration can carry).</summary>
+    public static string? For(RelationEstimate relation)
+    {
+        if (relation.Magnitude is not null) return null;
+        if (relation.Participation == MuscleParticipation.Unknown) return ParticipationUnknown;
+        if (relation.Participation == MuscleParticipation.NotInvolved) return NotParticipating;
+        return relation.Resolution == MagnitudeResolution.ParticipationOnlyMagnitudeNotEstimable ? ParticipatesMagnitudeNotEstimated : null;
+    }
+}
 
 /// <summary>A companion as it is stored: the identifier and version it is stored under, the hash it was stored with and its canonical text.</summary>
 public sealed record StoredCompanion(string Id, int Version, string StoredHash, string CanonicalText);
@@ -145,6 +168,7 @@ public static class IntegratedConfigReader
 
             var catalog = source.Catalog();
             if (numeric is not null) CatalogIntegrity(numeric, catalog, findings);
+            if (numeric is not null) StatesIntegrity(numeric, manifest, findings);
 
             if (manifest.Companion is { } reference)
             {
@@ -198,6 +222,24 @@ public static class IntegratedConfigReader
         return parsed;
     }
 
+    /// <summary>
+    /// The declarations of a numeric set (D-129). M17: a set with declarations may only be named by a manifest that has a companion, because the companion is where the science behind a declaration lives
+    /// (a schema 1 manifest, and a schema 2 manifest without a companion, read a set that has none). M18: a declaration the reader does not know is refused, not mapped to the nearest meaning.
+    /// M19: a muscle with a number and a declaration is two answers to one question. Nothing is repaired: the configuration fails.
+    /// </summary>
+    private static void StatesIntegrity(NumericSetComponent numeric, IntegratedManifest manifest, List<ReadingFinding> findings)
+    {
+        if (numeric.States is not { Count: > 0 } states) return;
+        if (manifest.Companion is null)
+            findings.Add(new("error", "M17", $"contributionSet {numeric.Id}", "the set declares muscles without a number and the manifest names no companion that says why"));
+        foreach (var (exercise, declared) in states.OrderBy(x => x.Key, StringComparer.Ordinal))
+            foreach (var (muscle, state) in declared.OrderBy(x => x.Key, StringComparer.Ordinal))
+            {
+                if (!DeclaredStates.All.Contains(state)) findings.Add(new("error", "M18", $"{exercise}/{muscle}", $"'{state}' is not a declaration this reader knows"));
+                if (numeric.Values.TryGetValue(exercise, out var values) && values.ContainsKey(muscle)) findings.Add(new("error", "M19", $"{exercise}/{muscle}", "the muscle has a number and a declaration"));
+            }
+    }
+
     private static void CatalogIntegrity(NumericSetComponent numeric, CatalogComponent catalog, List<ReadingFinding> findings)
     {
         var known = catalog.Entries.Select(e => e.ExerciseId).ToHashSet(StringComparer.Ordinal);
@@ -215,12 +257,21 @@ public static class IntegratedConfigReader
         var covered = companion.Relations.Select(r => r.ExerciseId).ToHashSet(StringComparer.Ordinal);
         var declared = new HashSet<(string, string)>();
         var fallback = 0;
+        var silent = 0;
+        string? StateOf(string exercise, string muscle) =>
+            numeric.States is not null && numeric.States.TryGetValue(exercise, out var d) && d.TryGetValue(muscle, out var s) ? s : null;
         foreach (var r in companion.Relations.Where(r => r.Portion is null))
         {
             declared.Add((r.ExerciseId, r.Muscle));
             var has = numeric.Values.TryGetValue(r.ExerciseId, out var muscles) && muscles.TryGetValue(r.Muscle, out var value);
             var number = has ? muscles![r.Muscle] : (decimal?)null;
             var id = $"{r.ExerciseId}/{r.Muscle}";
+            // D-129: the declaration of the numeric set must be the one the companion's science projects to, relation by relation; a declaration the companion does not back, or one that says something else, fails.
+            var state = StateOf(r.ExerciseId, r.Muscle);
+            var expected = DeclaredStates.For(r);
+            if (state is not null && state != expected)
+                findings.Add(new("error", "M14", id, $"the numeric set declares '{state}' and the companion's relation projects to {(expected is null ? "a number or to nothing" : $"'{expected}'")}"));
+            else if (state is null && expected is not null && !has) silent++;
             if (r.Magnitude is { } m)
             {
                 if (number != m.Value) findings.Add(new("error", "M14", id, $"the companion says {m.Value.ToString("0.0", CultureInfo.InvariantCulture)} and the numeric set {(number is { } n ? n.ToString("0.0", CultureInfo.InvariantCulture) : "nothing")}"));
@@ -242,10 +293,18 @@ public static class IntegratedConfigReader
             else if (number is > 0m)
                 findings.Add(new("warning", "M14", id, "the participation is unknown and the numeric set holds a number the companion does not value"));
         }
+        if (numeric.States is not null)
+            foreach (var (exercise, states) in numeric.States.OrderBy(x => x.Key, StringComparer.Ordinal))
+                foreach (var muscle in states.Keys.OrderBy(x => x, StringComparer.Ordinal))
+                    if (!companion.Relations.Any(r => r.ExerciseId == exercise && r.Muscle == muscle && r.Portion is null))
+                        findings.Add(new("error", "M14", $"{exercise}/{muscle}", "the numeric set declares a state the companion does not hold"));
         foreach (var (exercise, muscles) in numeric.Values.OrderBy(x => x.Key, StringComparer.Ordinal))
             foreach (var (muscle, value) in muscles.OrderBy(x => x.Key, StringComparer.Ordinal))
                 if (value > 0m && covered.Contains(exercise) && !declared.Contains((exercise, muscle)) && !companion.Relations.Any(r => r.ExerciseId == exercise && r.Muscle == muscle))
                     findings.Add(new("error", "M14", $"{exercise}/{muscle}", "the numeric set holds a number the companion does not declare"));
+        // M20 (a warning, by design under the historical fallback): a relation the companion cannot give a number has neither a number nor a declaration in the numeric set, so an engine that reads only the set would
+        // fall back to the defaults of the catalog lists for it. Zero of them is one of the conditions to leave the fallback.
+        if (silent > 0) findings.Add(new("warning", "M20", "companion", $"{silent} relations have no number and no declaration in the numeric set: the engine would read them with the defaults of the lists"));
         if (fallback > 0) findings.Add(new("info", "M14", "companion", $"{fallback} relations participate without a magnitude and keep their historical number as an explicit fallback"));
     }
 }

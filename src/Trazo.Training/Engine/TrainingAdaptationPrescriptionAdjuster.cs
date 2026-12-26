@@ -196,6 +196,9 @@ public static class TrainingAdaptationPrescriptionAdjuster
             target.Remove("participatingWithoutMagnitude");
             if (replacement.ParticipatingWithoutMagnitude is { Count: > 0 } withoutMagnitude)
                 target["participatingWithoutMagnitude"] = new JsonArray(withoutMagnitude.Select(m => (JsonNode?)JsonValue.Create(m.ToString())).ToArray());
+            target.Remove("participationUnknown");
+            if (replacement.ParticipationUnknown is { Count: > 0 } unknownParticipation)
+                target["participationUnknown"] = new JsonArray(unknownParticipation.Select(m => (JsonNode?)JsonValue.Create(m.ToString())).ToArray());
             if (replacement.MuscleContributions is { } contributions)
                 target["muscleContributions"] = new JsonObject(contributions.Select(pair =>
                     KeyValuePair.Create<string, JsonNode?>(pair.Key.ToString(), JsonValue.Create(pair.Value))));
