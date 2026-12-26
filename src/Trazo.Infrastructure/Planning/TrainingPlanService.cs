@@ -538,7 +538,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// Stamps an adaptation row with who made the change and which sessions it touched (exact prescription before and after). It is saved in the
     /// same <c>SaveChanges</c> as the prescription it describes, so one cannot be committed without the other.
     /// </summary>
-    private static PlanAdaptation Traced(PlanAdaptation row, string source, IReadOnlyCollection<SessionChange> changes, string? scope = null)
+    private static PlanAdaptation Traced(
+        PlanAdaptation row, string source, IReadOnlyCollection<SessionChange> changes, string? scope = null, DecisionRecord? decision = null)
     {
         row.Source = source;
         if (source == PrescriptionSources.Engine) row.EngineVersion = TrainingProgramGenerator.EngineVersion;
@@ -546,6 +547,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         {
             row.SchemaVersion = PrescriptionChangeTrace.SchemaVersion;
             row.ChangesJson = PrescriptionChangeTrace.Serialize(changes, scope);
+            if (decision is not null) row.ChangesJson = DecisionAuthorship.Attach(row.ChangesJson, decision);
         }
         return row;
     }
@@ -2769,6 +2771,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 && s.Status == PlannedSessionStatus.Planned && s.SequenceIndex > context.Session.SequenceIndex).ToListAsync(ct));
         var primarySwapped = false;
         var swaps = new List<SessionChange>();
+        var slots = new List<SlotSupersession>();
+        var priorDecisions = await PriorDecisionsAsync(context.Plan!.Id, ct);
         var presses = LimitationRules.PressIds(context.Candidates!);
         var facts = ExerciseFacts.From(context.Candidates!);
         foreach (var target in targets)
@@ -2776,6 +2780,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             if (!TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(target.PrescriptionJson, exerciseId, candidate, out var updated, out _,
                     FitsRepetitions(context.Plan!), context.Plan!.PriorityLifts)) continue;
             var closed = Closed(context.Plan!, LimitationRules.ProtectStored(updated, context.Plan!.Limitations, presses), facts);
+            // What this decision replaces is read before the prescription changes: a recorded decision, else the engine's own selection.
+            slots.Add(DecisionHistory.Resolve(target.Id, exerciseId, PrescriptionJson.SwappedFrom(target.PrescriptionJson, exerciseId), priorDecisions));
             swaps.Add(Modified(target, target.PrescriptionJson, closed.Json));
             Store(target, closed);
             target.UpdatedAt = now;
@@ -2792,10 +2798,20 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 ? "El usuario cambió un ejercicio por otro en esta sesión y en las pendientes del bloque."
                 : "El usuario cambió un ejercicio por otro en esta sesión."
         }, PrescriptionSources.User, swaps,
-            applyToRemainingBlock ? PrescriptionChangeTrace.BlockScope : PrescriptionChangeTrace.SessionScope));
+            applyToRemainingBlock ? PrescriptionChangeTrace.BlockScope : PrescriptionChangeTrace.SessionScope,
+            DecisionAuthorship.ForUserSwap(
+                exerciseId, candidate.ExerciseId, applyToRemainingBlock ? PrescriptionChangeTrace.BlockScope : PrescriptionChangeTrace.SessionScope, now,
+                context.Session.MesocycleId, targets.Count, slots,
+                new AlternativeComparison(replacement!.MatchLevel, replacement.Similarity, replacement.LostMuscles, replacement.LostFunctions, replacement.LessLoadable, replacement.InRotationPool))));
         if (!await SaveUnlessConflictAsync(ct)) return PlanResult<SessionView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
         return PlanResult<SessionView>.Ok(await PendingViewAsync(context.Session, userId, ct));
     }
+
+    /// <summary>The decisions already stored for the plan (swaps and additions the user made), so a new decision can say which one it replaces.</summary>
+    private async Task<List<StoredDecision>> PriorDecisionsAsync(Guid planId, CancellationToken ct) =>
+        (await db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == planId && a.ChangesJson != null && (a.Kind == SwapKind || a.Kind == AddKind))
+            .Select(a => new { a.Id, a.AppliedAt, a.ChangesJson }).ToListAsync(ct))
+        .Select(a => new StoredDecision(a.Id, a.AppliedAt, a.ChangesJson)).ToList();
 
     /// <summary>
     /// Adds one exercise to a single pending session. It is part of that session only: it is logged, counts for the history, the
@@ -2860,7 +2876,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         {
             Id = Guid.NewGuid(), PlanId = plan.Id, Kind = AddKind, ExerciseIds = [candidate.ExerciseId], SessionsChanged = 1, AppliedAt = session.UpdatedAt,
             Explanation = "El usuario añadió un ejercicio a esta sesión."
-        }, PrescriptionSources.User, [Modified(session, beforeAdd, session.PrescriptionJson)]));
+        }, PrescriptionSources.User, [Modified(session, beforeAdd, session.PrescriptionJson)], null,
+            DecisionAuthorship.ForUserAddition(candidate.ExerciseId, session.UpdatedAt, session.MesocycleId, session.Id)));
         if (!await SaveUnlessConflictAsync(ct)) return PlanResult<SessionView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
         return PlanResult<SessionView>.Ok(await PendingViewAsync(session, userId, ct));
     }
