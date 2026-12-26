@@ -44,6 +44,8 @@ public interface ITrainingPlanService
     /// <summary>Not now: that recommendation is not offered again until the data behind it change.</summary>
     Task<PlanResult<bool>> DismissLoadRecommendationAsync(Guid userId, string recommendationId, Guid sessionId, string exerciseId, CancellationToken ct);
     Task<PlanResult<AlternativesResult>> GetAlternativesAsync(Guid userId, Guid sessionId, string exerciseId, int limit, CancellationToken ct);
+    /// <summary>Why the exercise stands in the session, from the decisions stored for it (Premium; a lapsed Premium keeps reading what was recorded; a manual plan has none).</summary>
+    Task<PlanResult<ExplanationResult>> GetExplanationAsync(Guid userId, Guid sessionId, string exerciseId, CancellationToken ct);
     Task<PlanResult<SessionView>> AddExerciseAsync(Guid userId, Guid sessionId, AddExerciseRequest request, CancellationToken ct);
     Task<PlanResult<SessionView>> SwapExerciseAsync(Guid userId, Guid sessionId, string exerciseId, string replacementId, bool applyToRemainingBlock, CancellationToken ct);
     Task<BlockView?> GetCurrentBlockAsync(Guid userId, CancellationToken ct);
@@ -547,6 +549,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         {
             row.SchemaVersion = PrescriptionChangeTrace.SchemaVersion;
             row.ChangesJson = PrescriptionChangeTrace.Serialize(changes, scope);
+            // Every operation that changed prescriptions records its decision; the swap and the addition bring their own, with more detail.
+            decision ??= DecisionKinds.FromAdaptationKind(row.Kind, source) is { } kind
+                ? DecisionAuthorship.ForOperation(kind, source, scope, row.AppliedAt, changes, row.WorkoutLogId) : null;
             if (decision is not null) row.ChangesJson = DecisionAuthorship.Attach(row.ChangesJson, decision);
         }
         return row;
@@ -2735,6 +2740,38 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     // ---------------------------------------------------------------- alternatives and swaps
 
+    public const string NoExplanationsMessage = "Un plan manual no tiene explicaciones: TRAZO no decidió nada en él.";
+
+    public async Task<PlanResult<ExplanationResult>> GetExplanationAsync(Guid userId, Guid sessionId, string exerciseId, CancellationToken ct)
+    {
+        var plan = await ActivePlanAsync(userId, ct);
+        if (plan is null) return PlanResult<ExplanationResult>.Fail(PlanFailure.NoActivePlan, "No tienes un plan activo.");
+        // The session is looked up inside the user's own plan, so another user's session is simply not found.
+        var session = await db.PlannedSessions.AsNoTracking().FirstOrDefaultAsync(s => s.Id == sessionId && s.PlanId == plan.Id, ct);
+        if (session is null) return PlanResult<ExplanationResult>.Fail(PlanFailure.SessionNotFound, "La sesión no existe.");
+        if (!PrescriptionJson.Read(session.PrescriptionJson).Any(e => string.Equals(e.ExerciseId, exerciseId, StringComparison.OrdinalIgnoreCase)))
+            return PlanResult<ExplanationResult>.Fail(PlanFailure.ExerciseNotInSession, "Ese ejercicio no está en la sesión.");
+        var generated = plan.Origin == TrainingPlanOrigin.Generated;
+        var premium = await subscriptions.HasPremiumAsync(plan.UserId, ct);
+        var access = ExplanationPolicy.For(premium, generated, lapsed: generated && !premium);
+        if (access == ExplanationAccess.None) return PlanResult<ExplanationResult>.Fail(PlanFailure.NotAllowed, NoExplanationsMessage);
+
+        var rows = (await db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == plan.Id && a.ChangesJson != null)
+            .Select(a => new { a.Id, a.AppliedAt, a.ChangesJson }).ToListAsync(ct)).Select(a => new StoredDecision(a.Id, a.AppliedAt, a.ChangesJson)).ToList();
+        var slot = DecisionHistory.Of(session.Id, exerciseId, PrescriptionJson.SwappedFrom(session.PrescriptionJson, exerciseId), rows);
+        DecisionRecord? decision = null; VolumeChange? volume = null;
+        if (slot.Chain.Count > 0)
+        {
+            var head = rows.Single(r => r.AdaptationId == slot.Chain[0].AdaptationId);
+            decision = DecisionAuthorship.Read(head.ChangesJson).Record;
+            var changes = PrescriptionChangeTrace.Read(head.ChangesJson!).Where(c => c.SessionId == session.Id).ToList();
+            if (decision is not null && changes.Count > 0) volume = PrescriptionVolumeChange.Of(changes, decision.Author);
+        }
+        // The engine's own reasons are not stored yet: until the selection recorder is wired in, they read as "not recorded".
+        var explanation = DecisionExplanations.ForSlot(slot, decision, null, volume);
+        return PlanResult<ExplanationResult>.Ok(new ExplanationResult(access == ExplanationAccess.Full ? "full" : "history", access == ExplanationAccess.ReadOnlyHistory, explanation));
+    }
+
     public async Task<PlanResult<AlternativesResult>> GetAlternativesAsync(
         Guid userId, Guid sessionId, string exerciseId, int limit, CancellationToken ct)
     {
@@ -2745,7 +2782,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             exerciseId,
             alternatives.Alternatives.Select(a => new AlternativeView(
                 a.ExerciseId, NameOf(a.ExerciseId, a.Name), a.MovementPattern, a.PrimaryMuscleGroups, a.RequiredEquipment, a.MatchLevel,
-                a.Similarity, a.LostMuscles, a.LostFunctions, a.LessLoadable)).ToList(),
+                a.Similarity, a.LostMuscles, a.LostFunctions, a.LessLoadable, TrainingAlternativeSuitability.Of(a))).ToList(),
             Tn(alternatives.Message)));
     }
 

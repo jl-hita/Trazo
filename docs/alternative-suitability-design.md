@@ -93,3 +93,8 @@ None is needed for the first delivery. If an attribute is wanted later, the mini
 * Final wording of the four labels (the working labels above are not user text).
 * Whether to keep "close" and "partial" separate (recommended: yes).
 * Whether the level also appears in the swap's history entry (recommended: yes, recomputed from the stored finder statement).
+
+## As built (F13.4)
+
+The backend classification is implemented (`TrainingAlternativeSuitability`) with the owner's four categories: *matches*, *close*, *partial*, *different* (Spanish: Coincide, Cercana, Parcial, Diferente). The category is a pure function of the finder's output and the dimensions list; the field is `AlternativeView.suitability`, optional. It differs from the proposal above in two points: the level is carried as `category` with a `dimensions` list (state per dimension) instead of kept/lost lists, and the three dimensions the catalogue cannot compare are always `notCompared`. See `f13-4-recorder-api-suitability.md`. The Android popup is not implemented.
+

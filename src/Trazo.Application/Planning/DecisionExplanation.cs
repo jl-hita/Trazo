@@ -48,7 +48,7 @@ public sealed record EngineSelectionFacts(
 /// </summary>
 public sealed record DecisionExplanation(
     string Schema, string ExerciseId, string? Author, bool EngineReasonApplies, ExplanationBasis Basis,
-    IReadOnlyList<ExplanationSection> Sections, IReadOnlyList<DecisionLink> Chain);
+    IReadOnlyList<ExplanationSection> Sections, IReadOnlyList<DecisionLink> Chain, Guid? EndedBy = null);
 
 public static class DecisionExplanations
 {
@@ -76,7 +76,7 @@ public static class DecisionExplanations
         var applicable = sections.Where(s => s.Aspect != ExplanationAspects.Uncertainty && s.Basis != ExplanationBasis.NotApplicable).ToList();
         var basis = applicable.All(s => s.Basis == ExplanationBasis.Demonstrated) ? ExplanationBasis.Demonstrated
             : applicable.All(s => s.Basis == ExplanationBasis.NotRecorded) ? ExplanationBasis.NotRecorded : ExplanationBasis.Partial;
-        return new(Schema, slot.ExerciseId, slot.Author, slot.EngineReasonApplies, basis, sections, slot.Chain);
+        return new(Schema, slot.ExerciseId, slot.Author, slot.EngineReasonApplies, basis, sections, slot.Chain, slot.EndedBy);
     }
 
     private static ExplanationSection Engine(string aspect, EngineSelectionFacts? record, IReadOnlyList<ExplanationFact>? facts)

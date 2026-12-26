@@ -11,7 +11,44 @@ public static class DecisionKinds
     public const string Swap = "swap";
     public const string Addition = "addition";
     public const string Edit = "edit";
-    public static readonly IReadOnlyList<string> All = [Swap, Addition, Edit];
+    /// <summary>The user rewrote their own plan (a manual plan): the exercises of the sessions it created are the user's, never the engine's.</summary>
+    public const string ManualPlanEdit = "manualPlanEdit";
+    /// <summary>A lasting user change re-applied to a later block.</summary>
+    public const string DurableReapplied = "durableReapplied";
+    public const string LimitationChange = "limitationChange";
+    public const string DaysChange = "daysChange";
+    public const string SessionTime = "sessionTime";
+    public const string VolumeAdjustment = "volumeAdjustment";
+    public const string LoadChange = "loadChange";
+    /// <summary>The engine reorganised the sessions of the plan (a frequency reorganisation).</summary>
+    public const string Regeneration = "regeneration";
+    /// <summary>An automatic adaptation by the engine.</summary>
+    public const string Adaptation = "adaptation";
+    public static readonly IReadOnlyList<string> All =
+        [Swap, Addition, Edit, ManualPlanEdit, DurableReapplied, LimitationChange, DaysChange, SessionTime, VolumeAdjustment, LoadChange, Regeneration, Adaptation];
+
+    /// <summary>
+    /// The kind of decision a stored adaptation row stands for, from the row's own kind and source. Null when the row is not a decision about the prescription
+    /// (a skipped session, a review): such a row has nothing to record, which is "not applicable", not "not recorded".
+    /// </summary>
+    public static string? FromAdaptationKind(string rowKind, string source) => rowKind switch
+    {
+        "user_swap_exercise" => Swap,
+        "user_add_exercise" => Addition,
+        "user_edit" => Edit,
+        "user_manual_plan_edit" => ManualPlanEdit,
+        "user_edit_reapplied" => DurableReapplied,
+        "user_limitations" => LimitationChange,
+        "training_days" => DaysChange,
+        "session_duration" => SessionTime,
+        "muscle_priorities" => VolumeAdjustment,
+        "load_update" or "load_carry" or "user_accepted_load" => LoadChange,
+        "frequency_reorganization" => Regeneration,
+        _ => source == VolumeAuthors.Engine ? Adaptation : null
+    };
+
+    /// <summary>Kinds whose sessions carry exercises chosen by the user, not by the engine.</summary>
+    public static bool AuthorsExercises(string kind) => kind is ManualPlanEdit or Edit or DurableReapplied;
 }
 
 /// <summary>
@@ -63,7 +100,18 @@ public sealed record DecisionRecord(
     string Author, string Kind, string? Scope, string Status, string? Reason,
     string? OriginalExerciseId, string? ReplacementExerciseId,
     IReadOnlyList<SlotSupersession> Slots, DateTimeOffset DecidedAt, int SessionsRequested, int SessionsApplied,
-    Guid MesocycleId, Guid? OriginWorkoutLogId, AlternativeComparison? Comparison);
+    Guid MesocycleId, Guid? OriginWorkoutLogId, AlternativeComparison? Comparison)
+{
+    /// <summary>Pending sessions this decision removed: the decisions made on them stop applying. They stay in the history.</summary>
+    public IReadOnlyList<Guid> EndedSessions { get; init; } = [];
+    /// <summary>Sessions this decision created (a regeneration, a days change, a manual plan).</summary>
+    public IReadOnlyList<Guid> CreatedSessions { get; init; } = [];
+    /// <summary>Exercises swapped as a consequence of the decision (a limitation, an adaptation), each with who chose the replacement.</summary>
+    public IReadOnlyList<ExerciseReplacement> Replacements { get; init; } = [];
+}
+
+/// <summary>One exercise taking the place of another in one session as a consequence of a decision, and who chose the replacement.</summary>
+public sealed record ExerciseReplacement(Guid SessionId, string From, string To, string ChosenBy);
 
 /// <summary>How a stored decision reads: absent (a row written before decisions were recorded), valid, or unreadable (present but not understood: never ignored).</summary>
 public enum DecisionReadState { Absent, Valid, Unreadable }
@@ -107,6 +155,8 @@ public static class DecisionAuthorship
             ["originalExerciseId"] = r.OriginalExerciseId, ["replacementExerciseId"] = r.ReplacementExerciseId,
             ["decidedAt"] = r.DecidedAt.ToString("O", CultureInfo.InvariantCulture), ["sessionsRequested"] = r.SessionsRequested, ["sessionsApplied"] = r.SessionsApplied,
             ["mesocycleId"] = r.MesocycleId, ["originWorkoutLogId"] = r.OriginWorkoutLogId,
+            ["endedSessions"] = Ids(r.EndedSessions), ["createdSessions"] = Ids(r.CreatedSessions),
+            ["replacements"] = new JsonArray(r.Replacements.Select(x => (JsonNode)new JsonObject { ["sessionId"] = x.SessionId, ["from"] = x.From, ["to"] = x.To, ["chosenBy"] = x.ChosenBy }).ToArray()),
             ["slots"] = new JsonArray(r.Slots.Select(s => (JsonNode)new JsonObject { ["sessionId"] = s.SessionId, ["basis"] = s.Basis, ["adaptationId"] = s.AdaptationId }).ToArray())
         };
         if (r.Comparison is { } c)
@@ -119,6 +169,8 @@ public static class DecisionAuthorship
         return node;
     }
 
+    private static JsonArray Ids(IEnumerable<Guid> ids) => new(ids.Select(id => (JsonNode)JsonValue.Create(id)!).ToArray());
+
     private static DecisionReading Bad(string why) => new(DecisionReadState.Unreadable, null, why);
 
     private static DecisionReading FromNode(JsonNode node)
@@ -127,7 +179,7 @@ public static class DecisionAuthorship
         var allowed = new HashSet<string>(StringComparer.Ordinal)
         {
             "schema", "author", "kind", "scope", "status", "reason", "originalExerciseId", "replacementExerciseId", "decidedAt", "sessionsRequested",
-            "sessionsApplied", "mesocycleId", "originWorkoutLogId", "slots", "comparison"
+            "sessionsApplied", "mesocycleId", "originWorkoutLogId", "slots", "comparison", "endedSessions", "createdSessions", "replacements"
         };
         foreach (var (name, _) in o) if (!allowed.Contains(name)) return Bad($"unknown field '{name}'");
         try
@@ -158,10 +210,20 @@ public static class DecisionAuthorship
             if (o["comparison"] is JsonObject c)
                 comparison = new AlternativeComparison(Str(c, "matchLevel")!, Str(c, "similarity"), Strings(c, "lostMuscles"), Strings(c, "lostFunctions"),
                     c["lessLoadable"]!.GetValue<bool>(), c["inRotationPool"]!.GetValue<bool>());
+            var replacements = new List<ExerciseReplacement>();
+            if (o["replacements"] is JsonArray reps)
+                foreach (var x in reps)
+                {
+                    if (x is not JsonObject ro) return Bad("a replacement is not an object");
+                    var chosenBy = Str(ro, "chosenBy");
+                    if (chosenBy is not (VolumeAuthors.Engine or VolumeAuthors.User or VolumeAuthors.Administrator)) return Bad("unknown replacement author");
+                    replacements.Add(new ExerciseReplacement(Guid.Parse(Str(ro, "sessionId")!), Str(ro, "from")!, Str(ro, "to")!, chosenBy));
+                }
             var record = new DecisionRecord(
                 author, kind, scope, status, reason, Str(o, "originalExerciseId"), Str(o, "replacementExerciseId"), slots,
                 DateTimeOffset.Parse(Str(o, "decidedAt")!, CultureInfo.InvariantCulture), o["sessionsRequested"]!.GetValue<int>(), o["sessionsApplied"]!.GetValue<int>(),
-                Guid.Parse(Str(o, "mesocycleId")!), o["originWorkoutLogId"] is JsonValue w ? Guid.Parse(w.GetValue<string>()) : null, comparison);
+                Guid.Parse(Str(o, "mesocycleId")!), o["originWorkoutLogId"] is JsonValue w ? Guid.Parse(w.GetValue<string>()) : null, comparison)
+            { EndedSessions = GuidList(o, "endedSessions"), CreatedSessions = GuidList(o, "createdSessions"), Replacements = replacements };
             return new(DecisionReadState.Valid, record, null);
         }
         catch (Exception e) when (e is FormatException or InvalidOperationException or NullReferenceException or ArgumentException or KeyNotFoundException)
@@ -172,6 +234,9 @@ public static class DecisionAuthorship
 
     private static string? Str(JsonObject o, string name) => o[name] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
+    private static IReadOnlyList<Guid> GuidList(JsonObject o, string name) =>
+        o[name] is JsonArray a ? a.Select(x => Guid.Parse(x!.GetValue<string>())).ToList() : [];
+
     private static IReadOnlyList<string> Strings(JsonObject o, string name) =>
         o[name] is JsonArray a ? a.Select(x => x!.GetValue<string>()).ToList() : throw new FormatException(name);
 
@@ -181,6 +246,38 @@ public static class DecisionAuthorship
         IReadOnlyList<SlotSupersession> slots, AlternativeComparison? comparison) =>
         new(VolumeAuthors.User, DecisionKinds.Swap, scope, slots.Count == sessionsRequested ? DecisionStatuses.Applied : DecisionStatuses.PartiallyApplied,
             DecisionReasons.UserChoice, original, replacement, slots, decidedAt, sessionsRequested, slots.Count, mesocycleId, null, comparison);
+
+    /// <summary>
+    /// The decision for any other operation that changed prescriptions, derived only from what the stored row and its trace already say: who made it (the row's
+    /// source), which sessions it removed and created, and which exercises took another's place as a consequence. <paramref name="reason"/> is the user's choice
+    /// for a user operation and absent for an engine one (the recorder fills the engine's reasons).
+    /// </summary>
+    public static DecisionRecord? ForOperation(
+        string kind, string source, string? scope, DateTimeOffset decidedAt, IReadOnlyCollection<SessionChange> changes, Guid? originWorkoutLogId)
+    {
+        if (changes.Count == 0 || !DecisionKinds.All.Contains(kind) || source is not (VolumeAuthors.Engine or VolumeAuthors.User or VolumeAuthors.Administrator)) return null;
+        var touched = changes.Select(c => c.SessionId).Distinct().ToList();
+        var replacements = new List<ExerciseReplacement>();
+        var chosenBy = DecisionKinds.AuthorsExercises(kind) ? source : VolumeAuthors.Engine;
+        foreach (var change in changes.Where(c => c.After is not null))
+        {
+            var before = change.Before is null ? [] : PrescriptionJson.Read(change.Before).Select(e => e.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var afterIds = PrescriptionJson.Read(change.After!).Select(e => e.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var left = before.Where(id => !afterIds.Contains(id)).ToList();
+            foreach (var e in PrescriptionJson.Read(change.After!))
+                if (PrescriptionJson.SwappedFrom(change.After!, e.ExerciseId) is { Length: > 0 } original && !before.Contains(e.ExerciseId))
+                    // The exercise that really left the session (a swap of a swap keeps the first exercise as its mark); the mark only when the session does not say.
+                    replacements.Add(new ExerciseReplacement(change.SessionId, left.Count == 1 ? left[0] : original, e.ExerciseId, chosenBy));
+        }
+        var slots = touched.Select(id => new SlotSupersession(id, SupersedesBasis.Nothing, null)).ToList();
+        return new DecisionRecord(source, kind, scope, DecisionStatuses.Applied, source == VolumeAuthors.User ? DecisionReasons.UserChoice : null, null, null,
+            slots, decidedAt, touched.Count, touched.Count, changes.First().MesocycleId, originWorkoutLogId, null)
+        {
+            EndedSessions = changes.Where(c => c.Operation == PrescriptionChangeTrace.Removed).Select(c => c.SessionId).Distinct().ToList(),
+            CreatedSessions = changes.Where(c => c.Operation == PrescriptionChangeTrace.Added).Select(c => c.SessionId).Distinct().ToList(),
+            Replacements = replacements
+        };
+    }
 
     /// <summary>The decision for an exercise the user added to one session. It replaced nothing and reaches that session only.</summary>
     public static DecisionRecord ForUserAddition(string added, DateTimeOffset decidedAt, Guid mesocycleId, Guid sessionId) =>
@@ -197,11 +294,15 @@ public sealed record DecisionLink(Guid AdaptationId, string Author, string Kind,
 /// <summary>
 /// Who stands behind an exercise in a session. <see cref="EngineReasonApplies"/> is true only when the exercise is still the engine's own selection
 /// from generation: after any recorded decision, and after a swap whose author cannot be told, the engine's reason for the original does not describe it.
+/// <see cref="EndedBy"/> is the decision that removed the session (a regeneration, a days change, a manual rewrite): what was decided there stays in the
+/// history but no longer applies.
 /// </summary>
-public sealed record SlotAuthorship(string ExerciseId, string? Author, bool EngineReasonApplies, string Basis, IReadOnlyList<DecisionLink> Chain);
+public sealed record SlotAuthorship(string ExerciseId, string? Author, bool EngineReasonApplies, string Basis, IReadOnlyList<DecisionLink> Chain, Guid? EndedBy = null);
 
 public static class DecisionHistory
 {
+    private sealed record Hit(StoredDecision Row, DecisionRecord Record, string Author, string Basis, Guid? Previous, string? Original, string? ReplacedExercise);
+
     /// <summary>
     /// What the next decision about <paramref name="exerciseId"/> in <paramref name="sessionId"/> replaces: the newest recorded decision that put the
     /// exercise there, else the engine's own selection, else (a swap mark with no record) an unrecorded change.
@@ -209,8 +310,8 @@ public static class DecisionHistory
     public static SlotSupersession Resolve(Guid sessionId, string exerciseId, string? swappedFrom, IEnumerable<StoredDecision> prior)
     {
         var rows = prior.ToList();
-        var link = Newest(sessionId, exerciseId, rows);
-        if (link is not null) return new SlotSupersession(sessionId, SupersedesBasis.Adaptation, link.Value.Row.AdaptationId);
+        var hit = Newest(sessionId, exerciseId, rows, null);
+        if (hit is not null) return new SlotSupersession(sessionId, SupersedesBasis.Adaptation, hit.Row.AdaptationId);
         return new SlotSupersession(sessionId, ChainEndsAtEngine(swappedFrom, rows) ? SupersedesBasis.EngineSelection : SupersedesBasis.UnrecordedChange, null);
     }
 
@@ -219,20 +320,42 @@ public static class DecisionHistory
     {
         var chain = new List<DecisionLink>();
         var seen = new HashSet<Guid>();
-        var current = Newest(sessionId, exerciseId, all);
+        var hit = Newest(sessionId, exerciseId, all, null);
         string basis = ChainEndsAtEngine(swappedFrom, all) ? SupersedesBasis.EngineSelection : SupersedesBasis.UnrecordedChange;
-        while (current is { } hit && seen.Add(hit.Row.AdaptationId))
+        while (hit is not null && seen.Add(hit.Row.AdaptationId))
         {
-            var slot = hit.Record.Slots.FirstOrDefault(s => s.SessionId == sessionId);
-            chain.Add(new DecisionLink(hit.Row.AdaptationId, hit.Record.Author, hit.Record.Kind, hit.Record.OriginalExerciseId, hit.Record.ReplacementExerciseId, hit.Record.DecidedAt, slot?.Basis ?? SupersedesBasis.Nothing));
-            basis = slot?.Basis ?? SupersedesBasis.Nothing;
-            if (slot is not { Basis: SupersedesBasis.Adaptation, AdaptationId: { } previous }) break;
-            var row = all.FirstOrDefault(r => r.AdaptationId == previous);
-            var reading = row is null ? null : DecisionAuthorship.Read(row.ChangesJson);
-            current = reading is { State: DecisionReadState.Valid, Record: { } rec } ? (row!, rec) : null;
+            Hit? next = hit.Basis != SupersedesBasis.Adaptation ? null
+                : hit.Previous is { } previous ? ById(previous, sessionId, all)
+                : hit.ReplacedExercise is { } from ? Newest(sessionId, from, all, hit.Row) : null;
+            // A consequence-swap with nothing older behind it replaced what the engine had chosen.
+            var linkBasis = hit.Basis == SupersedesBasis.Adaptation && hit.Previous is null && next is null ? SupersedesBasis.EngineSelection : hit.Basis;
+            chain.Add(new DecisionLink(hit.Row.AdaptationId, hit.Author, hit.Record.Kind, hit.Original ?? hit.Record.OriginalExerciseId, hit.Record.ReplacementExerciseId ?? exerciseId, hit.Record.DecidedAt, linkBasis));
+            basis = linkBasis;
+            hit = next;
         }
         var author = chain.Count > 0 ? chain[0].Author : basis == SupersedesBasis.EngineSelection ? VolumeAuthors.Engine : null;
-        return new SlotAuthorship(exerciseId, author, chain.Count == 0 && basis == SupersedesBasis.EngineSelection, basis, chain);
+        return new SlotAuthorship(exerciseId, author, chain.Count == 0 && basis == SupersedesBasis.EngineSelection, basis, chain, EndedBy(sessionId, all));
+    }
+
+    /// <summary>The decision that removed the session, if any. A removed session keeps its decisions in the history; none of them applies any more.</summary>
+    public static Guid? EndedBy(Guid sessionId, IEnumerable<StoredDecision> rows)
+    {
+        Guid? ended = null;
+        foreach (var row in Ordered(rows))
+            if (DecisionAuthorship.Read(row.ChangesJson) is { State: DecisionReadState.Valid, Record: { } rec } && rec.EndedSessions.Contains(sessionId)) ended = row.AdaptationId;
+        return ended;
+    }
+
+    private static IEnumerable<StoredDecision> Ordered(IEnumerable<StoredDecision> rows) => rows.OrderBy(r => r.AppliedAt).ThenBy(r => r.AdaptationId);
+
+    private static Hit? ById(Guid id, Guid sessionId, IEnumerable<StoredDecision> rows)
+    {
+        var row = rows.FirstOrDefault(r => r.AdaptationId == id);
+        if (row is null || DecisionAuthorship.Read(row.ChangesJson) is not { State: DecisionReadState.Valid, Record: { } rec }) return null;
+        var slot = rec.Slots.FirstOrDefault(x => x.SessionId == sessionId);
+        if (slot is not null && rec.ReplacementExerciseId is not null) return new Hit(row, rec, rec.Author, slot.Basis, slot.AdaptationId, rec.OriginalExerciseId, null);
+        if (rec.Replacements.FirstOrDefault(r => r.SessionId == sessionId) is { } replaced) return new Hit(row, rec, replaced.ChosenBy, SupersedesBasis.Adaptation, null, replaced.From, replaced.From);
+        return new Hit(row, rec, rec.Author, SupersedesBasis.Nothing, null, null, null);
     }
 
     /// <summary>
@@ -242,16 +365,24 @@ public static class DecisionHistory
     private static bool ChainEndsAtEngine(string? swappedFrom, IEnumerable<StoredDecision> rows) =>
         string.IsNullOrEmpty(swappedFrom) && rows.All(r => DecisionAuthorship.Read(r.ChangesJson).State != DecisionReadState.Unreadable);
 
-    private static (StoredDecision Row, DecisionRecord Record)? Newest(Guid sessionId, string exerciseId, IEnumerable<StoredDecision> rows)
+    /// <summary>
+    /// The newest decision that put the exercise in the session: one that names it as its replacement there, one whose consequences swapped it in, or one that
+    /// created the session with exercises of the user's own. <paramref name="before"/> limits the search to decisions older than that row.
+    /// </summary>
+    private static Hit? Newest(Guid sessionId, string exerciseId, IEnumerable<StoredDecision> rows, StoredDecision? before)
     {
-        (StoredDecision, DecisionRecord)? best = null;
-        foreach (var row in rows.OrderBy(r => r.AppliedAt).ThenBy(r => r.AdaptationId))
+        Hit? best = null;
+        foreach (var row in Ordered(rows))
         {
-            var reading = DecisionAuthorship.Read(row.ChangesJson);
-            if (reading is not { State: DecisionReadState.Valid, Record: { } rec }) continue;
-            if (!string.Equals(rec.ReplacementExerciseId, exerciseId, StringComparison.OrdinalIgnoreCase)) continue;
-            if (rec.Slots.All(s => s.SessionId != sessionId)) continue;
-            best = (row, rec);
+            if (before is not null && (row.AppliedAt, row.AdaptationId).CompareTo((before.AppliedAt, before.AdaptationId)) >= 0) continue;
+            if (DecisionAuthorship.Read(row.ChangesJson) is not { State: DecisionReadState.Valid, Record: { } rec }) continue;
+            var slot = rec.Slots.FirstOrDefault(s => s.SessionId == sessionId);
+            if (slot is not null && string.Equals(rec.ReplacementExerciseId, exerciseId, StringComparison.OrdinalIgnoreCase))
+                best = new Hit(row, rec, rec.Author, slot.Basis, slot.AdaptationId, rec.OriginalExerciseId, null);
+            else if (rec.Replacements.FirstOrDefault(r => r.SessionId == sessionId && string.Equals(r.To, exerciseId, StringComparison.OrdinalIgnoreCase)) is { } replaced)
+                best = new Hit(row, rec, replaced.ChosenBy, SupersedesBasis.Adaptation, null, replaced.From, replaced.From);
+            else if (rec.CreatedSessions.Contains(sessionId) && DecisionKinds.AuthorsExercises(rec.Kind))
+                best = new Hit(row, rec, rec.Author, SupersedesBasis.Nothing, null, null, null);
         }
         return best;
     }
