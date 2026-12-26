@@ -449,9 +449,10 @@ public sealed class SequentialEvaluationTests
     public void TheSteeringSeamIsImplementedOnlyByThePassThroughsAndTheObjectiveRule()
     {
         var implementers = ProductFiles().Where(f => Regex.IsMatch(File.ReadAllText(f), @"class\s+\w+[^{]*:\s*[^{]*\bISelectionSteering\b")).Select(Path.GetFileName).Order(StringComparer.Ordinal).ToArray();
-        Assert.Equal(["InheritedConstraintDeclaration.cs", "ObjectiveSteering.cs"], implementers);
+        // CompositeSelectionObserver (F13.5) is a pass-through too: it only forwards the question to the observer the caller already uses and answers nothing itself.
+        Assert.Equal(["CompositeSelectionObserver.cs", "InheritedConstraintDeclaration.cs", "ObjectiveSteering.cs"], implementers);
         var users = ProductFiles().Where(f => File.ReadAllText(f).Contains("ISelectionSteering", StringComparison.Ordinal)).Select(Path.GetFileName).Order(StringComparer.Ordinal).ToArray();
-        Assert.Equal(["InheritedConstraintDeclaration.cs", "ObjectiveSteering.cs", "TrainingSelectionAccessories.cs", "TrainingSelectionRun.cs", "TrainingSelectionShortfall.cs", "TrainingSelectionSteering.cs"], users);
+        Assert.Equal(["CompositeSelectionObserver.cs", "InheritedConstraintDeclaration.cs", "ObjectiveSteering.cs", "TrainingSelectionAccessories.cs", "TrainingSelectionRun.cs", "TrainingSelectionShortfall.cs", "TrainingSelectionSteering.cs"], users);
     }
 
     [Fact]
