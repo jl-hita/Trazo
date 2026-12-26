@@ -495,7 +495,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 TrainingProgressionRule.DoubleProgression, "Elegido por el usuario.",
                 candidate.PrimaryMuscleGroups, candidate.SecondaryMuscleGroups,
                     EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], Technique: exercise.Technique,
-                    MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude);
+                    MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude, ParticipationUnknown: candidate.ParticipationUnknown);
         }).ToList();
         var json = PrescriptionJson.Serialize(prescription,
             day.Exercises.Where(e => e.SupersetGroup is not null).ToDictionary(e => e.ExerciseId, e => e.SupersetGroup!),
@@ -978,7 +978,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             var candidates = next.Candidates.Select(c => pending.First(s => s.Id == c.Id)).Select(s => new RecoveryCandidate(
                 s.Id, s.SequenceIndex, s.Title,
                 PrescriptionJson.Read(PrescriptionJson.CompleteStimulus(s.PrescriptionJson, stimulus)).Select(e => new RecoveryPlannedExercise(
-                    e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, e.ExerciseId, Coefficients(e))).ToList())).ToList();
+                    e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, e.ExerciseId, Coefficients(e), NotCounted(e))).ToList())).ToList();
             var recommendation = RecoveryAdvisor.Recommend(
                 candidates, await RecoveryHistoryAsync(userId, clock.GetUtcNow(), ct), clock.GetUtcNow(), ExperienceOf(plan), Lang,
                 await RecoveryCardioAsync(userId, clock.GetUtcNow(), ct));
@@ -1831,7 +1831,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                     exercise.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(exercise),
                     LoggedSets.EffectiveCount(group), LoggedSets.RecoveryRir(group),
                     loaded.Contains(group.Key) || exercise.PrimaryMuscleGroups.Any(m => tired.Contains(m.ToString())), exercise.ExerciseId,
-                    Coefficients(exercise)));
+                    Coefficients(exercise), NotCounted(exercise)));
             }
             exposures.Add(new RecoveryExposure(log.PerformedAt, exercises, log.Recovery, log.SessionRpe, log.PainReported));
         }
@@ -2065,18 +2065,19 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 .Select(e => new { e.Id, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct))
             .Where(e => context.Contributions.Covers(e.Id))
             .ToDictionary(e => e.Id, e => (Primary: (IReadOnlyList<string>)e.PrimaryMuscles, Secondary: (IReadOnlyList<string>)e.EffectiveSecondaryMuscles,
-                Coefficients: context.Contributions.Contributions(e.Id, e.MuscleContributions)));
+                Coefficients: context.Contributions.Contributions(e.Id, e.MuscleContributions),
+                Without: NullIfEmpty(context.Contributions.ParticipatingWithoutMagnitude(e.Id)), Unknown: NullIfEmpty(context.Contributions.ParticipationUnknown(e.Id))));
 
         var windowStart = now.AddDays(-7);
         var workouts = recent.Where(l => l.PerformedAt > windowStart).Select(l => new DoseWorkout(l.PerformedAt,
             l.Sets.Where(s => s.Completed && muscles.ContainsKey(s.ExerciseId)).GroupBy(s => s.ExerciseId)
-                .Select(g => new DoseExercise(g.Key, muscles[g.Key].Primary, muscles[g.Key].Secondary, LoggedSets.EffectiveCount(g), muscles[g.Key].Coefficients)).ToList())).ToList();
+                .Select(g => new DoseExercise(g.Key, muscles[g.Key].Primary, muscles[g.Key].Secondary, LoggedSets.EffectiveCount(g), muscles[g.Key].Coefficients, muscles[g.Key].Without, muscles[g.Key].Unknown)).ToList())).ToList();
 
         var slot = SlotsOf(plan).FirstOrDefault(s => s.Contains(position.Week));
         var blockSessions = slot is null ? [] : prescribed.Where(s => slot.Contains(s.Week)).ToList();
         var stored = await StoredStimulusAsync(ct);
         var perSession = blockSessions.Select(s => (IReadOnlyList<DoseExercise>)PrescriptionJson.Read(PrescriptionJson.CompleteStimulus(s.Json, stored))
-            .Select(e => new DoseExercise(e.ExerciseId, e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, Coefficients(e))).ToList());
+            .Select(e => new DoseExercise(e.ExerciseId, e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, Coefficients(e), WithoutMagnitude(e), UnknownParticipation(e))).ToList());
         return new RollingLoadView(7, windowStart, now, workouts.Count, plan.SessionsPerPeriod,
             LoadMetrics.ObservedSessionsPerSevenDays(recent.Select(l => l.PerformedAt).ToList(), now),
             LoadMetrics.Dose(workouts), slot is null ? [] : LoadMetrics.PrescribedPerSevenDays(perSession, slot.Weeks));
@@ -2849,7 +2850,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             candidate.ExerciseId, candidate.CatalogVersion, candidate.Name, prescribed.Count == 0 ? 1 : prescribed.Max(e => e.Order) + 1, sets,
             min, max, request.TargetRir ?? 2m, rest, TrainingProgressionRule.DoubleProgression, "Añadido por el usuario a esta sesión.",
             candidate.PrimaryMuscleGroups, candidate.SecondaryMuscleGroups,
-                    EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude);
+                    EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude, ParticipationUnknown: candidate.ParticipationUnknown);
         var beforeAdd = session.PrescriptionJson;
         Store(session, Closed(plan, LimitationRules.ProtectStored(
             PrescriptionJson.AppendExtra(session.PrescriptionJson, exercise), plan.Limitations, LimitationRules.PressIds(candidates)),
@@ -3173,6 +3174,21 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     private static List<string> EffectiveSecondary(TrainingExercisePrescription exercise) =>
         (exercise.EffectiveSecondaryMuscleGroups ?? []).Select(m => m.ToString()).ToList();
+
+    /// <summary>The muscles a prescription says take part with no estimable magnitude, by name; null when it says none (every prescription made before the state existed).</summary>
+    private static List<string>? WithoutMagnitude(TrainingExercisePrescription exercise) =>
+        exercise.ParticipatingWithoutMagnitude is { Count: > 0 } list ? list.Select(m => m.ToString()).ToList() : null;
+
+    /// <summary>The muscles a prescription says have an unknown participation, by name; null when it says none.</summary>
+    private static List<string>? UnknownParticipation(TrainingExercisePrescription exercise) =>
+        exercise.ParticipationUnknown is { Count: > 0 } list ? list.Select(m => m.ToString()).ToList() : null;
+
+    /// <summary>For the consumers that only exclude (recovery): both states take no default and count nothing, so they travel together.</summary>
+    private static List<string>? NotCounted(TrainingExercisePrescription exercise) =>
+        (WithoutMagnitude(exercise) ?? []).Concat(UnknownParticipation(exercise) ?? []).Distinct().ToList() is { Count: > 0 } all ? all : null;
+
+    /// <summary>The same two lists from the configuration, by muscle name; null when it declares none for the exercise.</summary>
+    private static List<string>? NullIfEmpty(IReadOnlyList<string> names) => names.Count > 0 ? names.ToList() : null;
 
     /// <summary>The coefficients a prescription carries, by muscle name; null for those stored before them.</summary>
     private static Dictionary<string, decimal>? Coefficients(TrainingExercisePrescription exercise) =>

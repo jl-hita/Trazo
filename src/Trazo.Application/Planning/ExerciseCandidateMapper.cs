@@ -66,6 +66,7 @@ public static class ExerciseCandidateMapper
                 AllowedTechniques: ParseAll<TrainingTechniqueType>(item.AllowedTechniques),
                 MuscleContributions: TrainingStimulus.Parse(context.Contributions.Contributions(item.Id, item.MuscleContributions)),
                 ParticipatingWithoutMagnitude: ParseAll<TrainingMuscleGroup>(context.Contributions.ParticipatingWithoutMagnitude(item.Id)) is { Count: > 0 } withoutMagnitude ? withoutMagnitude : null,
+                ParticipationUnknown: ParseAll<TrainingMuscleGroup>(context.Contributions.ParticipationUnknown(item.Id)) is { Count: > 0 } unknownParticipation ? unknownParticipation : null,
                 IsUnilateral: item.IsUnilateral,
                 HypertrophyPreferredRepRange: Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions),
                 HypertrophyAllowedRepRange: Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions),

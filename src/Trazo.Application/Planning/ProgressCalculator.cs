@@ -25,7 +25,10 @@ public sealed record MuscleVolumeView(
     string Muscle, IReadOnlyList<decimal> SetsByWeek, IReadOnlyList<int>? SessionsByWeek = null,
     IReadOnlyList<decimal?>? PrescribedByWeek = null, decimal? PrescribedPerSevenDays = null, string? Priority = null,
     // The direct part of SetsByWeek (exercises that have the muscle as primary); the rest is indirect work.
-    IReadOnlyList<decimal>? DirectSetsByWeek = null);
+    IReadOnlyList<decimal>? DirectSetsByWeek = null,
+    // Sets of exercises in which the muscle takes part with no estimable magnitude / with unknown participation, by week (D-132). They are NOT in SetsByWeek. Null (not an array of zeros) when the eight weeks hold none,
+    // so a muscle the model counts fully looks exactly as it always did.
+    IReadOnlyList<decimal>? NotEstimatedSetsByWeek = null, IReadOnlyList<decimal>? UnknownSetsByWeek = null);
 
 /// <summary>What the active plan asks of the muscles: its dated sessions, the current block per seven days and the priorities.</summary>
 public sealed record ProgressProgram(
@@ -41,7 +44,8 @@ public sealed record ProgressSetRow(
 
 public sealed record ProgressExerciseInfo(
     string Name, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles,
-    IReadOnlyDictionary<string, decimal>? MuscleContributions = null, IReadOnlyList<string>? ParticipatingWithoutMagnitude = null);
+    IReadOnlyDictionary<string, decimal>? MuscleContributions = null, IReadOnlyList<string>? ParticipatingWithoutMagnitude = null,
+    IReadOnlyList<string>? ParticipationUnknown = null);
 
 /// <summary>Pure computation of the progress tab from the completed sets the user logged.</summary>
 public static class ProgressCalculator
@@ -94,6 +98,8 @@ public static class ProgressCalculator
         var sets = new Dictionary<string, decimal[]>(StringComparer.Ordinal);
         var sessions = new Dictionary<string, int[]>(StringComparer.Ordinal);
         var direct = new Dictionary<string, decimal[]>(StringComparer.Ordinal);
+        var notEstimated = new Dictionary<string, decimal[]>(StringComparer.Ordinal);
+        var unknown = new Dictionary<string, decimal[]>(StringComparer.Ordinal);
         foreach (var workout in rows.GroupBy(r => r.LogId))
         {
             var index = Index(weekStarts, WeekStart(local(workout.First().LoggedAt)));
@@ -105,11 +111,16 @@ public static class ProgressCalculator
             var exercises = workout.Where(r => known.ContainsKey(r.ExerciseId)).GroupBy(r => r.ExerciseId).Select(g => new DoseExercise(
                 g.Key, known[g.Key].PrimaryMuscles, known[g.Key].EffectiveSecondaryMuscles,
                 g.Count(r => r.Segment == 0) + LoggedSets.SegmentsWeight * g.Where(r => r.Segment > 0).Select(r => r.SetNumber).Distinct().Count(),
-                known[g.Key].MuscleContributions, known[g.Key].ParticipatingWithoutMagnitude)).ToList();
+                known[g.Key].MuscleContributions, known[g.Key].ParticipatingWithoutMagnitude, known[g.Key].ParticipationUnknown)).ToList();
             foreach (var (muscle, amount) in LoadMetrics.Direct(exercises))
             {
                 if (!direct.TryGetValue(muscle, out var values)) direct[muscle] = values = new decimal[Weeks];
                 values[index] += amount;
+            }
+            foreach (var (muscle, exposure) in LoadMetrics.UncountedExposure(exercises))
+            {
+                if (exposure.NotEstimated > 0m) { if (!notEstimated.TryGetValue(muscle, out var v)) notEstimated[muscle] = v = new decimal[Weeks]; v[index] += exposure.NotEstimated; }
+                if (exposure.Unknown > 0m) { if (!unknown.TryGetValue(muscle, out var v)) unknown[muscle] = v = new decimal[Weeks]; v[index] += exposure.Unknown; }
             }
             foreach (var (muscle, amount) in LoadMetrics.Effective(exercises))
             {
@@ -137,11 +148,12 @@ public static class ProgressCalculator
         var perSevenDays = (program?.PerSevenDays ?? []).ToDictionary(d => d.Muscle, d => d.Sets, StringComparer.Ordinal);
 
         // A muscle the plan asks for and nothing worked is shown too: that is the gap worth seeing.
-        return sets.Keys.Union(prescribed.Keys).Union(perSevenDays.Keys)
+        return sets.Keys.Union(prescribed.Keys).Union(perSevenDays.Keys).Union(notEstimated.Keys).Union(unknown.Keys)
             .Select(m => new MuscleVolumeView(
                 m, sets.GetValueOrDefault(m) ?? new decimal[Weeks], sessions.GetValueOrDefault(m) ?? new int[Weeks],
                 prescribed.GetValueOrDefault(m), perSevenDays.TryGetValue(m, out var asked) ? asked : null,
-                program?.Priorities.GetValueOrDefault(m), direct.GetValueOrDefault(m) ?? new decimal[Weeks]))
+                program?.Priorities.GetValueOrDefault(m), direct.GetValueOrDefault(m) ?? new decimal[Weeks],
+                notEstimated.GetValueOrDefault(m), unknown.GetValueOrDefault(m)))
             .OrderByDescending(m => m.SetsByWeek.Sum()).ThenByDescending(m => m.PrescribedPerSevenDays ?? 0m).ThenBy(m => m.Muscle, StringComparer.Ordinal)
             .ToList();
     }

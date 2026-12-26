@@ -320,7 +320,7 @@ public static class TrainingProgramVolumeAllocator
         foreach (var muscle in exercise.PrimaryMuscleGroups.Distinct())
         {
             // A muscle that takes part with no estimable magnitude is not direct work the model can count (F12.19): the same reading as TrainingVolumeBreakdown.
-            if (exercise.ParticipatingWithoutMagnitude?.Contains(muscle) == true) continue;
+            if (exercise.ParticipatingWithoutMagnitude?.Contains(muscle) == true || exercise.ParticipationUnknown?.Contains(muscle) == true) continue;
             volume[muscle] = volume.GetValueOrDefault(muscle) + exercise.Sets;
         }
         return volume;

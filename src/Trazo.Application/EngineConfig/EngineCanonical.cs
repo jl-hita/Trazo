@@ -26,21 +26,98 @@ public static class EngineCanonical
         "{" + string.Join(",", members.OrderBy(m => m.Key, StringComparer.Ordinal).Select(m => Quote(m.Key) + ":" + m.Value)) + "}";
 }
 
-/// <summary>What the engine reads of a muscle-contribution set: for each exercise, a value per muscle group.</summary>
-public sealed record ContributionSetContent(IReadOnlyDictionary<string, IReadOnlyDictionary<string, decimal>> Exercises)
+/// <summary>
+/// What a contribution set declares for one muscle of one exercise WITHOUT a number (D-129). A number is the fifth answer (an explicit coefficient, zero included) and is not in this list.
+/// Whether the muscle is not declared at all is the sixth, and it is the absence of a row, never one of these.
+/// </summary>
+public enum ContributionDeclaration
 {
-    public string ToCanonicalJson() => EngineCanonical.Object([new("exercises", EngineCanonical.Object(Exercises.Select(e =>
-        new KeyValuePair<string, string>(e.Key, EngineCanonical.Object(e.Value.Select(v =>
-            new KeyValuePair<string, string>(v.Key, EngineCanonical.Number(v.Value))))))))]);
+    /// <summary>The model states the muscle takes no part. For the engine it reads as an explicit zero; it is kept apart from a numeric zero so the set says WHY there is no number.</summary>
+    NotParticipating,
+    /// <summary>The muscle takes part and the model has no reliable magnitude: nothing is counted, nothing is invented, the default of the lists does not apply.</summary>
+    ParticipatesMagnitudeNotEstimated,
+    /// <summary>It is not known whether the muscle takes part: nothing is counted, it is not a zero and the default of the lists does not apply.</summary>
+    ParticipationUnknown
+}
+
+/// <summary>The only spellings a stored set may use for a declaration. Anything else is refused by the reader, never mapped to the nearest meaning.</summary>
+public static class ContributionDeclarations
+{
+    public const string NotParticipating = "notParticipating";
+    public const string ParticipatesMagnitudeNotEstimated = "participatesMagnitudeNotEstimated";
+    public const string ParticipationUnknown = "participationUnknown";
+
+    public static string Name(ContributionDeclaration declaration) => declaration switch
+    {
+        ContributionDeclaration.NotParticipating => NotParticipating,
+        ContributionDeclaration.ParticipatesMagnitudeNotEstimated => ParticipatesMagnitudeNotEstimated,
+        ContributionDeclaration.ParticipationUnknown => ParticipationUnknown,
+        _ => throw new ArgumentOutOfRangeException(nameof(declaration))
+    };
+
+    public static bool TryParse(string? name, out ContributionDeclaration declaration)
+    {
+        switch (name)
+        {
+            case NotParticipating: declaration = ContributionDeclaration.NotParticipating; return true;
+            case ParticipatesMagnitudeNotEstimated: declaration = ContributionDeclaration.ParticipatesMagnitudeNotEstimated; return true;
+            case ParticipationUnknown: declaration = ContributionDeclaration.ParticipationUnknown; return true;
+            default: declaration = default; return false;
+        }
+    }
+}
+
+/// <summary>A stored contribution set that this reader cannot read as it is written. It is raised, never repaired: there is no fallback to a number, a default or a guess.</summary>
+public sealed class ContributionContentException(string message) : FormatException(message);
+
+/// <summary>
+/// What the engine reads of a muscle-contribution set: for each exercise, a value per muscle group (the numbers) and, optionally, a declaration per muscle group that has no number (the states, D-129).
+/// A muscle may have a number or a declaration, never both; a muscle with neither is not declared, which is not a zero. The states section is written only when there is one, so the canonical form
+/// and the hash of every set without it are the ones they always had.
+/// </summary>
+public sealed record ContributionSetContent(
+    IReadOnlyDictionary<string, IReadOnlyDictionary<string, decimal>> Exercises,
+    IReadOnlyDictionary<string, IReadOnlyDictionary<string, ContributionDeclaration>>? States = null)
+{
+    public bool HasStates => States?.Any(e => e.Value.Count > 0) == true;
+
+    /// <summary>Whether the set says anything about the exercise: a number or a declaration.</summary>
+    public bool Knows(string exerciseId) => Exercises.ContainsKey(exerciseId) || (States?.ContainsKey(exerciseId) ?? false);
+
+    /// <summary>The muscles of the exercise with the given declaration, in ordinal order.</summary>
+    public IReadOnlyList<string> Declared(string exerciseId, ContributionDeclaration declaration) =>
+        States is not null && States.TryGetValue(exerciseId, out var values)
+            ? values.Where(v => v.Value == declaration).Select(v => v.Key).Order(StringComparer.Ordinal).ToList() : [];
+
+    public string ToCanonicalJson()
+    {
+        var sections = new List<KeyValuePair<string, string>>
+        {
+            new("exercises", EngineCanonical.Object(Exercises.Select(e =>
+                new KeyValuePair<string, string>(e.Key, EngineCanonical.Object(e.Value.Select(v => new KeyValuePair<string, string>(v.Key, EngineCanonical.Number(v.Value))))))))
+        };
+        if (HasStates)
+            sections.Add(new("states", EngineCanonical.Object(States!.Where(e => e.Value.Count > 0).Select(e =>
+                new KeyValuePair<string, string>(e.Key, EngineCanonical.Object(e.Value.Select(v =>
+                    new KeyValuePair<string, string>(v.Key, EngineCanonical.Quote(ContributionDeclarations.Name(v.Value))))))))));
+        return EngineCanonical.Object(sections);
+    }
 
     public string Hash() => EngineCanonical.Sha256Hex(ToCanonicalJson());
 
-    /// <summary>Reads stored content. A repeated exercise or group is an error of the content, not something to resolve silently.</summary>
+    /// <summary>
+    /// Reads stored content. A repeated exercise or group is an error of the content, not something to resolve silently. Content that is not in the vocabulary (a section nobody defined, a declaration with
+    /// another spelling, a number where a declaration goes) raises <see cref="ContributionContentException"/>: the reader never ignores a part of what it was given.
+    /// </summary>
     public static ContributionSetContent Parse(string json, out IReadOnlyList<string> duplicates)
     {
         var repeated = new List<string>();
         var result = new Dictionary<string, IReadOnlyDictionary<string, decimal>>(StringComparer.Ordinal);
+        Dictionary<string, IReadOnlyDictionary<string, ContributionDeclaration>>? states = null;
         using var document = JsonDocument.Parse(json);
+        if (document.RootElement.ValueKind != JsonValueKind.Object) throw new ContributionContentException("the content is not an object");
+        foreach (var section in document.RootElement.EnumerateObject())
+            if (section.Name is not ("exercises" or "states")) throw new ContributionContentException($"unknown section '{section.Name}'");
         foreach (var exercise in document.RootElement.GetProperty("exercises").EnumerateObject())
         {
             var values = new Dictionary<string, decimal>(StringComparer.Ordinal);
@@ -48,8 +125,23 @@ public sealed record ContributionSetContent(IReadOnlyDictionary<string, IReadOnl
                 if (!values.TryAdd(group.Name, group.Value.GetDecimal())) repeated.Add($"{exercise.Name}/{group.Name}");
             if (!result.TryAdd(exercise.Name, values)) repeated.Add(exercise.Name);
         }
+        if (document.RootElement.TryGetProperty("states", out var stateSection))
+        {
+            states = new Dictionary<string, IReadOnlyDictionary<string, ContributionDeclaration>>(StringComparer.Ordinal);
+            foreach (var exercise in stateSection.EnumerateObject())
+            {
+                var declared = new Dictionary<string, ContributionDeclaration>(StringComparer.Ordinal);
+                foreach (var group in exercise.Value.EnumerateObject())
+                {
+                    if (group.Value.ValueKind != JsonValueKind.String || !ContributionDeclarations.TryParse(group.Value.GetString(), out var declaration))
+                        throw new ContributionContentException($"{exercise.Name}/{group.Name}: '{group.Value}' is not a declaration this reader knows");
+                    if (!declared.TryAdd(group.Name, declaration)) repeated.Add($"state {exercise.Name}/{group.Name}");
+                }
+                if (!states.TryAdd(exercise.Name, declared)) repeated.Add($"state {exercise.Name}");
+            }
+        }
         duplicates = repeated;
-        return new ContributionSetContent(result);
+        return new ContributionSetContent(result, states);
     }
 }
 

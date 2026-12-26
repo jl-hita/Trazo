@@ -26,7 +26,12 @@ public enum RelationState
     /// The muscle takes part but the model has no reliable magnitude for it (F12.19). It counts nothing, it is NOT a stated zero (a zero says the muscle was evaluated and does not count) and the default
     /// of the lists does not apply. It is a different thing from NotStated (nothing was evaluated, so nothing is claimed either way).
     /// </summary>
-    ParticipatesMagnitudeNotEstimated
+    ParticipatesMagnitudeNotEstimated,
+    /// <summary>
+    /// The configuration states that it is NOT KNOWN whether the muscle takes part (F12.20, D-129). It counts nothing, it is not a stated zero (a zero says the muscle was evaluated and does not take part) and the default of the
+    /// lists does not apply. It differs from NotStated (the set says nothing at all) in that somebody looked and could not tell; and from ParticipatesMagnitudeNotEstimated in that the participation itself is open.
+    /// </summary>
+    ParticipationUnknown
 }
 
 /// <summary>
