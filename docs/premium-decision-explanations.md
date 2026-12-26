@@ -119,6 +119,8 @@ DecisionRecord
   schema, recordId, kind (selection | volume | adaptation | swap), subject (block / session / exercise / muscle ids)
   engineVersion, engineConfigId, catalogFingerprint, traceSchema
   basis: Demonstrated | Partial | NotRecorded            # confidence of the explanation (section 7)
+  author: engine | user | administrator                  # who made the decision this record describes (section 5.6)
+  supersedes: recordId?                                  # the engine record a user change replaced, kept, never edited
   facts: [ Fact ]                                         # each fact is one demonstrated statement
 
 Fact (examples of `code`)
@@ -134,6 +136,9 @@ Fact (examples of `code`)
   CONTRIBUTION.SNAPSHOT      muscle, value, role(primary|secondary)           # as stamped, not as of today
   VOLUME.CHANGE              muscle, before, after, direct{before,after}, secondary{before,after}, causes[]
   VOLUME.CAUSE               cause(SESSION_TRIMMED|EXERCISE_ADDED|EXERCISE_REMOVED|SWAP|ADAPTATION_RULE|LEARNED_TARGET|MODEL_REVISION|CONSTRAINT), exerciseId?, ruleId?
+  AUTHOR.USER_SWAP           fromExerciseId, toExerciseId, scope(session|block), similarity, lostMuscles, lostFunctions, lessLoadable
+  AUTHOR.USER_EDIT           operation(added|removed|reordered|sets|reps|rir|rest|technique), scope(session|plan)
+  AUTHOR.DURABLE_ADJUSTMENT  sessionTitle, appliedToBlock                   # a lasting user change re-applied to a later block
 ```
 
 Rules: a fact exists only if an event or a persisted before/after supports it; a record whose events were truncated or whose observer faulted is `Partial`, never silently complete; text is not stored in the record (a free-text `Explanation` stays for existing adaptations and is shown only as a legacy sentence).
@@ -156,6 +161,21 @@ Rules: a fact exists only if an event or a persisted before/after supports it; a
 * A record is immutable. The renderer for `decision-record/1` is kept for as long as such records exist; a later schema adds a renderer, never reinterprets.
 * Blocks and adaptations created before F13 have **no record**. They show "this block was generated before explanations existed", with only what is demonstrable from stored data: the exercise list, the volumes from the stored prescription, and for adaptations the stored `Explanation` text and before/after. They never receive a reconstructed rationale.
 * If the engine version later changes a rule, the old record still names the old version and configuration; the UI may say "generated with an earlier version of the engine". It never re-runs the old inputs under new rules to explain them.
+
+### 5.6 When the user changes an exercise (swaps inside an equivalence set, edits, durable adjustments)
+
+A generated plan is not only what the engine chose. The user can swap an exercise for one of the alternatives the finder proposes (or add, remove, reorder, change sets, repetitions, RIR, rest, technique), for the session only or for the rest of the block, and can make a change **durable** so that it is applied to every block generated afterwards (`plan-customisation.md`; precedence: safety > user decision > automatic adaptation > engine proposal). The explanation system has to respect that **authorship changes**:
+
+1. **A user change ends the engine's reason for that slot.** After a swap, the reason the engine recorded for the original exercise must not be shown for the replacement, and the replacement must not receive a reason the engine never evaluated. The slot reads «Lo elegiste tú» (author `user`) and, in the expanded form, the facts of the swap that **are** demonstrable: the exercise it replaced, the scope, and what the finder said about the pair (`Similarity`, `LostMuscles`, `LostFunctions`, `LessLoadable`). The original engine record is kept (`supersedes`), so the user can still ask "what had TRAZO chosen, and why?".
+2. **"Equivalence" is the finder's statement, not ours.** The alternatives of a swap are the exercises the finder judged eligible with a match level and a similarity (same / similar / different). The explanation reports that comparison; it never upgrades a `similar` to "equivalent", and a `different` stays visible as such. Choosing from the rotation pool and choosing outside it are both recorded as the user's choice.
+3. **Volume after a swap is recomputed from the stored before/after.** `PlanAdaptation.ChangesJson` already holds the exact prescription before and after with the swap's scope (`session` or `block`). A swap of a row for a pulldown changes the credited volume of several muscles (direct and secondary); `VOLUME.CAUSE = SWAP` with `author = user` says so, with the same direct/secondary split. The text must not describe a user swap as an adaptation of the system.
+4. **Durable adjustments are a different reason from engine selection.** In a later block, an exercise that is there because a lasting user change was re-applied is explained as «mantienes este cambio» (`AUTHOR.DURABLE_ADJUSTMENT`), not as something the engine picked. If the change no longer fits (the preview of a day change already names those that lose their place), the record says it was not applied and why, instead of silently disappearing.
+5. **Regeneration.** Changing the training days regenerates pending sessions and drops ad-hoc edits (durable ones are re-applied by session title). The old records stay in the history, a new engine record exists for the regenerated sessions, and the explanation of the new plan never inherits the reasons of the discarded sessions.
+6. **Automatic adaptations that swap an exercise** (the adjuster can swap) are `author = engine` with their own structured reason; user swaps and engine swaps are told apart by `PrescriptionSources` (`user`, `engine`, `admin`), which the adaptation row already stores.
+7. **Learning and continuity.** After a swap the load starts without a target of its own and the volume adaptation follows the muscle, not the exercise (`SwapContinuity`); the explanation may say the load restarts, not that the new exercise is "as good".
+8. **What the system may and may not claim about a user's choice.** It may report facts (it covers these muscles, it lacks these, it is less loadable); it must not judge the choice, praise it, or claim it is better or worse for the goal unless a recorded fact says so.
+
+Consequence for the plan: the record has an `author` and a `supersedes` link (section 5.2); F13.2 records engine decisions and F13.3 records the user's swaps and edits from the data that already exists, so no behaviour changes; F13.5 shows authorship on every card; the F13.7 scenario set includes swap, scope, durable adjustment and regeneration cases. Premium access follows the swap itself: swaps and edits of a generated plan are already Premium, so a Free user (manual plan) has no engine record to supersede.
 
 ## 6. What is missing, and the cost of each item
 
@@ -290,7 +310,7 @@ Each delivery is independent, additive, behind a server flag and does not change
 |---|---|---|---|
 | **F13.1 Contract and reason catalogue** | `decision-record/1`, reason codes, templates in Spanish and the base languages, the "never say" list, the confidence rules; pure code and tests, no storage. | F5.2 trace (done) | Each code has required facts, short and long templates, tests that a missing fact yields `Partial`/`NotRecorded` and never a sentence; a golden of rendered texts. |
 | **F13.2 Selection recorder** | `DecisionRecorder` composed with the existing observer; the record stored with the block snapshot; storage size measured. | F13.1, F9 observer composition | Plans byte-identical with and without the recorder (extends the F5.1 parity tests); record equals the trace facts of the returned attempt; tie, `NoneAvailable` and truncated runs produce the right state; size per block measured and bounded. |
-| **F13.3 Volume and adaptation facts** | Structured reason (rule id and evidence) for adaptation; weekly target and tolerance recorded; `VOLUME.CHANGE` computed from stored before/after prescriptions with direct/secondary split and causes. | F13.1; M2, M3 | Volume figures equal `TrainingStimulus` on the stored prescription; cause attribution tested per `Kind`; history records show only stored data. |
+| **F13.3 Volume and adaptation facts** | Structured reason (rule id and evidence) for adaptation; weekly target and tolerance recorded; `VOLUME.CHANGE` computed from stored before/after prescriptions with direct/secondary split and causes; authorship and `supersedes` for user swaps, edits and durable adjustments (5.6). | F13.1; M2, M3 | Volume figures equal `TrainingStimulus` on the stored prescription; cause attribution tested per `Kind`; history records show only stored data. |
 | **F13.4 API and Premium access** | Read endpoint(s) per block, session, adaptation, muscle; the subscription filter; a server flag; rate limit; no data without access. | F13.2, F13.3; `subscriptions.md` | `402` for Free generated plans, read-only for lapsed, admin bypass as today; a test that the response contains no record for a user without access. |
 | **F13.5 Android surface** | Programme, session, adaptation, volume and swap views; short/expanded; strings by code; accessibility; the lapsed state. | F13.4 | No text outside the catalogue; offline behaviour defined; translations present for the supported languages or the code falls back to the base language, never to a Spanish source string. |
 | **F13.6 History and versions** | Renderer compatibility across schema versions; "before explanations existed" state; a configuration difference shown as `MODEL_REVISION`. | F13.2 to F13.5; F10 | An old record renders identically after a renderer change; no record is re-derived. |
@@ -316,6 +336,7 @@ Not in this plan, on purpose: allocator explanations (M4), tolerance as cause (M
 | Version drift (rule changes make old records misleading) | Records carry engine version and configuration; renderers per schema; no re-derivation. |
 | Users read credited volume as a real dose | Always show direct and secondary apart; the "model estimate" line; no growth promise. |
 | Explanations become indirect adaptation for Free | Section 10; nothing is shown for manual plans; samples are labelled and contain no user data. |
+| A user swap explained with the engine's old reason | `author` and `supersedes` in the record; a test that a replaced slot never renders the superseded record's reason |
 | Scope creep to allocator and tolerance | Deferred list; each needs its own observation delivery first. |
 | i18n of sentences with numbers and plurals | Templates keyed by code and language, rendered from facts; no source-text keys. |
 | Coupling to the F12 candidate | None in the first scope; only a stamped configuration is read. |
