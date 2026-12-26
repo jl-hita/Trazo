@@ -98,3 +98,9 @@ None is needed for the first delivery. If an attribute is wanted later, the mini
 
 The backend classification is implemented (`TrainingAlternativeSuitability`) with the owner's four categories: *matches*, *close*, *partial*, *different* (Spanish: Coincide, Cercana, Parcial, Diferente). The category is a pure function of the finder's output and the dimensions list; the field is `AlternativeView.suitability`, optional. It differs from the proposal above in two points: the level is carried as `category` with a `dimensions` list (state per dimension) instead of kept/lost lists, and the three dimensions the catalogue cannot compare are always `notCompared`. See `f13-4-recorder-api-suitability.md`. The Android popup is not implemented.
 
+## Android implementation (F13.6)
+
+The swap popup now shows the four categories (Matches, Close, Partial, Different) from the `suitability` field, on the same card as before and without a second search. Each category keeps its own label (no number, no order); a short hint is added for matches, partial and different only. From `dimensions`: the primary muscles and direct functions are said as kept only when the state is `kept`; losses reuse the existing "no longer works directly" line; a different pattern and a lower load are stated from their own dimensions; the three dimensions the catalogue cannot compare are named once as "not compared" and never as good or bad. An older server (no `suitability`) or a category the app does not know keeps the earlier similarity presentation unchanged. The word "equivalent" is not used anywhere.
+
+Texts are in all 28 languages and need native review (see the Android pull request).
+

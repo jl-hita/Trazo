@@ -47,3 +47,16 @@ An explanation of "why is this exercise here" must come from something TRAZO act
 ## Update (F13.5)
 
 The engine facts of the contract are now stored and read: see `f13-5-engine-facts-and-explanations.md` (table `plan_engine_facts`, schema `engine-facts/1`, answer layout `explanation-api/1` with the `engineRecord` provenance object). A section whose facts were not stored still reads `NotRecorded`; a record that is cut, whose observer failed, or that a later engine decision touched reads `Partial`.
+
+## Update (F13.6)
+
+Android now consumes the contract (Android repository, F13.6 pull request, not merged). What the app does with each part:
+
+* `contract` must start with `explanation-api/1`; anything else reads as "unavailable". Fields are only ever added, and unknown ones are ignored.
+* **Five states, never mixed:** recorded (complete engine record, or a stored decision of the user), incomplete (`engineRecord.complete = false`, every stored fact still shown), not recorded (an engine exercise with no `engineRecord`), manual plan (the app does not call the route; a 400 from the route is read as the same state), unavailable (error, unreadable answer, unknown contract).
+* `access = "history"` (a lapsed Premium) shows the recorded reasons with one quiet line; the app invents no other rule.
+* Fact codes are translated from one catalogue (`ExplanationModel`); a code the app does not know is kept with a fallback sentence that shows its code and values, never hidden. `NotApplicable` sections are left out, `NotRecorded` ones are named once.
+* Numbers come as invariant text and are only formatted for the language (no arithmetic, no rounding beyond the locale).
+
+Review of F13.5 questions made for this delivery: (1) deletion paths: account deletion removes the rows explicitly and the foreign keys cascade; no other path removes them. (2) Pairing by week and title: **a defect was found and fixed in the F13.6 backend branch** (sessions of one week with the same title cannot be told apart, so none of them is claimed; regression test added). (3) `complete = false` hides nothing: stored facts are still returned, only marked. (4) A new session time writes no new reasons and reads as "no new reasons", while a later decision on the session reads as "incomplete"; the two are different states.
+

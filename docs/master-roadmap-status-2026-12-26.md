@@ -107,14 +107,16 @@ Did not: store the engine's reasons; change generation, volume targets, coeffici
 
 A capability is not called complete because one column is filled. "Chain" means the open pull requests 449–452; nothing in them runs in production until the owner merges and deploys.
 
-| Capability | Implemented | Integrated in generation | Persisted | Exposed by API | Shown in Android | Validated on a device |
-|---|---|---|---|---|---|---|
-| Authorship of every decision kind | yes (chain) | n/a (operations) | yes, in the adaptation record | via the explanation route | no | no |
-| Engine's own reasons per exercise | yes (chain) | yes: new plan, next block, days change | yes, append-only table | via the explanation route | no | no |
-| Explanation route and Premium rules | yes (chain) | n/a | n/a | yes (not deployed) | no | no |
-| Alternative suitability (4 categories) | yes (chain) | n/a | not stored (recomputed) | yes, optional field (not deployed) | no | no |
-| Volume parts (direct, no magnitude, unknown) in statistics | yes (merged chain F12.20 on 449) | yes | in prescriptions | yes, nullable fields | no | no |
-| Performed volume | service only | n/a | n/a | no | no | no |
+| Capability | Implemented | Integrated in generation | Persisted | Exposed by API | Consumed by Android | Shown in the interface | Validated on a device |
+|---|---|---|---|---|---|---|---|
+| Authorship of every decision kind | yes (chain) | n/a (operations) | yes, in the adaptation record | via the explanation route | yes, as the authorship section (Android F13.6 branch, not merged) | yes, in the explanation sheet | no |
+| Engine's own reasons per exercise | yes (chain) | yes: new plan, next block, days change | yes, append-only table | via the explanation route | yes (Android F13.6 branch) | yes, "Why this exercise?" on the session screen | no |
+| Explanation route and Premium rules | yes (chain) | n/a | n/a | yes (not deployed) | yes: full, history, manual and error states kept apart | yes | no |
+| Alternative suitability (4 categories) | yes (chain) | n/a | not stored (recomputed) | yes, optional field (not deployed) | yes, optional field (older server: earlier presentation kept) | yes, in the swap popup | no |
+| Volume parts (direct, secondary, total, no magnitude, unknown) in statistics | yes (merged chain F12.20 on 449) | yes | in prescriptions | yes, nullable fields; secondary = total - direct | yes, nullable fields | yes, in the muscle rows of the progress screen | no |
+| Performed volume | service only | n/a | n/a | no | no | no | no |
+
+Android work for the three rows above is the pull request of the Android repository titled F13.6 (open, not merged). Nothing in the chain or in that pull request runs for users until the owner merges and deploys both sides.
 
 ### 8. Validation still needing people
 

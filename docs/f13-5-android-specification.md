@@ -84,3 +84,8 @@ data class ExplanationResult(val contract: String, val access: String, val readO
 * Unit tests: DTO parsing with and without each new field (old server, new server); rendering rules per category/basis/state; unknown codes skipped.
 * **Device validation (not done):** Xiaomi/HyperOS release candidate — popup labels, explanation sheet (all bases), volume notes, dark/light themes, large text, and a lapsed-Premium user.
 * `minSdk` and the recommended version do not change with this delivery; if the delivery ever needs to, the owner is told with the exact values before anything is touched.
+
+## Status after F13.6
+
+Sections 1 (suitability), 2 (explanation sheet) and 3 (volume parts) are implemented in the Android F13.6 branch (not merged, not validated on a device). Deviations from this specification: the entry point is a link "Why this exercise?" on each exercise of the session screen (generated plans only); the volume parts are shown in the muscle rows of the progress screen (direct, secondary as total minus direct, and the equivalent total, plus separate notes for sets without a magnitude and with unknown participation); the block summary is unchanged. Remaining owner decisions: the final wording of the four category labels, whether the entry point should be gated by Premium in the interface (the route already answers by access), and the performed-volume policy (audience, window, tier), which is not implemented.
+
