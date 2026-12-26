@@ -7,9 +7,9 @@ This is the repository's statement of where the training-engine and explainabili
 TRAZO's engine is the part that builds and adapts training plans. The work since the last roadmap fell into four streams:
 
 1. **The muscle model** (how much each exercise works each muscle, and how that is declared): the data model, validation and reading are built and tested; the numbers themselves were researched and are not changed by this work; a candidate set exists but is **not active**. The transition from the current "explicit fallback" policy to excluding unestimated work from volume is **not proposed** until the conditions listed in the F12.20 document hold.
-2. **Who decided what** (authorship and substitutions): now recorded for the user's swaps and additions. Other operations are not yet recorded.
-3. **Explanations** (a Premium feature): the data contract and a tested builder exist; the part that records the engine's own reasons, the text, the endpoint and the screens do not.
-4. **Suitability of alternatives in the swap popup**: designed, based on measurements of the real catalogue; not built.
+2. **Who decided what** (authorship and substitutions): recorded for every plan-changing operation in the open pull request chain (swaps, additions, edits, day and limitation changes, regenerations, adaptations); not live until merged and deployed.
+3. **Explanations** (a Premium feature): the data contract, the builder, the route with its Premium rules and the recorder exist and are tested; the engine's own reasons are not yet stored, and the text and screens do not exist.
+4. **Suitability of alternatives in the swap popup**: the backend classification and field are built and tested; the popup in the app does not show it yet.
 
 Four things need people rather than code: owner decisions, a physical-device check on Xiaomi/HyperOS, native-speaker translation review and the professional review of the engine. They are listed separately so they never hold back work that does not depend on them.
 
@@ -30,14 +30,17 @@ Classes: **Merged** (in `main`); **Open PR** (implemented, not merged); **Needs 
 | F13 design: Premium explanations | Open PR 447 (based on `main`) | Open PR | documents only |
 | F12.19 estimability and policies | Open PR 448 | Open PR | candidate layer, inert |
 | F12.20 declaration, volume breakdown, performed volume | Open PR 449 | Open PR | CI green; owner confirmed the declaration location (D-134) |
-| F13.3 authorship, supersedes, explainability contract, suitability design | This delivery | Open PR | based on 449 |
-| Selection recorder and reason catalogue (F13.1, F13.2) | Not started | Needed for explanations | the explanation contract waits for it |
-| Explanation endpoint and Premium filter (F13.4) | Not started | Needs integration | after F13.1–F13.3 |
+| F13.3 authorship, supersedes, explainability contract, suitability design | Open PR 450 | Open PR | based on 449; CI green |
+| F13.4 all decision kinds recorded, selection recorder, explanation route, suitability classifier | This delivery | Open PR | based on 450; see `f13-4-recorder-api-suitability.md`; route not live until merged and deployed |
+| Selection recorder (F13.2) | Implemented and tested, not wired to production | Open PR / Owner decision | storing engine reasons needs an additive column and an observer composite; until then the route says "not recorded" |
+| Reason catalogue (F13.1) | Fact codes defined in the contract; no user text | Needs integration | wording belongs to the apps |
+| Explanation endpoint and Premium filter (F13.4) | Implemented and tested (PostgreSQL variants run in CI) | Open PR | Premium / lapsed-history / manual-plan rules in place; no screen consumes it |
 | Explanation screens (F13.5) | Not started | Needed for the Premium feature | owner decision on presentation first |
 | Android presentation of the volume parts (D-137) | Not started | Needs integration | server fields are additive and optional; apps ignore them today |
 | Performed-volume endpoint or screen | Not started | Owner decision | audience, window, Free/Premium |
-| Suitability of alternatives in the swap popup | Designed | Needs integration | see `alternative-suitability-design.md`; owner decision on labels |
-| Recording the remaining decision kinds (limitation swaps, day changes, durable adjustments, engine adaptations) | Not started | Needed for explanations | additive, uses the same record |
+| Suitability of alternatives, backend field | Implemented and tested | Open PR | four categories; additive optional field |
+| Suitability in the swap popup (Android) | Not started | Needs integration | owner decision on labels, strings in 28 languages, device check |
+| Recording the remaining decision kinds (limitation swaps, day changes, durable adjustments, engine adaptations) | Implemented and tested | Open PR | regeneration semantics in `f13-4-recorder-api-suitability.md` |
 | Policy C to B transition | Not proposed | Owner decision | seven conditions, several unmet |
 | Biceps and triceps target recalibration | Pending | Owner decision / External validation | blocked by evidence and decision, not by code |
 | Native-speaker translation review (28 languages) | Pending | External validation | does not block code; blocks claiming review quality |
@@ -51,10 +54,10 @@ Classes: **Merged** (in `main`); **Open PR** (implemented, not merged); **Needs 
 
 | Work | Needs first |
 |---|---|
-| F13.4 endpoint | F13.1 catalogue, F13.2 recorder (for engine reasons), F13.3 (done in this delivery) |
+| Engine reasons in the explanation route | storing the recorder's facts (additive column) and an observer composite; owner decision |
 | F13.5 screens | F13.4; owner decision on presentation |
 | Remaining decision kinds recorded | F13.3 record (done); each is independent |
-| Swap-popup suitability, backend | Nothing (pure function over the finder's output); owner decision on labels only for Android |
+| Swap-popup suitability, backend | Done in the open chain |
 | Swap-popup suitability, Android | Backend field |
 | Performed-volume endpoint | Owner decision (audience, window, tier) |
 | Android volume parts | Owner decision on whether to show them; backend already serves them |
@@ -64,8 +67,8 @@ Classes: **Merged** (in `main`); **Open PR** (implemented, not merged); **Needs 
 ### 3. Recommended order
 
 1. Merge the open chain in order (409 on its own; 436→446; 447 on `main`; 448; 449; this delivery). Merging is the owner's, and nothing in it activates behaviour.
-2. Backend, no decision needed: the swap-popup suitability function and field; the other decision kinds recorded; F13.1 catalogue.
-3. F13.2 selection recorder, then F13.4 endpoint behind a server flag.
+2. Backend, done in the open chain: the swap-popup suitability function and field; the other decision kinds recorded; the explanation route.
+3. Wire the selection recorder to storage (owner decision), then expose engine reasons.
 4. Owner decisions in one sitting: popup labels; presentation and lapsed-user rule for explanations; performed-volume audience; whether to show volume parts in the app.
 5. One Android release carrying the popup suitability, the volume parts and the explanation entry point, so the app is released once for all of them and the physical-device check covers them together.
 6. Final validation set across generation, substitution, progression, recovery and statistics.
@@ -89,8 +92,12 @@ Parallel from the start: translation review and professional review requests (lo
 6. Subscriptions and Premium gating verified: no explanation or adaptation reaches a Free manual plan.
 7. The documentation block delivered.
 
-### 6. What this delivery did and did not do
+### 6. What the F13.4 delivery did and did not do
 
-Did: record user swaps and additions with authorship and supersedes; define and test the explanation contract and access policy; add a guard for the paired volume states; measure the alternatives search on the real catalogue and design the popup suitability.
+Did: record every plan-changing decision kind with authorship and regeneration links; build and test the selection recorder against the real engine; add the explanation route with the Premium, lapsed-history and manual-plan rules; implement the four-category suitability and its optional field; add end-to-end persistence tests (SQLite locally, PostgreSQL in the pipeline).
 
-Did not: change generation, volume targets, coefficients or priorities; activate policy B or any candidate set; expose a new endpoint or screen; touch Android, workflows or deployment; merge anything.
+Did not: store the engine's reasons; change generation, volume targets, coefficients or priorities; activate policy B or any candidate set; add a screen; touch Android, workflows or deployment; merge, deploy, publish, seal or activate anything.
+
+### 7. Validation still needing people
+
+Physical-device check on Xiaomi/HyperOS of the release candidate (popup suitability, volume parts, explanation entry if shipped); native review of the translations; security review of the new route (user isolation is tested; the review is part of the 1.0 security work).

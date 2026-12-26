@@ -196,6 +196,10 @@ public static class PlansEndpoints
             .WithName("GetExerciseAlternatives")
             .WithSummary("Reviewed exercises that can replace one of the session, respecting level, goal, equipment and limitations.")
             .Produces<AlternativesResult>().ProducesProblem(StatusCodes.Status402PaymentRequired).ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapGet("/current/sessions/{sessionId:guid}/exercises/{exerciseId}/explanation", ExplanationAsync)
+            .WithName("GetExerciseExplanation")
+            .WithSummary("Why the exercise stands in the session, from the decisions stored for it: who decided, what it replaced, the volume it changed. Data only, no text. A lapsed Premium keeps reading what was already recorded; a manual plan has no explanations.")
+            .Produces<ExplanationResult>().ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status400BadRequest);
         group.MapPost("/current/sessions/{sessionId:guid}/exercises/{exerciseId}/swap", SwapAsync).WithName("SwapPlanExercise")
             .WithSummary("Replaces an exercise of a pending session (optionally in the rest of the block) with one of its alternatives.")
             .Produces<SessionView>().ProducesProblem(StatusCodes.Status400BadRequest)
@@ -560,6 +564,14 @@ public static class PlansEndpoints
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         if (limit is < 1 or > 10) return Results.ValidationProblem(new Dictionary<string, string[]> { ["limit"] = ["Debe estar entre 1 y 10."] });
         var result = await plans.GetAlternativesAsync(userId, sessionId, exerciseId.Trim().ToLowerInvariant(), limit, ct);
+        return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
+
+    private static async Task<IResult> ExplanationAsync(
+        Guid sessionId, string exerciseId, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        var result = await plans.GetExplanationAsync(userId, sessionId, exerciseId.Trim().ToLowerInvariant(), ct);
         return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
     }
 
