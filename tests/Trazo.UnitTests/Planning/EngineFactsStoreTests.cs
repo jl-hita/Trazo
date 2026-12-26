@@ -103,6 +103,21 @@ public sealed class EngineFactsStoreTests
     }
 
     [Fact]
+    public void TwoSessionsOfAWeekWithTheSameTitleCannotBeToldApartSoNeitherIsClaimed()
+    {
+        var (generation, saved) = Block(record: true);
+        var week = generation.Sessions.GroupBy(s => s.WeekNumber).First(g => g.Count() >= 2).Key;
+        var twins = generation.Sessions.Where(s => s.WeekNumber == week).Take(2).ToList();
+        var same = twins[0].Title;
+        var sessions = generation.Sessions.Select(s => ReferenceEquals(s, twins[1]) ? s with { Title = same } : s).ToArray();
+        var saved2 = saved.Select(s => s).ToList();
+        foreach (var s in saved2.Where(s => s.WeekNumber == week && s.Title == twins[1].Title)) s.Title = same;
+        var rows = TrainingPlanService.EngineFactsFor(Guid.NewGuid(), generation with { Sessions = sessions }, saved2, "block", null, DateTimeOffset.UnixEpoch);
+        var claimed = saved2.Where(s => s.WeekNumber == week && s.Title == same).Select(s => s.Id).ToHashSet();
+        Assert.DoesNotContain(rows, r => claimed.Contains(r.SessionId));
+    }
+
+    [Fact]
     public void AnExerciseThatIsNotTheOneTheGeneratorPlacedGetsNoRow()
     {
         var (generation, saved) = Block(record: true);

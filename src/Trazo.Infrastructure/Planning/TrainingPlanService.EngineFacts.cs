@@ -27,10 +27,12 @@ public sealed partial class TrainingPlanService
             position[session] = counter.GetValueOrDefault(session.WeekNumber);
             counter[session.WeekNumber] = position[session] + 1;
         }
+        // The pairing is by week and title: when two sessions of a week share a title it cannot tell them apart, so neither of them is claimed.
+        var ambiguous = sources.GroupBy(x => (x.WeekNumber, x.Title)).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
         var generationId = Guid.NewGuid();
         for (var i = 0; i < sources.Count; i++)
         {
-            if (!position.TryGetValue(sources[i], out var place) || saved[i].WeekNumber != sources[i].WeekNumber || saved[i].Title != sources[i].Title) continue;
+            if (ambiguous.Contains((sources[i].WeekNumber, sources[i].Title)) || !position.TryGetValue(sources[i], out var place) || saved[i].WeekNumber != sources[i].WeekNumber || saved[i].Title != sources[i].Title) continue;
             foreach (var exerciseId in PrescriptionJson.Read(saved[i].PrescriptionJson).Select(e => e.ExerciseId).Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 if (recorder.FactsFor(exerciseId, place) is not { } facts || !EngineFactsStore.HasAnyAspect(facts)) continue;
