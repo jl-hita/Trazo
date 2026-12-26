@@ -1,0 +1,122 @@
+SHADOW EVALUATION OVER THE SNAPSHOT OF THE REAL CONFIGURATION (F12.18): read only, nothing written, published, sealed, activated or connected
+reader integrated-reader-1; comparison comparison-1; potential rule P2-candidate-2
+SOURCE: the legacy capture of the effective catalogue (the function the product uses to seal configuration 1) over the 155 rows of the seed, 153 of them active. The database was not read: it is not
+reachable from the evaluation environment and no credential was used or requested. The snapshot is checked against the seed by hash; what it cannot show is any change made in the database after the seed.
+numeric set (configuration 1) caafb98f4ffe5745: 155 exercises, 276 positive values, 191 explicit zeros
+priority model 0 ce613643ff65d11a; selection rule 0 d667a3a166a81adf; companion 2c7122bf31bfee4d (462 relations, 15 references)
+manifest schema 1 (current) caa9dafac5e73646: LegacyNumericOnly; manifest schema 2 (candidate) 8fcf9385c36bfd3e: Integrated
+  info M00 manifest: no companion: the configuration is read as it was written, nothing newer is applied to it
+  warning M14 cable-pallof-press/Abdominals: the participation is unknown and the numeric set holds a number the companion does not value
+  warning M14 side-plank/Abdominals: the participation is unknown and the numeric set holds a number the companion does not value
+  info M14 companion: 9 relations participate without a magnitude and keep their historical number as an explicit fallback
+The two manifests name the same numeric set, the same priority model and the same selection rule: the candidate adds the companion and nothing else. Priority model and selection rule therefore
+cannot be a cause of any difference below, and the evaluation says so instead of reporting an empty column.
+
+POLICY A (historical number for the old consumers; no number reported by the new model)
+rows 467; fingerprint e7298258d7b3865a
+  by kind: Identical 5, Annotation 264, Semantic 198
+  by assessment: Expected 291, NotEvaluable 176
+  by cause (a row can have several): Participation 265, MagnitudeResolution 200, Potential 42, VolumePolicy 9
+  differences in the number the consumers see: 0
+
+POLICY B (the relations without a magnitude carry no number in volume)
+rows 467; fingerprint 0ad40a5dbd0c8d0a
+  by kind: Identical 5, Annotation 262, Semantic 189, Numeric 2, NumericAndSemantic 9
+  by assessment: Expected 282, PotentiallyProblematic 11, NotEvaluable 174
+  by cause (a row can have several): Participation 265, MagnitudeResolution 200, Potential 42, VolumePolicy 11
+  differences in the number the consumers see: 11
+    band-pull-apart/Deltoids: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    cable-pallof-press/Abdominals: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,Participation,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    cable-pallof-press/Obliques: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    captains-chair-knee-raise/Abdominals: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    dead-bug/Abdominals: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    face-pull/Deltoids: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    hanging-knee-raise/Abdominals: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    hanging-leg-raise/Abdominals: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    lying-leg-raise/Abdominals: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    plank/Abdominals: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+    side-plank/Abdominals: 1.0 to -; PotentiallyProblematic; causes VolumePolicy,Participation,MagnitudeResolution; a number that existed is gone: a consumer that reads the absence as zero changes behaviour
+
+POLICY C (transition: the historical number stays as a marked fallback)
+rows 467; fingerprint e7298258d7b3865a
+  by kind: Identical 5, Annotation 264, Semantic 198
+  by assessment: Expected 291, NotEvaluable 176
+  by cause (a row can have several): Participation 265, MagnitudeResolution 200, Potential 42, VolumePolicy 9
+  differences in the number the consumers see: 0
+
+SEMANTIC DIFFERENCES BY MUSCLE GROUP (policy C; rows where the candidate says something the current reading cannot)
+group          semantic  notEvaluable  annotation
+Abdominals           13             9           7
+Abductors             0             0           3
+Adductors             0             0          14
+Biceps                1             1          31
+Calves               10            10           8
+Chest                 0             0          18
+Deltoids             48            46          21
+ErectorSpinae        18            18           4
+Forearms             12            12           1
+Glutes               10            10          34
+Hamstrings           26            11          13
+HipFlexors            3             3           4
+Lats                  5             5          26
+Obliques             12            11           1
+Quadriceps            6             6          22
+RotatorCuff           1             1           1
+Serratus              4             4           0
+TibialisAnterior        0             0           1
+Triceps               2             2          29
+UpperBack            27            27          26
+
+POTENTIAL, P2-candidate-2 AGAINST P2-candidate-1 AND THE ACTIVE TIER
+High under P2-candidate-1 47; High under P2-candidate-2 36; capped at Medium for lack of registry evidence 11
+The cap changes no number and no relation of the product; it changes only what the candidate says about how much is known.
+exercise                          muscle      active        P2-1    P2-2    evidence            confidence foundation    rule
+barbell-bulgarian-split-squat     Glutes      High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+barbell-bulgarian-split-squat     Quadriceps  High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+bulgarian-split-squat             Glutes      High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+chin-ups                          Lats        High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+lat-pulldown                      Lats        High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+one-arm-seated-cable-row          Lats        High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+one-arm-seated-cable-row          UpperBack   High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+pull-up                           Lats        High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+single-arm-db-row                 Lats        High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+v-bar-lat-pulldown                Lats        High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+weighted-pull-up                  Lats        High          High    Medium  Insufficient        Very low   Insufficient  P2-candidate-2: High rested on a reasoning that no registry evidence supports or contradicts: capped at Medium (D-112).
+Potential levels under P2-candidate-2: High 36, Medium 129, Low 24, NotEvaluated 84
+
+THE THREE SYNERGIST CASES (what the registry records; EMG is not translated into a coefficient)
+bench-press/Triceps: P2 Medium; alternative 1 High; alternative 2 Medium; candidate magnitude 0.5 [0.3 to 0.7] (Judgement)
+  trial REF-0009 (abstract): the bench press grew the triceps in a 10-week randomised trial (MRI); no isolation arm to compare with; comparison with the reference exercise: NoComparison
+  limits: it shows the bench press grows the triceps, not by how much against an extension; abstract only
+lat-pulldown/Biceps: P2 Medium; alternative 1 High; alternative 2 High; candidate magnitude 0.5 [0.3 to 0.9] (Judgement)
+  trial RX-0029 (partial text) and RX-0005 (abstract): wide-grip lat pulldown +6.10 % against barbell curl +5.83 % in elbow flexor thickness, 29 untrained men, 10 weeks, 3 sets of 8 to 12 to failure; no difference; comparison with the reference exercise: NoDifference
+  limits: one trial of untrained men; the endpoint is the whole elbow flexor group, not the biceps alone; no confidence interval in the registry
+single-arm-db-row/Biceps: P2 Medium; alternative 1 High; alternative 2 Medium; candidate magnitude 0.5 [0.3 to 0.7] (Judgement)
+  trial RX-0028 (abstract): one-arm dumbbell row +5.16 % against curl +11.06 % in elbow flexor thickness, 10 untrained men, 8 weeks; comparison with the reference exercise: LowerThanReference
+  limits: ten untrained men; abstract only; endpoint is the elbow flexor group
+Reading: the row is Medium because the only direct comparison found it clearly below the curl; the pulldown has the evidence that would justify High (a direct comparison that found no difference) but from one
+trial of untrained men measured on the whole elbow flexor group; the bench press and the triceps have a direct trial that shows growth and no comparison. Neither alternative is adopted: both stay as variants.
+A consequence for the candidate magnitude: the pulldown trial's ratio (6.10 / 5.83 = 1.05) lies outside the judgement range [0.3 to 0.9] the companion records for the pulldown, and the row trial's ratio
+(5.16 / 11.06 = 0.47) lies inside the range of the row. The pulldown range is flagged for review; no value is changed.
+
+REFERENCE PROTOCOL (the ten criteria, the coherence with biomechanics, the scope of the extrapolation and the owner's approval; the approvals register is read, never written)
+approvals on record: 0
+family            declared        technical       final           approval      coherence      scope          missing
+REF-Chest-1       Provisional     Provisional     Provisional     NotRequested  Partial        Partial        LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Lats-1        Provisional     Provisional     Provisional     NotRequested  Partial        Partial        LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-UpperBack-0   NotEstablished  NotEstablished  NotEstablished  NotRequested  NotAssessable  NotAssessable  AnatomicalDefinition, ReferenceExercises, LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability, ExtrapolationScope
+REF-Deltoids-0    NotEstablished  NotEstablished  NotEstablished  NotRequested  NotAssessable  NotAssessable  AnatomicalDefinition, ReferenceExercises, LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability, ExtrapolationScope
+REF-Deltoids-LAT  Provisional     Provisional     Provisional     NotRequested  Partial        Partial        LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Biceps-1      Provisional     Provisional     Provisional     NotRequested  Partial        Partial        LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Triceps-1     Provisional     Provisional     Provisional     NotRequested  Partial        Partial        LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Quadriceps-1  Provisional     Provisional     Provisional     NotRequested  Partial        Partial        LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Hamstrings-1  Provisional     Provisional     Provisional     NotRequested  Partial        Partial        LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Glutes-1      Provisional     Provisional     Provisional     NotRequested  Partial        Partial        LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Calves-0      NotEstablished  NotEstablished  NotEstablished  NotRequested  NotAssessable  NotAssessable  AnatomicalDefinition, ReferenceExercises, LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability, ExtrapolationScope
+REF-Abdominals-0  NotEstablished  NotEstablished  NotEstablished  NotRequested  NotAssessable  NotAssessable  AnatomicalDefinition, ReferenceExercises, LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability, ExtrapolationScope
+REF-Obliques-0    NotEstablished  NotEstablished  NotEstablished  NotRequested  NotAssessable  NotAssessable  AnatomicalDefinition, ReferenceExercises, LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability, ExtrapolationScope
+REF-Adductors-0   NotEstablished  NotEstablished  NotEstablished  NotRequested  NotAssessable  NotAssessable  AnatomicalDefinition, ReferenceExercises, LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability, ExtrapolationScope
+REF-Forearms-0    NotEstablished  NotEstablished  NotEstablished  NotRequested  NotAssessable  NotAssessable  AnatomicalDefinition, ReferenceExercises, LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability, ExtrapolationScope
+Coherence with the biomechanics and the function of the muscle is judged Partial where the reference exercises load the muscle in the way the family is used and the heads or portions are not separated; the scope of
+the extrapolation is Partial where the limitations of the family state what it does not cover. Neither is Met for any family: nothing here is established and nothing is approved.
+sha256 of this report without this line: 45cc90d0eb912622

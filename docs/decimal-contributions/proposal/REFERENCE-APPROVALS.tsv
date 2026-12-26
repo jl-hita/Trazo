@@ -1,0 +1,2 @@
+reference_id	version	approved_by	date	decision_record
+# One line per approval of the owner of the model. An empty register is the state until the owner decides; no approval is created by the code or by the tests.
