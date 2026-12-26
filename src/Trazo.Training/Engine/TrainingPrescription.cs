@@ -63,7 +63,11 @@ public sealed record TrainingExercisePrescription(
     IReadOnlyDictionary<TrainingMuscleGroup, decimal>? MuscleContributions = null,
     // What the exercise is for in the session. Null (not written) in older prescriptions and in what the user wrote or added.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    ExerciseRole? Role = null);
+    ExerciseRole? Role = null,
+    // The muscles that take part with no reliable magnitude, as the catalog or the configuration said when the exercise was prescribed. They count nothing and are not a zero (TrainingStimulus).
+    // Null (not written) in every prescription made before the state existed, so stored plans read and write exactly as before.
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    IReadOnlyList<TrainingMuscleGroup>? ParticipatingWithoutMagnitude = null);
 
 /// <summary>Controlled vocabulary for reviewed exercise muscle metadata.</summary>
 public enum TrainingMuscleGroup
@@ -195,6 +199,13 @@ public static class TrainingPrescriptionValidator
                     if (exercise.PrimaryMuscleGroups.Distinct().Count() != exercise.PrimaryMuscleGroups.Count)
                         errors.Add($"{exercisePrefix}: repite grupos musculares principales.");
                 }
+                if (exercise.ParticipatingWithoutMagnitude is { Count: > 0 } withoutMagnitude)
+                {
+                    if (withoutMagnitude.Any(muscle => !Enum.IsDefined(muscle)) || withoutMagnitude.Distinct().Count() != withoutMagnitude.Count)
+                        errors.Add($"{exercisePrefix}: la lista de músculos que participan sin magnitud estimada no es válida.");
+                    if (exercise.MuscleContributions is { } stated && withoutMagnitude.Any(stated.ContainsKey))
+                        errors.Add($"{exercisePrefix}: un músculo no puede participar sin magnitud estimada y tener a la vez un coeficiente declarado.");
+                }
                 if (exercise.SecondaryMuscleGroups is not null)
                 {
                     if (exercise.SecondaryMuscleGroups.Any(muscle => !Enum.IsDefined(muscle)))
@@ -232,15 +243,22 @@ public static class TrainingStimulus
     /// <summary>The muscles that count and by how much; muscles that do not count are absent.</summary>
     /// <param name="effectiveSecondary">The secondary muscles that count; all that a prescription stored before the coefficients says.</param>
     /// <param name="stated">The coefficients the exercise states. They win over the two defaults, including a zero.</param>
+    /// <param name="participatingWithoutMagnitude">
+    /// Muscles that take part with no reliable magnitude. A muscle named here counts nothing, and the default of the lists (1 for a primary, 0.5 for a counted secondary) is NOT applied to it: a default
+    /// would invent a number the model does not have. It is not a stated zero either (see <see cref="Read"/>). A coefficient the set states for the same muscle still wins, which a validator reports as a
+    /// contradiction. Null or empty changes nothing.
+    /// </param>
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Of(
         IEnumerable<TrainingMuscleGroup> primary, IEnumerable<TrainingMuscleGroup>? effectiveSecondary,
-        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated = null)
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated = null,
+        IReadOnlyCollection<TrainingMuscleGroup>? participatingWithoutMagnitude = null)
     {
         var result = new Dictionary<TrainingMuscleGroup, decimal>();
         var listed = new HashSet<TrainingMuscleGroup>();
         void Add(TrainingMuscleGroup muscle, decimal fallback)
         {
             listed.Add(muscle);
+            if (participatingWithoutMagnitude is { Count: > 0 } && participatingWithoutMagnitude.Contains(muscle) && !(stated?.ContainsKey(muscle) ?? false)) return;
             var value = stated is not null && stated.TryGetValue(muscle, out var own) ? own : fallback;
             if (MuscleContribution.HasAny(value)) result.TryAdd(muscle, Math.Min(Direct, value));
         }
@@ -259,19 +277,29 @@ public static class TrainingStimulus
     /// </summary>
     public static ContributionReading Read(
         IEnumerable<TrainingMuscleGroup> primary, IEnumerable<TrainingMuscleGroup>? effectiveSecondary,
-        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated, TrainingMuscleGroup muscle)
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated, TrainingMuscleGroup muscle,
+        IReadOnlyCollection<TrainingMuscleGroup>? participatingWithoutMagnitude = null)
     {
         var state = stated is not null && stated.TryGetValue(muscle, out var own)
-            ? (MuscleContribution.HasAny(own) ? RelationState.StatedPositive : RelationState.StatedZero) : RelationState.NotStated;
-        var value = Of(primary, effectiveSecondary, stated).GetValueOrDefault(muscle);
+            ? (MuscleContribution.HasAny(own) ? RelationState.StatedPositive : RelationState.StatedZero)
+            : participatingWithoutMagnitude is { Count: > 0 } && participatingWithoutMagnitude.Contains(muscle) ? RelationState.ParticipatesMagnitudeNotEstimated
+            : RelationState.NotStated;
+        var value = Of(primary, effectiveSecondary, stated, participatingWithoutMagnitude).GetValueOrDefault(muscle);
         return new ContributionReading(state, value, MuscleContribution.BandOf(value), primary.Contains(muscle), (effectiveSecondary ?? []).Contains(muscle));
     }
 
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Contributions(this TrainingExercisePrescription exercise) =>
-        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions);
+        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, exercise.ParticipatingWithoutMagnitude);
 
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Contributions(this TrainingExerciseCandidate exercise) =>
-        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions);
+        Of(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, exercise.ParticipatingWithoutMagnitude);
+
+    /// <summary>One muscle of one exercise read in all its states, including <see cref="RelationState.ParticipatesMagnitudeNotEstimated"/>.</summary>
+    public static ContributionReading ReadingOf(this TrainingExercisePrescription exercise, TrainingMuscleGroup muscle) =>
+        Read(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, muscle, exercise.ParticipatingWithoutMagnitude);
+
+    public static ContributionReading ReadingOf(this TrainingExerciseCandidate exercise, TrainingMuscleGroup muscle) =>
+        Read(exercise.PrimaryMuscleGroups, exercise.EffectiveSecondaryMuscleGroups, exercise.MuscleContributions, muscle, exercise.ParticipatingWithoutMagnitude);
 
     /// <summary>What one set counts for a muscle; zero when it does not count.</summary>
     public static decimal Contribution(this TrainingExercisePrescription exercise, TrainingMuscleGroup muscle) =>
@@ -295,12 +323,13 @@ public static class TrainingStimulus
 
     /// <summary>The coefficients by muscle name, for the parts of the application that read the catalog and must agree with the plan.</summary>
     public static IReadOnlyDictionary<string, decimal> ByName(
-        IEnumerable<string> primary, IEnumerable<string> effectiveSecondary, IReadOnlyDictionary<string, decimal>? stated = null)
+        IEnumerable<string> primary, IEnumerable<string> effectiveSecondary, IReadOnlyDictionary<string, decimal>? stated = null,
+        IEnumerable<string>? participatingWithoutMagnitude = null)
     {
         static IEnumerable<TrainingMuscleGroup> Names(IEnumerable<string> names) =>
             names.Select(name => Enum.TryParse<TrainingMuscleGroup>(name, out var muscle) ? (TrainingMuscleGroup?)muscle : null)
                 .Where(muscle => muscle is not null).Select(muscle => muscle!.Value);
-        return Of(Names(primary), Names(effectiveSecondary), Parse(stated))
+        return Of(Names(primary), Names(effectiveSecondary), Parse(stated), participatingWithoutMagnitude is null ? null : Names(participatingWithoutMagnitude).ToList())
             .ToDictionary(pair => pair.Key.ToString(), pair => pair.Value, StringComparer.Ordinal);
     }
 

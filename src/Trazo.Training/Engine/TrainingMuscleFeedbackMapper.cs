@@ -113,7 +113,10 @@ public static class TrainingMuscleFeedbackMapper
                                 secondaryElement.ValueKind == JsonValueKind.Array
                     ? ReadMuscleGroups(secondaryElement)
                     : Array.Empty<TrainingMuscleGroup>();
-                var contributions = TrainingStimulus.Of(primary, secondary, ReadContributions(exercise))
+                // The state of the stored prescription (F12.19): a muscle that takes part with no estimable magnitude counts nothing here either, instead of falling back to the default of the lists.
+                var withoutMagnitude = exercise.TryGetProperty("participatingWithoutMagnitude", out var withoutElement) && withoutElement.ValueKind == JsonValueKind.Array
+                    ? ReadMuscleGroups(withoutElement) : null;
+                var contributions = TrainingStimulus.Of(primary, secondary, ReadContributions(exercise), withoutMagnitude)
                     .ToDictionary(pair => pair.Key.ToString(), pair => pair.Value, StringComparer.Ordinal);
                 var effective = contributions.Keys.OrderBy(muscle => muscle, StringComparer.Ordinal).ToArray();
                 result.Add(new PrescribedExercise(id, sets, effective, primary.Select(muscle => muscle.ToString()).ToArray(), contributions));

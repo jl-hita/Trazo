@@ -1,0 +1,89 @@
+EVALUATION V13 (twelfth research round, F12.19)
+Volume coherence: direct sets, credited secondary volume, total equivalent and sets that take part with no estimable magnitude, over the same plans.
+Scenarios: 148 (134 of the sequential battery kept for comparability + 14 new ones of F12.19).
+Relations without an estimable magnitude carried as a state in B by state: 51 in 46 exercises.
+Muscles of those relations: UpperBack 8, Deltoids 36, Abdominals 6, Obliques 1
+The total equivalent is a counting convention of the model (sets x coefficient), not a measurement of the stimulus; lower or higher is not better.
+
+## 1. Plans per variant against A (all scenarios)
+variant	plans	failed	changed plans	changed selection	exercises added	exercises removed	breakdown!=volume	sets without magnitude (sum)
+A legacy	148	0	0	0	0	0	0	0
+C transition	148	0	0	0	0	0	0	0
+B by removal	148	0	104	98	62	103	0	0
+B by state	148	0	104	98	62	103	0	13048
+D pulldown 1.0	148	0	17	8	0	3	0	0
+scenarios with no plan under A: none
+  A legacy: the numbers of configuration 1 read by the one accounting
+  C transition: A's numbers with the relations marked as fallback (the state is not read)
+  B by removal: F12.18: the relations without a magnitude carry no number
+  B by state: F12.19: no number AND the state ParticipatesMagnitudeNotEstimated reaches the engine
+  D pulldown 1.0: A with the biceps credit of the lat pulldown at the ratio its direct trial found: a candidate under review, not adopted
+
+## 2. B by state equals B by removal
+identical plans: 148 of 148; differences: none
+C transition equals A: 148 of 148
+
+## 3. Volume model per variant: weekly average over the scenarios that produced a plan (direct sets / credited direct / credited secondary / total equivalent / sets without magnitude)
+variant	muscle	direct sets	direct credited	secondary credited	total equivalent	secondary share	sets without magnitude	muscle-plans with no direct set
+A legacy	Biceps	11.26	11.26	20.66	31.92	64.7 %	0.00	62
+A legacy	Triceps	9.57	9.57	26.89	36.45	73.8 %	0.00	69
+A legacy	Deltoids	39.73	39.73	0.00	39.73	0.0 %	0.00	4
+A legacy	UpperBack	38.66	38.66	1.05	39.71	2.7 %	0.00	16
+C transition	Biceps	11.26	11.26	20.66	31.92	64.7 %	0.00	62
+C transition	Triceps	9.57	9.57	26.89	36.45	73.8 %	0.00	69
+C transition	Deltoids	39.73	39.73	0.00	39.73	0.0 %	0.00	4
+C transition	UpperBack	38.66	38.66	1.05	39.71	2.7 %	0.00	16
+B by removal	Biceps	11.26	11.26	20.66	31.92	64.7 %	0.00	62
+B by removal	Triceps	9.51	9.51	27.09	36.60	74.0 %	0.00	70
+B by removal	Deltoids	37.69	37.69	0.00	37.69	0.0 %	0.00	4
+B by removal	UpperBack	37.86	37.86	0.81	38.67	2.1 %	0.00	16
+B by state	Biceps	11.26	11.26	20.66	31.92	64.7 %	0.00	62
+B by state	Triceps	9.51	9.51	27.09	36.60	74.0 %	0.00	70
+B by state	Deltoids	37.69	37.69	0.00	37.69	0.0 %	74.86	4
+B by state	UpperBack	37.86	37.86	0.81	38.67	2.1 %	13.30	16
+D pulldown 1.0	Biceps	10.98	10.98	21.51	32.49	66.2 %	0.00	65
+D pulldown 1.0	Triceps	9.56	9.56	26.75	36.31	73.7 %	0.00	69
+D pulldown 1.0	Deltoids	39.59	39.59	0.00	39.59	0.0 %	0.00	4
+D pulldown 1.0	UpperBack	38.63	38.63	1.05	39.68	2.7 %	0.00	16
+(figures are over every mesocycle week of a plan, divided by the number of plans: they compare variants, they are not a weekly dose)
+
+## 4. New scenarios by family (A legacy): arm volume parts
+family	plans	biceps direct sets	biceps secondary credited	triceps direct sets	triceps secondary credited	arm muscle-plans without a direct set
+v13-multijoint-only	4	9.00	25.00	8.50	30.50	4
+v13-arm-isolation-abundant	2	33.00	26.00	21.00	36.00	0
+v13-uneven-goals	2	8.00	26.00	16.00	18.00	0
+v13-limited-material	2	23.00	27.00	17.00	32.00	0
+v13-no-estimable-magnitude	2	18.00	24.00	17.00	32.00	0
+v13-mixed	2	25.00	17.00	17.00	21.00	0
+
+## 5. Substitutions through the real adjuster (A legacy plans, first session of the first week, first exercise replaced by the first other candidate of its pattern)
+swaps made: 148; scenarios with no valid replacement: 0
+recorded before/after reconciles with the engine's volume (every muscle, parts sum to the change): 148 of 148
+figures independent of the author, author kept as given (user vs engine): 148 of 148
+replacement labelled with the exercise it replaced: 148 of 148
+replacement that inherited a state of the original (must be 0): 0
+arm-muscle changes caused by swaps: 112; of them with no direct set added or removed (credit only): 86; sum of the arm change: 48.00
+
+## 7. The eight consumers read the state (behavioural contract; replaces the text search of F12.18)
+generation (selection and series)	reads the state	148 plans generated with the state; the same plans as the numberless catalogue; 23 distinct exercises carry the state into the prescription
+generation (need slots)	reads the state	every candidate that carries the state yields no contribution for that muscle (the slots read candidate.Contributions())
+weekly targets and balancing	reads the state	effective volume equals the breakdown total and the direct (primary) volume leaves out sets that take part with no magnitude, for every plan
+adaptation and learning from feedback	reads the state	the stored JSON of the prescriptions is read with the state: planned effective sets equal the engine's volume
+recovery	reads the state	sets with no estimable magnitude neither tire the muscle nor limit a pending session; the same sets with a number do
+statistics (load metrics)	reads the state	the muscle is not given a volume it does not have; without the state it is as before
+catalogue to candidate mapping	reads the state	a configuration that states the relation reaches the candidate; one that does not states none (no configuration in force states any today)
+contribution keeper	reads the state	no number is written for a muscle whose magnitude is not estimated (no default of 1 or 0.5)
+
+## 8. Transition from C to B (T1-T7), with the consumers read behaviourally
+T1  Ready       every consumer admits "participates, magnitude not estimated": all consumers admit it
+T2  NotReady    statistics distinguish observed, estimated, inherited and not estimable values: statistics read one number per muscle
+T3  Ready       the historical projection stays reproducible: the adapter returns the numeric set hash
+T4  NotReady    the biceps and triceps targets are recalibrated and evaluated: candidate proposal only: nothing is recalibrated or approved
+T5  Ready       compatibility with historical configurations is tested: tested
+T6  Ready       a complete comparison of the results exists: exists
+T7  NotReady    the transition is reversible and traceable: no mechanism
+transition complete: False
+all eight consumers read the state: True
+
+## 9. Regeneration
+scenarios whose plan is identical when generated twice with the same inputs: 148 of 148

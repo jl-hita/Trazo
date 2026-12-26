@@ -495,7 +495,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 TrainingProgressionRule.DoubleProgression, "Elegido por el usuario.",
                 candidate.PrimaryMuscleGroups, candidate.SecondaryMuscleGroups,
                     EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], Technique: exercise.Technique,
-                    MuscleContributions: candidate.MuscleContributions);
+                    MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude);
         }).ToList();
         var json = PrescriptionJson.Serialize(prescription,
             day.Exercises.Where(e => e.SupersetGroup is not null).ToDictionary(e => e.ExerciseId, e => e.SupersetGroup!),
@@ -2849,7 +2849,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             candidate.ExerciseId, candidate.CatalogVersion, candidate.Name, prescribed.Count == 0 ? 1 : prescribed.Max(e => e.Order) + 1, sets,
             min, max, request.TargetRir ?? 2m, rest, TrainingProgressionRule.DoubleProgression, "Añadido por el usuario a esta sesión.",
             candidate.PrimaryMuscleGroups, candidate.SecondaryMuscleGroups,
-                    EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions);
+                    EffectiveSecondaryMuscleGroups: candidate.EffectiveSecondaryMuscleGroups ?? [], MuscleContributions: candidate.MuscleContributions, ParticipatingWithoutMagnitude: candidate.ParticipatingWithoutMagnitude);
         var beforeAdd = session.PrescriptionJson;
         Store(session, Closed(plan, LimitationRules.ProtectStored(
             PrescriptionJson.AppendExtra(session.PrescriptionJson, exercise), plan.Limitations, LimitationRules.PressIds(candidates)),

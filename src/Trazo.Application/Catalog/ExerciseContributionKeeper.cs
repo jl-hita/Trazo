@@ -8,7 +8,11 @@ namespace Trazo.Application.Catalog;
 /// </summary>
 public static class ExerciseContributionKeeper
 {
-    public static Dictionary<string, decimal> Keep(ExerciseMetadata stored, ExerciseMetadata requested)
+    /// <param name="participatingWithoutMagnitude">
+    /// Muscles the configuration says take part with no reliable magnitude. The keeper writes no number for them (a default of 1 or 0.5 would invent one) and leaves them out of the result; the
+    /// catalog column cannot hold the state, which belongs to the configuration (see <c>IMuscleContributionProvider</c>). Null or empty changes nothing.
+    /// </param>
+    public static Dictionary<string, decimal> Keep(ExerciseMetadata stored, ExerciseMetadata requested, IReadOnlyCollection<string>? participatingWithoutMagnitude = null)
     {
         var storedValues = stored.MuscleContributions ?? new Dictionary<string, decimal>();
         var primary = (requested.PrimaryMuscles ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -25,6 +29,8 @@ public static class ExerciseContributionKeeper
             var before = storedValues.GetValueOrDefault(muscle);
             kept[muscle] = !effective.Contains(muscle) ? 0m : MuscleContribution.OnScale(before) && MuscleContribution.HasAny(before) ? before : TrainingStimulus.Indirect;
         }
+        if (participatingWithoutMagnitude is { Count: > 0 })
+            foreach (var muscle in participatingWithoutMagnitude) kept.Remove(muscle);
         return kept;
     }
 }
