@@ -208,3 +208,26 @@ public sealed class PlanAdaptationConfiguration : IEntityTypeConfiguration<PlanA
         builder.HasOne<TrainingPlan>().WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Cascade);
     }
 }
+
+public sealed class PlanEngineFactConfiguration : IEntityTypeConfiguration<PlanEngineFact>
+{
+    public void Configure(EntityTypeBuilder<PlanEngineFact> builder)
+    {
+        builder.ToTable("plan_engine_facts");
+        builder.HasKey(x => x.Id);
+        builder.Property(x => x.ExerciseId).HasMaxLength(100).IsRequired();
+        builder.Property(x => x.Origin).HasMaxLength(20).IsRequired();
+        builder.Property(x => x.EngineVersion).HasMaxLength(40).IsRequired();
+        builder.Property(x => x.FactsJson).HasColumnType("text").IsRequired();
+        // Append-only: nothing about a row changes once it is saved (on PostgreSQL a trigger enforces the same for statements outside the application).
+        foreach (var property in builder.Metadata.GetProperties().Where(p => !p.IsPrimaryKey()).ToList())
+            property.SetAfterSaveBehavior(Microsoft.EntityFrameworkCore.Metadata.PropertySaveBehavior.Throw);
+        builder.HasIndex(x => new { x.SessionId, x.ExerciseId }).IsUnique();
+        builder.HasIndex(x => x.PlanId);
+        builder.HasIndex(x => x.AdaptationId);
+        builder.HasOne<TrainingPlan>().WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<PlannedSession>().WithMany().HasForeignKey(x => x.SessionId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<PlanAdaptation>().WithMany().HasForeignKey(x => x.AdaptationId).OnDelete(DeleteBehavior.Cascade);
+    }
+}
+

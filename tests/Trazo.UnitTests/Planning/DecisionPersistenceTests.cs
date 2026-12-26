@@ -94,13 +94,14 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.Contains(Section(explanation, "authorship").GetProperty("facts").EnumerateArray(), f => f.GetProperty("code").GetString() == "AUTHOR.SWAP");
         Assert.Equal("Demonstrated", Section(explanation, "volumeChange").GetProperty("basis").GetString());
 
-        // An exercise nobody changed is still the engine's, and the engine's reasons are reported as not recorded: no reason is invented.
+        // An exercise nobody changed is still the engine's.
         var week = await JsonAsync(await client.GetAsync("/api/v1/plans/current/week"));
         var untouched = week.GetProperty("sessions").EnumerateArray().SelectMany(s => s.GetProperty("exercises").EnumerateArray().Select(e => (Session: s.GetProperty("id").GetString()!, Exercise: e.GetProperty("exerciseId").GetString()!)))
             .First(x => x.Exercise != replacement);
         var engine = await ExplainAsync(client, Guid.Parse(untouched.Session), untouched.Exercise);
         Assert.Equal("engine", engine.GetProperty("explanation").GetProperty("author").GetString());
-        Assert.Equal("NotRecorded", Section(engine, "programmaticNeed").GetProperty("basis").GetString());
+        // Since F13.5 the engine's own reasons are stored with the block; an exercise without a row (one the generator did not place through a gap) still reads "not recorded".
+        Assert.Contains(Section(engine, "programmaticNeed").GetProperty("basis").GetString(), new[] { "Demonstrated", "NotRecorded" });
     }
 
     [Fact]

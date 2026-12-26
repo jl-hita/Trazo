@@ -393,4 +393,45 @@ public sealed class PostgresMigrationTests : IDisposable
         using (var db = Context()) db.Database.Migrate();
         Assert.Equal("0", Query(_connection, "SELECT \"Version\"::text FROM planned_sessions").Single()); // coming back up starts every session at 0 again
     }
+
+    private const string BeforeEngineFacts = "20261226120000_EngineConfigProvenance";
+
+    [ScenarioFact]
+    public void The_engine_facts_migration_adds_one_table_keeps_what_existed_refuses_updates_and_goes_down_and_up_again()
+    {
+        using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeEngineFacts);
+        var (user, plan, block, session) = (Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid());
+        InsertMinimalRow("users", new() { ["Id"] = $"'{user}'", ["Role"] = "'user'" });
+        InsertMinimalRow("training_plans", new()
+        {
+            ["Id"] = $"'{plan}'", ["UserId"] = $"'{user}'", ["Status"] = "'Archived'", ["Origin"] = "'Generated'", ["SchedulingMode"] = "'Calendar'"
+        });
+        InsertMinimalRow("training_mesocycles", new() { ["Id"] = $"'{block}'", ["PlanId"] = $"'{plan}'", ["Sequence"] = "1" });
+        InsertMinimalRow("planned_sessions", new()
+        {
+            ["Id"] = $"'{session}'", ["PlanId"] = $"'{plan}'", ["MesocycleId"] = $"'{block}'", ["PrescriptionJson"] = "'{\"exercises\":[]}'", ["Status"] = "'Planned'"
+        });
+
+        using (var db = Context()) db.Database.Migrate();
+        using (var db = Context()) Assert.Empty(db.Database.GetPendingMigrations());
+        Assert.Contains("plan_engine_facts", Query(_connection, "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'"));
+        Assert.Equal("{\"exercises\":[]}", Query(_connection, "SELECT \"PrescriptionJson\" FROM planned_sessions").Single());    // what existed is untouched
+
+        InsertMinimalRow("plan_engine_facts", new() { ["PlanId"] = $"'{plan}'", ["SessionId"] = $"'{session}'", ["ExerciseId"] = "'squat'", ["FactsJson"] = "'{}'" });
+        Assert.Equal("1", Query(_connection, "SELECT count(*)::text FROM plan_engine_facts").Single());
+        // Append-only for statements outside the application too; one row per session and exercise; a row needs its session.
+        Assert.ThrowsAny<Exception>(() => Execute(_connection, "UPDATE plan_engine_facts SET \"Truncated\" = true"));
+        Assert.ThrowsAny<Exception>(() => Execute(_connection, "TRUNCATE plan_engine_facts"));
+        Assert.ThrowsAny<Exception>(() => InsertMinimalRow("plan_engine_facts", new() { ["PlanId"] = $"'{plan}'", ["SessionId"] = $"'{session}'", ["ExerciseId"] = "'squat'", ["FactsJson"] = "'{}'" }));
+        Assert.ThrowsAny<Exception>(() => InsertMinimalRow("plan_engine_facts", new() { ["PlanId"] = $"'{plan}'", ["SessionId"] = $"'{Guid.NewGuid()}'", ["ExerciseId"] = "'curl'", ["FactsJson"] = "'{}'" }));
+        // Deleting the session deletes its rows (this is what removing a user's data relies on) and nothing else.
+        Execute(_connection, $"DELETE FROM planned_sessions WHERE \"Id\" = '{session}'");
+        Assert.Equal("0", Query(_connection, "SELECT count(*)::text FROM plan_engine_facts").Single());
+
+        using (var db = Context()) db.GetService<IMigrator>().Migrate(BeforeEngineFacts);
+        Assert.DoesNotContain("plan_engine_facts", Query(_connection, "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'"));
+        Assert.Contains("training_plans", Query(_connection, "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'"));
+        using (var db = Context()) db.Database.Migrate();
+        Assert.Contains("plan_engine_facts", Query(_connection, "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'"));
+    }
 }

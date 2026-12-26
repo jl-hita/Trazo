@@ -24,7 +24,12 @@ public sealed class DecisionRecorder : ISelectionObserver
     }
 
     /// <summary>The run was cut, or the observer or an event construction faulted: nothing recorded can be called complete.</summary>
-    public bool Truncated => summary is null || summary.Truncated || summary.ObserverFaults > 0 || summary.EventConstructionFaults > 0;
+    public bool Truncated => faulted || summary is null || summary.Truncated || summary.ObserverFaults > 0 || summary.EventConstructionFaults > 0;
+
+    private bool faulted;
+
+    /// <summary>The recorder itself failed while observing: whatever it holds is incomplete.</summary>
+    public void MarkFaulted() => faulted = true;
 
     /// <summary>The exercises the returned plan placed through a resolved gap, with the session each was placed in (a gap's session is its position in the plan).</summary>
     public IReadOnlyList<(string ExerciseId, int Session)> Placed() => ReturnedGaps()

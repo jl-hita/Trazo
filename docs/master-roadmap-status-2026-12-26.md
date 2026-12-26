@@ -32,14 +32,15 @@ Classes: **Merged** (in `main`); **Open PR** (implemented, not merged); **Needs 
 | F12.20 declaration, volume breakdown, performed volume | Open PR 449 | Open PR | CI green; owner confirmed the declaration location (D-134) |
 | F13.3 authorship, supersedes, explainability contract, suitability design | Open PR 450 | Open PR | based on 449; CI green |
 | F13.4 all decision kinds recorded, selection recorder, explanation route, suitability classifier | This delivery | Open PR | based on 450; see `f13-4-recorder-api-suitability.md`; route not live until merged and deployed |
-| Selection recorder (F13.2) | Implemented and tested, not wired to production | Open PR / Owner decision | storing engine reasons needs an additive column and an observer composite; until then the route says "not recorded" |
+| Selection recorder (F13.2), composed observer and storage of the engine's reasons (F13.5) | Implemented, connected to new plans, next blocks and days changes, persisted in an append-only table, tested (PostgreSQL in CI) | Open PR | based on 451; inert until merged and deployed; plans generated earlier read "not recorded" |
 | Reason catalogue (F13.1) | Fact codes defined in the contract; no user text | Needs integration | wording belongs to the apps |
-| Explanation endpoint and Premium filter (F13.4) | Implemented and tested (PostgreSQL variants run in CI) | Open PR | Premium / lapsed-history / manual-plan rules in place; no screen consumes it |
+| Explanation endpoint and Premium filter (F13.4, contract `explanation-api/1` in F13.5) | Implemented and tested (PostgreSQL variants run in CI) | Open PR | Premium / lapsed-history / manual-plan rules in place; reads the engine's stored reasons; no screen consumes it |
 | Explanation screens (F13.5) | Not started | Needed for the Premium feature | owner decision on presentation first |
-| Android presentation of the volume parts (D-137) | Not started | Needs integration | server fields are additive and optional; apps ignore them today |
+| Android presentation of the volume parts (D-137) | Specified (`f13-5-android-specification.md`), not built | Needs integration | server fields are additive and optional; apps ignore them today |
 | Performed-volume endpoint or screen | Not started | Owner decision | audience, window, Free/Premium |
 | Suitability of alternatives, backend field | Implemented and tested | Open PR | four categories; additive optional field |
-| Suitability in the swap popup (Android) | Not started | Needs integration | owner decision on labels, strings in 28 languages, device check |
+| Suitability in the swap popup (Android) | Specified, not built | Needs integration | owner decision on labels, strings in 28 languages, device check |
+| Explanation screen (Android) | Specified, not built | Needs integration | owner decision on entry point and detail; device check |
 | Recording the remaining decision kinds (limitation swaps, day changes, durable adjustments, engine adaptations) | Implemented and tested | Open PR | regeneration semantics in `f13-4-recorder-api-suitability.md` |
 | Policy C to B transition | Not proposed | Owner decision | seven conditions, several unmet |
 | Biceps and triceps target recalibration | Pending | Owner decision / External validation | blocked by evidence and decision, not by code |
@@ -92,12 +93,29 @@ Parallel from the start: translation review and professional review requests (lo
 6. Subscriptions and Premium gating verified: no explanation or adaptation reaches a Free manual plan.
 7. The documentation block delivered.
 
-### 6. What the F13.4 delivery did and did not do
+### 6. What the F13.4 and F13.5 deliveries did and did not do
+
+F13.5 (based on 451, pull request 452): composed observer; storage of the engine's own reasons connected to new plans, next blocks and days changes; explanation contract `explanation-api/1`; Android specification. Not done: a screen, a session-time recording, reasons for plans generated earlier, performed volume.
+
+F13.4:
 
 Did: record every plan-changing decision kind with authorship and regeneration links; build and test the selection recorder against the real engine; add the explanation route with the Premium, lapsed-history and manual-plan rules; implement the four-category suitability and its optional field; add end-to-end persistence tests (SQLite locally, PostgreSQL in the pipeline).
 
 Did not: store the engine's reasons; change generation, volume targets, coefficients or priorities; activate policy B or any candidate set; add a screen; touch Android, workflows or deployment; merge, deploy, publish, seal or activate anything.
 
-### 7. Validation still needing people
+### 7. Per-capability status (what exists where)
+
+A capability is not called complete because one column is filled. "Chain" means the open pull requests 449–452; nothing in them runs in production until the owner merges and deploys.
+
+| Capability | Implemented | Integrated in generation | Persisted | Exposed by API | Shown in Android | Validated on a device |
+|---|---|---|---|---|---|---|
+| Authorship of every decision kind | yes (chain) | n/a (operations) | yes, in the adaptation record | via the explanation route | no | no |
+| Engine's own reasons per exercise | yes (chain) | yes: new plan, next block, days change | yes, append-only table | via the explanation route | no | no |
+| Explanation route and Premium rules | yes (chain) | n/a | n/a | yes (not deployed) | no | no |
+| Alternative suitability (4 categories) | yes (chain) | n/a | not stored (recomputed) | yes, optional field (not deployed) | no | no |
+| Volume parts (direct, no magnitude, unknown) in statistics | yes (merged chain F12.20 on 449) | yes | in prescriptions | yes, nullable fields | no | no |
+| Performed volume | service only | n/a | n/a | no | no | no |
+
+### 8. Validation still needing people
 
 Physical-device check on Xiaomi/HyperOS of the release candidate (popup suitability, volume parts, explanation entry if shipped); native review of the translations; security review of the new route (user isolation is tested; the review is part of the 1.0 security work).

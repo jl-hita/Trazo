@@ -716,6 +716,36 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
                 .WithMany().HasForeignKey("PlanId").OnDelete(DeleteBehavior.Cascade).IsRequired();
         });
 
+        modelBuilder.Entity("Trazo.Domain.Planning.PlanEngineFact", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<Guid>("PlanId").HasColumnType("uuid");
+            b.Property<Guid>("SessionId").HasColumnType("uuid");
+            b.Property<string>("ExerciseId").IsRequired().HasMaxLength(100).HasColumnType("character varying(100)");
+            b.Property<Guid>("GenerationId").HasColumnType("uuid");
+            b.Property<string>("Origin").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<Guid?>("AdaptationId").HasColumnType("uuid");
+            b.Property<string>("EngineVersion").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)");
+            b.Property<int>("SchemaVersion").HasColumnType("integer");
+            b.Property<bool>("Truncated").HasColumnType("boolean");
+            b.Property<string>("FactsJson").IsRequired().HasColumnType("text");
+            b.Property<DateTimeOffset>("RecordedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("Id");
+            b.HasIndex("SessionId", "ExerciseId").IsUnique();
+            b.HasIndex("PlanId");
+            b.HasIndex("AdaptationId");
+            b.ToTable("plan_engine_facts");
+        });
+        modelBuilder.Entity("Trazo.Domain.Planning.PlanEngineFact", b =>
+        {
+            b.HasOne("Trazo.Domain.Planning.TrainingPlan", null)
+                .WithMany().HasForeignKey("PlanId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("Trazo.Domain.Planning.PlannedSession", null)
+                .WithMany().HasForeignKey("SessionId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("Trazo.Domain.Planning.PlanAdaptation", null)
+                .WithMany().HasForeignKey("AdaptationId").OnDelete(DeleteBehavior.Cascade);
+        });
+
         modelBuilder.Entity("Trazo.Domain.Planning.PlanSessionAdjustment", b =>
         {
             b.Property<Guid>("Id").HasColumnType("uuid");

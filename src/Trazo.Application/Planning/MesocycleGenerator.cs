@@ -19,7 +19,9 @@ public sealed record GeneratedSession(
 /// </summary>
 public sealed record MesocycleGeneration(
     IReadOnlyList<GeneratedSession> Sessions, IReadOnlyList<string> Errors, TrainingProgramQualityReport? Quality,
-    string EngineVersion = "")
+    string EngineVersion = "",
+    // What the recorder saw of this run; not part of the plan, so it is not serialised (the serialised plan is byte-identical with and without it).
+    [property: System.Text.Json.Serialization.JsonIgnore] DecisionRecorder? Recorder = null)
 {
     public bool Succeeded => Errors.Count == 0 && Sessions.Count > 0;
 }
@@ -65,7 +67,8 @@ public static class MesocycleGenerator
         bool rulesBeforeRoles = false,
         bool rulesBeforeWeeklyVolume = false,
         ISelectionObserver? observer = null,
-        IReadOnlyList<InheritedConstraint>? upstreamConstraints = null)
+        IReadOnlyList<InheritedConstraint>? upstreamConstraints = null,
+        DecisionRecorder? recorder = null)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -77,6 +80,8 @@ public static class MesocycleGenerator
             .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
         // F5.2 delivery 3: with an observer, what this caller applied before the generator is declared to the run it watches. Passive: the lists above are
         // the ones the generator receives, the declaration is only a labelled view of them (see InheritedConstraints), and without an observer none of it is built.
+        // F13.5: the explanation recorder, when the caller asks for one, watches the same run through a composite that gives it no say over steering or context.
+        observer = CompositeSelectionObserver.Compose(observer, recorder);
         var watched = observer is null ? null
             : new ConstraintDeclaringObserver(observer, [.. InheritedConstraints.Exclusions(profile.ExcludedExerciseIds, byLimitation), .. upstreamConstraints ?? []]);
 
@@ -171,7 +176,7 @@ public static class MesocycleGenerator
                 ? generated
                 : generated.OrderBy(session => session.Date).ThenBy(session => session.Title, StringComparer.Ordinal))
             .ToArray();
-        return new(sessions, [], result.Prescription.QualityReport, result.Prescription.EngineVersion);
+        return new(sessions, [], result.Prescription.QualityReport, result.Prescription.EngineVersion, recorder);
     }
 
     private static TechniqueSession WithWrittenRest(TechniqueSession session) => session with

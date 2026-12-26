@@ -43,3 +43,7 @@ An explanation of "why is this exercise here" must come from something TRAZO act
 * F13.2: the selection recorder that fills `EngineSelectionFacts` (priority, need, choice against others, constraints, continuity).
 * F13.4: the read endpoint under the existing subscription filter.
 * Owner decision: presentation (where it appears, short or expanded form) and the lapsed-user rule, which is a product choice.
+
+## Update (F13.5)
+
+The engine facts of the contract are now stored and read: see `f13-5-engine-facts-and-explanations.md` (table `plan_engine_facts`, schema `engine-facts/1`, answer layout `explanation-api/1` with the `engineRecord` provenance object). A section whose facts were not stored still reads `NotRecorded`; a record that is cut, whose observer failed, or that a later engine decision touched reads `Partial`.
