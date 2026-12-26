@@ -64,4 +64,58 @@ public sealed class RelationEstimateSet
     }
 
     public IReadOnlyList<string> Validate() => RelationEstimateValidator.ValidateSet(Relations, References).Concat(StimulusReferenceValidator.Validate(References)).ToList();
+
+    // ---- reading a stored companion back (F12.18)
+
+    private static List<string> Fields(string line)
+    {
+        // The canonical text escapes the separator inside a field, so a field ends at the first separator that is not escaped.
+        var fields = new List<string>(); var current = new StringBuilder();
+        for (var i = 0; i < line.Length; i++)
+        {
+            var c = line[i];
+            if (c == '\\' && i + 1 < line.Length) { i++; current.Append(line[i] == 'n' ? '\n' : line[i]); }
+            else if (c == '|') { fields.Add(current.ToString()); current.Clear(); }
+            else current.Append(c);
+        }
+        fields.Add(current.ToString());
+        return fields;
+    }
+
+    private static string? Opt(string v) => v == "-" ? null : v;
+    private static decimal? Dec(string v) => v == "-" ? null : decimal.Parse(v, NumberStyles.Number, CultureInfo.InvariantCulture);
+    private static List<string> Items(string v) => v.Length == 0 ? [] : v.Split(',').ToList();
+
+    /// <summary>
+    /// Reads a companion from its canonical text, so a stored companion can be recovered exactly as it was sealed: writing the result again gives the same text and the same hash. A literal "-" in a free-text
+    /// field cannot be told from an absent one in the canonical text and reads back as absent, which writes the same text. Throws <see cref="FormatException"/> when the text is not a companion of this
+    /// schema, so a reader can refuse it instead of guessing.
+    /// </summary>
+    public static RelationEstimateSet Parse(string canonicalText)
+    {
+        var lines = canonicalText.Split('\n');
+        if (lines.Length < 2 || lines[0] != SchemaId) throw new FormatException($"not a {SchemaId} companion");
+        var head = Fields(lines[1]);
+        if (head.Count != 2 || head[0] != "projects") throw new FormatException("the binding line is missing");
+        var references = new List<StimulusReference>(); var relations = new List<RelationEstimate>();
+        try
+        {
+            foreach (var line in lines.Skip(2).Where(l => l.Length > 0))
+            {
+                var f = Fields(line);
+                if (f[0] == "reference" && f.Count == 11)
+                    references.Add(new StimulusReference(f[1], f[2], Opt(f[3]), Enum.Parse<ReferenceStatus>(f[4]), f[7], Items(f[8]), Items(f[9]), f[5], f[10], int.Parse(f[6], CultureInfo.InvariantCulture)));
+                else if (f[0] == "relation" && f.Count == 17)
+                {
+                    var value = Dec(f[6]);
+                    var magnitude = value is null ? null : new StimulusMagnitude(value.Value, Dec(f[7]), Dec(f[8]), f[9] is "-" or "" ? null : Enum.Parse<IntervalKind>(f[9]), Opt(f[10]),
+                        Enum.Parse<EstimateProvenance>(f[11]), f[12], f[13] is "-" or "" ? null : Enum.Parse<ZeroMeaning>(f[13]));
+                    relations.Add(new RelationEstimate(f[1], f[2], Opt(f[3]), Enum.Parse<MuscleParticipation>(f[4]), magnitude, Enum.Parse<MagnitudeResolution>(f[5]), Opt(f[14]), Items(f[15]), Opt(f[16])));
+                }
+                else throw new FormatException("unknown line: " + f[0]);
+            }
+        }
+        catch (Exception e) when (e is ArgumentException or OverflowException or FormatException) { throw new FormatException("the companion text is malformed: " + e.Message, e); }
+        return new RelationEstimateSet(relations, references, Opt(head[1]));
+    }
 }

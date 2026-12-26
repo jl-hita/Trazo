@@ -1,0 +1,84 @@
+INTEGRATED MODEL EVALUATION V12 (F12.18): real generator, 134 scenarios; the candidate layer is inert and nothing is approved, published, sealed or activated
+scenarios=134; numeric sets: A 1f18485ab8a3b807, real capture caafb98f4ffe5745 (A plus 191 explicit zeros), B 6fb80ade64d88a10
+
+PLANS AGAINST A. dPlan = plans that differ; dSel = plans whose exercise selection differs; unexpl = plans that differ with no exercise whose number changed in the plan before or after
+variant                      dPlan  dSel  added  removed  unexpl  fail   dPlan Hypertrophy/Strength
+A current                        0     0      0        0       0     0   0/0
+R real capture                   0     0      0        0       0     0   0/0
+B F12.17 destination            94    89     56       95       0     0   45/49
+C transition                     0     0      0        0       0     0   0/0
+D pulldown at trial ratio       17     8      0        3       0     0   8/9
+S1 arm secondary x 0           120    93     95       19       0     0   59/61
+S2 arm secondary x 0.5         120    83     89       13       0     0   57/63
+S3 pulldown family 1.0          89    34      0        7       0     0   45/44
+A, R, C are one numeric set read three ways and must give A's plans; D is the pulldown credit; S1 to S3 are stress tests. B is the F12.17 destination.
+
+WEEKLY VOLUME, ALL MUSCLES, IN THE LEGACY UNITS (what the plan gives under the accounting in force); cover = muscles with at least 1 effective set; unmet = muscle-plans below target minus tolerance, summed over 134
+variant                        cover   unmet
+A current                       9.07      90
+R real capture                  9.07      90
+B F12.17 destination            9.07      90
+C transition                    9.07      90
+D pulldown at trial ratio       9.07      90
+S1 arm secondary x 0            9.07      90
+S2 arm secondary x 0.5          9.07      95
+S3 pulldown family 1.0          9.07      98
+
+ELBOW FLEXORS AND EXTENSORS (biceps and triceps), per plan and per muscle, mean over the plans; sets per week. Volume read by the legacy accounting unless the column says otherwise
+eff = effective sets; direct = sets of exercises where the muscle is a primary; second = effective sets credited through a secondary role; shared = sets credited to the muscle that also count for another muscle's
+target; sec% = share of the effective volume that is secondary; met% = cells at or above target minus tolerance; zeroD = muscle-plans without a single direct set; iso = isolation exercises in the plan
+variant                         eff  direct  second  shared   sec%   met%  zeroD   iso
+A current                      8.32    2.45    5.87   11.75  72.24  91.79    127  0.53
+R real capture                 8.32    2.45    5.87   11.75  72.24  91.79    127  0.53
+B F12.17 destination           8.33    2.44    5.90   11.79  72.37  91.79    128  0.52
+C transition                   8.32    2.45    5.87   11.75  72.24  91.79    127  0.53
+D pulldown at trial ratio      8.25    2.41    5.84   11.68  72.63  91.79    130  0.51
+S1 arm secondary x 0          11.27    5.38    5.90   11.79  53.13  91.79     32  0.88
+S2 arm secondary x 0.5        10.45    4.45    6.00   12.01  58.85  91.79     38  0.86
+S3 pulldown family 1.0         7.87    2.20    5.68   11.35  73.89  88.81    134  0.50
+
+BY MUSCLE (the same columns, set A and the two stress tests that move the secondary credit)
+variant                     muscle       eff  direct  second   sec%   met%  zeroD
+A current                   Biceps      7.71    2.64    5.07  63.87  89.55     60
+A current                   Triceps     8.93    2.25    6.68  80.61  94.03     67
+S1 arm secondary x 0        Biceps     10.55    5.55    5.00  44.67  89.55     16
+S1 arm secondary x 0        Triceps    12.00    5.20    6.79  61.60  94.03     16
+S2 arm secondary x 0.5      Biceps      9.90    4.81    5.09  49.21  89.55     16
+S2 arm secondary x 0.5      Triceps    11.01    4.09    6.92  68.49  94.03     22
+
+THREE READINGS OF THE SAME PLANS (set A): the legacy accounting, direct sets only, and direct plus the secondary credit that is a reasoned estimate. The ratio is what a target in the unit would have to be
+multiplied by to demand the same of the same plans: it is a continuity figure for the reporting unit, not a physiological target
+reading                   eff  second   met%  ratio to legacy
+legacy                   8.32    5.87  91.79             1.00
+direct + reasoned        6.05    3.60  61.19             0.73
+direct only              2.45    0.00  17.54             0.29
+
+WHAT CARRIES THE SECONDARY CREDIT (set A; relations with a number, secondary role; the evidence the registry records for the relation)
+muscle   family                 relations  value min-max  reasoned  direct evidence  indirect
+Biceps   pulldowns and pull-ups         9        0.5-0.5         3                1         8
+Biceps   rows                          15        0.5-0.5        11                1        14
+Triceps  other                          1        0.5-0.5         0                0         1
+Triceps  presses and push-ups          17        0.5-0.5         5                1         5
+Triceps  pulldowns and pull-ups         4        0.5-0.5         3                0         3
+The families are the ones that carry the credit; inside a family the relations are not assumed equal: the table above says how many of them rest on a direct comparison, a reasoned estimate or an inherited number.
+
+TRANSITION FROM C TO B (conditions that can be checked; the transition is complete only when every one is ready)
+T1  NotReady    every consumer admits "participates, magnitude not estimated": consumers that read a missing number as zero: generation (selection and series), generation (need slots), weekly targets and balancing, adaptation and learning from feedback, recovery, statistics (load metrics), catalogue to candidate mapping, contribution keeper
+T2  NotReady    statistics distinguish observed, estimated, inherited and not estimable values: statistics read one number per muscle
+T3  Ready       the historical projection stays reproducible: the adapter returns the numeric set hash
+T4  NotReady    the biceps and triceps targets are recalibrated and evaluated: candidate proposal only: nothing is recalibrated or approved
+T5  Ready       compatibility with historical configurations is tested: tested
+T6  Ready       a complete comparison of the results exists: exists
+T7  NotReady    the transition is reversible and traceable: no mechanism
+transition complete: False
+consumer                                    reads                         admits 'participates, not estimated'
+generation (selection and series)           a number per muscle (decimal) no
+generation (need slots)                     a number per muscle (decimal) no
+weekly targets and balancing                a number per muscle (decimal) no
+adaptation and learning from feedback       a number per muscle (decimal) no
+recovery                                    a number per muscle (decimal) no
+statistics (load metrics)                   a number per muscle (decimal) no
+catalogue to candidate mapping              a number per muscle (decimal) no
+contribution keeper                         a number per muscle (decimal) no
+
+sha256 of this report without this line: 0251599cca20fbdf
