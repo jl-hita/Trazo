@@ -18,7 +18,7 @@ internal static class IntegratedModel
     internal sealed record Inherited(string ExerciseId, string Group, string Name, int Percent, int Low, int High, string Class, string Foundation, string State, string EvidenceType, string Limitation, string Proposal, string Resolves);
     internal sealed record Built(
         List<RelationEstimate> Relations, List<StimulusReference> References, List<string> Problems, List<PotentialRow> Potential, List<string> PotentialProblems, List<Inherited> Outside,
-        int Legacy273, int Marginal42, int NotInvolved, int Unknown, CalibrationAudit.Built Audit);
+        int Legacy273, int Marginal42, int NotInvolved, int Unknown, CalibrationAudit.Built Audit, Dictionary<(string Exercise, string Muscle), PotentialInput> Inputs);
 
     /// <summary>Reference families. Nothing is Established: no direct comparison of equivalent sets exists for any muscle. Aggregated groups state their limits.</summary>
     internal static List<StimulusReference> References() =>
@@ -121,7 +121,7 @@ internal static class IntegratedModel
         // Potential
         var primary = audit.V2.Catalog.ToDictionary(c => c.Id, c => (IReadOnlyList<string>)c.Primary.ToList(), StringComparer.Ordinal);
         var cells = PriorityCandidateData.HypertrophyCells(primary).ToDictionary(c => (c.ExerciseId, c.Group));
-        var potential = new List<PotentialRow>(); var pproblems = new List<string>();
+        var potential = new List<PotentialRow>(); var pproblems = new List<string>(); var inputs = new Dictionary<(string, string), PotentialInput>();
         foreach (var r in audit.Rows)
         {
             var target = cells.TryGetValue((r.ExerciseId, r.Group), out var cell);
@@ -130,6 +130,7 @@ internal static class IntegratedModel
             var evidence = r.Directness switch { "DirectHypertrophy" => GrowthEvidence.Direct, "Indirect" => GrowthEvidence.Indirect, _ => GrowthEvidence.None };
             var participation = ParticipationOf(r.Class);
             var input = new PotentialInput(r.ExerciseId, r.Group, null, tier, basis, target ? cell!.Confidence.ToString() : "Low", target ? cell!.RationaleKey : "-", target, participation, evidence);
+            inputs[(r.ExerciseId, r.Group)] = input;
             var d = HypertrophicPotentialRules.Decide(input);
             pproblems.AddRange(HypertrophicPotentialRules.Validate(input, d));
             potential.Add(new(r.ExerciseId, r.Group, r.Name, target ? tier.ToString() : "NotGraded", evidence.ToString(), participation.ToString(), target, input.RuleCode, d.Level.ToString(), d.Reason));
@@ -140,7 +141,7 @@ internal static class IntegratedModel
             var (p, rs) = decisions.GetValueOrDefault($"{e.Base.ExerciseId}|{e.Base.Group}", ("pending", ""));
             return new Inherited(e.Base.ExerciseId, e.Base.Group, e.Base.Name, e.Base.Percent, e.Base.IntervalLow, e.Base.IntervalHigh, e.Base.Class, e.Base.Foundation, row.State, row.EvidenceType, row.MainLimitation, p, rs);
         }).ToList();
-        return new Built(relations, refs, problems, potential, pproblems, outsideRows, audit.Rows.Count, marginal, notInvolved, unknown, audit);
+        return new Built(relations, refs, problems, potential, pproblems, outsideRows, audit.Rows.Count, marginal, notInvolved, unknown, audit, inputs);
     }
 
     internal static RelationEstimateSet Companion(Built b) => new(b.Relations, b.References);

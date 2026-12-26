@@ -1,0 +1,256 @@
+SHADOW EVALUATOR REPORT (F12.17): the candidate layer read in parallel to the legacy numeric set; nothing is written, connected, approved, published, sealed or activated
+evaluator shadow-1; catalogue catalogue-seed-155; numeric set hash 1f18485ab8a3b807; schema relation-estimates/1; companion hash dc7bf0e593591209; table fingerprint 08b39c3c0df11366
+active exercises 153 of 155; relations evaluated 462 (of the companion's 462, the rest belong to inactive exercises); valid True
+
+VALIDATION FINDINGS
+info    S06 companion: 250 relations have an unknown participation (134 without a number, 116 with an inherited working value); they are reported, never read as zero
+
+PARTICIPATION: Marginal 42, NotInvolved 15, Principal 96, RelevantSynergist 59, Unknown 250
+KNOWLEDGE: NotInvolved 15, ParticipatesMagnitudeNotEstimated 51, ParticipationUnknown 134, Valued 262
+RESOLUTION: NotEvaluated 149, ParticipationOnlyMagnitudeNotEstimable 51, ProvisionalLowConfidence 184, ReasonedEstimate 78
+EVIDENCE KIND (the evidence behind the relation, not the magnitude): AnatomicalInference 32, Biomechanical 71, DirectHypertrophy 62, Emg 19, Insufficient 215, ProvisionalJudgement 63
+EVALUATION STATE (auxiliary A to E, positive relations only): - 189, A 2, B 99, C 51, D 38, E 83
+DIFFERENCE AGAINST THE LEGACY NUMBER: none: neither reading holds a number 189, none: the candidate carries the legacy number unchanged 262, the candidate carries participation without a number; the legacy number is available only as an explicit fallback 11
+The absence of a study is reported as 'Insufficient' evidence and never as no participation; a relation with participation shown and no number keeps that state.
+
+EVIDENCE KIND BY RESOLUTION (rows) -- how well the relations of each kind of evidence are resolved
+resolution                                     AnatomicalInference         Biomechanical     DirectHypertrophy                   Emg          Insufficient  ProvisionalJudgement
+NotEvaluated                                                    17                     0                     0                     0                   132                     0
+ParticipationOnlyMagnitudeNotEstimable                           5                     1                     0                     0                     0                    45
+ProvisionalLowConfidence                                        10                    36                    20                    17                    83                    18
+ReasonedEstimate                                                 0                    34                    42                     2                     0                     0
+
+HYPERTROPHIC POTENTIAL, P2-candidate-1 against the active rule, over the evaluated relations that the active rule grades or P2 grades
+active \ P2                   High        Medium           Low  NotEvaluated
+High                            40            10             0             0
+Medium                           7            94             0             0
+Low                              0             0            24             0
+NotEvaluated                     0             0             0            29
+NotGraded                        0            14             0             0
+(a NotGraded relation that stays NotEvaluated is not counted: it has no potential in either rule)
+
+SYNERGIST RULE: P2 (a synergist is Medium at most) against the alternative (a synergist may be High with direct growth evidence, Solid or Reasonable foundation and a reasoned magnitude)
+relations where the two differ: 3
+exercise                          muscle      P2            alternative   evidence              foundation  resolution
+bench-press                       Triceps     Medium        High          DirectHypertrophy     Reasonable  ReasonedEstimate
+lat-pulldown                      Biceps      Medium        High          DirectHypertrophy     Reasonable  ReasonedEstimate
+single-arm-db-row                 Biceps      Medium        High          DirectHypertrophy     Reasonable  ReasonedEstimate
+synergists graded Medium by P2: 14; of them High under the alternative: 3
+Reading: the alternative lifts only relations that already carry direct growth evidence, a sufficient foundation and a reasoned magnitude; where none qualifies the ceiling of P2 is not what keeps a well-founded synergist from High.
+
+NAMED REVIEW: the exercises of the round (targets and graded synergists)
+exercise                            muscle      role      active    P2            alt           evidence            confidence resolution
+assisted-pull-ups                   Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+ball-leg-curl                       Hamstrings  target    Low       Low           Low           Biomechanical       Low        ProvisionalLowConfidence
+band-lat-pulldown                   Lats        target    Low       Low           Low           Insufficient        Very low   ProvisionalLowConfidence
+band-lateral-raise                  Deltoids    target    Low       Low           Low           DirectHypertrophy   Medium     ProvisionalLowConfidence
+band-row                            Lats        target    Low       Low           Low           Insufficient        Very low   ProvisionalLowConfidence
+band-row                            UpperBack   target    Low       Low           Low           Insufficient        Very low   ProvisionalLowConfidence
+band-straight-arm-pulldown          Lats        target    Low       Low           Low           Insufficient        Very low   ProvisionalLowConfidence
+banded-standing-curl                Hamstrings  target    Low       Low           Low           Biomechanical       Low        ProvisionalLowConfidence
+barbell-bulgarian-split-squat       Glutes      target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+barbell-bulgarian-split-squat       Quadriceps  target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+barbell-curl                        Biceps      target    Medium    Medium        Medium        Biomechanical       Medium     ReasonedEstimate
+barbell-row                         Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+barbell-row                         UpperBack   target    Medium    Medium        Medium        Biomechanical       Very low   ProvisionalLowConfidence
+barbell-standing-calf-raise         Calves      target    High      High          High          Biomechanical       Medium     ProvisionalLowConfidence
+bench-press                         Chest       target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+bench-press                         Triceps     synergist NotGraded Medium        High          DirectHypertrophy   Medium     ReasonedEstimate
+bent-knee-inverted-row              Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+bent-knee-inverted-row              UpperBack   target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+bodyweight-calf-raise               Calves      target    Low       Low           Low           Biomechanical       Low        ProvisionalLowConfidence
+bodyweight-squat                    Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+bodyweight-squat                    Glutes      target    Low       Low           Low           DirectHypertrophy   Medium     ReasonedEstimate
+bodyweight-squat                    Quadriceps  target    Low       Low           Low           DirectHypertrophy   High       ReasonedEstimate
+bulgarian-split-squat               Glutes      target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+bulgarian-split-squat               Quadriceps  target    High      High          High          DirectHypertrophy   Low        ProvisionalLowConfidence
+cable-curl                          Biceps      target    Medium    High          High          DirectHypertrophy   Medium     ReasonedEstimate
+cable-fly                           Chest       target    Medium    Medium        Medium        Biomechanical       Medium     ReasonedEstimate
+cable-lateral-raise                 Deltoids    target    Medium    High          High          DirectHypertrophy   Medium     ProvisionalLowConfidence
+cable-overhead-tricep-extension     Triceps     target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+cable-reverse-fly                   Deltoids    target    Medium    Medium        Medium        Emg                 Low        ProvisionalLowConfidence
+chest-supported-db-row              Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+chest-supported-db-row              UpperBack   target    High      Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+chest-supported-kettlebell-row      Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+chest-supported-kettlebell-row      UpperBack   target    High      Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+chest-supported-machine-row         Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+chest-supported-machine-row         UpperBack   target    High      Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+chest-supported-t-bar-row           Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+chest-supported-t-bar-row           UpperBack   target    High      Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+close-grip-bench-press              Chest       target    Medium    Medium        Medium        AnatomicalInference Low        ProvisionalLowConfidence
+close-grip-bench-press              Triceps     target    Medium    Medium        Medium        AnatomicalInference Low        ProvisionalLowConfidence
+db-bench-press                      Chest       target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+db-fly                              Chest       target    Medium    High          High          DirectHypertrophy   Medium     ReasonedEstimate
+db-squat                            Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+db-squat                            Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+db-squat                            Quadriceps  target    Medium    Medium        Medium        DirectHypertrophy   High       ReasonedEstimate
+deadlift                            Glutes      target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+deficit-deadlift                    Glutes      target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+dumbbell-bent-over-row              Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+dumbbell-bent-over-row              UpperBack   target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+dumbbell-curl                       Biceps      target    Medium    Medium        Medium        Biomechanical       Medium     ReasonedEstimate
+dumbbell-reverse-fly                Deltoids    target    Medium    Medium        Medium        Emg                 Low        ProvisionalLowConfidence
+dumbbell-romanian-deadlift          Glutes      target    Medium    Medium        Medium        Emg                 Medium     ReasonedEstimate
+dumbbell-romanian-deadlift          Hamstrings  target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+dumbbell-single-leg-calf-raise      Calves      target    High      High          High          Biomechanical       Medium     ProvisionalLowConfidence
+front-squat                         Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+front-squat                         Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+front-squat                         Quadriceps  target    High      High          High          DirectHypertrophy   High       ReasonedEstimate
+goblet-squat                        Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+goblet-squat                        Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+goblet-squat                        Quadriceps  target    Medium    Medium        Medium        DirectHypertrophy   High       ReasonedEstimate
+hack-squat                          Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+hack-squat                          Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+hack-squat                          Quadriceps  target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+hammer-curl                         Biceps      target    Medium    Medium        Medium        AnatomicalInference Low        ProvisionalLowConfidence
+hex-bar-deadlift                    Glutes      target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+hex-bar-deadlift                    Quadriceps  target    Medium    Medium        Medium        ProvisionalJudgementLow        ProvisionalLowConfidence
+horizontal-leg-press                Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+horizontal-leg-press                Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+horizontal-leg-press                Quadriceps  target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+incline-bench-press                 Chest       target    High      High          High          Biomechanical       Medium     ReasonedEstimate
+incline-bench-y-raise               UpperBack   target    Low       Low           Low           Biomechanical       Very low   ProvisionalLowConfidence
+incline-db-curl                     Biceps      target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+incline-db-press                    Chest       target    High      High          High          Biomechanical       Medium     ReasonedEstimate
+incline-push-ups                    Chest       target    Low       Low           Low           Biomechanical       Low        ProvisionalLowConfidence
+inverted-row                        Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+inverted-row                        UpperBack   target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+kneeling-cable-row                  Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+kneeling-cable-row                  UpperBack   target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+lat-pulldown                        Biceps      synergist NotGraded Medium        High          DirectHypertrophy   Medium     ReasonedEstimate
+lat-pulldown                        Lats        target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+lateral-raise                       Deltoids    target    Medium    High          High          DirectHypertrophy   Medium     ProvisionalLowConfidence
+leg-curl                            Hamstrings  target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+leg-extension                       Quadriceps  target    High      High          High          DirectHypertrophy   High       ReasonedEstimate
+leg-press                           Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+leg-press                           Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+leg-press                           Quadriceps  target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+leg-press-calf-raise                Calves      target    Medium    High          High          DirectHypertrophy   Medium     ProvisionalLowConfidence
+machine-bicep-curl                  Biceps      target    Medium    Medium        Medium        Biomechanical       Medium     ReasonedEstimate
+machine-calf-raise                  Calves      target    High      High          High          DirectHypertrophy   Medium     ProvisionalLowConfidence
+machine-chest-fly                   Chest       target    Medium    Medium        Medium        Biomechanical       Medium     ReasonedEstimate
+machine-reverse-fly                 Deltoids    target    Medium    Medium        Medium        Emg                 Low        ProvisionalLowConfidence
+negative-pull-up                    Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+nordic-hamstring-curl               Hamstrings  target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+ohp                                 Deltoids    target    High      Medium        Medium        Emg                 Low        ProvisionalLowConfidence
+one-arm-seated-cable-row            Lats        target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+one-arm-seated-cable-row            UpperBack   target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+overhead-tricep-extension           Triceps     target    High      High          High          Biomechanical       Medium     ReasonedEstimate
+pause-squat                         Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+pause-squat                         Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+pause-squat                         Quadriceps  target    Medium    Medium        Medium        DirectHypertrophy   High       ReasonedEstimate
+paused-bench-press                  Chest       target    Medium    Medium        Medium        Biomechanical       Medium     ReasonedEstimate
+pendlay-row                         Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+pendlay-row                         UpperBack   target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+pistol-squat                        Glutes      target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+pistol-squat                        Quadriceps  target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+preacher-curl                       Biceps      target    Medium    Medium        Medium        Biomechanical       Medium     ReasonedEstimate
+pull-up                             Lats        target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+reverse-nordic-curl                 Quadriceps  target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+romanian-deadlift                   Glutes      target    Medium    Medium        Medium        Emg                 Medium     ReasonedEstimate
+romanian-deadlift                   Hamstrings  target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+seated-cable-row                    Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+seated-cable-row                    UpperBack   target    High      Medium        Medium        Emg                 Very low   ProvisionalLowConfidence
+seated-calf-raise                   Calves      target    Medium    Medium        Medium        DirectHypertrophy   Low        ProvisionalLowConfidence
+seated-dumbbell-calf-raise          Calves      target    Medium    Medium        Medium        Biomechanical       Low        ProvisionalLowConfidence
+seated-dumbbell-lateral-raise       Deltoids    target    Medium    High          High          DirectHypertrophy   Medium     ProvisionalLowConfidence
+seated-leg-curl                     Hamstrings  target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+single-arm-db-row                   Biceps      synergist NotGraded Medium        High          DirectHypertrophy   Medium     ReasonedEstimate
+single-arm-db-row                   Lats        target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+single-arm-db-row                   UpperBack   target    Medium    Medium        Medium        Biomechanical       Very low   ProvisionalLowConfidence
+single-arm-plate-loaded-lateral-raiseDeltoids    target    Medium    High          High          DirectHypertrophy   Medium     ProvisionalLowConfidence
+sliding-leg-curl                    Hamstrings  target    Low       Low           Low           Biomechanical       Low        ProvisionalLowConfidence
+smith-machine-bench-press           Chest       target    High      High          High          Biomechanical       Medium     ReasonedEstimate
+smith-machine-calf-raise            Calves      target    High      High          High          Biomechanical       Medium     ProvisionalLowConfidence
+smith-machine-incline-bench-press   Chest       target    High      High          High          Biomechanical       Medium     ReasonedEstimate
+smith-machine-squat                 Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+smith-machine-squat                 Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+smith-machine-squat                 Quadriceps  target    High      High          High          DirectHypertrophy   High       ReasonedEstimate
+squat                               Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+squat                               Glutes      target    High      High          High          DirectHypertrophy   Medium     ReasonedEstimate
+squat                               Quadriceps  target    High      High          High          DirectHypertrophy   High       ReasonedEstimate
+straight-arm-pulldown               Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+sumo-deadlift                       Adductors   target    Medium    Medium        Medium        Biomechanical       Low        ProvisionalLowConfidence
+sumo-deadlift                       Glutes      target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+sumo-deadlift                       Quadriceps  target    Medium    Medium        Medium        ProvisionalJudgementLow        ProvisionalLowConfidence
+t-bar-row                           Lats        target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+t-bar-row                           UpperBack   target    Medium    Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+tricep-pushdown                     Triceps     target    Medium    Medium        Medium        Biomechanical       Medium     ReasonedEstimate
+trx-hamstring-curl                  Hamstrings  target    Low       Low           Low           Biomechanical       Low        ProvisionalLowConfidence
+v-bar-lat-pulldown                  Lats        target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+weighted-pull-up                    Lats        target    High      High          High          Insufficient        Very low   ProvisionalLowConfidence
+wide-grip-seated-cable-row          UpperBack   target    High      Medium        Medium        Insufficient        Very low   ProvisionalLowConfidence
+zercher-squat                       Adductors   synergist NotGraded Medium        Medium        DirectHypertrophy   Medium     ProvisionalLowConfidence
+zercher-squat                       Glutes      target    Medium    Medium        Medium        DirectHypertrophy   Medium     ReasonedEstimate
+zercher-squat                       Quadriceps  target    Medium    Medium        Medium        DirectHypertrophy   High       ReasonedEstimate
+
+QUALITY OF EVIDENCE BY GROUP (positive relations; share with direct hypertrophy evidence, share with a reasoned magnitude)
+Abdominals        13 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 0
+Abductors          3 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 0
+Adductors         14 relations; direct hypertrophy   78.6 %; reasoned magnitude    0.0 %; potential High 0
+Biceps            31 relations; direct hypertrophy   12.9 %; reasoned magnitude   64.5 %; potential High 2
+Calves             8 relations; direct hypertrophy   37.5 %; reasoned magnitude    0.0 %; potential High 5
+Chest             18 relations; direct hypertrophy   16.7 %; reasoned magnitude   66.7 %; potential High 9
+Deltoids          23 relations; direct hypertrophy   21.7 %; reasoned magnitude    0.0 %; potential High 4
+ErectorSpinae      4 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 0
+Forearms           1 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 0
+Glutes            34 relations; direct hypertrophy   47.1 %; reasoned magnitude   52.9 %; potential High 5
+Hamstrings        13 relations; direct hypertrophy   38.5 %; reasoned magnitude   38.5 %; potential High 3
+HipFlexors         4 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 0
+Lats              26 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 7
+Obliques           2 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 0
+Quadriceps        22 relations; direct hypertrophy   59.1 %; reasoned magnitude   54.5 %; potential High 9
+RotatorCuff        1 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 0
+TibialisAnterior   1 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 0
+Triceps           29 relations; direct hypertrophy    6.9 %; reasoned magnitude   37.9 %; potential High 2
+UpperBack         26 relations; direct hypertrophy    0.0 %; reasoned magnitude    0.0 %; potential High 1
+
+THE 11 RELATIONS WITHOUT AN ESTIMABLE MAGNITUDE: state, source of the historical number and what each policy does
+band-pull-apart/Deltoids: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: The same as the face pull, with the band's own resistance profile.
+cable-pallof-press/Abdominals: participation Unknown, resolution NotEvaluated, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: Evidence of participation first (the registry class is Unknown), then a trunk reference family.
+cable-pallof-press/Obliques: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: Growth evidence for anti-rotation work and a reference family for the obliques.
+captains-chair-knee-raise/Abdominals: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: The same as the hanging knee raise.
+dead-bug/Abdominals: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: A growth trial of the exercise or a defensible comparison with another trunk exercise, and a trunk reference family.
+face-pull/Deltoids: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: A portion reference for the posterior deltoid (the group has none) and a measurement of the exercise against it.
+hanging-knee-raise/Abdominals: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: Measurements of the rectus abdominis in hanging raises against a trunk reference with a growth outcome.
+hanging-leg-raise/Abdominals: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: The same as the hanging knee raise; the hip flexors dominate the movement and are not separated.
+lying-leg-raise/Abdominals: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: The same as the hanging knee raise.
+plank/Abdominals: participation RelevantSynergist, resolution ParticipationOnlyMagnitudeNotEstimable, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: A growth trial of isometric trunk work against a direct trunk reference; until the abdominals have a reference family, 100 % has no meaning for them.
+side-plank/Abdominals: participation Unknown, resolution NotEvaluated, legacy 1.0, candidate no number; policy A: generator keeps 1.0, new model reports none; policy B: none anywhere; policy C: 1.0 marked as fallback. Decision trace: Evidence of participation first (the registry class is Unknown), then a trunk reference family.
+
+THE 14 INHERITED VALUES: the semantic state is kept and the historical number, the participation and the trace of the decision are held at the same time
+band-pull-apart/Deltoids: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 30-90 %; evidence ProvisionalJudgement; proposal: Mark pending: participation kept, magnitude not estimable
+cable-pallof-press/Abdominals: state NotEvaluated; participation Unknown; legacy 1.0; candidate no number; range 0-80 %; evidence AnatomicalInference; proposal: Mark pending: participation kept, magnitude not estimable
+cable-pallof-press/Obliques: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 30-90 %; evidence AnatomicalInference; proposal: Mark pending: participation kept, magnitude not estimable
+captains-chair-knee-raise/Abdominals: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 30-90 %; evidence AnatomicalInference; proposal: Mark pending: participation kept, magnitude not estimable
+dead-bug/Abdominals: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 20-80 %; evidence ProvisionalJudgement; proposal: Mark pending: participation kept, magnitude not estimable
+face-pull/Deltoids: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 30-90 %; evidence Biomechanical; proposal: Mark pending: participation kept, magnitude not estimable
+hanging-knee-raise/Abdominals: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 30-90 %; evidence AnatomicalInference; proposal: Mark pending: participation kept, magnitude not estimable
+hanging-leg-raise/Abdominals: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 30-90 %; evidence AnatomicalInference; proposal: Mark pending: participation kept, magnitude not estimable
+lying-leg-raise/Abdominals: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 30-90 %; evidence AnatomicalInference; proposal: Mark pending: participation kept, magnitude not estimable
+plank/Abdominals: state ParticipationOnlyMagnitudeNotEstimable; participation RelevantSynergist; legacy 1.0; candidate no number; range 20-80 %; evidence ProvisionalJudgement; proposal: Mark pending: participation kept, magnitude not estimable
+seated-calf-raise/Calves: state ProvisionalLowConfidence; participation Principal; legacy 1.0; candidate 1.0; range 50-90 %; evidence DirectHypertrophy; proposal: Keep the inherited value, flagged provisional
+seated-dumbbell-calf-raise/Calves: state ProvisionalLowConfidence; participation Principal; legacy 1.0; candidate 1.0; range 50-90 %; evidence Biomechanical; proposal: Keep the inherited value, flagged provisional
+side-plank/Abdominals: state NotEvaluated; participation Unknown; legacy 1.0; candidate no number; range 0-70 %; evidence AnatomicalInference; proposal: Mark pending: participation kept, magnitude not estimable
+sumo-deadlift/Adductors: state ProvisionalLowConfidence; participation RelevantSynergist; legacy 1.0; candidate 1.0; range 20-80 %; evidence Biomechanical; proposal: Keep the inherited value, flagged provisional
+The two seated calf raises keep 1.0 as a provisional working value by the owner decision of F12.14; the state ProvisionalLowConfidence says it is not a claim of demonstrated hypertrophic equivalence.
+
+AUDIT OF THE 15 REFERENCE FAMILIES against the ten criteria (Met M, Partial P, NotMet N, NotAssessable -)
+Criteria: Def anatomical definition, Hom homogeneity, Ex reference exercises, Long longitudinal evidence, Qual quality and consistency, Prot protocol comparability, Unc uncertainty estimation, App catalogue applicability, Rep reproducibility, Lim limitations
+family            declared       supported      Def Hom Ex  Long Qual Prot Unc  App  Rep  Lim       missing to move up
+REF-Chest-1       Provisional    Provisional    M   P   M   P    P    P    N    P    P    M         LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Lats-1        Provisional    Provisional    M   P   M   N    -    -    N    P    -    M         LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-UpperBack-0   NotEstablished NotEstablished N   N   N   N    -    -    N    -    -    M         AnatomicalDefinition, ReferenceExercises
+REF-Deltoids-0    NotEstablished NotEstablished N   N   N   P    P    P    N    -    P    M         AnatomicalDefinition, ReferenceExercises
+REF-Deltoids-LAT  Provisional    Provisional    M   M   M   P    P    P    N    P    P    M         LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Biceps-1      Provisional    Provisional    M   P   M   P    P    P    N    P    P    M         LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Triceps-1     Provisional    Provisional    M   P   M   P    P    P    N    P    P    M         LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Quadriceps-1  Provisional    Provisional    M   P   M   P    P    P    N    P    P    M         LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Hamstrings-1  Provisional    Provisional    M   P   M   P    P    P    N    P    P    M         LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Glutes-1      Provisional    Provisional    M   P   M   P    P    P    N    P    P    M         LongitudinalEvidence, QualityAndConsistency, ProtocolComparability, UncertaintyEstimation, CatalogueApplicability
+REF-Calves-0      NotEstablished NotEstablished N   N   N   P    P    P    N    -    P    M         AnatomicalDefinition, ReferenceExercises
+REF-Abdominals-0  NotEstablished NotEstablished P   P   N   N    -    -    N    -    -    M         AnatomicalDefinition, ReferenceExercises
+REF-Obliques-0    NotEstablished NotEstablished P   P   N   N    -    -    N    -    -    M         AnatomicalDefinition, ReferenceExercises
+REF-Adductors-0   NotEstablished NotEstablished N   N   N   P    P    P    N    -    P    M         AnatomicalDefinition, ReferenceExercises
+REF-Forearms-0    NotEstablished NotEstablished N   N   N   N    -    -    N    -    -    M         AnatomicalDefinition, ReferenceExercises
+A reference may be established while some of its relations stay without an estimable magnitude: the status depends on the criteria above and not on how many relations can be quantified.
