@@ -111,7 +111,16 @@ internal static class ShadowFixture
 
     private static string RuleOf(PotentialInput i) => i.RuleCode;
 
-    internal static string Report(Fixture f)
+    internal static string Report(Fixture f) => InvariantCulture(() => ReportCore(f));
+
+    private static string InvariantCulture(Func<string> build)
+    {
+        var previous = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try { return build(); } finally { System.Globalization.CultureInfo.CurrentCulture = previous; }
+    }
+
+    private static string ReportCore(Fixture f)
     {
         var sb = new StringBuilder(); var rows = f.Report.Rows;
         sb.AppendLine("SHADOW EVALUATOR REPORT (F12.17): the candidate layer read in parallel to the legacy numeric set; nothing is written, connected, approved, published, sealed or activated");

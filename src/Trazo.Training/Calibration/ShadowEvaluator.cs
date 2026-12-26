@@ -129,7 +129,7 @@ public static class ShadowEvaluator
     {
         var sb = new StringBuilder(); sb.Append(Header).Append('\n');
         foreach (var r in rows)
-            sb.Append(string.Join("\t", r.ExerciseId, r.Muscle, r.Participation, r.Knowledge, r.Resolution, P(r.MagnitudePercent), r.RangeLow is null ? "-" : $"{r.RangeLow}-{r.RangeHigh}", r.RangeKind, r.EvidenceKind, r.Foundation, r.Confidence, r.EvaluationState,
+            sb.Append(string.Join("\t", r.ExerciseId, r.Muscle, r.Participation, r.Knowledge, r.Resolution, P(r.MagnitudePercent), r.RangeLow is null ? "-" : FormattableString.Invariant($"{r.RangeLow}-{r.RangeHigh}"), r.RangeKind, r.EvidenceKind, r.Foundation, r.Confidence, r.EvaluationState,
                 r.ReferenceId, r.ReferenceStatus, r.PotentialActive, r.PotentialP2, r.PotentialAlternative, r.IntrinsicPriority, D(r.LegacyValue), D(r.CandidateValue), D(r.Difference), r.DataUsed, r.Rule, r.Unknown, r.Undecided, r.DifferenceReason)).Append('\n');
         return sb;
     }

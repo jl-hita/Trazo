@@ -16,7 +16,12 @@ internal static class ProposalEvaluationV11
 {
     private static string F(double v) => v.ToString("0.00", CultureInfo.InvariantCulture);
     private static string? cached;
-    public static string Report() => cached ??= Core();
+    public static string Report() => cached ??= Invariant(Core);
+    private static string Invariant(Func<string> build)
+    {
+        var previous = CultureInfo.CurrentCulture; CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        try { return build(); } finally { CultureInfo.CurrentCulture = previous; }
+    }
 
     private enum Accounting { Legacy, NewUnmarked, PolicyA, PolicyB, PolicyC }
     private enum Rule { None, P2, Alt }
