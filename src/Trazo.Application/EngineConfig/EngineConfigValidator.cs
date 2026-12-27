@@ -14,9 +14,9 @@ public sealed record EngineConfigPolicy(IReadOnlySet<string> Scopes, IReadOnlySe
     public static EngineConfigPolicy F3 { get; } = new(new HashSet<string> { "global" }, new HashSet<string> { "legacy" });
     /// <summary>
     /// F9: the legacy configuration and configurations that change priorities and selection rule, globally. Coefficients stay out: a coefficients change is another
-    /// step with its own validation (F12) and no stage of F9 can activate one.
+    /// step with its own validation (F12) and no stage of F9 can activate one. A catalog addition (new exercises only, existing values untouched) is the one exception and is proven on the content.
     /// </summary>
-    public static EngineConfigPolicy F9 { get; } = new(new HashSet<string> { "global" }, new HashSet<string> { "legacy", "priorities" });
+    public static EngineConfigPolicy F9 { get; } = new(new HashSet<string> { "global" }, new HashSet<string> { "legacy", "priorities", EngineConfigManifest.CatalogAdditionKind });
     public static EngineConfigPolicy Unrestricted { get; } =
         new(new HashSet<string> { "global", "hypertrophy", "strength" }, new HashSet<string>(EngineConfigManifest.ChangeKinds));
 }
@@ -179,25 +179,53 @@ public static class EngineConfigValidator
         if (manifest.PriorityModel >= 0 && !priorityModels.Contains(manifest.PriorityModel)) issues.Add(new("V-E02", $"priorityModel={manifest.PriorityModel} does not exist"));
         if (manifest.SelectionRule >= 0 && !selectionRules.Contains(manifest.SelectionRule)) issues.Add(new("V-E02", $"selectionRule={manifest.SelectionRule} does not exist"));
         if (storedHash is not null && storedHash != manifest.Hash()) issues.Add(new("V-E04", "configHash does not match the manifest"));
-        if (!EngineConfigManifest.ChangeKinds.Contains(manifest.ChangeKind)) issues.Add(new("V-E05", $"changeKind {manifest.ChangeKind} is not one of the four kinds"));
+        if (!EngineConfigManifest.ChangeKinds.Contains(manifest.ChangeKind)) issues.Add(new("V-E05", $"changeKind {manifest.ChangeKind} is not one of the five kinds"));
         if (parent is not null)
         {
             var coefficients = parent.ContributionSet != manifest.ContributionSet;
             var priorities = parent.PriorityModel != manifest.PriorityModel;
             var selection = parent.SelectionRule != manifest.SelectionRule;
-            if (coefficients && (priorities || selection))
-                issues.Add(new("V-E05", "a manifest cannot change coefficients and priorities or selection rules at the same time"));
-            var expected = coefficients ? "coefficients" : priorities ? "priorities" : selection ? "selection" : null;
-            if (expected is not null && manifest.ChangeKind != expected && !(coefficients && (priorities || selection)))
-                issues.Add(new("V-E05", $"changeKind is {manifest.ChangeKind} but the manifest changes {expected}"));
+            if (manifest.ChangeKind == EngineConfigManifest.CatalogAdditionKind)
+            {
+                // The strict exception: it moves the set and the model together (a new exercise needs both) and never the selection rule. That nothing EXISTING changed is not
+                // decidable from a manifest: it is proven on the content by CatalogAdditionValidator before the configuration is published or activated.
+                if (!coefficients || !priorities || selection)
+                    issues.Add(new("V-E05", "a catalog addition changes the contribution set and the priority model, and never the selection rule"));
+            }
+            else
+            {
+                if (coefficients && (priorities || selection))
+                    issues.Add(new("V-E05", "a manifest cannot change coefficients and priorities or selection rules at the same time"));
+                var expected = coefficients ? "coefficients" : priorities ? "priorities" : selection ? "selection" : null;
+                if (expected is not null && manifest.ChangeKind != expected && !(coefficients && (priorities || selection)))
+                    issues.Add(new("V-E05", $"changeKind is {manifest.ChangeKind} but the manifest changes {expected}"));
+            }
         }
         return issues;
+    }
+
+    /// <summary>
+    /// A rollback that goes back to a configuration the previous line was built on (its parent, or an ancestor) is the way out of a coefficients change or a catalog addition: it moves
+    /// the contribution set back to a set that was already in force, and that is allowed. Going to anything else is not.
+    /// </summary>
+    private static bool ReturnsToAnAncestor(IReadOnlyDictionary<int, int?>? parentOf, int from, int to)
+    {
+        if (parentOf is null) return false;
+        var seen = new HashSet<int>();
+        var current = from;
+        while (parentOf.TryGetValue(current, out var parent) && parent is { } p && seen.Add(current))
+        {
+            if (p == to) return true;
+            current = p;
+        }
+        return false;
     }
 
     /// <summary>The log as it is now, against the log as it was (append-only) and the policy of the stage.</summary>
     public static IReadOnlyList<ConfigIssue> ActivationLog(
         IReadOnlyList<ActivationRecord> log, IReadOnlyList<ActivationRecord>? previous, IReadOnlySet<int> knownConfigIds,
-        EngineConfigPolicy policy, IReadOnlyDictionary<int, string>? changeKindOfConfig = null, IReadOnlyDictionary<int, int>? contributionSetOfConfig = null)
+        EngineConfigPolicy policy, IReadOnlyDictionary<int, string>? changeKindOfConfig = null, IReadOnlyDictionary<int, int>? contributionSetOfConfig = null,
+        IReadOnlyDictionary<int, int?>? parentOfConfig = null)
     {
         var issues = new List<ConfigIssue>();
         var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -208,11 +236,12 @@ public static class EngineConfigValidator
             if (!ids.Add(line.ActivationId)) issues.Add(new("V-E09", $"duplicated activationId {line.ActivationId}"));
             if (lastOfScope.TryGetValue(line.Scope, out var before) && line.ActivatedAt < before.ActivatedAt)
                 issues.Add(new("V-E07", $"activations out of order in scope {line.Scope}: {line.ActivationId}"));
-            // V-E12 (F9): moving from one line to the next in a scope may change the contribution set only if the new configuration says it changes coefficients.
+            // V-E12 (F9): moving from one line to the next in a scope may change the contribution set only if the new configuration says it changes coefficients or adds catalog exercises.
             // Activating a priority model or a selection rule never moves the muscle model, whatever the manifests say, and a step that moves it is not combined with them.
             if (!line.Shadow && contributionSetOfConfig is not null && lastOfScope.TryGetValue(line.Scope, out var previousLine) && !previousLine.Shadow
                 && contributionSetOfConfig.TryGetValue(previousLine.ConfigId, out var setBefore) && contributionSetOfConfig.TryGetValue(line.ConfigId, out var setAfter) && setBefore != setAfter
-                && !(changeKindOfConfig is not null && changeKindOfConfig.TryGetValue(line.ConfigId, out var kindOfNew) && kindOfNew == "coefficients"))
+                && !(changeKindOfConfig is not null && changeKindOfConfig.TryGetValue(line.ConfigId, out var kindOfNew) && kindOfNew is "coefficients" or EngineConfigManifest.CatalogAdditionKind)
+                && !ReturnsToAnAncestor(parentOfConfig, previousLine.ConfigId, line.ConfigId))
                 issues.Add(new("V-E12", $"{line.ActivationId}: the contribution set changes from {setBefore} to {setAfter} in an activation that is not a coefficients change"));
             lastOfScope[line.Scope] = line;
             if (!policy.Scopes.Contains(line.Scope)) issues.Add(new("V-E11", $"{line.ActivationId}: scope {line.Scope} is not allowed in this stage"));

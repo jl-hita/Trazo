@@ -44,7 +44,7 @@ public sealed record EngineActivationRequest(
     int ConfigId, string ManifestHash, string Reference, string ActivationId, int ExpectedActiveConfigId, string Reason, bool Execute,
     string Scope = EngineConfigResolver.Global);
 
-public sealed class EngineConfigOperations(
+public sealed partial class EngineConfigOperations(
     TrazoDbContext db, EngineConfigStore store, EngineConfigService service, TimeProvider clock, ILogger<EngineConfigOperations> logger)
 {
     public const string AdvisoryLockKey = "SELECT pg_advisory_xact_lock(731904222)";
@@ -124,7 +124,7 @@ public sealed class EngineConfigOperations(
         var findings = new List<string>();
         var current = await service.CurrentAsync(ct: ct);
         if (current.Manifest is not { } parent) return Fail("V-X04 the configuration in force cannot be read");
-        if (parent.ChangeKind is not ("legacy" or "priorities" or "selection")) return Fail($"V-X04 the configuration in force is a {parent.ChangeKind} one");
+        if (parent.ChangeKind is not ("legacy" or "priorities" or "selection" or EngineConfigManifest.CatalogAdditionKind)) return Fail($"V-X04 the configuration in force is a {parent.ChangeKind} one");
         var parentSet = await store.GetContributionSetAsync(parent.ContributionSet, ct);
         var parentModel = await store.GetPriorityModelAsync(parent.PriorityModel, ct);
         if (parentSet is null || parentModel is null) return Fail("V-X04 the configuration in force has no sealed content");
@@ -253,11 +253,30 @@ public sealed class EngineConfigOperations(
         try { await service.VerifyConfigurationAsync(request.ConfigId, ct); }
         catch (EngineConfigurationUnavailableException failure) { findings.Add($"V-X14 the configuration does not resolve ({failure.Failure}): {failure.Message}"); }
 
+        // A catalog addition is proven again on its stored content at the moment it would take effect, not only when it was published: nothing that existed may differ from its parent.
+        if (row.ChangeKind == EngineConfigManifest.CatalogAdditionKind && row.ParentConfigId is { } parentId && await store.GetConfigAsync(parentId, ct) is { } parentRow)
+        {
+            var parentSet = await store.GetContributionSetAsync(parentRow.ContributionSet, ct);
+            var parentModel = await store.GetPriorityModelAsync(parentRow.PriorityModel, ct);
+            var ownSet = await store.GetContributionSetAsync(row.ContributionSet, ct);
+            var ownModel = await store.GetPriorityModelAsync(row.PriorityModel, ct);
+            if (parentSet is null || parentModel is null || ownSet is null || ownModel is null) findings.Add("V-A50 the content of a catalog addition or of its parent is missing");
+            else
+            {
+                var added = ownSet.Exercises.Keys.Except(parentSet.Exercises.Keys, StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
+                var declaration = new CatalogAdditionDeclaration("stored", "stored content", [.. added.Select(id => new CatalogAdditionEntry(id, true, ownSet.Exercises[id].ToDictionary(p => p.Key, p => p.Value),
+                    ownModel.LegacyPriority.TryGetValue(id, out var pr) ? pr : -1, ownModel.LiftSpecificity.TryGetValue(id, out var l) ? l : "none"))]);
+                findings.AddRange(CatalogAdditionValidator.Check(parentSet, parentModel, ownSet, ownModel, declaration).Select(i => $"{i.Code} {i.Message}"));
+                if (added.Count == 0) findings.Add("V-A51 a catalog addition adds at least one exercise");
+                if (row.SelectionRule != parentRow.SelectionRule) findings.Add("V-A52 a catalog addition never changes the selection rule");
+            }
+        }
+
         // The log as it would be, against the validators of the stage: order, policy, independence of the muscle model.
         var line = new ActivationRecord(log.Count == 0 ? 1 : log.Max(l => l.Id) + 1, request.ActivationId, request.ConfigId, request.Scope, now, false);
         var kinds = await db.EngineConfigs.AsNoTracking().ToDictionaryAsync(c => c.ConfigId, c => c.ChangeKind, ct);
         var sets = await db.EngineConfigs.AsNoTracking().ToDictionaryAsync(c => c.ConfigId, c => c.ContributionSet, ct);
-        findings.AddRange(EngineConfigValidator.ActivationLog([.. log, line], log, known, Policy, kinds, sets).Select(i => $"{i.Code} {i.Message}"));
+        findings.AddRange(EngineConfigValidator.ActivationLog([.. log, line], log, known, Policy, kinds, sets, await ParentsAsync(ct)).Select(i => $"{i.Code} {i.Message}"));
 
         if (findings.Count > 0 || !request.Execute)
         {
@@ -306,9 +325,12 @@ public sealed class EngineConfigOperations(
         catch (EngineConfigurationUnavailableException failure) { findings.Add($"the configuration in force does not resolve ({failure.Failure}): {failure.Message}"); }
         var kinds = await db.EngineConfigs.AsNoTracking().ToDictionaryAsync(c => c.ConfigId, c => c.ChangeKind, ct);
         var sets = await db.EngineConfigs.AsNoTracking().ToDictionaryAsync(c => c.ConfigId, c => c.ContributionSet, ct);
-        findings.AddRange(EngineConfigValidator.ActivationLog(log, null, known, Policy, kinds, sets).Select(i => $"{i.Code} {i.Message}"));
+        findings.AddRange(EngineConfigValidator.ActivationLog(log, null, known, Policy, kinds, sets, await ParentsAsync(ct)).Select(i => $"{i.Code} {i.Message}"));
         return new("status", findings.Count == 0, false, findings, manifest, hash, details);
     }
+
+    private async Task<IReadOnlyDictionary<int, int?>> ParentsAsync(CancellationToken ct) =>
+        await db.EngineConfigs.AsNoTracking().ToDictionaryAsync(c => c.ConfigId, c => c.ParentConfigId, ct);
 
     private static EngineOperationReport Refuse(string operation, string finding) => new(operation, false, false, [finding], null, null, new Dictionary<string, string>());
 

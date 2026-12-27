@@ -327,6 +327,6 @@ public sealed class F9OperationsTests : F9Base
         var users = Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories).Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar))
             .Where(f => File.ReadAllText(f).Contains("EngineConfigOperations", StringComparison.Ordinal)).Select(Path.GetFileName).Order(StringComparer.Ordinal).ToArray();
         // F9.5: the one HTTP surface is the superadmin endpoint (switch off by default, two-factor and a fresh proof; see F95AuthenticatedOperationsTests).
-        Assert.Equal(["AdminEngineConfigEndpoints.cs", "DependencyInjection.cs", "EngineConfigOperations.cs", "Program.cs"], users);
+        Assert.Equal(["AdminEngineConfigEndpoints.cs", "DependencyInjection.cs", "EngineConfigOperations.CatalogAddition.cs", "EngineConfigOperations.cs", "Program.cs"], users);
     }
 }

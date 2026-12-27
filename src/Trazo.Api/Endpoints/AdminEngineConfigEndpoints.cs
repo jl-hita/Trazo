@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Trazo.Api.Security;
 using Trazo.Api.Support;
+using Trazo.Application.EngineConfig;
 using Trazo.Infrastructure.EngineConfig;
 using Trazo.Infrastructure.Persistence;
 
@@ -37,6 +38,12 @@ public static class AdminEngineConfigEndpoints
     public sealed record RollbackBody(
         int? ConfigId, bool ToPrevious, string? ManifestHash, int ExpectedActiveConfigId, string? ActivationId, string? Reason, string? Reference, bool Execute, ProofBody? Proof);
 
+    [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+    public sealed record CatalogAdditionBody(string? AdditionId, string? ExpectedParentSetHash, string? ExpectedParentModelHash, string? ExpectedManifestHash, bool Execute, ProofBody? Proof);
+
+    [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+    public sealed record CatalogAdditionValidateBody(string? AdditionId);
+
     public static IEndpointRouteBuilder MapAdminEngineConfigEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/admin/engine-config")
@@ -44,6 +51,11 @@ public static class AdminEngineConfigEndpoints
             .RequireAuthorization(SetupEndpoints.SuperadminPolicy);
         group.MapGet("/status", async (EngineConfigOperations operations, CancellationToken ct) => Results.Ok(await operations.StatusAsync(ct)));
         group.MapPost("/validate", async (EngineConfigOperations operations, CancellationToken ct) => Results.Ok(await operations.ValidateAsync(ct)));
+        group.MapPost("/catalog-addition/validate", async (CatalogAdditionValidateBody? body, EngineConfigOperations operations, CancellationToken ct) =>
+            string.IsNullOrWhiteSpace(body?.AdditionId)
+                ? ApiErrors.BadRequest(new { code = "invalid_request", error = "Name the catalog addition." })
+                : Results.Ok(await operations.ValidateCatalogAdditionAsync(body.AdditionId, ct)));
+        group.MapPost("/catalog-addition/publish", PublishCatalogAdditionAsync).RequireRateLimiting(SetupEndpoints.SetupTestPolicy);
         group.MapPost("/publish", PublishAsync).RequireRateLimiting(SetupEndpoints.SetupTestPolicy);
         group.MapPost("/activate", ActivateAsync).RequireRateLimiting(SetupEndpoints.SetupTestPolicy);
         group.MapPost("/rollback", RollbackAsync).RequireRateLimiting(SetupEndpoints.SetupTestPolicy);
@@ -58,6 +70,18 @@ public static class AdminEngineConfigEndpoints
         if (actor is null) return refusal!;
         var report = await operations.PublishAsync(body!.Execute, body.ExpectedManifestHash, ct, actor);
         Log(loggers, "publish", actor, report);
+        return Results.Ok(report);
+    }
+
+    private static async Task<IResult> PublishCatalogAdditionAsync(
+        CatalogAdditionBody? body, ClaimsPrincipal principal, TrazoDbContext db, Reauthenticator reauth, IConfiguration configuration, EngineConfigOperations operations,
+        ILoggerFactory loggers, CancellationToken ct)
+    {
+        var (actor, refusal) = await AuthenticateAsync(body?.Proof, principal, db, reauth, configuration, ct);
+        if (actor is null) return refusal!;
+        if (string.IsNullOrWhiteSpace(body!.AdditionId)) return ApiErrors.BadRequest(new { code = "invalid_request", error = "Name the catalog addition." });
+        var report = await operations.PublishCatalogAdditionAsync(new CatalogAdditionRequest(body.AdditionId, body.ExpectedParentSetHash, body.ExpectedParentModelHash, body.ExpectedManifestHash), body.Execute, ct, actor);
+        Log(loggers, "publish-catalog-addition", actor, report);
         return Results.Ok(report);
     }
 

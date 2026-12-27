@@ -162,6 +162,11 @@ public sealed class EngineConfigPublisher(TrazoDbContext db, TimeProvider clock,
         return new(inserted, verified, drift);
     }
 
+    /// <summary>The three engine columns of every catalog row as they are now. The one place besides the capture that reads them, so that a catalog addition can compare its declaration with the catalog without reading them itself.</summary>
+    public static async Task<IReadOnlyList<CapturedRow>> CatalogRowsAsync(TrazoDbContext db, CancellationToken ct) =>
+        (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.IsActive, e.MuscleContributions, e.SelectionPriority, e.LiftSpecificity }).ToListAsync(ct))
+        .Select(e => new CapturedRow(e.Id, e.IsActive, e.MuscleContributions, e.SelectionPriority, e.LiftSpecificity)).ToList();
+
     /// <summary>Reads the catalog table as it is now and the seed beside it; decides nothing and writes nothing.</summary>
     private async Task<(LegacyCapture Capture, CaptureProvenance Provenance, IReadOnlyList<string> Rejections)> BuildAsync(string? seedFolder, CancellationToken ct)
     {
