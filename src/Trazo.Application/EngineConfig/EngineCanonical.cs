@@ -206,7 +206,14 @@ public sealed record EngineConfigManifest(
 {
     public const int CurrentSchemaVersion = 1;
     public const int LegacyConfigId = 1;
-    public static readonly string[] ChangeKinds = ["legacy", "selection", "priorities", "coefficients"];
+    public static readonly string[] ChangeKinds = ["legacy", "selection", "priorities", "coefficients", CatalogAdditionKind];
+
+    /// <summary>
+    /// The only kind that may move the contribution set and the priority model in the same step, because adding an exercise needs both. It is not a loophole in V-E05: the
+    /// validator accepts it only when the content proves that nothing existing changed (<see cref="CatalogAdditionValidator"/>) and the selection rule did not move. The name
+    /// says what it does (it adds to the catalog) and not how big it is; "extension" was rejected because it would also describe changing what is already there.
+    /// </summary>
+    public const string CatalogAdditionKind = "catalog_addition";
 
     public string ToCanonicalJson() => EngineCanonical.Object([
         new("changeKind", EngineCanonical.Quote(ChangeKind)), new("configId", ConfigId.ToString(CultureInfo.InvariantCulture)),

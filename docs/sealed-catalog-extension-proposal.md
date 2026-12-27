@@ -62,3 +62,14 @@ Each of these is a design/security decision for the owner; none was changed here
 ## 7. Alternatives the owner may still choose
 
 Set the exercise inactive in the seed, or relax the smoke. Neither was done: the owner asked for neither.
+
+## 10. Result (28 December 2026)
+
+The proposal is now carried by a first-class configuration kind, `catalog_addition` ([catalog-addition.md](catalog-addition.md)): one atomic publication writes the new set, the new priority model and the manifest, proven to change nothing that exists, with the declaration shipped as `Seeds/engine-addition-d35-two-exercises.json` and compared with the catalog rows. Sections 5 and 6 above describe the situation before that; items 1 to 3 of section 5 are resolved in code, item 4 (the authenticated path) exists and is switched off. **Nothing was sealed, published or activated in production.**
+
+Shadow comparison of configuration 1 against the proposal (`TRAZO_SEAL_PROPOSAL_REPORT_DIR`, 72 synthetic scenarios, 4020 decisions, the real generator and the real catalog, offline; not an observation of production):
+
+* 32 decisions change (0.8 %), all of kind *Rotation*, severity *Relevant*, none *Unexplained*, none *PotentiallyCritical*.
+* They are in 18 of the 72 scenarios (hypertrophy 12, strength 6), all with dumbbells and a bench only, all in the **second** block: the seated overhead extension takes the place of the standing one in the rotation. The first block is identical in all 72.
+* Gym and no-equipment scenarios do not change. The pullover never appears. Sessions, slots, distinct exercises, patterns and muscles with primary work are the same on both sides; the exercises kept from one block to the next go from 928 to 910.
+* Not measured: effects on real users' plans, which this synthetic grid cannot show.

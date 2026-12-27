@@ -310,7 +310,8 @@ public sealed class F95AuthenticatedOperationsTests : IDisposable
         Assert.Equal(["AdminEngineConfigEndpoints.cs"], offenders);
         var endpoint = File.ReadAllText(Path.Combine(root, "Trazo.Api", "Endpoints", "AdminEngineConfigEndpoints.cs"));
         // Every writing route authenticates before it touches an operation, and the checks run in the stated order.
-        Assert.Equal(3, System.Text.RegularExpressions.Regex.Matches(endpoint, @"await AuthenticateAsync\(").Count);
+        // Four writing routes: publish, publish a catalog addition, activate and roll back.
+        Assert.Equal(4, System.Text.RegularExpressions.Regex.Matches(endpoint, @"await AuthenticateAsync\(").Count);
         Assert.True(endpoint.IndexOf("EnabledSetting", StringComparison.Ordinal) < endpoint.IndexOf("TwoFactorEnabled", StringComparison.Ordinal));
         Assert.True(endpoint.IndexOf("TwoFactorEnabled", StringComparison.Ordinal) < endpoint.IndexOf("reauth.VerifyAsync", StringComparison.Ordinal));
         var program = File.ReadAllText(Path.Combine(root, "Trazo.Api", "Program.cs"));

@@ -90,3 +90,7 @@ to a build that predates F9 must come after the configuration rollback: such a b
 ## 5. What this request does not include
 
 Activation of coefficients (F12), tolerance by date (D-32), any change of engine version, any Android release, any DietoExpress port.
+
+## Status of criterion 18 (28 December 2026)
+
+The authenticated route of F9.5 (alternative A) exists in the code and is tested: superadmin, account enabled, two-factor on, a fresh proof consumed per request, the hash of what was reviewed, the configuration expected in force, and an activation id, all re-checked under the database lock; it is OFF by default (`EngineConfig:AuthenticatedOperations`) and has never been switched on in production. It now also carries the catalog addition (`catalog-addition/validate` and `catalog-addition/publish`). What is **not** done: an administration screen (the routes are used with HTTP calls), a dedicated audit table (the author, proof kind and hashes are in the sealed rows and in the activation reason, refused attempts only in the application log), and the decisions D-28 and D-39b. Do not read the "Pendiente" of criterion 18 above as "no route exists": the route exists and is switched off; see [catalog-addition.md](catalog-addition.md) section 5.

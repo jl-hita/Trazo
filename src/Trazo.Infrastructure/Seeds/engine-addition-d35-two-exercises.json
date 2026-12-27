@@ -1,0 +1,20 @@
+{
+  "additionId": "d35-two-exercises",
+  "basis": "Owner-authorised provisional additions of 22 December 2026 (D-35, docs/alternatives-d35.md). Values are those of the seed at that date; no muscle function is stated for either exercise and none is inferred.",
+  "entries": [
+    {
+      "id": "dumbbell-pullover",
+      "isActive": false,
+      "contributions": { "Lats": 1, "Chest": 0, "Triceps": 0 },
+      "selectionPriority": 50,
+      "liftSpecificity": "none"
+    },
+    {
+      "id": "seated-dumbbell-overhead-tricep-extension",
+      "isActive": true,
+      "contributions": { "Triceps": 1 },
+      "selectionPriority": 50,
+      "liftSpecificity": "none"
+    }
+  ]
+}

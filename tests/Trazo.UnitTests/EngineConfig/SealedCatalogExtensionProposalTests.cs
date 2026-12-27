@@ -4,6 +4,7 @@ using Xunit;
 using Trazo.Application.EngineConfig;
 using Trazo.Infrastructure.EngineConfig;
 using Trazo.Infrastructure.Seeding;
+using Trazo.Training;
 using Trazo.UnitTests.Planning;
 
 namespace Trazo.UnitTests.EngineConfig;
@@ -105,6 +106,45 @@ public sealed class SealedCatalogExtensionProposalTests
         Assert.Equal(new Dictionary<string, decimal> { ["Lats"] = 1m, ["Chest"] = 0m, ["Triceps"] = 0m }, two.Set.Exercises["dumbbell-pullover"].ToDictionary(p => p.Key, p => p.Value));
         Assert.Equal(50, two.Model.LegacyPriority["seated-dumbbell-overhead-tricep-extension"]);
         Assert.Equal(50, two.Model.LegacyPriority["dumbbell-pullover"]);
+    }
+
+    // ---------------------------------------------------------------------------- shadow comparison: configuration 1 against the proposal, the real generator, the real catalog
+
+    private static EngineSnapshot Snapshot(LegacyCapture c, int id, string source) => new(
+        Context(c), new EngineConfigStamp(id, id == 1 ? 1 : 2, id == 1 ? 0 : 1, 0, c.Set.Hash(), source),
+        new ConfigResolution(id, source == nameof(ConfigSource.Shadow) ? ConfigSource.Shadow : ConfigSource.Activation));
+
+    private static async Task<(OfflineShadowReport Report, ShadowSnapshotPair Pair)> ShadowAsync()
+    {
+        var one = Reference(); var two = await CurrentSeedAsync();
+        var pair = new ShadowSnapshotPair(Snapshot(one, 1, nameof(ConfigSource.Activation)), Snapshot(two, 2, nameof(ConfigSource.Shadow)));
+        return (OfflineShadowEvaluator.Run(pair, RealCatalog.Items(), ShadowGrid.Standard(), "configuration-1-vs-catalog-addition"), pair);
+    }
+
+    [Fact]
+    public async Task TheShadowComparisonOverTheStandardGridTellsWhatTheAdditionChanges()
+    {
+        var (report, _) = await ShadowAsync();
+        Assert.False(report.SelfComparison);
+        Assert.Equal(72, report.ComparedScenarios);
+        Assert.Empty(report.Run!.Issues);
+        // Configuration 1 cannot map the new exercise (unknown, skipped, never zero); the proposal can. The inactive pullover is never a candidate on either side.
+        Assert.Equal(report.CurrentCandidates + 1, report.AlternativeCandidates);
+        Assert.Equal(report.CurrentSkipped - 1, report.AlternativeSkipped);
+        var text = report.ToText();
+        // Measured on the standard grid (72 synthetic scenarios, 4020 decisions): 32 decisions change, all of the kind Rotation, none unexplained or critical, all in the
+        // second block of plans with dumbbells and a bench only, where the seated extension takes the place of the standing one in the rotation. Pinned so a change shows.
+        Assert.Contains("changed=32", text);
+        Assert.Contains("unexplained=0", text);
+        Assert.Contains("kind.Rotation=32", text);
+        Assert.Contains("severity.PotentiallyCritical=0", text);
+        Assert.Contains("scenarios-with-identical-exercises=72", text);
+        Assert.DoesNotContain("dumbbell-pullover", text);
+        Assert.Equal(18, text.Split('\n').Where(l => l.Contains("|Rotation|Relevant|")).Select(l => l.Split('/')[0]).Distinct().Count());
+        Assert.All(text.Split('\n').Where(l => l.Contains("|Rotation|Relevant|")), l => Assert.Contains("bench+dumbbell", l));
+        Assert.Equal(text, (await ShadowAsync()).Report.ToText());
+        var folder = Environment.GetEnvironmentVariable("TRAZO_SEAL_PROPOSAL_REPORT_DIR");
+        if (!string.IsNullOrWhiteSpace(folder)) { Directory.CreateDirectory(folder); await File.WriteAllTextAsync(Path.Combine(folder, "shadow-comparison.txt"), report.ToText()); }
     }
 
     [Fact]

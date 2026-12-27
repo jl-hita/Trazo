@@ -28,7 +28,7 @@ activation line pointing at an earlier manifest. There is no end date to edit: a
 ### One change at a time
 
 A manifest changes exactly one of: coefficients (`contributionSet`), priorities (`priorityModel`) or selection (`selectionRule`). `changeKind` says which
-(`legacy`, `selection`, `priorities`, `coefficients`) and the validator checks it against the parent (`V-E05`). Priorities and coefficients are never
+(`legacy`, `selection`, `priorities`, `coefficients`, and since 28 December 2026 `catalog_addition`) and the validator checks it against the parent (`V-E05`). The single exception is a catalog addition, see [catalog-addition.md](catalog-addition.md). Priorities and coefficients are never
 activated in the same step.
 
 ## Publishing is not activating
