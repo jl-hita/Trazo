@@ -76,3 +76,27 @@ public sealed class EngineActivationConfiguration : IEntityTypeConfiguration<Eng
         b.HasIndex(x => new { x.Scope, x.ActivatedAt });
     }
 }
+
+public sealed class EngineAuditEventConfiguration : IEntityTypeConfiguration<EngineAuditEvent>
+{
+    public void Configure(EntityTypeBuilder<EngineAuditEvent> b)
+    {
+        b.ToTable("engine_audit_events");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.EventId).IsRequired().HasMaxLength(40);
+        b.Property(x => x.Operation).IsRequired().HasMaxLength(40);
+        b.Property(x => x.Component).IsRequired().HasMaxLength(30);
+        b.Property(x => x.ActorRole).IsRequired().HasMaxLength(30);
+        b.Property(x => x.ProofKind).IsRequired().HasMaxLength(30);
+        b.Property(x => x.HashesJson).IsRequired().HasMaxLength(1000);
+        b.Property(x => x.Outcome).IsRequired().HasMaxLength(20);
+        b.Property(x => x.RejectionReason).IsRequired().HasMaxLength(300);
+        b.Property(x => x.Reference).IsRequired().HasMaxLength(500);
+        b.Property(x => x.CorrelationId).IsRequired().HasMaxLength(64);
+        b.HasIndex(x => x.EventId).IsUnique();
+        b.HasIndex(x => x.OccurredAt);
+        b.HasIndex(x => new { x.ActorUserId, x.OccurredAt });
+        b.HasIndex(x => new { x.ConfigId, x.OccurredAt });
+        b.HasIndex(x => new { x.Operation, x.OccurredAt });
+    }
+}

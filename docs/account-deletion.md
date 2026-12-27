@@ -207,3 +207,7 @@ The API enforces the consent given in the app (`PUT /api/v1/account/health-conse
 
 A workout is never refused, so nothing queued on a phone is lost. Removing injury areas needs no consent. Data stored before
 this rule is not touched; withdrawing the consent erases it.
+
+## Engine governance audit
+
+`engine_audit_events` records what superadmins did with the engine configurations (who, what, outcome). It is append-only and is not deleted with an account: it keeps only the opaque account id and the role, never the email or any proof. The legal basis is the security and accountability of the administration; deleting a superadmin account leaves their id in those events without any way to resolve it to a person from the application.

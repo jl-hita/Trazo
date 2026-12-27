@@ -64,6 +64,7 @@ public sealed class TrazoDbContext(DbContextOptions<TrazoDbContext> options) : D
     public DbSet<Trazo.Domain.Engine.EngineSelectionRule> EngineSelectionRules => Set<Trazo.Domain.Engine.EngineSelectionRule>();
     public DbSet<Trazo.Domain.Engine.EngineConfigRow> EngineConfigs => Set<Trazo.Domain.Engine.EngineConfigRow>();
     public DbSet<Trazo.Domain.Engine.EngineActivation> EngineActivations => Set<Trazo.Domain.Engine.EngineActivation>();
+    public DbSet<Trazo.Domain.Engine.EngineAuditEvent> EngineAuditEvents => Set<Trazo.Domain.Engine.EngineAuditEvent>();
 
     // Marking a property as a concurrency token only makes EF compare it; it never advances it. The counter of a planned session is advanced here,
     // in the one place every save goes through (every SaveChanges overload ends in one of these two), so no write
@@ -91,7 +92,7 @@ public sealed class TrazoDbContext(DbContextOptions<TrazoDbContext> options) : D
         ChangeTracker.DetectChanges();
         var changed = ChangeTracker.Entries().FirstOrDefault(e => e.State is EntityState.Modified or EntityState.Deleted && e.Entity is
             Trazo.Domain.Engine.EngineContributionSet or Trazo.Domain.Engine.EnginePriorityModel or Trazo.Domain.Engine.EngineSelectionRule
-            or Trazo.Domain.Engine.EngineConfigRow or Trazo.Domain.Engine.EngineActivation);
+            or Trazo.Domain.Engine.EngineConfigRow or Trazo.Domain.Engine.EngineActivation or Trazo.Domain.Engine.EngineAuditEvent);
         if (changed is not null)
             throw new InvalidOperationException($"The engine configuration is append-only: a {changed.Entity.GetType().Name} cannot be {changed.State.ToString().ToLowerInvariant()}.");
     }
