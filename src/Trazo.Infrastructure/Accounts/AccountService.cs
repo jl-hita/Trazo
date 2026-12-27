@@ -92,6 +92,10 @@ public static class AccountData
         // and the role (never the person) that activated it; no user in any of them.
         typeof(Trazo.Domain.Engine.EngineContributionSet), typeof(Trazo.Domain.Engine.EnginePriorityModel), typeof(Trazo.Domain.Engine.EngineSelectionRule),
         typeof(Trazo.Domain.Engine.EngineConfigRow), typeof(Trazo.Domain.Engine.EngineActivation),
+        // The governance audit of the engine is a security record of what administrators did. It is append-only (not even the database can delete a line), so it is NOT removed with
+        // the account: it keeps only the opaque account id and role of a superadmin, never the email (the panel looks the email up while the account exists) and never a proof.
+        // See docs/engine-governance.md and docs/account-deletion.md.
+        typeof(Trazo.Domain.Engine.EngineAuditEvent),
         // Business books of the owner: they refer to suppliers and customers, never to app users.
         typeof(Trazo.Domain.Fiscal.FiscalEntry), typeof(Trazo.Domain.Fiscal.FiscalClosure), typeof(Trazo.Domain.Fiscal.FiscalAuditEntry)
     };
