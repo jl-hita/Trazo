@@ -35,6 +35,7 @@ public static class AccountData
         [typeof(TrainingMesocycle)] = nameof(AccountExport.Blocks),
         [typeof(WorkoutLog)] = nameof(AccountExport.WorkoutLogs), [typeof(WorkoutSetLog)] = nameof(AccountExport.WorkoutLogs),
         [typeof(PlanAdaptation)] = nameof(AccountExport.Adaptations),
+        [typeof(PlanEngineFact)] = nameof(AccountExport.EngineFacts),
         [typeof(PlanReviewRequest)] = nameof(AccountExport.Reviews), [typeof(PlanReviewMessage)] = nameof(AccountExport.Reviews),
         [typeof(MuscleWeekObservation)] = nameof(AccountExport.MuscleObservations),
         [typeof(LongitudinalDecision)] = nameof(AccountExport.LongitudinalDecisions),
@@ -58,7 +59,7 @@ public static class AccountData
     {
         typeof(TrazoUser), typeof(RefreshToken), typeof(AuthChallenge), typeof(AuthRecoveryCode), typeof(EmailActionToken),
         typeof(Subscription), typeof(TrainingPlan), typeof(TrainingPlanPhase), typeof(TrainingMesocycle), typeof(PlannedSession),
-        typeof(WorkoutLog), typeof(WorkoutSetLog), typeof(PlanAdaptation), typeof(PlanReviewRequest), typeof(PlanReviewMessage),
+        typeof(WorkoutLog), typeof(WorkoutSetLog), typeof(PlanAdaptation), typeof(PlanEngineFact), typeof(PlanReviewRequest), typeof(PlanReviewMessage),
         typeof(MuscleWeekObservation), typeof(LongitudinalDecision), typeof(FrequencyProposal), typeof(PlanSessionAdjustment),
         typeof(Trazo.Domain.Push.DeviceToken), typeof(Trazo.Domain.Support.FeedbackEntry),
         typeof(Trazo.Domain.Energy.BodyProfile), typeof(Trazo.Domain.Energy.CardioActivity), typeof(Trazo.Domain.Planning.PainHold),
@@ -269,6 +270,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         rows += await StepAsync(db.FrequencyProposals.Where(p => p.UserId == userId), ct);
         rows += await StepAsync(db.LongitudinalDecisions.Where(d => d.UserId == userId), ct);
         rows += await StepAsync(db.MuscleWeekObservations.Where(o => o.UserId == userId), ct);
+        rows += await StepAsync(db.PlanEngineFacts.Where(f => plans.Contains(f.PlanId)), ct);
         rows += await StepAsync(db.PlanAdaptations.Where(a => plans.Contains(a.PlanId)), ct);
         rows += await StepAsync(db.PlanSessionAdjustments.Where(a => plans.Contains(a.PlanId)), ct);
         rows += await StepAsync(db.PlannedSessions.Where(s => plans.Contains(s.PlanId)), ct);
@@ -364,6 +366,8 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         var sessions = await db.PlannedSessions.AsNoTracking().Where(s => planIds.Contains(s.PlanId)).OrderBy(s => s.Date).ToListAsync(ct);
         var logs = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => l.UserId == userId).OrderBy(l => l.LoggedAt).ToListAsync(ct);
         var adaptations = await db.PlanAdaptations.AsNoTracking().Where(a => planIds.Contains(a.PlanId)).OrderBy(a => a.AppliedAt).ToListAsync(ct);
+        var engineFacts = (await db.PlanEngineFacts.AsNoTracking().Where(f => planIds.Contains(f.PlanId)).ToListAsync(ct))
+            .OrderBy(f => f.RecordedAt).ThenBy(f => f.SessionId).ThenBy(f => f.ExerciseId, StringComparer.Ordinal).ToList();
         var decisions = (await db.LongitudinalDecisions.AsNoTracking().Where(d => d.UserId == userId).ToListAsync(ct))
             .OrderBy(d => d.CreatedAt).ThenBy(d => d.Muscle, StringComparer.Ordinal).ToList();
         var observations = (await db.MuscleWeekObservations.AsNoTracking().Where(o => o.UserId == userId).ToListAsync(ct))
@@ -461,7 +465,8 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
             Waitlist: waitlist.Select(w => new ExportWaitlist(w.Language, w.CreatedAt, w.ConsentAt, w.ConfirmedAt, w.InvitedAt)).ToList(),
             BodyData: body is null ? null : new ExportBodyData(body.WeightKg, body.HeightCm, body.Sex, body.BirthYear, body.UpdatedAt),
             Activities: activities.Select(a => new ExportActivity(a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType)).ToList(),
-            PainHolds: painHolds.Select(h => new ExportPainHold(h.ExerciseId, h.OpenedAt, h.ResolvedAt)).ToList());
+            PainHolds: painHolds.Select(h => new ExportPainHold(h.ExerciseId, h.OpenedAt, h.ResolvedAt)).ToList(),
+            EngineFacts: engineFacts.Select(f => new ExportEngineFact(f.PlanId, f.SessionId, f.ExerciseId, f.Origin, f.RecordedAt, f.EngineVersion, f.Truncated, ParseJson(f.FactsJson))).ToList());
     }
 
     private static JsonElement ParseJson(string json)
@@ -474,6 +479,9 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
 // The export contains the user's own data only. It never contains password hashes, the authenticator key, recovery codes,
 // refresh or action tokens, or Google Play purchase tokens.
 /// <summary>A pain hold: what it was about (null for a whole session), when it started and when the person closed it.</summary>
+/// <summary>What the engine recorded when it placed an exercise (F13.5): the session and exercise, where and when it was recorded, and the facts as stored.</summary>
+public sealed record ExportEngineFact(
+    Guid PlanId, Guid SessionId, string ExerciseId, string Origin, DateTimeOffset RecordedAt, string EngineVersion, bool Truncated, JsonElement? Facts);
 public sealed record ExportPainHold(string? ExerciseId, DateTimeOffset OpenedAt, DateTimeOffset? ResolvedAt);
 
 public sealed record AccountExport(
@@ -495,7 +503,8 @@ public sealed record AccountExport(
     IReadOnlyList<ExportWaitlist>? Waitlist = null,
     ExportBodyData? BodyData = null,
     IReadOnlyList<ExportActivity>? Activities = null,
-    IReadOnlyList<ExportPainHold>? PainHolds = null);
+    IReadOnlyList<ExportPainHold>? PainHolds = null,
+    IReadOnlyList<ExportEngineFact>? EngineFacts = null);
 
 public sealed record ExportBodyData(decimal WeightKg, int? HeightCm, string? Sex, int? BirthYear, DateTimeOffset UpdatedAt);
 public sealed record ExportActivity(DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType = null);

@@ -1,3 +1,4 @@
+using Trazo.Training;
 namespace Trazo.Application.Planning;
 
 // Views returned by the plan service. They only ever describe the macrocycle (phases) and the CURRENT week:
@@ -194,7 +195,9 @@ public sealed record AlternativeView(
     IReadOnlyList<string> RequiredEquipment, string MatchLevel,
     // How it compares with the replaced exercise: "same", "similar" or "different" (see TrainingExerciseAlternativeFinder).
     string? Similarity = null, IReadOnlyList<string>? LostMuscles = null, IReadOnlyList<string>? LostFunctions = null,
-    bool LessLoadable = false);
+    bool LessLoadable = false,
+    // How far it keeps the purpose of the replaced exercise (category and the dimensions compared); null when the pair could not be compared. Derived, never stored.
+    AlternativeSuitability? Suitability = null);
 
 public sealed record AlternativesResult(string ExerciseId, IReadOnlyList<AlternativeView> Alternatives, string? Message);
 
@@ -418,3 +421,19 @@ public sealed record FrequencyOverviewView(
 
 /// <summary>Something pain holds back until the person says it is gone. Without an exercise it is the whole plan.</summary>
 public sealed record PainHoldView(Guid Id, string? ExerciseId, string? ExerciseName, DateTimeOffset Since);
+
+/// <summary>
+/// The explanation of why an exercise stands in a session, from decisions that were stored. <c>Access</c> is <c>full</c> for Premium and <c>history</c> for a lapsed Premium (the explanations already
+/// recorded stay readable; none is created); <c>ReadOnly</c> repeats that. Nothing in it is text: the apps render it from the fact codes.
+/// </summary>
+public sealed record ExplanationResult(string Access, bool ReadOnly, DecisionExplanation Explanation, EngineRecordView? EngineRecord = null, string Contract = ExplanationResult.ContractVersion)
+{
+    /// <summary>Layout of this answer. Apps may rely on it: fields are only ever added, and an app that does not know a fact code shows nothing for it.</summary>
+    public const string ContractVersion = "explanation-api/1";
+}
+
+/// <summary>
+/// Where the engine's own reasons come from, when there are any: which generation recorded them, when and with which engine. <c>Complete</c> is false when the engine's trace was cut, an observer
+/// failed, or a later engine decision touched the session after the record was made; the explanation then reads each engine aspect as partial. Absent when nothing was recorded.
+/// </summary>
+public sealed record EngineRecordView(string Origin, DateTimeOffset RecordedAt, string EngineVersion, bool Complete, Guid? DecisionId);

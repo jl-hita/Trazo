@@ -163,6 +163,7 @@ public sealed partial class TrainingPlanService
 
         var candidates = await LoadCandidatesAsync(ct);
         var now = clock.GetUtcNow();
+        var adaptationId = Guid.NewGuid();
         var sessions = await db.PlannedSessions.Where(s => s.PlanId == plan.Id).ToListAsync(ct);
         var removed = sessions.Where(s => s.WeekNumber >= change.FromWeek && s.Status == PlannedSessionStatus.Planned).ToList();
         var kept = sessions.Except(removed).ToList();
@@ -195,19 +196,21 @@ public sealed partial class TrainingPlanService
             var previousIds = source.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson).Select(e => e.ExerciseId)).Distinct().ToArray();
             // Only the first block learns: two would add the same observations twice in one save.
             var build = await BuildBlockAsync(plan, slot, candidates, previousIds.Length > 0 ? previousIds : null,
-                ContinuesFrom(previous, slot), index - 1, learn, ct, rulesBeforeRoles: ExerciseRoles.Predates(block.EngineVersion));
+                ContinuesFrom(previous, slot), index - 1, learn, ct, rulesBeforeRoles: ExerciseRoles.Predates(block.EngineVersion), recordFacts: true);
             learn = false;
             if (!build.Generation.Succeeded) return Discard(build.Generation.Errors);
 
-            var created = build.Generation.Sessions.Where(s => s.WeekNumber >= change.FromWeek)
-                .OrderBy(s => s.WeekNumber).ThenBy(s => s.Date).ThenBy(s => s.Title, StringComparer.Ordinal)
-                .Select(s => NewSession(plan.Id, block.Id, s, now)).ToList();
+            var generatedHere = build.Generation.Sessions.Where(s => s.WeekNumber >= change.FromWeek)
+                .OrderBy(s => s.WeekNumber).ThenBy(s => s.Date).ThenBy(s => s.Title, StringComparer.Ordinal).ToList();
+            var created = generatedHere.Select(s => NewSession(plan.Id, block.Id, s, now)).ToList();
             foreach (var session in created) session.SequenceIndex = index++;
             db.PlannedSessions.AddRange(created);
             db.LongitudinalDecisions.AddRange(build.Decisions);
             block.RegenerationsJson = AppendRegeneration(
                 block.RegenerationsJson, Math.Max(change.FromWeek, block.StartWeek), build.Trace!, ExerciseRoles.Predates(block.EngineVersion));
             await ApplyAdjustmentsAsync(plan, block, created, candidates, now, ct);
+            // The engine's own reasons for the sessions it has just generated, tied to the decision that asked for them.
+            db.PlanEngineFacts.AddRange(EngineFactsFor(plan.Id, build.Generation, created, "days", adaptationId, now, generatedHere));
             added.AddRange(created);
         }
         db.PlannedSessions.RemoveRange(removed);
@@ -231,7 +234,7 @@ public sealed partial class TrainingPlanService
             .ToList();
         db.PlanAdaptations.Add(Traced(new PlanAdaptation
         {
-            Id = Guid.NewGuid(), PlanId = plan.Id, Kind = TrainingDaysKind, ExerciseIds = [], SessionsChanged = added.Count, AppliedAt = now,
+            Id = adaptationId, PlanId = plan.Id, Kind = TrainingDaysKind, ExerciseIds = [], SessionsChanged = added.Count, AppliedAt = now,
             Explanation = "Cambiaste tus días de entrenamiento o la distribución: se aplica desde la semana siguiente y lo anterior no cambia."
         }, PrescriptionSources.User, edits));
         if (!await SaveUnlessConflictAsync(ct, plan.Id, sessions))

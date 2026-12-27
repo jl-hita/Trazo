@@ -254,6 +254,7 @@ public static class AdminUsersEndpoints
         rows += await db.FrequencyProposals.Where(p => p.UserId == id).ExecuteDeleteAsync(cancellationToken);
         rows += await db.LongitudinalDecisions.Where(d => d.UserId == id).ExecuteDeleteAsync(cancellationToken);
         rows += await db.MuscleWeekObservations.Where(o => o.UserId == id).ExecuteDeleteAsync(cancellationToken);
+        rows += await db.PlanEngineFacts.Where(f => plans.Contains(f.PlanId)).ExecuteDeleteAsync(cancellationToken);
         rows += await db.PlanAdaptations.Where(a => plans.Contains(a.PlanId)).ExecuteDeleteAsync(cancellationToken);
         rows += await db.PlanSessionAdjustments.Where(a => plans.Contains(a.PlanId)).ExecuteDeleteAsync(cancellationToken);
         rows += await db.PlannedSessions.Where(s => plans.Contains(s.PlanId)).ExecuteDeleteAsync(cancellationToken);

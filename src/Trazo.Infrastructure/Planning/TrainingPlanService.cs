@@ -44,6 +44,8 @@ public interface ITrainingPlanService
     /// <summary>Not now: that recommendation is not offered again until the data behind it change.</summary>
     Task<PlanResult<bool>> DismissLoadRecommendationAsync(Guid userId, string recommendationId, Guid sessionId, string exerciseId, CancellationToken ct);
     Task<PlanResult<AlternativesResult>> GetAlternativesAsync(Guid userId, Guid sessionId, string exerciseId, int limit, CancellationToken ct);
+    /// <summary>Why the exercise stands in the session, from the decisions stored for it (Premium; a lapsed Premium keeps reading what was recorded; a manual plan has none).</summary>
+    Task<PlanResult<ExplanationResult>> GetExplanationAsync(Guid userId, Guid sessionId, string exerciseId, CancellationToken ct);
     Task<PlanResult<SessionView>> AddExerciseAsync(Guid userId, Guid sessionId, AddExerciseRequest request, CancellationToken ct);
     Task<PlanResult<SessionView>> SwapExerciseAsync(Guid userId, Guid sessionId, string exerciseId, string replacementId, bool applyToRemainingBlock, CancellationToken ct);
     Task<BlockView?> GetCurrentBlockAsync(Guid userId, CancellationToken ct);
@@ -365,15 +367,18 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var density = DensityFor(loads);
         var generation = MesocycleGenerator.Generate(
             profile, planSeed, firstSlot, candidates.Candidates, null, false, loads.References, techniques: techniques, density: density,
-            observer: (await ObjectiveSteeringAsync(profile, planSeed, candidates.Candidates, null, userId, poorlyTolerated, ct))());
+            observer: (await ObjectiveSteeringAsync(profile, planSeed, candidates.Candidates, null, userId, poorlyTolerated, ct))(),
+            recorder: new DecisionRecorder());
         if (!generation.Succeeded)
             return PlanResult<PlanView>.Fail(PlanFailure.GenerationFailed,
                 "No se pudo generar un plan con ese perfil.", new Dictionary<string, string[]> { ["plan"] = generation.Errors.ToArray() });
         plan.EngineVersion = generation.EngineVersion;
-        AddMesocycle(plan, firstSlot, generation, now, 1, MesocycleGenerationTrace.Capture(
+        var firstBlock = AddMesocycle(plan, firstSlot, generation, now, 1, MesocycleGenerationTrace.Capture(
             profile, planSeed, firstSlot, candidates.Candidates, generation, rotationPosition: 0, continuesPreviousBlock: false,
             previousBlockExerciseIds: null, loadReferences: loads, learnedTargets: null, now, techniques, density: density,
             engineConfig: await CurrentEngineStampAsync(ct)));
+        // The engine's own reasons for this block are saved with it, in the same save: both exist or neither does.
+        db.PlanEngineFacts.AddRange(EngineFactsFor(plan.Id, generation, firstBlock.Sessions, "initial", null, now));
 
         db.TrainingPlans.Add(plan);
         try
@@ -538,7 +543,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     /// Stamps an adaptation row with who made the change and which sessions it touched (exact prescription before and after). It is saved in the
     /// same <c>SaveChanges</c> as the prescription it describes, so one cannot be committed without the other.
     /// </summary>
-    private static PlanAdaptation Traced(PlanAdaptation row, string source, IReadOnlyCollection<SessionChange> changes, string? scope = null)
+    private static PlanAdaptation Traced(
+        PlanAdaptation row, string source, IReadOnlyCollection<SessionChange> changes, string? scope = null, DecisionRecord? decision = null)
     {
         row.Source = source;
         if (source == PrescriptionSources.Engine) row.EngineVersion = TrainingProgramGenerator.EngineVersion;
@@ -546,6 +552,10 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         {
             row.SchemaVersion = PrescriptionChangeTrace.SchemaVersion;
             row.ChangesJson = PrescriptionChangeTrace.Serialize(changes, scope);
+            // Every operation that changed prescriptions records its decision; the swap and the addition bring their own, with more detail.
+            decision ??= DecisionKinds.FromAdaptationKind(row.Kind, source) is { } kind
+                ? DecisionAuthorship.ForOperation(kind, source, scope, row.AppliedAt, changes, row.WorkoutLogId) : null;
+            if (decision is not null) row.ChangesJson = DecisionAuthorship.Attach(row.ChangesJson, decision);
         }
         return row;
     }
@@ -2733,6 +2743,52 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     // ---------------------------------------------------------------- alternatives and swaps
 
+    public const string NoExplanationsMessage = "Un plan manual no tiene explicaciones: TRAZO no decidió nada en él.";
+
+    public async Task<PlanResult<ExplanationResult>> GetExplanationAsync(Guid userId, Guid sessionId, string exerciseId, CancellationToken ct)
+    {
+        var plan = await ActivePlanAsync(userId, ct);
+        if (plan is null) return PlanResult<ExplanationResult>.Fail(PlanFailure.NoActivePlan, "No tienes un plan activo.");
+        // The session is looked up inside the user's own plan, so another user's session is simply not found.
+        var session = await db.PlannedSessions.AsNoTracking().FirstOrDefaultAsync(s => s.Id == sessionId && s.PlanId == plan.Id, ct);
+        if (session is null) return PlanResult<ExplanationResult>.Fail(PlanFailure.SessionNotFound, "La sesión no existe.");
+        if (!PrescriptionJson.Read(session.PrescriptionJson).Any(e => string.Equals(e.ExerciseId, exerciseId, StringComparison.OrdinalIgnoreCase)))
+            return PlanResult<ExplanationResult>.Fail(PlanFailure.ExerciseNotInSession, "Ese ejercicio no está en la sesión.");
+        var generated = plan.Origin == TrainingPlanOrigin.Generated;
+        var premium = await subscriptions.HasPremiumAsync(plan.UserId, ct);
+        var access = ExplanationPolicy.For(premium, generated, lapsed: generated && !premium);
+        if (access == ExplanationAccess.None) return PlanResult<ExplanationResult>.Fail(PlanFailure.NotAllowed, NoExplanationsMessage);
+
+        var rows = (await db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == plan.Id && a.ChangesJson != null)
+            .Select(a => new { a.Id, a.AppliedAt, a.ChangesJson }).ToListAsync(ct)).Select(a => new StoredDecision(a.Id, a.AppliedAt, a.ChangesJson)).ToList();
+        var slot = DecisionHistory.Of(session.Id, exerciseId, PrescriptionJson.SwappedFrom(session.PrescriptionJson, exerciseId), rows);
+        DecisionRecord? decision = null; VolumeChange? volume = null;
+        if (slot.Chain.Count > 0)
+        {
+            var head = rows.Single(r => r.AdaptationId == slot.Chain[0].AdaptationId);
+            decision = DecisionAuthorship.Read(head.ChangesJson).Record;
+            var changes = PrescriptionChangeTrace.Read(head.ChangesJson!).Where(c => c.SessionId == session.Id).ToList();
+            if (decision is not null && changes.Count > 0) volume = PrescriptionVolumeChange.Of(changes, decision.Author);
+        }
+        // The engine's own reasons: only what it recorded when it placed the exercise, and only while the exercise is still its own selection. An unreadable row reads as "not recorded".
+        EngineSelectionFacts? engine = null; EngineRecordView? record = null;
+        if (slot.EngineReasonApplies)
+        {
+            var stored = await db.PlanEngineFacts.AsNoTracking().FirstOrDefaultAsync(f => f.SessionId == session.Id && f.ExerciseId == exerciseId, ct);
+            var reading = stored is null ? null : EngineFactsStore.Read(stored.FactsJson);
+            if (stored is not null && reading is { State: EngineFactsReadState.Valid, Facts: { } facts })
+            {
+                // A later engine decision on the session (a new session time, a limitation) may have changed what this reason was about: the record is then reported as incomplete.
+                var laterDecision = slot.Chain.Any(c => c.DecidedAt > stored.RecordedAt);
+                var complete = !facts.Truncated && !stored.Truncated && !laterDecision;
+                engine = complete ? facts : facts with { Truncated = true };
+                record = new(stored.Origin, stored.RecordedAt, stored.EngineVersion, complete, stored.AdaptationId);
+            }
+        }
+        var explanation = DecisionExplanations.ForSlot(slot, decision, engine, volume);
+        return PlanResult<ExplanationResult>.Ok(new ExplanationResult(access == ExplanationAccess.Full ? "full" : "history", access == ExplanationAccess.ReadOnlyHistory, explanation, record));
+    }
+
     public async Task<PlanResult<AlternativesResult>> GetAlternativesAsync(
         Guid userId, Guid sessionId, string exerciseId, int limit, CancellationToken ct)
     {
@@ -2743,7 +2799,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             exerciseId,
             alternatives.Alternatives.Select(a => new AlternativeView(
                 a.ExerciseId, NameOf(a.ExerciseId, a.Name), a.MovementPattern, a.PrimaryMuscleGroups, a.RequiredEquipment, a.MatchLevel,
-                a.Similarity, a.LostMuscles, a.LostFunctions, a.LessLoadable)).ToList(),
+                a.Similarity, a.LostMuscles, a.LostFunctions, a.LessLoadable, TrainingAlternativeSuitability.Of(a))).ToList(),
             Tn(alternatives.Message)));
     }
 
@@ -2769,6 +2825,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 && s.Status == PlannedSessionStatus.Planned && s.SequenceIndex > context.Session.SequenceIndex).ToListAsync(ct));
         var primarySwapped = false;
         var swaps = new List<SessionChange>();
+        var slots = new List<SlotSupersession>();
+        var priorDecisions = await PriorDecisionsAsync(context.Plan!.Id, ct);
         var presses = LimitationRules.PressIds(context.Candidates!);
         var facts = ExerciseFacts.From(context.Candidates!);
         foreach (var target in targets)
@@ -2776,6 +2834,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             if (!TrainingAdaptationPrescriptionAdjuster.TrySwapExercise(target.PrescriptionJson, exerciseId, candidate, out var updated, out _,
                     FitsRepetitions(context.Plan!), context.Plan!.PriorityLifts)) continue;
             var closed = Closed(context.Plan!, LimitationRules.ProtectStored(updated, context.Plan!.Limitations, presses), facts);
+            // What this decision replaces is read before the prescription changes: a recorded decision, else the engine's own selection.
+            slots.Add(DecisionHistory.Resolve(target.Id, exerciseId, PrescriptionJson.SwappedFrom(target.PrescriptionJson, exerciseId), priorDecisions));
             swaps.Add(Modified(target, target.PrescriptionJson, closed.Json));
             Store(target, closed);
             target.UpdatedAt = now;
@@ -2792,10 +2852,20 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 ? "El usuario cambió un ejercicio por otro en esta sesión y en las pendientes del bloque."
                 : "El usuario cambió un ejercicio por otro en esta sesión."
         }, PrescriptionSources.User, swaps,
-            applyToRemainingBlock ? PrescriptionChangeTrace.BlockScope : PrescriptionChangeTrace.SessionScope));
+            applyToRemainingBlock ? PrescriptionChangeTrace.BlockScope : PrescriptionChangeTrace.SessionScope,
+            DecisionAuthorship.ForUserSwap(
+                exerciseId, candidate.ExerciseId, applyToRemainingBlock ? PrescriptionChangeTrace.BlockScope : PrescriptionChangeTrace.SessionScope, now,
+                context.Session.MesocycleId, targets.Count, slots,
+                new AlternativeComparison(replacement!.MatchLevel, replacement.Similarity, replacement.LostMuscles, replacement.LostFunctions, replacement.LessLoadable, replacement.InRotationPool))));
         if (!await SaveUnlessConflictAsync(ct)) return PlanResult<SessionView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
         return PlanResult<SessionView>.Ok(await PendingViewAsync(context.Session, userId, ct));
     }
+
+    /// <summary>The decisions already stored for the plan (swaps and additions the user made), so a new decision can say which one it replaces.</summary>
+    private async Task<List<StoredDecision>> PriorDecisionsAsync(Guid planId, CancellationToken ct) =>
+        (await db.PlanAdaptations.AsNoTracking().Where(a => a.PlanId == planId && a.ChangesJson != null && (a.Kind == SwapKind || a.Kind == AddKind))
+            .Select(a => new { a.Id, a.AppliedAt, a.ChangesJson }).ToListAsync(ct))
+        .Select(a => new StoredDecision(a.Id, a.AppliedAt, a.ChangesJson)).ToList();
 
     /// <summary>
     /// Adds one exercise to a single pending session. It is part of that session only: it is logged, counts for the history, the
@@ -2860,7 +2930,8 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         {
             Id = Guid.NewGuid(), PlanId = plan.Id, Kind = AddKind, ExerciseIds = [candidate.ExerciseId], SessionsChanged = 1, AppliedAt = session.UpdatedAt,
             Explanation = "El usuario añadió un ejercicio a esta sesión."
-        }, PrescriptionSources.User, [Modified(session, beforeAdd, session.PrescriptionJson)]));
+        }, PrescriptionSources.User, [Modified(session, beforeAdd, session.PrescriptionJson)], null,
+            DecisionAuthorship.ForUserAddition(candidate.ExerciseId, session.UpdatedAt, session.MesocycleId, session.Id)));
         if (!await SaveUnlessConflictAsync(ct)) return PlanResult<SessionView>.Fail(PlanFailure.ConcurrentModification, ConcurrentModificationMessage);
         return PlanResult<SessionView>.Ok(await PendingViewAsync(session, userId, ct));
     }
@@ -3225,7 +3296,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var deloadPhase = slot.PhaseSequenceNumber;
         if (skippedDeload) slot = slot with { PhaseType = "accumulation" };
         var continues = ContinuesFrom(previous, slot);
-        var build = await BuildBlockAsync(plan, slot, candidates, previousIds, continues, existingSessions, learn: true, ct);
+        var build = await BuildBlockAsync(plan, slot, candidates, previousIds, continues, existingSessions, learn: true, ct, recordFacts: true);
         if (!build.Generation.Succeeded) return null;
 
         var now = clock.GetUtcNow();
@@ -3236,6 +3307,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         db.LongitudinalDecisions.AddRange(build.Decisions);
         if (skippedDeload) RecordSkippedDeload(plan, deloadPhase, mesocycle.Sessions.Count, now);
         await ApplyAdjustmentsAsync(plan, mesocycle, mesocycle.Sessions, candidates, now, ct);
+        db.PlanEngineFacts.AddRange(EngineFactsFor(plan.Id, build.Generation, mesocycle.Sessions, "block", null, now));
         try
         {
             await db.SaveChangesAsync(ct);
@@ -3302,7 +3374,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     private async Task<BlockBuild> BuildBlockAsync(
         TrainingPlan plan, MesocycleSlot slot, CandidateMappingResult candidates, IReadOnlyList<string>? previousIds, bool continues,
         int rotationPosition, bool learn, CancellationToken ct, bool rulesBeforeRoles = false,
-        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? recordedTargets = null)
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? recordedTargets = null, bool recordFacts = false)
     {
         var profile = ProfileOf(plan);
         var loadReferences = await LoadReferencesAsync(plan.UserId, ct);
@@ -3327,7 +3399,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         MesocycleGeneration Generate(IReadOnlyDictionary<TrainingMuscleGroup, decimal>? targets) => MesocycleGenerator.Generate(
             profile, plan.Seed, slot, candidates.Candidates, previousIds, continuesPreviousBlock: continues,
             loadReferences: loadReferences.References, rotationPosition: rotationPosition, learnedTargets: targets,
-            techniques: techniques, density: density, rulesBeforeRoles: rulesBeforeRoles, observer: steering());
+            techniques: techniques, density: density, rulesBeforeRoles: rulesBeforeRoles, observer: steering(),
+            // F13.5: only the callers that store the block ask for the engine's own reasons; each call has its own recorder, and the one of the generation finally used travels with it.
+            recorder: recordFacts ? new DecisionRecorder() : null);
         learning = WithoutRaisesUnderPain(learning, await PainStateAsync(plan.UserId, ct), Generate);
         learning = WithoutUndeliveredRaises(learning, Generate);
         var (generation, usedTargets) = GenerateWithFallback(learning.LearnedTargets, Generate);
