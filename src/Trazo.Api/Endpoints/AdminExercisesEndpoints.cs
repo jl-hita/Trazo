@@ -314,16 +314,7 @@ public static partial class AdminExercisesEndpoints
                 HypertrophyPreferredRepRange = stored.HypertrophyPreferredRepRange, HypertrophyAllowedRepRange = stored.HypertrophyAllowedRepRange
             };
         if (requested.MuscleContributions is not null || stored.MuscleContributions is null) return KeepFunctions(stored, result);
-        var primary = (requested.PrimaryMuscles ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var effective = (requested.EffectiveSecondaryMuscles ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var cardio = string.Equals(requested.MovementPattern, "Cardio", StringComparison.OrdinalIgnoreCase);
-        var kept = primary.ToDictionary(m => m, m => cardio && stored.MuscleContributions.GetValueOrDefault(m, 1m) == 0m ? 0m : 1m, StringComparer.OrdinalIgnoreCase);
-        foreach (var muscle in requested.SecondaryMuscles ?? [])
-        {
-            if (primary.Contains(muscle)) continue;
-            var before = stored.MuscleContributions.GetValueOrDefault(muscle);
-            kept[muscle] = !effective.Contains(muscle) ? 0m : before is > 0m and < 1m ? before : TrainingStimulus.Indirect;
-        }
+        var kept = ExerciseContributionKeeper.Keep(stored, requested);
         return KeepFunctions(stored, result with { MuscleContributions = kept });
     }
 

@@ -174,8 +174,8 @@ public sealed class MuscleParticipationTests
     {
         { "muscleContributions", Metadata() with { MuscleContributions = new Dictionary<string, decimal> { ["Biceps"] = 0.5m } } },
         { "muscleContributions", Metadata() with { MuscleContributions = new Dictionary<string, decimal> { ["Triceps"] = 0.37m } } },
-        { "muscleContributions", Metadata() with { MuscleContributions = new Dictionary<string, decimal> { ["Chest"] = 0.5m } } },
-        { "muscleContributions", Metadata() with { MuscleContributions = new Dictionary<string, decimal> { ["Triceps"] = 1m } } },
+        { "muscleContributions", Metadata() with { MuscleContributions = new Dictionary<string, decimal> { ["Chest"] = 0m } } },       // a primary takes part (a half set is fine since delivery 3)
+        { "muscleContributions", Metadata() with { MuscleContributions = new Dictionary<string, decimal> { ["Triceps"] = 0.25m } } },   // not a tenth
         { "effectiveSecondaryMuscles", Metadata() with { MuscleContributions = new Dictionary<string, decimal> { ["Deltoids"] = 0.5m } } },
         { "hypertrophyAllowedRepRange", Metadata() with { HypertrophyPreferredRepRange = new(8, 12) } },
         { "hypertrophyPreferredRepRange", Metadata() with { HypertrophyPreferredRepRange = new(4, 12), HypertrophyAllowedRepRange = new(6, 20) } },

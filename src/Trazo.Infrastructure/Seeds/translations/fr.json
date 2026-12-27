@@ -2337,5 +2337,33 @@
    "Ne balancez pas le corps et ne haussez pas les épaules.",
    "Écartez davantage les pieds pour durcir l'exercice."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pull-over avec haltère",
+  "description": "Une extension d'épaule avec un haltère, allongé sur un banc, avec un accent possible sur les grands dorsaux ; les pectoraux et les triceps participent aussi.",
+  "instructions": [
+   "Allonge-toi sur un banc plat, le haut du dos soutenu, et tiens un haltère à deux mains au-dessus de la poitrine.",
+   "Les coudes légèrement fléchis, descends l'haltère en arc derrière la tête jusqu'à sentir un étirement confortable.",
+   "Ramène l'haltère au-dessus de la poitrine par le même arc, les bras presque tendus.",
+   "Répète."
+  ],
+  "tips": [
+   "Arrête l'amplitude là où tu gardes les côtes basses et le bas du dos sans cambrure.",
+   "Choisis une charge que tu contrôles au-dessus du visage ; si l'épaule gêne, réduis l'amplitude."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Extension des triceps assis au-dessus de la tête avec haltère",
+  "description": "Une extension du coude avec l'épaule levée, assis le dos soutenu, qui garde la longue portion du triceps étirée.",
+  "instructions": [
+   "Assieds-toi sur un banc avec dossier, le dos soutenu, et tiens un haltère à deux mains au-dessus de la tête.",
+   "Descends l'haltère derrière la tête en ne fléchissant que les coudes, qui pointent vers l'avant.",
+   "Étends les coudes pour revenir à la position de départ sans décoller le dos du dossier.",
+   "Répète."
+  ],
+  "tips": [
+   "Garde les coudes près de la tête et les côtes basses.",
+   "Réduis la charge ou l'amplitude si le coude ou l'épaule gêne."
+  ]
  }
 }

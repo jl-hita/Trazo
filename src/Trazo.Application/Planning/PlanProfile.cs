@@ -196,7 +196,10 @@ public static partial class PlanProfileParser
 
         // "none" is the person saying they have nothing: an empty list still means that everything can be used. Anything else
         // ticked next to it wins.
-        if (equipment.Count > 1) equipment.Remove(NoEquipment);
+        if (equipment.Contains(NoEquipment) && equipment.Contains(EquipmentAvailability.Unrestricted) && equipment.Count == 2)
+            Fail("availableEquipment", "No se puede indicar a la vez que no hay material y que se puede usar todo.");
+        // "any" is the person saying that everything can be used (D-29); like "none" it yields to a list of named items.
+        if (equipment.Count > 1) { equipment.Remove(NoEquipment); equipment.Remove(EquipmentAvailability.Unrestricted); }
 
         var excluded = new List<string>();
         if ((input.ExcludedExerciseIds?.Length ?? 0) > MaximumExcludedExercises)

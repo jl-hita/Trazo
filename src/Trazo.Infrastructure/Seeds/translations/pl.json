@@ -2337,5 +2337,33 @@
    "Nie bujaj tułowiem i nie unoś barków do uszu.",
    "Szerszy rozstaw stóp utrudni ćwiczenie."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover z hantlem",
+  "description": "Wyprost w barku z jednym hantlem w leżeniu na ławce, z potencjalnym akcentem na najszerszy grzbietu; pracują też klatka piersiowa i triceps.",
+  "instructions": [
+   "Połóż się na płaskiej ławce z podpartą górną częścią pleców i trzymaj hantel obiema rękami nad klatką.",
+   "Z lekko ugiętymi łokciami opuść hantel łukiem za głowę, aż poczujesz wygodne rozciągnięcie.",
+   "Przenieś hantel z powrotem nad klatkę tym samym łukiem, z prawie wyprostowanymi ramionami.",
+   "Powtórz."
+  ],
+  "tips": [
+   "Zatrzymaj ruch tam, gdzie możesz utrzymać żebra nisko, a lędźwie bez wyginania.",
+   "Wybierz ciężar, który kontrolujesz nad twarzą; jeśli barki dokuczają, skróć zakres."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Prostowanie przedramion w siadzie nad głową z hantlem",
+  "description": "Wyprost w łokciu z uniesionym barkiem, w siadzie z podpartymi plecami, który utrzymuje rozciągniętą długą głowę tricepsa.",
+  "instructions": [
+   "Usiądź na ławce z oparciem, plecy podparte, i trzymaj hantel obiema rękami nad głową.",
+   "Opuść hantel za głowę, uginając tylko łokcie, które wskazują do przodu.",
+   "Wyprostuj łokcie do pozycji wyjściowej, nie odrywając pleców od oparcia.",
+   "Powtórz."
+  ],
+  "tips": [
+   "Trzymaj łokcie blisko głowy, a żebra nisko.",
+   "Zmniejsz ciężar lub zakres, jeśli czujesz dyskomfort w łokciu lub barku."
+  ]
  }
 }

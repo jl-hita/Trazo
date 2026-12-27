@@ -62,7 +62,8 @@ public static class ProgressCalculator
 
     public static ProgressView Build(
         IReadOnlyList<ProgressSetRow> rows, IReadOnlyDictionary<string, ProgressExerciseInfo> info, TimeZoneInfo zone,
-        DateOnly today, int weeklyGoal, ProgressProgram? program = null)
+        DateOnly today, int weeklyGoal, ProgressProgram? program = null,
+        Func<Guid, IReadOnlyDictionary<string, ProgressExerciseInfo>>? infoOfWorkout = null)
     {
         DateOnly Local(DateTimeOffset at) => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, zone).DateTime);
 
@@ -79,7 +80,7 @@ public static class ProgressCalculator
             Math.Round(rows.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0).Sum(r => r.WeightKg!.Value * r.Repetitions!.Value), 0));
 
         var weekStarts = Enumerable.Range(0, Weeks).Select(i => thisWeek.AddDays(-7 * (Weeks - 1 - i))).ToList();
-        var muscles = Muscles(rows, info, weekStarts, Local, program);
+        var muscles = Muscles(rows, info, weekStarts, Local, program, infoOfWorkout);
 
         var exercises = rows.GroupBy(r => r.ExerciseId).Select(g => ExerciseProgress(g.Key, g.ToList(), info, Local))
             .OrderByDescending(e => e.LastDate).ThenBy(e => e.Name, StringComparer.Ordinal).Take(MaximumExercises).ToList();
@@ -88,7 +89,7 @@ public static class ProgressCalculator
 
     private static List<MuscleVolumeView> Muscles(
         IReadOnlyList<ProgressSetRow> rows, IReadOnlyDictionary<string, ProgressExerciseInfo> info, IReadOnlyList<DateOnly> weekStarts,
-        Func<DateTimeOffset, DateOnly> local, ProgressProgram? program)
+        Func<DateTimeOffset, DateOnly> local, ProgressProgram? program, Func<Guid, IReadOnlyDictionary<string, ProgressExerciseInfo>>? infoOfWorkout)
     {
         var sets = new Dictionary<string, decimal[]>(StringComparer.Ordinal);
         var sessions = new Dictionary<string, int[]>(StringComparer.Ordinal);
@@ -97,11 +98,14 @@ public static class ProgressCalculator
         {
             var index = Index(weekStarts, WeekStart(local(workout.First().LoggedAt)));
             if (index < 0) continue;
+            // F10: the contributions of a workout are the ones of ITS own configuration (the caller resolves them per workout), not the ones in force today. An exercise that
+            // configuration does not know is left out (unknown, never zero).
+            var known = infoOfWorkout?.Invoke(workout.Key) ?? info;
             // A set counts once, and its segments add a fixed part between all of them (see LoggedSets).
-            var exercises = workout.Where(r => info.ContainsKey(r.ExerciseId)).GroupBy(r => r.ExerciseId).Select(g => new DoseExercise(
-                g.Key, info[g.Key].PrimaryMuscles, info[g.Key].EffectiveSecondaryMuscles,
+            var exercises = workout.Where(r => known.ContainsKey(r.ExerciseId)).GroupBy(r => r.ExerciseId).Select(g => new DoseExercise(
+                g.Key, known[g.Key].PrimaryMuscles, known[g.Key].EffectiveSecondaryMuscles,
                 g.Count(r => r.Segment == 0) + LoggedSets.SegmentsWeight * g.Where(r => r.Segment > 0).Select(r => r.SetNumber).Distinct().Count(),
-                info[g.Key].MuscleContributions)).ToList();
+                known[g.Key].MuscleContributions)).ToList();
             foreach (var (muscle, amount) in LoadMetrics.Direct(exercises))
             {
                 if (!direct.TryGetValue(muscle, out var values)) direct[muscle] = values = new decimal[Weeks];

@@ -2337,5 +2337,33 @@
    "No et balancegis ni arronsis les espatlles.",
    "Separa els peus perquè sigui més dur."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover amb manuelles",
+  "description": "Una extensió d'espatlla amb una manuella, estirat en un banc, amb possible èmfasi als dorsals; també participen el pit i el tríceps.",
+  "instructions": [
+   "Estira't en un banc pla amb la part alta de l'esquena recolzada i subjecta una manuella amb les dues mans sobre el pit.",
+   "Amb els colzes lleugerament flexionats, baixa la manuella en arc darrere del cap fins a notar un estirament còmode.",
+   "Torna la manuella sobre el pit pel mateix arc, amb els braços gairebé estirats.",
+   "Repeteix."
+  ],
+  "tips": [
+   "Atura el recorregut on puguis mantenir les costelles baixes i la zona lumbar sense arquejar.",
+   "Tria un pes que controlis sobre la cara; si l'espatlla molesta, escurça el recorregut."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Extensió de tríceps assegut per sobre del cap amb manuella",
+  "description": "Una extensió del colze amb l'espatlla elevada, assegut amb l'esquena recolzada, que manté allargat el cap llarg del tríceps.",
+  "instructions": [
+   "Seu en un banc amb respatller, amb l'esquena recolzada, i subjecta una manuella amb les dues mans per sobre del cap.",
+   "Baixa la manuella darrere del cap doblegant només els colzes, que apunten cap endavant.",
+   "Estén els colzes fins a la posició inicial sense separar l'esquena del respatller.",
+   "Repeteix."
+  ],
+  "tips": [
+   "Mantén els colzes prop del cap i les costelles baixes.",
+   "Redueix el pes o el recorregut si notes molèstia al colze o a l'espatlla."
+  ]
  }
 }

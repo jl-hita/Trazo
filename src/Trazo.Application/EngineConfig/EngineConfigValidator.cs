@@ -12,6 +12,11 @@ public sealed record EngineConfigPolicy(IReadOnlySet<string> Scopes, IReadOnlySe
 {
     /// <summary>Stage F3: only the legacy configuration, globally (decision D-I1, precision P2).</summary>
     public static EngineConfigPolicy F3 { get; } = new(new HashSet<string> { "global" }, new HashSet<string> { "legacy" });
+    /// <summary>
+    /// F9: the legacy configuration and configurations that change priorities and selection rule, globally. Coefficients stay out: a coefficients change is another
+    /// step with its own validation (F12) and no stage of F9 can activate one.
+    /// </summary>
+    public static EngineConfigPolicy F9 { get; } = new(new HashSet<string> { "global" }, new HashSet<string> { "legacy", "priorities" });
     public static EngineConfigPolicy Unrestricted { get; } =
         new(new HashSet<string> { "global", "hypertrophy", "strength" }, new HashSet<string>(EngineConfigManifest.ChangeKinds));
 }
@@ -24,7 +29,12 @@ public static class EngineConfigValidator
 {
     private static readonly HashSet<string> Groups = Enum.GetNames<TrainingMuscleGroup>().ToHashSet(StringComparer.Ordinal);
     private static readonly HashSet<string> Specificities = Enum.GetNames<LiftSpecificity>().ToHashSet(StringComparer.Ordinal);
-    private static readonly decimal[] Scale = [0m, 0.5m, 1m];
+    /// <summary>
+    /// F12.1 (contract in docs/muscle-contribution-scale.md): a contribution is 0.0 to 1.0 in steps of 0.1. The legacy values (0, 0.5, 1) are on that scale, so the sealed set 1 still
+    /// validates unchanged. This validator never decides WHICH value a relation gets; it only refuses a value that is not on the scale. Which sets may be published or activated is a
+    /// separate decision (the policy of the stage allows no coefficients change yet).
+    /// </summary>
+    public static bool OnContributionScale(decimal value) => MuscleContribution.OnScale(value);
 
     /// <param name="catalogIds">Every exercise of the catalog; null skips the reference check.</param>
     /// <param name="activeIds">The active ones, which must have a row; null skips that check.</param>
@@ -41,7 +51,7 @@ public static class EngineConfigValidator
             foreach (var (group, value) in values)
             {
                 if (!Groups.Contains(group)) issues.Add(new("V-C03", $"unknown group {group} in {exercise}"));
-                if (!Scale.Contains(value)) issues.Add(new("V-C04", $"value {value} outside the scale in {exercise}/{group}"));
+                if (MuscleContribution.Refusal(value) is { } why) issues.Add(new("V-C04", $"value {value.ToString(System.Globalization.CultureInfo.InvariantCulture)} outside the scale in {exercise}/{group}: {why}"));
             }
         }
         if (activeIds is not null)
@@ -78,6 +88,63 @@ public static class EngineConfigValidator
         return issues;
     }
 
+    /// <summary>
+    /// F9.1: the rules an objective-priority model and its selection rule must meet (V-O codes). Pure. A model without the section has nothing to check here;
+    /// a rule that names the candidate needs the section, and a section needs its rule: the pair travels together or not at all.
+    /// </summary>
+    public static IReadOnlyList<ConfigIssue> ObjectivePriorities(
+        PriorityModelContent model, ContributionSetContent contributions, IReadOnlyDictionary<string, CatalogEntry> catalog, SelectionRuleContent rule)
+    {
+        var issues = new List<ConfigIssue>();
+        var section = model.Objective;
+        if (section is null)
+        {
+            if (rule.Rule != SelectionRuleContent.LegacyName) issues.Add(new("V-O01", $"the rule {rule.Rule} needs an objective-priority section and the model has none"));
+            return issues;
+        }
+        if (rule.Rule != section.RuleVersion) issues.Add(new("V-O01", $"the rule is {rule.Rule} and the section was written for {section.RuleVersion}"));
+        if (!ObjectiveCandidateBuilder.KnownRules.Contains(section.RuleVersion, StringComparer.Ordinal) || section.RuleVersion == SelectionRuleContent.LegacyName)
+            issues.Add(new("V-O01", $"the rule version {section.RuleVersion} is not one this engine can apply"));
+        if (section.SetId != PriorityCandidateSet.SetId) issues.Add(new("V-O01", $"the set {section.SetId} is not one this engine knows"));
+        if (!rule.Parameters.TryGetValue("setHash", out var ruleSetHash) || ruleSetHash != section.SetHash)
+            issues.Add(new("V-O07", "the rule does not name the hash of the set it applies"));
+
+        PriorityCandidateSet set;
+        try { set = section.ParseCells(); }
+        catch (Exception exception) when (exception is FormatException or ArgumentException or OverflowException)
+        {
+            issues.Add(new("V-O02", $"the cells cannot be read: {exception.Message}"));
+            return issues;
+        }
+        if (set.Hash() != section.SetHash || EngineCanonical.Sha256Hex(section.Cells) != section.SetHash)
+            issues.Add(new("V-O03", "the cells do not match the hash of the set"));
+        if (contributions.Hash() != section.ContributionSetHash)
+            issues.Add(new("V-O04", "the set was classified against another contribution set than the one the configuration carries"));
+        if (ObjectiveCatalogIdentity.Of(catalog) != section.CatalogHash)
+            issues.Add(new("V-O05", "the catalog is not the one the set was classified against"));
+        var patternOf = ObjectiveCandidateBuilder.ActivePatterns(catalog);
+        IReadOnlyDictionary<string, IReadOnlyList<string>> primaryOf;
+        try { primaryOf = PrimaryMuscleRole.OfCatalog(contributions, catalog); }
+        catch (InvalidOperationException exception) { issues.Add(new("V-O09", exception.Message)); return issues; }
+        issues.AddRange(PrimaryMuscleRole.Consistency(contributions, catalog).Select(p => new ConfigIssue("V-O10", p)));
+        var primary = primaryOf.Where(e => patternOf.ContainsKey(e.Key)).SelectMany(e => e.Value.Select(g => (e.Key, g))).ToArray();
+        issues.AddRange(PriorityCandidateValidator.Validate(set, primary, patternOf.Keys.ToArray(), patternOf).Select(p => new ConfigIssue("V-O06", p)));
+        return issues;
+    }
+
+    /// <summary>F9.1 (V-O08): a model that adds the objective section must carry the legacy priorities and specificities of its parent unchanged.</summary>
+    public static IReadOnlyList<ConfigIssue> ObjectiveModelKeepsParent(PriorityModelContent parent, PriorityModelContent model)
+    {
+        var issues = new List<ConfigIssue>();
+        foreach (var (id, priority) in parent.LegacyPriority)
+            if (!model.LegacyPriority.TryGetValue(id, out var now) || now != priority) issues.Add(new("V-O08", $"legacy priority of {id} differs from the parent's"));
+        foreach (var id in model.LegacyPriority.Keys.Except(parent.LegacyPriority.Keys)) issues.Add(new("V-O08", $"legacy priority of {id} is not in the parent"));
+        foreach (var (id, specificity) in parent.LiftSpecificity)
+            if (!model.LiftSpecificity.TryGetValue(id, out var now) || now != specificity) issues.Add(new("V-O08", $"lift specificity of {id} differs from the parent's"));
+        foreach (var id in model.LiftSpecificity.Keys.Except(parent.LiftSpecificity.Keys)) issues.Add(new("V-O08", $"lift specificity of {id} is not in the parent"));
+        return issues;
+    }
+
     /// <param name="contributionSets">Versions that exist, with the hash they were stored with.</param>
     public static IReadOnlyList<ConfigIssue> Manifest(
         EngineConfigManifest manifest, string? storedHash, IReadOnlySet<int> contributionSets, IReadOnlySet<int> priorityModels,
@@ -109,7 +176,7 @@ public static class EngineConfigValidator
     /// <summary>The log as it is now, against the log as it was (append-only) and the policy of the stage.</summary>
     public static IReadOnlyList<ConfigIssue> ActivationLog(
         IReadOnlyList<ActivationRecord> log, IReadOnlyList<ActivationRecord>? previous, IReadOnlySet<int> knownConfigIds,
-        EngineConfigPolicy policy, IReadOnlyDictionary<int, string>? changeKindOfConfig = null)
+        EngineConfigPolicy policy, IReadOnlyDictionary<int, string>? changeKindOfConfig = null, IReadOnlyDictionary<int, int>? contributionSetOfConfig = null)
     {
         var issues = new List<ConfigIssue>();
         var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -120,6 +187,12 @@ public static class EngineConfigValidator
             if (!ids.Add(line.ActivationId)) issues.Add(new("V-E09", $"duplicated activationId {line.ActivationId}"));
             if (lastOfScope.TryGetValue(line.Scope, out var before) && line.ActivatedAt < before.ActivatedAt)
                 issues.Add(new("V-E07", $"activations out of order in scope {line.Scope}: {line.ActivationId}"));
+            // V-E12 (F9): moving from one line to the next in a scope may change the contribution set only if the new configuration says it changes coefficients.
+            // Activating a priority model or a selection rule never moves the muscle model, whatever the manifests say, and a step that moves it is not combined with them.
+            if (!line.Shadow && contributionSetOfConfig is not null && lastOfScope.TryGetValue(line.Scope, out var previousLine) && !previousLine.Shadow
+                && contributionSetOfConfig.TryGetValue(previousLine.ConfigId, out var setBefore) && contributionSetOfConfig.TryGetValue(line.ConfigId, out var setAfter) && setBefore != setAfter
+                && !(changeKindOfConfig is not null && changeKindOfConfig.TryGetValue(line.ConfigId, out var kindOfNew) && kindOfNew == "coefficients"))
+                issues.Add(new("V-E12", $"{line.ActivationId}: the contribution set changes from {setBefore} to {setAfter} in an activation that is not a coefficients change"));
             lastOfScope[line.Scope] = line;
             if (!policy.Scopes.Contains(line.Scope)) issues.Add(new("V-E11", $"{line.ActivationId}: scope {line.Scope} is not allowed in this stage"));
             if (changeKindOfConfig is not null && changeKindOfConfig.TryGetValue(line.ConfigId, out var kind) && !policy.ChangeKinds.Contains(kind))

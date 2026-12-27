@@ -52,7 +52,7 @@ public static class TrainingMuscleFunctions
         var muscle = MuscleOf(function);
         if (role == TrainingFunctionRole.Direct) return primary.Contains(muscle.ToString(), StringComparer.OrdinalIgnoreCase);
         return muscle == TrainingMuscleGroup.Deltoids
-            || contributions.Any(c => c.Value > 0m && string.Equals(c.Key, muscle.ToString(), StringComparison.OrdinalIgnoreCase));
+            || contributions.Any(c => MuscleContribution.HasAny(c.Value) && string.Equals(c.Key, muscle.ToString(), StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>The stored names as the engine reads them; what it does not recognise is left out.</summary>

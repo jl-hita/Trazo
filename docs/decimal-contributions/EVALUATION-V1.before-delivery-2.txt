@@ -1,0 +1,132 @@
+DECIMAL MUSCLE CONTRIBUTIONS: isolated evaluation (hypothetical coefficients, synthetic scenarios, pure engine; nothing here is a proposal of a value)
+catalog: active exercises=153 relations=463 scenarios=134 (one block each, week 1 to 4)
+
+1. REPRESENTATION OF A CONTRIBUTION
+   weekly sum value*sets equal to the exact figure, over 440 cases (11 values x 40 set counts):
+   decimal differs in 0, scaled integer differs in 0, double differs in 100, float differs in 83
+   five written forms of 0.3 give 1 canonical spelling(s) as decimal: 0.3
+   four ways of computing 0.3 as double give 2 different shortest spellings: 0.3,0.30000000000000004
+   round trip of the 11 values through JSON and through integer tenths is exact: true
+   input checks (decimal read from text, then the tenth scale of the configuration validator V-C04 and the catalog's quarter list):
+   text           V-C04 tenth scale   catalog list {0,.25,.5,.75,1}   integer tenths
+   0              accepted            accepted                       0
+   0.05           refused             refused                        no representation
+   0.1            accepted            refused                        1
+   0.15           refused             refused                        no representation
+   0.2            accepted            refused                        2
+   0.25           refused             accepted                       no representation
+   0.3            accepted            refused                        3
+   0.5            accepted            accepted                       5
+   0.7            accepted            refused                        7
+   0.75           refused             accepted                       no representation
+   0.9            accepted            refused                        9
+   1              accepted            accepted                       10
+   1.0            accepted            accepted                       10
+   1.1            refused             refused                        no representation
+   -0.1           refused             refused                        no representation
+   0.30000000000000004 refused             refused                        no representation
+   input that is not a number:
+   NaN literal        refused (JsonReaderException)
+   Infinity literal   refused (JsonReaderException)
+   string "0.3"       refused (InvalidOperationException)
+   1e400              refused (FormatException)
+   a double that reaches a decimal: (decimal)(0.1+0.2) = 0.3 (the cast rounds to 15 digits, so a double hides the defect instead of refusing it)
+
+2. WHAT THE CATALOG VALIDATOR (ExerciseMetadataValidator) ACCEPTS TODAY, on bench-press with one stated coefficient changed
+   baseline entry valid as stored: true
+   primary muscle used: Chest; secondary muscle used: Triceps (stated 0.5 in the catalog)
+   value   as primary                                   as secondary
+   1.0     accepted                                     refused: A secondary muscle counts less than a whole set (Triceps).
+   0.9     refused: Use one of: 0, 0.25, 0.5, 0.75, 1.  refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
+   0.8     refused: Use one of: 0, 0.25, 0.5, 0.75, 1.  refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
+   0.7     refused: Use one of: 0, 0.25, 0.5, 0.75, 1.  refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
+   0.5     refused: A primary muscle counts a whole set (Chest). accepted
+   0.25    refused: A primary muscle counts a whole set (Chest). accepted
+   0.3     -                                            refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
+   0.1     -                                            refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
+   0.05    -                                            refused: Use one of: 0, 0.25, 0.5, 0.75, 1.
+   so the catalog layer refuses every principal below 1.0 and every tenth that is not a quarter; the engine-configuration layer (V-C04) already accepts the tenths.
+
+3. THE ENGINE ON EACH WORLD (one four-week block per scenario; the plan is generated with the world's own coefficients)
+   same-lists = sessions hold the same exercises in the same order as in A; same-plan = the same exercises and the same set counts;
+   eff = mean over scenarios of the effective sets per week summed over all muscles, read with the world's coefficients; A-plan reread = the plan of A read with the world's coefficients (no re-planning).
+   world              plans  same-lists  same-plan  sets/wk   eff/wk  A-plan reread  V-O10
+   A current            134         134        134    64.97   105.52         105.52      0
+   B representation only   134         134        134    64.97   105.52         105.52      0
+   D F12.3 only         134         134        134    64.97   105.52         105.52      0
+   S0.1 secondaries     134          44         14    69.59    97.26          91.20      0
+   S0.2 secondaries     134          45         14    68.39    99.27          94.78      0
+   S0.3 secondaries     134          49         14    67.64   101.97          98.36      0
+   S0.4 secondaries     134          62         20    66.04   103.56         101.94      0
+   S0.6 secondaries     134          77         24    63.81   107.20         109.10      0
+   S0.7 secondaries     134          48         16    62.35   108.33         112.68     69
+   S0.8 secondaries     134          46         16    61.21   109.51         116.26     69
+   S0.9 secondaries     134          46         10    60.45   110.29         119.84     69
+   M mixture            134          62         20    66.04   103.56         101.94      0
+   P9 principals        134          34          2    69.51   103.00          96.76      0
+   Z set only           134         134        134    64.97   105.52         105.52      0
+   ZC set and list      134          22          2    63.42   109.93         113.84      0
+
+   representation only (B against A): same hash of the contribution set = true (1f18485ab8a3b807), every plan identical = true
+
+   volume by muscle, mean weekly effective sets over the scenarios, A-plan reread with each world (the pure effect of the coefficient on what is counted):
+   muscle                 A         D      S0.3      S0.7        P9
+   Abductors           0.39      0.39      0.39      0.39      0.35
+   Adductors           3.74      3.74      2.24      5.23      3.74
+   Biceps              7.71      7.71      5.68      9.74      7.45
+   Calves              2.76      2.76      2.76      2.76      2.48
+   Chest              10.42     10.42     10.42     10.42      9.37
+   Deltoids            9.70      9.70      9.70      9.70      8.73
+   ErectorSpinae       0.99      0.99      0.60      1.39      0.99
+   Glutes             17.61     17.61     17.61     17.61     15.85
+   Hamstrings          8.18      8.18      7.72      8.64      7.48
+   Lats               11.60     11.60     11.60     11.60     10.44
+   Quadriceps         13.66     13.66     13.66     13.66     12.30
+   Triceps             8.93      8.93      6.26     11.60      8.70
+   UpperBack           9.83      9.83      9.72      9.94      8.87
+
+   participating relations (value above zero as the engine reads it): A=274  Z set only=274  ZC set and list=456
+   in A the set writes 274 relations with a value above zero and the engine reads 274: the difference (0) is the relations whose muscle the catalog lists do not count (candidate rule V-X would report them)
+   zero relations that Z writes as 0.1: 187; the engine reads 0 of them (a relation whose muscle is not in EffectiveSecondaryMuscles is ignored whatever the set says)
+
+   consumers that COMPARE a coefficient with a constant (what each selects in each world; A is the reference):
+   world              hinge ham>=1  hinge ham>=.5  superset pairs  mean counted muscles
+   A current                     3              6            1432                  1.80
+   B representation only            3              6            1432                  1.80
+   D F12.3 only                  3              6            1432                  1.80
+   S0.1 secondaries              3              3            1532                  1.80
+   S0.2 secondaries              3              3            1532                  1.80
+   S0.3 secondaries              3              3            1532                  1.80
+   S0.4 secondaries              3              3            1532                  1.80
+   S0.6 secondaries              3              6            1432                  1.80
+   S0.7 secondaries              3              6            1432                  1.80
+   S0.8 secondaries              3              6            1432                  1.80
+   S0.9 secondaries              3              6            1432                  1.80
+   M mixture                     3              3            1532                  1.80
+   P9 principals                 0              6            1432                  1.80
+   Z set only                    3              6            1432                  1.80
+   ZC set and list               3              6            1432                  3.00
+   (hinge ham>=1 is TrainingProgramGenerator's rule for a hinge that works the hamstrings fully; ham>=.5 is its glute-only filter; superset pairs use TrainingSupersetPairing.Rank, whose overlap test is >= 0.5 on both sides.)
+
+4. WHAT EACH TENTH MEANS TO THE CODE THAT COMPARES IT (a relation of value v on a muscle that is not the primary)
+   v     sets counted per 10  blocks a superset (>=.5)  full hinge hamstring (>=1)  principal band (>=.7)   V-O10 as non-primary
+   0.1                   1.0                        no                          no                     no               accepted
+   0.2                   2.0                        no                          no                     no               accepted
+   0.3                   3.0                        no                          no                     no               accepted
+   0.4                   4.0                        no                          no                     no               accepted
+   0.5                   5.0                       yes                          no                     no               accepted
+   0.6                   6.0                       yes                          no                     no               accepted
+   0.7                   7.0                       yes                          no                    yes                refused
+   0.8                   8.0                       yes                          no                    yes                refused
+   0.9                   9.0                       yes                          no                    yes                refused
+   1.0                  10.0                       yes                         yes                    yes                refused
+   quantity consumers (volume, delivery, ceilings, balance, alternatives, time fit, statistics, recovery, dose) multiply by v and are continuous in it; only the four columns above compare it.
+
+5. HISTORY: the same logged workouts read three ways (ProgressCalculator, the code the progress tab runs)
+   workouts=16 (the first 12 made under A, the rest under the M mixture), logged sets=324
+   effective sets over the weeks shown: each workout with its own set = 488.2; every workout with the later set (a silent recalculation) = 478.4; every workout with A = 492.0
+   the silent recalculation moves the history by -9.8 effective sets; reading each workout with its own set moves it by 0 by construction
+   the prescription of a generated block stores the coefficients it was planned with (TrainingExercisePrescription.MuscleContributions), so a block already planned keeps them whatever is published later.
+
+Limits: a simulation of the selector and of the volume counting on synthetic scenarios, not a physiological outcome. Hypothetical values are placeholders. No catalog row, set or configuration is read or written.
+sha256=05dda822f92c2648b41246ab7ae4ee493f16dc64fa221f819bfcee8e714e417b

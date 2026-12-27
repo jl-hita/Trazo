@@ -116,7 +116,7 @@ public static class TrainingExerciseAlternativeFinder
         }
 
         // How much of the current exercise's work, muscle by muscle, the alternative keeps (catalog contributions).
-        var work = current?.Contributions().Where(part => part.Value > 0m).ToArray() ?? [];
+        var work = current?.Contributions().Where(part => MuscleContribution.HasAny(part.Value)).ToArray() ?? [];
         decimal Kept(TrainingExerciseCandidate candidate)
         {
             if (work.Length == 0) return 0m;
@@ -219,7 +219,7 @@ public static class TrainingExerciseAlternativeFinder
             (exercise.Functions ?? new Dictionary<TrainingMuscleFunction, TrainingFunctionRole>())
             .Select(f => (f.Key, f.Value)).OrderBy(f => f.Key);
         static IEnumerable<(TrainingMuscleGroup, decimal)> Work(TrainingExerciseCandidate exercise) =>
-            exercise.Contributions().Where(part => part.Value > 0m).Select(part => (part.Key, part.Value)).OrderBy(part => part.Key);
+            exercise.Contributions().Where(part => MuscleContribution.HasAny(part.Value)).Select(part => (part.Key, part.Value)).OrderBy(part => part.Key);
 
         var losesMuscle = primary.Except(candidate.PrimaryMuscleGroups).Any();
         var losesFunction = Functions(current).Any(f => f.Item2 == TrainingFunctionRole.Direct && !Functions(candidate).Contains(f));

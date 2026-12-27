@@ -1,0 +1,32 @@
+DECIMAL CONTRIBUTIONS, DELIVERY 3: the catalog column admits the tenths (isolated evaluation; experimental catalog copies with hypothetical values, the real catalog is not touched)
+scenarios=134 worlds=15 exercises per world=153
+columns: new = exercises the catalog validator admits now; old = the ones the catalog rule of before delivery 3 admitted; refused-new = refused now (with the first reason in the section below);
+dP = plans that differ from the legacy code (hashes of #429) when the engine reads a set built from that column; a non-zero dP only where a relation sits outside the lists (V-X, delivery 2).
+
+world                    new   old refused-new    dP
+A current                153   153           0     0
+B representation only    153   153           0     0
+D F12.3 only             153   152           0     0
+S0.1 secondaries         153    88           0     0
+S0.2 secondaries         153    88           0     0
+S0.3 secondaries         153    88           0     0
+S0.4 secondaries         153    88           0     0
+S0.6 secondaries         153    88           0     0
+S0.7 secondaries         153    88           0     0
+S0.8 secondaries         153    88           0     0
+S0.9 secondaries         153    88           0     0
+M mixture                153    88           0     0
+P9 principals            153     1           0     0
+Z set only                31    31         122   132
+ZC set and list          153    31           0     0
+
+first refusal of each world that has one (the catalog still protects its own invariants):
+   Z set only: ab-wheel-rollout: They are the secondary muscles with a contribution above zero.
+
+exercises of the two legacy-coefficient worlds refused by the new catalog rule: 0
+world 'D F12.3 only' is the one documented proposal (seated-calf-raise, Calves 1.0 to 0.7, a primary below a whole set): the old catalog rule refused it, the new one admits it, the role stays primary.
+world 'Z set only' states relations the catalog's lists do not count: the catalog refuses 122 of its exercises (its effective-secondary list must equal the muscles that count), so such a relation can only be written in a set (V-X, delivery 2), never in the column.
+reading: the current catalog (0, 0.5, 1) is admitted exactly as before; the hypothetical secondaries and principals of the decimal worlds, which the old catalog rule refused, are admitted now when they keep the catalog's own invariants
+(the effective-secondary list equals the muscles that count, a primary takes part, a coefficient names a muscle of the exercise). Plans are those of delivery 2 for the same set: the column is the origin of a set and the engine reads the set (D-1).
+Limits: values are hypothetical; admitting a value is not approving it; no set is built, sealed or activated by this evaluation.
+sha256=ecf742379edaa1cb652c62e19b1dfe06a21ea3669d7e71c816a66499a2dd538d

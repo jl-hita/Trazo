@@ -227,8 +227,7 @@ public static class TrainingStimulus
     public const decimal Direct = 1m;
     /// <summary>A meaningful secondary muscle when the data does not state its own coefficient (an indirect set).</summary>
     public const decimal Indirect = 0.5m;
-    /// <summary>The coefficients the catalog admits. A short scale on purpose: finer figures would pretend to a precision nobody has.</summary>
-    public static readonly IReadOnlyList<decimal> Scale = [0m, 0.25m, 0.5m, 0.75m, 1m];
+    // The coefficients the catalog and the sealed sets admit are the eleven tenths from 0 to 1: MuscleContribution.OnScale / Refusal, the one definition. (Until delivery 3 of the decimal-contribution work the catalog had its own list of quarters here.)
 
     /// <summary>The muscles that count and by how much; muscles that do not count are absent.</summary>
     /// <param name="effectiveSecondary">The secondary muscles that count; all that a prescription stored before the coefficients says.</param>
@@ -238,14 +237,34 @@ public static class TrainingStimulus
         IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated = null)
     {
         var result = new Dictionary<TrainingMuscleGroup, decimal>();
+        var listed = new HashSet<TrainingMuscleGroup>();
         void Add(TrainingMuscleGroup muscle, decimal fallback)
         {
+            listed.Add(muscle);
             var value = stated is not null && stated.TryGetValue(muscle, out var own) ? own : fallback;
-            if (value > 0m) result.TryAdd(muscle, Math.Min(Direct, value));
+            if (MuscleContribution.HasAny(value)) result.TryAdd(muscle, Math.Min(Direct, value));
         }
         foreach (var muscle in primary) Add(muscle, Direct);
         foreach (var muscle in effectiveSecondary ?? []) Add(muscle, Indirect);
+        // V-X: a relation the set states for a muscle the lists do not name still counts. The lists give defaults and the role; the set, when it has a row, has the last word.
+        if (stated is not null)
+            foreach (var (muscle, value) in stated)
+                if (!listed.Contains(muscle) && MuscleContribution.HasAny(value)) result.TryAdd(muscle, Math.Min(Direct, value));
         return result;
+    }
+
+    /// <summary>
+    /// One muscle of one exercise, read in the questions that must not be mixed up: whether the set has a row (<see cref="RelationState"/>), how big the contribution is, and the role
+    /// the catalog lists give it. A muscle with no row and no list has State NotStated and counts nothing.
+    /// </summary>
+    public static ContributionReading Read(
+        IEnumerable<TrainingMuscleGroup> primary, IEnumerable<TrainingMuscleGroup>? effectiveSecondary,
+        IReadOnlyDictionary<TrainingMuscleGroup, decimal>? stated, TrainingMuscleGroup muscle)
+    {
+        var state = stated is not null && stated.TryGetValue(muscle, out var own)
+            ? (MuscleContribution.HasAny(own) ? RelationState.StatedPositive : RelationState.StatedZero) : RelationState.NotStated;
+        var value = Of(primary, effectiveSecondary, stated).GetValueOrDefault(muscle);
+        return new ContributionReading(state, value, MuscleContribution.BandOf(value), primary.Contains(muscle), (effectiveSecondary ?? []).Contains(muscle));
     }
 
     public static IReadOnlyDictionary<TrainingMuscleGroup, decimal> Contributions(this TrainingExercisePrescription exercise) =>

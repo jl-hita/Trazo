@@ -326,8 +326,12 @@ public sealed class LegacyCaptureTests : LegacyCaptureBase
         Assert.Contains("ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct), await CurrentEngineContextAsync(ct))", service);
         Assert.Contains("context.Contributions.Contributions(e.Id, e.MuscleContributions)", service);
         Assert.Contains("engine.Priorities.LiftSpecificity(e.Id, e.LiftSpecificity)", service);
-        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"context\.Contributions\.Contributions\(").Count);
-        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"context\.Contributions\.Covers\(").Count);
+        // F10: the progress tab keeps one read through the configuration in force (the exercise list); the muscle volumes of each workout and each block ask the provider of
+        // the configuration of that record (ContributionsForRecordAsync), never the one in force now.
+        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(statistics, @"context\.Contributions\.Contributions\(").Count);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"provider!?\.Contributions\(").Count);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"ContributionsForRecordAsync\(").Count);
+        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(statistics, @"context\.Contributions\.Covers\(").Count);
         // The mapper reads each of the three through the context, and skips what the configuration does not know.
         var mapper = Read("Trazo.Application", "Planning", "ExerciseCandidateMapper.cs");
         Assert.Contains("context.Contributions.Contributions(item.Id, item.MuscleContributions)", mapper);

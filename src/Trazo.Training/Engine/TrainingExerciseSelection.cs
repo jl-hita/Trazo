@@ -122,8 +122,9 @@ internal static class TrainingExerciseSelection
             if (ImplementClass(candidate) == TrainingImplementClass.Barbell)
                 score += 12;
             // Between lifts of the same pattern, the one that trains more muscle groups is the better main lift (a deadlift
-            // before a Romanian deadlift).
-            score += Math.Min(4, 2 * (candidate.Contributions().Count - 1));
+            // before a Romanian deadlift). It is a breadth count (selection rule 0: strengthBreadthBonusMax): every muscle that takes
+            // part counts once, whatever its size, so it asks HasAny and not a threshold (decision D-2, docs/decimal-contributions/DELIVERY-1.md).
+            score += Math.Min(4, 2 * (candidate.Contributions().Count(part => MuscleContribution.HasAny(part.Value)) - 1));
         }
 
         return score;

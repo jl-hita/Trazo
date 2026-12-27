@@ -67,7 +67,7 @@ public sealed class SealedPriorityProvider(PriorityModelContent model) : IExerci
 }
 
 /// <summary>What a calculation needs to apply one engine configuration: its two providers.</summary>
-public sealed record EngineContext(IMuscleContributionProvider Contributions, IExercisePriorityProvider Priorities)
+public sealed record EngineContext(IMuscleContributionProvider Contributions, IExercisePriorityProvider Priorities, ObjectiveSelection? Objective = null)
 {
     /// <summary>
     /// The one mode that works without a configuration, by name: the catalog rows as they are, every active exercise covered. For consumers

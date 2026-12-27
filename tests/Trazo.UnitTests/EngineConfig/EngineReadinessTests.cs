@@ -22,8 +22,8 @@ namespace Trazo.UnitTests.EngineConfig;
 /// </summary>
 public sealed class EngineReadinessTests : LegacyCaptureBase
 {
-    private const string ContributionsOfTheSeed = "60b27c64714571bff49ce0619361234c60773bb0fbc58c5047425e6508697424";
-    private const string PrioritiesOfTheSeed = "8947d3031a4251edb38ae2e167fd96edf957481faf84b6a982a28d178f028772";
+    private const string ContributionsOfTheSeed = "caafb98f4ffe57453252cb3a29d81a2dfe8b2200de9615655e979255963c9aa7";
+    private const string PrioritiesOfTheSeed = "ce613643ff65d11a8c1f503a2e193a85da0659aeaca6bd401a2d745990833b09";
 
     private async Task PublishedAsync(bool diverge = true)
     {

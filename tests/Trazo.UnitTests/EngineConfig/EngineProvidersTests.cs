@@ -202,7 +202,9 @@ public sealed class EngineProvidersTests : IDisposable
         "Trazo.Training/Engine/TrainingPrescription.cs", "Trazo.Training/Engine/TrainingProgramGenerator.NeedSlots.cs", "Trazo.Training/Engine/TrainingProgramGenerator.cs",
         "Trazo.Training/Engine/TrainingProgramQualityAnalyzer.cs",
         // The trace fingerprint hashes the coefficients as input data (to tell whether two runs had the same inputs); it calculates nothing with them.
-        "Trazo.Training/Engine/TrainingSelectionFingerprint.cs"
+        "Trazo.Training/Engine/TrainingSelectionFingerprint.cs",
+        // The catalog column's editing rule (what an editor that states no coefficients keeps of the stored ones); it writes the column, which is the origin of a set (D-1), and ranks nothing.
+        "Trazo.Application/Catalog/ExerciseContributionKeeper.cs"
     ];
 
     private static readonly string[] MayReadPriority =
@@ -248,7 +250,11 @@ public sealed class EngineProvidersTests : IDisposable
         var src = Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "src", "Trazo.Infrastructure", "Planning");
         var statistics = File.ReadAllText(Path.Combine(src, "TrainingPlanService.Statistics.cs"));
         var service = File.ReadAllText(Path.Combine(src, "TrainingPlanService.cs"));
-        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"context\.Contributions\.Contributions\(").Count);
+        // F10: the progress tab keeps one read through the configuration in force (the exercise list); the muscle volumes of each workout and each block ask the provider of
+        // the configuration of that record (ContributionsForRecordAsync), never the one in force now.
+        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(statistics, @"context\.Contributions\.Contributions\(").Count);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"provider!?\.Contributions\(").Count);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(statistics, @"ContributionsForRecordAsync\(").Count);
         Assert.Contains("context.Contributions.Contributions(e.Id, e.MuscleContributions)", service);
         Assert.Contains("ExerciseCandidateMapper.Map(await db.ExerciseCatalog.AsNoTracking().ToListAsync(ct), await CurrentEngineContextAsync(ct))", service);
         Assert.Contains("context.Contributions.Contributions(item.Id, item.MuscleContributions)", File.ReadAllText(Path.Combine(EngineConfigTestSupport.RepositoryRoot(), "src", "Trazo.Application", "Planning", "ExerciseCandidateMapper.cs")));

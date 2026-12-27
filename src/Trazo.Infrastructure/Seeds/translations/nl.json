@@ -2337,5 +2337,33 @@
    "Zwaai niet met je lichaam en trek je schouders niet op.",
    "Zet je voeten breder om het zwaarder te maken."
   ]
+ },
+ "dumbbell-pullover": {
+  "name": "Pullover met dumbbell",
+  "description": "Een schouderstrekking met één dumbbell, liggend op een bank, met mogelijke nadruk op de brede rugspieren; borst en triceps doen ook mee.",
+  "instructions": [
+   "Ga op een vlakke bank liggen met je bovenrug ondersteund en houd een dumbbell met beide handen boven je borst.",
+   "Laat de dumbbell met licht gebogen ellebogen in een boog achter je hoofd zakken tot je een prettige rek voelt.",
+   "Breng de dumbbell via dezelfde boog terug boven je borst, met bijna gestrekte armen.",
+   "Herhaal."
+  ],
+  "tips": [
+   "Stop de beweging waar je je ribben laag en je onderrug zonder holle rug kunt houden.",
+   "Kies een gewicht dat je boven je gezicht onder controle hebt; verkort de beweging als je schouder pijn doet."
+  ]
+ },
+ "seated-dumbbell-overhead-tricep-extension": {
+  "name": "Zittende triceps-extensie boven het hoofd met dumbbell",
+  "description": "Een elleboogstrekking met opgeheven schouder, zittend met ondersteunde rug, die het lange hoofd van de triceps gerekt houdt.",
+  "instructions": [
+   "Ga op een bank met rugleuning zitten, rug ondersteund, en houd een dumbbell met beide handen boven je hoofd.",
+   "Laat de dumbbell achter je hoofd zakken door alleen je ellebogen te buigen, die naar voren wijzen.",
+   "Strek de ellebogen terug naar de beginpositie zonder je rug van de leuning te tillen.",
+   "Herhaal."
+  ],
+  "tips": [
+   "Houd je ellebogen dicht bij je hoofd en je ribben laag.",
+   "Verlaag het gewicht of verkort de beweging als je elleboog of schouder pijn doet."
+  ]
  }
 }

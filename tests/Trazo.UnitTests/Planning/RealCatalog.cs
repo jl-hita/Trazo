@@ -30,7 +30,10 @@ internal static class RealCatalog
     public static IReadOnlyCollection<TrainingExerciseCandidate> Candidates() => cached ??= ExerciseCandidateMapper.MapCatalogFacts(Items()).Candidates;
 
     /// <summary>The active exercises of the production seed as catalog rows.</summary>
-    public static IReadOnlyList<ExerciseCatalogItem> Items()
+    public static IReadOnlyList<ExerciseCatalogItem> Items() => AllItems().Where(i => i.IsActive).ToList();
+
+    /// <summary>Every row of the seed, including the ones that are not selectable. For what-if evaluation only.</summary>
+    public static IReadOnlyList<ExerciseCatalogItem> AllItems()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "src", "Trazo.Infrastructure", "Seeds", "exercise-catalog.json"))) dir = dir.Parent;
@@ -46,7 +49,7 @@ internal static class RealCatalog
             MuscleContributions = s.MuscleContributions, MuscleFunctions = s.MuscleFunctions,
             PreferredMinRepetitions = s.HypertrophyPreferredRepRange?.Min, PreferredMaxRepetitions = s.HypertrophyPreferredRepRange?.Max,
             AllowedMinRepetitions = s.HypertrophyAllowedRepRange?.Min, AllowedMaxRepetitions = s.HypertrophyAllowedRepRange?.Max
-        }).Where(i => i.IsActive).ToList();
+        }).ToList();
         return items;
     }
 }

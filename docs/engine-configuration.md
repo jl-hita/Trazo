@@ -11,7 +11,7 @@ be activated. Nothing here changes what the engine generates, how statistics are
 
 | Table | Content | Immutable |
 |---|---|---|
-| `engine_contribution_sets` | Per exercise, the value (0, 0.5 or 1) of each muscle group, as canonical JSON, with its SHA-256 | Yes |
+| `engine_contribution_sets` | Per exercise, the value (0.0 to 1.0 in steps of 0.1; the sealed set 1 only uses 0, 0.5 and 1, see [muscle-contribution-scale.md](muscle-contribution-scale.md)) of each muscle group, as canonical JSON, with its SHA-256 | Yes |
 | `engine_priority_models` | The legacy `selectionPriority` of each exercise and its lift specificity, with its SHA-256 | Yes |
 | `engine_selection_rules` | The parameters of the selection rule, with its SHA-256. Rule `0` describes the code of the engine | Yes |
 | `engine_configs` | The manifest: set, model, rule, minimum engine version, parent, change kind, hash | Yes |
@@ -170,3 +170,9 @@ Tests pin who may read `MuscleContributions` and `SelectionPriority` in `src`; e
   only. Comparing the legacy configuration with itself must give **zero** differences (tested over the whole catalog and a grid of 36 cases).
   A failed generation is reported as *not evaluable*, never as unchanged. The finer classification of a difference needs the selection rule to
   expose its candidate lists and arrives with that rule, not here.
+
+## Preparation of the first non-legacy activation (F9)
+
+**F9.1–F9.4 (2026-12-23)** closed the three technical blockers listed below: the priority model can carry the objective-priority section (no migration), `ObjectiveSteering` is the production consumer, and `EngineConfigOperations` with the console command `--engine-config` validates, publishes, activates and rolls back, the writes only on a database proven to be a disposable rehearsal one (the command line cannot authenticate anybody, so real operations are blocked until an authenticated path exists). Nothing is activated. See `f9-implementation.md` (reference), `f9-activation-request.md` (what the owner would authorize) and `f9-rehearsal-report.md` (the rehearsal).
+
+`f9-activation-readiness.md` records what existed and what was missing to activate and what is missing to activate a priority model and a selection rule: the sealed priority model cannot yet store the candidate, no production code applies the rule and no command publishes or activates a non-legacy configuration. The activation log validator also refuses (V-E12) a step that moves the contribution set unless the configuration is a `coefficients` change.

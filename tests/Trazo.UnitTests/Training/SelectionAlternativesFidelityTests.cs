@@ -80,7 +80,7 @@ public sealed class SelectionAlternativesFidelityTests
         Assert.Equal((GapKind.Alternatives, "alt:bench-press", "HorizontalPush", "AlternativesPool", (string?)null, false), (gap.Kind, gap.GapId, gap.Pattern, gap.Origin, gap.Reason, gap.Leads));
         // The pool is the catalog less the exercise being replaced: a fact of the catalog.
         Assert.Equal(Real.Count - 1, gap.PoolSize);
-        Assert.Equal(150, gap.PoolSize);
+        Assert.Equal(151, gap.PoolSize);
         Assert.Equal(new[] { 1, 2, 3 }, call.Events.Take(3).Select(e => e.Seq));
         Assert.All(call.Events, e => Assert.Equal(0, e.Attempt));
     }
@@ -92,7 +92,7 @@ public sealed class SelectionAlternativesFidelityTests
         var step = call.Step("X-01")!;
         Assert.Equal(("ExperienceTooHigh", "Advanced", 18), (step.Removed.First().DetailCode, step.Removed.First().Qualifier, step.Removed.Count(r => r.DetailCode == "ExperienceTooHigh")));
         Assert.Equal(5, step.Removed.Count(r => r.DetailCode == "GoalMismatch"));
-        Assert.Equal((127, 23), (step.Survivors.Count, step.Removed.Count));
+        Assert.Equal((128, 23), (step.Survivors.Count, step.Removed.Count));
         Assert.Equal(call.Opened.PoolSize, step.Survivors.Count + step.Removed.Count);
         Assert.All(step.Removed, r => Assert.Equal((SelectionDisposition.ExcludedByHardFilter, "X-01"), (r.Disposition, r.RuleId)));
         var byId = Real.ToDictionary(c => c.ExerciseId);
@@ -164,7 +164,7 @@ public sealed class SelectionAlternativesFidelityTests
         var call = Bench();
         var step = call.Step("X-02")!;
         var byId = Real.ToDictionary(c => c.ExerciseId);
-        Assert.Equal((11, 116), (step.Survivors.Count, step.Removed.Count));
+        Assert.Equal((11, 117), (step.Survivors.Count, step.Removed.Count));
         Assert.All(step.Removed, r => Assert.Equal((SelectionDisposition.CannotCoverGap, "X-02", (string?)null), (r.Disposition, r.RuleId, r.DetailCode)));
         Assert.Equal(call.Step("X-01")!.Survivors.Count, step.Survivors.Count + step.Removed.Count);
         Assert.All(step.Survivors, id => Assert.True(byId[id].MovementPattern == TrainingMovementPattern.HorizontalPush && byId[id].PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Chest)));
@@ -179,7 +179,7 @@ public sealed class SelectionAlternativesFidelityTests
     {
         var call = Find(Real, "ghost", [TrainingMuscleGroup.Calves], TrainingGoal.Hypertrophy, TrainingExperience.Beginner, ["barbell"]);
         Assert.Equal(("CurrentExerciseNotInCatalog", (string?)null), (call.Opened.Reason, call.Opened.Pattern));
-        Assert.Equal(151, call.Opened.PoolSize);   // the catalog: the exercise to replace is not in it
+        Assert.Equal(152, call.Opened.PoolSize);   // the catalog: the exercise to replace is not in it
         Assert.Equal(["Calves"], call.Requested.PrimaryMuscles);
         Assert.Equal("muscles", call.Cut!.MatchLevel);
         Assert.Equal(["bodyweight-calf-raise"], call.Cut.ReturnedIds);
@@ -288,7 +288,7 @@ public sealed class SelectionAlternativesFidelityTests
     public void WithNoMusclesAtAllTheRequestEndsBeforeFilteringAnything_ManualLiterals()
     {
         var call = Find(Real, "ghost", [], null, null, null);
-        Assert.Equal(("CurrentExerciseNotInCatalog", 151), (call.Opened.Reason, call.Opened.PoolSize));
+        Assert.Equal(("CurrentExerciseNotInCatalog", 152), (call.Opened.Reason, call.Opened.PoolSize));
         Assert.Equal((null, null, 5), (call.Requested.Goal, call.Requested.Experience, call.Requested.Limit));
         Assert.Empty(call.Events.OfType<CandidatesEvaluated>());
         Assert.Equal("NoPrimaryMuscles", call.Resolved.DetailCode);

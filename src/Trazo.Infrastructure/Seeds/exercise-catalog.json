@@ -10753,5 +10753,143 @@
       "max": 30
     },
     "metadataReviewed": true
+  },
+  {
+    "id": "dumbbell-pullover",
+    "version": 1,
+    "source": "trazo-curated",
+    "nameEs": "Pullover con Mancuerna",
+    "nameEn": "Dumbbell Pullover",
+    "descriptionEs": "Una extensión de hombro con una mancuerna, tumbado en un banco, con énfasis potencial en los dorsales; también participan el pectoral y el tríceps.",
+    "instructionsEs": [
+      "Túmbate en un banco plano con la parte alta de la espalda apoyada y sostén una mancuerna con ambas manos sobre el pecho.",
+      "Con los codos ligeramente flexionados, baja la mancuerna en un arco por detrás de la cabeza hasta notar un estiramiento cómodo.",
+      "Lleva la mancuerna de vuelta sobre el pecho por el mismo arco, con los brazos casi rectos.",
+      "Repite."
+    ],
+    "tipsEs": [
+      "Detén el recorrido donde puedas mantener las costillas abajo y la zona lumbar sin arquear.",
+      "Elige un peso que controles sobre la cara; si el hombro molesta, reduce el recorrido."
+    ],
+    "forceType": "pull",
+    "mechanic": "isolation",
+    "difficulty": "intermediate",
+    "equipment": "dumbbell",
+    "bodyPart": "back",
+    "met": 5,
+    "isUnilateral": false,
+    "isBodyweight": false,
+    "movementPattern": "Accessory",
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [
+      "Chest",
+      "Triceps"
+    ],
+    "minimumExperience": "Intermediate",
+    "suitableGoals": [
+      "Hypertrophy",
+      "GeneralFitness"
+    ],
+    "requiredEquipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "selectionPriority": 50,
+    "isActive": false,
+    "effectiveSecondaryMuscles": [],
+    "emphasis": [],
+    "limitationAreas": [
+      "Shoulder"
+    ],
+    "allowedTechniques": [
+      "DropSet",
+      "MyoRepMatch",
+      "MyoReps",
+      "RestPause"
+    ],
+    "muscleFunctions": {},
+    "muscleContributions": {
+      "Lats": 1,
+      "Chest": 0,
+      "Triceps": 0
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 10,
+      "max": 20
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 8,
+      "max": 30
+    },
+    "metadataReviewed": true
+  },
+  {
+    "id": "seated-dumbbell-overhead-tricep-extension",
+    "version": 1,
+    "source": "trazo-curated",
+    "nameEs": "Extensión de Tríceps Sentado sobre la Cabeza con Mancuerna",
+    "nameEn": "Seated Dumbbell Overhead Triceps Extension",
+    "descriptionEs": "Una extensión de codo con el hombro elevado, sentado con la espalda apoyada, que mantiene alargada la cabeza larga del tríceps.",
+    "instructionsEs": [
+      "Siéntate en un banco con respaldo, con la espalda apoyada, y sostén una mancuerna con ambas manos por encima de la cabeza.",
+      "Baja la mancuerna por detrás de la cabeza doblando solo los codos, que apuntan hacia delante.",
+      "Extiende los codos hasta volver a la posición inicial sin separar la espalda del respaldo.",
+      "Repite."
+    ],
+    "tipsEs": [
+      "Mantén los codos cerca de la cabeza y las costillas abajo.",
+      "Reduce el peso o el recorrido si notas molestias en el codo o el hombro."
+    ],
+    "forceType": "push",
+    "mechanic": "isolation",
+    "difficulty": "beginner",
+    "equipment": "dumbbell",
+    "bodyPart": "upper_arms",
+    "met": 5,
+    "isUnilateral": false,
+    "isBodyweight": false,
+    "movementPattern": "Accessory",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [],
+    "minimumExperience": "Beginner",
+    "suitableGoals": [
+      "Hypertrophy",
+      "GeneralFitness"
+    ],
+    "requiredEquipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "selectionPriority": 50,
+    "isActive": true,
+    "effectiveSecondaryMuscles": [],
+    "emphasis": [],
+    "limitationAreas": [
+      "Elbow",
+      "Shoulder"
+    ],
+    "allowedTechniques": [
+      "DropSet",
+      "MyoRepMatch",
+      "MyoReps",
+      "RestPause"
+    ],
+    "muscleFunctions": {},
+    "muscleContributions": {
+      "Triceps": 1
+    },
+    "hypertrophyPreferredRepRange": {
+      "min": 8,
+      "max": 15
+    },
+    "hypertrophyAllowedRepRange": {
+      "min": 6,
+      "max": 20
+    },
+    "metadataReviewed": true
   }
 ]

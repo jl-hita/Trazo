@@ -63,9 +63,12 @@ public static class InheritedConstraints
 /// the context is the inner one (correlation id, stamp, constraints it declared itself) with the caller's constraints appended after them.
 /// One instance per call of <c>MesocycleGenerator.Generate</c>: it holds no state beyond its two readonly fields.
 /// </summary>
-internal sealed class ConstraintDeclaringObserver(ISelectionObserver inner, IReadOnlyList<InheritedConstraint> constraints) : ISelectionObserver
+internal sealed class ConstraintDeclaringObserver(ISelectionObserver inner, IReadOnlyList<InheritedConstraint> constraints) : ISelectionObserver, ISelectionSteering
 {
     public void Observe(SelectionEvent selectionEvent) => inner.Observe(selectionEvent);
+
+    /// <summary>F5.9: passes a steering request on to the inner observer when it steers (see <see cref="ISelectionSteering"/>); an inner observer that does not steer answers nothing, so the wrapper changes no generation.</summary>
+    public string? Prefer(SteeringPoint point) => (inner as ISelectionSteering)?.Prefer(point);
 
     public SelectionRunContext? Context
     {

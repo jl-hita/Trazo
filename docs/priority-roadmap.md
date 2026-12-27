@@ -283,6 +283,17 @@ Pendiente del titular:
 
 L-REV sigue aplazada hasta después de los bloqueantes de lanzamiento.
 
+## 6 bis. F13 · Explicaciones de las decisiones del motor (Premium) — Propuesta, sin iniciar (26-12-2026)
+
+Diseño completo en [premium-decision-explanations.md](premium-decision-explanations.md). **No hay nada implementado**; no cambia prioridades de otras fases.
+
+- **Objetivo:** que un usuario Premium entienda por qué TRAZO eligió un ejercicio y por qué cambió un volumen, a partir de decisiones registradas por el motor, no de textos genéricos posteriores.
+- **Alcance mínimo (imprescindible):** registro estructurado de decisión (`decision-record/1`) independiente del texto; grabador pasivo sobre la traza de selección F5.2; volumen directo y secundario calculado desde las prescripciones guardadas; motivo estructurado de las adaptaciones; acceso Premium decidido en el servidor; «motivo no registrado» como estado de primera clase. **Después (mejoras):** fuerza de la base científica (depende de F12), explicaciones del reparto de series, tolerancia como causa, comparación entre configuraciones.
+- **Entregas:** F13.1 contrato y catálogo de motivos · F13.2 grabador de selección · F13.3 hechos de volumen y adaptación · F13.4 API y acceso Premium · F13.5 interfaz Android · F13.6 historial y versiones · F13.7 validación con escenarios reales.
+- **Dependencias:** F5 (traza), F9 (el observador de producción lo ocupa la dirección por objetivo: hay que componerlos), F10 (leer cada registro con su configuración), F12 (solo para la fuerza de la base; no bloquea). Sin migración ni endpoint hasta F13.2–F13.4.
+- **Criterio de aceptación global:** ninguna explicación afirma más de lo que el registro demuestra; el plan generado es byte a byte idéntico con y sin grabador; Free no recibe razones de decisiones que no existen (planes manuales); el cliente Android no es la única barrera.
+- **Estado:** Propuesta (no Hecho, no En curso). Decisiones del propietario pendientes: ver D-122 a D-125 del dossier.
+
 ## 7. Evidencia consultada
 
 Consulta preliminar por resúmenes y notas de prensa; **cada PR que cambie una política debe leer la fuente completa**.

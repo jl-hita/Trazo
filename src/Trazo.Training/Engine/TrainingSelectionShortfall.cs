@@ -11,6 +11,9 @@ internal sealed class ShortfallTrace(SelectionWatch watch, int ordinal, string m
     private string GapOf(int attempt) => SelectionIds.ShortfallGap(attempt, muscle, ordinal);
     private OrderingRow[] _rows = [];
 
+    /// <summary>F5.9: the steering the observer may give this shortfall (null: none). See <see cref="ISelectionSteering"/>.</summary>
+    public string? Steer(IReadOnlyList<string> eligible) => watch.Steer(a => new SteeringPoint(a, GapOf(a), GapKind.Shortfall, false, eligible));
+
     public void Detected(decimal threshold, IReadOnlyList<ShortfallEntry> lacking) =>
         watch.Emit(a => new ShortfallsDetected(a, GapOf(a), threshold, lacking));
 

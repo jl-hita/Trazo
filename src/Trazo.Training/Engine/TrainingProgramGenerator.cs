@@ -132,9 +132,7 @@ public static partial class TrainingProgramGenerator
             request.Goal != TrainingGoal.Hypertrophy)
             return sessions;
         var result = sessions.ToArray();
-        var hinges = catalog
-            .Where(c => c.MovementPattern == TrainingMovementPattern.Hinge && c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) >= 1m)
-            .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var hinges = FullHamstringHinges(catalog);
         var givingUp = catalog
             .Where(c => c.MovementPattern == TrainingMovementPattern.Accessory && !Direct(c, TrainingMuscleFunction.LateralDeltoid) &&
                 !c.PrimaryMuscleGroups.Contains(TrainingMuscleGroup.Hamstrings))
@@ -164,6 +162,21 @@ public static partial class TrainingProgramGenerator
         }
         return result;
     }
+
+    /// <summary>
+    /// The hinges whose set counts as direct hamstring work: where the week's missing hamstring set is given back. It asks how much the hinge counts for the
+    /// hamstrings, so it is the principal contribution (0.7 or more; 1.0 for every hinge of the legacy set), not the exercise's primary-muscle role.
+    /// </summary>
+    internal static IReadOnlySet<string> FullHamstringHinges(IEnumerable<TrainingExerciseCandidate> catalog) => catalog
+        .Where(c => c.MovementPattern == TrainingMovementPattern.Hinge && MuscleContribution.IsPrincipal(c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings)))
+        .Select(c => c.ExerciseId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Whether a hinge counts for the hamstrings in a way that matters: a relevant contribution (0.5 or more), which keeps a deadlift or a Romanian deadlift and leaves out the
+    /// glute-only and upper-back variants. A hamstring contribution that is merely present (a small one) does not make a hinge a hamstring hinge.
+    /// </summary>
+    internal static bool HingeTrainsHamstrings(TrainingExerciseCandidate candidate) =>
+        MuscleContribution.IsRelevant(candidate.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings));
 
     private const decimal QuadricepsSetsWorthKeeping = 3m;
     private const decimal MinimumWeeklyHamstringSets = 4m;
@@ -286,8 +299,7 @@ public static partial class TrainingProgramGenerator
             // The hinge is the only compound slot that trains the hamstrings. Whenever the profile has a hinge
             // that counts for them (a deadlift or a Romanian deadlift), the glute-only and upper-back variants (bridge, hip
             // thrust, rack pull) are left out of the slot.
-            static bool TrainsHamstrings(TrainingExerciseCandidate x) =>
-                x.Contributions().GetValueOrDefault(TrainingMuscleGroup.Hamstrings) >= TrainingStimulus.Indirect;
+            static bool TrainsHamstrings(TrainingExerciseCandidate x) => HingeTrainsHamstrings(x);
             if (pattern == TrainingMovementPattern.Hinge && fitting.Any(TrainsHamstrings))
             {
                 var before = fitting;
@@ -527,7 +539,7 @@ public static partial class TrainingProgramGenerator
                     var preferred = PreferDirectHamstringHinge(
                         compatibleCandidates, Score, catalog, sessions.SelectMany(x => x.Exercises).Concat(prescriptions), request.PreviousBlockExerciseIds);
                     droppedQuadricepsWork |= compatibleCandidates.Except(preferred)
-                        .Any(c => c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Quadriceps) > 0m);
+                        .Any(c => MuscleContribution.HasAny(c.Contributions().GetValueOrDefault(TrainingMuscleGroup.Quadriceps)));
                     Reduced(compatibleCandidates, preferred, "M-11", SelectionDisposition.RemovedByPreference);
                     compatibleCandidates = preferred;
                     watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "PreferDirectHamstringHinge", SelectionWatch.Ids(compatibleCandidates)));
@@ -578,6 +590,9 @@ public static partial class TrainingProgramGenerator
                 var candidate = leads
                     ? ordered[0]
                     : declaredLift ?? inWindow!.MinBy(x => selectedThisWeek.GetValueOrDefault(x.ExerciseId))!;
+                // F5.9: an observer that also steers may name another of the eligible candidates; without one nothing changes.
+                if (watch?.Steer(a => new SteeringPoint(a, GapOf(a), GapKind.Main, leads, SelectionWatch.Ids(ordered))) is { } steeredMain)
+                    candidate = ordered.First(x => string.Equals(x.ExerciseId, steeredMain, StringComparison.Ordinal));
 
                 selectedThisWeek[candidate.ExerciseId] = selectedThisWeek.GetValueOrDefault(candidate.ExerciseId) + 1;
                 watch?.Emit(a => new SlotChosen(a, dayIndex, sessionTemplate.Title, pattern, candidate.ExerciseId,
@@ -1262,11 +1277,16 @@ public static partial class TrainingProgramGenerator
 
     // Every required token must be explicitly available. Machine types are never interchangeable:
     // a leg press, Smith machine and leg extension machine are different pieces of equipment.
+    /// <summary>The equipment entry that stands for having everything (D-29). The person-side contract is documented in <c>EquipmentAvailability</c>.</summary>
+    internal const string UnrestrictedEquipment = "any";
+
     internal static bool HasRequiredEquipment(
         IReadOnlyList<string> requiredEquipment,
         IReadOnlySet<string> availableEquipment)
     {
         if (availableEquipment.Count == 0) return true;
+        // D-29: "any" is the person saying that everything can be used, as opposed to an empty list, which says nothing. It never names a piece of equipment.
+        if (availableEquipment.Contains(UnrestrictedEquipment)) return true;
         return requiredEquipment.All(required => availableEquipment.Contains(NormalizeEquipmentToken(required)));
     }
 
@@ -1860,7 +1880,11 @@ public static partial class TrainingProgramGenerator
             var slotName = slotKind.ToString();
             watch?.Emit(a => new AccessoryRanked(a, sessionIndex, title, slotName,
                 candidates.Select(item => new AccessoryEntry(item.Candidate.ExerciseId, item.Score)).ToArray()));
-            foreach (var item in candidates)
+            // F5.9: an observer that also steers may put another eligible candidate first; the slot still tries them in order and skips what does not fit.
+            var attempts = trace?.Steer(candidates.Select(c => c.Candidate.ExerciseId).ToArray()) is { } steeredAccessory
+                ? candidates.OrderBy(c => string.Equals(c.Candidate.ExerciseId, steeredAccessory, StringComparison.Ordinal) ? 0 : 1).ToArray()
+                : candidates;
+            foreach (var item in attempts)
             {
                 var candidate = item.Candidate;
                 // A core exercise added here is prescribed as an accessory; its role is still that of core work.
@@ -1995,7 +2019,7 @@ public static partial class TrainingProgramGenerator
     /// <summary>A hip extension that counts for the glutes and nothing else (hip thrust, bridge, glute drive): safe to add as accessory work.</summary>
     internal static bool IsGluteOnlyHipExtension(TrainingExerciseCandidate candidate) =>
         candidate.MovementPattern == TrainingMovementPattern.Hinge && Direct(candidate, TrainingMuscleFunction.GluteHipExtension)
-        && candidate.Contributions().Where(part => part.Value > 0m).All(part => part.Key == TrainingMuscleGroup.Glutes);
+        && candidate.Contributions().Where(part => MuscleContribution.HasAny(part.Value)).All(part => part.Key == TrainingMuscleGroup.Glutes);
 
     private static bool IsShoulderIsolation(TrainingExerciseCandidate candidate) =>
         candidate.MovementPattern == TrainingMovementPattern.Accessory
