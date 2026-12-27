@@ -408,7 +408,7 @@ public sealed class PostgresMesocycleTraceabilityTests() : MesocycleTraceability
 /// <summary>The pure parts: the fingerprint and the recorded version, without a database.</summary>
 public sealed class MesocycleTraceUnitTests
 {
-    [Fact]
+    [ScenarioFact]
     public void The_catalog_fingerprint_does_not_depend_on_the_order_the_rows_are_read_in()
     {
         var catalog = PlanTestCatalog.Candidates().ToList();
@@ -422,7 +422,7 @@ public sealed class MesocycleTraceUnitTests
         Assert.Equal(expected, CatalogFingerprint.Compute(shuffled));
     }
 
-    [Fact]
+    [ScenarioFact]
     public void The_catalog_fingerprint_changes_when_the_catalog_the_generator_sees_changes()
     {
         var catalog = PlanTestCatalog.Candidates().ToList();
@@ -440,7 +440,7 @@ public sealed class MesocycleTraceUnitTests
         new(id, version, "Squat", TrainingMovementPattern.Squat, equipment ?? ["barbell"], goals ?? [TrainingGoal.Hypertrophy],
             TrainingExperience.Beginner, 50, true, primary ?? [TrainingMuscleGroup.Quadriceps], secondary ?? []);
 
-    [Fact]
+    [ScenarioFact]
     public void The_canonical_form_is_unambiguous_whatever_characters_the_values_contain()
     {
         // With separators, these pairs of different catalogs would produce the same text; with typed JSON they cannot.
@@ -461,7 +461,7 @@ public sealed class MesocycleTraceUnitTests
         }
     }
 
-    [Fact]
+    [ScenarioFact]
     public void The_canonical_form_is_a_typed_json_document_sorted_by_id_with_sorted_collections()
     {
         var text = CatalogFingerprint.Canonicalize([Candidate(id: "b", equipment: ["z", "a"]), Candidate(id: "a")]);
@@ -474,7 +474,7 @@ public sealed class MesocycleTraceUnitTests
         Assert.Equal(4, json.RootElement.GetProperty("fingerprintVersion").GetInt32());
     }
 
-    [Fact]
+    [ScenarioFact]
     public void Every_field_the_generator_selects_on_changes_the_fingerprint()
     {
         var baseline = Candidate();
@@ -498,7 +498,7 @@ public sealed class MesocycleTraceUnitTests
         Assert.Equal(variants.Count, variants.Select(v => CatalogFingerprint.Compute([v.Value])).Distinct().Count());
     }
 
-    [Fact]
+    [ScenarioFact]
     public void The_trace_records_the_version_of_the_generation_it_describes_and_refuses_one_without_a_version()
     {
         var profile = PlanTestCatalog.Profile(days: 3);
@@ -518,7 +518,7 @@ public sealed class MesocycleTraceUnitTests
             MesocycleGenerationTrace.Capture(profile, 7, slot, catalog, By(""), 0, false, null, LoadReferenceSelection.None, null, now));
     }
 
-    [Fact]
+    [ScenarioFact]
     public void The_same_inputs_always_give_the_same_snapshot_whatever_the_order_of_the_lists()
     {
         var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);

@@ -321,7 +321,7 @@ public sealed class ProgramStrategyUnitTests
 
     private static readonly MesocycleSlot Block = new(2, 1, "accumulation", 5, 4);
 
-    [Fact]
+    [ScenarioFact]
     public void Only_the_programs_with_a_rule_change_what_is_generated()
     {
         foreach (var recipe in ProgramLibrary.All.Where(r => r.MinimumSessionMinutes == PlanProfileParser.MinimumSessionMinutes))
@@ -334,7 +334,7 @@ public sealed class ProgramStrategyUnitTests
         }
     }
 
-    [Fact]
+    [ScenarioFact]
     public void The_fallback_without_learned_targets_keeps_a_dense_plan_dense()
     {
         var profile = ProfileOfProgram(ProgramLibrary.Find("advanced-density-3")!);
@@ -352,7 +352,7 @@ public sealed class ProgramStrategyUnitTests
             profile with { Strategy = null, MaxSessionMinutes = 30 }, 7, Block, RealCatalog.Candidates()).Succeeded);
     }
 
-    [Fact]
+    [ScenarioFact]
     public void A_stored_strategy_without_a_newer_rule_reads_with_that_rule_off()
     {
         var stored = ProgramStrategy.FromJson("""{"programId":"full-body-3","version":1}""")!;
@@ -363,7 +363,7 @@ public sealed class ProgramStrategyUnitTests
         Assert.Null(ProgramStrategy.FromJson(null));
     }
 
-    [Fact]
+    [ScenarioFact]
     public void A_legacy_advanced_density_strategy_keeps_its_original_pairable_exercise_preference()
     {
         var stored = ProgramStrategy.FromJson("""{"programId":"advanced-density-3","version":1,"minimumSessionMinutes":30,"density":true}""")!;
@@ -373,7 +373,7 @@ public sealed class ProgramStrategyUnitTests
         Assert.DoesNotContain("usesPairableExercisePreference", stored.ToJson(), StringComparison.Ordinal);
     }
 
-    [Theory]
+    [ScenarioTheory]
     [InlineData("null")]
     [InlineData("{}")]
     [InlineData("not json")]
