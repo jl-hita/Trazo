@@ -1,0 +1,1692 @@
+{
+ "note": "Engine columns of the 153 exercises in the seed of release 4fd8348d78e36ba276b17974832cbbb1ac879bdd, the one that was in production when the sealed configuration 1 was captured and that is still active after the rollback of 27 December. A reference to compare with the captured configuration 1, NOT the sealed content itself: the hashes of the real one come from the production dry run.",
+ "exercises": [
+  {
+   "id": "ab-wheel-rollout",
+   "isActive": true,
+   "selectionPriority": 68,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abdominals": 1,
+    "Deltoids": 0,
+    "Lats": 0,
+    "Obliques": 0,
+    "Serratus": 0
+   }
+  },
+  {
+   "id": "arnold-press",
+   "isActive": true,
+   "selectionPriority": 68,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "assisted-pull-ups",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Biceps": 0.5,
+    "Forearms": 0,
+    "Deltoids": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "ball-leg-curl",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Hamstrings": 1,
+    "Calves": 0,
+    "Glutes": 0
+   }
+  },
+  {
+   "id": "band-lat-pulldown",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Biceps": 0.5,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "band-lateral-raise",
+   "isActive": true,
+   "selectionPriority": 40,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1
+   }
+  },
+  {
+   "id": "band-pull-apart",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "UpperBack": 1,
+    "Deltoids": 1,
+    "RotatorCuff": 0
+   }
+  },
+  {
+   "id": "band-row",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "UpperBack": 1,
+    "Lats": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "band-shoulder-press",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "Triceps": 0.5,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "band-straight-arm-pulldown",
+   "isActive": true,
+   "selectionPriority": 36,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Deltoids": 0,
+    "Triceps": 0
+   }
+  },
+  {
+   "id": "banded-standing-curl",
+   "isActive": true,
+   "selectionPriority": 42,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Hamstrings": 1,
+    "Calves": 0
+   }
+  },
+  {
+   "id": "barbell-bulgarian-split-squat",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "barbell-curl",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Biceps": 1,
+    "Forearms": 0
+   }
+  },
+  {
+   "id": "barbell-glute-bridge",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "barbell-row",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0,
+    "ErectorSpinae": 0
+   }
+  },
+  {
+   "id": "barbell-standing-calf-raise",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "bench-press",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": "Reference",
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "bent-knee-inverted-row",
+   "isActive": true,
+   "selectionPriority": 66,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "bodyweight-calf-raise",
+   "isActive": true,
+   "selectionPriority": 42,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "bodyweight-reverse-lunge",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "bodyweight-squat",
+   "isActive": true,
+   "selectionPriority": 66,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0,
+    "ErectorSpinae": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "bulgarian-split-squat",
+   "isActive": true,
+   "selectionPriority": 75,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "cable-crunch",
+   "isActive": true,
+   "selectionPriority": 80,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abdominals": 1,
+    "Obliques": 0
+   }
+  },
+  {
+   "id": "cable-curl",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Biceps": 1
+   }
+  },
+  {
+   "id": "cable-external-rotation",
+   "isActive": true,
+   "selectionPriority": 42,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "RotatorCuff": 1,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "cable-fly",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "cable-front-raise",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1
+   }
+  },
+  {
+   "id": "cable-lateral-raise",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "cable-overhead-tricep-extension",
+   "isActive": true,
+   "selectionPriority": 76,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Triceps": 1,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "cable-pallof-press",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Obliques": 1,
+    "Abdominals": 1,
+    "Deltoids": 0,
+    "ErectorSpinae": 0,
+    "Glutes": 0
+   }
+  },
+  {
+   "id": "cable-reverse-fly",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0.5
+   }
+  },
+  {
+   "id": "captains-chair-knee-raise",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "HipFlexors": 1,
+    "Abdominals": 1,
+    "Obliques": 0
+   }
+  },
+  {
+   "id": "chest-press-machine",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "chest-supported-db-row",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "chest-supported-kettlebell-row",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "chest-supported-machine-row",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "chest-supported-t-bar-row",
+   "isActive": true,
+   "selectionPriority": 68,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "chin-ups",
+   "isActive": true,
+   "selectionPriority": 75,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Biceps": 0.5,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "close-grip-bench-press",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Triceps": 1,
+    "Chest": 1,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "db-bench-press",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "db-fly",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "db-squat",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "dead-bug",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abdominals": 1,
+    "HipFlexors": 0
+   }
+  },
+  {
+   "id": "deadlift",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": "Reference",
+   "muscleContributions": {
+    "Glutes": 1,
+    "ErectorSpinae": 0.5,
+    "Hamstrings": 0.5,
+    "Quadriceps": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "deficit-deadlift",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Glutes": 1,
+    "ErectorSpinae": 0.5,
+    "Hamstrings": 0.5,
+    "Quadriceps": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "dragon-flag",
+   "isActive": true,
+   "selectionPriority": 55,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abdominals": 1,
+    "Obliques": 0,
+    "HipFlexors": 0,
+    "Lats": 0
+   }
+  },
+  {
+   "id": "dumbbell-bent-over-row",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "dumbbell-curl",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Biceps": 1,
+    "Forearms": 0
+   }
+  },
+  {
+   "id": "dumbbell-farmers-walk",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Forearms": 1,
+    "UpperBack": 0.5,
+    "Glutes": 0,
+    "Obliques": 0,
+    "Quadriceps": 0,
+    "Abdominals": 0
+   }
+  },
+  {
+   "id": "dumbbell-front-raise",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1
+   }
+  },
+  {
+   "id": "dumbbell-reverse-fly",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0.5
+   }
+  },
+  {
+   "id": "dumbbell-romanian-deadlift",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Hamstrings": 1,
+    "ErectorSpinae": 0,
+    "Forearms": 0
+   }
+  },
+  {
+   "id": "dumbbell-shoulder-press",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "dumbbell-shrug",
+   "isActive": true,
+   "selectionPriority": 48,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "UpperBack": 1,
+    "Forearms": 0
+   }
+  },
+  {
+   "id": "dumbbell-single-leg-calf-raise",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "elevated-pike-push-up",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "Triceps": 0.5,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "face-pull",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 1
+   }
+  },
+  {
+   "id": "front-squat",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "ErectorSpinae": 0,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "glute-bridge",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "goblet-squat",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "good-morning",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Hamstrings": 1,
+    "ErectorSpinae": 0
+   }
+  },
+  {
+   "id": "hack-squat",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Calves": 0,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "hammer-curl",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Biceps": 1,
+    "Forearms": 0
+   }
+  },
+  {
+   "id": "handstand-push-up",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "Triceps": 0.5,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "hanging-knee-raise",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "HipFlexors": 1,
+    "Abdominals": 1,
+    "Forearms": 0,
+    "Obliques": 0
+   }
+  },
+  {
+   "id": "hanging-leg-raise",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "HipFlexors": 1,
+    "Abdominals": 1,
+    "Forearms": 0,
+    "Obliques": 0
+   }
+  },
+  {
+   "id": "hex-bar-deadlift",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0.5,
+    "ErectorSpinae": 0,
+    "Forearms": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "hip-abduction",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Abductors": 1
+   }
+  },
+  {
+   "id": "hip-adduction",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Adductors": 1
+   }
+  },
+  {
+   "id": "hip-thrust",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "horizontal-leg-press",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "incline-bench-press",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "incline-bench-y-raise",
+   "isActive": true,
+   "selectionPriority": 56,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "UpperBack": 1,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "incline-db-curl",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Biceps": 1
+   }
+  },
+  {
+   "id": "incline-db-press",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "incline-push-ups",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "inverted-row",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0,
+    "Abdominals": 0
+   }
+  },
+  {
+   "id": "kettlebell-tibialis-raise",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "TibialisAnterior": 1
+   }
+  },
+  {
+   "id": "knee-push-ups",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Abdominals": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "kneeling-cable-row",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "lat-pulldown",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "lateral-raise",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1
+   }
+  },
+  {
+   "id": "leg-curl",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Hamstrings": 1,
+    "Calves": 0
+   }
+  },
+  {
+   "id": "leg-extension",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Quadriceps": 1
+   }
+  },
+  {
+   "id": "leg-press",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "leg-press-calf-raise",
+   "isActive": true,
+   "selectionPriority": 66,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "lying-leg-raise",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abdominals": 1,
+    "HipFlexors": 1,
+    "Obliques": 0
+   }
+  },
+  {
+   "id": "machine-back-extension",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "ErectorSpinae": 1,
+    "Glutes": 0,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "machine-bicep-curl",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Biceps": 1
+   }
+  },
+  {
+   "id": "machine-calf-raise",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "machine-chest-fly",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Serratus": 0
+   }
+  },
+  {
+   "id": "machine-reverse-fly",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0.5
+   }
+  },
+  {
+   "id": "machine-seated-crunch",
+   "isActive": true,
+   "selectionPriority": 78,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abdominals": 1,
+    "Obliques": 0
+   }
+  },
+  {
+   "id": "machine-shoulder-press",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "negative-pull-up",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "nordic-hamstring-curl",
+   "isActive": true,
+   "selectionPriority": 42,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Hamstrings": 1,
+    "Calves": 0,
+    "Glutes": 0
+   }
+  },
+  {
+   "id": "ohp",
+   "isActive": true,
+   "selectionPriority": 75,
+   "liftSpecificity": "Reference",
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "one-arm-seated-cable-row",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "overhead-tricep-extension",
+   "isActive": true,
+   "selectionPriority": 66,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Triceps": 1
+   }
+  },
+  {
+   "id": "parallel-bar-dips",
+   "isActive": true,
+   "selectionPriority": 75,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Triceps": 1,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "pause-squat",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "ErectorSpinae": 0,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "paused-bench-press",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "pec-deck",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Serratus": 0
+   }
+  },
+  {
+   "id": "pendlay-row",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "ErectorSpinae": 0,
+    "Forearms": 0
+   }
+  },
+  {
+   "id": "pike-push-up",
+   "isActive": true,
+   "selectionPriority": 66,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "Triceps": 0.5,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "pistol-squat",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0,
+    "Abdominals": 0
+   }
+  },
+  {
+   "id": "plank",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abdominals": 1,
+    "Obliques": 0,
+    "ErectorSpinae": 0,
+    "Glutes": 0,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "plate-loaded-glute-drive",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Hamstrings": 0,
+    "Quadriceps": 0
+   }
+  },
+  {
+   "id": "preacher-curl",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Biceps": 1
+   }
+  },
+  {
+   "id": "pull-up",
+   "isActive": true,
+   "selectionPriority": 75,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "push-press",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "Triceps": 0.5,
+    "Quadriceps": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "push-up",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "rack-pull",
+   "isActive": true,
+   "selectionPriority": 80,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "UpperBack": 0.5,
+    "ErectorSpinae": 0.5,
+    "Hamstrings": 0,
+    "Forearms": 0,
+    "Lats": 0
+   }
+  },
+  {
+   "id": "reverse-lunge",
+   "isActive": true,
+   "selectionPriority": 75,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "reverse-nordic-curl",
+   "isActive": true,
+   "selectionPriority": 42,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Quadriceps": 1,
+    "HipFlexors": 0,
+    "Abdominals": 0
+   }
+  },
+  {
+   "id": "romanian-deadlift",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Glutes": 1,
+    "Hamstrings": 1,
+    "ErectorSpinae": 0
+   }
+  },
+  {
+   "id": "rowing-machine",
+   "isActive": true,
+   "selectionPriority": 50,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 0,
+    "Quadriceps": 0,
+    "Biceps": 0,
+    "ErectorSpinae": 0,
+    "Glutes": 0,
+    "Hamstrings": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "seated-barbell-overhead-press",
+   "isActive": true,
+   "selectionPriority": 70,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "seated-cable-row",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "ErectorSpinae": 0,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "seated-calf-raise",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "seated-dumbbell-calf-raise",
+   "isActive": true,
+   "selectionPriority": 64,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "seated-dumbbell-lateral-raise",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "seated-leg-curl",
+   "isActive": true,
+   "selectionPriority": 66,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Hamstrings": 1,
+    "Calves": 0
+   }
+  },
+  {
+   "id": "shrug",
+   "isActive": true,
+   "selectionPriority": 50,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "UpperBack": 1
+   }
+  },
+  {
+   "id": "side-lying-hip-abduction",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abductors": 1,
+    "Glutes": 1
+   }
+  },
+  {
+   "id": "side-lying-hip-adduction",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Adductors": 1
+   }
+  },
+  {
+   "id": "side-plank",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Obliques": 1,
+    "Abdominals": 1,
+    "Glutes": 0
+   }
+  },
+  {
+   "id": "single-arm-db-row",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "single-arm-plate-loaded-lateral-raise",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "single-leg-glute-bridge",
+   "isActive": true,
+   "selectionPriority": 62,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "skull-crusher",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Triceps": 1
+   }
+  },
+  {
+   "id": "sliding-leg-curl",
+   "isActive": true,
+   "selectionPriority": 42,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Hamstrings": 1,
+    "Calves": 0,
+    "Glutes": 0
+   }
+  },
+  {
+   "id": "smith-machine-bench-press",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "smith-machine-calf-raise",
+   "isActive": true,
+   "selectionPriority": 66,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "smith-machine-incline-bench-press",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Deltoids": 0,
+    "Triceps": 0.5
+   }
+  },
+  {
+   "id": "smith-machine-squat",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "squat",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": "Reference",
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "ErectorSpinae": 0,
+    "Hamstrings": 0,
+    "Adductors": 0.5
+   }
+  },
+  {
+   "id": "standing-ab-wheel-rollout",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abdominals": 1,
+    "Deltoids": 0,
+    "Lats": 0,
+    "Obliques": 0,
+    "Serratus": 0
+   }
+  },
+  {
+   "id": "standing-calf-raise",
+   "isActive": false,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Calves": 1
+   }
+  },
+  {
+   "id": "standing-hip-abduction",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Abductors": 1,
+    "Glutes": 1,
+    "ErectorSpinae": 0
+   }
+  },
+  {
+   "id": "step-ups",
+   "isActive": true,
+   "selectionPriority": 75,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Calves": 0,
+    "Hamstrings": 0
+   }
+  },
+  {
+   "id": "straight-arm-pulldown",
+   "isActive": true,
+   "selectionPriority": 58,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Deltoids": 0,
+    "Triceps": 0
+   }
+  },
+  {
+   "id": "sumo-deadlift",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": "Variation",
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "Adductors": 1,
+    "Hamstrings": 0,
+    "ErectorSpinae": 0,
+    "UpperBack": 0,
+    "Forearms": 0
+   }
+  },
+  {
+   "id": "t-bar-row",
+   "isActive": true,
+   "selectionPriority": 85,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "UpperBack": 1,
+    "Biceps": 0.5,
+    "ErectorSpinae": 0
+   }
+  },
+  {
+   "id": "tricep-pushdown",
+   "isActive": true,
+   "selectionPriority": 72,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Triceps": 1
+   }
+  },
+  {
+   "id": "trx-hamstring-curl",
+   "isActive": true,
+   "selectionPriority": 42,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Hamstrings": 1,
+    "Calves": 0,
+    "Glutes": 0
+   }
+  },
+  {
+   "id": "v-bar-lat-pulldown",
+   "isActive": true,
+   "selectionPriority": 96,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Biceps": 0.5,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "walking-lunge",
+   "isActive": true,
+   "selectionPriority": 75,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Quadriceps": 1,
+    "Glutes": 1,
+    "Hamstrings": 0,
+    "Calves": 0
+   }
+  },
+  {
+   "id": "weighted-dip",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Chest": 1,
+    "Triceps": 1,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "weighted-pull-up",
+   "isActive": true,
+   "selectionPriority": 80,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Lats": 1,
+    "Biceps": 0.5,
+    "Deltoids": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "wide-grip-seated-cable-row",
+   "isActive": true,
+   "selectionPriority": 70,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "UpperBack": 1,
+    "Lats": 0.5,
+    "Biceps": 0.5,
+    "Deltoids": 0
+   }
+  },
+  {
+   "id": "z-press",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Deltoids": 1,
+    "Triceps": 0.5,
+    "Abdominals": 0,
+    "UpperBack": 0
+   }
+  },
+  {
+   "id": "zercher-squat",
+   "isActive": true,
+   "selectionPriority": 60,
+   "liftSpecificity": null,
+   "muscleContributions": {
+    "Glutes": 1,
+    "Quadriceps": 1,
+    "ErectorSpinae": 0,
+    "Abdominals": 0,
+    "Adductors": 0.5
+   }
+  }
+ ]
+}
