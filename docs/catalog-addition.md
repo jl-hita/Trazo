@@ -41,7 +41,7 @@ Publishing is not activating: the engine changes nothing until the log has the l
 * The identity comes from the signed-in session; the role is read from the database on each request. The account must be enabled and have two-factor authentication on. Then the request must carry a **fresh proof** (password or a recent Google token, plus a one-use code) that this request consumes; failures count toward the sign-in lockout. A refusal says only that the proof was not accepted.
 * The routes answer 403 until `EngineConfig:AuthenticatedOperations` is switched on at deployment. It has never been switched on in production.
 * Replays and stale requests: a spent code cannot be reused; the activation id makes a repeated request recognisable (`V-X08`); `V-X12` refuses a request whose "expected in force" is not what is in force; the manifest hash binds the request to one configuration; all checks run under one advisory lock in one transaction. The routes are rate limited (the API is called with bearer tokens, so there is no cookie to forge: CSRF does not apply).
-* Audit: the sealed rows carry author role, author id, proof kind and the declaration hash; the activation line carries role, actor id, proof kind, manifest hash, previous configuration, reason and reference, and the log is append-only (application and PostgreSQL triggers). Refused attempts are only in the application log. **Limitation:** there is no dedicated audit table and no administration screen yet.
+* Audit: the sealed rows carry author role, author id, proof kind and the declaration hash; the activation line carries role, actor id, proof kind, manifest hash, previous configuration, reason and reference, and the log is append-only (application and PostgreSQL triggers). Refused attempts are only in the application log. **Update (28 December 2026):** a dedicated append-only audit table and the administration screen now exist ([engine-governance.md](engine-governance.md)).
 * Which configuration is active and who activated it: `GET .../status` and the activation log.
 
 ## 6. Recovery
@@ -56,5 +56,5 @@ A rollback to the previous configuration is a new log line pointing at it; the a
 
 * The addition is refused on top of a configuration that already carries objective priorities (an objective section would need cells for the new exercises); publish the addition first.
 * Only exercises can be added: nothing existing can be corrected by this kind. A correction is a `coefficients` change, still refused by policy F9.
-* No administration screen; no dedicated audit table.
+* The administration screen and the dedicated audit now exist: see [engine-governance.md](engine-governance.md).
 * The tests of the endpoint run on SQLite; the PostgreSQL triggers and migrations are exercised by the PostgreSQL tests of CI.

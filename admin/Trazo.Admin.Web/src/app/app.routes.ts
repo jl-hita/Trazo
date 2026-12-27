@@ -89,6 +89,18 @@ export const routes: Routes = [
           { path: 'intelligence', loadComponent: () => import('./features/intelligence/intelligence.page').then(m => m.IntelligencePageComponent) },
           { path: 'users', loadComponent: () => import('./features/users/users.page').then(m => m.UsersPageComponent) },
           { path: 'subscriptions', loadComponent: () => import('./features/subscriptions/subscriptions.page').then(m => m.SubscriptionsPageComponent) },
+          {
+            path: 'engine',
+            loadComponent: () => import('./features/engine/engine-shell.component').then(m => m.EngineShellComponent),
+            children: [
+              { path: '', pathMatch: 'full', loadComponent: () => import('./features/engine/engine-overview.page').then(m => m.EngineOverviewPage) },
+              { path: 'configs', loadComponent: () => import('./features/engine/engine-configs.page').then(m => m.EngineConfigsPage) },
+              { path: 'configs/:id', loadComponent: () => import('./features/engine/engine-config-detail.page').then(m => m.EngineConfigDetailPage) },
+              { path: 'proposals', loadComponent: () => import('./features/engine/engine-proposals.page').then(m => m.EngineProposalsPage) },
+              { path: 'compare', loadComponent: () => import('./features/engine/engine-compare.page').then(m => m.EngineComparePage) },
+              { path: 'audit', loadComponent: () => import('./features/engine/engine-audit.page').then(m => m.EngineAuditPage) }
+            ]
+          },
           { path: 'exercises', loadComponent: () => import('./features/exercises/exercises.page').then(m => m.ExercisesPageComponent) },
           { path: 'planning', loadComponent: () => import('./features/planning/planning.page').then(m => m.PlanningPageComponent) },
           { path: 'logs', loadComponent: () => import('./features/logs/logs.page').then(m => m.LogsPageComponent) },

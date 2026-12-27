@@ -18,6 +18,8 @@ internal static class EngineConfigTestSupport
         CREATE TABLE engine_configs ("ConfigId" INTEGER PRIMARY KEY, "SchemaVersion" INTEGER NOT NULL, "ContributionSet" INTEGER NOT NULL, "PriorityModel" INTEGER NOT NULL, "SelectionRule" INTEGER NOT NULL, "EngineMin" TEXT NOT NULL, "ParentConfigId" INTEGER NULL, "ChangeKind" TEXT NOT NULL, "ConfigHash" TEXT NOT NULL, "CreatedAt" TEXT NOT NULL, "AuthorRole" TEXT NOT NULL, "Note" TEXT NOT NULL);
         CREATE TABLE engine_activations ("Id" INTEGER PRIMARY KEY AUTOINCREMENT, "ActivationId" TEXT NOT NULL, "ConfigId" INTEGER NOT NULL, "Scope" TEXT NOT NULL, "ActivatedAt" TEXT NOT NULL, "ActorRole" TEXT NOT NULL, "Reason" TEXT NOT NULL, "Shadow" INTEGER NOT NULL);
         CREATE UNIQUE INDEX "IX_engine_activations_ActivationId" ON engine_activations ("ActivationId");
+        CREATE TABLE engine_audit_events ("Id" INTEGER PRIMARY KEY AUTOINCREMENT, "EventId" TEXT NOT NULL, "OccurredAt" TEXT NOT NULL, "Operation" TEXT NOT NULL, "Component" TEXT NOT NULL, "ActorUserId" TEXT NULL, "ActorRole" TEXT NOT NULL, "ProofKind" TEXT NOT NULL, "ConfigId" INTEGER NULL, "PreviousConfigId" INTEGER NULL, "HashesJson" TEXT NOT NULL, "Outcome" TEXT NOT NULL, "RejectionReason" TEXT NOT NULL, "Reference" TEXT NOT NULL, "CorrelationId" TEXT NOT NULL);
+        CREATE UNIQUE INDEX "IX_engine_audit_events_EventId" ON engine_audit_events ("EventId");
         """);
 
     public static string RepositoryRoot()

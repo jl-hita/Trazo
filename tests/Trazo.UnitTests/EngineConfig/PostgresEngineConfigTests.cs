@@ -67,6 +67,40 @@ public sealed class PostgresEngineConfigTests : IDisposable
         Assert.Equal(1, await db.EngineActivations.CountAsync());
     }
 
+    [ScenarioFact]
+    public async Task TheGovernanceAuditIsCreatedByTheMigrationAndTheDatabaseRefusesToChangeOrRemoveAnEvent()
+    {
+        await using var db = await NewDatabaseAsync();
+        db.EngineAuditEvents.Add(new Trazo.Domain.Engine.EngineAuditEvent
+        {
+            EventId = "ea-postgres-1", OccurredAt = DateTimeOffset.UtcNow, Operation = "activate", Component = "configuration", ActorUserId = Guid.NewGuid(), ActorRole = "superadmin",
+            ProofKind = "password+totp", ConfigId = 2, PreviousConfigId = 1, HashesJson = "{}", Outcome = "executed", CorrelationId = "trace-1"
+        });
+        await db.SaveChangesAsync();
+        Assert.Equal(1, await db.EngineAuditEvents.CountAsync());
+        // Not even a statement outside the application can rewrite, delete or empty it.
+        foreach (var sql in new[] { "UPDATE engine_audit_events SET \"Outcome\" = 'refused'", "DELETE FROM engine_audit_events", "TRUNCATE engine_audit_events" })
+        {
+            var failure = await Assert.ThrowsAnyAsync<Exception>(() => db.Database.ExecuteSqlRawAsync(sql));
+            Assert.Contains("append-only", failure.ToString());
+        }
+        Assert.Equal("executed", (await db.EngineAuditEvents.AsNoTracking().SingleAsync()).Outcome);
+        // The unique public id and the indexes the filters use exist.
+        var duplicate = new Trazo.Domain.Engine.EngineAuditEvent
+        {
+            EventId = "ea-postgres-1", OccurredAt = DateTimeOffset.UtcNow, Operation = "activate", Component = "configuration", ActorRole = "superadmin", ProofKind = "none",
+            Outcome = "refused", CorrelationId = "trace-2"
+        };
+        db.EngineAuditEvents.Add(duplicate);
+        await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+        db.ChangeTracker.Clear();
+        await using var connection = new NpgsqlConnection(ConnectionString);
+        await connection.OpenAsync();
+        await using var indexes = connection.CreateCommand();
+        indexes.CommandText = "SELECT count(*) FROM pg_indexes WHERE tablename = 'engine_audit_events'";
+        Assert.Equal(6L, await indexes.ExecuteScalarAsync());   // the primary key and the five of the migration
+    }
+
     [ScenarioTheory]
     [InlineData("UPDATE engine_contribution_sets SET \"Note\" = 'x'")]
     [InlineData("UPDATE engine_priority_models SET \"Note\" = 'x'")]

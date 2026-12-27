@@ -46,6 +46,7 @@ export class ShellComponent {
     { label: UI_COPY.navigation.referrals, icon: '⇄', link: '/referrals' },
     { label: UI_COPY.navigation.fiscal, icon: '€', link: '/fiscal' },
     { label: UI_COPY.navigation.exercises, icon: '▤', link: '/exercises' },
+    { label: UI_COPY.navigation.engine, icon: '⚙', link: '/engine' },
     { label: UI_COPY.navigation.reviews, icon: '✎', link: '/reviews' },
     { label: UI_COPY.navigation.planning, icon: '⌘', link: '/planning' },
     { label: UI_COPY.navigation.logs, icon: '≋', link: '/logs' },

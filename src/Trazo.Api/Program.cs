@@ -450,6 +450,7 @@ app.MapAdminLibraryTransferEndpoints();
 app.MapAdminLogsEndpoints();
 app.MapAdminBackupsEndpoints();
 app.MapAdminEngineConfigEndpoints();
+app.MapAdminEngineGovernanceEndpoints();
 app.MapAdminOverviewEndpoints();
 app.MapAdminIntelligenceEndpoints();
 app.MapAccountEmailEndpoints();

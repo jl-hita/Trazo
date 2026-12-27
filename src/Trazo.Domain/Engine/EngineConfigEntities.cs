@@ -80,3 +80,39 @@ public sealed class EngineActivation
     public required string Reason { get; set; }
     public bool Shadow { get; set; }
 }
+
+/// <summary>
+/// One line of the governance audit of the engine: who asked for what, on which configuration, and how it ended. It is written for
+/// every operation that publishes, activates or rolls back (executed, rehearsed with execute=false, or refused), and for every
+/// validation a superadmin runs. The table is append-only in the application and, on PostgreSQL, in the database itself.
+/// It never holds a password, a one-use code, a token or any proof: only the KIND of proof that was accepted.
+/// </summary>
+public sealed class EngineAuditEvent
+{
+    public long Id { get; set; }
+    /// <summary>Public identifier of the event (what the panel shows and filters by).</summary>
+    public required string EventId { get; set; }
+    public DateTimeOffset OccurredAt { get; set; }
+    /// <summary>validate | validate_catalog_addition | publish | publish_catalog_addition | activate | rollback.</summary>
+    public required string Operation { get; set; }
+    /// <summary>The part of the engine the operation is about: configuration | contribution_set | priority_model | selection_rule | catalog.</summary>
+    public required string Component { get; set; }
+    public Guid? ActorUserId { get; set; }
+    public required string ActorRole { get; set; }
+    /// <summary>password+totp | google+totp | none (the request was refused before a proof was accepted).</summary>
+    public required string ProofKind { get; set; }
+    /// <summary>The configuration the operation is about (the one published or activated); null when it does not name one.</summary>
+    public int? ConfigId { get; set; }
+    /// <summary>The configuration that was in force, or the parent the new one is built on.</summary>
+    public int? PreviousConfigId { get; set; }
+    /// <summary>The hashes involved as a small JSON object (manifest, parent set, parent model, the ones the operator reviewed); never content.</summary>
+    public string HashesJson { get; set; } = "{}";
+    /// <summary>executed | rehearsed | refused | validated | not_valid.</summary>
+    public required string Outcome { get; set; }
+    /// <summary>The first reason the operation was not accepted (a finding code or an authentication code); empty when it was.</summary>
+    public string RejectionReason { get; set; } = "";
+    /// <summary>Reference the operator typed (a decision id); a note, never a proof.</summary>
+    public string Reference { get; set; } = "";
+    /// <summary>Request correlation id, to find the same request in the application log.</summary>
+    public required string CorrelationId { get; set; }
+}

@@ -14,6 +14,7 @@ export const UI_COPY = {
     referrals: 'Referidos y embudo',
     fiscal: 'Gestión fiscal',
     exercises: 'Biblioteca de ejercicios',
+    engine: 'Motor',
     reviews: 'Revisión de planes',
     planning: 'Planificación',
     logs: 'Registros',

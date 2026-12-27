@@ -332,4 +332,224 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
         Assert.Contains("actor ", reason);
         Assert.Contains(manifestHash, reason);
     }
+
+    // ------------------------------------------------------------------ governance panel: read side and audit
+
+    private async Task<(string Set, string Model, string Manifest)> ReviewedAsync(HttpClient client)
+    {
+        var (set, model) = await ParentHashesAsync(client);
+        var preview = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new { additionId = "d35-two-exercises", execute = false, proof = FreshProof() }));
+        return (set, model, preview.GetProperty("manifestHash").GetString()!);
+    }
+
+    private async Task<int> PublishAdditionAsync(HttpClient client)
+    {
+        var (set, model, manifest) = await ReviewedAsync(client);
+        var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
+        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
+        Assert.True(published.GetProperty("executed").GetBoolean(), published.ToString());
+        return published.GetProperty("manifest").GetProperty("configId").GetInt32();
+    }
+
+    [Fact]
+    public async Task TheReadRoutesAreForTheSuperadminOnly()
+    {
+        var routes = new[] { "/overview", "/configs", "/configs/1", "/compare?from=1&to=1", "/proposals", "/audit", "/audit/ea-none" };
+        foreach (var route in routes)
+        {
+            Assert.Equal(HttpStatusCode.Unauthorized, (await _factory.CreateClient().GetAsync(Base + route)).StatusCode);
+            foreach (var role in new[] { "user", "admin", "accountant", "commercial" })
+                Assert.Equal(HttpStatusCode.Forbidden, (await (await SignedInAsync(role)).GetAsync(Base + route)).StatusCode);
+        }
+        var client = await SignedInAsync();
+        foreach (var route in routes.Where(r => r is not "/audit/ea-none"))
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync(Base + route)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(Base + "/configs/99")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(Base + "/audit/ea-none")).StatusCode);
+        // The panel cannot edit the audit: there is no route that writes or deletes an event.
+        Assert.True((await client.DeleteAsync(Base + "/audit/ea-none")).StatusCode is HttpStatusCode.NotFound or HttpStatusCode.MethodNotAllowed);
+        Assert.True((await client.PutAsJsonAsync(Base + "/audit/ea-none", new { })).StatusCode is HttpStatusCode.NotFound or HttpStatusCode.MethodNotAllowed);
+        Assert.True((await client.PostAsJsonAsync(Base + "/audit", new { })).StatusCode is HttpStatusCode.NotFound or HttpStatusCode.MethodNotAllowed);
+    }
+
+    [Fact]
+    public async Task PublicationAndActivationAreSeparateStates_AndTheProposalFollowsTheAudit()
+    {
+        var client = await SignedInAsync();
+        var overview = await JsonAsync(await client.GetAsync(Base + "/overview"));
+        Assert.Equal(1, overview.GetProperty("activeConfigId").GetInt32());
+        Assert.Equal(152, overview.GetProperty("activeCovered").GetInt32());
+        Assert.Equal(1, overview.GetProperty("configCount").GetInt32());
+        Assert.Equal(0, overview.GetProperty("sealedNotActivated").GetInt32());
+        // The active catalog holds the new exercise that configuration 1 does not know: the very reason for the addition, visible before anything is published.
+        Assert.Contains("seated-dumbbell-overhead-tricep-extension", overview.GetProperty("activeNotCovered").ToString());
+
+        var before = (await JsonAsync(await client.GetAsync(Base + "/proposals")))[0];
+        Assert.Equal("draft", before.GetProperty("state").GetString());
+        await client.PostAsJsonAsync(AdditionValidate, new { additionId = "d35-two-exercises" });
+        Assert.Equal("validated", (await JsonAsync(await client.GetAsync(Base + "/proposals")))[0].GetProperty("state").GetString());
+
+        var configId = await PublishAdditionAsync(client);
+        var sealedOnly = await JsonAsync(await client.GetAsync(Base + "/overview"));
+        Assert.Equal(1, sealedOnly.GetProperty("activeConfigId").GetInt32());   // publishing did not activate
+        Assert.Equal(1, sealedOnly.GetProperty("sealedNotActivated").GetInt32());
+        var configs = await JsonAsync(await client.GetAsync(Base + "/configs"));
+        Assert.Equal("active", configs[0].GetProperty("state").GetString());
+        Assert.Equal("sealed", configs[1].GetProperty("state").GetString());
+        var proposal = (await JsonAsync(await client.GetAsync(Base + "/proposals")))[0];
+        Assert.Equal("sealed", proposal.GetProperty("state").GetString());
+        Assert.Equal(configId, proposal.GetProperty("configId").GetInt32());
+        Assert.Equal(2, proposal.GetProperty("entries").GetArrayLength());
+
+        var manifest = (await JsonAsync(await client.GetAsync(Base + $"/configs/{configId}"))).GetProperty("summary").GetProperty("configHash").GetString()!;
+        var activated = await JsonAsync(await client.PostAsJsonAsync(Activate, new { configId, manifestHash = manifest, expectedActiveConfigId = 1, activationId = "gov-act-1", reason = "governance test", reference = "test", execute = true, proof = FreshProof() }));
+        Assert.True(activated.GetProperty("executed").GetBoolean(), activated.ToString());
+        configs = await JsonAsync(await client.GetAsync(Base + "/configs"));
+        Assert.Equal("historical", configs[0].GetProperty("state").GetString());
+        Assert.Equal("active", configs[1].GetProperty("state").GetString());
+        overview = await JsonAsync(await client.GetAsync(Base + "/overview"));
+        Assert.Equal(configId, overview.GetProperty("activeConfigId").GetInt32());
+        Assert.Equal(153, overview.GetProperty("activeCovered").GetInt32());
+        Assert.Equal(0, overview.GetProperty("activeNotCovered").GetArrayLength());
+        Assert.Equal("superadmin", overview.GetProperty("activatedByRole").GetString());
+        Assert.False(string.IsNullOrEmpty(overview.GetProperty("activatedByEmail").GetString()));
+    }
+
+    [Fact]
+    public async Task TheComparisonShowsExactlyWhatTheAdditionAddsAndThatNothingElseMoved()
+    {
+        var client = await SignedInAsync();
+        var configId = await PublishAdditionAsync(client);
+        var c = await JsonAsync(await client.GetAsync(Base + $"/compare?from=1&to={configId}"));
+        var contributions = c.GetProperty("contributionSet");
+        Assert.Equal(2, contributions.GetProperty("added").GetArrayLength());
+        Assert.Equal(0, contributions.GetProperty("removed").GetArrayLength());
+        Assert.Equal(0, contributions.GetProperty("changed").GetArrayLength());
+        Assert.Equal(153, contributions.GetProperty("unchangedCount").GetInt32());
+        Assert.False(contributions.GetProperty("identical").GetBoolean());
+        Assert.Equal(ReferenceSetHash, contributions.GetProperty("fromHash").GetString());
+        Assert.Equal(2, c.GetProperty("priorityModel").GetProperty("added").GetArrayLength());
+        Assert.Equal(0, c.GetProperty("priorityModel").GetProperty("changed").GetArrayLength());
+        Assert.Equal(0, c.GetProperty("liftSpecificity").GetProperty("changed").GetArrayLength());
+        Assert.False(c.GetProperty("objectiveSectionChanged").GetBoolean());
+        Assert.False(c.GetProperty("selectionRuleChanged").GetBoolean());
+        Assert.True(c.GetProperty("invariants").GetArrayLength() >= 5);
+        Assert.Contains("synthetic", c.GetProperty("limitations").ToString());
+        // A configuration against itself is identical, and an unknown one is a 404, not an empty comparison.
+        var same = await JsonAsync(await client.GetAsync(Base + "/compare?from=1&to=1"));
+        Assert.True(same.GetProperty("contributionSet").GetProperty("identical").GetBoolean());
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(Base + "/compare?from=1&to=42")).StatusCode);
+    }
+
+    [Fact]
+    public async Task TheDetailRecomputesTheHashesAndSaysWhatIsNotStored()
+    {
+        var client = await SignedInAsync();
+        var configId = await PublishAdditionAsync(client);
+        var d = await JsonAsync(await client.GetAsync(Base + $"/configs/{configId}"));
+        Assert.All(d.GetProperty("integrity").EnumerateArray(), check => Assert.True(check.GetProperty("ok").GetBoolean(), check.ToString()));
+        Assert.Equal(4, d.GetProperty("integrity").GetArrayLength());
+        Assert.True(d.GetProperty("resolvesInEngine").GetBoolean());
+        Assert.Equal("catalog_addition", d.GetProperty("summary").GetProperty("changeKind").GetString());
+        Assert.Equal(1, d.GetProperty("summary").GetProperty("parentConfigId").GetInt32());
+        Assert.Equal("built on the configuration in force", d.GetProperty("relationToActive").GetString());
+        Assert.Contains("declarationHash", d.GetProperty("contributionSet").GetProperty("provenance").GetString());
+        Assert.Contains("not stored", d.GetProperty("limitations").ToString());
+        Assert.Equal(0, d.GetProperty("activations").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task TheCapabilitiesSayWhyAnOperationIsNotAvailable()
+    {
+        var client = await SignedInAsync(twoFactor: false);
+        var capabilities = (await JsonAsync(await client.GetAsync(Base + "/overview"))).GetProperty("capabilities");
+        Assert.True(capabilities.GetProperty("operationsEnabled").GetBoolean());
+        Assert.False(capabilities.GetProperty("twoFactorEnabled").GetBoolean());
+        Assert.Contains("two-factor", capabilities.GetProperty("blockers").ToString());
+        using var off = new CatalogAdditionEndpointTests(false);
+        var offCapabilities = (await JsonAsync(await (await off.SignedInAsync()).GetAsync(Base + "/overview"))).GetProperty("capabilities");
+        Assert.False(offCapabilities.GetProperty("operationsEnabled").GetBoolean());
+        Assert.Contains("switched off", offCapabilities.GetProperty("blockers").ToString());
+        var proposal = (await JsonAsync(await (await off.SignedInAsync()).GetAsync(Base + "/proposals")))[0];
+        Assert.Contains("switched off", proposal.GetProperty("blockers").ToString());
+    }
+
+    [Fact]
+    public async Task EveryOutcomeLeavesAnAuditEvent_WithoutAnyProofInIt_AndTheFiltersFindThem()
+    {
+        var secretPassword = "wrong-password-1";
+        var client = await SignedInAsync(email: "audit-superadmin@example.com");
+        // refused: a wrong password; validated; rehearsed; executed publish; executed activation; refused stale activation; executed rollback.
+        await client.PostAsJsonAsync(AdditionPublish, new { additionId = "d35-two-exercises", execute = true, proof = Proof(password: secretPassword) });
+        var (set, model, manifest) = await ReviewedAsync(client);
+        var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
+        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
+        var configId = published.GetProperty("manifest").GetProperty("configId").GetInt32();
+        await client.PostAsJsonAsync(Activate, new { configId, manifestHash = manifest, expectedActiveConfigId = 7, activationId = "aud-stale", reason = "stale", reference = "ref-1", execute = true, proof = FreshProof() });
+        await client.PostAsJsonAsync(Activate, new { configId, manifestHash = manifest, expectedActiveConfigId = 1, activationId = "aud-act", reason = "ok", reference = "ref-2", execute = true, proof = FreshProof() });
+        var legacyManifest = (await JsonAsync(await client.GetAsync(Base + "/configs/1"))).GetProperty("summary").GetProperty("configHash").GetString();
+        await client.PostAsJsonAsync(Rollback, new { toPrevious = true, manifestHash = legacyManifest, expectedActiveConfigId = configId, activationId = "aud-rb", reason = "back", reference = "ref-3", execute = true, proof = FreshProof() });
+
+        var page = await JsonAsync(await client.GetAsync(Base + "/audit?pageSize=100"));
+        var items = page.GetProperty("items").EnumerateArray().ToList();
+        string Outcome(string operation, string outcome) => items.Count(i => i.GetProperty("operation").GetString() == operation && i.GetProperty("outcome").GetString() == outcome).ToString();
+        Assert.Equal("1", Outcome("publish_catalog_addition", "executed"));
+        Assert.Equal("1", Outcome("publish_catalog_addition", "rehearsed"));
+        Assert.Equal("1", Outcome("publish_catalog_addition", "refused"));   // the wrong password
+        Assert.Equal("1", Outcome("validate_catalog_addition", "validated"));
+        Assert.Equal("1", Outcome("activate", "executed"));
+        Assert.Equal("1", Outcome("activate", "refused"));                   // the stale request
+        Assert.Equal("1", Outcome("rollback", "executed"));
+        Assert.Equal(page.GetProperty("total").GetInt32(), items.Count);
+
+        var refused = items.Single(i => i.GetProperty("operation").GetString() == "publish_catalog_addition" && i.GetProperty("outcome").GetString() == "refused");
+        Assert.Equal("reauthentication_failed", refused.GetProperty("rejectionReason").GetString());
+        Assert.Equal("none", refused.GetProperty("proofKind").GetString());
+        var stale = items.Single(i => i.GetProperty("operation").GetString() == "activate" && i.GetProperty("outcome").GetString() == "refused");
+        Assert.Contains("V-X12", stale.GetProperty("rejectionReason").GetString());
+        Assert.Equal("ref-1", stale.GetProperty("reference").GetString());
+        var executed = items.Single(i => i.GetProperty("operation").GetString() == "activate" && i.GetProperty("outcome").GetString() == "executed");
+        Assert.Equal("password+totp", executed.GetProperty("proofKind").GetString());
+        Assert.Equal("superadmin", executed.GetProperty("actorRole").GetString());
+        Assert.Equal("audit-superadmin@example.com", executed.GetProperty("actorEmail").GetString());
+        Assert.Equal(configId, executed.GetProperty("configId").GetInt32());
+        Assert.Equal(manifest, executed.GetProperty("hashes").GetProperty("manifest").GetString());
+        Assert.Equal(manifest, executed.GetProperty("hashes").GetProperty("reviewed:manifest").GetString());
+        Assert.False(string.IsNullOrEmpty(executed.GetProperty("correlationId").GetString()));
+
+        // Nothing that proves identity is ever stored: neither the password typed, nor any one-use or recovery code.
+        var everything = page.ToString();
+        Assert.DoesNotContain(secretPassword, everything);
+        Assert.DoesNotContain(Password, everything);
+        Assert.DoesNotContain("AAAA-BBB", everything);
+
+        // Filters: by outcome, operation, configuration, actor, component and period.
+        Assert.Equal(2, (await JsonAsync(await client.GetAsync(Base + "/audit?outcome=refused"))).GetProperty("total").GetInt32());
+        Assert.Equal(2, (await JsonAsync(await client.GetAsync(Base + "/audit?operation=activate"))).GetProperty("total").GetInt32());
+        Assert.Equal(0, (await JsonAsync(await client.GetAsync(Base + "/audit?operation=rollback&outcome=refused"))).GetProperty("total").GetInt32());
+        Assert.True((await JsonAsync(await client.GetAsync(Base + $"/audit?configId={configId}"))).GetProperty("total").GetInt32() >= 4);
+        var actor = executed.GetProperty("actorUserId").GetGuid();
+        Assert.True((await JsonAsync(await client.GetAsync(Base + $"/audit?actor={actor}&pageSize=100"))).GetProperty("total").GetInt32() >= 6);
+        Assert.Equal(0, (await JsonAsync(await client.GetAsync(Base + $"/audit?actor={Guid.NewGuid()}"))).GetProperty("total").GetInt32());
+        Assert.True((await JsonAsync(await client.GetAsync(Base + "/audit?component=catalog"))).GetProperty("total").GetInt32() >= 3);
+        Assert.Equal(0, (await JsonAsync(await client.GetAsync(Base + "/audit?from=2030-01-01T00:00:00Z"))).GetProperty("total").GetInt32());
+        Assert.Equal(2, (await JsonAsync(await client.GetAsync(Base + "/audit?pageSize=2"))).GetProperty("items").GetArrayLength());
+        var detail = await JsonAsync(await client.GetAsync(Base + "/audit/" + executed.GetProperty("eventId").GetString()));
+        Assert.Equal(executed.GetProperty("correlationId").GetString(), detail.GetProperty("correlationId").GetString());
+    }
+
+    [Fact]
+    public async Task AnAuditEventCannotBeChangedOrRemovedByTheApplication()
+    {
+        var client = await SignedInAsync();
+        await client.PostAsJsonAsync(AdditionValidate, new { additionId = "d35-two-exercises" });
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+        var audit = await db.EngineAuditEvents.SingleAsync();
+        audit.Outcome = "executed";
+        await Assert.ThrowsAsync<InvalidOperationException>(() => db.SaveChangesAsync());
+        db.ChangeTracker.Clear();
+        db.EngineAuditEvents.Remove(await db.EngineAuditEvents.SingleAsync());
+        await Assert.ThrowsAsync<InvalidOperationException>(() => db.SaveChangesAsync());
+    }
 }

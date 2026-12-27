@@ -341,6 +341,33 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.ToTable("engine_activations");
         });
 
+        modelBuilder.Entity("Trazo.Domain.Engine.EngineAuditEvent", b =>
+        {
+            b.Property<long>("Id").ValueGeneratedOnAdd().HasColumnType("bigint")
+                .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+            b.Property<string>("EventId").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)");
+            b.Property<DateTimeOffset>("OccurredAt").HasColumnType("timestamp with time zone");
+            b.Property<string>("Operation").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)");
+            b.Property<string>("Component").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<Guid?>("ActorUserId").HasColumnType("uuid");
+            b.Property<string>("ActorRole").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<string>("ProofKind").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<int?>("ConfigId").HasColumnType("integer");
+            b.Property<int?>("PreviousConfigId").HasColumnType("integer");
+            b.Property<string>("HashesJson").IsRequired().HasMaxLength(1000).HasColumnType("character varying(1000)");
+            b.Property<string>("Outcome").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<string>("RejectionReason").IsRequired().HasMaxLength(300).HasColumnType("character varying(300)");
+            b.Property<string>("Reference").IsRequired().HasMaxLength(500).HasColumnType("character varying(500)");
+            b.Property<string>("CorrelationId").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)");
+            b.HasKey("Id");
+            b.HasIndex("EventId").IsUnique();
+            b.HasIndex("OccurredAt");
+            b.HasIndex("ActorUserId", "OccurredAt");
+            b.HasIndex("ConfigId", "OccurredAt");
+            b.HasIndex("Operation", "OccurredAt");
+            b.ToTable("engine_audit_events");
+        });
+
         modelBuilder.Entity("Trazo.Domain.Settings.AppSetting", b =>
         {
             b.Property<string>("Key").HasMaxLength(100).HasColumnType("character varying(100)");
