@@ -979,7 +979,7 @@ public abstract class PrescriptionHistoryScenarios(string? postgres) : PlansApiB
 /// <summary>Reading the scope of a stored record: no database involved.</summary>
 public sealed class PrescriptionChangeScopeTests
 {
-    [Theory]
+    [ScenarioTheory]
     [InlineData(null)]
     [InlineData("")]
     [InlineData("not json")]
@@ -988,7 +988,7 @@ public sealed class PrescriptionChangeScopeTests
     [InlineData("""{"schemaVersion":2,"scope":7,"sessions":[]}""")]
     public void A_record_without_a_known_scope_has_none(string? json) => Assert.Null(PrescriptionChangeTrace.ReadScope(json));
 
-    [Fact]
+    [ScenarioFact]
     public void Appending_to_a_record_of_an_older_layout_marks_it_with_the_current_one_and_invents_no_scope()
     {
         var appended = PrescriptionChangeTrace.Append("""{"schemaVersion":1,"sessions":[]}""",

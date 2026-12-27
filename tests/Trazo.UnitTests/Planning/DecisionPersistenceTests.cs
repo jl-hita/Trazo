@@ -72,7 +72,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
     private static JsonElement Section(JsonElement explanation, string aspect) =>
         explanation.GetProperty("explanation").GetProperty("sections").EnumerateArray().Single(s => s.GetProperty("aspect").GetString() == aspect);
 
-    [Fact]
+    [ScenarioFact]
     public async Task ASwapIsStoredWithItsAuthorAndTheExplanationRoadReadsItBack()
     {
         var (_, client) = await PremiumPlanAsync("explain@example.com");
@@ -104,7 +104,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.Contains(Section(engine, "programmaticNeed").GetProperty("basis").GetString(), new[] { "Demonstrated", "NotRecorded" });
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task SuccessiveSwapsAreStoredAsAChainAndNoEarlierRowIsEdited()
     {
         var (_, client) = await PremiumPlanAsync("chain@example.com");
@@ -130,7 +130,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.False(explanation.GetProperty("explanation").GetProperty("engineReasonApplies").GetBoolean());   // the engine's reason never returns once the user has decided
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ABlockSwapRecordsWhatItReplacedInEachSessionAndOneRowIsWrittenOnce()
     {
         var (_, client) = await PremiumPlanAsync("block@example.com");
@@ -143,7 +143,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.Equal(record.Slots.Count, PrescriptionChangeTrace.Read(row.ChangesJson!).Select(c => c.SessionId).Distinct().Count());
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task AnAddedExerciseIsTheUsersAndNeverTheEngines()
     {
         var (_, client) = await PremiumPlanAsync("add@example.com");
@@ -161,7 +161,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.False(explanation.GetProperty("explanation").GetProperty("engineReasonApplies").GetBoolean());
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ChangingTheTrainingDaysRecordsOneDecisionThatEndsTheDiscardedSessionsAndKeepsTheirHistory()
     {
         var (_, client) = await PremiumPlanAsync("days@example.com");
@@ -190,7 +190,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         _ = replacement;
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ChangingTheLimitationsRecordsTheUsersDecisionAndTheEnginesReplacementsAsTheirOwn()
     {
         var (_, client) = await PremiumPlanAsync("limits@example.com");
@@ -202,7 +202,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.All(record.Replacements, r => Assert.Equal("engine", r.ChosenBy));            // the engine chose the replacement, at the user's request
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ALapsedPremiumKeepsReadingTheRecordedExplanationButCannotMakeNewDecisions()
     {
         var (user, client) = await PremiumPlanAsync("lapsed@example.com");
@@ -218,7 +218,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.Equal(HttpStatusCode.PaymentRequired, swap.StatusCode);
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task AManualPlanHasNoExplanationsAndAnotherUsersSessionIsNotFound()
     {
         var (user, client) = await PremiumPlanAsync("manual@example.com");
@@ -235,7 +235,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"{Base}/{sessionId}/exercises/not-in-session/explanation")).StatusCode);
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ARecordOlderThanDecisionsAndAnUnreadableOneAreNeverTurnedIntoAnAnswer()
     {
         var (_, client) = await PremiumPlanAsync("legacy@example.com");
@@ -258,7 +258,7 @@ public abstract class DecisionPersistenceScenarios(string? postgres) : PlansApiB
         Assert.False(unreadable.GetProperty("explanation").GetProperty("engineReasonApplies").GetBoolean());
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task EveryAlternativeCarriesItsSuitabilityAndWhatTheCatalogueCannotCompareIsSaidSo()
     {
         var (_, client) = await PremiumPlanAsync("suitability@example.com");

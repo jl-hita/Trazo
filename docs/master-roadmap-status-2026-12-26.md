@@ -150,7 +150,7 @@ Backend CI was green on the head of every PR before merge and on `main` after ea
 | C-1 | P1 (Android, 28 languages) | the server names the deciding criterion with an eleven-value enum; the app worded seven (`Tolerance`, `TieBreak`, `UnevaluatedData`, `Undeclared` showed an English word in every language) | fixed in Android 175 |
 | C-2 | P2 | Bosnian texts of F13.6 were a copy of the Croatian ones | rewritten in 175 (no native review) |
 | C-3 | P2 | nothing tied the real JSON of the routes to what the app reads | `AppContractShapeTests` here and `BackendContractFixtureTest` in the app |
-| C-4 | P3 | several PostgreSQL scenario classes use `[Fact]` and fail instead of skipping without `TRAZO_TEST_POSTGRES`; a full local run needs `--filter "Category!=Postgres"` | not changed |
+| C-4 | P3 | several PostgreSQL scenario classes use `[Fact]` and fail instead of skipping without `TRAZO_TEST_POSTGRES`; without a database they now skip (`ScenarioFact`), so a full local run is green without a filter | fixed (28 December) |
 | C-5 | P3 | `AdminOverviewApiTests.OnlySuperadminsCanReadTheOverview` fails sometimes with a SQLite lock in a full run | known, passes alone |
 | — | none | no P0, no other P1 found in the cross-layer reading | — |
 

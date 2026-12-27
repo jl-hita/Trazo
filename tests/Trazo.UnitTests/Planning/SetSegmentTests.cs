@@ -20,29 +20,29 @@ public sealed class LoggedSetsTests
             PainReported = pain, SkippedReason = skipped
         };
 
-    [Fact]
+    [ScenarioFact]
     public void Without_segments_every_completed_set_counts_one() =>
         Assert.Equal(2m, LoggedSets.EffectiveCount([Set(1), Set(2), Set(3, completed: false)]));
 
-    [Theory]
+    [ScenarioTheory]
     [InlineData(1)]
     [InlineData(5)]
     [InlineData(10)]
     public void All_the_segments_of_a_set_add_half_a_set_together(int segments) =>
         Assert.Equal(2.5m, LoggedSets.EffectiveCount([Set(1), Set(2), .. Enumerable.Range(1, segments).Select(n => Set(2, n))]));
 
-    [Fact]
+    [ScenarioFact]
     public void Segments_of_a_set_that_was_not_done_add_nothing_and_neither_do_unfinished_segments()
     {
         Assert.Equal(0m, LoggedSets.EffectiveCount([Set(1, completed: false), Set(1, 1)]));
         Assert.Equal(1m, LoggedSets.EffectiveCount([Set(1), Set(1, 1, completed: false)]));
     }
 
-    [Fact]
+    [ScenarioFact]
     public void Each_exercise_counts_its_own_sets() =>
         Assert.Equal(2m, LoggedSets.EffectiveCount([Set(1), Set(1, exercise: "row")]));
 
-    [Fact]
+    [ScenarioFact]
     public void Progression_reads_the_main_sets_only()
     {
         var records = LoggedSets.ProgressionRecords([Set(2), Set(1), Set(2, 1, kg: 30m, reps: 4, skipped: "fatigue", completed: false)]);
@@ -50,7 +50,7 @@ public sealed class LoggedSetsTests
         Assert.All(records, r => Assert.Equal((50m, 10, true, false), (r.WeightKg!.Value, r.Repetitions!.Value, r.Completed, r.Pain)));
     }
 
-    [Theory]
+    [ScenarioTheory]
     [InlineData(true, null)]
     [InlineData(false, "pain")]
     public void Pain_in_a_segment_belongs_to_its_set(bool reported, string? skipped)
@@ -59,7 +59,7 @@ public sealed class LoggedSetsTests
         Assert.Equal([false, true], records.Select(r => r.Pain));
     }
 
-    [Fact]
+    [ScenarioFact]
     public void The_limit_of_sets_counts_main_sets_and_segments_have_their_own_room()
     {
         static bool TooMany(int mains, int segmentsEach) => LogSessionValidator.Parse(new LogSessionRequest("Completed", null, null, null, null, null,
@@ -71,7 +71,7 @@ public sealed class LoggedSetsTests
         Assert.True(TooMany(41, 4));
     }
 
-    [Fact]
+    [ScenarioFact]
     public void Progress_counts_sets_and_volume_once_keeps_records_to_the_main_set_and_adds_every_kilo()
     {
         var now = new DateTimeOffset(2026, 11, 16, 8, 0, 0, TimeSpan.Zero);
@@ -93,7 +93,7 @@ public sealed class LoggedSetsTests
         Assert.Equal(ProgressCalculator.EstimatedOneRepMax(20m, 10), point.EstimatedOneRepMaxKg);
     }
 
-    [Fact]
+    [ScenarioFact]
     public void A_completed_segment_of_an_unfinished_set_does_not_break_the_progress_view()
     {
         var now = new DateTimeOffset(2026, 11, 16, 8, 0, 0, TimeSpan.Zero);

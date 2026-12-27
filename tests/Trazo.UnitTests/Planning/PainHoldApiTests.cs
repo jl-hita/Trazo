@@ -64,7 +64,7 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
         return await db.SaveChangesAsync();
     });
 
-    [Fact]
+    [ScenarioFact]
     public async Task APainReportOpensAHold_ThatNoAmountOfTimeCloses()
     {
         var (user, client, week) = await StartPlanAsync();
@@ -82,7 +82,7 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
         Assert.True(Held(pending, exercise));
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ConfirmingLiftsThatHoldOnly_AndANewReportOpensItAgain()
     {
         var (_, client, week) = await StartPlanAsync();
@@ -116,7 +116,7 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
         Assert.Single(await HoldsAsync(client));
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task AfterConfirming_NoLoadGoesUpFromTheSessionsDoneWithPain()
     {
         var (_, client, week) = await StartPlanAsync();
@@ -135,7 +135,7 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
                 Assert.True(shown.GetProperty(field).GetDecimal() <= 40m);
     }
 
-    [Theory]
+    [ScenarioTheory]
     [InlineData("none")]
     [InlineData("session")]
     [InlineData("exercise")]
@@ -205,7 +205,7 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
         }
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task SomebodyElsesHoldIsNotFound_AndUndoingTheWorkoutTakesItsHold()
     {
         var (_, ana, week) = await StartPlanAsync();
@@ -221,7 +221,7 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
         Assert.Empty(await HoldsAsync(ana));
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ExistingDataOpensHoldsOnlyForWhatIsHeldNow_Once_AndNeverReopens()
     {
         var (user, client, week) = await StartPlanAsync();
@@ -258,7 +258,7 @@ public sealed class PainHoldApiTests() : PlansApiBase(enforced: false)
         Assert.Equal(done, await InDbAsync(db => db.PlannedSessions.AsNoTracking().OrderBy(s => s.SequenceIndex).Select(s => s.PrescriptionJson).ToListAsync()));
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task WithoutTheHealthConsentNoHoldIsKept()
     {
         var (user, client, week) = await StartPlanAsync();

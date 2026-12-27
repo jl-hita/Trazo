@@ -47,7 +47,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
     private static JsonElement Section(JsonElement explanation, string aspect) =>
         explanation.GetProperty("explanation").GetProperty("sections").EnumerateArray().Single(s => s.GetProperty("aspect").GetString() == aspect);
 
-    [Fact]
+    [ScenarioFact]
     public async Task ANewPlanStoresTheEnginesReasonsWithItsSessionsAndTheyAreReadBackWithoutTheEngine()
     {
         var (_, client) = await PremiumPlanAsync("facts@example.com");
@@ -74,7 +74,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.DoesNotContain("score", explanation.GetRawText(), StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task AnExerciseTheEngineDidNotPlaceThroughAGapHasNoRowAndReadsAsNotRecorded()
     {
         var (_, client) = await PremiumPlanAsync("norow@example.com");
@@ -87,7 +87,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.True(explanation.GetProperty("engineRecord").ValueKind == JsonValueKind.Null);
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ASwapNeverPassesTheOriginalsReasonsToItsReplacementEvenWhenTheUserGoesBack()
     {
         var (_, client) = await PremiumPlanAsync("swapfacts@example.com");
@@ -116,7 +116,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.Equal(row.FactsJson, (await FactsAsync()).Single(r => r.Id == row.Id).FactsJson);   // the stored row itself never changed
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ADaysChangeStoresNewRowsTiedToItsDecisionAndKeepsTheRowsOfWhatItDidNotRegenerate()
     {
         var (_, client) = await PremiumPlanAsync("daysfacts@example.com");
@@ -138,7 +138,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.Equal(after.Count, after.Select(r => (r.SessionId, r.ExerciseId)).Distinct().Count());     // nothing duplicated
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task TheNextBlockStoresItsOwnReasonsWhenItIsGeneratedAndLeavesTheFirstBlocksUntouched()
     {
         var (user, client) = await PremiumPlanAsync("blockfacts@example.com");
@@ -162,7 +162,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.All(block, r => Assert.Contains(r.SessionId, secondBlock));
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ALapsedPremiumKeepsReadingTheRecordedReasonsButManualPlansHaveNone()
     {
         var (user, client) = await PremiumPlanAsync("lapsedfacts@example.com");
@@ -180,7 +180,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.Equal("Demonstrated", Section(after, "programmaticNeed").GetProperty("basis").GetString());
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task AnUnreadableRowIsNeverTurnedIntoAnExplanation()
     {
         var (_, client) = await PremiumPlanAsync("badfacts@example.com");
@@ -201,7 +201,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.True(explanation.GetProperty("engineRecord").ValueKind == JsonValueKind.Null);
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task RowsAreAppendOnlyAndTheirLinksAreEnforced()
     {
         await PremiumPlanAsync("integrity@example.com");
@@ -235,7 +235,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.Equal(row.FactsJson, (await FactsAsync()).Single(r => r.Id == row.Id).FactsJson);
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task RemovingASessionOrThePlanRemovesItsRowsAndNothingElse()
     {
         var (_, client) = await PremiumPlanAsync("cascade@example.com");
@@ -248,7 +248,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsync("/api/v1/plans/current/archive", null)).StatusCode);
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task ARowAndItsSessionsAreSavedTogetherOrNotAtAll()
     {
         var (_, client) = await PremiumPlanAsync("atomic@example.com");
@@ -272,7 +272,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         _ = client;
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task TheAccountExportHoldsTheStoredReasonsAndDeletingTheAccountRemovesThem()
     {
         var (user, client) = await PremiumPlanAsync("exportfacts@example.com");
@@ -291,7 +291,7 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         Assert.Empty(await FactsAsync());
     }
 
-    [Fact]
+    [ScenarioFact]
     public async Task AnotherUserCannotReadTheReasonsOfASessionThatIsNotTheirs()
     {
         await PremiumPlanAsync("owner@example.com");

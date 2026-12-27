@@ -214,13 +214,13 @@ public sealed class PostgresManualPlanCoherenceTests() : ManualPlanCoherenceScen
 
 public sealed class NoteIdentifierTests
 {
-    [Theory]
+    [ScenarioTheory]
     [InlineData("bench-press: Dolor, no se sube la carga.", "bench-press")]
     [InlineData("ex-HorizontalPush: Dolor.", "ex-HorizontalPush")]
     public void AnExerciseIdentifierIsRecognised(string note, string id) =>
         Assert.Equal(id, Trazo.Infrastructure.Planning.TrainingPlanService.ExerciseNote().Match(note).Groups["id"].Value);
 
-    [Theory]
+    [ScenarioTheory]
     [InlineData("Chest: objetivo de 10 series efectivas por semana.")]
     [InlineData("Aviso: revisa tu plan.")]
     [InlineData("No se recupera ninguna serie porque hay dolor sin resolver.")]
