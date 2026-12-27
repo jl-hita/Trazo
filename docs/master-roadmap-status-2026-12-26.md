@@ -17,7 +17,7 @@ Four things need people rather than code: owner decisions, a physical-device che
 
 ### 1. Status by item
 
-Classes: **Merged** (in `main`); **Merged into `main`, not deployed** (implemented, not merged); **Needs integration** (built, not wired to its consumer); **Owner decision**; **External validation**; **Not blocking 1.0**; **Needed for 1.0**.
+Classes: **Merged** (in `main`, deployed unless a row says it is not); **Merged into `main`, not deployed** (integrated on 27 December, waiting for a deployment decision); **Open PR** (implemented, not merged; only the Android PRs remain); **Needs integration** (built, not wired to its consumer); **Owner decision**; **External validation**; **Not blocking 1.0**; **Needed for 1.0**.
 
 | Item | Status | Class | Evidence / note |
 |---|---|---|---|
