@@ -87,14 +87,15 @@ public static class EngineReadiness
         EngineReadinessReport Failed(EngineReadinessReason reason, string detail, ExpectedHashesState state = ExpectedHashesState.NotConfigured) =>
             new(reason, new(stamp.ConfigId, stamp.Source, stamp.ContributionSet, stamp.PriorityModel, stamp.SelectionRule, state), detail);
 
-        if (set.Exercises.Count == 0) return Failed(EngineReadinessReason.Incomplete, "the contribution set has no exercises.");
+        if (set.Exercises.Count == 0 && !set.HasStates) return Failed(EngineReadinessReason.Incomplete, "the contribution set has no exercises.");
         if (model.LegacyPriority.Count == 0) return Failed(EngineReadinessReason.Incomplete, "the priority model has no exercises.");
-        var onlyInSet = set.Exercises.Keys.Where(id => !model.LegacyPriority.ContainsKey(id)).OrderBy(id => id, StringComparer.Ordinal).ToList();
-        var onlyInModel = model.LegacyPriority.Keys.Where(id => !set.Exercises.ContainsKey(id)).OrderBy(id => id, StringComparer.Ordinal).ToList();
+        var known = set.Exercises.Keys.Concat(set.States?.Keys ?? []).Distinct(StringComparer.Ordinal).ToList();
+        var onlyInSet = known.Where(id => !model.LegacyPriority.ContainsKey(id)).OrderBy(id => id, StringComparer.Ordinal).ToList();
+        var onlyInModel = model.LegacyPriority.Keys.Where(id => !set.Knows(id)).OrderBy(id => id, StringComparer.Ordinal).ToList();
         if (onlyInSet.Count > 0 || onlyInModel.Count > 0)
             return Failed(EngineReadinessReason.Incomplete, $"{onlyInSet.Count} exercise(s) only in the contribution set and {onlyInModel.Count} only in the priority model.");
 
-        foreach (var id in set.Exercises.Keys.OrderBy(id => id, StringComparer.Ordinal))
+        foreach (var id in known.OrderBy(id => id, StringComparer.Ordinal))
         {
             try
             {

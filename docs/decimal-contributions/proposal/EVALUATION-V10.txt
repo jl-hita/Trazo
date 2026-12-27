@@ -1,0 +1,44 @@
+INTEGRATED MODEL EVALUATION (F12.16): real generator, 134 scenarios, candidate layer inert; nothing approved, published, sealed or activated
+scenarios=134 variants=5 baselineFailures=0 relations of the companion=462
+
+variant                         dPlan  dSel  eff/wk  unexpl  fail  acc/pl  unres/wk  gaps  set hash
+A legacy                            0     0  105.52       0     0   40.78     20.07   134  1f18485ab8a3b807
+C1 adapter round trip               0     0  105.52       0     0   40.78     20.07   134  1f18485ab8a3b807
+C2 + 42 participation only          0     0  105.52       0     0   40.78     20.07   134  1f18485ab8a3b807
+C3 not-estimable carry none        94    89  104.74       0     0   40.36     19.83   134  6fb80ade64d88a10
+C4 reasoned only                  134   134   58.82       0     0   28.45     17.61   134  12a8b3b75ff87482
+columns: dPlan/dSel = plans (of 134) that differ from A in sets or only in the selection; eff/wk = mean effective sets per week; unexpl = plans that differ although neither contains an exercise the variant touches (expected 0); fail = scenarios the generator could not plan; acc/pl = mean accessory exercises per plan; unres/wk = mean weekly sets of exercises that load a muscle with participation shown and no number (candidate layer, A included, to show the size of the unresolved gap); gaps = plans with any.
+
+INVARIANTS: C1 hash equals A: True (the adapter reproduces the legacy set exactly); C2 hash equals A: True and dPlan 0 (unknown is not a number); C3 differs from A in 11 relations: band-pull-apart/Deltoids, cable-pallof-press/Abdominals, cable-pallof-press/Obliques, captains-chair-knee-raise/Abdominals, dead-bug/Abdominals, face-pull/Deltoids, hanging-knee-raise/Abdominals, hanging-leg-raise/Abdominals, lying-leg-raise/Abdominals, plank/Abdominals, side-plank/Abdominals
+
+EFFECT BY MUSCLE GROUP (C3, C4): mean change in effective sets per week against A, plans of the generator and re-read of the plans of A
+group                  A   C3 plan  C3 re-read   C4 plan  C4 re-read
+Abductors           0.39      0.00        0.00     -0.39       -0.39
+Adductors           3.74      0.00        0.00     -3.74       -3.74
+Biceps              7.71      0.00        0.00      0.10       -2.68
+Calves              2.76      0.00        0.00     -2.76       -2.76
+Chest              10.42     -0.02        0.00     -0.17       -0.92
+Deltoids            9.70     -0.51       -0.72     -9.70       -9.70
+ErectorSpinae       0.99      0.00        0.00     -0.99       -0.99
+Glutes             17.61      0.00        0.00     -1.37       -6.11
+Hamstrings          8.18      0.00        0.00     -1.22       -4.01
+Lats               11.60      0.00        0.00    -11.60      -11.60
+Quadriceps         13.66      0.00        0.00     -3.81       -5.76
+Triceps             8.93      0.03        0.00     -1.21       -3.27
+UpperBack           9.83     -0.28        0.00     -9.83       -9.83
+
+EFFECT BY GOAL: plans that differ from A, per goal
+variant                        Hypertrophy(65)    Strength(69)
+C1 adapter round trip                        0               0
+C2 + 42 participation only                   0               0
+C3 not-estimable carry none                 45              49
+C4 reasoned only                            65              69
+
+EFFECT BY EXERCISE (C3, C4): exercises whose number of plans differs, largest first (up to 14)
+C3 not-estimable carry none: exercises whose count differs 6; incline-bench-y-raise 103->18, face-pull 42->94, dumbbell-reverse-fly 31->25, seated-dumbbell-lateral-raise 97->101, machine-reverse-fly 6->3, cable-overhead-tricep-extension 49->48
+C4 reasoned only: exercises whose count differs 30; incline-bench-y-raise 103->12, reverse-nordic-curl 90->6, sliding-leg-curl 90->6, seated-dumbbell-lateral-raise 97->24, straight-arm-pulldown 94->39, cable-overhead-tricep-extension 49->94, barbell-curl 0->43, face-pull 42->0, deadlift 41->0, romanian-deadlift 39->78, hammer-curl 38->0, dumbbell-curl 36->65, dumbbell-single-leg-calf-raise 0->20, side-lying-hip-abduction 20->0
+
+PRIORITY: the candidate potential changes 17 tiers of targets and grades 14 synergists; it is read by no selector, so the plans above are the plans of the active rule under every variant. The potential never enters a contribution set: the set hashes above are those of the numbers alone.
+
+A difference or its absence is a statement about the generator over these 134 scenarios and says nothing about the validity of any value.
+sha256 of this report without this line: 1b86acf8acaef44d

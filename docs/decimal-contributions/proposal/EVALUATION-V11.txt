@@ -1,0 +1,71 @@
+INTEGRATED MODEL EVALUATION, SHADOW COMPARISON (F12.17): real generator, 134 scenarios, candidate layer inert; nothing approved, published, sealed or activated
+scenarios=134 variants=11 baselineFailures=0 numeric sets: A 1f18485ab8a3b807, round trip 1f18485ab8a3b807, policy B 6fb80ade64d88a10
+
+PLANS AGAINST A (the generator sees only set A or set B; the other variants differ in accounting and grading, so their plans are A's by construction and the equality is checked here)
+variant                    set  dPlan  dSel  added  removed  unexpl  fail
+A legacy                     A      0     0      0        0       0     0
+B round trip                 A      0     0      0        0       0     0
+C new model, no change       A      0     0      0        0       0     0
+D P2 in shadow               A      0     0      0        0       0     0
+E synergist alternative      A      0     0      0        0       0     0
+F priority separated         A      0     0      0        0       0     0
+G policy A                   A      0     0      0        0       0     0
+H policy B                   B     94    89     56       95       0     0
+I policy C                   A      0     0      0        0       0     0
+J1 B + alt + separated       B     94    89     56       95       0     0
+J2 C + alt + separated       A      0     0      0        0       0     0
+INVARIANTS: round trip hash equals A: True; the variants that read set A produce A's plans: True; set B differs from A in 11 relations: band-pull-apart/Deltoids, cable-pallof-press/Abdominals, cable-pallof-press/Obliques, captains-chair-knee-raise/Abdominals, dead-bug/Abdominals, face-pull/Deltoids, hanging-knee-raise/Abdominals, hanging-leg-raise/Abdominals, lying-leg-raise/Abdominals, plank/Abdominals, side-plank/Abdominals
+
+VOLUME ACCOUNTING PER PLAN (mean over the plans that exist; sets per week). eff = what the accounting counts; direct = sets where the muscle is primary; equiv, inherited, fallback = the part of eff that is reasoned or quantified, provisional, or a marked historical number; unquant = sets that load a muscle with participation shown and no number (not in eff); cover = muscles with at least 1 effective set; unmet = muscle-plans below target minus tolerance, summed over the 134; high% = share of sets of exercises with High potential for a primary muscle
+variant                        eff  direct   equiv   inher  fallbk  unquant  cover  unmet  high%
+A legacy                    105.52   87.62    0.00  105.52    0.00     0.00  10.52     90      -
+B round trip                105.52   87.62    0.00  105.52    0.00     0.00  10.52     90      -
+C new model, no change      105.52   87.62   43.76   61.76    0.00    21.36  10.52     90      -
+D P2 in shadow              105.52   87.62   43.76   61.76    0.00    21.36  10.52     90  41.49
+E synergist alternative     105.52   87.62   43.76   61.76    0.00    21.36  10.52     90  41.49
+F priority separated        105.52   87.62   43.76   61.76    0.00    21.36  10.52     90  41.49
+G policy A                  104.81   87.62   43.76   61.04    0.00    22.08  10.52     92  41.49
+H policy B                  104.74   89.07   43.71   61.02    0.00    21.82  10.52     90  41.84
+I policy C                  105.52   87.62   43.76   61.04    0.72    21.36  10.52     90  41.49
+J1 B + alt + separated      104.74   89.07   43.71   61.02    0.00    21.82  10.52     90  41.84
+J2 C + alt + separated      105.52   87.62   43.76   61.04    0.72    21.36  10.52     90  41.49
+A and B read the numbers with no classification, so every set is 'inherited' there. C and D to F classify the same numbers (the 11 relations are counted as inherited). G, H and I are the three policies for the 11 relations.
+
+EFFECT OF THE THREE POLICIES BY MUSCLE GROUP: mean effective sets per week as the accounting reads them (policy A and C read A's plans, policy B reads B's plans)
+group              legacy  policy A  policy B  policy C  B - legacy
+Chest               10.42     10.42     10.39     10.42       -0.02
+Deltoids             9.70      8.99      9.19      9.70       -0.51
+Triceps              8.93      8.93      8.96      8.93        0.03
+UpperBack            9.83      9.83      9.54      9.83       -0.28
+Groups not listed do not move under any policy.
+
+INTRINSIC POTENTIAL (P2) AGAINST PROGRAMMATIC NEED, over every exercise-primary-muscle cell of the 134 plans (variant F): the two dimensions are separate; no score combines them
+intrinsic \ need             High         Medium            Low  NotApplicable
+High                          145            586            467              0
+Medium                        215            759            707              0
+Low                            47            146             96              0
+NotEvaluated                    0              2             18             20
+cells 3208; High intrinsic with Low need 467; Medium intrinsic with High need 215; High need with two or more other exercises for the muscle 164
+example: squat/Glutes: intrinsic High, need Low (the weekly target is met without the exercise; 4 other exercises load the muscle)
+example: chin-ups/Lats: intrinsic High, need Low (the weekly target is met without the exercise; 4 other exercises load the muscle)
+example: pull-up/Lats: intrinsic High, need Low (the weekly target is met without the exercise; 4 other exercises load the muscle)
+example: bulgarian-split-squat/Glutes: intrinsic High, need Low (the weekly target is met without the exercise; 5 other exercises load the muscle)
+example: v-bar-lat-pulldown/Lats: intrinsic High, need Low (the weekly target is met without the exercise; 4 other exercises load the muscle)
+example: lat-pulldown/Lats: intrinsic High, need Low (the weekly target is met without the exercise; 4 other exercises load the muscle)
+Need is read from the plan (what is missing without the exercise), never from the exercise; redundancy is reported apart and does not move it.
+
+MATRIX FOR THE RECALIBRATION OF THE WEEKLY TARGETS (nothing is changed): current unit = 1.0 for a primary and 0.5 for a secondary, the legacy convention; candidate unit = equivalent set against the reference family of the muscle
+group         target                       reference  reasoned  secondary%  double count             recalibration  recommendation
+Chest          13.00             Provisional Chest-1      67 %         0 %           Low              low priority  keep provisionally; mostly direct sets
+Lats           13.00              Provisional Lats-1       0 %         0 %           Low              low priority  keep provisionally; mostly direct sets
+UpperBack      13.00      NotEstablished UpperBack-0       0 %         3 %           Low         not yet decidable  keep the target in the legacy unit; no reference to recalibrate against
+Deltoids       13.00       NotEstablished Deltoids-0       0 %         0 %           Low         not yet decidable  keep the target in the legacy unit; no reference to recalibrate against
+Biceps         13.00            Provisional Biceps-1      65 %        66 %          High     yes, once established  recalibrate when the reference is established; until then keep the target and report the equivalent volume beside it
+Triceps        13.00           Provisional Triceps-1      38 %        75 %          High     yes, once established  keep provisionally; the secondary credit is large and its magnitude is mostly inherited
+Quadriceps     13.00        Provisional Quadriceps-1      55 %         0 %           Low              low priority  keep provisionally; mostly direct sets
+Hamstrings     10.00        Provisional Hamstrings-1      38 %        14 %           Low              low priority  keep provisionally; mostly direct sets
+Glutes         13.00            Provisional Glutes-1      53 %         0 %           Low              low priority  keep provisionally; mostly direct sets
+Calves          7.00         NotEstablished Calves-0       0 %         0 %           Low         not yet decidable  keep the target in the legacy unit; no reference to recalibrate against
+target = default weekly target of an intermediate hypertrophy plan (3 sessions of 60 minutes); reasoned = share of the relations with a number that are reasoned estimates; secondary% = share of the effective sets of the group, over the 134 plans, that come from exercises where it is not primary (the double-counting exposure: a set credited to several muscles); thresholds Low under 15 %, Medium 15 to 35 %, High from 35 % are indicative.
+A difference between plans is a statement about the generator over these scenarios; it is not evidence that a variant is better, and it says nothing about the validity of any value.
+sha256 of this report without this line: 926c8304b7661c40

@@ -22,8 +22,14 @@ public sealed partial class TrainingPlanService
         // the contributions carried here are only used when no per-workout resolution is supplied, and an exercise the configuration in force does not cover carries none.
         var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
             .Select(e => new { e.Id, e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, e.MuscleContributions }).ToListAsync(ct);
-        var info = catalog.ToDictionary(e => e.Id, e => new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles,
-            context.Contributions.Covers(e.Id) ? context.Contributions.Contributions(e.Id, e.MuscleContributions) : null));
+        var info = catalog.ToDictionary(e => e.Id, e =>
+        {
+            var covered = context.Contributions.Covers(e.Id);
+            return new ProgressExerciseInfo(e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles,
+                covered ? context.Contributions.Contributions(e.Id, e.MuscleContributions) : null,
+                covered ? NullIfEmpty(context.Contributions.ParticipatingWithoutMagnitude(e.Id)) : null,
+                covered ? NullIfEmpty(context.Contributions.ParticipationUnknown(e.Id)) : null);
+        });
         var plan = await ActivePlanAsync(userId, ct);
         var historical = await HistoricalInfoAsync(rows.Select(r => (r.LogId, r.LoggedAt)).DistinctBy(r => r.LogId).ToList(), ids, ct);
         return ProgressCalculator.Build(
@@ -58,7 +64,8 @@ public sealed partial class TrainingPlanService
                 var provider = await engineConfig.ContributionsForRecordAsync(stamp, loggedAt, ct: ct);
                 perKey[key] = info = provider is null ? new Dictionary<string, ProgressExerciseInfo>()
                     : catalog.Where(e => provider.Covers(e.Id)).ToDictionary(e => e.Id, e => new ProgressExerciseInfo(
-                        e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, provider.Contributions(e.Id, e.MuscleContributions)));
+                        e.NameEs, e.PrimaryMuscles, e.EffectiveSecondaryMuscles, provider.Contributions(e.Id, e.MuscleContributions),
+                        NullIfEmpty(provider.ParticipatingWithoutMagnitude(e.Id)), NullIfEmpty(provider.ParticipationUnknown(e.Id))));
             }
             result[logId] = info;
         }
@@ -84,7 +91,7 @@ public sealed partial class TrainingPlanService
 
     private static IReadOnlyList<DoseExercise> PrescribedDose(string json, IReadOnlyDictionary<string, IReadOnlyList<string>> stored) =>
         PrescriptionJson.Read(PrescriptionJson.CompleteStimulus(json, stored))
-            .Select(e => new DoseExercise(e.ExerciseId, e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, Coefficients(e))).ToList();
+            .Select(e => new DoseExercise(e.ExerciseId, e.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(), EffectiveSecondary(e), e.Sets, Coefficients(e), WithoutMagnitude(e), UnknownParticipation(e))).ToList();
 
     public async Task<BlockSummariesView?> GetBlockSummariesAsync(Guid userId, CancellationToken ct)
     {
@@ -117,7 +124,8 @@ public sealed partial class TrainingPlanService
             var performed = done.Select(log => (IReadOnlyList<DoseExercise>)log.Sets.Where(s => s.Completed && catalog.ContainsKey(s.ExerciseId) && provider is not null && provider.Covers(s.ExerciseId))
                 .GroupBy(s => s.ExerciseId)
                 .Select(g => new DoseExercise(g.Key, catalog[g.Key].PrimaryMuscles, catalog[g.Key].EffectiveSecondaryMuscles, LoggedSets.EffectiveCount(g),
-                    provider!.Contributions(g.Key, catalog[g.Key].MuscleContributions)))
+                    provider!.Contributions(g.Key, catalog[g.Key].MuscleContributions),
+                    NullIfEmpty(provider.ParticipatingWithoutMagnitude(g.Key)), NullIfEmpty(provider.ParticipationUnknown(g.Key))))
                 .ToList()).ToList();
             var sets = done.SelectMany(log => log.Sets.Where(s => s.Completed)
                 .Select(s => new ProgressSetRow(s.ExerciseId, log.Id, log.PerformedAt, s.WeightKg, s.Repetitions, s.SetNumber, s.SegmentIndex))).ToList();

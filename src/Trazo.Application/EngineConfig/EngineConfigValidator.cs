@@ -43,7 +43,9 @@ public static class EngineConfigValidator
         string contentJson, string? storedHash, IReadOnlySet<string>? catalogIds, IReadOnlySet<string>? activeIds, ContributionSetContent? parent = null)
     {
         var issues = new List<ConfigIssue>();
-        var content = ContributionSetContent.Parse(contentJson, out var duplicates);
+        ContributionSetContent content; IReadOnlyList<string> duplicates;
+        try { content = ContributionSetContent.Parse(contentJson, out duplicates); }
+        catch (ContributionContentException e) { return [new("V-C18", e.Message)]; }
         issues.AddRange(duplicates.Select(d => new ConfigIssue("V-C01", $"duplicated {d}")));
         foreach (var (exercise, values) in content.Exercises)
         {
@@ -54,14 +56,33 @@ public static class EngineConfigValidator
                 if (MuscleContribution.Refusal(value) is { } why) issues.Add(new("V-C04", $"value {value.ToString(System.Globalization.CultureInfo.InvariantCulture)} outside the scale in {exercise}/{group}: {why}"));
             }
         }
+        foreach (var (exercise, declared) in content.States ?? new Dictionary<string, IReadOnlyDictionary<string, ContributionDeclaration>>())
+        {
+            if (catalogIds is not null && !catalogIds.Contains(exercise)) issues.Add(new("V-C02", $"unknown exercise {exercise} in the states"));
+            foreach (var group in declared.Keys)
+            {
+                if (!Groups.Contains(group)) issues.Add(new("V-C03", $"unknown group {group} in the states of {exercise}"));
+                // A number and a declaration for the same muscle say two things about it: the set is refused, nothing is chosen between them.
+                if (content.Exercises.TryGetValue(exercise, out var numbers) && numbers.ContainsKey(group))
+                    issues.Add(new("V-C19", $"{exercise}/{group} has a number and a declaration"));
+            }
+        }
         if (activeIds is not null)
-            issues.AddRange(activeIds.Where(id => !content.Exercises.TryGetValue(id, out var v) || v.Count == 0)
+            issues.AddRange(activeIds.Where(id => !content.Knows(id) || ((!content.Exercises.TryGetValue(id, out var v) || v.Count == 0) && !(content.States?.TryGetValue(id, out var declaredHere) == true && declaredHere.Count > 0)))
                 .Order(StringComparer.Ordinal).Select(id => new ConfigIssue("V-C13", $"active exercise without rows: {id}")));
         if (parent is not null)
             foreach (var (exercise, values) in parent.Exercises)
                 foreach (var group in values.Keys)
-                    if (!content.Exercises.TryGetValue(exercise, out var now) || !now.ContainsKey(group))
+                    // A number that is replaced by a declaration is a change somebody made on purpose (the row is still there, now without a number); a row that is simply gone is not.
+                    if ((!content.Exercises.TryGetValue(exercise, out var now) || !now.ContainsKey(group))
+                        && !(content.States?.TryGetValue(exercise, out var nowStates) == true && nowStates.ContainsKey(group)))
                         issues.Add(new("V-C16", $"row of the previous set disappeared: {exercise}/{group} (absence is not zero)"));
+        if (parent?.States is not null)
+            foreach (var (exercise, declared) in parent.States)
+                foreach (var group in declared.Keys)
+                    if (!(content.States?.TryGetValue(exercise, out var nowDeclared) == true && nowDeclared.ContainsKey(group))
+                        && !(content.Exercises.TryGetValue(exercise, out var nowNumbers) && nowNumbers.ContainsKey(group)))
+                        issues.Add(new("V-C21", $"declaration of the previous set disappeared: {exercise}/{group} (absence is not a declaration)"));
         if (storedHash is not null && storedHash != EngineCanonical.Sha256Hex(contentJson))
             issues.Add(new("V-C17", "the stored hash does not match the content"));
         return issues;

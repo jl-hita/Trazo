@@ -49,6 +49,9 @@ internal static class SelectionInputFingerprint
             hasher.Range(c.HypertrophyPreferredRepRange); hasher.Range(c.HypertrophyAllowedRepRange);
             hasher.Bool(c.IsUnilateral); hasher.Nullable(c.StrengthAptitude); hasher.Nullable(c.LiftSpecificity);
             hasher.Functions(c.Functions);
+            // Written only when the state exists, so the fingerprint of every catalog without it is the one it always had.
+            if (c.ParticipatingWithoutMagnitude is { Count: > 0 }) { hasher.Tag("pwm"); hasher.Enums(c.ParticipatingWithoutMagnitude); }
+            if (c.ParticipationUnknown is { Count: > 0 }) { hasher.Tag("unk"); hasher.Enums(c.ParticipationUnknown); }
         }
         return hasher.Finish();
     }

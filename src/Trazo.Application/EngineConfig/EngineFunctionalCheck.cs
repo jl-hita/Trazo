@@ -91,7 +91,8 @@ public static class EngineFunctionalCheck
                     var candidate = candidates[e.ExerciseId];
                     return new DoseExercise(e.ExerciseId, candidate.PrimaryMuscleGroups.Select(m => m.ToString()).ToList(),
                         (candidate.EffectiveSecondaryMuscleGroups ?? []).Select(m => m.ToString()).ToList(), e.Sets,
-                        candidate.MuscleContributions?.ToDictionary(c => c.Key.ToString(), c => c.Value));
+                        candidate.MuscleContributions?.ToDictionary(c => c.Key.ToString(), c => c.Value),
+                        candidate.ParticipatingWithoutMagnitude?.Select(m => m.ToString()).ToList(), candidate.ParticipationUnknown?.Select(m => m.ToString()).ToList());
                 }).ToList())).ToList();
             var dose = LoadMetrics.Dose(workouts);
             var impossible = dose.Count(d => d.Sets < 0 || d.Sets > ImpossibleWeeklySets || d.Exposures < 0);
