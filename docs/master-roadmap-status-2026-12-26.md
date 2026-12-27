@@ -121,3 +121,51 @@ Android work for the three rows above is the pull request of the Android reposit
 ### 8. Validation still needing people
 
 Physical-device check on Xiaomi/HyperOS of the release candidate (popup suitability, volume parts, explanation entry if shipped); native review of the translations; security review of the new route (user isolation is tested; the review is part of the 1.0 security work).
+
+
+### 9. Consolidation of the open chain (27 December) — one reading of what is open
+
+Facts below were taken from the repositories on 27 December, not from the PR descriptions. Columns keep the distinctions that are easy to blur: an open PR is not integrated code, integrated code is not deployed, a published configuration is not an active one, an implemented API is not an available screen, and a green CI is not a device validation. **Nothing in this list is merged, deployed, published, sealed or active.**
+
+**The chain is one line.** PRs 436 to 446, 448 to 453 form a single linear ancestry on `main` (`6f30fdd1`): every head is an ancestor of the next, so the head of 453 contains every commit of every earlier PR, and no file added by an earlier PR is missing at the tip (checked file by file). 447 is independent (documents only, merges cleanly with the tip). 409 is independent (tests and one document) but conflicts with current `main` in `docs/engine-shadow-comparison.md` (two sections appended at the end of the file on both sides: keep both).
+
+| PR | Head | Content | Code in production paths | Needed for | Class |
+|---|---|---|---|---|---|
+| 436–443 | `f3e0fd5` … `ae83c64` | research rounds: registry versions v3 to v9, coefficient proposal editions, tests that pin them | none (documents and tests) | the evidence trail the decimal model is read against | A, stacked, history |
+| 444–446 | `9e6fa30` … `006fe7b` | calibration framework, shadow evaluator, integrated manifest v2 (`Trazo.Training/Calibration`) | none referenced from Application or Infrastructure (checked: nothing outside the folder uses it) | the shadow evaluation of the decimal model | A, inert |
+| 448 | `e413703` | estimability states and policies; consumers ready for relation states | yes, additive (volume consumers) | 449 | B |
+| 449 | `f8a1e54` | declaring participation without a number or unknown; volume breakdown; performed volume | yes, additive: same output for every catalog without declarations (the selection fingerprint only changes when a declaration exists) | 450, Android volume parts | B |
+| 450 | `dfbd85f` | authorship and supersedes of user swaps; explainability contract | yes (records) | 451 | B |
+| 451 | `2cedafa` | decision coverage, selection recorder, explanation route, suitability classifier | yes (new route, recorder) | 452, Android | B |
+| 452 | `79e1e1a` | engine facts persisted (new append-only table, migration `20261227100000`), composite observer, `explanation-api/1` | yes (generation path now also records; account export and deletion include the table) | Android explanations | B |
+| 453 | `72f6dfd` | a session whose week and title are shared is never given engine reasons | yes (fix) | correctness of 452 | B |
+| 447 | `c49b63e` | Premium explanation proposal | none | none (design record) | C |
+| 409 | `c833941` | F5.8 replay of the hierarchical rule | none (tests) | the shadow evidence for the priority rule | D, conflicts in one document |
+| Android 174 | `b46c2da` | explanation sheet, suitability in the swap popup, volume parts | n/a | the user-visible part of 450 to 453 | needs the route of 451 and the fields of 449 |
+| consolidation (this) | see PR | contract test against the real responses; fixes below | tests only on the backend | none | — |
+
+**Behaviour surface.** What changes when the chain is merged and then deployed: a new table and route, the recorder observing every new generation, and additive fields in three answers. What does not change: coefficients, priorities, configuration in force, the generated plan of an existing catalog (pinned by the chain's own tests; the full suite passed on the integrated tree, see section 10), and `deploy.yml` (only `workflow_dispatch`).
+
+**Findings of the consolidation.**
+
+| Id | Level | Finding | State |
+|---|---|---|---|
+| C-1 | P1 (Android, 28 languages) | the server names the deciding criterion with an enum of eleven values; the app worded seven. `Tolerance`, `TieBreak`, `UnevaluatedData`, `Undeclared` were shown as an English word in every language | fixed on the Android consolidation branch (wording in 28 languages, test over every value) |
+| C-2 | P2 | Bosnian texts of F13.6 were a copy of the Croatian ones | rewritten (still without native review) |
+| C-3 | P2 | nothing tied the real JSON of the explanation, alternatives and progress routes to what the app reads | backend `AppContractShapeTests` (names that must stay, writes the fixtures) and Android `BackendContractFixtureTest` (reads them with the app's model) |
+| C-4 | P3 | several PostgreSQL scenario classes (also on `main`) use `[Fact]`, so without `TRAZO_TEST_POSTGRES` they fail instead of being skipped; the full local run needs `--filter "Category!=Postgres"` | not changed (outside the chain; CI has PostgreSQL) |
+| C-5 | P3 | `AdminOverviewApiTests.OnlySuperadminsCanReadTheOverview` fails sometimes with a SQLite lock when the whole suite runs | known, unrelated, passes alone |
+| — | none | no P0 and no other P1 found in the cross-layer reading (see the layer table in the report) | — |
+
+**Recommended integration (needs the owner's authorisation, none of it done).** Merge by *risk tranche*, not one PR at a time, using heads that already exist as the boundaries; at each step retarget the next PR to `main` (the commits already merged disappear from its diff), merge with a merge commit (never squash, so each head stays an ancestor and the stack keeps its identity), wait for CI:
+
+1. 447 (documents; independent, any time) and, after resolving its one document, 409.
+2. Tranche 1, up to 443: documents and tests only. No code. One CI.
+3. Tranche 2, 444 to 446: inert calibration code. One CI.
+4. Tranche 3, 448 and 449: the first production-path change (additive volume consumers and declarations). One CI, deploy and observe separately.
+5. Tranche 4, 450 to 453: records, table, route, composite observer. Deploy only after tranche 3 is observed. The migration is one new table and no change to an existing one.
+6. Android 174 only after tranche 4 is deployed, so the app meets the real route; then the Android consolidation branch (it is stacked on 174).
+
+Why this and not the others: merging 17 PRs one by one repeats CI 17 times for 8 of them that carry no code; merging the tip once puts every behaviour change in one revert; the tranches give four CI runs and four independent revert points. The chain cannot be split in other places without rebuilding commits. Closing 436 to 453 after their content is in `main` loses nothing (the commits are in `main`'s history); closing them before is not advised.
+
+**Per-capability columns** (Implemented / Integrated in `main` / Deployed / Active / Android consumes / Shown / Device-validated): every F12.19–F13.6 row is *implemented yes, integrated no, deployed no, active no (nothing here activates behaviour)*; Android consumption and display are *yes in 174, not merged*; device validation is *no* (plan in `f13-6-explanations-suitability-volume.md` of the app).
