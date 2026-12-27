@@ -29,7 +29,7 @@ Each entry: what the person using TRAZO gets, and its state on 27 December 2026.
 - **"Why this exercise?"** for Premium: the engine's own recorded reasons, who chose it (engine, user, administrator), what replaced what, with five states never mixed (recorded, incomplete, not recorded, manual plan, unavailable). Old plans say "not recorded"; nothing is invented. *Backend and Android integrated; backend not deployed; device validation pending.*
 - **Suitability of alternatives**: four categories (matches, close, partial, different) with the dimensions compared and those not compared, never a score. *Same state.*
 - **Volume parts** in progress: direct, secondary and total, with the two "cannot be counted" kinds shown apart. *Same state.*
-- **Compatibility**: an app facing a server without the route says so instead of failing (Android PR 176). *Pending integration at the time of writing.*
+- **Compatibility**: an app facing a server without the route says so instead of failing (Android PR 176, in `main` on 28 December and published to the closed test by the usual flow; the explanation link is withdrawn once the server shows it has no such route). *Integrated.*
 
 ## Still open
 Deployment of the F12/F13 code and its migration; publishing and activating any configuration set (owner decision); native review of translations; professional review of the engine; Xiaomi/HyperOS validation; the independent blind review of the muscle relations (the research dossiers are kept out of `main` on purpose until it ends); deliverable D.
