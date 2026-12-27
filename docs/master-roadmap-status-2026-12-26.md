@@ -17,31 +17,31 @@ Four things need people rather than code: owner decisions, a physical-device che
 
 ### 1. Status by item
 
-Classes: **Merged** (in `main`); **Open PR** (implemented, not merged); **Needs integration** (built, not wired to its consumer); **Owner decision**; **External validation**; **Not blocking 1.0**; **Needed for 1.0**.
+Classes: **Merged** (in `main`); **Merged into `main`, not deployed** (implemented, not merged); **Needs integration** (built, not wired to its consumer); **Owner decision**; **External validation**; **Not blocking 1.0**; **Needed for 1.0**.
 
 | Item | Status | Class | Evidence / note |
 |---|---|---|---|
 | Engine phases 0–7 (baseline, session closure, roles, muscle model, selection, volume, home catalogue, learning) | Merged and deployed | Merged | per the dossier master roadmap; professional validation pending |
 | G3 engine configuration store and deploy smoke | Merged and deployed (20 Dec) | Merged | readiness in `/health/ready` |
 | F5.x shadow comparison, F9 objective priorities (support) | Merged, not activated | Merged | activation is an owner decision |
-| F5.8 hierarchical rule replay | Open PR 409, inert | Open PR | preserved untouched |
+| F5.8 hierarchical rule replay | Merged into `main` (27 Dec, PR 409), inert, not deployed | Merged | tests only; no production file
 | Decimal contribution chain (F12 base) | Merged (PRs 428–435) | Merged | no active effect |
-| Research rounds F12.x (registry versions, proposal editions) | Open stacked PRs 436–446 | Open PR | documents and tests; no coefficient is active |
-| F13 design: Premium explanations | Open PR 447 (based on `main`) | Open PR | documents only |
-| F12.19 estimability and policies | Open PR 448 | Open PR | candidate layer, inert |
-| F12.20 declaration, volume breakdown, performed volume | Open PR 449 | Open PR | CI green; owner confirmed the declaration location (D-134) |
-| F13.3 authorship, supersedes, explainability contract, suitability design | Open PR 450 | Open PR | based on 449; CI green |
-| F13.4 all decision kinds recorded, selection recorder, explanation route, suitability classifier | This delivery | Open PR | based on 450; see `f13-4-recorder-api-suitability.md`; route not live until merged and deployed |
-| Selection recorder (F13.2), composed observer and storage of the engine's reasons (F13.5) | Implemented, connected to new plans, next blocks and days changes, persisted in an append-only table, tested (PostgreSQL in CI) | Open PR | based on 451; inert until merged and deployed; plans generated earlier read "not recorded" |
+| Research rounds F12.x (registry versions, proposal editions) | Merged (27 Dec) through 443, 444–446 and 448 | Merged into `main`, not deployed | documents and tests; no coefficient is active |
+| F13 design: Premium explanations | Merged into `main`, not deployed 447 (based on `main`) | Merged into `main`, not deployed | documents only |
+| F12.19 estimability and policies | Merged into `main`, not deployed 448 | Merged into `main`, not deployed | candidate layer, inert |
+| F12.20 declaration, volume breakdown, performed volume | Merged into `main`, not deployed 449 | Merged into `main`, not deployed | CI green; owner confirmed the declaration location (D-134) |
+| F13.3 authorship, supersedes, explainability contract, suitability design | Merged into `main`, not deployed 450 | Merged into `main`, not deployed | based on 449; CI green |
+| F13.4 all decision kinds recorded, selection recorder, explanation route, suitability classifier | This delivery | Merged into `main`, not deployed | based on 450; see `f13-4-recorder-api-suitability.md`; route not live until merged and deployed |
+| Selection recorder (F13.2), composed observer and storage of the engine's reasons (F13.5) | Implemented, connected to new plans, next blocks and days changes, persisted in an append-only table, tested (PostgreSQL in CI) | Merged into `main`, not deployed | based on 451; inert until merged and deployed; plans generated earlier read "not recorded" |
 | Reason catalogue (F13.1) | Fact codes defined in the contract; no user text | Needs integration | wording belongs to the apps |
-| Explanation endpoint and Premium filter (F13.4, contract `explanation-api/1` in F13.5) | Implemented and tested (PostgreSQL variants run in CI) | Open PR | Premium / lapsed-history / manual-plan rules in place; reads the engine's stored reasons; no screen consumes it |
+| Explanation endpoint and Premium filter (F13.4, contract `explanation-api/1` in F13.5) | Implemented and tested (PostgreSQL variants run in CI) | Merged into `main`, not deployed | Premium / lapsed-history / manual-plan rules in place; reads the engine's stored reasons; no screen consumes it |
 | Explanation screens (F13.5) | Not started | Needed for the Premium feature | owner decision on presentation first |
 | Android presentation of the volume parts (D-137) | Specified (`f13-5-android-specification.md`), not built | Needs integration | server fields are additive and optional; apps ignore them today |
 | Performed-volume endpoint or screen | Not started | Owner decision | audience, window, Free/Premium |
-| Suitability of alternatives, backend field | Implemented and tested | Open PR | four categories; additive optional field |
+| Suitability of alternatives, backend field | Implemented and tested | Merged into `main`, not deployed | four categories; additive optional field |
 | Suitability in the swap popup (Android) | Specified, not built | Needs integration | owner decision on labels, strings in 28 languages, device check |
 | Explanation screen (Android) | Specified, not built | Needs integration | owner decision on entry point and detail; device check |
-| Recording the remaining decision kinds (limitation swaps, day changes, durable adjustments, engine adaptations) | Implemented and tested | Open PR | regeneration semantics in `f13-4-recorder-api-suitability.md` |
+| Recording the remaining decision kinds (limitation swaps, day changes, durable adjustments, engine adaptations) | Implemented and tested | Merged into `main`, not deployed | regeneration semantics in `f13-4-recorder-api-suitability.md` |
 | Policy C to B transition | Not proposed | Owner decision | seven conditions, several unmet |
 | Biceps and triceps target recalibration | Pending | Owner decision / External validation | blocked by evidence and decision, not by code |
 | Native-speaker translation review (28 languages) | Pending | External validation | does not block code; blocks claiming review quality |
@@ -123,49 +123,49 @@ Android work for the three rows above is the pull request of the Android reposit
 Physical-device check on Xiaomi/HyperOS of the release candidate (popup suitability, volume parts, explanation entry if shipped); native review of the translations; security review of the new route (user isolation is tested; the review is part of the 1.0 security work).
 
 
-### 9. Consolidation of the open chain (27 December) — one reading of what is open
+### 9. Integration of the F12/F13 chain (27 December) — what is in `main` and what is not
 
 Facts below were taken from the repositories on 27 December, not from the PR descriptions. Columns keep the distinctions that are easy to blur: an open PR is not integrated code, integrated code is not deployed, a published configuration is not an active one, an implemented API is not an available screen, and a green CI is not a device validation. **Nothing in this list is merged, deployed, published, sealed or active.**
 
-**The chain is one line.** PRs 436 to 446, 448 to 453 form a single linear ancestry on `main` (`6f30fdd1`): every head is an ancestor of the next, so the head of 453 contains every commit of every earlier PR, and no file added by an earlier PR is missing at the tip (checked file by file). 447 is independent (documents only, merges cleanly with the tip). 409 is independent (tests and one document) but conflicts with current `main` in `docs/engine-shadow-comparison.md` (two sections appended at the end of the file on both sides: keep both).
+**What happened.** The chain 436 to 453 was one linear line (every head an ancestor of the next; checked file by file before merging), plus two independent PRs. It was merged to `main` with merge commits, no squash, in tranches, retargeting each next PR to `main`:
 
-| PR | Head | Content | Code in production paths | Needed for | Class |
-|---|---|---|---|---|---|
-| 436–443 | `f3e0fd5` … `ae83c64` | research rounds: registry versions v3 to v9, coefficient proposal editions, tests that pin them | none (documents and tests) | the evidence trail the decimal model is read against | A, stacked, history |
-| 444–446 | `9e6fa30` … `006fe7b` | calibration framework, shadow evaluator, integrated manifest v2 (`Trazo.Training/Calibration`) | none referenced from Application or Infrastructure (checked: nothing outside the folder uses it) | the shadow evaluation of the decimal model | A, inert |
-| 448 | `e413703` | estimability states and policies; consumers ready for relation states | yes, additive (volume consumers) | 449 | B |
-| 449 | `f8a1e54` | declaring participation without a number or unknown; volume breakdown; performed volume | yes, additive: same output for every catalog without declarations (the selection fingerprint only changes when a declaration exists) | 450, Android volume parts | B |
-| 450 | `dfbd85f` | authorship and supersedes of user swaps; explainability contract | yes (records) | 451 | B |
-| 451 | `2cedafa` | decision coverage, selection recorder, explanation route, suitability classifier | yes (new route, recorder) | 452, Android | B |
-| 452 | `79e1e1a` | engine facts persisted (new append-only table, migration `20261227100000`), composite observer, `explanation-api/1` | yes (generation path now also records; account export and deletion include the table) | Android explanations | B |
-| 453 | `72f6dfd` | a session whose week and title are shared is never given engine reasons | yes (fix) | correctness of 452 | B |
-| 447 | `c49b63e` | Premium explanation proposal | none | none (design record) | C |
-| 409 | `c833941` | F5.8 replay of the hierarchical rule | none (tests) | the shadow evidence for the priority rule | D, conflicts in one document |
-| Android 174 | `b46c2da` | explanation sheet, suitability in the swap popup, volume parts | n/a | the user-visible part of 450 to 453 | needs the route of 451 and the fields of 449 |
-| consolidation (this) | see PR | contract test against the real responses; fixes below | tests only on the backend | none | — |
+| Tranche | PRs | `main` merge commit | Content | Production code |
+|---|---|---|---|---|
+| 1 | 447; 409 | `34e0a6f`; `ed1c3d8` | Premium explanation proposal (documents); F5.8 replay (tests; the one conflict, `engine-shadow-comparison.md`, resolved by keeping both appended sections in order F5.8, F5.9, F5.10) | none |
+| 2 | 436 to 443 | `7db4ded` | research rounds, registry v3 to v9, proposal editions, their tests | none |
+| 3 | 444 to 446, 448, 449 | `f20d991` | calibration framework and shadow evaluator (inert), estimability, declarations of participation without magnitude or unknown, volume breakdown, performed volume | additive consumers |
+| 4 | 450 to 453 | `9406395` | authorship and supersedes, selection recorder, explanation route, suitability, engine facts table, composite observer, ambiguity fix | recorder, route, migration `20261227100000_PlanEngineFacts` |
+| 5 | this PR (454) | see PR | contract test against the real responses; this section; deployment plan | tests only |
 
-**Behaviour surface.** What changes when the chain is merged and then deployed: a new table and route, the recorder observing every new generation, and additive fields in three answers. What does not change: coefficients, priorities, configuration in force, the generated plan of an existing catalog (pinned by the chain's own tests; the full suite passed on the integrated tree, see section 10), and `deploy.yml` (only `workflow_dispatch`).
+Backend CI was green on the head of every PR before merge and on `main` after each tranche (the push workflow runs for changes under `src` and `tests`). 436 to 446, 448 to 452 are closed because their head commits are ancestors of `main`; their history is in `main`.
+
+**Status.** For every F12.16–F13.6 backend capability: *implemented yes, integrated in `main` yes, deployed NO, configuration published NO, configuration active NO*. Android 174 and 175 are not part of the backend merges: *consumed by Android and shown in the interface only when they are merged and released; device-validated NO*. Merging activates nothing: coefficients, priorities and the active engine configuration are untouched, and `deploy.yml` stays `workflow_dispatch` only.
+
+**Pending migration.** `20261227100000_PlanEngineFacts` is in `main` and has not been applied anywhere beyond tests (SQLite and, in CI, PostgreSQL).
 
 **Findings of the consolidation.**
 
 | Id | Level | Finding | State |
 |---|---|---|---|
-| C-1 | P1 (Android, 28 languages) | the server names the deciding criterion with an enum of eleven values; the app worded seven. `Tolerance`, `TieBreak`, `UnevaluatedData`, `Undeclared` were shown as an English word in every language | fixed on the Android consolidation branch (wording in 28 languages, test over every value) |
-| C-2 | P2 | Bosnian texts of F13.6 were a copy of the Croatian ones | rewritten (still without native review) |
-| C-3 | P2 | nothing tied the real JSON of the explanation, alternatives and progress routes to what the app reads | backend `AppContractShapeTests` (names that must stay, writes the fixtures) and Android `BackendContractFixtureTest` (reads them with the app's model) |
-| C-4 | P3 | several PostgreSQL scenario classes (also on `main`) use `[Fact]`, so without `TRAZO_TEST_POSTGRES` they fail instead of being skipped; the full local run needs `--filter "Category!=Postgres"` | not changed (outside the chain; CI has PostgreSQL) |
-| C-5 | P3 | `AdminOverviewApiTests.OnlySuperadminsCanReadTheOverview` fails sometimes with a SQLite lock when the whole suite runs | known, unrelated, passes alone |
-| — | none | no P0 and no other P1 found in the cross-layer reading (see the layer table in the report) | — |
+| C-1 | P1 (Android, 28 languages) | the server names the deciding criterion with an eleven-value enum; the app worded seven (`Tolerance`, `TieBreak`, `UnevaluatedData`, `Undeclared` showed an English word in every language) | fixed in Android 175 |
+| C-2 | P2 | Bosnian texts of F13.6 were a copy of the Croatian ones | rewritten in 175 (no native review) |
+| C-3 | P2 | nothing tied the real JSON of the routes to what the app reads | `AppContractShapeTests` here and `BackendContractFixtureTest` in the app |
+| C-4 | P3 | several PostgreSQL scenario classes use `[Fact]` and fail instead of skipping without `TRAZO_TEST_POSTGRES`; a full local run needs `--filter "Category!=Postgres"` | not changed |
+| C-5 | P3 | `AdminOverviewApiTests.OnlySuperadminsCanReadTheOverview` fails sometimes with a SQLite lock in a full run | known, passes alone |
+| — | none | no P0, no other P1 found in the cross-layer reading | — |
 
-**Recommended integration (needs the owner's authorisation, none of it done).** Merge by *risk tranche*, not one PR at a time, using heads that already exist as the boundaries; at each step retarget the next PR to `main` (the commits already merged disappear from its diff), merge with a merge commit (never squash, so each head stays an ancestor and the stack keeps its identity), wait for CI:
+## Deployment plan for the F12/F13 code in `main` (prepared, NOT executed)
 
-1. 447 (documents; independent, any time) and, after resolving its one document, 409.
-2. Tranche 1, up to 443: documents and tests only. No code. One CI.
-3. Tranche 2, 444 to 446: inert calibration code. One CI.
-4. Tranche 3, 448 and 449: the first production-path change (additive volume consumers and declarations). One CI, deploy and observe separately.
-5. Tranche 4, 450 to 453: records, table, route, composite observer. Deploy only after tranche 3 is observed. The migration is one new table and no change to an existing one.
-6. Android 174 only after tranche 4 is deployed, so the app meets the real route; then the Android consolidation branch (it is stacked on 174).
+Nothing below has been run. Deploying is a separate, explicit request (`Deploy TRAZO`, `workflow_dispatch`, a full commit id that is `main` or an ancestor validated by Backend CI). Merging to `main` never deploys.
 
-Why this and not the others: merging 17 PRs one by one repeats CI 17 times for 8 of them that carry no code; merging the tip once puts every behaviour change in one revert; the tranches give four CI runs and four independent revert points. The chain cannot be split in other places without rebuilding commits. Closing 436 to 453 after their content is in `main` loses nothing (the commits are in `main`'s history); closing them before is not advised.
+**What a deploy of this code changes.** One additive migration (`20261227100000_PlanEngineFacts`: one new table `plan_engine_facts`, three indexes, an append-only trigger function; no existing table changes), a new route `GET api/v1/plans/current/sessions/{sessionId}/exercises/{exerciseId}/explanation`, the selection recorder observing each new generation (it records, it does not steer), and additive optional fields in the alternatives and progress answers. It does not change coefficients, priorities, the active engine configuration or any generated plan.
 
-**Per-capability columns** (Implemented / Integrated in `main` / Deployed / Active / Android consumes / Shown / Device-validated): every F12.19–F13.6 row is *implemented yes, integrated no, deployed no, active no (nothing here activates behaviour)*; Android consumption and display are *yes in 174, not merged*; device validation is *no* (plan in `f13-6-explanations-suitability-volume.md` of the app).
+**Phases.**
+1. *Before.* Back up the database (the runbook's rule for any migration). Confirm the commit is on `main` with a green Backend CI and the `record-tested-tree` check. Confirm `/health/ready` reports the current release healthy and note the active engine configuration id and its hash (readiness) so they can be compared afterwards.
+2. *Compatibility.* The migration only adds a table, so the previous release keeps running during the switch (it neither reads nor writes it). Android clients older than the F13.6 build ignore the new fields; the F13.6 build against a server without the route shows the "unavailable" state, never a wrong explanation. No minimum Android version change is needed or made.
+3. *Deploy.* `Deploy TRAZO` with the full commit id. The atomic helper applies the release, runs the smoke test and rolls back by itself if it fails.
+4. *Smoke tests after.* `/health/ready` ok and the same active configuration id and hash as before; create a plan with a Premium test account and read `explanation` for one exercise (`contract` = `explanation-api/1`, `engineRecord.complete` true, author `engine`); the same for a plan created before the deploy (reads `NotRecorded`, never invented reasons); a manual plan answers a validation error, not reasons; another user's session is refused; a lapsed Premium reads the history read-only; the alternatives answer has `suitability` and the progress answer has `directSetsByWeek`.
+5. *Permissions.* Free users and users without a plan cannot read explanations; administrators are not given a new route; `plan_engine_facts` rows appear in the account export and disappear with the account (covered by tests, verify once on a throw-away account).
+6. *Rollback.* `sudo ln -sfn /opt/trazo/releases/<previous> /opt/trazo/current && sudo systemctl restart trazo`. The code goes back; the table stays, empty or not, and the previous release ignores it. Reverting the migration (`DROP TABLE plan_engine_facts`) loses only explanations, never a plan, and is only needed to remove the table.
+7. *Hashes.* The selection fingerprint changes only for catalogs that declare participation without magnitude or unknown participation; none does today, so the fingerprints of the configuration in force must be identical before and after (compare in step 1 and 4).
+8. *Not part of this deploy.* Publishing, sealing or activating any configuration set; changing coefficients or priorities; the Android release (it follows once the route is confirmed live).
