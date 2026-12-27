@@ -9,40 +9,40 @@ Quality is judged from design and measurement; the document read only sets the c
 | Value | Count |
 |---|---|
 | High | 3 |
-| Low | 46 |
-| Moderate | 33 |
-| NotAssessable | 11 |
+| Low | 59 |
+| Moderate | 47 |
+| NotAssessable | 12 |
 
 ### Grading confidence
 
 | Value | Count |
 |---|---|
 | Full | 8 |
-| Limited | 82 |
+| Limited | 110 |
 | None | 3 |
 
 ### Design
 
 | Value | Count |
 |---|---|
-| Modelling | 1 |
-| NarrativeOrCommentary | 2 |
-| ObservationalMeasurement | 43 |
-| RandomizedTrial | 19 |
+| Modelling | 2 |
+| NarrativeOrCommentary | 4 |
+| ObservationalMeasurement | 53 |
+| RandomizedTrial | 30 |
 | SystematicReview | 11 |
-| Trial | 2 |
-| Unclassified | 11 |
-| WithinParticipantTrial | 4 |
+| Trial | 3 |
+| Unclassified | 12 |
+| WithinParticipantTrial | 6 |
 
 ### What the source can speak to
 
 | Value | Count |
 |---|---|
-| ActivationQuestionsOnly | 41 |
-| AnatomicalQuestions | 2 |
-| ContextOnly | 6 |
-| GrowthQuestions | 30 |
-| MechanicsQuestionsOnly | 14 |
+| ActivationQuestionsOnly | 49 |
+| AnatomicalQuestions | 3 |
+| ContextOnly | 10 |
+| GrowthQuestions | 44 |
+| MechanicsQuestionsOnly | 15 |
 
 ### Pending, with the reason
 
@@ -59,5 +59,6 @@ Quality is judged from design and measurement; the document read only sets the c
 * REF-0076: Design not recognised from the register entry
 * REF-0077: Design not recognised from the register entry
 * REF-0085: Design not recognised from the register entry
+* RX-0016: Design not recognised from the register entry
 
 Duration and sample size are not recorded in the register's normalised fields and are listed as not recorded for every source; they must be read from the source, not guessed.

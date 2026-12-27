@@ -81,13 +81,15 @@ public sealed class ProposalTests
     [Fact]
     public void ReviewIsSeparateFromProposalAnApprovalMustMatchTheProposalHashAndOnlyAChangeCanBeApproved()
     {
-        var change = Set.Proposals.First(p => p.Decision == "ProposeChange");
-        var retain = Set.Proposals.First(p => p.Decision == "Retain");
-        ProposalSet With(params ReviewApproval[] a) => new() { RegistryInferencesHash = Set.RegistryInferencesHash, Inputs = Set.Inputs, Proposals = Set.Proposals, Approvals = a.ToList() };
+        // From registry version 6 the rule proposes no change at all; the approval mechanics are exercised on the registry of version 5, the last one whose rule proposed a change (a fixture only: nothing of it is a proposal).
+        var set = Set.Proposals.Any(p => p.Decision == "ProposeChange") ? Set : ProposalSet.Derive(EvidenceRegistryData.LoadVersion(5));
+        var change = set.Proposals.First(p => p.Decision == "ProposeChange");
+        var retain = set.Proposals.First(p => p.Decision == "Retain");
+        ProposalSet With(params ReviewApproval[] a) => new() { RegistryInferencesHash = set.RegistryInferencesHash, Inputs = set.Inputs, Proposals = set.Proposals, Approvals = a.ToList() };
         var good = With(new ReviewApproval(change.Id, change.Hash, "Reviewer", "2026-12-24", "Approved", null));
         Assert.Empty(good.Validate(ProposalReport.CatalogValues()));
         Assert.Equal(change.ProposedValue, good.ApprovedValues()[(change.ExerciseId, change.Group)]);
-        Assert.Equal(change.LegacyValue, Set.ApprovedValues()[(change.ExerciseId, change.Group)]);                // the proposal alone changed nothing
+        Assert.Equal(change.LegacyValue, set.ApprovedValues()[(change.ExerciseId, change.Group)]);                // the proposal alone changed nothing
         Assert.Contains(With(new ReviewApproval(change.Id, "stale", "R", "2026-12-24", "Approved", null)).Validate(ProposalReport.CatalogValues()), x => x.Contains("another version"));
         Assert.Contains(With(new ReviewApproval(retain.Id, retain.Hash, "R", "2026-12-24", "Approved", null)).Validate(ProposalReport.CatalogValues()), x => x.Contains("only a proposed change"));
         Assert.Contains(With(new ReviewApproval(change.Id, change.Hash, "", "2026-12-24", "Approved", null)).Validate(ProposalReport.CatalogValues()), x => x.Contains("reviewer and date"));

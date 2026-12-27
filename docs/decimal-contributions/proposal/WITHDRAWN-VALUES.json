@@ -1,0 +1,28 @@
+[
+  {
+    "ExerciseId": "seated-calf-raise",
+    "Group": "Calves",
+    "CurrentValue": 1.0,
+    "WithdrawnValue": 0.7,
+    "Editions": [
+      1,
+      2,
+      3
+    ],
+    "Foundation": "Weak",
+    "Reason": "The trial that supported it (Kinoshita 2023) measured different responses of the gastrocnemii and the soleus and does not calibrate a contribution coefficient; the ratio of the growth of the whole triceps surae is not a contribution coefficient; the foundation of the value is Weak",
+    "Approval": "Withdrawal approved by the owner on 2026-12-25; the inherited 1.0 stays as a provisional, undemonstrated value; 0.4 not adopted"
+  },
+  {
+    "ExerciseId": "seated-dumbbell-calf-raise",
+    "Group": "Calves",
+    "CurrentValue": 1.0,
+    "WithdrawnValue": 0.7,
+    "Editions": [
+      2
+    ],
+    "Foundation": "Weak",
+    "Reason": "The trial that supported it (Kinoshita 2023) measured different responses of the gastrocnemii and the soleus and does not calibrate a contribution coefficient; the ratio of the growth of the whole triceps surae is not a contribution coefficient; the foundation of the value is Weak",
+    "Approval": "Withdrawal approved by the owner on 2026-12-25; the inherited 1.0 stays as a provisional, undemonstrated value; 0.4 not adopted"
+  }
+]

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "gradingVersion": 1,
-  "registryVersion": 3,
-  "sourcesHash": "b7c70a75566e44d45835d2592e783fa738c331b3dda014b9a740f56983f14537",
+  "registryVersion": 10,
+  "sourcesHash": "7045a7e261208e47cb8de8a38b826cfab8519a6ee3c3c0e29f84060b5a8c6ab6",
   "rule": "Quality tier comes from design and measurement; the document read sets only the confidence of the grade; neither is the foundation of an inference.",
   "grades": [
     {
@@ -12,7 +12,7 @@
       "PopulationClass": "TrainingStatusNotStated/Men",
       "QualityTier": "Moderate",
       "Applicability": "ContextOnly",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -87,7 +87,7 @@
       "PopulationClass": "Trained/Women",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -177,7 +177,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -238,7 +238,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Low",
       "Applicability": "ActivationQuestionsOnly",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -253,7 +253,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Low",
       "Applicability": "ActivationQuestionsOnly",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -343,7 +343,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -358,7 +358,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "NotAssessable",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -388,7 +388,7 @@
       "PopulationClass": "TrainingStatusNotStated/Women",
       "QualityTier": "Low",
       "Applicability": "MechanicsQuestionsOnly",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -539,7 +539,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -554,7 +554,7 @@
       "PopulationClass": "TrainingStatusNotStated/SexNotStated",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -585,7 +585,7 @@
       "PopulationClass": "Trained/SexNotStated",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -645,7 +645,7 @@
       "PopulationClass": "TrainingStatusNotStated/Men",
       "QualityTier": "Moderate",
       "Applicability": "GrowthQuestions",
-      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",
@@ -1397,6 +1397,426 @@
       "QualityTier": "Low",
       "Applicability": "ActivationQuestionsOnly",
       "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0004",
+      "DesignClass": "WithinParticipantTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0005",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0006",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0007",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0008",
+      "DesignClass": "NarrativeOrCommentary",
+      "MeasurementClass": "ContextOnly",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Low",
+      "Applicability": "ContextOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0009",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0010",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0011",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0012",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0013",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0014",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0015",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "TrainingStatusNotStated/Women",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0016",
+      "DesignClass": "Unclassified",
+      "MeasurementClass": "AnatomyOrArchitecture",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "NotAssessable",
+      "Applicability": "AnatomicalQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": "Design not recognised from the register entry"
+    },
+    {
+      "SourceId": "RX-0017",
+      "DesignClass": "Trial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0018",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "MuscleActivation",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Low",
+      "Applicability": "ActivationQuestionsOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0019",
+      "DesignClass": "Modelling",
+      "MeasurementClass": "MechanicsOrModel",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Low",
+      "Applicability": "MechanicsQuestionsOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0020",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0021",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0022",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0023",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Mixed",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0024",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "Trained/Mixed",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0025",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Women",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0026",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0027",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "ContextOnly",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Low",
+      "Applicability": "ContextOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0028",
+      "DesignClass": "WithinParticipantTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0029",
+      "DesignClass": "RandomizedTrial",
+      "MeasurementClass": "HypertrophyOutcome",
+      "PopulationClass": "TrainingStatusNotStated/Men",
+      "QualityTier": "Moderate",
+      "Applicability": "GrowthQuestions",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0030",
+      "DesignClass": "ObservationalMeasurement",
+      "MeasurementClass": "ContextOnly",
+      "PopulationClass": "Trained/Men",
+      "QualityTier": "Low",
+      "Applicability": "ContextOnly",
+      "DocumentLimit": "MethodsBeyondTheAbstractNotAssessed",
+      "GradingConfidence": "Limited",
+      "NotRecorded": [
+        "Duration",
+        "SampleSize"
+      ],
+      "PendingReason": null
+    },
+    {
+      "SourceId": "RX-0031",
+      "DesignClass": "NarrativeOrCommentary",
+      "MeasurementClass": "ContextOnly",
+      "PopulationClass": "TrainingStatusNotStated/SexNotStated",
+      "QualityTier": "Low",
+      "Applicability": "ContextOnly",
+      "DocumentLimit": "OnlySectionsReadAreAssessed",
       "GradingConfidence": "Limited",
       "NotRecorded": [
         "Duration",

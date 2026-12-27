@@ -1,0 +1,236 @@
+DECIMAL COEFFICIENT PROPOSAL, EDITION 7 (registry version 9) against EDITION 6 (registry version 8): real generator, experimental values, nothing approved, published, sealed or activated
+scenarios=134 relations=479 variants=15 baselineFailures=0
+
+STATUS AND CONFIDENCE (relations)
+                           edition 6 edition 7
+InheritedKeptSupported           104       114
+InheritedProvisional             234       222
+NotEvaluable                       7         7
+PendingEvidence                  134       136
+confidence High                    9         9
+confidence Medium                 96       106
+confidence Low                   126       116
+confidence Very low              248       248
+foundation sufficient            105       115
+proposed value moves               0         0
+reference variant moves            6         4
+
+RELATIONS WHOSE RECORD CHANGED BETWEEN EDITION 6 AND EDITION 7 (status / foundation / class / decision / proposed value / reference-sufficient value)
+assisted-pull-ups/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5 -> PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+ball-leg-curl/Hamstrings: InheritedKeptSupported/Reasonable/Principal/1.0/ref 0.8 -> PendingEvidence/Weak/Principal/1.0/ref 1.0; evidence Direct hypertrophy evidence -> Indirect evidence (biomechanics, muscle length or resistance profile)
+band-lat-pulldown/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5 -> PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+band-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+banded-standing-curl/Hamstrings: InheritedKeptSupported/Reasonable/Principal/1.0/ref 0.8 -> PendingEvidence/Weak/Principal/1.0/ref 1.0; evidence Direct hypertrophy evidence -> Indirect evidence (biomechanics, muscle length or resistance profile)
+barbell-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+bent-knee-inverted-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+chest-supported-db-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+chest-supported-kettlebell-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+chest-supported-machine-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+chest-supported-t-bar-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+dumbbell-bent-over-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+inverted-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+kneeling-cable-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+lat-pulldown/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.6; evidence Direct hypertrophy evidence -> Direct hypertrophy evidence with supporting EMG or biomechanics
+negative-pull-up/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5 -> PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+one-arm-seated-cable-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+pendlay-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+seated-cable-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+single-arm-db-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Linked sources not graded for this relation -> Direct hypertrophy evidence with supporting EMG or biomechanics
+sliding-leg-curl/Hamstrings: InheritedKeptSupported/Reasonable/Principal/1.0/ref 0.8 -> PendingEvidence/Weak/Principal/1.0/ref 1.0; evidence Direct hypertrophy evidence -> Indirect evidence (biomechanics, muscle length or resistance profile)
+t-bar-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+trx-hamstring-curl/Hamstrings: InheritedKeptSupported/Reasonable/Principal/1.0/ref 0.8 -> PendingEvidence/Weak/Principal/1.0/ref 1.0; evidence Direct hypertrophy evidence -> Indirect evidence (biomechanics, muscle length or resistance profile)
+v-bar-lat-pulldown/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedKeptSupported/Reasonable/RelevantSynergist/0.5/ref 0.6; evidence Indirect evidence (biomechanics, muscle length or resistance profile) -> Indirect evidence (biomechanics, muscle length or resistance profile)
+weighted-pull-up/Biceps: PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5 -> PendingEvidence/Weak/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+wide-grip-seated-cable-row/Biceps: InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5/ref 0.5; evidence Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+relations changed: 26; of them with a different proposed or legacy value: 0
+
+variant              changed  dPlan  dSel  eff/wk  unexpl  dVx  fail
+A legacy                   0      0     0  105.52       0    0     0
+P6 edition 6               6     53     4  105.30       0    0     0
+P7 edition 7               4     12    11  105.58       0    0     0
+P8 conservative            0      0     0  105.52       0    0     0
+W1 rows 0.4               16    100    58  105.99       0    0     0
+W2 rows 0.6               16     54    40  105.84       0    0     0
+W3 rows 0.7               16     71    48  106.03       0    0     0
+W4 sliding 0.8             1     53     4  105.30       0    0     0
+W5 sliding 0.9             1     16     4  105.34       0    0     0
+W6 RDL glutes 0.8          2     59     5  105.53       0    0     0
+W7 RDL glutes 0.6          2     61     5  105.53       0    0     0
+W8 calves 0.9              6     12     0  105.48       0    0     0
+W9 calves 0.8              6     14     0  105.46       0    0     0
+W10 pulldown 0.6           2     12    11  105.58       0    0     0
+W11 pulldown 0.7           2     12    11  105.66       0    0     0
+columns: changed = relations whose value differs from A; dPlan/dSel = plans (of 134) that differ from A in sets or only in the selection of exercises (a plan is the first block of the scenario); eff/wk = mean effective sets per week per plan.
+unexpl = plans that differ from A although neither contains an exercise the variant touches (expected 0); dVx = plans whose result differs when the relations no catalog list names are dropped (expected 0); fail = scenarios for which the generator produced no plan (technical errors).
+
+PLANS THAT DIFFER BETWEEN THE FORMAL VARIANTS (of 134)
+   P6 edition 6 vs P7 edition 7: 65
+   P6 edition 6 vs P8 conservative: 53
+   P7 edition 7 vs P8 conservative: 12
+   set hashes equal, A and P8: True
+
+RELATIONS THE FORMAL VARIANTS CHANGE (value in A -> variant), with the foundation of the relation
+P6 edition 6:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P7 edition 7:
+   lat-pulldown/Biceps: 0.5 -> 0.6 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   v-bar-lat-pulldown/Biceps: 0.5 -> 0.6 (Reasonable, Medium)
+
+EFFECT BY MUSCLE GROUP, PLANS OF THE GENERATOR: mean change in effective sets per week per plan against A (each plan read with its own set), over the plans that exist in both
+group                  A      P6      P7      P8      W1      W2      W3      W4      W5      W6      W7      W8      W9     W10     W11
+Abductors           0.39    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.03    0.03    0.00    0.00    0.00    0.00
+Adductors           3.74   -0.04    0.00    0.00    0.00    0.00    0.00   -0.04    0.00    0.02    0.07    0.00    0.00    0.00    0.00
+Biceps              7.71    0.00    0.02    0.00    0.38    0.41    0.77    0.00    0.00   -0.00   -0.00    0.00    0.00    0.02    0.09
+Calves              2.76    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   -0.03   -0.06    0.00    0.00
+Chest              10.42    0.00    0.00    0.00    0.01   -0.04    0.00    0.00    0.00    0.01    0.01    0.00    0.00    0.00    0.00
+Deltoids            9.70    0.01    0.01    0.00   -0.06    0.06    0.04    0.01    0.00    0.01    0.01    0.00    0.00    0.01    0.01
+ErectorSpinae       0.99    0.01    0.00    0.00    0.00    0.00    0.00    0.01    0.00    0.00    0.01   -0.00    0.00    0.00    0.00
+Glutes             17.61    0.10    0.00    0.00    0.00    0.00    0.00    0.10    0.00   -0.37   -0.77   -0.00    0.00    0.00    0.00
+Hamstrings          8.18   -0.24    0.02    0.00   -0.01    0.04    0.04   -0.24   -0.18    0.28    0.52   -0.00    0.00    0.02    0.02
+Lats               11.60    0.00    0.03    0.00    0.04    0.00   -0.11    0.00    0.00    0.00    0.00    0.00    0.00    0.03    0.03
+Quadriceps         13.66   -0.08    0.00    0.00    0.00    0.00    0.00   -0.08    0.00    0.03    0.14    0.00    0.00    0.00    0.00
+Triceps             8.93    0.00   -0.01    0.00    0.10   -0.10   -0.12    0.00    0.00   -0.00    0.00    0.00    0.00   -0.01   -0.01
+UpperBack           9.83    0.01   -0.00    0.00   -0.00   -0.04   -0.12    0.01    0.00    0.01   -0.01    0.00    0.00   -0.00   -0.00
+columns: the variants in the order of the table above without A; P6 to P8 are the formal variants, W1 to W11 the one-family what-ifs.
+
+EFFECT BY MUSCLE GROUP, RE-READ: the plans of A read with the coefficients of the variant (the same workouts, another accounting): mean change in effective sets per week
+group                 P6      P7      P8      W1      W2      W3      W4      W5      W6      W7      W8      W9     W10     W11
+Abductors           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Adductors           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Biceps              0.00    0.07    0.00   -0.68    0.68    1.37    0.00    0.00    0.00    0.00    0.00    0.00    0.07    0.15
+Calves              0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   -0.09   -0.17    0.00    0.00
+Chest               0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Deltoids            0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+ErectorSpinae       0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Glutes              0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   -0.70   -1.40    0.00    0.00    0.00    0.00
+Hamstrings         -0.57    0.00    0.00    0.00    0.00    0.00   -0.57   -0.29    0.00    0.00    0.00    0.00    0.00    0.00
+Lats                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Quadriceps          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Triceps             0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+UpperBack           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+A group moves in the re-read when its coefficients change, whatever the generator does; a group that moves in the plans and not in the re-read moved because the generator chose other exercises.
+
+EFFECT BY EXERCISE: plans (of 134) that contain the exercise under A and under the variant; only exercises whose count differs (up to 12 per variant, the largest changes first)
+P6 edition 6: exercises whose count differs 0
+P7 edition 7: exercises whose count differs 1; hammer-curl 38->37
+P8 conservative: exercises whose count differs 0
+W1 rows 0.4: exercises whose count differs 3; dumbbell-curl 36->57, hammer-curl 38->57, cable-overhead-tricep-extension 49->48
+W2 rows 0.6: exercises whose count differs 1; hammer-curl 38->37
+W3 rows 0.7: exercises whose count differs 2; hammer-curl 38->35, dumbbell-curl 36->34
+W4 sliding 0.8: exercises whose count differs 0
+W5 sliding 0.9: exercises whose count differs 0
+W6 RDL glutes 0.8: exercises whose count differs 1; side-lying-hip-abduction 20->22
+W7 RDL glutes 0.6: exercises whose count differs 1; side-lying-hip-abduction 20->22
+W8 calves 0.9: exercises whose count differs 0
+W9 calves 0.8: exercises whose count differs 0
+W10 pulldown 0.6: exercises whose count differs 1; hammer-curl 38->37
+W11 pulldown 0.7: exercises whose count differs 1; hammer-curl 38->37
+
+EFFECT BY GOAL: plans that differ from A, per goal (scenarios per goal in the first column)
+variant              Hypertrophy(65)    Strength(69)
+P6 edition 6                      39              14
+P7 edition 7                       9               3
+P8 conservative                    0               0
+W1 rows 0.4                       55              45
+W2 rows 0.6                       41              13
+W3 rows 0.7                       54              17
+W4 sliding 0.8                    39              14
+W5 sliding 0.9                    12               4
+W6 RDL glutes 0.8                 55               4
+W7 RDL glutes 0.6                 55               6
+W8 calves 0.9                     12               0
+W9 calves 0.8                     14               0
+W10 pulldown 0.6                   9               3
+W11 pulldown 0.7                   9               3
+
+DECOMPOSITION BY FAMILY: the plans that contain the family, how they differ and what enters and leaves them
+Elbow-flexor relations of the rows at 0.4 (W1 rows 0.4, relations band-row, barbell-row, bent-knee-inverted-row, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, dumbbell-bent-over-row, inverted-row, kneeling-cable-row, one-arm-seated-cable-row, pendlay-row, seated-cable-row, single-arm-db-row, t-bar-row, wide-grip-seated-cable-row / Biceps):
+   plans that contain one of the exercises under A or the variant: 118; plans that differ: 100; of them only in sets: 60, in the selection of exercises: 40; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 9.14, variant 9.77
+   exercises that enter the plans that differ: dumbbell-curl 21, hammer-curl 19
+   exercises that leave them: cable-overhead-tricep-extension 1
+Elbow-flexor relations of the rows at 0.6 (W2 rows 0.6, relations band-row, barbell-row, bent-knee-inverted-row, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, dumbbell-bent-over-row, inverted-row, kneeling-cable-row, one-arm-seated-cable-row, pendlay-row, seated-cable-row, single-arm-db-row, t-bar-row, wide-grip-seated-cable-row / Biceps):
+   plans that contain one of the exercises under A or the variant: 118; plans that differ: 54; of them only in sets: 53, in the selection of exercises: 1; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.76, variant 10.95
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 1
+Elbow-flexor relations of the rows at 0.7 (W3 rows 0.7, relations band-row, barbell-row, bent-knee-inverted-row, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, dumbbell-bent-over-row, inverted-row, kneeling-cable-row, one-arm-seated-cable-row, pendlay-row, seated-cable-row, single-arm-db-row, t-bar-row, wide-grip-seated-cable-row / Biceps):
+   plans that contain one of the exercises under A or the variant: 118; plans that differ: 71; of them only in sets: 66, in the selection of exercises: 5; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.49, variant 11.10
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 3, dumbbell-curl 2
+Sliding leg curl at 0.8 (W4 sliding 0.8, relations sliding-leg-curl / Hamstrings):
+   plans that contain one of the exercises under A or the variant: 90; plans that differ: 53; of them only in sets: 53, in the selection of exercises: 0; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Hamstrings: A 9.56, variant 9.60
+   exercises that enter the plans that differ: none
+   exercises that leave them: none
+Sliding leg curl at 0.9 (W5 sliding 0.9, relations sliding-leg-curl / Hamstrings):
+   plans that contain one of the exercises under A or the variant: 90; plans that differ: 16; of them only in sets: 16, in the selection of exercises: 0; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Hamstrings: A 9.59, variant 10.14
+   exercises that enter the plans that differ: none
+   exercises that leave them: none
+Gluteus relations of the Romanian deadlifts at 0.8 (W6 RDL glutes 0.8, relations dumbbell-romanian-deadlift, romanian-deadlift / Glutes):
+   plans that contain one of the exercises under A or the variant: 83; plans that differ: 59; of them only in sets: 57, in the selection of exercises: 2; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Glutes: A 16.20, variant 15.78
+   exercises that enter the plans that differ: side-lying-hip-abduction 2
+   exercises that leave them: none
+Gluteus relations of the Romanian deadlifts at 0.6 (W7 RDL glutes 0.6, relations dumbbell-romanian-deadlift, romanian-deadlift / Glutes):
+   plans that contain one of the exercises under A or the variant: 83; plans that differ: 61; of them only in sets: 59, in the selection of exercises: 2; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Glutes: A 16.33, variant 15.42
+   exercises that enter the plans that differ: side-lying-hip-abduction 2
+   exercises that leave them: none
+Calf relations of the six knee-extended calf raises at 0.9 (W8 calves 0.9, relations barbell-standing-calf-raise, bodyweight-calf-raise, dumbbell-single-leg-calf-raise, leg-press-calf-raise, machine-calf-raise, smith-machine-calf-raise / Calves):
+   plans that contain one of the exercises under A or the variant: 20; plans that differ: 12; of them only in sets: 12, in the selection of exercises: 0; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Calves: A 6.50, variant 6.45
+   exercises that enter the plans that differ: none
+   exercises that leave them: none
+Calf relations of the six knee-extended calf raises at 0.8 (W9 calves 0.8, relations barbell-standing-calf-raise, bodyweight-calf-raise, dumbbell-single-leg-calf-raise, leg-press-calf-raise, machine-calf-raise, smith-machine-calf-raise / Calves):
+   plans that contain one of the exercises under A or the variant: 20; plans that differ: 14; of them only in sets: 14, in the selection of exercises: 0; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Calves: A 6.46, variant 6.23
+   exercises that enter the plans that differ: none
+   exercises that leave them: none
+Elbow-flexor relations of the lat pulldown and the V-bar pulldown at 0.6 (W10 pulldown 0.6, relations lat-pulldown, v-bar-lat-pulldown / Biceps):
+   plans that contain one of the exercises under A or the variant: 24; plans that differ: 12; of them only in sets: 11, in the selection of exercises: 1; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.81, variant 10.52
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 1
+Elbow-flexor relations of the lat pulldown and the V-bar pulldown at 0.7 (W11 pulldown 0.7, relations lat-pulldown, v-bar-lat-pulldown / Biceps):
+   plans that contain one of the exercises under A or the variant: 24; plans that differ: 12; of them only in sets: 11, in the selection of exercises: 1; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Biceps: A 10.81, variant 10.89
+   exercises that enter the plans that differ: none
+   exercises that leave them: hammer-curl 1
+
+PLAN DIVERSITY (not a quality measure): mean number of distinct exercises per plan and mean number of exercises per plan that load the muscle with a contribution of at least 0.5
+   A legacy               17.69
+   P6 edition 6           17.69
+   P7 edition 7           17.68
+   P8 conservative        17.69
+   W1 rows 0.4            17.98
+   W2 rows 0.6            17.68
+   W3 rows 0.7            17.65
+   W4 sliding 0.8         17.69
+   W5 sliding 0.9         17.69
+   W6 RDL glutes 0.8      17.70
+   W7 RDL glutes 0.6      17.70
+   W8 calves 0.9          17.69
+   W9 calves 0.8          17.69
+   W10 pulldown 0.6       17.68
+   W11 pulldown 0.7       17.68
+A larger number of different exercises is not presented as an improvement: the generator moves, and whether it moves toward a better representation of the stimulus is a question for the contribution estimates and their evidence, not for this count.
+
+WHAT THE SIXTH ROUND CHANGED IN BEHAVIOUR (the formal variants)
+   relations with another proposed or legacy value: 0
+   plans that differ between P6 and P7: 65 (of 134)
+   plans that differ between A and P8: 0 (of 134)
+
+set hashes: A 1f18485ab8a3b807, P6 10bdf97506f16068, P7 8ec99b07aadf2bc0, P8 1f18485ab8a3b807, W1 2df70b523e2d7787, W2 b26686c782c6352a, W3 017bb994b83ca34f, W4 f6893ab579f57ae0, W5 f4c225c2b6de28ce, W6 0077d3ab3e8e3c9e, W7 a944212649384eef, W8 435d80f818c8e02a, W9 504f5abeab271f4f, W10 c51ab9186478cd14, W11 ca7fe1cd7a93c5ed
+history: a workout is read with the configuration it was made under and a block keeps the coefficients it was planned with, so none of the variants changes a recorded workout; the re-read table is what a re-accounting would say.
+Limits: a simulation of the selector and of the counting on synthetic scenarios; more cover or volume is not demonstrated hypertrophy; the aggregate numbers say how much the generator moves, not whether a variant is better; no variant is approved.
+sha256=4557fb57c74500dc8fd551f9db0d4f301db3a20c7e84f09cf3bfcebc1623b2da

@@ -21,13 +21,11 @@ barbell-bulgarian-split-squat|Glutes
 barbell-bulgarian-split-squat|Quadriceps
 barbell-curl|Forearms
 barbell-row|Lats
-barbell-row|UpperBack
 bent-knee-inverted-row|Lats
 bent-knee-inverted-row|UpperBack
 bodyweight-reverse-lunge|Glutes
 bodyweight-reverse-lunge|Quadriceps
 bulgarian-split-squat|Glutes
-bulgarian-split-squat|Quadriceps
 cable-crunch|Abdominals
 cable-crunch|Obliques
 cable-external-rotation|Deltoids
@@ -68,7 +66,6 @@ dumbbell-farmers-walk|Obliques
 dumbbell-farmers-walk|Quadriceps
 dumbbell-romanian-deadlift|Forearms
 dumbbell-shoulder-press|UpperBack
-dumbbell-shrug|UpperBack
 elevated-pike-push-up|Triceps
 elevated-pike-push-up|UpperBack
 hack-squat|Calves
@@ -85,7 +82,6 @@ hex-bar-deadlift|Glutes
 hex-bar-deadlift|Hamstrings
 hex-bar-deadlift|UpperBack
 hip-abduction|Abductors
-incline-bench-y-raise|UpperBack
 inverted-row|Abdominals
 inverted-row|Lats
 inverted-row|UpperBack
@@ -149,13 +145,10 @@ rowing-machine|UpperBack
 seated-barbell-overhead-press|UpperBack
 seated-cable-row|ErectorSpinae
 seated-cable-row|Lats
-seated-cable-row|UpperBack
 seated-dumbbell-lateral-raise|UpperBack
 seated-leg-curl|Calves
-shrug|UpperBack
 side-lying-hip-abduction|Abductors
 single-arm-db-row|Lats
-single-arm-db-row|UpperBack
 single-arm-plate-loaded-lateral-raise|UpperBack
 sliding-leg-curl|Calves
 sliding-leg-curl|Glutes

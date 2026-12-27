@@ -1,0 +1,175 @@
+DECIMAL COEFFICIENT PROPOSAL, EDITION 6 (registry version 8) against EDITIONS 5, 4, 3, 2 and 1 (registry versions 7, 6, 5, 4 and 3): real generator, experimental values, nothing approved, published, sealed or activated
+scenarios=134 relations=479 variants=8 baselineFailures=0
+
+STATUS AND CONFIDENCE (relations)
+                           edition 1 edition 2 edition 3 edition 4 edition 5 edition 6
+InheritedKeptSupported           121       121       121       121       121       104
+InheritedProvisional             217       217       217       217       217       234
+NotEvaluable                       7         7         7         7         7         7
+PendingEvidence                  133       132       133       134       134       134
+ProposedNew                        1         2         1         0         0         0
+confidence High                    9         9         9         9         9         9
+confidence Medium                115       115       115       113       113        96
+confidence Low                   104       105       107       110       109       126
+confidence Very low              251       250       248       247       248       248
+foundation sufficient            124       124       124       122       122       105
+proposed value moves               1         2         1         0         0         0
+D-variant value moves              7         8         7         6         6         6
+
+RELATIONS WHOSE RECORD CHANGED BETWEEN EDITION 5 AND EDITION 6 (status / foundation / class / decision / proposed value / evidence type)
+band-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+barbell-curl/Biceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+barbell-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+barbell-standing-calf-raise/Calves: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+bent-knee-inverted-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+bodyweight-calf-raise/Calves: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedProvisional/Weak/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+cable-curl/Biceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Direct hypertrophy evidence with supporting EMG or biomechanics
+chest-supported-db-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+chest-supported-kettlebell-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+chest-supported-machine-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+chest-supported-t-bar-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+dumbbell-bent-over-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+dumbbell-curl/Biceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+dumbbell-single-leg-calf-raise/Calves: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+incline-db-curl/Biceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Direct hypertrophy evidence
+inverted-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+kneeling-cable-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+leg-press-calf-raise/Calves: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Direct hypertrophy evidence
+machine-bicep-curl/Biceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+machine-calf-raise/Calves: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Direct hypertrophy evidence
+one-arm-seated-cable-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+pendlay-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+preacher-curl/Biceps: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+seated-cable-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+single-arm-db-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Linked sources not graded for this relation
+smith-machine-calf-raise/Calves: InheritedKeptSupported/Reasonable/Principal/1.0 -> InheritedKeptSupported/Reasonable/Principal/1.0; D 1.0 -> 1.0; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Indirect evidence (biomechanics, muscle length or resistance profile)
+t-bar-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+wide-grip-seated-cable-row/Biceps: InheritedKeptSupported/Reasonable/RelevantSynergist/0.5 -> InheritedProvisional/Weak/RelevantSynergist/0.5; D 0.5 -> 0.5; evidence: Reasoned inference (anatomy and function); no source measures the relation -> Reasoned inference (anatomy and function); no source measures the relation
+relations changed: 28; of them with a different proposed, reference-sufficient or legacy value: 0
+
+variant                changed  dPlan  dSel  eff/wk  cover  hinge hamPri access superset  dStats  unexpl  dVx  fail
+A legacy                     0      0     0  105.52  10.52   8.00  10.57  40.78     0.00    0.00       0    0     0
+P1 edition 1                 7     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0     0
+P2 edition 2                 8     61     8  105.24  10.52   8.00  10.69  40.90     0.00   -1.14       0    0     0
+P3 edition 3                 7     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0     0
+P4 edition 4                 6     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0     0
+P5 edition 5                 6     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0     0
+P6 edition 6                 6     53     4  105.30  10.52   8.00  10.69  40.90     0.00   -0.57       0    0     0
+P7 conservative              0      0     0  105.52  10.52   8.00  10.57  40.78     0.00    0.00       0    0     0
+columns: changed = relations whose value differs from A; dPlan/dSel = plans (of 134) that differ from A in sets or only in the selection of exercises (a plan is the first block of the scenario); eff/wk, cover, hinge, hamPri, access, superset = means per plan;
+dStats = change in effective sets per week when the plans of A are read with the variant (the same workouts, another set); unexpl = plans that differ from A although neither contains an exercise the variant touched;
+dVx = plans whose result differs when the relations no catalog list names are dropped (expected 0); fail = scenarios for which the generator produced no plan (technical errors).
+
+PLANS THAT DIFFER BETWEEN THE VARIANTS (of 134)
+   P1 edition 1 vs P2 edition 2: 37
+   P1 edition 1 vs P3 edition 3: 0
+   P1 edition 1 vs P4 edition 4: 0
+   P1 edition 1 vs P5 edition 5: 0
+   P1 edition 1 vs P6 edition 6: 0
+   P1 edition 1 vs P7 conservative: 53
+   P2 edition 2 vs P3 edition 3: 37
+   P2 edition 2 vs P4 edition 4: 37
+   P2 edition 2 vs P5 edition 5: 37
+   P2 edition 2 vs P6 edition 6: 37
+   P2 edition 2 vs P7 conservative: 61
+   P3 edition 3 vs P4 edition 4: 0
+   P3 edition 3 vs P5 edition 5: 0
+   P3 edition 3 vs P6 edition 6: 0
+   P3 edition 3 vs P7 conservative: 53
+   P4 edition 4 vs P5 edition 5: 0
+   P4 edition 4 vs P6 edition 6: 0
+   P4 edition 4 vs P7 conservative: 53
+   P5 edition 5 vs P6 edition 6: 0
+   P5 edition 5 vs P7 conservative: 53
+   P6 edition 6 vs P7 conservative: 53
+
+RELATIONS THE VARIANTS CHANGE (value in A -> variant), with the foundation of the relation
+P1 edition 1:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P2 edition 2:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   seated-dumbbell-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P3 edition 3:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   seated-calf-raise/Calves: 1.0 -> 0.7 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P4 edition 4:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P5 edition 5:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P6 edition 6:
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+   tricep-pushdown/Triceps: 1.0 -> 0.9 (Reasonable, Medium)
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8 (Reasonable, Medium)
+P7 conservative:
+
+EFFECT OF THE UPDATED PROPOSAL (P6) BY MUSCLE GROUP: mean effective sets per week per plan, A against P6 (each plan read with its own set), over the plans that exist in both
+group                  A      P6   delta
+Abductors           2.60    2.60    0.00
+Adductors           3.74    3.70   -0.04
+Biceps              8.76    8.76    0.00
+Calves              5.69    5.69    0.00
+Chest              10.42   10.42    0.00
+Deltoids           10.00   10.01    0.01
+ErectorSpinae       3.25    3.30    0.05
+Glutes             17.61   17.72    0.10
+Hamstrings          8.43    8.19   -0.25
+Lats               13.18   13.18    0.00
+Quadriceps         13.66   13.58   -0.08
+Triceps             8.93    8.93    0.00
+UpperBack          11.16   11.18    0.02
+
+EFFECT OF P6 BY EXERCISE: plans (of 134) that contain the exercise under A and under P6; only exercises whose count differs
+exercises whose count of plans differs: 0
+
+EFFECT OF P6 BY RELATION: for every relation P6 changes, the plans that contain its exercise under A or P6 and how many of them differ
+   ball-leg-curl/Hamstrings: 1.0 -> 0.8; plans containing the exercise 0; plans that differ 0
+   banded-standing-curl/Hamstrings: 1.0 -> 0.8; plans containing the exercise 0; plans that differ 0
+   leg-curl/Hamstrings: 1.0 -> 0.8; plans containing the exercise 0; plans that differ 0
+   sliding-leg-curl/Hamstrings: 1.0 -> 0.8; plans containing the exercise 90; plans that differ 53
+   tricep-pushdown/Triceps: 1.0 -> 0.9; plans containing the exercise 0; plans that differ 0
+   trx-hamstring-curl/Hamstrings: 1.0 -> 0.8; plans containing the exercise 0; plans that differ 0
+
+EFFECT OF P6 BY GOAL: plans that differ from A, per goal
+   Hypertrophy: scenarios 65; plans that differ from A: P6 39, P2 47
+   Strength: scenarios 69; plans that differ from A: P6 14, P2 14
+
+WHAT THE CORRECTIONS OF THE FIFTH ROUND CHANGED IN BEHAVIOUR: edition 6 against edition 5
+   relations with another proposed, reference-sufficient or legacy value: 0
+   plans that differ between P5 and P6: 0 (of 134)
+   set hashes equal: True
+   Every change of the fifth round is a change of foundation, evidence or label; none is a change of value, so none changes a plan.
+
+set hashes: A 1f18485ab8a3b807, P1 46e37219b56c8a1d, P2 084d684004109f4a, P3 46e37219b56c8a1d, P4 10bdf97506f16068, P5 10bdf97506f16068, P6 10bdf97506f16068, P7 1f18485ab8a3b807
+history: a workout is read with the configuration it was made under and a block keeps the coefficients it was planned with, so none of the variants changes a recorded workout; dStats is what a re-read would say.
+Limits: a simulation of the selector and of the counting on synthetic scenarios; more cover or volume is not demonstrated hypertrophy; the aggregate numbers say how much the generator moves, not whether a variant is better; no coefficient was chosen to make plans look better; the variants are experiments, none is a candidate for activation and none is approved.
+sha256=8e3b8e5453cd55c011efca3f68cb3beb89f72b5c4c155907f2adc841a10d40fc

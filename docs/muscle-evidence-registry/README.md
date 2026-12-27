@@ -17,7 +17,7 @@ Evidence  ->  Inference  ->  Coefficient (future, separate, reviewable)
 | File | Content |
 |---|---|
 | `registry.json` | Manifest: registry and schema version, basis, counts, SHA-256 of each data file (LF-normalised), `coefficientsIncluded: false`. |
-| `sources.json` | 94 sources (`REF-0001` to `REF-0091`, the ids of the audit source register, plus `RX-0001` to `RX-0003` added from reviews) with normalised citation data, what was actually read (`textAccess`) and the verified result and limits as the register states them. `RX-nnnn` is reserved for sources added later. |
+| `sources.json` | 100 sources (`REF-0001` to `REF-0091`, the ids of the audit source register, plus `RX-0001`, `RX-0003` and `RX-0004` to `RX-0010` added from reviews) with normalised citation data, what was actually read (`textAccess`) and the verified result and limits as the register states them. `RX-nnnn` is reserved for sources added later. |
 | `evidence.json` | Evidence links. Id `EV-<source>-<exercise>-<group>`. |
 | `inferences.json` | One inference per relation. Id `INF-<exercise>-<group>`. |
 | `COVERAGE.md`, `legacy-without-evidence.txt` | Generated coverage and gap reports (see below). |
@@ -45,6 +45,14 @@ The registry stores neither the legacy coefficient nor the catalog data: the cat
 7. EMG alone cannot declare `Principal`; a `Solid` foundation needs direct longitudinal hypertrophy evidence; a relation without such evidence says so (`relevantDimensionsLacking`).
 8. No inference carries a coefficient proposal; the manifest hashes pin the content; the set 1 contributions, the priority model and the selection rule are not touched.
 
+## Version 4 (25-12-2026)
+
+Research of the relations that move the generator most (`docs/decimal-contributions/research/RESEARCH-V2.md`). Eight sources were read from an open copy and their state is now `PartialText` with a note of what was read (REF-0001 and REF-0039 as preprints; REF-0006, REF-0017, REF-0024, REF-0026, REF-0036, REF-0037); five sources were added (`RX-0004` to `RX-0008`); 14 evidence links were added and four were regraded from `Direct` to `Indirect` (REF-0036 and REF-0037 trained the Copenhagen adduction exercise, not the exercises they were linked to); 25 inferences were revised. The earlier state of every revised inference is kept in its `previous` field, and the complete files and generated reports of version 3 are kept in `history/registry-v3/` (the reports built on version 3 stay reproducible from there). No class changed except bulgarian-split-squat / Quadriceps (Unknown to Principal on a Weak foundation); no coefficient is stored here.
+
+## Version 5 (25-12-2026, second round)
+
+Details in `docs/decimal-contributions/research/RESEARCH-V3.md`. REF-0012, REF-0043 and REF-0023 were read in part from legal open copies; two sources were added (`RX-0009`, `RX-0010`: surface EMG of the seated row); four links of the Romanian deadlift relations were regraded from `Direct` to `Indirect` (REF-0012 is the same trial as REF-0039; REF-0043 is a secondary analysis of the 45-degree hip extension trial); links were added for the overhead presses (`Indirect`, REF-0009) and for the Smith machine squat (`Direct`, REF-0023); the class and foundation of two press / Triceps relations became RelevantSynergist and Weak; the extrapolation from the seated machine calf raise to the dumbbell variant was recorded with the flag `extrapolation-held`, which makes the inference not traceable for a proposal (the link stays as context). The complete version 4 is in `history/registry-v4/`, next to `history/registry-v3/`; the earlier state of each revised inference is in its `previous` field.
+
 ## Provenance and limits of version 1
 
 Version 3 (24-12-2026) changes only how two sources were accessed: `REF-0047` (Maeo 2021, PMC7969179: introduction, methods and results read; discussion and limitations not verified) and `REF-0005` (Krause Neto 2025, PMC12018462: introduction, methods and part of the results read; forest plots and discussion not read) are now `PartialText`, and `RX-0002` was removed because it duplicated `REF-0039` (Morin 2025). No relation, class or evidence link changed. `REF-0009` (Lanza 2024) stays abstract-only: it is not open access.
@@ -65,3 +73,28 @@ The data files are produced from the dossier by a deterministic script and then 
 ## History
 
 A new registry version never overwrites the previous one: bump `registryVersion`, keep the older inference by id and version in the repository history (git is the history), and record why in `docs/f12-evidence-roadmap.md`. An inference changes state `Provisional` -> `Reviewed` only with a reviewer and a date recorded in the same change.
+
+### Version 6 (third research round, 2026-12-25)
+
+109 sources, 400 evidence links, 479 inferences. Lanza 2024 was read as a complete abstract (the full text is closed); 19 links of bench press variants went from `Direct` to `Indirect`; nine upper-back sources were added (RX-0011 to RX-0019); both seated calf raises have a `Weak` foundation (the magnitude 0.7 is not supported by Kinoshita 2023), so the rule of F12.3, unchanged, proposes no change. Version 5 is kept in `history/registry-v5/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V4.md`.
+
+### Version 7 (fourth research round, 2026-12-25)
+
+110 sources, 400 evidence links, 479 inferences. Decisions of the owner recorded (the definition of UpperBack, the keeping of 1.0 and the withdrawal of 0.7 for both seated calf raises); the seated cable row returns to Unknown / Insufficient (the hint stays Principal); 28 inferences with a Reasonable foundation and no evidence link carry the flag `foundation-without-link`; the per-muscle results of Kinoshita 2023 are in its links; one source added (RX-0020); Lanza 2024 stays abstract only. Version 6 is kept in `history/registry-v6/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V5.md`.
+
+### Eighth research round (2026-12-26): no new version
+
+Registry version 10 is unchanged. The round audited the 273 positive relations with an auxiliary calibration state (A to E, outside the registry) in `docs/decimal-contributions/proposal/CALIBRATION-AUDIT.json`.
+
+### Version 10 (seventh research round, 2026-12-26)
+
+121 sources, 449 evidence links, 479 inferences; no source, link, class, foundation or coefficient changed. Gentil 2013 (RX-0005) and Gentil 2015 (RX-0029) are two different papers whose pulldown groups report the same peak-torque change and whose participants may overlap: they are counted as one body of evidence (a note on both sources and on the lat pulldown, V-bar pulldown, pull-up and chin-up relations). The 11 adductor relations of squats and leg presses carry the observation that the adductors grow about as much as the muscles the exercise trains (scale candidates). Version 9 is kept in `history/registry-v9/`; the narrative is in `docs/decimal-contributions/research/RESEARCH-V8.md`.
+
+### Version 9 (sixth research round, 2026-12-26)
+
+121 sources, 449 evidence links, 479 inferences. The elbow-flexor relations of the rows are decided one by one: the first longitudinal measurement of an elbow flexor after a row is registered (RX-0028, Mannarino 2021, abstract only), so twelve rows rise from Weak to Reasonable (one Direct, eleven Indirect E3) and four stay Weak (E4); lat-pulldown (Direct, RX-0029 Gentil 2015) and v-bar-lat-pulldown rise to Reasonable. The four closed-chain hamstring curls (sliding, ball, TRX, banded) have their link relabelled Indirect and their foundation lowered to Weak. The Romanian deadlifts for the glutes and the calf raises are re-checked without change. RX-0030 and RX-0031 are context. No class and no coefficient changed. Version 8 is kept in `history/registry-v8/`; the narrative is in `docs/decimal-contributions/research/RESEARCH-V7.md`.
+
+### Version 8 (fifth research round, 2026-12-25)
+
+117 sources, 418 evidence links, 479 inferences. The 28 inferences labelled `foundation-without-link` in version 7 are decided one by one: 16 biceps relations of rows lowered to Weak, six curls and five knee-extended calf raises kept at Reasonable with links found in this round, the body-weight calf raise lowered to Weak; no Solid or Reasonable foundation lacks a Direct or Indirect link. Two hip-hinge relations with a Reasonable foundation resting on EMG and biomechanics are labelled `reasonable-without-hypertrophy-evidence`. Seven sources added (RX-0021 to RX-0027); REF-0016 and RX-0019 read in open text (PartialText). No class and no coefficient changed. Version 7 is kept in `history/registry-v7/` with its reports; the narrative is in `docs/decimal-contributions/research/RESEARCH-V6.md` and the decisions in `docs/decimal-contributions/research/INFERENCE-QUALITY-REVIEW.md`.
+

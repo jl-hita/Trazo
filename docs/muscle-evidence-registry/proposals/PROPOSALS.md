@@ -8,11 +8,10 @@ Rule F12.3-1: a foundation of Solid or Reasonable is the minimum to modify a val
 
 | Decision | Relations |
 |---|---|
-| Retain | 121 |
-| ProposeChange | 1 |
-| NotEligible | 348 |
+| Retain | 114 |
+| NotEligible | 357 |
 | NotEvaluable | 7 |
-| PendingReview | 2 |
+| PendingReview | 1 |
 
 Approved by a reviewer: 0. Rejected: 0.
 
@@ -20,34 +19,32 @@ Approved by a reviewer: 0. Rejected: 0.
 
 | Relation | Legacy | Proposed | Class | Foundation | Plausible range | Value chosen by |
 |---|---|---|---|---|---|---|
-| seated-calf-raise / Calves | 1.0 | 0.7 | Principal | Reasonable | 0.5 to 0.9 | ReasonedByProposal20261220 |
 
-### Eligible foundation, legacy retained although the 2026-12-20 proposal differed (6)
+### Eligible foundation, legacy retained although the 2026-12-20 proposal differed (4)
 
 The legacy value lies inside the plausible range, so the evidence does not distinguish it from the proposed value. They stay at the legacy value until evidence can tell them apart.
 
 | Relation | Legacy | 2026-12-20 | Plausible range |
 |---|---|---|---|
-| ball-leg-curl / Hamstrings | 1.0 | 0.8 | 0.6 to 1.0 |
-| banded-standing-curl / Hamstrings | 1.0 | 0.8 | 0.6 to 1.0 |
+| lat-pulldown / Biceps | 0.5 | 0.6 | 0.3 to 0.9 |
 | leg-curl / Hamstrings | 1.0 | 0.8 | 0.6 to 1.0 |
-| sliding-leg-curl / Hamstrings | 1.0 | 0.8 | 0.6 to 1.0 |
 | tricep-pushdown / Triceps | 1.0 | 0.9 | 0.7 to 1.0 |
-| trx-hamstring-curl / Hamstrings | 1.0 | 0.8 | 0.6 to 1.0 |
+| v-bar-lat-pulldown / Biceps | 0.5 | 0.6 | 0.3 to 0.9 |
 
-### Differences of the 2026-12-20 proposal blocked by the foundation threshold: 116
+### Differences of the 2026-12-20 proposal blocked by the foundation threshold: 120
 
 | Group | Blocked | Of which Weak | Of which Insufficient |
 |---|---|---|---|
 | Abdominals | 8 | 6 | 2 |
 | Adductors | 1 | 1 | 0 |
-| Biceps | 9 | 9 | 0 |
+| Biceps | 7 | 7 | 0 |
+| Calves | 2 | 2 | 0 |
 | Chest | 1 | 1 | 0 |
 | Deltoids | 52 | 52 | 0 |
 | ErectorSpinae | 8 | 0 | 8 |
 | Forearms | 3 | 0 | 3 |
 | Glutes | 5 | 0 | 5 |
-| Hamstrings | 10 | 0 | 10 |
+| Hamstrings | 14 | 4 | 10 |
 | Obliques | 2 | 2 | 0 |
 | Quadriceps | 4 | 2 | 2 |
 | RotatorCuff | 1 | 0 | 1 |
@@ -56,7 +53,7 @@ The legacy value lies inside the plausible range, so the evidence does not disti
 
 ### Relations not evaluated
 
-* Class Unknown (no value can be proposed): 261.
+* Class Unknown (no value can be proposed): 258.
 * Outside the model: 7. New relations proposed 2026-12-20 and not eligible: 15.
 * Contradictions between class and legacy (eligible foundation): 0.
 * Relations of the catalog with no inference (not covered): 11.
@@ -67,26 +64,24 @@ The 2026-12-20 proposal differs from the legacy set in 124 relations. No size th
 
 | Minimum change | Differences kept | Of which the rule would propose | Of which blocked by the foundation | Of which the class changes |
 |---|---|---|---|---|
-| 0.1 | 124 | 1 | 116 | 81 |
-| 0.2 | 103 | 1 | 96 | 80 |
-| 0.3 | 72 | 1 | 70 | 59 |
+| 0.1 | 124 | 0 | 120 | 81 |
+| 0.2 | 103 | 0 | 102 | 80 |
+| 0.3 | 72 | 0 | 72 | 59 |
 | 0.5 | 5 | 0 | 5 | 5 |
 
-What-if, not adopted: if Weak foundations could also modify values, the rule would propose 1 changes instead of 1. The owner's threshold stays at Reasonable.
+What-if, not adopted: if Weak foundations could also modify values, the rule would propose 1 changes instead of 0. The owner's threshold stays at Reasonable.
 
 ### What would change for the engine if values were ever activated
 
-The planning code treats a contribution of exactly 1.0 as the primary muscle of an exercise. Relations that would stop being 1.0: 1 under this rule, 48 under the 2026-12-20 proposal as a whole. That is a change of behaviour, not only of degree, and is why activation is a separate decision (F12.6).
+The planning code treats a contribution of exactly 1.0 as the primary muscle of an exercise. Relations that would stop being 1.0: 0 under this rule, 48 under the 2026-12-20 proposal as a whole. That is a change of behaviour, not only of degree, and is why activation is a separate decision (F12.6).
 
-* seated-calf-raise / Calves: 1.0 to 0.7
 
 ### Review coherence (F12.5)
 
-* Families in which a proposed change would widen the spread of one group between members: 1.
-  * F28 / Calves: 0.0 to 0.3
+* Families in which a proposed change would widen the spread of one group between members: 0.
 * Exercises with more than one proposed change: 0.
 * Proposals whose evidence includes sources graded Low or NotAssessable only: 0.
 
 ### Versions and reproduction
 
-Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`3f2e8687162841124e8399c4bc4464ef596766f7b9170358adcea4cb9a1b808c`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.
+Proposal set version 1 is bound to the registry by the hash of `inferences.json` (`e3476bd45efa1fa08a512b5b01ff133792098696380cededcdcf5312319ac238`). A new registry version needs a new proposal set; version 1 stays in the repository history and `ProposalTests` rebuilds it from the inputs and compares byte for byte.

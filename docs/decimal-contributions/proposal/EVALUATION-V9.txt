@@ -1,0 +1,133 @@
+MARGINAL-PARTICIPATION WHAT-IFS on edition 8 (registry version 10): real generator, experimental values, nothing approved, published, sealed or activated
+scenarios=134 relations=479 variants=11 baselineFailures=0
+
+variant              changed  dPlan  dSel  eff/wk  unexpl  dVx  fail
+A legacy                   0      0     0  105.52       0    0     0
+P8 edition 8               4     12    11  105.58       0    0     0
+P9 conservative            0      0     0  105.52       0    0     0
+W1 presses 0.2            14    116    83  106.17       0  116     0
+W2 rows 0.2               14    105    73  105.90       0  105     0
+W3 vertical 0.2           13     39    16  106.54       0   39     0
+W4 all 0.1                42    118   112  106.64       0  118     0
+W5 all 0.2                42    120   114  107.28       0  120     0
+W6 all 0.3                42    120   114  107.68       0  120     0
+W7 presses 0.3            14    116    83  106.63       0  116     0
+W8 rows 0.3               14    108    77  106.22       0  108     0
+columns: changed = relations whose value differs from A; dPlan/dSel = plans (of 134) that differ from A in sets or only in the selection of exercises (a plan is the first block of the scenario); eff/wk = mean effective sets per week per plan.
+unexpl = plans that differ from A although neither contains an exercise the variant touches (expected 0); dVx = plans whose result differs when the relations no catalog list names are dropped (expected 0); fail = scenarios for which the generator produced no plan (technical errors).
+
+   set hashes equal, A and P9: True
+   set hashes equal, A and P8: False (the reference-sufficient variant moves other relations, none of these 42)
+
+EFFECT BY MUSCLE GROUP, PLANS OF THE GENERATOR: mean change in effective sets per week per plan against A (each plan read with its own set), over the plans that exist in both
+group                  A      P8      P9      W1      W2      W3      W4      W5      W6      W7      W8
+Abductors           0.39    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Adductors           3.74    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Biceps              7.71    0.02    0.00    0.10    0.10    0.02    0.11    0.09    0.02    0.10    0.10
+Calves              2.76    0.00    0.00    0.02    0.02    0.00    0.02    0.02    0.02    0.02    0.02
+Chest              10.42    0.00    0.00    0.11    0.05    0.00    0.11    0.07   -0.06    0.06    0.04
+Deltoids            9.70    0.01    0.00    0.41    0.27    0.50    0.52    1.16    2.06    1.01    0.70
+ErectorSpinae       0.99    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Glutes             17.61    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Hamstrings          8.18    0.02    0.00    0.01   -0.01    0.00    0.01    0.03    0.04    0.01    0.02
+Lats               11.60    0.03    0.00   -0.05   -0.02   -0.05   -0.02   -0.12   -0.36   -0.05   -0.07
+Quadriceps         13.66    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Triceps             8.93   -0.01    0.00   -0.04   -0.10    0.01   -0.06   -0.11   -0.16   -0.10   -0.11
+UpperBack           9.83   -0.00    0.00    0.10    0.07    0.54    0.44    0.63    0.60    0.06    0.00
+columns: the variants in the order of the table above without A; P8 and P9 are the formal variants, W1 to W8 the one-family what-ifs.
+
+EFFECT BY MUSCLE GROUP, RE-READ: the plans of A read with the coefficients of the variant (the same workouts, another accounting): mean change in effective sets per week
+group                 P8      P9      W1      W2      W3      W4      W5      W6      W7      W8
+Abductors           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Adductors           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Biceps              0.07    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Calves              0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Chest               0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Deltoids            0.00    0.00    1.55    1.27    0.40    1.81    3.61    5.42    2.32    1.90
+ErectorSpinae       0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Glutes              0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Hamstrings          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Lats                0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Quadriceps          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+Triceps             0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+UpperBack           0.00    0.00    0.00    0.00    0.66    0.33    0.66    0.99    0.00    0.00
+A group moves in the re-read when its coefficients change, whatever the generator does; a group that moves in the plans and not in the re-read moved because the generator chose other exercises.
+
+EFFECT BY EXERCISE: plans (of 134) that contain the exercise under A and under the variant; only exercises whose count differs (up to 12 per variant, the largest changes first)
+P8 edition 8: exercises whose count differs 1; hammer-curl 38->37
+P9 conservative: exercises whose count differs 0
+W1 presses 0.2: exercises whose count differs 7; face-pull 42->0, seated-dumbbell-lateral-raise 97->109, incline-bench-y-raise 103->112, lateral-raise 11->5, dumbbell-reverse-fly 31->34, cable-overhead-tricep-extension 49->47, hammer-curl 38->37
+W2 rows 0.2: exercises whose count differs 6; face-pull 42->13, seated-dumbbell-lateral-raise 97->110, incline-bench-y-raise 103->111, lateral-raise 11->5, cable-overhead-tricep-extension 49->47, hammer-curl 38->37
+W3 vertical 0.2: exercises whose count differs 4; seated-dumbbell-lateral-raise 97->108, dumbbell-reverse-fly 31->34, incline-bench-y-raise 103->106, face-pull 42->40
+W4 all 0.1: exercises whose count differs 9; incline-bench-y-raise 103->0, shrug 0->94, face-pull 42->5, dumbbell-shrug 0->18, seated-dumbbell-lateral-raise 97->109, lateral-raise 11->5, dumbbell-reverse-fly 31->34, cable-overhead-tricep-extension 49->47, hammer-curl 38->37
+W5 all 0.2: exercises whose count differs 10; incline-bench-y-raise 103->0, shrug 0->94, face-pull 42->4, dumbbell-shrug 0->20, seated-dumbbell-lateral-raise 97->82, lateral-raise 11->3, dumbbell-reverse-fly 31->27, cable-overhead-tricep-extension 49->47, hammer-curl 38->37, machine-reverse-fly 6->5
+W6 all 0.3: exercises whose count differs 9; incline-bench-y-raise 103->0, shrug 0->94, face-pull 42->4, dumbbell-shrug 0->20, seated-dumbbell-lateral-raise 97->79, lateral-raise 11->2, dumbbell-reverse-fly 31->24, machine-reverse-fly 6->4, hammer-curl 38->37
+W7 presses 0.3: exercises whose count differs 8; face-pull 42->4, seated-dumbbell-lateral-raise 97->109, incline-bench-y-raise 103->112, lateral-raise 11->5, cable-overhead-tricep-extension 49->47, dumbbell-reverse-fly 31->29, hammer-curl 38->37, machine-reverse-fly 6->5
+W8 rows 0.3: exercises whose count differs 7; face-pull 42->11, seated-dumbbell-lateral-raise 97->110, incline-bench-y-raise 103->113, lateral-raise 11->5, dumbbell-reverse-fly 31->27, cable-overhead-tricep-extension 49->47, hammer-curl 38->37
+
+EFFECT BY GOAL: plans that differ from A, per goal (scenarios per goal in the first column)
+variant              Hypertrophy(65)    Strength(69)
+P8 edition 8                       9               3
+P9 conservative                    0               0
+W1 presses 0.2                    55              61
+W2 rows 0.2                       54              51
+W3 vertical 0.2                   27              12
+W4 all 0.1                        55              63
+W5 all 0.2                        57              63
+W6 all 0.3                        57              63
+W7 presses 0.3                    55              61
+W8 rows 0.3                       57              51
+
+DECOMPOSITION BY FAMILY: the plans that contain the family, how they differ and what enters and leaves them
+Anterior-deltoid relations of presses, push-ups and dips at 0.2 (W1 presses 0.2, relations bench-press, chest-press-machine, close-grip-bench-press, db-bench-press, incline-bench-press, incline-db-press, incline-push-ups, knee-push-ups, parallel-bar-dips, paused-bench-press, push-up, smith-machine-bench-press, smith-machine-incline-bench-press, weighted-dip / Deltoids):
+   plans that contain one of the exercises under A or the variant: 134; plans that differ: 116; of them only in sets: 64, in the selection of exercises: 52; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Deltoids: A 10.45, variant 10.68
+   exercises that enter the plans that differ: seated-dumbbell-lateral-raise 14, incline-bench-y-raise 9, dumbbell-reverse-fly 7
+   exercises that leave them: face-pull 42, lateral-raise 6, dumbbell-reverse-fly 4, cable-overhead-tricep-extension 2, seated-dumbbell-lateral-raise 2, hammer-curl 1
+Posterior-deltoid relations of the rows at 0.2 (W2 rows 0.2, relations band-row, barbell-row, bent-knee-inverted-row, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, dumbbell-bent-over-row, inverted-row, kneeling-cable-row, one-arm-seated-cable-row, seated-cable-row, single-arm-db-row, wide-grip-seated-cable-row / Deltoids):
+   plans that contain one of the exercises under A or the variant: 116; plans that differ: 105; of them only in sets: 63, in the selection of exercises: 42; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Deltoids: A 10.69, variant 10.91
+   exercises that enter the plans that differ: seated-dumbbell-lateral-raise 13, incline-bench-y-raise 8, dumbbell-reverse-fly 4
+   exercises that leave them: face-pull 29, lateral-raise 6, dumbbell-reverse-fly 4, cable-overhead-tricep-extension 2, hammer-curl 1
+Upper-back relations of the vertical pulls at 0.2 (W3 vertical 0.2, relations assisted-pull-ups, band-lat-pulldown, chin-ups, lat-pulldown, negative-pull-up, pull-up, v-bar-lat-pulldown, weighted-pull-up / UpperBack):
+   plans that contain one of the exercises under A or the variant: 94; plans that differ: 39; of them only in sets: 27, in the selection of exercises: 12; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of UpperBack: A 11.44, variant 11.98
+   exercises that enter the plans that differ: seated-dumbbell-lateral-raise 11, dumbbell-reverse-fly 3, incline-bench-y-raise 3
+   exercises that leave them: face-pull 2
+The 42 marginal relations at 0.2, read on the deltoids (W5 all 0.2, relations assisted-pull-ups, band-lat-pulldown, band-row, barbell-row, bench-press, bent-knee-inverted-row, chest-press-machine, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, chin-ups, close-grip-bench-press, db-bench-press, dumbbell-bent-over-row, incline-bench-press, incline-db-press, incline-push-ups, inverted-row, knee-push-ups, kneeling-cable-row, lat-pulldown, negative-pull-up, one-arm-seated-cable-row, parallel-bar-dips, paused-bench-press, pull-up, push-up, seated-cable-row, single-arm-db-row, smith-machine-bench-press, smith-machine-incline-bench-press, v-bar-lat-pulldown, weighted-dip, weighted-pull-up, wide-grip-seated-cable-row / Deltoids):
+   plans that contain one of the exercises under A or the variant: 134; plans that differ: 120; of them only in sets: 6, in the selection of exercises: 114; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Deltoids: A 10.46, variant 11.57
+   exercises that enter the plans that differ: shrug 94, dumbbell-shrug 20, dumbbell-reverse-fly 4
+   exercises that leave them: incline-bench-y-raise 103, face-pull 38, seated-dumbbell-lateral-raise 15, dumbbell-reverse-fly 8, lateral-raise 8, cable-overhead-tricep-extension 2
+The 42 marginal relations at 0.2, read on the upper back (W5 all 0.2, relations assisted-pull-ups, band-lat-pulldown, band-row, barbell-row, bench-press, bent-knee-inverted-row, chest-press-machine, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, chin-ups, close-grip-bench-press, db-bench-press, dumbbell-bent-over-row, incline-bench-press, incline-db-press, incline-push-ups, inverted-row, knee-push-ups, kneeling-cable-row, lat-pulldown, negative-pull-up, one-arm-seated-cable-row, parallel-bar-dips, paused-bench-press, pull-up, push-up, seated-cable-row, single-arm-db-row, smith-machine-bench-press, smith-machine-incline-bench-press, v-bar-lat-pulldown, weighted-dip, weighted-pull-up, wide-grip-seated-cable-row / UpperBack):
+   plans that contain one of the exercises under A or the variant: 134; plans that differ: 120; of them only in sets: 6, in the selection of exercises: 114; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of UpperBack: A 10.97, variant 11.68
+   exercises that enter the plans that differ: shrug 94, dumbbell-shrug 20, dumbbell-reverse-fly 4
+   exercises that leave them: incline-bench-y-raise 103, face-pull 38, seated-dumbbell-lateral-raise 15, dumbbell-reverse-fly 8, lateral-raise 8, cable-overhead-tricep-extension 2
+The 42 marginal relations at 0.3, read on the deltoids (W6 all 0.3, relations assisted-pull-ups, band-lat-pulldown, band-row, barbell-row, bench-press, bent-knee-inverted-row, chest-press-machine, chest-supported-db-row, chest-supported-kettlebell-row, chest-supported-machine-row, chest-supported-t-bar-row, chin-ups, close-grip-bench-press, db-bench-press, dumbbell-bent-over-row, incline-bench-press, incline-db-press, incline-push-ups, inverted-row, knee-push-ups, kneeling-cable-row, lat-pulldown, negative-pull-up, one-arm-seated-cable-row, parallel-bar-dips, paused-bench-press, pull-up, push-up, seated-cable-row, single-arm-db-row, smith-machine-bench-press, smith-machine-incline-bench-press, v-bar-lat-pulldown, weighted-dip, weighted-pull-up, wide-grip-seated-cable-row / Deltoids):
+   plans that contain one of the exercises under A or the variant: 134; plans that differ: 120; of them only in sets: 6, in the selection of exercises: 114; plans where the family leaves the plan: 0
+   in the plans that differ, mean effective sets per week of Deltoids: A 10.46, variant 12.48
+   exercises that enter the plans that differ: shrug 94, dumbbell-shrug 20, dumbbell-reverse-fly 2
+   exercises that leave them: incline-bench-y-raise 103, face-pull 38, seated-dumbbell-lateral-raise 18, dumbbell-reverse-fly 9, lateral-raise 9, machine-reverse-fly 2
+
+PLAN DIVERSITY (not a quality measure): mean number of distinct exercises per plan and mean number of exercises per plan that load the muscle with a contribution of at least 0.5
+   A legacy               17.69
+   P8 edition 8           17.68
+   P9 conservative        17.69
+   W1 presses 0.2         17.49
+   W2 rows 0.2            17.56
+   W3 vertical 0.2        17.80
+   W4 all 0.1             17.52
+   W5 all 0.2             17.25
+   W6 all 0.3             17.21
+   W7 presses 0.3         17.47
+   W8 rows 0.3            17.53
+A larger number of different exercises is not presented as an improvement: the generator moves, and whether it moves toward a better representation of the stimulus is a question for the contribution estimates and their evidence, not for this count.
+
+WHAT THE EIGHTH ROUND CHANGED IN BEHAVIOUR (the formal variants)
+   plans that differ between A and P9: 0 (of 134)
+
+set hashes: A 1f18485ab8a3b807, P8 8ec99b07aadf2bc0, P9 1f18485ab8a3b807, W1 d8912f13166bb15a, W2 9984a2b76503d55c, W3 6bf6b1d3022d8df9, W4 04e52bc3dae4a2c5, W5 5237eb073ca1e15b, W6 5e2ef37a6dac4b4d, W7 8f995a50bde3e264, W8 e64f0ab875798de6
+history: a workout is read with the configuration it was made under and a block keeps the coefficients it was planned with, so none of the variants changes a recorded workout; the re-read table is what a re-accounting would say.
+Limits: a simulation of the selector and of the counting on synthetic scenarios; more cover or volume is not demonstrated hypertrophy; the aggregate numbers say how much the generator moves, not whether a variant is better; no variant is approved.
+sha256=e72045ce7bd593b4f6b1b931a2f8f6278871fd53b0f4c60e9463d3fde2e70094
