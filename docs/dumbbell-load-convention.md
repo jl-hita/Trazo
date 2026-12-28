@@ -28,10 +28,15 @@ In the app, an exercise with dumbbells shows a small "i" next to the weight that
   `DumbbellConvention.TotalLoadKg(weight, repetitions, dumbbells)` summed over the sets, null before `DumbbellConvention.EffectiveFrom` and for unclassified exercises.
   What a logged repetition is: a set of any exercise stores ONE weight and ONE repetition count (`ProgressSetRow`: weight, repetitions, set number); it never stores a side.
   For a two-handed or two-dumbbell exercise every repetition lifts the whole load, so `weight x repetitions x dumbbells` is the external load moved (two 20 kg dumbbells, 10 repetitions: 400 kg).
-  For an exercise done one side at a time (`isUnilateral`: single-arm row, single-leg calf raise, lunges, split squat) the engine treats a set as done on both sides (its time doubles), but the log does not say
-  whether the repetitions are per side or the total of an alternating walk, nor whether the second side matched the first. Doubling would invent the second side and not doubling would drop it, so
-  **`totalLoadKg` is null for every one-sided exercise** and only `volumeKg` (as logged) exists for it. Number of dumbbells is not number of limbs: a lunge with two dumbbells and a row with one both go through the same missing fact.
-  What is missing is a repetition basis per set (per side / total) that the app would ask for; until the product defines it and the app records it, no total is computed. This is the minimal solution; it is not built.
+  **One-sided exercises (`isUnilateral`): repetitions are entered PER SIDE** (decided 29 December 2026: 20 kg, 10 repetitions with each arm is entered as 10, not 20). The total external load is then
+  `weight x repetitions x dumbbells carried in each repetition x 2 sides` (single-arm row, 20 kg, 10 per arm: 400 kg; walking lunge with 12 kg dumbbells, 10 per leg: 12 x 10 x 2 x 2 = 480 per set).
+  Dumbbells and sides are separate factors: a lunge with two dumbbells does not count twice for the dumbbells and again "for the number of limbs". A two-sided exercise is never multiplied by sides.
+  The factor 2 assumes both sides were done with the same weight and repetitions, which is what the plan prescribes; unequal sides are not recorded.
+  **Historical logs.** Before this convention the repetitions of a one-sided exercise could be per side or in total, and nothing says which. They are never reinterpreted, multiplied or recomputed. The log carries an explicit
+  marker `WorkoutLog.RepetitionConvention` (0 = not stated, the value of every existing log; 1 = per side), sent as `repetitionConvention: 1` by the app version that shows the per-side wording and only when the session has a
+  one-sided exercise. A date would be less reliable: a user on the previous app version keeps logging in the old, ambiguous way after any date. Without the marker, `totalLoadKg` is null for a one-sided exercise;
+  `volumeKg`, the one-repetition-maximum estimate and the history keep their meaning (they use the logged number as logged). Without a classified number of dumbbells (custom exercises, bodyweight, assisted, machines) no total is computed either.
+  The flag `isUnilateral` of the seed was audited: its 18 exercises are the single-limb ones; `cable-pallof-press`, `dead-bug` and `side-plank` are done on both sides but not flagged (no external load classified, so no total is affected; the flag also feeds time estimation and the selection fingerprint, so it is not changed here).
   `totalLoadKg` is not hypertrophy volume: stimulus and weekly volume count sets (weighted by muscle contribution), never kilograms, and only the progress view reads this field (a test enforces it).
 
 ## Classification (reviewed one by one from each exercise's own instructions)

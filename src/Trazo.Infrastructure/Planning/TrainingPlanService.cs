@@ -155,15 +155,20 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     private Dictionary<string, string>? _loadModes;
     private Dictionary<string, int?>? _dumbbellCounts;
+    private HashSet<string>? _oneSided;
 
     /// <summary>What the weight of a set means, once per request: the prescription does not store it, the catalog does.</summary>
     private async Task EnsureLoadModesAsync(CancellationToken ct)
     {
-        if (_loadModes is not null && _dumbbellCounts is not null) return;
-        var rows = await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.LoadMode, e.DumbbellCount }).ToListAsync(ct);
+        if (_loadModes is not null && _dumbbellCounts is not null && _oneSided is not null) return;
+        var rows = await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.LoadMode, e.DumbbellCount, e.IsUnilateral }).ToListAsync(ct);
+        _oneSided = rows.Where(e => e.IsUnilateral).Select(e => e.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
         _loadModes = rows.ToDictionary(e => e.Id, e => e.LoadMode, StringComparer.OrdinalIgnoreCase);
         _dumbbellCounts = rows.ToDictionary(e => e.Id, e => e.DumbbellCount, StringComparer.OrdinalIgnoreCase);
     }
+
+    /// <summary>Whether the exercise is done one side at a time: the app then asks for the repetitions of ONE side (docs/dumbbell-load-convention.md).</summary>
+    private bool IsOneSided(string exerciseId) => _oneSided is not null && _oneSided.Contains(exerciseId);
 
     /// <summary>The dumbbells that carry one set of an exercise (docs/dumbbell-load-convention.md); null when it is not a dumbbell exercise or is not classified.</summary>
     private int? DumbbellCountOf(string exerciseId) =>
@@ -2202,6 +2207,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             SessionRpe = log.SessionRpe, PainReported = log.Pain, Notes = log.Notes,
             ExerciseFeedbackJson = ExerciseFeedbackText(log),
             MuscleFeedbackJson = MuscleAnswers.Serialize(log.MuscleFeedback),
+            RepetitionConvention = log.RepetitionConvention,
             LoadAnswersJson = LoadAnswers.Serialize((log.LoadAnswers ?? [])
                 .Where(a => prescribed.Any(e => string.Equals(e.ExerciseId, a.ExerciseId, StringComparison.OrdinalIgnoreCase))).ToList())
         };
@@ -3921,7 +3927,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 ? withheld ? Withheld(replaced) : replaced
                 : null,
             client.Techniques ? e.Technique : null,
-            LoadModeOf(e.ExerciseId), x.Held, DumbbellCountOf(e.ExerciseId)); }).ToList(),
+            LoadModeOf(e.ExerciseId), x.Held, DumbbellCountOf(e.ExerciseId), IsOneSided(e.ExerciseId)); }).ToList(),
         log is null ? null : new LogView(
             log.Id, log.LoggedAt, log.Outcome.ToString(), log.NonCompletionReason, log.Recovery, log.SessionRpe, log.PainReported, log.Notes,
             (client.Techniques ? log.Sets : log.Sets.Main()).OrderBy(s => s.ExerciseId, StringComparer.Ordinal).ThenBy(s => s.SetNumber).ThenBy(s => s.SegmentIndex)

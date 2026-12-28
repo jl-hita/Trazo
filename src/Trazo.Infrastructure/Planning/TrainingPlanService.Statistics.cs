@@ -14,7 +14,7 @@ public sealed partial class TrainingPlanService
         var rows = await (from set in db.WorkoutSetLogs.AsNoTracking()
                           join log in db.WorkoutLogs.AsNoTracking() on set.WorkoutLogId equals log.Id
                           where log.UserId == userId && set.Completed
-                          select new { set.ExerciseId, LogId = log.Id, LoggedAt = log.PerformedAt, set.WeightKg, set.Repetitions, set.SetNumber, set.SegmentIndex }).ToListAsync(ct);
+                          select new { set.ExerciseId, LogId = log.Id, LoggedAt = log.PerformedAt, set.WeightKg, set.Repetitions, set.SetNumber, set.SegmentIndex, log.RepetitionConvention }).ToListAsync(ct);
         var ids = rows.Select(r => r.ExerciseId).Distinct().ToList();
         var context = await CurrentEngineContextAsync(ct);
         // The exercise list of the progress tab shows what was DONE, with the catalog name: nothing in it depends on a muscle model, so every performed exercise is listed
@@ -33,7 +33,7 @@ public sealed partial class TrainingPlanService
         var plan = await ActivePlanAsync(userId, ct);
         var historical = await HistoricalInfoAsync(rows.Select(r => (r.LogId, r.LoggedAt)).DistinctBy(r => r.LogId).ToList(), ids, ct);
         return ProgressCalculator.Build(
-            rows.Select(r => new ProgressSetRow(r.ExerciseId, r.LogId, r.LoggedAt, r.WeightKg, r.Repetitions, r.SetNumber, r.SegmentIndex)).ToList(),
+            rows.Select(r => new ProgressSetRow(r.ExerciseId, r.LogId, r.LoggedAt, r.WeightKg, r.Repetitions, r.SetNumber, r.SegmentIndex, r.RepetitionConvention)).ToList(),
             info, zone, Today, plan?.SessionsPerPeriod ?? 0, plan is null ? null : await ProgramOfAsync(plan, ct), logId => historical.GetValueOrDefault(logId) ?? new Dictionary<string, ProgressExerciseInfo>());
     }
 

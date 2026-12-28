@@ -9,7 +9,7 @@ public sealed record ParsedLog(
     IReadOnlyList<ParsedSet> Sets, IReadOnlyDictionary<string, ExerciseFeedbackInput>? ExerciseFeedback = null,
     DateTimeOffset? PerformedAt = null, Guid? ClientRequestId = null,
     IReadOnlyDictionary<string, MuscleFeedbackInput>? MuscleFeedback = null,
-    IReadOnlyList<LoadAnswer>? LoadAnswers = null);
+    IReadOnlyList<LoadAnswer>? LoadAnswers = null, int RepetitionConvention = 0);
 
 public sealed record ParsedLogResult(ParsedLog? Log, IReadOnlyDictionary<string, string[]> Errors)
 {
@@ -126,10 +126,11 @@ public static class LogSessionValidator
 
         if (request.PerformedAt is { } performed && performed.Year < 2000) Fail("performedAt", "La fecha del entrenamiento no es válida.");
         if (request.ClientRequestId == Guid.Empty) Fail("clientRequestId", "El identificador de la petición no es válido.");
+        if (request.RepetitionConvention is not (null or 0 or 1)) Fail("repetitionConvention", "Usa 1 (repeticiones por lado) o no lo envíes.");
 
         if (errors.Count > 0) return new(null, errors.ToDictionary(p => p.Key, p => p.Value.ToArray()));
         return new(new ParsedLog(outcome, reason!, recovery!, request.SessionRpe, request.PainReported ?? false, notes, sets, feedback,
-                request.PerformedAt, request.ClientRequestId, muscles, LoadAnswers.Parse(request.LoadAnswers)),
+                request.PerformedAt, request.ClientRequestId, muscles, LoadAnswers.Parse(request.LoadAnswers), request.RepetitionConvention ?? 0),
             new Dictionary<string, string[]>());
     }
 
