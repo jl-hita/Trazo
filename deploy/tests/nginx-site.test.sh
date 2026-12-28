@@ -42,7 +42,13 @@ PY
 API=$!
 trap 'kill $API' EXIT
 nginx -t
-systemctl restart nginx
+if ! systemctl restart nginx; then
+  # El mensaje de systemctl no dice la causa: se vuelca antes de fallar.
+  systemctl status nginx --no-pager --full >&2 || true
+  journalctl -xeu nginx --no-pager -n 50 >&2 || true
+  ss -ltnp >&2 || true
+  exit 1
+fi
 sleep 2
 
 check() { bash "$REPO/deploy/scripts/check-trazo-public-routes.sh" "https://$HOST" --insecure --resolve "$HOST:443:127.0.0.1"; }
