@@ -61,3 +61,16 @@ A rollback to the previous configuration is a new log line pointing at it; the a
 
 ## The seeder holds uncovered exercises inactive
 A new exercise the seed marks active is inserted inactive while the configuration in force does not cover it (see "How the first release passes the smoke" in [ci-and-deployment.md](ci-and-deployment.md)). The validation of a declaration therefore accepts one difference: the catalog row inactive and the declaration active, for an exercise the configuration in force does not know (V-A41). After the addition is activated, the exercise is switched on by the next seeder run (the next API start).
+
+## Operator runbook: publishing and activating the D-35 addition
+Nothing below has been run. The content of the declaration was authorised provisionally on 22 December 2026 (D-35; see `alternatives-d35.md`, `pullover-decision-d38.md`); **publishing and activating it on production is a separate operation that the owner performs or explicitly orders.** The console shows "No disponible ahora" until steps 1 and 2 are done; that message is correct, not a defect.
+
+1. **Two-factor on the account.** In the admin console, in the account security section, turn on two-factor authentication for the superadmin account and keep its recovery codes. The operations refuse accounts without it, and it cannot be simulated or bypassed.
+2. **Switch the operations on, for the shortest time.** On the server, add `EngineConfig__AuthenticatedOperations=true` to `/etc/trazo/trazo.env` (root-only file; keep a copy first) and `sudo systemctl restart trazo`. Check `/health/ready` afterwards.
+3. **Validate** in *Motor → Propuestas* (catalog addition `d35-two-exercises`). Read the findings and the three hashes it shows (parent set, parent model, manifest). Nothing is written.
+4. **Publish** with a fresh proof (password or recent Google token plus a one-use code). The publication is bound to the hashes of that validation; if anything changed in between it is refused. Publishing activates nothing.
+5. **Activate** with a second proof, a reason and a reference. Configuration 2 is then in force; roll back with the panel's rollback (a new line in the log, nothing is deleted) if anything looks wrong.
+6. **Restart the service** (`sudo systemctl restart trazo`): the seeder then switches `seated-dumbbell-overhead-tricep-extension` on, now that it is covered. Check `/api/v1/exercises` lists 153 active exercises and `/health/ready` shows `configId` 2.
+7. **Switch the operations off again**: remove the line, restart, and check the panel shows them unavailable. Leaving them on permanently widens the attack surface for no benefit between operations; the gate (superadmin, two-factor, fresh proof, hashes) stays in force while they are on.
+
+Rollback of the whole thing: roll back the activation (step 5), restart; the exercise is held inactive again by the seeder (an active seed exercise the configuration in force does not cover is held inactive).
