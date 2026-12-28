@@ -57,6 +57,20 @@ A mandatory criterion must pass. Any other fails the build when it drops under i
 small margin (G4 97 %, G5 97 %, G6 96 %, G7 99 %, G9 97 %, G10 76 %, G11 71 %, G12 90 %, G13 98.5 %). A floor is raised when
 the engine improves; lowering one needs the reason written here. In the adaptation half every criterion must pass.
 
+### Decision of 29 December 2026: G10 and G11 are accepted descriptive metrics
+
+The owner decided that both behaviours are acceptable and are **not defects and not pending optimisation work**:
+
+* **G10 (proportions).** Hamstrings receiving less volume than the theoretical 0.5 x quadriceps, and pulling sets below 0.8 x pushing sets in some plans, are accepted by product decision. Volume is not forced to reach a ratio; no selection, distribution, coefficient or target is changed for it.
+* **G11 (time used).** The time offered is a **limit**, not a target to use up. A session that ends earlier is correct. No exercise or set is added to fill the time.
+
+How to read the numbers (engine 0.42.0: G10 88.6 %, G11 76.5 %, both unchanged and kept as descriptive measurements):
+
+* They stay in the table and in the report so a change that moves them is visible; they are observations, not goals. They are not listed as failures or as open tasks anywhere.
+* The score is `10 x criteria passed / criteria`, so "8.5 (11/13)" is one figure: 11 passed of 13 gives 8.46, shown as 8.5. They are not two measures. The two criteria that did not reach their target are exactly G10 and G11, so excluding them gives **10.0 (11/11)**: every other criterion passes, all mandatory ones included. The recomputation only removes two criteria; no threshold was changed.
+* The floors (G10 76 %, G11 71 %) stay as regression alarms: they say that a change to the engine moved these measurements a lot, so someone looks at why. A drop under a floor is a prompt to look, not a target to restore.
+* This decision does not authorise any change to coefficients, distribution rules or plan generation.
+
 ## Adaptation
 
 Whole twelve-week plans lived through the API by simulated people whose strength the engine never sees

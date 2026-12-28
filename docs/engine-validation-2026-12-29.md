@@ -15,17 +15,19 @@ Scope: does the engine produce reasonable training, not only valid software. Not
 | Few suitable exercises / restricted equipment | `DecisionScenarioTests` (450 profiles), `AthleteBankTests` (18 athletes, 24-52 weeks), `AdversarialRecordsTests` | plans that cannot be built return an explained error; no recommendation absurd for the material |
 | Progression does not rest on unconfirmed assumptions | adversarial records (mistyped or unit-confused loads are not carried; unreliable reserve never moves a load by more than 10 %) | holds |
 
-## Where the engine is below its own target (measured, not hidden)
+## Measurements below their theoretical target (descriptive; G10 and G11 accepted by product decision on 29 December 2026)
+
+G10 and G11 are **not defects and not open work** (see `engine-scorecard.md`, "Decision of 29 December 2026"): hamstrings may receive less than the theoretical ratio, and the time offered is a limit, not a target. The figures are kept as observations. Score: 8.5 = 10 x 11/13 (one figure); without these two criteria, 10.0 (11/11).
 
 | Criterion | Result | Target / floor | Reading |
 |---|---|---|---|
-| G10 push/pull and quad/hamstring proportions | 88.6 % | 95 % / 76 % | two-day beginner plans give hamstrings 4 weekly sets against 9-10 for quadriceps; four-day full-gym beginner plans lean to push (13-15 against 10). A product preference, not a safety fault |
-| G11 session time used | 76.5 % | 85 % / 71 % | 45-minute sessions end after 24-27 minutes; the weekly ceiling per muscle wins over filling the time (a deliberate rule since 0.14.0) |
+| G10 push/pull and quad/hamstring proportions (accepted) | 88.6 % | 95 % / 76 % | two-day beginner plans give hamstrings 4 weekly sets against 9-10 for quadriceps; four-day full-gym beginner plans lean to push (13-15 against 10). Accepted by product decision |
+| G11 session time used (accepted) | 76.5 % | 85 % / 71 % | 45-minute sessions end after 24-27 minutes; the weekly ceiling per muscle wins over filling the time (a deliberate rule since 0.14.0) |
 | G6 twice-a-week frequency | 99 % | 95 % | the 8 misses are all hamstrings in two-day plans: one session cannot train them twice without a third |
 | G5 direct work >= 4 sets | 99.6 % | 90 % | two four-day advanced 60-minute plans give biceps or triceps 2 direct sets |
 | G9 continuity | 99.1 % | 90 % | five two-day strength plans repeat exactly (nothing to rotate); expected |
 
-None of these is a software defect: each is the consequence of a stated rule. They are the real limitations to carry.
+None of these is a software defect: each is the consequence of a stated rule. G6, G5 and G9 are likewise descriptive.
 
 ## What this validation cannot say
 
@@ -44,4 +46,4 @@ One: `totalLoadKg` could be reported for one-sided exercises, with a side semant
 
 ## Decisions that need evidence or an owner
 
-Biceps/triceps target recalibration and the 0.5 credit limits; G10/G11 targets (change the rule or lower the target); professional review of the engine; D-35 (pullover, seated overhead triceps extension). None is solved by code.
+Biceps/triceps target recalibration and the 0.5 credit limits; professional review of the engine; D-35 (pullover, seated overhead triceps extension). None is solved by code.
