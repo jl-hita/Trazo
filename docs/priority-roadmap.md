@@ -250,6 +250,7 @@ batería de P5 empieza con P0 porque protege sus cambios.
 | P5-2 | Métricas y comparación de políticas | R9–R10; consentimiento en la app | P1-2, P2-1 | Hecho: servidor, interruptor, política y consentimiento de salud; sin probar en un dispositivo | #260, #263, #264, Trazo.Android#117 | `research-consent.md` |
 | P6-1 | Recomendaciones explicables | Formato común, confianza y confirmación | P4, P5-2 | Hecho: API y pantalla; umbrales sin validar; sin probar en un dispositivo | #261, Trazo.Android#114 | `recommendations.md` |
 | P7-2 | Calidad de 5 y 6 días | Variedad, rotación entre bloques, sin relleno | P7-1 | Hecho: accesorios renovados entre bloques (motor 0.14.0); las sesiones largas siguen sin llenar el tiempo | #262 | `validation-scenarios.md`, `ManyDaysQualityTests` |
+| X-2 | Semántica de cargas con mancuernas (auditoría transversal) | Definir y documentar una convención inequívoca; verificar catálogo, Android, backend, historial, progresión, disponibilidad, e1RM y tonelaje; preservar la interpretación histórica; pruebas de contrato y regresión | Auditoría de código y catálogo; decisión del titular antes de cualquier cambio de comportamiento | Pendiente | | `dumbbell-load-semantics.md` (por crear en la auditoría) |
 | L-REV | Revisar las exclusiones por lesión (titular, idealmente con un entrenador o fisioterapeuta) | Cada zona revisada, en especial lo decidido con evidencia débil en `exercise-review.md` | Después de este roadmap y de los bloqueantes de lanzamiento | Pendiente | | |
 
 ### Registro de decisiones
@@ -293,6 +294,29 @@ Diseño completo en [premium-decision-explanations.md](premium-decision-explanat
 - **Dependencias:** F5 (traza), F9 (el observador de producción lo ocupa la dirección por objetivo: hay que componerlos), F10 (leer cada registro con su configuración), F12 (solo para la fuerza de la base; no bloquea). Sin migración ni endpoint hasta F13.2–F13.4.
 - **Criterio de aceptación global:** ninguna explicación afirma más de lo que el registro demuestra; el plan generado es byte a byte idéntico con y sin grabador; Free no recibe razones de decisiones que no existen (planes manuales); el cliente Android no es la única barrera.
 - **Estado:** Propuesta (no Hecho, no En curso). Decisiones del propietario pendientes: ver D-122 a D-125 del dossier.
+
+### X-2 · Semántica de las cargas con mancuernas — Pendiente de auditoría y decisión
+
+**Objetivo:** que una carga registrada con mancuernas tenga el mismo significado en todas las partes de TRAZO y que la persona pueda registrar el peso de forma inequívoca. La hipótesis inicial para evaluar es registrar el peso de **una mancuerna** incluso en ejercicios bilaterales; no queda aprobada como contrato definitivo hasta completar la auditoría de extremo a extremo.
+
+**Alcance de la auditoría (solo lectura):**
+- Inventariar todos los ejercicios del catálogo que usan mancuernas y distinguir, con datos reales del ejercicio, si se utiliza una o dos; no deducirlo únicamente de `isUnilateral`.
+- Seguir el significado de `WeightKg` y de las cargas derivadas desde Android hasta API, persistencia, historial, estadísticas y motor.
+- Revisar progresión, disponibilidad de cargas, incrementos reales, recomendaciones Premium, estimación de 1RM y comparabilidad entre sesiones y ejercicios.
+- Auditar por separado el tonelaje/volumen externo: determinar si se quiere representar carga por implemento o suma de cargas y cómo se computa para ejercicios unilaterales y bilaterales. No confundir tonelaje con series efectivas ni con estímulo de hipertrofia.
+- Comprobar qué muestran y solicitan las pantallas Android al registrar, editar y consultar una serie, incluidos los estados offline y la sincronización.
+- Identificar la semántica de los registros históricos y si existe evidencia suficiente para interpretarlos; no asumir que todos los usuarios han seguido la misma convención.
+
+**Decisión y eventual implementación (fase posterior, separada):**
+- Comparar explícitamente las dos alternativas —peso por mancuerna y peso total de la pareja— en usabilidad, progresión, disponibilidad, estadísticas y compatibilidad.
+- Aprobar una única convención para la entrada y visualización, con ejemplos bilaterales y unilaterales; si se elige peso por mancuerna, mantener separado el cálculo del tonelaje total cuando se quiera mostrar.
+- Definir cómo se representan los casos de una sola mancuerna, dos mancuernas, alternancia de brazos y ejercicios donde la carga no se duplica.
+- Si los datos históricos no permiten conocer la convención usada, conservar su valor y significado original; no multiplicar/dividir registros ni reinterpretarlos silenciosamente. Cualquier estrategia de compatibilidad o migración requerirá diseño, pruebas y autorización específica.
+- Añadir pruebas backend y Android que cubran registro, edición, sincronización, historial, progresión, disponibilidad de cargas, e1RM y estadísticas; verificar que la misma sesión no cambia de significado entre versiones.
+
+**Criterios de aceptación:** contrato documentado y visible en la interfaz; catálogo clasificado; todas las rutas de lectura/escritura usan la misma semántica; tonelaje claramente separado del estímulo muscular; registros antiguos preservados; pruebas de regresión y de compatibilidad aprobadas.
+
+**Límite de alcance:** esta tarea incorpora auditoría y diseño al roadmap. No autoriza cambios de runtime, modificación del catálogo, migración de datos históricos, migración de producción, publicación de configuración ni despliegue. Cualquier implementación se planificará y autorizará por separado.
 
 ## 7. Evidencia consultada
 
