@@ -210,4 +210,22 @@ this rule is not touched; withdrawing the consent erases it.
 
 ## Engine governance audit
 
-`engine_audit_events` records what superadmins did with the engine configurations (who, what, outcome). It is append-only and is not deleted with an account: it keeps only the opaque account id and the role, never the email or any proof. The legal basis is the security and accountability of the administration; deleting a superadmin account leaves their id in those events without any way to resolve it to a person from the application.
+`engine_audit_events` records what superadmins did with the engine configurations (who, what, outcome). It is append-only (application and PostgreSQL triggers refuse updates and deletes) and is **not deleted with an account**. Analysis of what that leaves behind (28 December 2026):
+
+| Question | Answer |
+|---|---|
+| What identifies the person? | `ActorUserId`, an opaque GUID, and `ActorRole`. No email, name or proof (only the kind of proof: `password+totp`, `none`). There is **no foreign key** to `users`, so deleting the account is never blocked or cascaded by the audit. |
+| Does the id resolve to a person after deletion? | No. The panel looks the email up in `users` while the account exists; after deletion the same events show the id and no email (test `DeletingTheSuperadminAccountKeepsTheEventsButNothingResolvesToAPerson...`). |
+| Where else is that id written? | `engine_configs.Note` ("Author <id>; proof ...") and `engine_activations.Reason` ("actor <id>; proof ..."). Both are sealed append-only tables that are not personal tables for the same reason. The id is the same opaque value; nothing else about the person is stored there. |
+| Can the id be linked indirectly? | Only to the account-deletion log line. That line carries `SubjectHash(userId)` (a salted-by-constant SHA-256 prefix), so anyone with the audit id **and** access to the application logs can compute the hash and learn that the account was deleted, when, and whether by themselves or a superadmin. It does not reveal who the person was. Reading the audit is superadmin-only; reading the logs is superadmin-only. |
+| Who can read it? | Only `superadmin` (403 for `admin` and `user`, 401 anonymous; checked on every read route in the panel validation). |
+| Free text | `Reference` (up to 500) and `RejectionReason` (up to 300) in the audit, and the reason/reference an operator types for an activation, are free text. **Email addresses are replaced by `[email removed]` before they are stored** (`EngineFreeText.Redact`, tested). Other personal data (a name, a phone number) cannot be recognised reliably: the panel tells the operator not to write it, and the retention decision below covers the rest. Rejection reasons come from the server's own findings, which contain codes and hashes. |
+
+### Retention: decision pending (not invented here)
+The events are kept without a limit today. The purpose is the accountability and security of the administration (who changed the engine that generates every user's plan), which is also the justification for not erasing them with the account: erasing them would remove the evidence of an operation whose consequences outlive the person. What is **not** decided, and needs the owner's decision (with legal advice where applicable), is:
+
+* a retention period (for example, a fixed number of years after the event);
+* whether, after that period or on request, the actor id should be replaced by a fixed placeholder. This cannot be done by the application today because the tables are append-only by design; it would need a dedicated, audited maintenance procedure run outside the application, and it would also have to cover the two places above;
+* whether the privacy notice must name this processing (administrators only, never end users).
+
+Alternatives considered: (a) keep as is and document (current); (b) a keyed pseudonym per actor stored in a table that **is** deleted with the account, so deletion makes the pseudonym unresolvable even to someone holding the logs (removes the indirect link through the deletion hash; costs one more table and a migration); (c) delete the events with the account (rejected: loses traceability). (b) is the recommended follow-up if the owner wants the indirect link closed; it is not implemented because it changes the data model and the retention policy is not decided.

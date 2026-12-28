@@ -36,6 +36,7 @@ export interface OperationSubmit { execute: boolean; password: string; code: str
           <label class="eng-field">Motivo (queda en el registro)<input type="text" [ngModel]="reason()" (ngModelChange)="reason.set($event)" name="reason" maxlength="200" autocomplete="off"></label>
           <label class="eng-field">Referencia opcional (decisión, incidencia)<input type="text" [ngModel]="referenceText()" (ngModelChange)="referenceText.set($event)" name="reference" maxlength="200" autocomplete="off"></label>
         }
+        <p class="eng-note eng-privacy-note">El motivo y la referencia se guardan sin posibilidad de borrarlos, aunque se elimine tu cuenta. No escribas datos personales (nombres, correos, teléfonos): los correos se eliminan automáticamente, el resto no se puede detectar.</p>
         <label class="eng-field">Contraseña de tu cuenta<input type="password" [ngModel]="password()" (ngModelChange)="password.set($event)" name="password" autocomplete="current-password"></label>
         <label class="eng-field">Código de verificación en dos pasos (de un solo uso)<input type="text" [ngModel]="code()" (ngModelChange)="code.set($event)" name="code" inputmode="text" autocomplete="one-time-code"></label>
         <label class="eng-field">Escribe <b>{{ word }}</b> para confirmar<input type="text" [ngModel]="typed()" (ngModelChange)="typed.set($event)" name="typed" autocomplete="off"></label>

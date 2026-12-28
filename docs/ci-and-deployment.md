@@ -47,3 +47,18 @@ Merge as usual. Nothing is deployed until a deployment is requested for a commit
 ## Tests that guard this
 `deploy/tests/ci-deploy-decoupling.test.sh` reads the workflows and proves what can start a deployment (and that validation comes before the build and the helper);
 `deploy/tests/deploy-request.test.sh` runs the validation script against a fake GitHub API (format, ancestry, CI states, active release). Both run in `Backend CI`.
+
+## First deployment that contains the engine governance (not requested yet)
+
+This is a procedure to follow **when the owner decides to deploy**; nothing here has been run. It matches the workflow as it is: `Deploy TRAZO` has only `workflow_dispatch`, inputs `commit` (full 40-character id, required) and `redeploy` (boolean, default false), runs only from `main`, and one deployment at a time.
+
+1. **Choose and check the commit.** `git fetch origin && git rev-parse origin/main` gives the full id. It must have a successful `Backend CI` run as a push to `main` (the validation script refuses anything else). Open the run and check all jobs, including `test (postgres)`.
+2. **Know what the release carries.** The migration `20261228100000_EngineAuditEvents` (new table `engine_audit_events` plus its append-only triggers) is applied by the API at start-up (`DatabaseInitialization` → `MigrateAsync`), inside the deployment, not by hand. It only creates a table: the previous release keeps working if the code is rolled back, and a rollback of code does **not** remove the table.
+3. **Back up first** if there is any doubt (`docs/backups.md`): the schema change is additive but a rollback never reverts the schema.
+4. **Run it.** Actions → *Deploy TRAZO* → *Run workflow* → branch `main` → paste the id in `commit`; leave `redeploy` unticked (tick it only to run the already active release again). The run is named `Deploy <id>`.
+5. **Read the result.** Success ends with `Despliegue correcto: <sha>` and `Backend activo: /opt/trazo/releases/<sha>`; the summary records who asked and the result. On failure the helper rolls the code back by itself and says why; read the failing step (validation, runtime, audit of dependencies, build, helper smoke, public routes warning).
+6. **Known interaction to check beforehand.** The helper's functional smoke refuses a catalog whose active exercises the configuration in force does not cover (the two exercises of the D-35 proposal, `dumbbell-pullover` and `seated-dumbbell-overhead-tricep-extension`, are the known case; see [catalog-addition.md](catalog-addition.md)). Whether that refusal happens depends on the catalog the target release seeds on the production database, which was not inspected for this procedure; read the smoke log and do not weaken the smoke to get past it.
+7. **After a successful deployment** (all read-only, as superadmin): `/engine` loads; *Resumen* shows configuration 1 in force and the coverage; *Auditoría* is empty; `GET /health/ready` reports the engine `valid`. Writing operations stay off: `EngineConfig:AuthenticatedOperations` is a separate decision made in `/etc/trazo/trazo.env` followed by `sudo systemctl restart trazo`, never as part of the deployment.
+8. **If it fails or must be undone.** Code: run `Deploy TRAZO` for the previous validated commit, or the manual symlink rollback above. Schema: not reverted (and nothing needs reverting for this release).
+
+Merging a pull request does not deploy; the same holds for this change.
