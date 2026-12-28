@@ -25,7 +25,9 @@ public sealed record ExerciseMetadata(
     // Whether the exercise is the lift of its family ("Reference") or a variation of it ("Variation"); absent or empty: neither.
     string? LiftSpecificity = null,
     // The functions of its muscles the exercise serves and how ("Direct" or "Partial"). Absent: none.
-    IReadOnlyDictionary<string, string>? MuscleFunctions = null);
+    IReadOnlyDictionary<string, string>? MuscleFunctions = null,
+    // Dumbbells that carry one set: 2 (one in each hand, the weight is that of each) or 1. Absent: not a dumbbell exercise, or not classified.
+    int? DumbbellCount = null);
 
 /// <summary>The texts of an exercise in one language.</summary>
 public sealed record ExerciseText(string Name, string Description, string[] Instructions, string[] Tips);
@@ -152,6 +154,12 @@ public static partial class ExerciseMetadataValidator
         else if (input.IsBodyweight && !movesBody && ExerciseCatalogVocabulary.LoadModes.Contains(loadMode))
             Fail("loadMode", "A bodyweight exercise is Bodyweight or BodyweightLoadable.");
 
+        if (input.DumbbellCount is not null)
+        {
+            if (input.DumbbellCount is not (1 or 2)) Fail("dumbbellCount", "Use 1 (one dumbbell) or 2 (one in each hand).");
+            else if (!equipment.Contains("dumbbell")) Fail("dumbbellCount", "Only an exercise that requires dumbbells has a dumbbell count.");
+        }
+
         var specificity = string.IsNullOrWhiteSpace(input.LiftSpecificity)
             ? ""
             : One("liftSpecificity", input.LiftSpecificity, ExerciseCatalogVocabulary.LiftSpecificities);
@@ -182,7 +190,7 @@ public static partial class ExerciseMetadataValidator
             Many("suitableGoals", input.SuitableGoals, ExerciseCatalogVocabulary.Goals, 1),
             equipment, input.SelectionPriority, effective, emphasis, input.LimitationAreas is null ? null : areas, input.MetadataReviewed, techniques,
             contributions, preferredRange, allowedRange, loadMode, LiftSpecificity: specificity,
-            MuscleFunctions: Functions(input.MuscleFunctions, primary, contributions, Fail));
+            MuscleFunctions: Functions(input.MuscleFunctions, primary, contributions, Fail), DumbbellCount: input.DumbbellCount);
 
         return new ExerciseValidation(clean, errors.ToDictionary(e => e.Key, e => e.Value.ToArray(), StringComparer.Ordinal));
     }

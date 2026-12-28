@@ -27,6 +27,8 @@ public sealed class ExerciseSeedEntry
     /// <summary>What the weight of a set means; absent means External (Bodyweight for a bodyweight exercise).</summary>
     public string? LoadMode { get; init; }
     public string? LiftSpecificity { get; init; }
+    /// <summary>1 or 2 for an exercise that requires dumbbells (see docs/dumbbell-load-convention.md); absent for every other exercise.</summary>
+    public int? DumbbellCount { get; init; }
     public string MovementPattern { get; init; } = "";
     public string[] PrimaryMuscles { get; init; } = [];
     public string[] SecondaryMuscles { get; init; } = [];
@@ -50,7 +52,7 @@ public sealed class ExerciseSeedEntry
         Id, NameEs, NameEn, DescriptionEs, InstructionsEs, TipsEs, ForceType, Mechanic, Difficulty, Equipment, BodyPart, Met,
         IsUnilateral, IsBodyweight, MovementPattern, PrimaryMuscles, SecondaryMuscles, MinimumExperience, SuitableGoals,
         RequiredEquipment, SelectionPriority, EffectiveSecondaryMuscles, Emphasis, LimitationAreas, MetadataReviewed, AllowedTechniques,
-        MuscleContributions, HypertrophyPreferredRepRange, HypertrophyAllowedRepRange, LoadMode, LiftSpecificity, MuscleFunctions);
+        MuscleContributions, HypertrophyPreferredRepRange, HypertrophyAllowedRepRange, LoadMode, LiftSpecificity, MuscleFunctions, DumbbellCount);
 }
 
 /// <summary>The versioned exercise library shipped with the application: the exercises and their translations.</summary>

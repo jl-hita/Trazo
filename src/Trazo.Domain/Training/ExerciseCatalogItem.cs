@@ -25,6 +25,12 @@ public sealed class ExerciseCatalogItem
     public string LoadMode { get; set; } = "External";
 
     /// <summary>
+    /// How many dumbbells carry the load of one set: 2 when the person holds one in each hand (the weight of a set is the weight of EACH one), 1 when a single dumbbell is used,
+    /// however it is held. Null: the exercise is not loaded with dumbbells, or nobody has classified it yet (never assumed). See docs/dumbbell-load-convention.md.
+    /// </summary>
+    public int? DumbbellCount { get; set; }
+
+    /// <summary>
     /// Whether the exercise is the lift people mean by its movement family (<c>Reference</c>: back squat, deadlift, bench press, overhead
     /// press), a barbell variation of it (<c>Variation</c>) or neither (empty). Names of <c>LiftSpecificity</c>.
     /// </summary>

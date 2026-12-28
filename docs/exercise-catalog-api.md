@@ -19,7 +19,9 @@ Query parameters:
 | `page` | 1-based page number; defaults to 1 |
 | `pageSize` | Results per page; defaults to 30 and is capped at 100 |
 
-Each exercise (list and detail) carries `loadMode`: `External`, `Bodyweight`, `BodyweightLoadable` or `Assisted`. It says what the weight of a set means (see `planning-engine.md`); `isBodyweight` stays.
+Each exercise (list and detail) carries `loadMode`: `External`, `Bodyweight`, `BodyweightLoadable` or `Assisted`. It says what the weight of a set means (see `planning-engine.md`); `isBodyweight` stays.
+
+Each exercise also carries `dumbbellCount` (nullable): `2` when the exercise is done with two independent dumbbells (the weight of a set is that of EACH), `1` when it uses a single dumbbell, `null` when it is not a dumbbell exercise or is not classified. See `dumbbell-load-convention.md`.
 
 Example:
 

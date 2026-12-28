@@ -12,7 +12,7 @@ namespace Trazo.Application.Planning;
 public sealed record LoadRecommendationView(
     string Id, Guid SessionId, string SessionTitle, DateOnly? Date, string ExerciseId, string Name, string LoadMode,
     int MinRepetitions, int MaxRepetitions, decimal? TargetRir, decimal? CurrentTargetKg, decimal? LastUsedKg, decimal ProposedKg,
-    string Action, string Explanation, DateOnly BasedOnDate, decimal? LimitKg = null);
+    string Action, string Explanation, DateOnly BasedOnDate, decimal? LimitKg = null, int? DumbbellCount = null);
 
 /// <summary><c>Locked</c>: the account has no recommendations (Premium).</summary>
 public sealed record LoadRecommendationsView(IReadOnlyList<LoadRecommendationView> Items, bool Locked = false);
