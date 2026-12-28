@@ -1,6 +1,6 @@
 # Grupos privados (diseño)
 
-Estado: **solo diseño.** Nada de este documento está implementado: no hay tablas, rutas, pantallas ni cambios de texto legal.
+Estado: **diseño con decisiones aprobadas (sección 12), sin autorización para implementar todavía.** Nada de este documento está implementado: no hay tablas, rutas, pantallas ni cambios de texto legal.
 
 Parte de la decisión D-157: grupos solo por invitación, con un objetivo cooperativo, que comparten únicamente recuentos. Nunca cargas, medidas, ejercicios, dolor ni salud.
 
@@ -89,7 +89,7 @@ Bajo `/api/v1/groups`, con sesión, límite de peticiones propio y 404 idéntico
 
 1. Condiciones de uso con normas de contenido y política de privacidad actualizada en el sitio legal.
 2. Formulario de seguridad de los datos de Google Play revisado.
-3. Edad mínima decidida: no he encontrado ninguna en el repositorio. Se propone 16 años con declaración de la persona; es una decisión legal.
+3. Edad mínima decidida: no he encontrado ninguna en el repositorio. Aprobado: 16 años con declaración de la persona; el texto legal debe validarse antes de activar.
 4. Alguien que atienda las denuncias, con un plazo de respuesta.
 
 ## 10. Fases
@@ -110,9 +110,9 @@ Depende de Trazo#478 para contar los días igual que el diario.
 - **Clasificación entre miembros:** expone a quien descansa.
 - **Grupos públicos o mensajería:** moderación desproporcionada.
 
-## 12. Decisiones pendientes del propietario
+## 12. Decisiones del propietario (aprobadas el 29-12-2026)
 
-| # | Decisión | Recomendación |
+| # | Decisión | Aprobado |
 |---|---|---|
 | 1 | Gratis o Premium | Gratis |
 | 2 | Edad mínima | 16 años |
