@@ -294,6 +294,11 @@ public sealed class WorkoutLog
     /// <c>[{"exerciseId":"bench","fromKg":60,"heavier":true,"nextKg":62.5}]</c>, with no <c>nextKg</c> when they did not know.
     /// </summary>
     public string? LoadAnswersJson { get; set; }
+    /// <summary>
+    /// What the repetitions of a one-sided exercise in this log mean. 0 (the default, and every log made before the convention): not known, they may be per side or in total and are never reinterpreted.
+    /// 1: per side (the person entered the repetitions of ONE side). Only the app that shows the per-side wording sends 1. Two-sided exercises are not affected.
+    /// </summary>
+    public int RepetitionConvention { get; set; }
 
     public List<WorkoutSetLog> Sets { get; set; } = [];
 }

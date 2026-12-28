@@ -87,9 +87,9 @@ public sealed class DumbbellConventionTests : IDisposable
 
     private static ProgressExerciseInfo Info(int? dumbbells, bool oneSided = false) => new("x", ["Chest"], [], null, null, null, dumbbells, oneSided);
 
-    private static ExercisePointView Point(string exercise, int? dumbbells, DateTimeOffset at, decimal weight, int reps, int sets, bool oneSided = false)
+    private static ExercisePointView Point(string exercise, int? dumbbells, DateTimeOffset at, decimal weight, int reps, int sets, bool oneSided = false, int convention = 0)
     {
-        var rows = Enumerable.Range(1, sets).Select(s => new ProgressSetRow(exercise, Guid.Parse("00000000-0000-0000-0000-000000000001"), at, weight, reps, s)).ToList();
+        var rows = Enumerable.Range(1, sets).Select(s => new ProgressSetRow(exercise, Guid.Parse("00000000-0000-0000-0000-000000000001"), at, weight, reps, s, 0, convention)).ToList();
         var view = ProgressCalculator.Build(rows, new Dictionary<string, ProgressExerciseInfo> { [exercise] = Info(dumbbells, oneSided) }, TimeZoneInfo.Utc, DateOnly.FromDateTime(at.UtcDateTime), 3);
         return view.Exercises.Single().Points.Single();
     }
@@ -124,13 +124,44 @@ public sealed class DumbbellConventionTests : IDisposable
     }
 
     [Fact]
-    public void AOneSidedExerciseGetsNoTotalBecauseItsLogHasNoSide_ButKeepsItsLoggedVolumeAndEstimate()
+    public void AOneSidedExerciseGetsNoTotalFromALogThatDoesNotSayItsRepetitionsArePerSide()
     {
-        // A walking lunge (two dumbbells) or a single-arm row (one) logs one weight and one repetition count per set: whether the repetitions are per side or in total is not recorded.
-        var lunge = Point("walking-lunge", 2, DumbbellConvention.EffectiveFrom.AddDays(1), 12m, 10, 2, oneSided: true);
+        // Every log made before the convention (and any log that does not state it): the repetitions may be per side or in total, so nothing is computed, whatever the date.
+        var after = DumbbellConvention.EffectiveFrom.AddDays(30);
+        var lunge = Point("walking-lunge", 2, after, 12m, 10, 2, oneSided: true);
         Assert.Null(lunge.TotalLoadKg);
-        Assert.Equal(240m, lunge.VolumeKg);
-        Assert.Null(Point("single-arm-db-row", 1, DumbbellConvention.EffectiveFrom.AddDays(1), 30m, 8, 3, oneSided: true).TotalLoadKg);
+        Assert.Equal(240m, lunge.VolumeKg);                  // volumeKg keeps its meaning
+        Assert.Null(Point("single-arm-db-row", 1, after, 30m, 8, 3, oneSided: true, convention: 0).TotalLoadKg);
+        Assert.Null(Point("single-arm-db-row", 1, DumbbellConvention.EffectiveFrom.AddDays(-400), 30m, 8, 3, oneSided: true).TotalLoadKg);
+    }
+
+    [Theory]
+    [InlineData("single-arm-db-row", 1, 20, 10, 1, 400)]   // 20 kg x 10 per arm x 1 dumbbell x 2 arms (the example of the convention)
+    [InlineData("walking-lunge", 2, 12, 10, 2, 960)]        // 12 kg dumbbells, one in each hand, 10 per leg, 2 sets: 12 x 10 x 2 dumbbells x 2 legs x 2 sets
+    [InlineData("dumbbell-single-leg-calf-raise", 1, 25, 12, 3, 1800)]
+    public void ARepetitionsPerSideLogGivesTheTotalOfBothSides_AndDumbbellsAreNotSides(string id, int dumbbells, int kg, int reps, int sets, int total)
+    {
+        var point = Point(id, dumbbells, DumbbellConvention.EffectiveFrom.AddMinutes(-5), kg, reps, sets, oneSided: true, convention: 1);
+        Assert.Equal(total, point.TotalLoadKg);
+        Assert.Equal((decimal)kg * reps * sets, point.VolumeKg);   // volumeKg stays weight x logged repetitions
+    }
+
+    [Fact]
+    public void ATwoSidedExerciseIsNotDoubledByTheMarker_AndNeedsAClassifiedNumberOfDumbbells()
+    {
+        var after = DumbbellConvention.EffectiveFrom.AddDays(1);
+        Assert.Equal(400m, Point("dumbbell-curl", 2, after, 20m, 10, 1, oneSided: false, convention: 1).TotalLoadKg);   // two dumbbells, both arms: no extra x2
+        Assert.Null(Point("custom-one-sided", null, after, 20m, 10, 1, oneSided: true, convention: 1).TotalLoadKg);       // implements unknown: nothing is invented
+        Assert.Null(Point("bodyweight-split-squat", null, after, 0m, 10, 3, oneSided: true, convention: 1).TotalLoadKg);  // no external load
+    }
+
+    [Fact]
+    public void TheLogValidatorAcceptsOnlyTheKnownConventions()
+    {
+        static LogSessionRequest Request(int? convention) => new("Completed", "None", "Unknown", null, false, null, [new LogSetRequest("e", 1, 20m, 10, null, true, null, false)], RepetitionConvention: convention);
+        Assert.Equal(0, LogSessionValidator.Parse(Request(null)).Log!.RepetitionConvention);
+        Assert.Equal(1, LogSessionValidator.Parse(Request(1)).Log!.RepetitionConvention);
+        Assert.False(LogSessionValidator.Parse(Request(2)).Succeeded);
     }
 
     [Fact]

@@ -46,6 +46,8 @@ public interface ITrainingPlanService
     Task<PlanResult<AlternativesResult>> GetAlternativesAsync(Guid userId, Guid sessionId, string exerciseId, int limit, CancellationToken ct);
     /// <summary>Why the exercise stands in the session, from the decisions stored for it (Premium; a lapsed Premium keeps reading what was recorded; a manual plan has none).</summary>
     Task<PlanResult<ExplanationResult>> GetExplanationAsync(Guid userId, Guid sessionId, string exerciseId, CancellationToken ct);
+    /// <summary>What a logged session really was against its prescription: sets prescribed, sets done, gap. Sets only; not muscle volume, not tonnage. A session without a log has none.</summary>
+    Task<PlanResult<SessionRealization>> GetRealizationAsync(Guid userId, Guid sessionId, CancellationToken ct);
     Task<PlanResult<SessionView>> AddExerciseAsync(Guid userId, Guid sessionId, AddExerciseRequest request, CancellationToken ct);
     Task<PlanResult<SessionView>> SwapExerciseAsync(Guid userId, Guid sessionId, string exerciseId, string replacementId, bool applyToRemainingBlock, CancellationToken ct);
     Task<BlockView?> GetCurrentBlockAsync(Guid userId, CancellationToken ct);
@@ -155,15 +157,20 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     private Dictionary<string, string>? _loadModes;
     private Dictionary<string, int?>? _dumbbellCounts;
+    private HashSet<string>? _oneSided;
 
     /// <summary>What the weight of a set means, once per request: the prescription does not store it, the catalog does.</summary>
     private async Task EnsureLoadModesAsync(CancellationToken ct)
     {
-        if (_loadModes is not null && _dumbbellCounts is not null) return;
-        var rows = await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.LoadMode, e.DumbbellCount }).ToListAsync(ct);
+        if (_loadModes is not null && _dumbbellCounts is not null && _oneSided is not null) return;
+        var rows = await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.LoadMode, e.DumbbellCount, e.IsUnilateral }).ToListAsync(ct);
+        _oneSided = rows.Where(e => e.IsUnilateral).Select(e => e.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
         _loadModes = rows.ToDictionary(e => e.Id, e => e.LoadMode, StringComparer.OrdinalIgnoreCase);
         _dumbbellCounts = rows.ToDictionary(e => e.Id, e => e.DumbbellCount, StringComparer.OrdinalIgnoreCase);
     }
+
+    /// <summary>Whether the exercise is done one side at a time: the app then asks for the repetitions of ONE side (docs/dumbbell-load-convention.md).</summary>
+    private bool IsOneSided(string exerciseId) => _oneSided is not null && _oneSided.Contains(exerciseId);
 
     /// <summary>The dumbbells that carry one set of an exercise (docs/dumbbell-load-convention.md); null when it is not a dumbbell exercise or is not classified.</summary>
     private int? DumbbellCountOf(string exerciseId) =>
@@ -2202,6 +2209,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             SessionRpe = log.SessionRpe, PainReported = log.Pain, Notes = log.Notes,
             ExerciseFeedbackJson = ExerciseFeedbackText(log),
             MuscleFeedbackJson = MuscleAnswers.Serialize(log.MuscleFeedback),
+            RepetitionConvention = log.RepetitionConvention,
             LoadAnswersJson = LoadAnswers.Serialize((log.LoadAnswers ?? [])
                 .Where(a => prescribed.Any(e => string.Equals(e.ExerciseId, a.ExerciseId, StringComparison.OrdinalIgnoreCase))).ToList())
         };
@@ -2753,6 +2761,18 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     // ---------------------------------------------------------------- alternatives and swaps
 
     public const string NoExplanationsMessage = "Un plan manual no tiene explicaciones: TRAZO no decidió nada en él.";
+
+    public async Task<PlanResult<SessionRealization>> GetRealizationAsync(Guid userId, Guid sessionId, CancellationToken ct)
+    {
+        var plan = await ActivePlanAsync(userId, ct);
+        if (plan is null) return PlanResult<SessionRealization>.Fail(PlanFailure.NoActivePlan, "No tienes un plan activo.");
+        var session = await db.PlannedSessions.AsNoTracking().FirstOrDefaultAsync(s => s.Id == sessionId && s.PlanId == plan.Id, ct);
+        if (session is null) return PlanResult<SessionRealization>.Fail(PlanFailure.SessionNotFound, "La sesión no existe.");
+        var log = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).FirstOrDefaultAsync(l => l.PlannedSessionId == session.Id && l.UserId == userId, ct);
+        if (log is null) return PlanResult<SessionRealization>.Fail(PlanFailure.SessionNotFound, "Esta sesión no tiene un entrenamiento registrado.");
+        var slots = PrescriptionJson.Read(session.PrescriptionJson).Select(e => new PrescribedSlot(e.ExerciseId, e.Sets)).ToList();
+        return PlanResult<SessionRealization>.Ok(SessionRealization.Of(session.Id, log.Outcome.ToString(), slots, log.Sets));
+    }
 
     public async Task<PlanResult<ExplanationResult>> GetExplanationAsync(Guid userId, Guid sessionId, string exerciseId, CancellationToken ct)
     {
@@ -3921,7 +3941,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 ? withheld ? Withheld(replaced) : replaced
                 : null,
             client.Techniques ? e.Technique : null,
-            LoadModeOf(e.ExerciseId), x.Held, DumbbellCountOf(e.ExerciseId)); }).ToList(),
+            LoadModeOf(e.ExerciseId), x.Held, DumbbellCountOf(e.ExerciseId), IsOneSided(e.ExerciseId)); }).ToList(),
         log is null ? null : new LogView(
             log.Id, log.LoggedAt, log.Outcome.ToString(), log.NonCompletionReason, log.Recovery, log.SessionRpe, log.PainReported, log.Notes,
             (client.Techniques ? log.Sets : log.Sets.Main()).OrderBy(s => s.ExerciseId, StringComparer.Ordinal).ThenBy(s => s.SetNumber).ThenBy(s => s.SegmentIndex)

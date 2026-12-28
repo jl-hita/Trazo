@@ -93,7 +93,9 @@ public sealed record ExerciseView(
     /// </summary>
     bool IncreaseOnHold = false,
     /// <summary>Dumbbells that carry one set: 2 = the weight is that of EACH dumbbell, 1 = the single dumbbell; null = not a dumbbell exercise or not classified (see docs/dumbbell-load-convention.md).</summary>
-    int? DumbbellCount = null);
+    int? DumbbellCount = null,
+    /// <summary>Done one side at a time: the repetitions to enter are those of each side (the log then states <c>repetitionConvention</c> 1).</summary>
+    bool IsUnilateral = false);
 
 /// <summary>One set of the last time the user did an exercise.</summary>
 public sealed record LastSetView(int SetNumber, decimal? WeightKg, int? Repetitions, decimal? Rir);
@@ -341,7 +343,9 @@ public sealed record LogSessionRequest(
     string? Outcome, string? NonCompletionReason, string? Recovery, decimal? SessionRpe, bool? PainReported,
     string? Notes, LogSetRequest[]? Sets, Dictionary<string, ExerciseFeedbackInput>? ExerciseFeedback = null,
     DateTimeOffset? PerformedAt = null, Guid? ClientRequestId = null, Dictionary<string, MuscleFeedbackInput>? MuscleFeedback = null,
-    LoadAnswerRequest[]? LoadAnswers = null);
+    LoadAnswerRequest[]? LoadAnswers = null,
+    // 1 = the repetitions of a one-sided exercise are per side (sent by the app that says so); 0 or absent = not stated.
+    int? RepetitionConvention = null);
 
 /// <summary>
 /// The two questions about a muscle: how recovered it was before its first exercise (recovered|justRecovered|notRecovered) and how

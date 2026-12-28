@@ -21,8 +21,8 @@ public static class DumbbellConvention
     /// <summary>The first day the convention applies (UTC). Workouts logged earlier are left alone.</summary>
     public static readonly DateTimeOffset EffectiveFrom = new(2026, 12, 29, 0, 0, 0, TimeSpan.Zero);
 
-    /// <summary>The total load moved in one set: the weight of one dumbbell times the dumbbells that carry it. Repetitions are those logged (one side's, for a one-sided exercise).</summary>
-    public static decimal TotalLoadKg(decimal weightPerDumbbellKg, int repetitions, int dumbbells) => weightPerDumbbellKg * repetitions * dumbbells;
+    /// <summary>The total load moved in one set: weight of one dumbbell x repetitions x dumbbells carried in each repetition x sides worked (2 for a one-sided exercise whose repetitions are per side, otherwise 1). Dumbbells and sides are different factors.</summary>
+    public static decimal TotalLoadKg(decimal weightPerDumbbellKg, int repetitions, int dumbbells, int sides = 1) => weightPerDumbbellKg * repetitions * dumbbells * sides;
 }
 
 /// <summary>
@@ -58,7 +58,7 @@ public sealed record ProgressView(
     IReadOnlyList<ExerciseProgressView> Exercises);
 
 public sealed record ProgressSetRow(
-    string ExerciseId, Guid LogId, DateTimeOffset LoggedAt, decimal? WeightKg, int? Repetitions, int SetNumber = 0, int Segment = 0);
+    string ExerciseId, Guid LogId, DateTimeOffset LoggedAt, decimal? WeightKg, int? Repetitions, int SetNumber = 0, int Segment = 0, int RepetitionConvention = 0);
 
 public sealed record ProgressExerciseInfo(
     string Name, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles,
@@ -196,11 +196,14 @@ public static class ProgressCalculator
             var estimates = withLoad.Select(r => r.Repetitions is { } reps ? EstimatedOneRepMax(r.WeightKg!.Value, reps) : null)
                 .Where(e => e is not null).Select(e => e!.Value).ToList();
             var volume = g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0).Sum(r => r.WeightKg!.Value * r.Repetitions!.Value);
-            // Only where the logged repetitions say what was moved: a set of a one-sided exercise records one repetition count and no side, so how much was lifted
-            // on each side (per side, or alternating in total) is not known and no total is made up for it (docs/dumbbell-load-convention.md).
-            var count = info.TryGetValue(exerciseId, out var known) && !known.IsUnilateral ? known.DumbbellCount : null;
-            decimal? total = count is { } dumbbells && g.First().LoggedAt >= DumbbellConvention.EffectiveFrom
-                ? Math.Round(g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0).Sum(r => DumbbellConvention.TotalLoadKg(r.WeightKg!.Value, r.Repetitions!.Value, dumbbells)), 0)
+            // Only where the logged repetitions say what was moved (docs/dumbbell-load-convention.md). A two-sided exercise: from the rollout date on. A one-sided one: only when the log
+            // states that its repetitions are per side (RepetitionConvention 1); older logs are ambiguous and never get a total. Without a classified number of dumbbells nothing is computed.
+            var known = info.TryGetValue(exerciseId, out var found) ? found : null;
+            var first = g.First();
+            var stated = known is { IsUnilateral: true } ? first.RepetitionConvention == 1 : first.LoggedAt >= DumbbellConvention.EffectiveFrom;
+            decimal? total = known?.DumbbellCount is { } dumbbells && stated
+                ? Math.Round(g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0)
+                    .Sum(r => DumbbellConvention.TotalLoadKg(r.WeightKg!.Value, r.Repetitions!.Value, dumbbells, known.IsUnilateral ? 2 : 1)), 0)
                 : null;
             return new ExercisePointView(local(g.First().LoggedAt), top, repsAtTop, estimates.Count == 0 ? null : estimates.Max(), Math.Round(volume, 0), main.Count, total);
         }).OrderBy(p => p.Date).ToList();
