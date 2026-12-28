@@ -46,6 +46,8 @@ public interface ITrainingPlanService
     Task<PlanResult<AlternativesResult>> GetAlternativesAsync(Guid userId, Guid sessionId, string exerciseId, int limit, CancellationToken ct);
     /// <summary>Why the exercise stands in the session, from the decisions stored for it (Premium; a lapsed Premium keeps reading what was recorded; a manual plan has none).</summary>
     Task<PlanResult<ExplanationResult>> GetExplanationAsync(Guid userId, Guid sessionId, string exerciseId, CancellationToken ct);
+    /// <summary>What a logged session really was against its prescription: sets prescribed, sets done, gap. Sets only; not muscle volume, not tonnage. A session without a log has none.</summary>
+    Task<PlanResult<SessionRealization>> GetRealizationAsync(Guid userId, Guid sessionId, CancellationToken ct);
     Task<PlanResult<SessionView>> AddExerciseAsync(Guid userId, Guid sessionId, AddExerciseRequest request, CancellationToken ct);
     Task<PlanResult<SessionView>> SwapExerciseAsync(Guid userId, Guid sessionId, string exerciseId, string replacementId, bool applyToRemainingBlock, CancellationToken ct);
     Task<BlockView?> GetCurrentBlockAsync(Guid userId, CancellationToken ct);
@@ -2759,6 +2761,18 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     // ---------------------------------------------------------------- alternatives and swaps
 
     public const string NoExplanationsMessage = "Un plan manual no tiene explicaciones: TRAZO no decidió nada en él.";
+
+    public async Task<PlanResult<SessionRealization>> GetRealizationAsync(Guid userId, Guid sessionId, CancellationToken ct)
+    {
+        var plan = await ActivePlanAsync(userId, ct);
+        if (plan is null) return PlanResult<SessionRealization>.Fail(PlanFailure.NoActivePlan, "No tienes un plan activo.");
+        var session = await db.PlannedSessions.AsNoTracking().FirstOrDefaultAsync(s => s.Id == sessionId && s.PlanId == plan.Id, ct);
+        if (session is null) return PlanResult<SessionRealization>.Fail(PlanFailure.SessionNotFound, "La sesión no existe.");
+        var log = await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).FirstOrDefaultAsync(l => l.PlannedSessionId == session.Id && l.UserId == userId, ct);
+        if (log is null) return PlanResult<SessionRealization>.Fail(PlanFailure.SessionNotFound, "Esta sesión no tiene un entrenamiento registrado.");
+        var slots = PrescriptionJson.Read(session.PrescriptionJson).Select(e => new PrescribedSlot(e.ExerciseId, e.Sets)).ToList();
+        return PlanResult<SessionRealization>.Ok(SessionRealization.Of(session.Id, log.Outcome.ToString(), slots, log.Sets));
+    }
 
     public async Task<PlanResult<ExplanationResult>> GetExplanationAsync(Guid userId, Guid sessionId, string exerciseId, CancellationToken ct)
     {

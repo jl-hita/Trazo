@@ -57,3 +57,34 @@ public sealed class RepetitionConventionApiTests : PlansApiBase
         Assert.Equal(HttpStatusCode.BadRequest, refused.StatusCode);
     }
 }
+
+public sealed class SessionRealizationApiTests : PlansApiBase
+{
+    public SessionRealizationApiTests() : base(enforced: false) { }
+
+    [Fact]
+    public async Task ALoggedSessionReportsItsSets_AndASessionWithoutALogHasNone()
+    {
+        var user = await AddUserAsync("realization@example.com");
+        var client = ClientFor(user);
+        Assert.Equal(HttpStatusCode.Created, (await client.PostAsJsonAsync("/api/v1/plans", new
+        {
+            goal = "Hypertrophy", experience = "Intermediate", totalWeeks = 8, schedulingMode = "Sequence", sessionsPerPeriod = 3, maxSessionMinutes = 75,
+            availableEquipment = Array.Empty<string>(), excludedExerciseIds = Array.Empty<string>(), limitations = Array.Empty<string>()
+        })).StatusCode);
+        var session = (await JsonAsync(await client.GetAsync("/api/v1/plans/current/next"))).GetProperty("session");
+        var id = session.GetProperty("id").GetString();
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"/api/v1/plans/current/sessions/{id}/realization")).StatusCode);
+
+        var first = session.GetProperty("exercises").EnumerateArray().First();
+        var logged = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{id}/log", new
+        {
+            outcome = "Completed", recovery = "Good",
+            sets = new[] { new { exerciseId = first.GetProperty("exerciseId").GetString(), setNumber = 1, weightKg = 20m, repetitions = 10, completed = true } }
+        });
+        Assert.Equal(HttpStatusCode.OK, logged.StatusCode);
+        var body = await JsonAsync(await client.GetAsync($"/api/v1/plans/current/sessions/{id}/realization"));
+        Assert.Equal(1m, body.GetProperty("completedSets").GetDecimal());
+        Assert.True(body.GetProperty("missingSets").GetDecimal() > 0m);
+    }
+}

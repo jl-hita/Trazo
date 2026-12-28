@@ -200,6 +200,9 @@ public static class PlansEndpoints
             .WithName("GetExerciseExplanation")
             .WithSummary("Why the exercise stands in the session, from the decisions stored for it: who decided, what it replaced, the volume it changed. Data only, no text. A lapsed Premium keeps reading what was already recorded; a manual plan has no explanations.")
             .Produces<ExplanationResult>().ProducesProblem(StatusCodes.Status404NotFound).ProducesProblem(StatusCodes.Status400BadRequest);
+        group.MapGet("/current/sessions/{sessionId:guid}/realization", RealizationAsync).WithName("GetSessionRealization")
+            .WithSummary("What a logged session really was against its prescription: sets prescribed, sets done, the gap, by exercise. Sets only, never kilograms or muscle volume; a session without a log is 404.")
+            .Produces<SessionRealization>().ProducesProblem(StatusCodes.Status404NotFound);
         group.MapPost("/current/sessions/{sessionId:guid}/exercises/{exerciseId}/swap", SwapAsync).WithName("SwapPlanExercise")
             .WithSummary("Replaces an exercise of a pending session (optionally in the rest of the block) with one of its alternatives.")
             .Produces<SessionView>().ProducesProblem(StatusCodes.Status400BadRequest)
@@ -572,6 +575,13 @@ public static class PlansEndpoints
     {
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         var result = await plans.GetExplanationAsync(userId, sessionId, exerciseId.Trim().ToLowerInvariant(), ct);
+        return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
+
+    private static async Task<IResult> RealizationAsync(Guid sessionId, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        var result = await plans.GetRealizationAsync(userId, sessionId, ct);
         return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
     }
 
