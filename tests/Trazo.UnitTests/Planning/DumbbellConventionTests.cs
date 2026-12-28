@@ -85,12 +85,12 @@ public sealed class DumbbellConventionTests : IDisposable
 
     // ---- derived total load, and what is never touched
 
-    private static ProgressExerciseInfo Info(int? dumbbells) => new("x", ["Chest"], [], null, null, null, dumbbells);
+    private static ProgressExerciseInfo Info(int? dumbbells, bool oneSided = false) => new("x", ["Chest"], [], null, null, null, dumbbells, oneSided);
 
-    private static ExercisePointView Point(string exercise, int? dumbbells, DateTimeOffset at, decimal weight, int reps, int sets)
+    private static ExercisePointView Point(string exercise, int? dumbbells, DateTimeOffset at, decimal weight, int reps, int sets, bool oneSided = false)
     {
         var rows = Enumerable.Range(1, sets).Select(s => new ProgressSetRow(exercise, Guid.Parse("00000000-0000-0000-0000-000000000001"), at, weight, reps, s)).ToList();
-        var view = ProgressCalculator.Build(rows, new Dictionary<string, ProgressExerciseInfo> { [exercise] = Info(dumbbells) }, TimeZoneInfo.Utc, DateOnly.FromDateTime(at.UtcDateTime), 3);
+        var view = ProgressCalculator.Build(rows, new Dictionary<string, ProgressExerciseInfo> { [exercise] = Info(dumbbells, oneSided) }, TimeZoneInfo.Utc, DateOnly.FromDateTime(at.UtcDateTime), 3);
         return view.Exercises.Single().Points.Single();
     }
 
@@ -124,11 +124,22 @@ public sealed class DumbbellConventionTests : IDisposable
     }
 
     [Fact]
-    public void ARepeatedSetOfAOneSidedExerciseCountsTheRepetitionsAsLogged()
+    public void AOneSidedExerciseGetsNoTotalBecauseItsLogHasNoSide_ButKeepsItsLoggedVolumeAndEstimate()
     {
-        // 12 kg dumbbells, one in each hand, a walking lunge logged as 10 repetitions in 2 sets: 12 x 10 x 2 dumbbells x 2 sets.
-        var point = Point("walking-lunge", 2, DumbbellConvention.EffectiveFrom.AddDays(1), 12m, 10, 2);
-        Assert.Equal(480m, point.TotalLoadKg);
-        Assert.Equal(240m, point.VolumeKg);
+        // A walking lunge (two dumbbells) or a single-arm row (one) logs one weight and one repetition count per set: whether the repetitions are per side or in total is not recorded.
+        var lunge = Point("walking-lunge", 2, DumbbellConvention.EffectiveFrom.AddDays(1), 12m, 10, 2, oneSided: true);
+        Assert.Null(lunge.TotalLoadKg);
+        Assert.Equal(240m, lunge.VolumeKg);
+        Assert.Null(Point("single-arm-db-row", 1, DumbbellConvention.EffectiveFrom.AddDays(1), 30m, 8, 3, oneSided: true).TotalLoadKg);
+    }
+
+    [Fact]
+    public void TheTotalIsNeverAHypertrophyVolume_NothingButTheProgressViewReadsIt()
+    {
+        var root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src"));
+        var readers = Directory.EnumerateFiles(root, "*.cs", SearchOption.AllDirectories)
+            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
+            .Where(f => File.ReadAllText(f).Contains("TotalLoadKg")).Select(Path.GetFileName).OrderBy(x => x).ToArray();
+        Assert.Equal(["ProgressCalculator.cs"], readers);
     }
 }

@@ -26,7 +26,13 @@ In the app, an exercise with dumbbells shows a small "i" next to the weight that
   recommendations and the history. None of them multiplies or converts.
 * `ExercisePointView.VolumeKg` is unchanged for every exercise and date (logged weight x repetitions). The new `TotalLoadKg` is
   `DumbbellConvention.TotalLoadKg(weight, repetitions, dumbbells)` summed over the sets, null before `DumbbellConvention.EffectiveFrom` and for unclassified exercises.
-  Repetitions are those logged: for a one-sided exercise, the repetitions of one side, and the weight is not doubled by the side.
+  What a logged repetition is: a set of any exercise stores ONE weight and ONE repetition count (`ProgressSetRow`: weight, repetitions, set number); it never stores a side.
+  For a two-handed or two-dumbbell exercise every repetition lifts the whole load, so `weight x repetitions x dumbbells` is the external load moved (two 20 kg dumbbells, 10 repetitions: 400 kg).
+  For an exercise done one side at a time (`isUnilateral`: single-arm row, single-leg calf raise, lunges, split squat) the engine treats a set as done on both sides (its time doubles), but the log does not say
+  whether the repetitions are per side or the total of an alternating walk, nor whether the second side matched the first. Doubling would invent the second side and not doubling would drop it, so
+  **`totalLoadKg` is null for every one-sided exercise** and only `volumeKg` (as logged) exists for it. Number of dumbbells is not number of limbs: a lunge with two dumbbells and a row with one both go through the same missing fact.
+  What is missing is a repetition basis per set (per side / total) that the app would ask for; until the product defines it and the app records it, no total is computed. This is the minimal solution; it is not built.
+  `totalLoadKg` is not hypertrophy volume: stimulus and weekly volume count sets (weighted by muscle contribution), never kilograms, and only the progress view reads this field (a test enforces it).
 
 ## Classification (reviewed one by one from each exercise's own instructions)
 

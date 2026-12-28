@@ -1,5 +1,7 @@
 # Master roadmap — state of the work and order of execution (26 December 2026)
 
+> **Update 29 December 2026:** the order of work is now in `roadmap-2026-12-29.md`. The state tables below are historical: the F12/F13 backend was deployed and the F13.6 Android build published on 28 December.
+
 This is the repository's statement of where the training-engine and explainability work really stands, what blocks what, and the order that minimises waiting and repeated work. It records a state; it decides nothing for the owner. Where something is only documented or sits in an open pull request, it is not called done.
 
 ## Level A — Reading guide for people
