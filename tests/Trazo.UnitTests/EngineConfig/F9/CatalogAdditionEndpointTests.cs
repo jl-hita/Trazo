@@ -346,15 +346,6 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
     private async Task<int> PublishAdditionAsync(HttpClient client)
     {
         var (set, model, manifest) = await ReviewedAsync(client);
-        // Only the held difference is accepted: the inactive-by-declaration exercise made active in the catalog is still refused.
-        using (var scope = _factory.Services.CreateScope())
-            await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = 1 WHERE exercise_id = 'dumbbell-pullover'");
-        var refused = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
-        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
-        Assert.False(refused.GetProperty("executed").GetBoolean());
-        Assert.Contains(refused.GetProperty("findings").EnumerateArray().Select(f => f.GetString()), f => f!.StartsWith("V-A41 dumbbell-pullover"));
-        using (var scope = _factory.Services.CreateScope())
-            await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = 0 WHERE exercise_id = 'dumbbell-pullover'");
         var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
         { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
         Assert.True(published.GetProperty("executed").GetBoolean(), published.ToString());
@@ -801,6 +792,15 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
         Assert.True((await SmokeAsync()).Passed);
 
         var (set, model, manifest) = await ReviewedAsync(client);
+        // Only the held difference is accepted: the inactive-by-declaration exercise made active in the catalog is still refused.
+        using (var scope = _factory.Services.CreateScope())
+            await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = 1 WHERE exercise_id = 'dumbbell-pullover'");
+        var refused = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
+        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
+        Assert.False(refused.GetProperty("executed").GetBoolean());
+        Assert.Contains(refused.GetProperty("findings").EnumerateArray().Select(f => f.GetString()), f => f!.StartsWith("V-A41 dumbbell-pullover"));
+        using (var scope = _factory.Services.CreateScope())
+            await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = 0 WHERE exercise_id = 'dumbbell-pullover'");
         var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
         { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
         Assert.True(published.GetProperty("executed").GetBoolean(), published.ToString());

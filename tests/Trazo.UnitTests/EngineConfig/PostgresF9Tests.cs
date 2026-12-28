@@ -168,4 +168,89 @@ public sealed class PostgresF9Tests : IDisposable
         await using var check = NewContext();
         Assert.Equal(2, await check.EngineActivations.CountAsync());
     }
+
+    /// <summary>
+    /// Scenario E on the real tables: configuration 1 was captured without the two D-35 exercises, the seeder holds the active one inactive, V-A41 accepts only that difference,
+    /// the catalog addition is published and activated by the operations (the only activation there is), and the next seeder run switches the exercise on.
+    /// </summary>
+    [ScenarioFact]
+    public async Task AHeldExerciseIsSwitchedOnBySeedingOnlyAfterTheAdditionThatCoversItIsActivated()
+    {
+        const string seated = "seated-dumbbell-overhead-tricep-extension";
+        const string pullover = "dumbbell-pullover";
+        await CreateDatabaseAsync();                                                // migrated, seeded, captured (rehearsal marker set)
+        await using (var db = NewContext())
+        {
+            // Production as of 20 December: the configuration was captured from a catalog that did not have the two exercises.
+            await db.Database.ExecuteSqlRawAsync($"DELETE FROM exercise_catalog_translations WHERE exercise_id IN ('{seated}','{pullover}')");
+            await db.Database.ExecuteSqlRawAsync($"DELETE FROM exercise_catalog WHERE exercise_id IN ('{seated}','{pullover}')");
+        }
+        async Task SeedAsync()
+        {
+            await using var db = NewContext();
+            var guard = new EngineConfigService(new EngineConfigStore(db, new EngineConfigCache()), TimeProvider.System, NullLogger<EngineConfigService>.Instance);
+            await new ExerciseCatalogSeeder(db, NullLogger<ExerciseCatalogSeeder>.Instance, guard).SeedAsync(folder: EngineConfigTestSupport.SeedFolder());
+        }
+        async Task<bool> ActiveAsync(string id) { await using var db = NewContext(); return (await db.ExerciseCatalog.AsNoTracking().SingleAsync(e => e.Id == id)).IsActive; }
+        async Task<string> SmokeAsync()
+        {
+            await using var db = NewContext();
+            var service = new EngineConfigService(new EngineConfigStore(db, new EngineConfigCache()), TimeProvider.System, NullLogger<EngineConfigService>.Instance);
+            var report = await new EngineFunctionalSmokeService(db, service).RunAsync();
+            return string.Join("; ", report.Results.Where(r => !r.Passed).Select(r => $"{r.Name}: {r.Detail}"));
+        }
+
+        await SeedAsync();
+        Assert.False(await ActiveAsync(seated));
+        Assert.False(await ActiveAsync(pullover));
+        Assert.Equal("", await SmokeAsync());
+        await SeedAsync();
+        Assert.False(await ActiveAsync(seated));                                    // still covered by nothing: still held
+
+        string setHash, modelHash, manifestHash;
+        await using (var db = NewContext())
+        {
+            var store = new EngineConfigStore(db, new EngineConfigCache());
+            setHash = (await store.GetContributionSetAsync(1))!.Hash();
+            modelHash = (await store.GetPriorityModelAsync(0))!.Hash();
+            var preview = await Operations(db).PublishCatalogAdditionAsync(new CatalogAdditionRequest("d35-two-exercises", setHash, modelHash, null), execute: false);
+            Assert.True(preview.Accepted, string.Join("; ", preview.Findings));
+            manifestHash = preview.ManifestHash!;
+        }
+
+        // V-A41: the held difference (row inactive, declaration active) is accepted; the other one (row active, declaration inactive) is not.
+        await using (var db = NewContext()) await db.Database.ExecuteSqlRawAsync($"UPDATE exercise_catalog SET \"IsActive\" = TRUE WHERE exercise_id = '{pullover}'");
+        await using (var db = NewContext())
+        {
+            var refused = await Operations(db).PublishCatalogAdditionAsync(new CatalogAdditionRequest("d35-two-exercises", setHash, modelHash, manifestHash), execute: true);
+            Assert.False(refused.Executed);
+            Assert.Contains(refused.Findings, f => f.StartsWith("V-A41 " + pullover));
+        }
+        await using (var db = NewContext()) await db.Database.ExecuteSqlRawAsync($"UPDATE exercise_catalog SET \"IsActive\" = FALSE WHERE exercise_id = '{pullover}'");
+
+        int configId;
+        await using (var db = NewContext())
+        {
+            var published = await Operations(db).PublishCatalogAdditionAsync(new CatalogAdditionRequest("d35-two-exercises", setHash, modelHash, manifestHash), execute: true);
+            Assert.True(published.Executed, string.Join("; ", published.Findings));
+            configId = published.Manifest!.ConfigId;
+        }
+        await SeedAsync();
+        Assert.False(await ActiveAsync(seated));                                    // published is not in force
+        Assert.Equal("", await SmokeAsync());                      // the held exercise is still inactive, so the check still holds
+
+        await using (var db = NewContext())
+        {
+            var activated = await Operations(db).ActivateAsync(Request(configId, manifestHash, 1, "pg-held"));
+            Assert.True(activated.Executed, string.Join("; ", activated.Findings));
+        }
+        Assert.False(await ActiveAsync(seated));                                    // activating the configuration does not touch the catalog
+        await SeedAsync();
+        Assert.True(await ActiveAsync(seated));                                     // now covered: the seed switches it on
+        Assert.False(await ActiveAsync(pullover));                                  // the seed says inactive and nothing changes that
+        Assert.Equal("", await SmokeAsync());
+        await using var check = NewContext();
+        Assert.Equal(2, await check.EngineActivations.CountAsync());                // the legacy one and the one the operator made; the seeder activated nothing
+        Assert.Equal(2, await check.EngineConfigs.CountAsync());
+    }
 }
