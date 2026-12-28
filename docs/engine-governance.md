@@ -110,3 +110,6 @@ Run it yourself: `TRAZO_E2E_HOST_DIR=<folder> dotnet test tests/Trazo.UnitTests 
 
 ## Privacy of the audit and traceability of the catalog
 See [account-deletion.md](account-deletion.md#engine-governance-audit) (what the audit keeps, how it behaves when an account is deleted, retention decision pending) and [catalog-traceability.md](catalog-traceability.md) (what can and cannot be known about the live catalog at the time of a publication). Executed operations now also record `catalog:activeCount` and `catalog:activeIdsHash` in their hashes. Typed email addresses in reasons and references are replaced by `[email removed]`.
+
+## Audit actor pseudonym (28 December 2026, second change)
+Events, sealed notes ("Author ...") and activation lines now carry a random audit identifier (`aa-...`) instead of the account id; the account link lives in `engine_audit_actors` and is deleted with the account. In the read API the audit event field is `actorId` (it was `actorUserId`) and the overview field `activatedByActorId`; the audit filter `actor` takes that identifier. Details, tests and limits: [account-deletion.md](account-deletion.md#engine-governance-audit). Retention proposal: [audit-retention-proposal.md](audit-retention-proposal.md). The migration is `20261228140000_EngineAuditActors` (additive; converts legacy events where there are any).

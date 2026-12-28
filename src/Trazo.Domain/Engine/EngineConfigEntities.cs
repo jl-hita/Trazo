@@ -97,7 +97,16 @@ public sealed class EngineAuditEvent
     public required string Operation { get; set; }
     /// <summary>The part of the engine the operation is about: configuration | contribution_set | priority_model | selection_rule | catalog.</summary>
     public required string Component { get; set; }
+    /// <summary>
+    /// Legacy: events written before the audit pseudonym existed carried the account id here. New events never do (it stays null), so an event
+    /// cannot be tied to an account. See <see cref="AuditActorId"/>.
+    /// </summary>
     public Guid? ActorUserId { get; set; }
+    /// <summary>
+    /// The actor as the audit knows them: a random identifier that is not derived from the account id and is not stored anywhere next to it once the account is
+    /// deleted (<see cref="EngineAuditActor"/> is removed with the account). Null when the request could not be tied to an account.
+    /// </summary>
+    public string? AuditActorId { get; set; }
     public required string ActorRole { get; set; }
     /// <summary>password+totp | google+totp | none (the request was refused before a proof was accepted).</summary>
     public required string ProofKind { get; set; }
@@ -115,4 +124,17 @@ public sealed class EngineAuditEvent
     public string Reference { get; set; } = "";
     /// <summary>Request correlation id, to find the same request in the application log.</summary>
     public required string CorrelationId { get; set; }
+}
+
+/// <summary>
+/// The only link between an account and its audit pseudonym. It is NOT append-only on purpose: it is deleted with the account (the foreign key cascades, so even a
+/// delete that bypasses the application removes it, and a row cannot be created for an account that no longer exists). Once it is gone, nothing in the database
+/// says which person an <see cref="EngineAuditEvent.AuditActorId"/> was.
+/// </summary>
+public sealed class EngineAuditActor
+{
+    public Guid UserId { get; set; }
+    /// <summary>"aa-" followed by 24 hexadecimal characters of random data.</summary>
+    public required string AuditActorId { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
 }

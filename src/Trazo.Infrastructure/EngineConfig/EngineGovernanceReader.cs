@@ -23,7 +23,7 @@ public sealed record IntegrityCheck(string Name, string Stored, string Recompute
 public sealed record ActivationView(string ActivationId, string Scope, DateTimeOffset ActivatedAt, string ActorRole, string Reason, bool Shadow);
 
 public sealed record AuditEventView(
-    string EventId, DateTimeOffset OccurredAt, string Operation, string Component, Guid? ActorUserId, string? ActorEmail, string ActorRole, string ProofKind, int? ConfigId,
+    string EventId, DateTimeOffset OccurredAt, string Operation, string Component, string? ActorId, string? ActorEmail, string ActorRole, string ProofKind, int? ConfigId,
     int? PreviousConfigId, IReadOnlyDictionary<string, string> Hashes, string Outcome, string RejectionReason, string Reference, string CorrelationId);
 
 public sealed record ConfigDetail(
@@ -50,13 +50,13 @@ public sealed record ProposalView(
 public sealed record ComponentOverview(string Component, int? ActiveVersion, int LatestVersion, int Versions, string Lifecycle);
 
 public sealed record EngineOverview(
-    int? ActiveConfigId, string Source, DateTimeOffset? ActivatedAt, string? ActivatedByRole, Guid? ActivatedByUserId, string? ActivatedByEmail, string? ActivationReason,
+    int? ActiveConfigId, string Source, DateTimeOffset? ActivatedAt, string? ActivatedByRole, string? ActivatedByActorId, string? ActivatedByEmail, string? ActivationReason,
     IReadOnlyList<ComponentOverview> Components, int CatalogItems, int CatalogActive, int ActiveCovered, IReadOnlyList<string> ActiveNotCovered, int ConfigCount,
     int SealedNotActivated, OperatorCapabilities Capabilities, IReadOnlyList<string> Findings);
 
 public sealed record AuditPage(int Total, int Page, int PageSize, IReadOnlyList<AuditEventView> Items);
 
-public sealed record AuditFilter(Guid? Actor, DateTimeOffset? From, DateTimeOffset? To, string? Operation, string? Component, int? ConfigId, string? Outcome, int Page = 1, int PageSize = 25);
+public sealed record AuditFilter(string? Actor, DateTimeOffset? From, DateTimeOffset? To, string? Operation, string? Component, int? ConfigId, string? Outcome, int Page = 1, int PageSize = 25);
 
 /// <summary>
 /// Read side of the engine governance panel. It reads the sealed tables and the audit and recomputes what can be recomputed (hashes, differences, resolution);
@@ -283,7 +283,7 @@ public sealed class EngineGovernanceReader(TrazoDbContext db, EngineConfigStore 
         var activation = line is null ? null : await db.EngineActivations.AsNoTracking().SingleOrDefaultAsync(a => a.ActivationId == line.ActivationId, ct);
         var activationAudit = line is null ? null : await db.EngineAuditEvents.AsNoTracking()
             .Where(e => e.ConfigId == s.InForce && e.Outcome == "executed" && (e.Operation == "activate" || e.Operation == "rollback")).OrderByDescending(e => e.Id).FirstOrDefaultAsync(ct);
-        var email = activationAudit?.ActorUserId is { } actorId ? await db.Users.AsNoTracking().Where(u => u.Id == actorId).Select(u => u.Email).SingleOrDefaultAsync(ct) : null;
+        var email = activationAudit?.AuditActorId is { } actorId ? (await EngineAuditActors.EmailsAsync(db, [actorId], ct)).GetValueOrDefault(actorId) : null;
 
         var catalog = await db.ExerciseCatalog.AsNoTracking().Select(c => new { c.Id, c.IsActive }).ToListAsync(ct);
         var covered = new List<string>();
@@ -306,7 +306,7 @@ public sealed class EngineGovernanceReader(TrazoDbContext db, EngineConfigStore 
             await ComponentAsync("priority model", db.EnginePriorityModels.AsNoTracking().Select(x => x.Version), active?.PriorityModel, ct),
             await ComponentAsync("selection rule", db.EngineSelectionRules.AsNoTracking().Select(x => x.Version), active?.SelectionRule, ct)
         };
-        return new(s.InForce, active is null ? "none" : "activation log", activation?.ActivatedAt, activation?.ActorRole, activationAudit?.ActorUserId, email, activation?.Reason, components,
+        return new(s.InForce, active is null ? "none" : "activation log", activation?.ActivatedAt, activation?.ActorRole, activationAudit?.AuditActorId, email, activation?.Reason, components,
             catalog.Count, activeCatalog.Count, covered.Count, notCovered, rows.Count, sealedOnly, capabilities, findings);
     }
 
@@ -323,7 +323,7 @@ public sealed class EngineGovernanceReader(TrazoDbContext db, EngineConfigStore 
         var page = Math.Max(1, filter.Page);
         var size = Math.Clamp(filter.PageSize, 1, MaxPageSize);
         var query = db.EngineAuditEvents.AsNoTracking().AsQueryable();
-        if (filter.Actor is { } actor) query = query.Where(e => e.ActorUserId == actor);
+        if (filter.Actor is { Length: > 0 } actor) query = query.Where(e => e.AuditActorId == actor);
         if (filter.From is { } from) query = query.Where(e => e.OccurredAt >= from);
         if (filter.To is { } to) query = query.Where(e => e.OccurredAt <= to);
         if (!string.IsNullOrWhiteSpace(filter.Operation)) query = query.Where(e => e.Operation == filter.Operation);
@@ -343,9 +343,9 @@ public sealed class EngineGovernanceReader(TrazoDbContext db, EngineConfigStore 
 
     private async Task<IReadOnlyList<AuditEventView>> ViewsAsync(List<EngineAuditEvent> events, CancellationToken ct)
     {
-        var ids = events.Where(e => e.ActorUserId is not null).Select(e => e.ActorUserId!.Value).Distinct().ToList();
-        var emails = ids.Count == 0 ? [] : await db.Users.AsNoTracking().Where(u => ids.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => u.Email, ct);
-        return events.Select(e => new AuditEventView(e.EventId, e.OccurredAt, e.Operation, e.Component, e.ActorUserId, e.ActorUserId is { } id && emails.TryGetValue(id, out var email) ? email : null,
+        var ids = events.Where(e => e.AuditActorId is not null).Select(e => e.AuditActorId!).Distinct().ToList();
+        var emails = await EngineAuditActors.EmailsAsync(db, ids, ct);
+        return events.Select(e => new AuditEventView(e.EventId, e.OccurredAt, e.Operation, e.Component, e.AuditActorId, e.AuditActorId is { } id && emails.TryGetValue(id, out var email) ? email : null,
             e.ActorRole, e.ProofKind, e.ConfigId, e.PreviousConfigId, ParseHashes(e.HashesJson), e.Outcome, e.RejectionReason, e.Reference, e.CorrelationId)).ToList();
     }
 

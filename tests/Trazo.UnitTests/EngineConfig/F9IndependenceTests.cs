@@ -170,6 +170,7 @@ public sealed class F9IndependenceTests
         // Pinned, so a new writer needs a reason written here. The publisher writes the legacy configuration (at start-up, from the catalog); since F9.3 the operations
         // (a console command run by a person: publish, activate, roll back) are the only other writer, and they are tested for what they refuse.
         // The catalog addition (partial class of the operations, same lock, same gate on who may write) writes the set, the model and the manifest it adds; it never writes the activation log.
-        Assert.Equal(["EngineConfigOperations.CatalogAddition.cs", "EngineConfigOperations.cs", "EngineConfigPublisher.cs"], writers);
+        // The audit pseudonym migration converts legacy ids in the notes and activation lines once, in its own transaction (EngineAuditActorBackfill, tested on PostgreSQL).
+        Assert.Equal(["EngineAuditActorBackfill.cs", "EngineConfigOperations.CatalogAddition.cs", "EngineConfigOperations.cs", "EngineConfigPublisher.cs"], writers);
     }
 }

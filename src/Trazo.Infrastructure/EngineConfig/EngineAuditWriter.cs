@@ -7,7 +7,10 @@ using Trazo.Infrastructure.Persistence;
 
 namespace Trazo.Infrastructure.EngineConfig;
 
-/// <summary>What the caller knows about one governance request; the writer turns it plus the report into an audit event.</summary>
+/// <summary>
+/// What the caller knows about one governance request; the writer turns it plus the report into an audit event. <c>ActorUserId</c> is only an input: the writer
+/// exchanges it for the audit pseudonym and the account id is never stored in the event.
+/// </summary>
 public sealed record EngineAuditRequest(
     string Operation, string Component, Guid? ActorUserId, string ActorRole, string ProofKind, string CorrelationId,
     int? ConfigId = null, int? PreviousConfigId = null, string Reference = "", IReadOnlyDictionary<string, string?>? ReviewedHashes = null);
@@ -43,10 +46,11 @@ public sealed class EngineAuditWriter(IServiceScopeFactory scopes, TimeProvider 
             await using var scope = scopes.CreateAsyncScope();
             var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
             if (outcome == "executed") await AddCatalogFingerprintAsync(db, hashes, ct);
+            var auditActor = request.ActorUserId is { } accountId ? await EngineAuditActors.ResolveAsync(db, accountId, ct) : null;
             db.EngineAuditEvents.Add(new EngineAuditEvent
             {
                 EventId = "ea-" + Guid.NewGuid().ToString("N")[..24], OccurredAt = clock.GetUtcNow(), Operation = request.Operation, Component = request.Component,
-                ActorUserId = request.ActorUserId, ActorRole = request.ActorRole, ProofKind = request.ProofKind, ConfigId = configId, PreviousConfigId = previous,
+                ActorUserId = null, AuditActorId = auditActor, ActorRole = request.ActorRole, ProofKind = request.ProofKind, ConfigId = configId, PreviousConfigId = previous,
                 HashesJson = JsonSerializer.Serialize(hashes), Outcome = outcome, RejectionReason = Clip(EngineFreeText.Redact(rejectionReason), MaxReasonLength), Reference = Clip(EngineFreeText.Redact(request.Reference), 500),
                 CorrelationId = Clip(request.CorrelationId, 64)
             });

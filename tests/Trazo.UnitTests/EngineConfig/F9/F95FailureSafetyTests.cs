@@ -10,7 +10,7 @@ namespace Trazo.UnitTests.EngineConfig.F9;
 /// </summary>
 public sealed class F95FailureSafetyTests : F9Base
 {
-    private static readonly EngineOperationActor Actor = new(Guid.NewGuid(), "superadmin", "password+totp");
+    private static readonly EngineOperationActor Actor = new(Guid.NewGuid(), "aa-0123456789abcdef01234567", "superadmin", "password+totp");
 
     private static readonly string[] Tables = ["engine_priority_models", "engine_selection_rules", "engine_configs", "engine_activations"];
 

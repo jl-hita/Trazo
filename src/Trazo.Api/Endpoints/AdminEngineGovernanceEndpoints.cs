@@ -27,7 +27,7 @@ public static class AdminEngineGovernanceEndpoints
             await reader.CompareAsync(from, to, ct) is { } comparison ? Results.Ok(comparison) : ApiErrors.Json(new { code = "not_found", error = "One of the configurations has not been published." }, statusCode: StatusCodes.Status404NotFound));
         group.MapGet("/proposals", async (ClaimsPrincipal principal, TrazoDbContext db, IConfiguration configuration, EngineGovernanceReader reader, CancellationToken ct) =>
             Results.Ok(await reader.ProposalsAsync(await CapabilitiesAsync(principal, db, configuration, ct), ct)));
-        group.MapGet("/audit", async (Guid? actor, DateTimeOffset? from, DateTimeOffset? to, string? operation, string? component, int? configId, string? outcome, int? page, int? pageSize,
+        group.MapGet("/audit", async (string? actor, DateTimeOffset? from, DateTimeOffset? to, string? operation, string? component, int? configId, string? outcome, int? page, int? pageSize,
             EngineGovernanceReader reader, CancellationToken ct) =>
             Results.Ok(await reader.AuditAsync(new AuditFilter(actor, from, to, operation, component, configId, outcome, page ?? 1, pageSize ?? 25), ct)));
         group.MapGet("/audit/{eventId}", async (string eventId, EngineGovernanceReader reader, CancellationToken ct) =>

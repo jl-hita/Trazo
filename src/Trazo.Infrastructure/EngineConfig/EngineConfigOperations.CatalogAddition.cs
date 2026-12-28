@@ -66,7 +66,7 @@ public sealed partial class EngineConfigOperations
             ConfigId = manifest.ConfigId, SchemaVersion = manifest.SchemaVersion, ContributionSet = manifest.ContributionSet, PriorityModel = manifest.PriorityModel,
             SelectionRule = manifest.SelectionRule, EngineMin = manifest.EngineMin, ParentConfigId = manifest.ParentConfigId, ChangeKind = manifest.ChangeKind,
             ConfigHash = plan.Report.ManifestHash!, CreatedAt = now, AuthorRole = ActorRoleOf(actor),
-            Note = actor is null ? "Published, not activated." : $"Published, not activated. Author {actor.UserId}; proof {actor.Proof}; declaration {plan.Declaration.Hash()}."
+            Note = actor is null ? "Published, not activated." : $"Published, not activated. Author {actor.AuditActorId}; proof {actor.Proof}; declaration {plan.Declaration.Hash()}."
         });
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);

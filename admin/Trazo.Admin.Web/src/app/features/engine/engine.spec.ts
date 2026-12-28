@@ -23,7 +23,7 @@ const detail = (over: Partial<ConfigDetail> = {}): ConfigDetail => ({
   integrity: [{ name: 'manifest', stored: HASH, recomputed: HASH, ok: true }], resolvesInEngine: true, resolutionFailure: null, activations: [], audit: [], limitations: ['Test results are not stored'], ...over
 });
 const overview = (over: Partial<EngineOverview> = {}): EngineOverview => ({
-  activeConfigId: 1, source: 'activation log', activatedAt: null, activatedByRole: null, activatedByUserId: null, activatedByEmail: null, activationReason: null,
+  activeConfigId: 1, source: 'activation log', activatedAt: null, activatedByRole: null, activatedByActorId: null, activatedByEmail: null, activationReason: null,
   components: [{ component: 'contribution set', activeVersion: 1, latestVersion: 2, versions: 2, lifecycle: 'sealed' }], catalogItems: 155, catalogActive: 153, activeCovered: 152,
   activeNotCovered: ['seated-dumbbell-overhead-tricep-extension'], configCount: 2, sealedNotActivated: 1,
   capabilities: { operationsEnabled: true, twoFactorEnabled: true, blockers: [], canOperate: true }, findings: [], ...over
@@ -261,7 +261,7 @@ describe('EngineProposalsPage', () => {
 describe('EngineAuditPage', () => {
   afterEach(() => TestBed.resetTestingModule());
   const event = (over = {}) => ({
-    eventId: 'ea-1', occurredAt: '2026-12-28T10:00:00Z', operation: 'activate', component: 'configuration', actorUserId: 'u1', actorEmail: 'root@trazo.test', actorRole: 'superadmin',
+    eventId: 'ea-1', occurredAt: '2026-12-28T10:00:00Z', operation: 'activate', component: 'configuration', actorId: 'u1', actorEmail: 'root@trazo.test', actorRole: 'superadmin',
     proofKind: 'password+totp', configId: 2, previousConfigId: 1, hashes: { manifest: HASH }, outcome: 'executed', rejectionReason: '', reference: 'ref', correlationId: 'trace-1', ...over
   });
 

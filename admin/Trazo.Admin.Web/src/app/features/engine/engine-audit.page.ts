@@ -48,7 +48,7 @@ import { COMPONENT_LABEL, OPERATION_LABEL, OUTCOME_LABEL, OUTCOME_TONE, label } 
               <tr class="eng-detail-row"><td colspan="7">
                 <dl class="eng-facts">
                   <dt>Id del evento</dt><dd class="eng-hash">{{ e.eventId }}</dd>
-                  <dt>Actor</dt><dd>{{ e.actorEmail ?? '—' }} · {{ e.actorUserId ?? 'sin identificar' }} · rol {{ e.actorRole }}</dd>
+                  <dt>Actor</dt><dd>{{ e.actorEmail ?? '—' }} · {{ e.actorId ?? 'sin identificar' }} · rol {{ e.actorRole }}</dd>
                   <dt>Prueba aceptada</dt><dd>{{ proof(e.proofKind) }}</dd>
                   <dt>Motivo de rechazo</dt><dd>{{ e.rejectionReason || '—' }}</dd>
                   <dt>Referencia escrita</dt><dd>{{ e.reference || '—' }}</dd>

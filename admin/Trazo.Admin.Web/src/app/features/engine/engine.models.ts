@@ -16,7 +16,7 @@ export interface IntegrityCheck { name: string; stored: string; recomputed: stri
 export interface ActivationView { activationId: string; scope: string; activatedAt: string; actorRole: string; reason: string; shadow: boolean }
 
 export interface AuditEventView {
-  eventId: string; occurredAt: string; operation: string; component: string; actorUserId: string | null; actorEmail: string | null; actorRole: string; proofKind: string;
+  eventId: string; occurredAt: string; operation: string; component: string; actorId: string | null; actorEmail: string | null; actorRole: string; proofKind: string;
   configId: number | null; previousConfigId: number | null; hashes: Record<string, string>; outcome: AuditOutcome; rejectionReason: string; reference: string; correlationId: string;
 }
 
@@ -43,7 +43,7 @@ export interface ProposalView {
 
 export interface ComponentOverview { component: string; activeVersion: number | null; latestVersion: number; versions: number; lifecycle: string }
 export interface EngineOverview {
-  activeConfigId: number | null; source: string; activatedAt: string | null; activatedByRole: string | null; activatedByUserId: string | null; activatedByEmail: string | null;
+  activeConfigId: number | null; source: string; activatedAt: string | null; activatedByRole: string | null; activatedByActorId: string | null; activatedByEmail: string | null;
   activationReason: string | null; components: ComponentOverview[]; catalogItems: number; catalogActive: number; activeCovered: number; activeNotCovered: string[];
   configCount: number; sealedNotActivated: number; capabilities: OperatorCapabilities; findings: string[];
 }

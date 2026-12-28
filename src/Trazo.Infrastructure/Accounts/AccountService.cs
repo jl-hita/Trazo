@@ -29,6 +29,8 @@ public static class AccountData
         [typeof(TrazoUser)] = nameof(AccountExport.Account),
         [typeof(RefreshToken)] = nameof(AccountExport.Devices),
         [typeof(AuthChallenge)] = null, [typeof(AuthRecoveryCode)] = null, [typeof(EmailActionToken)] = null,
+        // The link between an account and its audit pseudonym: exported (a superadmin can see which pseudonym their governance events carry) and deleted with the account.
+        [typeof(Trazo.Domain.Engine.EngineAuditActor)] = nameof(AccountExport.EngineAuditPseudonym),
         [typeof(Subscription)] = nameof(AccountExport.Subscriptions),
         [typeof(TrainingPlan)] = nameof(AccountExport.Plans), [typeof(TrainingPlanPhase)] = nameof(AccountExport.Plans),
         [typeof(PlannedSession)] = nameof(AccountExport.Plans),
@@ -57,7 +59,7 @@ public static class AccountData
     /// <summary>Tables with data about a user, directly (a <c>UserId</c> column) or through their plan. All are deleted with the account.</summary>
     public static readonly IReadOnlySet<Type> UserOwned = new HashSet<Type>
     {
-        typeof(TrazoUser), typeof(RefreshToken), typeof(AuthChallenge), typeof(AuthRecoveryCode), typeof(EmailActionToken),
+        typeof(TrazoUser), typeof(RefreshToken), typeof(AuthChallenge), typeof(AuthRecoveryCode), typeof(EmailActionToken), typeof(Trazo.Domain.Engine.EngineAuditActor),
         typeof(Subscription), typeof(TrainingPlan), typeof(TrainingPlanPhase), typeof(TrainingMesocycle), typeof(PlannedSession),
         typeof(WorkoutLog), typeof(WorkoutSetLog), typeof(PlanAdaptation), typeof(PlanEngineFact), typeof(PlanReviewRequest), typeof(PlanReviewMessage),
         typeof(MuscleWeekObservation), typeof(LongitudinalDecision), typeof(FrequencyProposal), typeof(PlanSessionAdjustment),
@@ -93,7 +95,7 @@ public static class AccountData
         typeof(Trazo.Domain.Engine.EngineContributionSet), typeof(Trazo.Domain.Engine.EnginePriorityModel), typeof(Trazo.Domain.Engine.EngineSelectionRule),
         typeof(Trazo.Domain.Engine.EngineConfigRow), typeof(Trazo.Domain.Engine.EngineActivation),
         // The governance audit of the engine is a security record of what administrators did. It is append-only (not even the database can delete a line), so it is NOT removed with
-        // the account: it keeps only the opaque account id and role of a superadmin, never the email (the panel looks the email up while the account exists) and never a proof.
+        // the account: it keeps only a random audit pseudonym (not derived from the account id; the table that links it to the account, engine_audit_actors, is deleted with the account) and the role of a superadmin, never the email and never a proof.
         // See docs/engine-governance.md and docs/account-deletion.md.
         typeof(Trazo.Domain.Engine.EngineAuditEvent),
         // Business books of the owner: they refer to suppliers and customers, never to app users.
@@ -298,6 +300,8 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         rows += await StepAsync(db.BodyProfiles.Where(b => b.UserId == userId), ct);
         rows += await StepAsync(db.CardioActivities.Where(a => a.UserId == userId), ct);
         rows += await StepAsync(db.DeviceTokens.Where(t => t.UserId == userId), ct);
+        // The only link between this account and its engine audit pseudonym: after this the pseudonym in the audit names nobody.
+        rows += await StepAsync(db.EngineAuditActors.Where(t => t.UserId == userId), ct);
         rows += await StepAsync(db.AuthChallenges.Where(c => c.UserId == userId), ct);
         rows += await StepAsync(db.AuthRecoveryCodes.Where(c => c.UserId == userId), ct);
         rows += await StepAsync(db.EmailActionTokens.Where(t => t.UserId == userId), ct);
@@ -470,7 +474,8 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
             BodyData: body is null ? null : new ExportBodyData(body.WeightKg, body.HeightCm, body.Sex, body.BirthYear, body.UpdatedAt),
             Activities: activities.Select(a => new ExportActivity(a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType)).ToList(),
             PainHolds: painHolds.Select(h => new ExportPainHold(h.ExerciseId, h.OpenedAt, h.ResolvedAt)).ToList(),
-            EngineFacts: engineFacts.Select(f => new ExportEngineFact(f.PlanId, f.SessionId, f.ExerciseId, f.Origin, f.RecordedAt, f.EngineVersion, f.Truncated, ParseJson(f.FactsJson))).ToList());
+            EngineFacts: engineFacts.Select(f => new ExportEngineFact(f.PlanId, f.SessionId, f.ExerciseId, f.Origin, f.RecordedAt, f.EngineVersion, f.Truncated, ParseJson(f.FactsJson))).ToList(),
+            EngineAuditPseudonym: await db.EngineAuditActors.AsNoTracking().Where(x => x.UserId == userId).Select(x => x.AuditActorId).SingleOrDefaultAsync(ct));
     }
 
     private static JsonElement ParseJson(string json)
@@ -508,7 +513,8 @@ public sealed record AccountExport(
     ExportBodyData? BodyData = null,
     IReadOnlyList<ExportActivity>? Activities = null,
     IReadOnlyList<ExportPainHold>? PainHolds = null,
-    IReadOnlyList<ExportEngineFact>? EngineFacts = null);
+    IReadOnlyList<ExportEngineFact>? EngineFacts = null,
+    string? EngineAuditPseudonym = null);
 
 public sealed record ExportBodyData(decimal WeightKg, int? HeightCm, string? Sex, int? BirthYear, DateTimeOffset UpdatedAt);
 public sealed record ExportActivity(DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType = null);
