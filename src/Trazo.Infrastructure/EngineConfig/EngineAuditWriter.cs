@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Trazo.Domain.Engine;
@@ -41,11 +42,12 @@ public sealed class EngineAuditWriter(IServiceScopeFactory scopes, TimeProvider 
 
             await using var scope = scopes.CreateAsyncScope();
             var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            if (outcome == "executed") await AddCatalogFingerprintAsync(db, hashes, ct);
             db.EngineAuditEvents.Add(new EngineAuditEvent
             {
                 EventId = "ea-" + Guid.NewGuid().ToString("N")[..24], OccurredAt = clock.GetUtcNow(), Operation = request.Operation, Component = request.Component,
                 ActorUserId = request.ActorUserId, ActorRole = request.ActorRole, ProofKind = request.ProofKind, ConfigId = configId, PreviousConfigId = previous,
-                HashesJson = JsonSerializer.Serialize(hashes), Outcome = outcome, RejectionReason = Clip(rejectionReason, MaxReasonLength), Reference = Clip(request.Reference, 500),
+                HashesJson = JsonSerializer.Serialize(hashes), Outcome = outcome, RejectionReason = Clip(EngineFreeText.Redact(rejectionReason), MaxReasonLength), Reference = Clip(EngineFreeText.Redact(request.Reference), 500),
                 CorrelationId = Clip(request.CorrelationId, 64)
             });
             await db.SaveChangesAsync(ct);
@@ -54,6 +56,20 @@ public sealed class EngineAuditWriter(IServiceScopeFactory scopes, TimeProvider 
         {
             logger.LogError(failure, "The engine audit event for {Operation} could not be written (correlation {Correlation}).", request.Operation, request.CorrelationId);
         }
+    }
+
+
+    /// <summary>
+    /// The catalog is a live table that nothing versions, so a configuration cannot say which exercises were available when it was published. What an executed
+    /// operation CAN do is leave a fingerprint of the active catalog at that moment: how many exercises were active and a hash of their ids (sorted, one per line).
+    /// It proves, for a given list of ids, whether that was the active set at that time; it does not store the list nor anything about their content.
+    /// </summary>
+    public static async Task AddCatalogFingerprintAsync(TrazoDbContext db, IDictionary<string, string> hashes, CancellationToken ct)
+    {
+        var active = await db.ExerciseCatalog.AsNoTracking().Where(e => e.IsActive).Select(e => e.Id).ToListAsync(ct);
+        active.Sort(StringComparer.Ordinal);
+        hashes["catalog:activeCount"] = active.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        hashes["catalog:activeIdsHash"] = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join('\n', active)))).ToLowerInvariant();
     }
 
     /// <summary>The outcome words: executed (written), rehearsed (accepted, execute=false), validated (a read-only validation that passed), not_valid (it did not), refused (rejected).</summary>

@@ -56,6 +56,8 @@ public sealed partial class EngineConfigOperations(
     private async Task<TargetVerdict> TargetAsync(EngineOperationActor? actor, CancellationToken ct) =>
         actor is { Role: "superadmin" } ? new TargetVerdict(true, $"authenticated superadmin {actor.UserId}", null) : await EngineOperationTarget.InspectAsync(db, ct);
 
+    private static string Clip(string text, int length) => text.Length <= length ? text : text[..length];
+
     private static string ActorRoleOf(EngineOperationActor? actor) => actor?.Role ?? RehearsalActor;
 
     private static EngineOperationReport Blocked(string operation, TargetVerdict target) =>
@@ -287,9 +289,10 @@ public sealed partial class EngineConfigOperations(
         db.EngineActivations.Add(new EngineActivation
         {
             ActivationId = request.ActivationId, ConfigId = request.ConfigId, Scope = request.Scope, ActivatedAt = now, ActorRole = ActorRoleOf(actor),
-            Reason = actor is null
-                ? $"{request.Reason} [{operation}; manifest {manifestHash}; reference (a note, not checked) {request.Reference}; replaces {inForce.ConfigId}]"
-                : $"{request.Reason} [{operation}; manifest {manifestHash}; actor {actor.UserId}; proof {actor.Proof}; reference {request.Reference}; replaces {inForce.ConfigId}]", Shadow = false
+            Reason = Clip(actor is null
+                ? $"{EngineFreeText.Redact(request.Reason)} [{operation}; manifest {manifestHash}; reference (a note, not checked) {EngineFreeText.Redact(request.Reference)}; replaces {inForce.ConfigId}]"
+                : $"{EngineFreeText.Redact(request.Reason)} [{operation}; manifest {manifestHash}; actor {actor.UserId}; proof {actor.Proof}; reference {EngineFreeText.Redact(request.Reference)}; replaces {inForce.ConfigId}]", 500),
+            Shadow = false
         });
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);

@@ -58,7 +58,7 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
         {
             var script = db.GetService<IRelationalDatabaseCreator>().GenerateCreateScript();
             foreach (var statement in script.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-                if (statement.StartsWith("CREATE", StringComparison.Ordinal) && (statement.StartsWith("CREATE TABLE \"auth_recovery_codes\"", StringComparison.Ordinal) || statement.Contains(" ON \"auth_recovery_codes\" ", StringComparison.Ordinal)))
+                if (statement.StartsWith("CREATE", StringComparison.Ordinal) && new[] { "auth_recovery_codes", "email_action_tokens", "auth_challenges" }.Any(t => statement.StartsWith($"CREATE TABLE \"{t}\"", StringComparison.Ordinal) || statement.Contains($" ON \"{t}\" ", StringComparison.Ordinal)))
                     db.Database.ExecuteSqlRaw(statement);
         }
         _factory = Build(enabled);
@@ -551,5 +551,77 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
         db.ChangeTracker.Clear();
         db.EngineAuditEvents.Remove(await db.EngineAuditEvents.SingleAsync());
         await Assert.ThrowsAsync<InvalidOperationException>(() => db.SaveChangesAsync());
+    }
+
+    [Fact]
+    public async Task DeletingTheSuperadminAccountKeepsTheEventsButNothingResolvesToAPerson_AndTypedEmailsNeverReachTheAppendOnlyTables()
+    {
+        var email = "former-superadmin@example.com";
+        var client = await SignedInAsync(email: email);
+        await SignedInAsync();   // a second superadmin: the last one cannot be deleted
+        var (set, model, manifest) = await ReviewedAsync(client);
+        var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
+        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
+        var configId = published.GetProperty("manifest").GetProperty("configId").GetInt32();
+        var activated = await client.PostAsJsonAsync(Activate, new
+        { configId, manifestHash = manifest, expectedActiveConfigId = 1, activationId = "priv-act", reason = "asked by maria.lopez@example.org", reference = "ticket from maria.lopez@example.org", execute = true, proof = FreshProof() });
+        Assert.True((await JsonAsync(activated)).GetProperty("executed").GetBoolean());
+        await client.PostAsJsonAsync(Activate, new { configId, manifestHash = manifest, expectedActiveConfigId = 9, activationId = "priv-stale", reason = "stale", reference = "from maria.lopez@example.org", execute = true, proof = FreshProof() });
+
+        var read = await SignedInAsync();
+        var before = await JsonAsync(await read.GetAsync(Base + "/audit?pageSize=100"));
+        var actor = before.GetProperty("items")[0].GetProperty("actorUserId").GetString()!;
+        Assert.Contains(before.GetProperty("items").EnumerateArray(), i => i.GetProperty("actorEmail").GetString() == email);
+
+        using (var scope = _factory.Services.CreateScope())   // a recovery code nobody has spent yet: the deletion asks for the second factor too
+        {
+            var codes = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            codes.AuthRecoveryCodes.Add(new AuthRecoveryCode { Id = Guid.NewGuid(), UserId = Guid.Parse(actor), CodeHash = AuthTokenService.HashToken(TotpService.NormalizeRecoveryCode("ZZZZ-DEL1")), CreatedAt = Now });
+            await codes.SaveChangesAsync();
+        }
+        var deleted = await client.SendAsync(new HttpRequestMessage(HttpMethod.Delete, "/api/v1/account") { Content = JsonContent.Create(new { password = Password, code = "ZZZZ-DEL1" }) });
+        Assert.True(deleted.StatusCode == HttpStatusCode.OK, await deleted.Content.ReadAsStringAsync());
+
+        var after = await JsonAsync(await read.GetAsync(Base + "/audit?pageSize=100"));
+        Assert.Equal(before.GetProperty("total").GetInt32(), after.GetProperty("total").GetInt32());
+        foreach (var item in after.GetProperty("items").EnumerateArray().Where(i => i.GetProperty("actorUserId").GetString() == actor))
+            Assert.Equal(JsonValueKind.Null, item.GetProperty("actorEmail").ValueKind);   // the id is all that is left, and it no longer resolves to anybody
+        using var readScope = _factory.Services.CreateScope();
+        var db = readScope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+        Assert.False(await db.Users.AnyAsync(u => u.Email == email));
+        // Nothing in the append-only tables names the person: no email, neither the account's nor the one an operator typed.
+        var everything = string.Join('\n',
+            (await db.EngineAuditEvents.AsNoTracking().ToListAsync()).Select(e => $"{e.Reference} {e.RejectionReason} {e.HashesJson}")
+            .Concat((await db.EngineActivations.AsNoTracking().ToListAsync()).Select(a => a.Reason))
+            .Concat((await db.EngineConfigs.AsNoTracking().ToListAsync()).Select(c => c.Note)));
+        Assert.DoesNotContain("@", everything);
+        Assert.Contains(EngineFreeText.EmailPlaceholder, everything);
+        Assert.Contains("asked by", everything);   // the operator's sentence is kept, only the address goes
+    }
+
+    [Theory]
+    [InlineData("", "")]
+    [InlineData("no address here", "no address here")]
+    [InlineData("see a.b+c@sub.example.co.uk and x@y.io", "see [email removed] and [email removed]")]
+    [InlineData("manifest 559d103d23cf0b13a6eb5240ba94fcbb7a036cac4915bf5e76b787d4ea8702e0 stays", "manifest 559d103d23cf0b13a6eb5240ba94fcbb7a036cac4915bf5e76b787d4ea8702e0 stays")]
+    public void OnlyEmailAddressesAreRemovedFromFreeText(string text, string expected) => Assert.Equal(expected, EngineFreeText.Redact(text));
+
+    [Fact]
+    public async Task AnExecutedOperationLeavesAFingerprintOfTheActiveCatalog_AndAValidationDoesNot()
+    {
+        var client = await SignedInAsync();
+        await client.PostAsJsonAsync(AdditionValidate, new { additionId = "d35-two-exercises" });
+        var (set, model, manifest) = await ReviewedAsync(client);
+        await client.PostAsJsonAsync(AdditionPublish, new
+        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() });
+        var items = (await JsonAsync(await client.GetAsync(Base + "/audit?pageSize=100"))).GetProperty("items").EnumerateArray().ToList();
+        var executed = items.Single(i => i.GetProperty("outcome").GetString() == "executed").GetProperty("hashes");
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+        var active = await db.ExerciseCatalog.Where(e => e.IsActive).Select(e => e.Id).ToListAsync();
+        active.Sort(StringComparer.Ordinal);
+        Assert.Equal(active.Count.ToString(), executed.GetProperty("catalog:activeCount").GetString());
+        Assert.Equal(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join('\n', active)))).ToLowerInvariant(), executed.GetProperty("catalog:activeIdsHash").GetString());
+        Assert.All(items.Where(i => i.GetProperty("outcome").GetString() != "executed"), i => Assert.False(i.GetProperty("hashes").TryGetProperty("catalog:activeIdsHash", out _)));
     }
 }

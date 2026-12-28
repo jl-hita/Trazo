@@ -96,3 +96,17 @@ A new versioned component needs: its sealed table (append-only, with the trigger
 * There is no state "rejected" for a configuration (a refused publication writes nothing); it is a state of the proposal, from the audit.
 * The panel proves identity with password + code; the Google variant of the server is not exposed in the screen.
 * No Angular end-to-end test against a running server; the integration is covered by API tests with real authentication and by component tests against the API contract.
+
+
+## Validation of the panel (28 December 2026)
+
+The panel was exercised in a real browser against the real API, not only by tests. The environment is isolated and throw-away: `EngineGovernanceE2EHost` (a test project tool that only runs when `TRAZO_E2E_HOST_DIR` is set) starts the API on Kestrel with an SQLite database in a temporary folder, the catalog and configuration 1 captured as in production on 20 December, accounts of each role and the authenticated operations switched on; `ng serve` proxies `/api` to it. It reads no production setting and has no connection string. PostgreSQL behaviour (triggers, constraints) is **not** covered by that host: it is covered by the `test (postgres)` job of CI.
+
+Verified in the browser, as superadmin with two-factor: login with a recovery code; *Resumen* (active configuration, components, coverage 152 of 153, the capabilities text); *Propuestas* (validation, the three reviewed hashes, publication refused with a wrong second factor and accepted with a correct one, state change to sealed); *Configuraciones* (detail of the new configuration, recomputed hash checks, activation, state change to active, activation row and audit events); *Comparar* (1 → 2: two added, 153 unchanged, invariants kept); *Auditoría* (four events, refused and executed, with actor email while the account exists). As `admin`: no *Motor* entry in the menu and a direct visit to `/engine` lands on `/reviews`. Through the API for every role: 401 anonymous, 403 `admin` and `user`, 200 superadmin (a superadmin without two-factor can read; only writing needs two-factor), 404 for unknown configurations and events, 400 for malformed filters, and an empty list for an unknown outcome.
+
+Not verified visually: an expired session in the middle of an operation (covered by the existing HTTP interceptor tests), screen sizes other than the desktop pane, and keyboard/accessibility audits beyond the roles and labels the tree exposes.
+
+Run it yourself: `TRAZO_E2E_HOST_DIR=<folder> dotnet test tests/Trazo.UnitTests --filter FullyQualifiedName~EngineGovernanceE2EHost`; the file `host.json` in the folder lists the accounts, the password and the one-use recovery codes; create a file named `stop` there to end it.
+
+## Privacy of the audit and traceability of the catalog
+See [account-deletion.md](account-deletion.md#engine-governance-audit) (what the audit keeps, how it behaves when an account is deleted, retention decision pending) and [catalog-traceability.md](catalog-traceability.md) (what can and cannot be known about the live catalog at the time of a publication). Executed operations now also record `catalog:activeCount` and `catalog:activeIdsHash` in their hashes. Typed email addresses in reasons and references are replaced by `[email removed]`.
