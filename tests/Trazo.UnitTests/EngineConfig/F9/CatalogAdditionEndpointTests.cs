@@ -346,6 +346,15 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
     private async Task<int> PublishAdditionAsync(HttpClient client)
     {
         var (set, model, manifest) = await ReviewedAsync(client);
+        // Only the held difference is accepted: the inactive-by-declaration exercise made active in the catalog is still refused.
+        using (var scope = _factory.Services.CreateScope())
+            await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = 1 WHERE exercise_id = 'dumbbell-pullover'");
+        var refused = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
+        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
+        Assert.False(refused.GetProperty("executed").GetBoolean());
+        Assert.Contains(refused.GetProperty("findings").EnumerateArray().Select(f => f.GetString()), f => f!.StartsWith("V-A41 dumbbell-pullover"));
+        using (var scope = _factory.Services.CreateScope())
+            await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = 0 WHERE exercise_id = 'dumbbell-pullover'");
         var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
         { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
         Assert.True(published.GetProperty("executed").GetBoolean(), published.ToString());
@@ -763,6 +772,48 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
             seated.IsActive = false;
             await db.SaveChangesAsync();
         }
+        Assert.True((await SmokeAsync()).Passed);
+    }
+
+    /// <summary>
+    /// E. The way out the seeder guard leaves: while configuration 1 is in force the held exercise stays inactive across seeder runs; once the catalog addition is published and
+    /// ACTIVATED by the governance procedure, the next seeder run switches the exercise on. The seeder itself never publishes or activates a configuration.
+    /// </summary>
+    [Fact]
+    public async Task AHeldExerciseBecomesActiveOnlyAfterAConfigurationThatCoversItIsActivatedByTheProcedure()
+    {
+        var client = await SignedInAsync();
+        const string seated = "seated-dumbbell-overhead-tricep-extension";
+        async Task SeedAsync() { using var scope = _factory.Services.CreateScope(); await scope.ServiceProvider.GetRequiredService<Trazo.Infrastructure.Seeding.ExerciseCatalogSeeder>().SeedAsync(); }
+        async Task<(bool Active, int Activations)> StateAsync()
+        {
+            using var scope = _factory.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            return ((await db.ExerciseCatalog.AsNoTracking().SingleAsync(e => e.Id == seated)).IsActive, await db.EngineActivations.CountAsync());
+        }
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            await db.Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = 0 WHERE exercise_id = '" + seated + "'");
+        }
+        await SeedAsync();
+        Assert.Equal((false, 1), await StateAsync());
+        Assert.True((await SmokeAsync()).Passed);
+
+        var (set, model, manifest) = await ReviewedAsync(client);
+        var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
+        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
+        Assert.True(published.GetProperty("executed").GetBoolean(), published.ToString());
+        var configId = published.GetProperty("manifest").GetProperty("configId").GetInt32();
+        await SeedAsync();
+        Assert.Equal((false, 1), await StateAsync());                              // published, not in force: still held
+
+        var activated = await JsonAsync(await client.PostAsJsonAsync(Activate, new
+        { configId, manifestHash = manifest, expectedActiveConfigId = 1, activationId = "held-act", reason = "held exercise scenario", reference = "held", execute = true, proof = FreshProof() }));
+        Assert.True(activated.GetProperty("executed").GetBoolean(), activated.ToString());
+        Assert.Equal((false, 2), await StateAsync());                              // activating the configuration does not touch the catalog
+        await SeedAsync();
+        Assert.Equal((true, 2), await StateAsync());                              // the seeder only follows the seed now that it is covered; it activated no configuration
         Assert.True((await SmokeAsync()).Passed);
     }
 }

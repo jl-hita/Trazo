@@ -54,6 +54,13 @@ public sealed class PostgresEngineConfigTests : IDisposable
     }
 
     [ScenarioFact]
+    public async Task TheSeederHoldsBackWhatTheConfigurationInForceDoesNotCover_AndTheSmokePasses()
+    {
+        await using var probe = await NewDatabaseAsync();
+        await SeederCoverageGuardTests.Scenario.RunAsync(() => new TrazoDbContext(new DbContextOptionsBuilder<TrazoDbContext>().UseNpgsql(ConnectionString).Options));
+    }
+
+    [ScenarioFact]
     public async Task TheMigrationCreatesTheTablesAndPublishingTwiceWritesOnce()
     {
         await using var db = await NewDatabaseAsync();

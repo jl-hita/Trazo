@@ -58,3 +58,6 @@ A rollback to the previous configuration is a new log line pointing at it; the a
 * Only exercises can be added: nothing existing can be corrected by this kind. A correction is a `coefficients` change, still refused by policy F9.
 * The administration screen and the dedicated audit now exist: see [engine-governance.md](engine-governance.md).
 * The tests of the endpoint run on SQLite; the PostgreSQL triggers and migrations are exercised by the PostgreSQL tests of CI.
+
+## The seeder holds uncovered exercises inactive
+A new exercise the seed marks active is inserted inactive while the configuration in force does not cover it (see "How the first release passes the smoke" in [ci-and-deployment.md](ci-and-deployment.md)). The validation of a declaration therefore accepts one difference: the catalog row inactive and the declaration active, for an exercise the configuration in force does not know (V-A41). After the addition is activated, the exercise is switched on by the next seeder run (the next API start).

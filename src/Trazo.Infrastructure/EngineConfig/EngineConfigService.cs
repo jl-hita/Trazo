@@ -179,6 +179,14 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
     /// The exercises whose coefficients, priority and lift specificity are the configuration's (the three catalog columns are a cache of
     /// them and are not to be changed). <c>null</c> when it cannot be known: every existing row is then protected.
     /// </summary>
+    public async Task<ExerciseCoverage?> CoverageAsync(CancellationToken ct = default)
+    {
+        // A new installation has no sealed content until the legacy configuration is captured after the first seed: nothing can be uncovered yet.
+        if (!await store.AnyConfigurationAsync(ct)) return new ExerciseCoverage(true, new HashSet<string>());
+        var covered = await ProtectedExerciseIdsAsync(ct);
+        return covered is null ? null : new ExerciseCoverage(false, covered);
+    }
+
     public async Task<IReadOnlySet<string>?> ProtectedExerciseIdsAsync(CancellationToken ct = default)
     {
         try

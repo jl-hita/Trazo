@@ -29,6 +29,10 @@ public sealed class EngineConfigStore(TrazoDbContext db, EngineConfigCache? cach
     public async Task<IReadOnlySet<int>> ConfigIdsAsync(CancellationToken ct = default) =>
         (await db.EngineConfigs.AsNoTracking().Select(c => c.ConfigId).ToListAsync(ct)).ToHashSet();
 
+    /// <summary>Whether any configuration or sealed contribution set exists (false on an installation whose legacy configuration has not been captured yet).</summary>
+    public async Task<bool> AnyConfigurationAsync(CancellationToken ct = default) =>
+        await db.EngineConfigs.AsNoTracking().AnyAsync(ct) || await db.EngineContributionSets.AsNoTracking().AnyAsync(ct);
+
     public Task<EngineConfigRow?> GetConfigAsync(int configId, CancellationToken ct = default) =>
         db.EngineConfigs.AsNoTracking().SingleOrDefaultAsync(c => c.ConfigId == configId, ct);
 
