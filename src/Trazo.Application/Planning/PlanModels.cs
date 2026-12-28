@@ -91,7 +91,9 @@ public sealed record ExerciseView(
     /// <summary>
     /// Pain, a strong discomfort, a pause or a deload: neither the plan nor the app may propose more load than was last lifted.
     /// </summary>
-    bool IncreaseOnHold = false);
+    bool IncreaseOnHold = false,
+    /// <summary>Dumbbells that carry one set: 2 = the weight is that of EACH dumbbell, 1 = the single dumbbell; null = not a dumbbell exercise or not classified (see docs/dumbbell-load-convention.md).</summary>
+    int? DumbbellCount = null);
 
 /// <summary>One set of the last time the user did an exercise.</summary>
 public sealed record LastSetView(int SetNumber, decimal? WeightKg, int? Repetitions, decimal? Rir);

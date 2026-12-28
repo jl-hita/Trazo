@@ -154,11 +154,20 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
     }
 
     private Dictionary<string, string>? _loadModes;
+    private Dictionary<string, int?>? _dumbbellCounts;
 
     /// <summary>What the weight of a set means, once per request: the prescription does not store it, the catalog does.</summary>
-    private async Task EnsureLoadModesAsync(CancellationToken ct) =>
-        _loadModes ??= (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.LoadMode }).ToListAsync(ct))
-            .ToDictionary(e => e.Id, e => e.LoadMode, StringComparer.OrdinalIgnoreCase);
+    private async Task EnsureLoadModesAsync(CancellationToken ct)
+    {
+        if (_loadModes is not null && _dumbbellCounts is not null) return;
+        var rows = await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.LoadMode, e.DumbbellCount }).ToListAsync(ct);
+        _loadModes = rows.ToDictionary(e => e.Id, e => e.LoadMode, StringComparer.OrdinalIgnoreCase);
+        _dumbbellCounts = rows.ToDictionary(e => e.Id, e => e.DumbbellCount, StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>The dumbbells that carry one set of an exercise (docs/dumbbell-load-convention.md); null when it is not a dumbbell exercise or is not classified.</summary>
+    private int? DumbbellCountOf(string exerciseId) =>
+        _dumbbellCounts is not null && _dumbbellCounts.TryGetValue(exerciseId, out var count) ? count : null;
 
     /// <summary>The load mode of an exercise (External when the catalog does not know it, as for a custom one).</summary>
     private string LoadModeOf(string exerciseId) =>
@@ -3912,7 +3921,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 ? withheld ? Withheld(replaced) : replaced
                 : null,
             client.Techniques ? e.Technique : null,
-            LoadModeOf(e.ExerciseId), x.Held); }).ToList(),
+            LoadModeOf(e.ExerciseId), x.Held, DumbbellCountOf(e.ExerciseId)); }).ToList(),
         log is null ? null : new LogView(
             log.Id, log.LoggedAt, log.Outcome.ToString(), log.NonCompletionReason, log.Recovery, log.SessionRpe, log.PainReported, log.Notes,
             (client.Techniques ? log.Sets : log.Sets.Main()).OrderBy(s => s.ExerciseId, StringComparer.Ordinal).ThenBy(s => s.SetNumber).ThenBy(s => s.SegmentIndex)

@@ -88,6 +88,7 @@ public sealed class ExerciseSeedReportService(TrazoDbContext db)
             Check(content, "met", expected.Met.Equals(row.Met));
             Check(content, "isUnilateral", expected.IsUnilateral == row.IsUnilateral);
             Check(content, "isBodyweight", expected.IsBodyweight == row.IsBodyweight);
+            Check(content, "dumbbellCount", expected.DumbbellCount == row.DumbbellCount);
             Check(content, "loadMode", (expected.LoadMode ?? Trazo.Training.TrainingLoadModes.Default(expected.IsBodyweight).ToString()) == row.LoadMode);
 
             var texts = new List<string>();
@@ -132,7 +133,7 @@ public sealed class ExerciseSeedReportService(TrazoDbContext db)
         item.MuscleContributions.Count == 0 ? null : item.MuscleContributions,
         Range(item.PreferredMinRepetitions, item.PreferredMaxRepetitions), Range(item.AllowedMinRepetitions, item.AllowedMaxRepetitions),
         item.LoadMode, item.LiftSpecificity,
-        item.MuscleFunctions.Count == 0 ? null : item.MuscleFunctions);
+        item.MuscleFunctions.Count == 0 ? null : item.MuscleFunctions, item.DumbbellCount);
 
     private static TrainingRepetitionRange? Range(int? min, int? max) => min is { } low && max is { } high ? new(low, high) : null;
 

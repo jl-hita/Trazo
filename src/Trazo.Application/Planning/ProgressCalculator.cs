@@ -5,7 +5,25 @@ public sealed record ProgressSummary(
     int TotalSessions, int SessionsLast30Days, int SessionsThisWeek, int WeeklyGoal, int StreakWeeks, int TotalSets, decimal TotalVolumeKg);
 
 /// <summary>One workout of one exercise: the heaviest load, the repetitions done with it and the estimated one-repetition maximum.</summary>
-public sealed record ExercisePointView(DateOnly Date, decimal TopWeightKg, int RepsAtTop, decimal? EstimatedOneRepMaxKg, decimal VolumeKg, int Sets);
+/// <remarks>
+/// <see cref="VolumeKg"/> is the sum of the logged weights times repetitions exactly as logged, for every exercise and every date (it never changes meaning).
+/// <see cref="TotalLoadKg"/> is the derived total load moved under the dumbbell convention (docs/dumbbell-load-convention.md): only for a classified dumbbell exercise
+/// and only for workouts logged on or after <see cref="DumbbellConvention.EffectiveFrom"/>; null otherwise, because what an earlier weight meant is not known.
+/// </remarks>
+public sealed record ExercisePointView(DateOnly Date, decimal TopWeightKg, int RepsAtTop, decimal? EstimatedOneRepMaxKg, decimal VolumeKg, int Sets, decimal? TotalLoadKg = null);
+
+/// <summary>
+/// The dumbbell convention: the weight of a set is the weight of ONE dumbbell (each of the two held, or the single one), and the total load is derived from it.
+/// History logged before <see cref="EffectiveFrom"/> is kept as it was logged and is never reinterpreted.
+/// </summary>
+public static class DumbbellConvention
+{
+    /// <summary>The first day the convention applies (UTC). Workouts logged earlier are left alone.</summary>
+    public static readonly DateTimeOffset EffectiveFrom = new(2026, 12, 29, 0, 0, 0, TimeSpan.Zero);
+
+    /// <summary>The total load moved in one set: the weight of one dumbbell times the dumbbells that carry it. Repetitions are those logged (one side's, for a one-sided exercise).</summary>
+    public static decimal TotalLoadKg(decimal weightPerDumbbellKg, int repetitions, int dumbbells) => weightPerDumbbellKg * repetitions * dumbbells;
+}
 
 /// <summary>
 /// The history of one exercise across all the user's plans. <see cref="NewRecord"/> is true when the latest workout beat
@@ -13,7 +31,7 @@ public sealed record ExercisePointView(DateOnly Date, decimal TopWeightKg, int R
 /// </summary>
 public sealed record ExerciseProgressView(
     string ExerciseId, string Name, int Sessions, DateOnly LastDate, decimal? BestWeightKg, decimal? BestEstimatedOneRepMaxKg,
-    DateOnly? RecordDate, bool NewRecord, IReadOnlyList<ExercisePointView> Points);
+    DateOnly? RecordDate, bool NewRecord, IReadOnlyList<ExercisePointView> Points, int? DumbbellCount = null);
 
 /// <summary>
 /// Effective sets of one muscle, week by week (aligned with <c>WeekStarts</c>), counted as everywhere else (<see cref="LoadMetrics"/>).
@@ -45,7 +63,7 @@ public sealed record ProgressSetRow(
 public sealed record ProgressExerciseInfo(
     string Name, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles,
     IReadOnlyDictionary<string, decimal>? MuscleContributions = null, IReadOnlyList<string>? ParticipatingWithoutMagnitude = null,
-    IReadOnlyList<string>? ParticipationUnknown = null);
+    IReadOnlyList<string>? ParticipationUnknown = null, int? DumbbellCount = null);
 
 /// <summary>Pure computation of the progress tab from the completed sets the user logged.</summary>
 public static class ProgressCalculator
@@ -178,7 +196,11 @@ public static class ProgressCalculator
             var estimates = withLoad.Select(r => r.Repetitions is { } reps ? EstimatedOneRepMax(r.WeightKg!.Value, reps) : null)
                 .Where(e => e is not null).Select(e => e!.Value).ToList();
             var volume = g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0).Sum(r => r.WeightKg!.Value * r.Repetitions!.Value);
-            return new ExercisePointView(local(g.First().LoggedAt), top, repsAtTop, estimates.Count == 0 ? null : estimates.Max(), Math.Round(volume, 0), main.Count);
+            var count = info.TryGetValue(exerciseId, out var known) ? known.DumbbellCount : null;
+            decimal? total = count is { } dumbbells && g.First().LoggedAt >= DumbbellConvention.EffectiveFrom
+                ? Math.Round(g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0).Sum(r => DumbbellConvention.TotalLoadKg(r.WeightKg!.Value, r.Repetitions!.Value, dumbbells)), 0)
+                : null;
+            return new ExercisePointView(local(g.First().LoggedAt), top, repsAtTop, estimates.Count == 0 ? null : estimates.Max(), Math.Round(volume, 0), main.Count, total);
         }).OrderBy(p => p.Date).ToList();
 
         var withEstimate = points.Where(p => p.EstimatedOneRepMaxKg is not null).ToList();
@@ -190,6 +212,6 @@ public static class ProgressCalculator
         return new ExerciseProgressView(
             exerciseId, info.TryGetValue(exerciseId, out var i) ? i.Name : exerciseId, points.Count, points[^1].Date, heaviest, best,
             best is null ? null : withEstimate.Last(p => p.EstimatedOneRepMaxKg == best).Date, newRecord,
-            points.Count > MaximumPoints ? points[^MaximumPoints..] : points);
+            points.Count > MaximumPoints ? points[^MaximumPoints..] : points, info.TryGetValue(exerciseId, out var dumbbellInfo) ? dumbbellInfo.DumbbellCount : null);
     }
 }

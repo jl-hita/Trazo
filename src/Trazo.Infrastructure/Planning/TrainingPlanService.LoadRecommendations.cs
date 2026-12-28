@@ -247,7 +247,7 @@ public sealed partial class TrainingPlanService
                 r.Id, r.Session.Id, TitleOf(r.Session.Title), r.Session.Date, r.Asked.ExerciseId,
                 NameOf(r.Asked.ExerciseId, r.Asked.ExerciseNameSnapshot), LoadModeOf(r.Asked.ExerciseId), r.Asked.MinRepetitions,
                 r.Asked.MaxRepetitions, r.Asked.TargetRepetitionsInReserve, r.Asked.TargetLoadKg, r.LastUsedKg, r.NextKg!.Value,
-                r.Change!, Tn(r.Explanation) ?? r.Explanation, r.SourceDate, r.LimitKg))
+                r.Change!, Tn(r.Explanation) ?? r.Explanation, r.SourceDate, r.LimitKg, DumbbellCountOf(r.Asked.ExerciseId)))
             .ToList());
     }
 

@@ -138,7 +138,7 @@ public sealed class ExerciseCatalogSeeder(
         row.InstructionsEs.SequenceEqual(m.InstructionsEs) && row.TipsEs.SequenceEqual(m.TipsEs) &&
         row.ForceType == m.ForceType && row.Mechanic == m.Mechanic && row.Difficulty == m.Difficulty &&
         row.Equipment == m.Equipment && row.BodyPart == m.BodyPart && row.Met.Equals(m.Met) &&
-        row.IsUnilateral == m.IsUnilateral && row.IsBodyweight == m.IsBodyweight && row.LoadMode == (m.LoadMode ?? TrainingLoadModes.Default(m.IsBodyweight).ToString()) &&
+        row.IsUnilateral == m.IsUnilateral && row.IsBodyweight == m.IsBodyweight && row.DumbbellCount == m.DumbbellCount && row.LoadMode == (m.LoadMode ?? TrainingLoadModes.Default(m.IsBodyweight).ToString()) &&
         row.MovementPattern == m.MovementPattern && (ignoreEngineFields || row.LiftSpecificity == (m.LiftSpecificity ?? "")) &&
         row.PrimaryMuscles.SequenceEqual(m.PrimaryMuscles) && row.SecondaryMuscles.SequenceEqual(m.SecondaryMuscles) &&
         row.MinimumExperience == m.MinimumExperience && row.SuitableGoals.SequenceEqual(m.SuitableGoals) &&
@@ -164,7 +164,7 @@ public sealed class ExerciseCatalogSeeder(
         row.NameEn = m.NameEn; row.NameEs = m.NameEs; row.DescriptionEs = m.DescriptionEs;
         row.InstructionsEs = m.InstructionsEs; row.TipsEs = m.TipsEs; row.ForceType = m.ForceType; row.Mechanic = m.Mechanic;
         row.Difficulty = m.Difficulty; row.Equipment = m.Equipment; row.BodyPart = m.BodyPart; row.Met = m.Met;
-        row.IsUnilateral = m.IsUnilateral; row.IsBodyweight = m.IsBodyweight; row.MovementPattern = m.MovementPattern;
+        row.IsUnilateral = m.IsUnilateral; row.IsBodyweight = m.IsBodyweight; row.DumbbellCount = m.DumbbellCount; row.MovementPattern = m.MovementPattern;
         row.LoadMode = m.LoadMode ?? TrainingLoadModes.Default(m.IsBodyweight).ToString();
         row.LiftSpecificity = m.LiftSpecificity ?? "";
         row.PrimaryMuscles = m.PrimaryMuscles; row.SecondaryMuscles = m.SecondaryMuscles;

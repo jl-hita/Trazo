@@ -76,6 +76,7 @@
   {
     "id": "arnold-press",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "trazo-curated",
     "nameEs": "Press Arnold",
     "nameEn": "Arnold Press",
@@ -1329,6 +1330,7 @@
   {
     "id": "bulgarian-split-squat",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Sentadilla Búlgara",
     "nameEn": "Bulgarian Split Squat",
@@ -2161,6 +2163,7 @@
   {
     "id": "chest-supported-db-row",
     "version": 6,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Remo con Mancuernas con Apoyo en el Pecho",
     "nameEn": "Chest-Supported Dumbbell Row",
@@ -2602,6 +2605,7 @@
   {
     "id": "db-bench-press",
     "version": 6,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Press de Banca con Mancuernas",
     "nameEn": "Dumbbell Bench Press",
@@ -2671,6 +2675,7 @@
   {
     "id": "db-fly",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Aperturas con Mancuernas",
     "nameEn": "Dumbbell Fly",
@@ -2735,6 +2740,7 @@
   {
     "id": "db-squat",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Sentadilla con Mancuernas",
     "nameEn": "Dumbbell Squat",
@@ -3091,6 +3097,7 @@
   {
     "id": "dumbbell-bent-over-row",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "trazo-curated",
     "nameEs": "Remo Inclinado con Mancuernas",
     "nameEn": "Bent-Over Dumbbell Row",
@@ -3164,6 +3171,7 @@
   {
     "id": "dumbbell-curl",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "trazo-curated",
     "nameEs": "Curl con Mancuernas",
     "nameEn": "Dumbbell Curl",
@@ -3230,6 +3238,7 @@
   {
     "id": "dumbbell-farmers-walk",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Paseo del Granjero con Mancuernas",
     "nameEn": "Dumbbell Farmer's Walk",
@@ -3303,6 +3312,7 @@
   {
     "id": "dumbbell-front-raise",
     "version": 6,
+    "dumbbellCount": 2,
     "source": "trazo-curated",
     "nameEs": "Elevaciones Frontales con Mancuernas",
     "nameEn": "Dumbbell Front Raise",
@@ -3370,6 +3380,7 @@
   {
     "id": "dumbbell-reverse-fly",
     "version": 8,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Pájaro con Mancuernas",
     "nameEn": "Dumbbell Reverse Fly",
@@ -3443,6 +3454,7 @@
   {
     "id": "dumbbell-romanian-deadlift",
     "version": 6,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Peso Muerto Rumano con Mancuernas",
     "nameEn": "Dumbbell Romanian Deadlift",
@@ -3517,6 +3529,7 @@
   {
     "id": "dumbbell-shoulder-press",
     "version": 6,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Press de Hombros con Mancuernas",
     "nameEn": "Dumbbell Shoulder Press",
@@ -3591,6 +3604,7 @@
   {
     "id": "dumbbell-shrug",
     "version": 6,
+    "dumbbellCount": 2,
     "source": "trazo-curated",
     "nameEs": "Encogimientos con Mancuernas",
     "nameEn": "Dumbbell Shrug",
@@ -3657,6 +3671,7 @@
   {
     "id": "dumbbell-single-leg-calf-raise",
     "version": 5,
+    "dumbbellCount": 1,
     "source": "trazo-curated",
     "nameEs": "Elevación de Gemelo a una Pierna con Mancuerna",
     "nameEn": "Dumbbell Single-Leg Calf Raise",
@@ -4218,6 +4233,7 @@
   {
     "id": "hammer-curl",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Curl de Martillo con Mancuernas",
     "nameEn": "Dumbbell Hammer Curl",
@@ -4924,6 +4940,7 @@
   {
     "id": "incline-bench-y-raise",
     "version": 4,
+    "dumbbellCount": 2,
     "source": "trazo-curated",
     "nameEs": "Elevaciones en Y en Banco Inclinado",
     "nameEn": "Incline Bench Y-Raise",
@@ -4988,6 +5005,7 @@
   {
     "id": "incline-db-curl",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Curl con Mancuernas en Banco Inclinado",
     "nameEn": "Incline Dumbbell Curl",
@@ -5056,6 +5074,7 @@
   {
     "id": "incline-db-press",
     "version": 6,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Press con Mancuernas en Banco Inclinado",
     "nameEn": "Incline Dumbbell Press",
@@ -5496,6 +5515,7 @@
   {
     "id": "lateral-raise",
     "version": 7,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales con Mancuernas",
     "nameEn": "Dumbbell Lateral Raise",
@@ -6752,6 +6772,7 @@
   {
     "id": "overhead-tricep-extension",
     "version": 6,
+    "dumbbellCount": 1,
     "source": "repdb-free",
     "nameEs": "Extensión de Tríceps sobre la Cabeza con Mancuerna",
     "nameEn": "Dumbbell Overhead Triceps Extension",
@@ -7818,6 +7839,7 @@
   {
     "id": "reverse-lunge",
     "version": 6,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Zancada Inversa con Mancuernas",
     "nameEn": "Reverse Lunge",
@@ -8316,6 +8338,7 @@
   {
     "id": "seated-dumbbell-calf-raise",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "trazo-curated",
     "nameEs": "Elevación de Gemelos Sentado con Mancuernas",
     "nameEn": "Seated Dumbbell Calf Raise",
@@ -8380,6 +8403,7 @@
   {
     "id": "seated-dumbbell-lateral-raise",
     "version": 7,
+    "dumbbellCount": 2,
     "source": "repdb-free",
     "nameEs": "Elevaciones Laterales Sentado con Mancuernas",
     "nameEn": "Seated Dumbbell Lateral Raise",
@@ -8785,6 +8809,7 @@
   {
     "id": "single-arm-db-row",
     "version": 6,
+    "dumbbellCount": 1,
     "source": "repdb-free",
     "nameEs": "Remo con Mancuerna a un Brazo",
     "nameEn": "Single-Arm Dumbbell Row",
@@ -10120,6 +10145,7 @@
   {
     "id": "walking-lunge",
     "version": 5,
+    "dumbbellCount": 2,
     "source": "trazo-curated",
     "nameEs": "Zancada Caminando con Mancuernas",
     "nameEn": "Dumbbell Walking Lunge",
@@ -10190,6 +10216,7 @@
   {
     "id": "weighted-dip",
     "version": 5,
+    "dumbbellCount": 1,
     "source": "trazo-curated",
     "nameEs": "Fondos con Lastre",
     "nameEn": "Weighted Dip",
@@ -10260,6 +10287,7 @@
   {
     "id": "weighted-pull-up",
     "version": 5,
+    "dumbbellCount": 1,
     "source": "trazo-curated",
     "nameEs": "Dominadas con Lastre",
     "nameEn": "Weighted Pull-Up",
@@ -10757,6 +10785,7 @@
   {
     "id": "dumbbell-pullover",
     "version": 1,
+    "dumbbellCount": 1,
     "source": "trazo-curated",
     "nameEs": "Pullover con Mancuerna",
     "nameEn": "Dumbbell Pullover",
@@ -10828,6 +10857,7 @@
   {
     "id": "seated-dumbbell-overhead-tricep-extension",
     "version": 1,
+    "dumbbellCount": 1,
     "source": "trazo-curated",
     "nameEs": "Extensión de Tríceps Sentado sobre la Cabeza con Mancuerna",
     "nameEn": "Seated Dumbbell Overhead Triceps Extension",

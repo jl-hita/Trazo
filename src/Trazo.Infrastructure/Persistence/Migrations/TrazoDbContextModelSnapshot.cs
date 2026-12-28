@@ -927,6 +927,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<double>("Met").HasColumnType("double precision");
             b.Property<string>("MinimumExperience").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)");
             b.Property<string>("MovementPattern").IsRequired().HasMaxLength(80).HasColumnType("character varying(80)");
+            b.Property<int?>("DumbbellCount").HasColumnType("integer");
             b.Property<string>("LoadMode").IsRequired().ValueGeneratedOnAdd().HasMaxLength(24).HasDefaultValue("External").HasColumnType("character varying(24)");
             b.Property<string>("LiftSpecificity").IsRequired().ValueGeneratedOnAdd().HasMaxLength(16).HasDefaultValue("").HasColumnType("character varying(16)");
             b.Property<string>("NameEn").IsRequired().HasMaxLength(200).HasColumnType("character varying(200)");

@@ -1,6 +1,8 @@
 # Dumbbell loads: what a logged weight means today (audit, no behaviour change)
 
-Status: audit of 28 December 2026. Read-only: nothing in the runtime, the catalog or the stored data was changed. It supports roadmap item X-2 (PR #466 is untouched); the decision it asks for belongs to the owner.
+Status: audit of 28 December 2026. **Superseded on 29 December 2026 by `docs/dumbbell-load-convention.md` (the owner adopted the convention and it is implemented); this file stays as the record of the audit.**
+
+Original status: audit of 28 December 2026. Read-only: nothing in the runtime, the catalog or the stored data was changed. It supports roadmap item X-2 (PR #466 is untouched); the decision it asks for belongs to the owner.
 
 ## Finding
 **TRAZO has no convention.** Every consumer treats the logged weight (`WeightKg` of a set) as an opaque number "counted the way the person logs it": `LoadAvailability` says so in its own documentation ("per hand, total, stack mark"), and nothing multiplies or divides it by a number of implements.

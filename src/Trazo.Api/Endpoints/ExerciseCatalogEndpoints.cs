@@ -115,7 +115,7 @@ public static class ExerciseCatalogEndpoints
                     ? null : new TrainingRepetitionRange(x.PreferredMinRepetitions.Value, x.PreferredMaxRepetitions.Value),
                 x.AllowedMinRepetitions == null || x.AllowedMaxRepetitions == null
                     ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value),
-                x.LoadMode))
+                x.LoadMode, x.DumbbellCount))
             .ToListAsync(cancellationToken);
 
         return Results.Ok(exercises);
@@ -210,7 +210,7 @@ public static class ExerciseCatalogEndpoints
                 x.IsBodyweight,
                 x.SelectionPriority,
                 null,
-                x.LoadMode))
+                x.LoadMode, x.DumbbellCount))
             .ToListAsync(cancellationToken);
 
         if (code is not null)
@@ -325,7 +325,7 @@ public static class ExerciseCatalogEndpoints
                     ? null : new TrainingRepetitionRange(x.PreferredMinRepetitions.Value, x.PreferredMaxRepetitions.Value),
                 x.AllowedMinRepetitions == null || x.AllowedMaxRepetitions == null
                     ? null : new TrainingRepetitionRange(x.AllowedMinRepetitions.Value, x.AllowedMaxRepetitions.Value),
-                x.LoadMode))
+                x.LoadMode, x.DumbbellCount))
             .SingleOrDefaultAsync(cancellationToken);
 
         return exercise is null ? Results.NotFound() : Results.Ok(exercise);
@@ -356,7 +356,9 @@ public sealed record ExerciseCatalogListItem(
     int SelectionPriority,
     string? LocalizedName = null,
     // What the weight of a set means: External, Bodyweight, BodyweightLoadable or Assisted.
-    string LoadMode = "External");
+    string LoadMode = "External",
+    // Dumbbells that carry one set (2: the weight is that of EACH; 1: that of the single dumbbell); null: not a dumbbell exercise or not classified.
+    int? DumbbellCount = null);
 
 /// <summary>One exercise of the compact catalog: no descriptions or instructions, so the whole list stays small.</summary>
 public sealed record CompactExercise(
@@ -395,7 +397,9 @@ public sealed record ExerciseCatalogDetail(
     TrainingRepetitionRange? HypertrophyPreferredRepRange,
     TrainingRepetitionRange? HypertrophyAllowedRepRange,
     // What the weight of a set means: External, Bodyweight, BodyweightLoadable or Assisted.
-    string LoadMode = "External");
+    string LoadMode = "External",
+    // Dumbbells that carry one set (2: the weight is that of EACH; 1: that of the single dumbbell); null: not a dumbbell exercise or not classified.
+    int? DumbbellCount = null);
 
 public sealed record FilterOption(string Key, string Label, int Count);
 
