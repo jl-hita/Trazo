@@ -131,16 +131,17 @@ public sealed class SeederCoverageGuardTests : IDisposable
             using (var db = open()) await SeederFor(db).SeedAsync(folder: seedFolder);
             Assert.Equal(afterFirst, await StateAsync(open));
 
-            // C. An existing, active exercise the configuration does not cover is never switched off by the seeder.
+            // C. An existing, active exercise the configuration does not cover (rows left by a release that was rolled back) is held inactive: the engine cannot use it and the smoke refuses it.
             using (var db = open())
             {
                 await db.Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = " + (db.Database.IsNpgsql() ? "TRUE" : "1") + " WHERE exercise_id = '" + Seated + "'");
             }
             using (var db = open()) await SeederFor(db).SeedAsync(folder: seedFolder);
-            using (var db = open()) Assert.True((await db.ExerciseCatalog.AsNoTracking().SingleAsync(e => e.Id == Seated)).IsActive);
-            Assert.NotEqual("", await SmokeAsync(open));                              // and the smoke still refuses it: the guard is not what relaxes it
-            using (var db = open())
-                await db.Database.ExecuteSqlRawAsync("UPDATE exercise_catalog SET \"IsActive\" = " + (db.Database.IsNpgsql() ? "FALSE" : "0") + " WHERE exercise_id = '" + Seated + "'");
+            using (var db = open()) Assert.False((await db.ExerciseCatalog.AsNoTracking().SingleAsync(e => e.Id == Seated)).IsActive);
+            Assert.Equal("", await SmokeAsync(open));                                 // the smoke is not relaxed: the catalog is made coherent
+            // Only that row changed; every other exercise (covered, active) is exactly as it was.
+            var afterHold = await StateAsync(open);
+            foreach (var (id, state) in afterFirst.Where(x => x.Key != Seated)) Assert.Equal(state, afterHold[id]);
 
             // No configuration was written or activated by any of this.
             using (var db = open())

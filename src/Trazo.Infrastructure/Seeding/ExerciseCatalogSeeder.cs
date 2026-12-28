@@ -99,6 +99,14 @@ public sealed class ExerciseCatalogSeeder(
                 updated++;
             }
 
+            // An active exercise of the seed that the configuration in force is KNOWN not to cover is held inactive too: the engine cannot use it (it is skipped as a candidate),
+            // and the deployment smoke refuses the catalog while it is active. This is what an exercise inserted active by an earlier release needs (the D-35 pair after the
+            // release of 27 December was rolled back: its rows stayed in the database). Never done when the coverage cannot be read.
+            if (coverage is not null && entry.IsActive && row.IsActive && !coverage.Covers(entry.Id))
+            {
+                row.IsActive = false; row.UpdatedAt = now; updated++; heldInactive.Add(entry.Id);
+            }
+
             Write(translations, entry.Id, "es", new(metadata.NameEs, metadata.DescriptionEs, metadata.InstructionsEs, metadata.TipsEs), now);
             foreach (var (language, texts) in seed.Translations)
                 if (texts.TryGetValue(entry.Id, out var text)) Write(translations, entry.Id, language, text, now);
