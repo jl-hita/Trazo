@@ -119,4 +119,16 @@ public interface IEngineFieldGuard
 {
     /// <returns>The ids that are protected; <c>null</c> when it cannot be known (then every existing row is protected).</returns>
     Task<IReadOnlySet<string>?> ProtectedExerciseIdsAsync(CancellationToken ct = default);
+
+    /// <summary>
+    /// The exercises the configuration in force covers (the same test as <see cref="EngineContext.Covers"/>: known to its contribution set and to its priority model).
+    /// <c>null</c> when it cannot be known. <see cref="ExerciseCoverage.Unrestricted"/> when no configuration has been captured yet (a new installation): nothing to be coherent with.
+    /// </summary>
+    Task<ExerciseCoverage?> CoverageAsync(CancellationToken ct = default);
+}
+
+/// <summary>What the configuration in force covers; see <see cref="IEngineFieldGuard.CoverageAsync"/>.</summary>
+public sealed record ExerciseCoverage(bool Unrestricted, IReadOnlySet<string> Covered)
+{
+    public bool Covers(string exerciseId) => Unrestricted || Covered.Contains(exerciseId);
 }

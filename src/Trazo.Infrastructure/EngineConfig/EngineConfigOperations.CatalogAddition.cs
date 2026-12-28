@@ -114,7 +114,11 @@ public sealed partial class EngineConfigOperations
         foreach (var e in declaration.Entries)
         {
             if (!byId.TryGetValue(e.Id, out var row)) { findings.Add($"V-A40 {e.Id}: the exercise is not in the catalog"); continue; }
-            if (row.IsActive != e.IsActive) findings.Add($"V-A41 {e.Id}: the catalog says active={row.IsActive}, the declaration {e.IsActive}");
+            // The seeder brings an exercise the configuration in force does not cover in INACTIVE (ExerciseCatalogSeeder), so a reviewed declaration of an active exercise meets an
+            // inactive row until this very addition is in force. That one difference is expected; every other one (the row active where the declaration says inactive, or an
+            // inactive row for an exercise the parent already covers) is still refused.
+            var heldByTheSeeder = !row.IsActive && e.IsActive && !parentSet.Knows(e.Id);
+            if (row.IsActive != e.IsActive && !heldByTheSeeder) findings.Add($"V-A41 {e.Id}: the catalog says active={row.IsActive}, the declaration {e.IsActive}");
             if (!live.Model.LegacyPriority.TryGetValue(e.Id, out var priority) || priority != e.Priority) findings.Add($"V-A42 {e.Id}: the catalog priority is not the declared {e.Priority}");
             var lift = live.Model.LiftSpecificity.TryGetValue(e.Id, out var l) ? l : "none";
             if (lift != e.LiftSpecificity) findings.Add($"V-A43 {e.Id}: the catalog lift specificity is {lift}, the declaration {e.LiftSpecificity}");

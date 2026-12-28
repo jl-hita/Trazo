@@ -47,6 +47,12 @@ public sealed class ExerciseCatalogSeeder(
         var sealedIds = engineFields is null ? new HashSet<string>() : await engineFields.ProtectedExerciseIdsAsync(cancellationToken);
         bool Sealed(string id) => engineFields is not null && (sealedIds is null || sealedIds.Contains(id));
 
+        // A new exercise may be active only if the configuration in force covers it (the deployment smoke requires that of every active exercise).
+        // Without a guard (no engine services) nothing is restricted; when coverage cannot be read, a new exercise is held inactive.
+        var coverage = engineFields is null || !seed.Entries.Any(e => e.IsActive) ? new ExerciseCoverage(true, new HashSet<string>()) : await engineFields.CoverageAsync(cancellationToken);
+        bool MayBeActive(string id) => coverage is not null && coverage.Covers(id);
+        var heldInactive = new List<string>();
+
         var now = DateTimeOffset.UtcNow;
         var inserted = 0;
         var updated = 0;
@@ -54,6 +60,10 @@ public sealed class ExerciseCatalogSeeder(
         foreach (var entry in seed.Entries)
         {
             var metadata = ExerciseMetadataValidator.Validate(entry.Metadata()).Metadata;
+            // An existing row that is inactive while the seed says active is not switched on while the configuration in force does not cover it
+            // (an exercise is never switched off here for lack of coverage).
+            var keepInactive = rows.TryGetValue(entry.Id, out var current) && entry.IsActive && !current.IsActive && !MayBeActive(entry.Id);
+            if (keepInactive) heldInactive.Add(entry.Id);
             if (!rows.TryGetValue(entry.Id, out var row))
             {
                 row = new ExerciseCatalogItem
@@ -64,24 +74,27 @@ public sealed class ExerciseCatalogSeeder(
                     MinimumExperience = metadata.MinimumExperience, CreatedAt = now, UpdatedAt = now
                 };
                 Apply(row, entry, metadata);
+                if (row.IsActive && !MayBeActive(entry.Id)) { row.IsActive = false; heldInactive.Add(entry.Id); }
                 db.ExerciseCatalog.Add(row);
                 inserted++;
             }
             else if (Sealed(entry.Id))
             {
                 if (!EngineFieldsMatch(row, metadata)) heldBack++;
-                if (!Matches(row, entry, metadata, ignoreEngineFields: true))
+                if (!Matches(row, entry, metadata, ignoreEngineFields: true, ignoreActive: keepInactive))
                 {
                     var (contributions, priority, specificity) = (row.MuscleContributions, row.SelectionPriority, row.LiftSpecificity);
                     Apply(row, entry, metadata);
                     (row.MuscleContributions, row.SelectionPriority, row.LiftSpecificity) = (contributions, priority, specificity);
+                    if (keepInactive) row.IsActive = false;
                     row.UpdatedAt = now;
                     updated++;
                 }
             }
-            else if (!Matches(row, entry, metadata, ignoreEngineFields: false))
+            else if (!Matches(row, entry, metadata, ignoreEngineFields: false, ignoreActive: keepInactive))
             {
                 Apply(row, entry, metadata);
+                if (keepInactive) row.IsActive = false;
                 row.UpdatedAt = now;
                 updated++;
             }
@@ -97,6 +110,10 @@ public sealed class ExerciseCatalogSeeder(
         logger.LogInformation(
             "Exercise catalog seed applied: {SeedEntries} exercises, {Inserted} inserted, {Updated} brought back to the seed; {TranslationsAdded} translations added, {TranslationsUpdated} updated.",
             seed.Entries.Count, inserted, updated, translationsAdded, translationsUpdated);
+        if (heldInactive.Count > 0)
+            logger.LogWarning(
+                "{Count} exercises of the seed are active in the seed but stay inactive because the engine configuration in force does not cover them: {Ids}. They become active at a seed run after a configuration that covers them is in force (catalog addition published and activated).",
+                heldInactive.Count, string.Join(", ", heldInactive));
         if (heldBack > 0)
             logger.LogWarning(
                 "{Count} exercises of the seed differ from the engine configuration in force in their coefficients, priority or lift specificity. They were not changed: that needs a new configuration.",
@@ -107,8 +124,8 @@ public sealed class ExerciseCatalogSeeder(
     private static bool EngineFieldsMatch(ExerciseCatalogItem row, ExerciseMetadata m) =>
         row.LiftSpecificity == (m.LiftSpecificity ?? "") && row.SelectionPriority == m.SelectionPriority && SameContributions(row.MuscleContributions, m.MuscleContributions);
 
-    private static bool Matches(ExerciseCatalogItem row, ExerciseSeedEntry entry, ExerciseMetadata m, bool ignoreEngineFields) =>
-        row.Source == entry.Source && row.SeedVersion == entry.Version && row.IsActive == entry.IsActive &&
+    private static bool Matches(ExerciseCatalogItem row, ExerciseSeedEntry entry, ExerciseMetadata m, bool ignoreEngineFields, bool ignoreActive = false) =>
+        row.Source == entry.Source && row.SeedVersion == entry.Version && (ignoreActive || row.IsActive == entry.IsActive) &&
         row.NameEn == m.NameEn && row.NameEs == m.NameEs && row.DescriptionEs == m.DescriptionEs &&
         row.InstructionsEs.SequenceEqual(m.InstructionsEs) && row.TipsEs.SequenceEqual(m.TipsEs) &&
         row.ForceType == m.ForceType && row.Mechanic == m.Mechanic && row.Difficulty == m.Difficulty &&
