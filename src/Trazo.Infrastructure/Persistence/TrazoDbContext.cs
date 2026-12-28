@@ -65,6 +65,7 @@ public sealed class TrazoDbContext(DbContextOptions<TrazoDbContext> options) : D
     public DbSet<Trazo.Domain.Engine.EngineConfigRow> EngineConfigs => Set<Trazo.Domain.Engine.EngineConfigRow>();
     public DbSet<Trazo.Domain.Engine.EngineActivation> EngineActivations => Set<Trazo.Domain.Engine.EngineActivation>();
     public DbSet<Trazo.Domain.Engine.EngineAuditEvent> EngineAuditEvents => Set<Trazo.Domain.Engine.EngineAuditEvent>();
+    public DbSet<Trazo.Domain.Engine.EngineAuditActor> EngineAuditActors => Set<Trazo.Domain.Engine.EngineAuditActor>();
 
     // Marking a property as a concurrency token only makes EF compare it; it never advances it. The counter of a planned session is advanced here,
     // in the one place every save goes through (every SaveChanges overload ends in one of these two), so no write

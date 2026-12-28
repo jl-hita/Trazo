@@ -6,9 +6,11 @@ set -euo pipefail
 #   1. the commit is a full 40-hex id (nothing else reaches a shell or a path);
 #   2. it is main itself or an ancestor of main (a commit of a branch, a fork or a pull request is refused);
 #   3. Backend CI finished successfully for that exact commit, as a push to main (a failed, cancelled or missing run refuses it);
-#   4. it is not the release already active, unless REDEPLOY=true is explicit.
+#   4. it is not the release already active, unless REDEPLOY=true is explicit;
+#   5. the host has no release directory for it: the deployment helper never overwrites a release, so a commit whose release exists (the active one included, with or
+#      without REDEPLOY) would be built and tested for nothing and refused at the very end. It is refused here, before anything is built.
 # Environment: GITHUB_REPOSITORY (required), GH_TOKEN, GH_API_URL, CI_ATTEMPTS (default 180), CI_SLEEP (default 15),
-# CURRENT_LINK (default /opt/trazo/current), REDEPLOY, GITHUB_STEP_SUMMARY (optional).
+# CURRENT_LINK (default /opt/trazo/current), RELEASES_DIR (default /opt/trazo/releases), REDEPLOY, GITHUB_STEP_SUMMARY (optional).
 
 fail() { echo "REFUSED: $*" >&2; [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && echo "**Deployment refused:** $*" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
 
@@ -49,6 +51,12 @@ done
 active="$(basename "$(readlink -f "${CURRENT_LINK:-/opt/trazo/current}" 2>/dev/null || true)")"
 if [[ "$active" == "$sha" && "${REDEPLOY:-false}" != "true" ]]; then
   fail "$sha is already the active release; set redeploy to run it again."
+fi
+
+# 5. No release of that commit on the host (the helper: "la versión ... ya existe; no se sobrescriben releases").
+releases="${RELEASES_DIR:-/opt/trazo/releases}"
+if [[ -e "$releases/$sha" ]]; then
+  fail "a release of $sha already exists on the host and the deployment helper never overwrites a release. To run the same code again use the manual rollback by symlink (docs/ci-and-deployment.md), or deploy a newer commit."
 fi
 
 echo "Deployment of $sha accepted (main: $status; Backend CI: success; active release: ${active:-none})."

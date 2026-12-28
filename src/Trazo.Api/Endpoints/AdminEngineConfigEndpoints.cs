@@ -170,7 +170,9 @@ public static class AdminEngineConfigEndpoints
             return (null, Forbidden("reauthentication_failed"), "reauthentication_failed");
         if (!await reauth.VerifyAsync(user, new ReauthRequest(proof.Password, proof.IdToken, proof.Code), ct))
             return (null, Forbidden("reauthentication_failed"), "reauthentication_failed");
-        return (new EngineOperationActor(user.Id, "superadmin", string.IsNullOrEmpty(proof.Password) ? "google+totp" : "password+totp"), null, null);
+        var auditActor = await EngineAuditActors.ResolveAsync(db, user.Id, ct);
+        if (auditActor is null) return (null, Forbidden("reauthentication_failed"), "reauthentication_failed");
+        return (new EngineOperationActor(user.Id, auditActor, "superadmin", string.IsNullOrEmpty(proof.Password) ? "google+totp" : "password+totp"), null, null);
     }
 
     private static IResult Forbidden(string code) =>
@@ -178,6 +180,6 @@ public static class AdminEngineConfigEndpoints
 
     private static void Log(ILoggerFactory loggers, string operation, EngineOperationActor actor, EngineOperationReport report) =>
         loggers.CreateLogger("Trazo.Admin").LogWarning(
-            "Superadmin {Actor} asked to {Operation} an engine configuration. Accepted: {Accepted}. Executed: {Executed}. Manifest {Hash}.",
-            actor.UserId, operation, report.Accepted, report.Executed, report.ManifestHash);
+            "Audit actor {Actor} asked to {Operation} an engine configuration. Accepted: {Accepted}. Executed: {Executed}. Manifest {Hash}.",
+            actor.AuditActorId, operation, report.Accepted, report.Executed, report.ManifestHash);
 }

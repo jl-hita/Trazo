@@ -72,6 +72,13 @@ if [[ -L "$WORK/current" ]]; then
   run "the active release with redeploy=false is refused" 1 "$SHA" REDEPLOY=false
   ln -sfn "$WORK/releases/$OTHER" "$WORK/current"
   run "another release being active does not block" 0 "$SHA"
+  # The helper never overwrites a release: a commit whose release directory exists is refused up front, active or not, with or without redeploy.
+  ln -sfn "$WORK/releases/$SHA" "$WORK/current"
+  run "the active release with redeploy is refused when the host already has its release" 1 "$SHA" REDEPLOY=true RELEASES_DIR="$WORK/releases"
+  ln -sfn "$WORK/releases/$OTHER" "$WORK/current"
+  run "a retained older release is refused" 1 "$SHA" RELEASES_DIR="$WORK/releases"
+  rm -rf "$WORK/releases/$SHA"
+  run "a commit with no release on the host is accepted" 0 "$SHA" RELEASES_DIR="$WORK/releases"
 else
   echo "SKIPPED: symlinks are not available here (the already-active cases run in CI)."
 fi

@@ -38,7 +38,8 @@ public sealed record EngineOperationReport(
 /// It exists only so the operations can record who did it; it is built in one place, the administration endpoint, and nowhere else (a source test guards it). The command
 /// line never builds one, which is why it still cannot write outside a disposable rehearsal database.
 /// </summary>
-public sealed record EngineOperationActor(Guid UserId, string Role, string Proof);
+/// <summary><c>UserId</c> is the account (used to write the audit event); <c>AuditActorId</c> is the pseudonym, the only identifier that may be written into a sealed note, an activation line or a log.</summary>
+public sealed record EngineOperationActor(Guid UserId, string AuditActorId, string Role, string Proof);
 
 public sealed record EngineActivationRequest(
     int ConfigId, string ManifestHash, string Reference, string ActivationId, int ExpectedActiveConfigId, string Reason, bool Execute,
@@ -54,7 +55,7 @@ public sealed partial class EngineConfigOperations(
     public const string RehearsalActor = "rehearsal";
 
     private async Task<TargetVerdict> TargetAsync(EngineOperationActor? actor, CancellationToken ct) =>
-        actor is { Role: "superadmin" } ? new TargetVerdict(true, $"authenticated superadmin {actor.UserId}", null) : await EngineOperationTarget.InspectAsync(db, ct);
+        actor is { Role: "superadmin" } ? new TargetVerdict(true, $"authenticated superadmin {actor.AuditActorId}", null) : await EngineOperationTarget.InspectAsync(db, ct);
 
     private static string Clip(string text, int length) => text.Length <= length ? text : text[..length];
 
@@ -106,7 +107,7 @@ public sealed partial class EngineConfigOperations(
         {
             ConfigId = manifest.ConfigId, SchemaVersion = manifest.SchemaVersion, ContributionSet = manifest.ContributionSet, PriorityModel = manifest.PriorityModel,
             SelectionRule = manifest.SelectionRule, EngineMin = manifest.EngineMin, ParentConfigId = manifest.ParentConfigId, ChangeKind = manifest.ChangeKind,
-            ConfigHash = plan.Report.ManifestHash!, CreatedAt = now, AuthorRole = ActorRoleOf(actor), Note = actor is null ? "Published, not activated." : $"Published, not activated. Author {actor.UserId}; proof {actor.Proof}."
+            ConfigHash = plan.Report.ManifestHash!, CreatedAt = now, AuthorRole = ActorRoleOf(actor), Note = actor is null ? "Published, not activated." : $"Published, not activated. Author {actor.AuditActorId}; proof {actor.Proof}."
         });
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
@@ -291,12 +292,12 @@ public sealed partial class EngineConfigOperations(
             ActivationId = request.ActivationId, ConfigId = request.ConfigId, Scope = request.Scope, ActivatedAt = now, ActorRole = ActorRoleOf(actor),
             Reason = Clip(actor is null
                 ? $"{EngineFreeText.Redact(request.Reason)} [{operation}; manifest {manifestHash}; reference (a note, not checked) {EngineFreeText.Redact(request.Reference)}; replaces {inForce.ConfigId}]"
-                : $"{EngineFreeText.Redact(request.Reason)} [{operation}; manifest {manifestHash}; actor {actor.UserId}; proof {actor.Proof}; reference {EngineFreeText.Redact(request.Reference)}; replaces {inForce.ConfigId}]", 500),
+                : $"{EngineFreeText.Redact(request.Reason)} [{operation}; manifest {manifestHash}; actor {actor.AuditActorId}; proof {actor.Proof}; reference {EngineFreeText.Redact(request.Reference)}; replaces {inForce.ConfigId}]", 500),
             Shadow = false
         });
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
-        logger.LogWarning("Engine configuration {ConfigId} is now in force ({Operation}); it replaced {Previous}. Reference {Reference}.", request.ConfigId, operation, inForce.ConfigId, request.Reference);
+        logger.LogWarning("Engine configuration {ConfigId} is now in force ({Operation}); it replaced {Previous}. Reference {Reference}.", request.ConfigId, operation, inForce.ConfigId, EngineFreeText.Redact(request.Reference));
         return new(operation, true, true, [], manifest, manifestHash, details);
     }
 

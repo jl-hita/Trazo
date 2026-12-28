@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Trazo.Api.Security;
 using Trazo.Domain.Identity;
@@ -528,7 +529,7 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
         Assert.Equal(2, (await JsonAsync(await client.GetAsync(Base + "/audit?operation=activate"))).GetProperty("total").GetInt32());
         Assert.Equal(0, (await JsonAsync(await client.GetAsync(Base + "/audit?operation=rollback&outcome=refused"))).GetProperty("total").GetInt32());
         Assert.True((await JsonAsync(await client.GetAsync(Base + $"/audit?configId={configId}"))).GetProperty("total").GetInt32() >= 4);
-        var actor = executed.GetProperty("actorUserId").GetGuid();
+        var actor = executed.GetProperty("actorId").GetString();
         Assert.True((await JsonAsync(await client.GetAsync(Base + $"/audit?actor={actor}&pageSize=100"))).GetProperty("total").GetInt32() >= 6);
         Assert.Equal(0, (await JsonAsync(await client.GetAsync(Base + $"/audit?actor={Guid.NewGuid()}"))).GetProperty("total").GetInt32());
         Assert.True((await JsonAsync(await client.GetAsync(Base + "/audit?component=catalog"))).GetProperty("total").GetInt32() >= 3);
@@ -553,12 +554,40 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
         await Assert.ThrowsAsync<InvalidOperationException>(() => db.SaveChangesAsync());
     }
 
-    [Fact]
-    public async Task DeletingTheSuperadminAccountKeepsTheEventsButNothingResolvesToAPerson_AndTypedEmailsNeverReachTheAppendOnlyTables()
+    private sealed class CapturedLogs : Microsoft.Extensions.Logging.ILoggerProvider
     {
+        public readonly System.Collections.Concurrent.ConcurrentQueue<string> Lines = new();
+        public Microsoft.Extensions.Logging.ILogger CreateLogger(string categoryName) => new Capture(Lines);
+        public void Dispose() { }
+        private sealed class Capture(System.Collections.Concurrent.ConcurrentQueue<string> lines) : Microsoft.Extensions.Logging.ILogger
+        {
+            public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+            public bool IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel) => true;
+            public void Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, Microsoft.Extensions.Logging.EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
+                lines.Enqueue(formatter(state, exception) + " " + exception);
+        }
+    }
+
+    private async Task<string> EverythingTheEngineTablesHoldAsync(bool includeTheLink = true)
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+        var parts = new List<string>();
+        parts.AddRange((await db.EngineAuditEvents.AsNoTracking().ToListAsync()).Select(e => string.Join('|', e.ActorUserId, e.AuditActorId, e.ActorRole, e.Reference, e.RejectionReason, e.HashesJson, e.CorrelationId)));
+        parts.AddRange((await db.EngineActivations.AsNoTracking().ToListAsync()).Select(a => a.Reason + "|" + a.ActorRole));
+        parts.AddRange((await db.EngineConfigs.AsNoTracking().ToListAsync()).Select(c => c.Note + "|" + c.AuthorRole));
+        if (includeTheLink) parts.AddRange((await db.EngineAuditActors.AsNoTracking().ToListAsync()).Select(a => $"{a.UserId}|{a.AuditActorId}"));
+        return string.Join('\n', parts);
+    }
+
+    [Fact]
+    public async Task TheAuditPseudonymIsIndependentOfTheAccount_AndDeletingTheAccountLeavesNoWayBackToThePerson()
+    {
+        var logs = new CapturedLogs();
+        using var factory = _factory.WithWebHostBuilder(b => b.ConfigureLogging(l => l.AddProvider(logs)));
         var email = "former-superadmin@example.com";
         var client = await SignedInAsync(email: email);
-        await SignedInAsync();   // a second superadmin: the last one cannot be deleted
+        var other = await SignedInAsync(email: "remaining-superadmin@example.com");   // a second superadmin: the last one cannot be deleted
         var (set, model, manifest) = await ReviewedAsync(client);
         var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
         { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
@@ -568,35 +597,93 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
         Assert.True((await JsonAsync(activated)).GetProperty("executed").GetBoolean());
         await client.PostAsJsonAsync(Activate, new { configId, manifestHash = manifest, expectedActiveConfigId = 9, activationId = "priv-stale", reason = "stale", reference = "from maria.lopez@example.org", execute = true, proof = FreshProof() });
 
+        Guid userId;
+        using (var scope = _factory.Services.CreateScope())
+            userId = await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().Users.Where(u => u.Email == email).Select(u => u.Id).SingleAsync();
         var read = await SignedInAsync();
         var before = await JsonAsync(await read.GetAsync(Base + "/audit?pageSize=100"));
-        var actor = before.GetProperty("items")[0].GetProperty("actorUserId").GetString()!;
-        Assert.Contains(before.GetProperty("items").EnumerateArray(), i => i.GetProperty("actorEmail").GetString() == email);
+        var mine = before.GetProperty("items").EnumerateArray().Where(i => i.GetProperty("actorEmail").GetString() == email).ToList();
+        Assert.True(mine.Count >= 4);   // validate, publish, activate and the refused one
+        var pseudonym = mine[0].GetProperty("actorId").GetString()!;
+        Assert.All(mine, i => Assert.Equal(pseudonym, i.GetProperty("actorId").GetString()));   // stable for the same account
+        Assert.StartsWith("aa-", pseudonym);
+        Assert.DoesNotContain(userId.ToString("N"), pseudonym.Replace("-", ""), StringComparison.OrdinalIgnoreCase);
+        // Before any deletion: not a single event, note or activation line carries the account id, in any spelling.
+        var held = await EverythingTheEngineTablesHoldAsync(includeTheLink: false);
+        Assert.DoesNotContain(userId.ToString(), held, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(userId.ToString("N"), held, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(pseudonym, held);   // the pseudonym is what the sealed note and the activation line carry
 
         using (var scope = _factory.Services.CreateScope())   // a recovery code nobody has spent yet: the deletion asks for the second factor too
         {
             var codes = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
-            codes.AuthRecoveryCodes.Add(new AuthRecoveryCode { Id = Guid.NewGuid(), UserId = Guid.Parse(actor), CodeHash = AuthTokenService.HashToken(TotpService.NormalizeRecoveryCode("ZZZZ-DEL1")), CreatedAt = Now });
+            codes.AuthRecoveryCodes.Add(new AuthRecoveryCode { Id = Guid.NewGuid(), UserId = userId, CodeHash = AuthTokenService.HashToken(TotpService.NormalizeRecoveryCode("ZZZZ-DEL1")), CreatedAt = Now });
             await codes.SaveChangesAsync();
         }
         var deleted = await client.SendAsync(new HttpRequestMessage(HttpMethod.Delete, "/api/v1/account") { Content = JsonContent.Create(new { password = Password, code = "ZZZZ-DEL1" }) });
         Assert.True(deleted.StatusCode == HttpStatusCode.OK, await deleted.Content.ReadAsStringAsync());
 
+        // The history is intact and readable; the role survives; the pseudonym names nobody.
         var after = await JsonAsync(await read.GetAsync(Base + "/audit?pageSize=100"));
         Assert.Equal(before.GetProperty("total").GetInt32(), after.GetProperty("total").GetInt32());
-        foreach (var item in after.GetProperty("items").EnumerateArray().Where(i => i.GetProperty("actorUserId").GetString() == actor))
-            Assert.Equal(JsonValueKind.Null, item.GetProperty("actorEmail").ValueKind);   // the id is all that is left, and it no longer resolves to anybody
-        using var readScope = _factory.Services.CreateScope();
-        var db = readScope.ServiceProvider.GetRequiredService<TrazoDbContext>();
-        Assert.False(await db.Users.AnyAsync(u => u.Email == email));
-        // Nothing in the append-only tables names the person: no email, neither the account's nor the one an operator typed.
-        var everything = string.Join('\n',
-            (await db.EngineAuditEvents.AsNoTracking().ToListAsync()).Select(e => $"{e.Reference} {e.RejectionReason} {e.HashesJson}")
-            .Concat((await db.EngineActivations.AsNoTracking().ToListAsync()).Select(a => a.Reason))
-            .Concat((await db.EngineConfigs.AsNoTracking().ToListAsync()).Select(c => c.Note)));
-        Assert.DoesNotContain("@", everything);
-        Assert.Contains(EngineFreeText.EmailPlaceholder, everything);
-        Assert.Contains("asked by", everything);   // the operator's sentence is kept, only the address goes
+        var kept = after.GetProperty("items").EnumerateArray().Where(i => i.GetProperty("actorId").GetString() == pseudonym).ToList();
+        Assert.Equal(mine.Count, kept.Count);
+        Assert.All(kept, i =>
+        {
+            Assert.Equal(JsonValueKind.Null, i.GetProperty("actorEmail").ValueKind);
+            Assert.Equal("superadmin", i.GetProperty("actorRole").GetString());
+        });
+        Assert.Equal(kept.Count, (await JsonAsync(await read.GetAsync(Base + $"/audit?actor={pseudonym}&pageSize=100"))).GetProperty("total").GetInt32());   // still filterable by it
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            Assert.False(await db.Users.AnyAsync(u => u.Id == userId));
+            Assert.False(await db.EngineAuditActors.AnyAsync(a => a.AuditActorId == pseudonym || a.UserId == userId));   // the only link is gone
+        }
+        held = await EverythingTheEngineTablesHoldAsync();
+        Assert.DoesNotContain(userId.ToString(), held, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("@", held);                                  // no email: not the account's, not the one an operator typed
+        Assert.Contains(EngineFreeText.EmailPlaceholder, held);
+        Assert.Contains("asked by", held);                                 // the operator's sentence is kept, only the address goes
+        // Nothing the application logged during all of this names the account, its email, or ties the pseudonym to it.
+        var logged = string.Join('\n', logs.Lines);
+        Assert.DoesNotContain(userId.ToString(), logged, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(email, logged, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("maria.lopez", logged, StringComparison.OrdinalIgnoreCase);
+
+        // Other actors are unaffected: the remaining superadmin has their own pseudonym, still resolves, and the operations keep working.
+        await other.PostAsJsonAsync(AdditionValidate, new { additionId = "d35-two-exercises" });
+        var latest = (await JsonAsync(await read.GetAsync(Base + "/audit?pageSize=100"))).GetProperty("items").EnumerateArray()
+            .First(i => i.GetProperty("actorEmail").GetString() == "remaining-superadmin@example.com");
+        Assert.NotEqual(pseudonym, latest.GetProperty("actorId").GetString());
+    }
+
+    [Fact]
+    public async Task APseudonymIsCreatedOnceUnderConcurrency_AndNeverForAnAccountThatIsGone()
+    {
+        await SignedInAsync();
+        Guid userId;
+        using (var scope = _factory.Services.CreateScope())
+            userId = await scope.ServiceProvider.GetRequiredService<TrazoDbContext>().Users.Select(u => u.Id).FirstAsync();
+        async Task<string?> ResolveAsync()
+        {
+            using var scope = _factory.Services.CreateScope();
+            return await EngineAuditActors.ResolveAsync(scope.ServiceProvider.GetRequiredService<TrazoDbContext>(), userId, CancellationToken.None);
+        }
+        var results = await Task.WhenAll(Enumerable.Range(0, 6).Select(_ => ResolveAsync()));
+        Assert.Single(results.Distinct());
+        Assert.NotNull(results[0]);
+        Assert.Equal(1, await CountAsync("engine_audit_actors"));
+
+        using (var scope = _factory.Services.CreateScope())   // the account disappears (any route: here, straight in the database)
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            await db.Database.ExecuteSqlRawAsync("DELETE FROM users WHERE \"Id\" = {0}", userId.ToString().ToUpperInvariant());
+        }
+        Assert.Equal(0, await CountAsync("engine_audit_actors"));   // the foreign key removed the link with it
+        using (var scope = _factory.Services.CreateScope())
+            Assert.Null(await EngineAuditActors.ResolveAsync(scope.ServiceProvider.GetRequiredService<TrazoDbContext>(), userId, CancellationToken.None));
+        Assert.Equal(0, await CountAsync("engine_audit_actors"));   // and a late request cannot create one for the account that is gone
     }
 
     [Theory]
@@ -623,5 +710,59 @@ public sealed class CatalogAdditionEndpointTests : IDisposable
         Assert.Equal(active.Count.ToString(), executed.GetProperty("catalog:activeCount").GetString());
         Assert.Equal(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join('\n', active)))).ToLowerInvariant(), executed.GetProperty("catalog:activeIdsHash").GetString());
         Assert.All(items.Where(i => i.GetProperty("outcome").GetString() != "executed"), i => Assert.False(i.GetProperty("hashes").TryGetProperty("catalog:activeIdsHash", out _)));
+    }
+
+    private async Task<Trazo.Application.EngineConfig.FunctionalCheckReport> SmokeAsync()
+    {
+        using var scope = _factory.Services.CreateScope();
+        return await scope.ServiceProvider.GetRequiredService<EngineFunctionalSmokeService>().RunAsync();
+    }
+
+    private static string[] Failed(Trazo.Application.EngineConfig.FunctionalCheckReport report) => report.Results.Where(r => !r.Passed).Select(r => r.Name).Order().ToArray();
+
+    /// <summary>
+    /// The deployment smoke and the two D-35 exercises, reproduced end to end with the state production had on 20 December: configuration 1 was captured when the catalog did not
+    /// have them, and the next release seeds them (one active, one inactive). The smoke is not wrong and is not relaxed: it asks that every ACTIVE exercise is read by the
+    /// configuration IN FORCE, and what makes that true is activating the catalog addition (publishing alone is not enough), or the exercise being inactive.
+    /// </summary>
+    [Fact]
+    public async Task TheDeploymentSmokeRefusesAnActiveExerciseTheConfigurationInForceDoesNotCover_AndOnlyActivatingTheAdditionResolvesIt()
+    {
+        var client = await SignedInAsync();
+        // S1: 153 active exercises, 152 covered by configuration 1 (the inactive pullover is not asked for): exactly two checks fail, with the exact counts.
+        var refused = await SmokeAsync();
+        Assert.False(refused.Passed);
+        Assert.Equal(["contribution-provider-covers-catalog", "priority-provider-covers-catalog"], Failed(refused));
+        Assert.All(refused.Results.Where(r => !r.Passed), r => Assert.Equal("152/153 active exercises covered", r.Detail));
+
+        // S2: publishing is not enough, because the configuration in force is still 1.
+        var (set, model, manifest) = await ReviewedAsync(client);
+        var published = await JsonAsync(await client.PostAsJsonAsync(AdditionPublish, new
+        { additionId = "d35-two-exercises", execute = true, expectedParentSetHash = set, expectedParentModelHash = model, expectedManifestHash = manifest, proof = FreshProof() }));
+        var configId = published.GetProperty("manifest").GetProperty("configId").GetInt32();
+        Assert.Equal(2, Failed(await SmokeAsync()).Length);
+
+        // S3: activating the addition makes the same catalog pass completely (153/153), the inactive exercise included in the configuration without being required.
+        var activated = await JsonAsync(await client.PostAsJsonAsync(Activate, new
+        { configId, manifestHash = manifest, expectedActiveConfigId = 1, activationId = "smoke-act", reason = "smoke scenario", reference = "smoke", execute = true, proof = FreshProof() }));
+        Assert.True(activated.GetProperty("executed").GetBoolean());
+        var accepted = await SmokeAsync();
+        Assert.True(accepted.Passed, string.Join("; ", accepted.Results.Where(r => !r.Passed).Select(r => $"{r.Name}: {r.Detail}")));
+        Assert.Contains(accepted.Results, r => r.Name == "contribution-provider-covers-catalog" && r.Detail == "153/153 active exercises covered");
+
+        // S4: going back to configuration 1 brings the refusal back (the check follows the configuration in force, not what was published).
+        var legacyManifest = (await JsonAsync(await client.GetAsync(Base + "/configs/1"))).GetProperty("summary").GetProperty("configHash").GetString();
+        await client.PostAsJsonAsync(Rollback, new { toPrevious = true, manifestHash = legacyManifest, expectedActiveConfigId = configId, activationId = "smoke-rb", reason = "smoke scenario", reference = "smoke", execute = true, proof = FreshProof() });
+        Assert.Equal(2, Failed(await SmokeAsync()).Length);
+
+        // S5: an exercise that is inactive is not asked for: with the active one held back, configuration 1 passes (this is a data decision, shown here only to delimit the check).
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            var seated = await db.ExerciseCatalog.SingleAsync(e => e.Id == "seated-dumbbell-overhead-tricep-extension");
+            seated.IsActive = false;
+            await db.SaveChangesAsync();
+        }
+        Assert.True((await SmokeAsync()).Passed);
     }
 }

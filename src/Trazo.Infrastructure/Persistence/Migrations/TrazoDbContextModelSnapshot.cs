@@ -350,6 +350,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<string>("Operation").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)");
             b.Property<string>("Component").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
             b.Property<Guid?>("ActorUserId").HasColumnType("uuid");
+            b.Property<string>("AuditActorId").HasMaxLength(40).HasColumnType("character varying(40)");
             b.Property<string>("ActorRole").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
             b.Property<string>("ProofKind").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
             b.Property<int?>("ConfigId").HasColumnType("integer");
@@ -363,9 +364,20 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.HasIndex("EventId").IsUnique();
             b.HasIndex("OccurredAt");
             b.HasIndex("ActorUserId", "OccurredAt");
+            b.HasIndex("AuditActorId", "OccurredAt");
             b.HasIndex("ConfigId", "OccurredAt");
             b.HasIndex("Operation", "OccurredAt");
             b.ToTable("engine_audit_events");
+        });
+
+        modelBuilder.Entity("Trazo.Domain.Engine.EngineAuditActor", b =>
+        {
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.Property<string>("AuditActorId").IsRequired().HasMaxLength(40).HasColumnType("character varying(40)");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("UserId");
+            b.HasIndex("AuditActorId").IsUnique();
+            b.ToTable("engine_audit_actors");
         });
 
         modelBuilder.Entity("Trazo.Domain.Settings.AppSetting", b =>
@@ -423,6 +435,11 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
         });
 
         modelBuilder.Entity("Trazo.Domain.Identity.EmailActionToken", b =>
+        {
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity("Trazo.Domain.Engine.EngineAuditActor", b =>
         {
             b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
                 .WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();

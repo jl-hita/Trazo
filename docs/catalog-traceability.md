@@ -25,3 +25,21 @@ A configuration never changes. An exercise added to the catalog later is unknown
 3. **`catalog-audit` keeps one snapshot.** Keeping one file per deployment sha (tags or paths) would extend the 30-day artifact window; it only changes the workflow's publication step, which was deliberately not touched here.
 
 Full per-configuration catalog versioning is a different architecture and is **not** proposed here.
+
+## Options to record the edits of the catalog (proposal, nothing implemented)
+
+Today an edit overwrites the row (`UpdatedAt` is the only trace) and the admin action leaves one application log line. The options, compared:
+
+| | 1. Append-only change log | 2. Snapshot of relevant attributes per operation | 3. Full versioning of each exercise | 4. Selective audit of scientific and operative changes |
+|---|---|---|---|---|
+| What is stored | One row per change: exercise id, time, actor pseudonym, source (admin edit / seed), changed fields with old and new value | On each engine governance operation, the relevant attributes of every active exercise (or their hash) | Every exercise row copied on each change, with a version number the engine could pin | Option 1 restricted to the fields that change engine behaviour or availability: `IsActive`, `SelectionPriority`, contributions, functions, muscles, equipment, load mode, lift specificity, repetition ranges, limitation areas, techniques, `MetadataReviewed` |
+| Reconstruct "what did exercise X look like on date D" | Yes, by replaying changes backwards from the current row | Only at operation times | Yes, directly | Yes for the fields that matter; not for names or descriptions |
+| Reconstruct "what was active when configuration N was published" | Yes (replay of `IsActive` changes) | Yes at that instant | Yes | Yes |
+| Complexity / cost | Low: one table, one write in the admin endpoints and the seeder, in the same transaction | Medium: large rows, written even when nothing changed | High: every reader of the catalog must choose a version; changes the architecture (the catalog is deliberately a live table) | Low, and smaller than 1 |
+| Migration | One additive table; no backfill possible (history before it is not recoverable) | One table | Large: reshape the catalog | One additive table |
+| Compatibility | Full: the live table stays as it is | Full | Breaks consumers of `exercise_catalog` | Full |
+| Query | Simple, indexed by exercise and time | Bulky | Direct | Simple |
+
+**Recommendation: option 4, built as option 1** (an append-only `exercise_catalog_changes` table with the same triggers as the audit, writing the pseudonym of [account-deletion.md](account-deletion.md) as the actor and `seed:<SeedVersion>` for seeder updates, restricted to the fields above). It answers the two questions the governance cannot answer today, keeps the architecture, and reuses the pseudonym so it creates no new personal-data problem. It does not cover history before its own migration.
+
+**Decision pending (owner):** approve implementing it, and choose whether seeder-originated changes are logged (recommended: yes, as they change the active set), and whether it follows the retention policy chosen for the governance audit (recommended: ordinary class). Nothing about it was implemented in this change because it adds a table written by the exercise administration endpoints and that is a product decision.

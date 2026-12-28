@@ -95,8 +95,22 @@ public sealed class EngineAuditEventConfiguration : IEntityTypeConfiguration<Eng
         b.Property(x => x.CorrelationId).IsRequired().HasMaxLength(64);
         b.HasIndex(x => x.EventId).IsUnique();
         b.HasIndex(x => x.OccurredAt);
+        b.Property(x => x.AuditActorId).HasMaxLength(40);
         b.HasIndex(x => new { x.ActorUserId, x.OccurredAt });
+        b.HasIndex(x => new { x.AuditActorId, x.OccurredAt });
         b.HasIndex(x => new { x.ConfigId, x.OccurredAt });
         b.HasIndex(x => new { x.Operation, x.OccurredAt });
+    }
+}
+
+public sealed class EngineAuditActorConfiguration : IEntityTypeConfiguration<EngineAuditActor>
+{
+    public void Configure(EntityTypeBuilder<EngineAuditActor> b)
+    {
+        b.ToTable("engine_audit_actors");
+        b.HasKey(x => x.UserId);
+        b.Property(x => x.AuditActorId).IsRequired().HasMaxLength(40);
+        b.HasIndex(x => x.AuditActorId).IsUnique();
+        b.HasOne<Trazo.Domain.Identity.TrazoUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -13,7 +13,7 @@ on:
         required: true
         type: string
       redeploy:
-        description: "Deploy it even if it is already the active release"
+        description: "Let the validation accept the release that is already active (the host helper still never overwrites an existing release: see docs/ci-and-deployment.md)"
         required: false
         type: boolean
         default: false
