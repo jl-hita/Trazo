@@ -10,7 +10,8 @@ public sealed class ProgressCalculatorTests
     private static readonly Dictionary<string, ProgressExerciseInfo> Info = new()
     {
         ["bench"] = new("Press banca", ["Chest"], ["Triceps"]),
-        ["squat"] = new("Sentadilla", ["Quadriceps"], ["Glutes"])
+        ["squat"] = new("Sentadilla", ["Quadriceps"], ["Glutes"]),
+        ["assisted"] = new("Dominada asistida", ["Lats"], ["Biceps"], Assisted: true)
     };
 
     private static ProgressSetRow Set(string exercise, Guid log, DateOnly day, decimal? kg, int? reps) =>
@@ -64,6 +65,26 @@ public sealed class ProgressCalculatorTests
         var bench = Assert.Single(view.Exercises);
         Assert.False(bench.NewRecord);
         Assert.Equal(Today.AddDays(-7), bench.RecordDate);
+    }
+
+    // The weight of an assisted exercise is the help received: more of it is less work, so no load record can be read from it (INC-135).
+    [Theory]
+    [InlineData(30, 45)]
+    [InlineData(45, 30)]
+    public void AssistanceIsNeverALoadRecord(int earlierKg, int latestKg)
+    {
+        var view = Build(Set("assisted", Guid.NewGuid(), Today.AddDays(-7), earlierKg, 8), Set("assisted", Guid.NewGuid(), Today, latestKg, 8));
+
+        var exercise = Assert.Single(view.Exercises);
+        Assert.False(exercise.NewRecord);
+        Assert.Null(exercise.RecordDate);
+        Assert.Null(exercise.BestWeightKg);
+        Assert.Null(exercise.BestEstimatedOneRepMaxKg);
+        Assert.All(exercise.Points, p => Assert.Null(p.EstimatedOneRepMaxKg));
+        // What was logged and the volume keep their meaning.
+        Assert.Equal(latestKg, exercise.Points[^1].TopWeightKg);
+        Assert.Equal(latestKg * 8m, exercise.Points[^1].VolumeKg);
+        Assert.Equal((earlierKg + latestKg) * 8m, view.Summary.TotalVolumeKg);
     }
 
     [Fact]

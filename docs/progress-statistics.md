@@ -19,6 +19,12 @@ Es una convención de planificación, no una medida del estímulo.
 
 Un músculo pedido y no trabajado aparece con cero.
 
+## Ejercicios asistidos
+
+El peso registrado es la ayuda recibida, no una carga levantada: más ayuda es menos rendimiento. En la lista de ejercicios
+de Progreso no tienen mejor peso, repetición máxima estimada ni récord (`null` y `newRecord: false`). El volumen y los
+puntos (peso y repeticiones tal como se registraron) no cambian.
+
 ## `GET /api/v1/plans/current/blocks/summary`
 
 Por cada bloque ya empezado: sesiones previstas y hechas, series efectivas pedidas y hechas por músculo, y el cambio de la
