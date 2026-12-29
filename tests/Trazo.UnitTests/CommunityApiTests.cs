@@ -45,6 +45,7 @@ public sealed class CommunityApiTests : IDisposable
     private readonly string _keys = Path.Combine(Path.GetTempPath(), $"trazo-keys-{Guid.NewGuid():N}");
     private readonly MovingClock _clock = new();
     private readonly RecordingPush _push = new();
+    private readonly RecordingEmailSender _email = new();
     private readonly WebApplicationFactory<Program> _factory;
 
     public CommunityApiTests()
@@ -70,6 +71,8 @@ public sealed class CommunityApiTests : IDisposable
                 services.AddSingleton<TimeProvider>(_clock);
                 services.RemoveAll<IPushSender>();
                 services.AddSingleton<IPushSender>(_push);
+                services.RemoveAll<Trazo.Api.Security.IEmailSender>();
+                services.AddSingleton<Trazo.Api.Security.IEmailSender>(_email);
             });
         });
         Enable(true);
@@ -554,6 +557,38 @@ public sealed class CommunityApiTests : IDisposable
         var report = JsonDocument.Parse(await Client(admin).GetStringAsync("/api/v1/admin/community/reports")).RootElement[0].GetProperty("id").GetGuid();
         await NoContent(Client(admin).PostAsJsonAsync($"/api/v1/admin/community/reports/{report}/resolve", new { action = "remove_member" }));
         await Code(await Accept(b, await Invite(a, group)), HttpStatusCode.NotFound, "community_invite_invalid");
+    }
+
+    [Fact]
+    public async Task ANewReportIsAnnouncedToTheTeamOnce_AndDeletedAfterTwelveMonths()
+    {
+        var a = await Member("ana");
+        var b = await Member("bea");
+        var admin = User("staff", "admin");
+        InScope((db, _) =>
+        {
+            db.Users.Single(u => u.Id == admin.Id).EmailVerifiedAt = _clock.Now;
+            return db.SaveChanges();
+        });
+        var group = await Group(a);
+        await Join(a, b, group);
+        var report = new { memberId = await MemberId(a, group, "Bea"), reason = "harassment" };
+        await NoContent(Client(a).PostAsJsonAsync($"{Api}/groups/{group}/reports", report));
+        await NoContent(Client(a).PostAsJsonAsync($"{Api}/groups/{group}/reports", report));
+        var queue = _factory.Services.GetRequiredService<Trazo.Api.Support.BackgroundWorkQueue>();
+        for (var i = 0; i < 200 && queue.InFlight > 0; i++) await Task.Delay(25);
+
+        var mail = Assert.Single(_email.Sent);
+        Assert.Equal(admin.Email, mail.To);
+        Assert.DoesNotContain("Bea", mail.Body);
+        lock (_push.Sent) Assert.Equal(admin.Id, Assert.Single(_push.Sent, p => p.Message.Kind == "community-report").Users.Single());
+
+        var purged = InScope((db, _) => Trazo.Infrastructure.Community.CommunityEraser
+            .PurgeReportsAsync(db, _clock.Now.AddDays(364), CancellationToken.None).GetAwaiter().GetResult());
+        Assert.Equal(0, purged);
+        purged = InScope((db, _) => Trazo.Infrastructure.Community.CommunityEraser
+            .PurgeReportsAsync(db, _clock.Now.AddDays(366), CancellationToken.None).GetAwaiter().GetResult());
+        Assert.Equal(1, purged);
     }
 
     [Fact]

@@ -52,6 +52,9 @@ if (!builder.Environment.IsEnvironment("Testing"))
 // Pushes a notice to the chosen account when the backups are in error (reads the same files as the backups panel). Not run by the test host.
 if (!builder.Environment.IsEnvironment("Testing"))
     builder.Services.AddHostedService<BackupAlertWorker>();
+// Deletes Community complaints past their retention period once a day. Not run by the test host.
+if (!builder.Environment.IsEnvironment("Testing"))
+    builder.Services.AddHostedService<CommunityRetentionWorker>();
 builder.Services.AddSingleton<AuthTokenService>();
 builder.Services.AddSingleton<Trazo.Api.Overview.OverviewCache>();
 builder.Services.AddScoped<Trazo.Api.Overview.OverviewInsightsBuilder>();

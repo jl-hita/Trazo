@@ -53,8 +53,8 @@ public static class CommunityEndpoints
             Run(p, u => s.BlockAsync(u, groupId, memberId, ct)));
         api.MapDelete("/blocks/{blockId:guid}", (Guid blockId, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
             Run(p, u => s.UnblockAsync(u, blockId, ct)));
-        api.MapPost("/groups/{groupId:guid}/reports", (Guid groupId, CommunityReportRequest r, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
-            Run(p, u => s.ReportAsync(u, groupId, r.MemberId, r.Reason, ct)));
+        api.MapPost("/groups/{groupId:guid}/reports", (Guid groupId, CommunityReportRequest r, ClaimsPrincipal p, ICommunityService s, IBackgroundWork background, CancellationToken ct) =>
+            Run(p, u => s.ReportAsync(u, groupId, r.MemberId, r.Reason, ct), background));
 
         api.MapGet("/groups/{groupId:guid}/activity", (Guid groupId, string? cursor, int? take, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
             Run(p, u => s.ActivityAsync(u, groupId, cursor, take ?? 20, ct)));

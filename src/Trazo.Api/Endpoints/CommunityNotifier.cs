@@ -1,5 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using Trazo.Api.Security;
 using Trazo.Api.Support;
 using Trazo.Infrastructure.Community;
+using Trazo.Infrastructure.Persistence;
 using Trazo.Infrastructure.Push;
 
 namespace Trazo.Api.Endpoints;
@@ -14,11 +17,32 @@ internal static class CommunityNotifier
     {
         "community-joined" => "Alguien se ha unido a tu grupo.",
         "community-goal" => "Tu grupo ha conseguido un objetivo.",
+        CommunityNotice.Report => "Nueva denuncia en Comunidad.",
         _ => "Has recibido un reconocimiento de tu grupo."
     };
 
-    public static void Send(IBackgroundWork background, CommunityNotice notice) =>
-        background.Enqueue("community-notice", (services, ct) => PushAsync(services, notice, ct));
+    public static void Send(IBackgroundWork background, CommunityNotice notice)
+    {
+        if (notice.Kind == CommunityNotice.Report) background.Enqueue("community-report-notice", NotifyStaffAsync);
+        else background.Enqueue("community-notice", (services, ct) => PushAsync(services, notice, ct));
+    }
+
+    /// <summary>
+    /// A new complaint: the team is told by push and email, so the review time does not depend on somebody opening the console. The notice
+    /// says nothing about who, whom or which group.
+    /// </summary>
+    private static async Task NotifyStaffAsync(IServiceProvider services, CancellationToken ct)
+    {
+        var staff = await services.GetRequiredService<TrazoDbContext>().Users.AsNoTracking()
+            .Where(u => (u.Role == "admin" || u.Role == "superadmin") && u.DisabledAt == null && u.EmailVerifiedAt != null)
+            .Select(u => new { u.Id, u.Email }).ToListAsync(ct);
+        if (staff.Count == 0) return;
+        await PushAsync(services, new CommunityNotice(staff.Select(s => s.Id).ToList(), CommunityNotice.Report), ct);
+        var email = services.GetRequiredService<IEmailSender>();
+        foreach (var member in staff)
+            await email.SendAsync(member.Email, "TRAZO: nueva denuncia en Comunidad",
+                "Ha llegado una denuncia en Comunidad.\n\nRevísala en la consola de administración (Comunidad). Plazo orientativo: 72 horas.", ct);
+    }
 
     public static void AfterWorkout(IBackgroundWork background, Guid userId) =>
         background.Enqueue("community-progress", async (services, ct) =>

@@ -110,10 +110,13 @@ aunque alguien salga. No hay obligación diaria ni ranking.
 Alguien se une (al administrador), ánimos recibidos y objetivo conseguido. Se desactivan por tipo en los ajustes de Comunidad y por grupo
 con «silenciar». No se piden permisos nuevos.
 
+Cada denuncia nueva avisa al personal verificado por push y correo, sin decir quién, a quién ni qué grupo (una repetida mientras sigue
+abierta no vuelve a avisar).
+
 ## 10. Moderación y baja de cuenta
 
 Denuncias con motivo cerrado, visibles para el personal sin correos. Acciones: descartar, expulsar (con veto), suspender en Comunidad o
-cerrar el grupo. Las denuncias de más de 12 meses se borran al listar o al crear otra.
+cerrar el grupo. Las denuncias de más de 12 meses se borran cada día (`CommunityRetentionWorker`), además de al listarlas o crear otra.
 
 Salir, apagar el interruptor o estar suspendido nunca impide borrar la cuenta. La baja elimina perfil, pertenencias, ánimos, bloqueos y
 vetos, y desvincula invitaciones y denuncias (que pierden el alias). La exportación de datos incluye la parte propia sin identificar a

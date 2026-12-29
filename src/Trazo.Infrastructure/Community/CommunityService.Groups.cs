@@ -324,8 +324,7 @@ public sealed partial class CommunityService
             if (target is null || target.UserId == userId) return CommunityResult<bool>.Fail(CommunityError.NotFound);
         }
         var now = clock.GetUtcNow();
-        var expired = now - CommunityRules.ReportRetention;
-        await db.CommunityReports.Where(r => r.CreatedAt < expired).ExecuteDeleteAsync(ct);
+        await CommunityEraser.PurgeReportsAsync(db, now, ct);
         var reported = target?.UserId;
         // The same complaint again while the first is open adds nothing.
         if (await db.CommunityReports.AnyAsync(r => r.ReporterUserId == userId && r.GroupId == groupId && r.ReportedUserId == reported && r.ResolvedAt == null, ct))
@@ -337,6 +336,7 @@ public sealed partial class CommunityService
             GroupName = name, Alias = target?.Alias, Reason = reason, CreatedAt = now
         });
         await db.SaveChangesAsync(ct);
-        return CommunityResult<bool>.Ok(true);
+        // Only a new complaint is announced, to the team: they are not in the notice's list, the sender looks them up.
+        return CommunityResult<bool>.Ok(true, new CommunityNotice([], CommunityNotice.Report));
     }
 }

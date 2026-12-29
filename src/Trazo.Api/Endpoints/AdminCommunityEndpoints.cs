@@ -28,8 +28,7 @@ public static class AdminCommunityEndpoints
 
         admin.MapGet("/reports", async (bool? resolved, TrazoDbContext db, TimeProvider clock, CancellationToken ct) =>
         {
-            var expired = clock.GetUtcNow() - CommunityRules.ReportRetention;
-            await db.CommunityReports.Where(r => r.CreatedAt < expired).ExecuteDeleteAsync(ct);
+            await CommunityEraser.PurgeReportsAsync(db, clock.GetUtcNow(), ct);
             var rows = await db.CommunityReports.AsNoTracking().Where(r => (r.ResolvedAt != null) == (resolved == true))
                 .OrderByDescending(r => r.CreatedAt).Take(100).ToListAsync(ct);
             var groups = rows.Select(r => r.GroupId).ToList();

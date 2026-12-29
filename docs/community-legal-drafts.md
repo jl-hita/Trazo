@@ -10,10 +10,10 @@ Las páginas actuales son `admin/Trazo.Admin.Web/src/app/features/terms/terms.pa
 
 | Punto | Propuesta del borrador | Situación real |
 |---|---|---|
-| Plazo de revisión de denuncias | 72 horas | El panel **no avisa** de una denuncia nueva: alguien tiene que mirarlo, o hay que añadir un aviso |
-| Conservación de denuncias | 12 meses | El borrado ocurre al listar las denuncias o al crear otra, no por un proceso programado. Añadirlo, o no publicar un plazo exacto |
+| Plazo de revisión de denuncias | 72 horas | Cada denuncia nueva avisa al personal verificado por push y correo; hace falta que alguien lo atienda |
+| Conservación de denuncias | 12 meses | Un proceso diario las borra |
 | Reclamar una medida | Por correo a `trazostrength@gmail.com` | No hay mecanismo dentro de la app |
-| Enlace a las condiciones al entrar en Comunidad | Recomendado | La pantalla pide aceptar las normas, pero no enlaza las condiciones ni la privacidad |
+| Enlace a las condiciones al entrar en Comunidad | Hecho | La pantalla enlaza privacidad y condiciones antes de aceptar; los textos nuevos deben estar publicados al activar |
 | Edad mínima | 16 años, declarada | No se verifica |
 | Reglamento de Servicios Digitales (UE 2022/2065) | Que lo confirme un asesor | Al alojar contenido de usuarios pueden aplicar obligaciones de punto de contacto, notificación y motivación de las decisiones |
 

@@ -41,6 +41,13 @@ public static class CommunityEraser
         return rows;
     }
 
+    /// <summary>Complaints older than the retention period go. Returns how many.</summary>
+    public static Task<int> PurgeReportsAsync(TrazoDbContext db, DateTimeOffset now, CancellationToken ct)
+    {
+        var expired = now - CommunityRules.ReportRetention;
+        return db.CommunityReports.Where(r => r.CreatedAt < expired).ExecuteDeleteAsync(ct);
+    }
+
     /// <summary>Everything Community holds about an account. Reports about or by it lose the link and the alias.</summary>
     public static async Task<int> EraseAccountAsync(TrazoDbContext db, Guid userId, CancellationToken ct)
     {

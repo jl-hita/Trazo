@@ -14,7 +14,11 @@ public enum CommunityError
 }
 
 /// <summary>A notification to send after the change was committed. It carries no name and no training data.</summary>
-public sealed record CommunityNotice(IReadOnlyList<Guid> UserIds, string Kind);
+public sealed record CommunityNotice(IReadOnlyList<Guid> UserIds, string Kind)
+{
+    /// <summary>A new complaint, for the team (the recipients are the staff, looked up when sending).</summary>
+    public const string Report = "community-report";
+}
 
 public sealed record CommunityResult<T>(T? Value, CommunityError? Error, CommunityNotice? Notice = null)
 {
