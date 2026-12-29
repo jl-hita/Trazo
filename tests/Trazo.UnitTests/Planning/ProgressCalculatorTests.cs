@@ -157,6 +157,11 @@ public sealed class ProgressCalculatorTests
         var bench = Assert.Single(summaries[2].Exercises);
         Assert.Equal(("bench", 5m), (bench.ExerciseId, bench.ChangePercent));
         Assert.Equal((3m, 2m), (summaries[2].Muscles[0].PrescribedSets, summaries[2].Muscles[0].PerformedSets));
+
+        // The help of an assisted exercise is not a load to compare between blocks.
+        var assisted = BlockSummaries.Build(
+            [Block(1, false, ("bench", 100m)), Block(3, false, ("bench", 80m))], id => id, new HashSet<string> { "bench" });
+        Assert.Empty(assisted[1].Exercises);
     }
 
     [Fact]

@@ -14,7 +14,7 @@ public sealed record RecommendationView(
 public sealed record RecommendationsView(IReadOnlyList<RecommendationView> Items, bool Locked = false);
 
 /// <summary>One time an exercise was done: when, its best estimate, whether pain was reported and whether the block was a training one.</summary>
-public sealed record ExerciseExposure(string ExerciseId, DateTimeOffset At, decimal? EstimatedOneRepMaxKg, bool Pain, bool Training);
+public sealed record ExerciseExposure(string ExerciseId, DateTimeOffset At, decimal? EstimatedOneRepMaxKg, bool Pain, bool Training, bool Assisted = false);
 
 /// <summary>The effective sets asked and done over the last <see cref="Recommendations.AdherenceDays"/> days.</summary>
 public sealed record RecentAdherence(decimal AskedSets, decimal DoneSets);
@@ -74,7 +74,7 @@ public static class Recommendations
                     new Dictionary<string, decimal> { ["painful"] = painful, ["exposures"] = latest.Count }));
                 continue;
             }
-            var measured = ordered.Where(e => e.Training && e.EstimatedOneRepMaxKg is > 0).ToList();
+            var measured = ordered.Where(e => e.Training && !e.Assisted && e.EstimatedOneRepMaxKg is > 0).ToList();
             if (measured.Count < MinimumExposures || (measured[^1].At - measured[0].At).TotalDays < MinimumStallDays) continue;
             var recent = measured.TakeLast(RecentExposures).Max(e => e.EstimatedOneRepMaxKg!.Value);
             var before = measured.SkipLast(RecentExposures).Max(e => e.EstimatedOneRepMaxKg!.Value);

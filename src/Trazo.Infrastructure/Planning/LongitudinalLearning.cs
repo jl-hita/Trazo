@@ -77,9 +77,10 @@ public static class LongitudinalLearning
         var history = await HistoryForAsync(db, plan.UserId, observed, ct);
         var mesocycles = await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == plan.Id)
             .ToDictionaryAsync(m => m.Id, m => (m.Sequence, m.IsDeload), ct);
+        var assisted = await AssistedExercisesAsync(db, ct);
         var stimulus = (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.EffectiveSecondaryMuscles }).ToListAsync(ct))
             .ToDictionary(e => e.Id, e => (IReadOnlyList<string>)e.EffectiveSecondaryMuscles, StringComparer.OrdinalIgnoreCase);
-        return MuscleWeekObserver.Build(new ObserverInput(plan.UserId, plan.Id, sessions, history, mesocycles, periods, now, null, stimulus));
+        return MuscleWeekObserver.Build(new ObserverInput(plan.UserId, plan.Id, sessions, history, mesocycles, periods, now, null, stimulus, assisted));
     }
 
     /// <summary>
@@ -117,9 +118,10 @@ public static class LongitudinalLearning
                 .ToDictionaryAsync(m => m.Id, m => (m.Sequence, m.IsDeload), ct);
             var preparation = (await db.TrainingMesocycles.AsNoTracking().Where(m => m.PlanId == planId && m.PhaseType == PreparationPhase.PhaseType)
                 .Select(m => m.Sequence).ToListAsync(ct)).ToHashSet();
+            var assisted = await AssistedExercisesAsync(db, ct);
             var stimulus = (await db.ExerciseCatalog.AsNoTracking().Select(e => new { e.Id, e.EffectiveSecondaryMuscles }).ToListAsync(ct))
                 .ToDictionary(e => e.Id, e => (IReadOnlyList<string>)e.EffectiveSecondaryMuscles, StringComparer.OrdinalIgnoreCase);
-            var built = MuscleWeekObserver.Build(new ObserverInput(userId, planId, sessions, history, mesocycles, periods, now, preparation, stimulus));
+            var built = MuscleWeekObserver.Build(new ObserverInput(userId, planId, sessions, history, mesocycles, periods, now, preparation, stimulus, assisted));
             foreach (var row in built)
             {
                 var existing = stored.FirstOrDefault(o => o.PlanId == row.PlanId && o.Period == row.Period && o.Muscle == row.Muscle);
@@ -155,6 +157,11 @@ public static class LongitudinalLearning
         var wanted = ids.ToList();
         return await db.WorkoutLogs.AsNoTracking().Include(l => l.Sets).Where(l => wanted.Contains(l.Id)).ToListAsync(ct);
     }
+
+    /// <summary>Exercises whose logged weight is help received (<see cref="TrainingLoadMode.Assisted"/>), so it is never read as a load.</summary>
+    internal static async Task<IReadOnlySet<string>> AssistedExercisesAsync(TrazoDbContext db, CancellationToken ct) =>
+        (await db.ExerciseCatalog.AsNoTracking().Where(e => e.LoadMode == nameof(TrainingLoadMode.Assisted)).Select(e => e.Id).ToListAsync(ct))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
     private static string Truncate(string text, int max) => text.Length <= max ? text : text[..max];
 }
