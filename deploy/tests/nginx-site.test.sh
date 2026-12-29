@@ -16,6 +16,10 @@ echo '<!doctype html><trazo-root></trazo-root>' > /var/www/trazo/index.html
 rm -f /etc/nginx/sites-enabled/default
 # Un servidor ya desplegado y certificado, sin las rutas públicas.
 cp "$REPO/deploy/tests/trazo.certbot.conf" /etc/nginx/conf.d/trazo.conf
+# Algunos runners traen un proxy propio escuchando en 127.0.0.2:443, y con él nginx no puede ocupar 0.0.0.0:443.
+# La prueba solo entra por 127.0.0.1 (el instalador conserva la línea "listen" tal cual).
+sed -i 's/listen 443 ssl;/listen 127.0.0.1:443 ssl;/' /etc/nginx/conf.d/trazo.conf
+grep -q 'listen 127.0.0.1:443 ssl;' /etc/nginx/conf.d/trazo.conf
 
 # API simulada: contesta a todo con un cuerpo reconocible.
 python3 - <<'PY' &
@@ -42,7 +46,14 @@ PY
 API=$!
 trap 'kill $API' EXIT
 nginx -t
-systemctl restart nginx
+echo "Ya escuchando en 443:"; ss -ltnpH 'sport = :443'
+if ! systemctl restart nginx; then
+  # El mensaje de systemctl no dice la causa: se vuelca antes de fallar.
+  systemctl status nginx --no-pager --full >&2 || true
+  journalctl -xeu nginx --no-pager -n 50 >&2 || true
+  ss -ltnp >&2 || true
+  exit 1
+fi
 sleep 2
 
 check() { bash "$REPO/deploy/scripts/check-trazo-public-routes.sh" "https://$HOST" --insecure --resolve "$HOST:443:127.0.0.1"; }
