@@ -309,7 +309,16 @@ public sealed record PlanOptions(
     IReadOnlyList<string>? SchedulingModes = null, int MinimumSessionsPerPeriod = 2, int MaximumSessionsPerPeriod = 6,
     IReadOnlyList<SplitSupportOption>? SplitSupport = null,
     PreparationOptions? Preparation = null,
-    PriorityLiftOptions? PriorityLifts = null);
+    PriorityLiftOptions? PriorityLifts = null,
+    // The server can show the first week of a plan before creating it.
+    bool Preview = true);
+
+/// <summary>The first week of a plan that has not been created. <c>Seed</c> sent back when creating gives this same week.</summary>
+public sealed record PlanPreview(int Seed, IReadOnlyList<PreviewSession> Sessions, IReadOnlyList<string>? Notices = null);
+
+public sealed record PreviewSession(string Title, DateOnly? Date, DayOfWeek? Day, int EstimatedDurationMinutes, IReadOnlyList<PreviewExercise> Exercises);
+
+public sealed record PreviewExercise(string ExerciseId, string Name, int Sets, int MinRepetitions, int MaxRepetitions);
 
 /// <summary>
 /// The families of lift a person can declare as the ones they want to get stronger at, how many at most, and the goals that accept them.

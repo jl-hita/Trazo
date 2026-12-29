@@ -101,6 +101,8 @@ public interface ITrainingPlanService
     Task<PlanResult<TrainingDaysPreview>> PreviewTrainingDaysAsync(Guid userId, TrainingDaysRequest request, CancellationToken ct);
     /// <summary>Changes the training days (and split) from next week on: the pending sessions from then are generated again (Premium).</summary>
     Task<PlanResult<PlanView>> UpdateTrainingDaysAsync(Guid userId, TrainingDaysRequest request, CancellationToken ct);
+    /// <summary>The first week a profile would give, without storing anything. Creating with the returned seed gives that same week.</summary>
+    Task<PlanResult<PlanPreview>> PreviewAsync(Guid userId, PlanProfile profile, int? seed, CancellationToken ct);
     /// <summary>Forgets the user's lasting changes: later blocks are the engine's proposal again.</summary>
     Task<PlanResult<bool>> ClearAdjustmentsAsync(Guid userId, CancellationToken ct);
 }
@@ -330,19 +332,60 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
 
     public async Task<PlanResult<PlanView>> CreateAsync(Guid userId, PlanProfile profile, int? seed, CancellationToken ct, string? name = null)
     {
+        var built = await BuildAsync(userId, profile, seed, ct, name);
+        if (built.Plan is not { } plan) return built.Refused!;
+        // The engine's own reasons for the first block are saved with it, in the same save: both exist or neither does.
+        db.PlanEngineFacts.AddRange(built.Facts!);
+        db.TrainingPlans.Add(plan);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            db.ChangeTracker.Clear();
+            // The partial unique index stopped a concurrent creation; any other failure is a real error.
+            if (!await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.UserId == userId && p.Status == TrainingPlanStatus.Active, ct)) throw;
+            return PlanResult<PlanView>.Fail(PlanFailure.ActivePlanExists, "Ya tienes un plan activo. Archívalo antes de crear otro.");
+        }
+        var calendar = profile.SchedulingMode == PlanSchedulingMode.Calendar;
+        return PlanResult<PlanView>.Ok(ToView(plan, calendar ? PlanSchedule.Position(plan.StartDate, plan.TotalWeeks, Today) : new PlanPosition(PlanTimeline.InProgress, 1))
+            with { Notices = await NoticesAsync(plan, ct) });
+    }
+
+    public async Task<PlanResult<PlanPreview>> PreviewAsync(Guid userId, PlanProfile profile, int? seed, CancellationToken ct)
+    {
+        var built = await BuildAsync(userId, profile, seed, ct, null);
+        if (built.Plan is not { } plan)
+            return PlanResult<PlanPreview>.Fail(built.Refused!.Failure, built.Refused.Message!, built.Refused.Errors);
+        var sessions = plan.Mesocycles.SelectMany(m => m.Sessions).Where(s => s.WeekNumber == 1).OrderBy(s => s.SequenceIndex)
+            .Select(s => ToSessionView(s, null))
+            .Select(s => new PreviewSession(s.Title, s.Date, s.Day, s.EstimatedDurationMinutes,
+                s.Exercises.Select(e => new PreviewExercise(e.ExerciseId, e.Name, e.Sets, e.MinRepetitions, e.MaxRepetitions)).ToList()))
+            .ToList();
+        return PlanResult<PlanPreview>.Ok(new PlanPreview(plan.Seed, sessions, await NoticesAsync(plan, ct)));
+    }
+
+    private sealed record BuiltPlan(TrainingPlan? Plan, IReadOnlyList<PlanEngineFact>? Facts, PlanResult<PlanView>? Refused);
+
+    private static BuiltPlan Refuse(PlanResult<PlanView> result) => new(null, null, result);
+
+    /// <summary>The plan a profile and a seed give, without storing anything: what creating saves and the preview shows.</summary>
+    private async Task<BuiltPlan> BuildAsync(Guid userId, PlanProfile profile, int? seed, CancellationToken ct, string? name)
+    {
         await UseUserClockAsync(userId, ct);
         if (profile.Limitations.Count > 0 && !await HasHealthConsentAsync(userId, ct))
-            return PlanResult<PlanView>.Fail(PlanFailure.HealthConsentRequired, HealthConsentMessage);
+            return Refuse(PlanResult<PlanView>.Fail(PlanFailure.HealthConsentRequired, HealthConsentMessage));
         if (await db.TrainingPlans.AnyAsync(p => p.UserId == userId && p.Status == TrainingPlanStatus.Active, ct))
-            return PlanResult<PlanView>.Fail(PlanFailure.ActivePlanExists,
-                "Ya tienes un plan activo. Archívalo antes de crear otro.");
+            return Refuse(PlanResult<PlanView>.Fail(PlanFailure.ActivePlanExists,
+                "Ya tienes un plan activo. Archívalo antes de crear otro."));
 
         profile = await WithinWhatCanBeTrainedAsync(profile, ct);
 
         var macrocycle = MacrocyclePlanner.Build(profile);
         if (macrocycle.Draft is null)
-            return PlanResult<PlanView>.Fail(PlanFailure.InvalidRequest, "No se pudo planificar el macrociclo.",
-                new Dictionary<string, string[]> { ["plan"] = macrocycle.Errors.ToArray() });
+            return Refuse(PlanResult<PlanView>.Fail(PlanFailure.InvalidRequest, "No se pudo planificar el macrociclo.",
+                new Dictionary<string, string[]> { ["plan"] = macrocycle.Errors.ToArray() }));
 
         var now = clock.GetUtcNow();
         var planSeed = seed ?? RandomNumberGenerator.GetInt32(0, 1_000_000);
@@ -391,30 +434,14 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
             observer: (await ObjectiveSteeringAsync(profile, planSeed, candidates.Candidates, null, userId, poorlyTolerated, ct))(),
             recorder: new DecisionRecorder());
         if (!generation.Succeeded)
-            return PlanResult<PlanView>.Fail(PlanFailure.GenerationFailed,
-                "No se pudo generar un plan con ese perfil.", new Dictionary<string, string[]> { ["plan"] = generation.Errors.ToArray() });
+            return Refuse(PlanResult<PlanView>.Fail(PlanFailure.GenerationFailed,
+                "No se pudo generar un plan con ese perfil.", new Dictionary<string, string[]> { ["plan"] = generation.Errors.ToArray() }));
         plan.EngineVersion = generation.EngineVersion;
         var firstBlock = AddMesocycle(plan, firstSlot, generation, now, 1, MesocycleGenerationTrace.Capture(
             profile, planSeed, firstSlot, candidates.Candidates, generation, rotationPosition: 0, continuesPreviousBlock: false,
             previousBlockExerciseIds: null, loadReferences: loads, learnedTargets: null, now, techniques, density: density,
             engineConfig: await CurrentEngineStampAsync(ct)));
-        // The engine's own reasons for this block are saved with it, in the same save: both exist or neither does.
-        db.PlanEngineFacts.AddRange(EngineFactsFor(plan.Id, generation, firstBlock.Sessions, "initial", null, now));
-
-        db.TrainingPlans.Add(plan);
-        try
-        {
-            await db.SaveChangesAsync(ct);
-        }
-        catch (DbUpdateException)
-        {
-            db.ChangeTracker.Clear();
-            // The partial unique index stopped a concurrent creation; any other failure is a real error.
-            if (!await db.TrainingPlans.AsNoTracking().AnyAsync(p => p.UserId == userId && p.Status == TrainingPlanStatus.Active, ct)) throw;
-            return PlanResult<PlanView>.Fail(PlanFailure.ActivePlanExists, "Ya tienes un plan activo. Archívalo antes de crear otro.");
-        }
-        return PlanResult<PlanView>.Ok(ToView(plan, calendar ? PlanSchedule.Position(plan.StartDate, plan.TotalWeeks, Today) : new PlanPosition(PlanTimeline.InProgress, 1))
-            with { Notices = await NoticesAsync(plan, ct) });
+        return new BuiltPlan(plan, EngineFactsFor(plan.Id, generation, firstBlock.Sessions, "initial", null, now).ToList(), null);
     }
 
     public async Task<PlanResult<PlanView>> CreateManualAsync(Guid userId, ManualPlan manual, CancellationToken ct)

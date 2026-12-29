@@ -29,7 +29,9 @@ public sealed record PlanProfileInput(
     /// <summary>Only for "Returning": the break lasted <see cref="PreparationPhase.LongBreakMonths"/> months or more. It sets the default weeks and, for an experienced lifter, how light the preparation is.</summary>
     bool? LongBreak = null,
     /// <summary>Families of lift the person wants to get stronger at: "Squat", "Hinge", "HorizontalPush", "VerticalPush" (at most two; strength and hypertrophy plans only). Absent or empty: no specific work, as always.</summary>
-    string[]? PriorityLifts = null);
+    string[]? PriorityLifts = null,
+    /// <summary>The seed of a preview, so that the plan created is the one that was shown. Absent: a new one.</summary>
+    int? Seed = null);
 
 /// <summary>A validated, typed profile the engine can use.</summary>
 public sealed record PlanProfile(
