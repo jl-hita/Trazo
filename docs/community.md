@@ -136,6 +136,8 @@ terceros.
 5. Decidir quién atiende las denuncias.
 6. Activar el interruptor en el panel.
 
+Borradores de estos textos, sin publicar: [community-legal-drafts.md](community-legal-drafts.md).
+
 ## 13. Cambios respecto al diseño previo
 
 Se sustituyen: el objetivo semanal con compromiso individual (ahora retos mensuales), la ausencia de ánimos, avisos y pestaña propia
