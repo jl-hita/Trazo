@@ -540,12 +540,14 @@ public static class PlansEndpoints
     }
 
     private static async Task<IResult> LogAsync(
-        Guid sessionId, LogSessionRequest request, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+        Guid sessionId, LogSessionRequest request, ClaimsPrincipal principal, ITrainingPlanService plans, Trazo.Api.Support.IBackgroundWork background, CancellationToken ct)
     {
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         var parsed = LogSessionValidator.Parse(request);
         if (!parsed.Succeeded) return Results.ValidationProblem(parsed.Errors.ToDictionary(p => p.Key, p => p.Value));
         var result = await plans.LogSessionAsync(userId, sessionId, parsed.Log!, ct);
+        // Outside the training path: Community only looks, afterwards, at whether a group goal was reached.
+        if (result.Succeeded && !result.Value!.Replayed) CommunityNotifier.AfterWorkout(background, userId);
         return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
     }
 

@@ -174,6 +174,14 @@ builder.Services.AddRateLimiter(options =>
         RateLimitPartition.GetFixedWindowLimiter(
             Caller(httpContext),
             _ => new FixedWindowRateLimiterOptions { PermitLimit = 120, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.AddPolicy(CommunityEndpoints.RateLimitPolicy, httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            "com|" + Caller(httpContext),
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 120, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.AddPolicy(CommunityEndpoints.InviteRateLimitPolicy, httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            "cominv|" + Caller(httpContext),
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 15, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
     options.AddPolicy(AccountEndpoints.RateLimitPolicy, httpContext =>
         RateLimitPartition.GetFixedWindowLimiter(
             Caller(httpContext),
@@ -465,6 +473,8 @@ app.MapWaitlistEndpoints();
 app.MapPushEndpoints();
 app.MapAnalyticsEndpoints();
 app.MapReferralEndpoints();
+app.MapCommunityEndpoints();
+app.MapAdminCommunityEndpoints();
 app.MapAdminFiscalEndpoints();
 app.MapMarketingEndpoints();
 app.MapErrorTicketEndpoints();

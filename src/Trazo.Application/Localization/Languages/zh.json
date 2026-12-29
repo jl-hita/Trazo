@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "该邀请无效，但你仍可以安装 TRAZO。",
  "Código de invitación": "邀请码",
  "Descargar en Google Play": "在 Google Play 下载",
+ "Te han invitado a un grupo de TRAZO": "你受邀加入一个 TRAZO 小组",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "请在装有 TRAZO 的手机上打开此链接查看邀请。如果还没有应用，请先安装，再重新打开链接。",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}:{1}前训练过（{2} 组有效组）；还需约 {3} 组。",
  "{0} días": "{0} 天",
  "{0} h": "{0} 小时",

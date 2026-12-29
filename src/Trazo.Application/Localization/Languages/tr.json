@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "Bu davet geçersiz, ama TRAZO'yu yine de yükleyebilirsin.",
  "Código de invitación": "Davet kodu",
  "Descargar en Google Play": "Google Play'den indir",
+ "Te han invitado a un grupo de TRAZO": "Bir TRAZO grubuna davet edildiniz",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Daveti görmek için bu bağlantıyı TRAZO yüklü bir telefonda açın. Uygulama henüz yoksa yükleyin ve bağlantıyı yeniden açın.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: {1} önce çalıştırıldı ({2} etkili set); yaklaşık {3} tane daha gerekiyor.",
  "{0} días": "{0} gün",
  "{0} h": "{0} sa",

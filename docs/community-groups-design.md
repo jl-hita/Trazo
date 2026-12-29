@@ -1,5 +1,7 @@
 # Grupos privados (diseño)
 
+> Implementado después como [TRAZO Comunidad](community.md), que sustituye parte de este diseño (su sección 13). Este documento se conserva como antecedente.
+
 Estado: **diseño con decisiones aprobadas (sección 12), sin autorización para implementar todavía.** Nada de este documento está implementado: no hay tablas, rutas, pantallas ni cambios de texto legal.
 
 Parte de la decisión D-157: grupos solo por invitación, con un objetivo cooperativo, que comparten únicamente recuentos. Nunca cargas, medidas, ejercicios, dolor ni salud.

@@ -54,6 +54,13 @@ public static class AccountData
         [typeof(Trazo.Domain.Growth.ReferralRelationship)] = nameof(AccountExport.Referrals),
         [typeof(Trazo.Domain.Marketing.CampaignAttribution)] = nameof(AccountExport.Campaign),
         [typeof(Trazo.Domain.Waitlist.WaitlistEntry)] = nameof(AccountExport.Waitlist),
+        [typeof(Trazo.Domain.Community.CommunityProfile)] = nameof(AccountExport.Community),
+        [typeof(Trazo.Domain.Community.CommunityMembership)] = nameof(AccountExport.Community),
+        [typeof(Trazo.Domain.Community.CommunityKudos)] = nameof(AccountExport.Community),
+        [typeof(Trazo.Domain.Community.CommunityBlock)] = nameof(AccountExport.Community),
+        [typeof(Trazo.Domain.Community.CommunityReport)] = nameof(AccountExport.Community),
+        [typeof(Trazo.Domain.Community.CommunityInvite)] = nameof(AccountExport.Community),
+        [typeof(Trazo.Domain.Community.CommunityBan)] = nameof(AccountExport.Community),
     };
 
     /// <summary>Tables with data about a user, directly (a <c>UserId</c> column) or through their plan. All are deleted with the account.</summary>
@@ -71,7 +78,11 @@ public static class AccountData
         // The campaign a person came from is deleted with them.
         typeof(Trazo.Domain.Marketing.CampaignAttribution),
         // Not linked to the account: matched by the account's email (the person may have joined the waitlist before registering).
-        typeof(Trazo.Domain.Waitlist.WaitlistEntry)
+        typeof(Trazo.Domain.Waitlist.WaitlistEntry),
+        // TRAZO Community: all of it goes or is unlinked with the account (CommunityEraser).
+        typeof(Trazo.Domain.Community.CommunityProfile), typeof(Trazo.Domain.Community.CommunityMembership), typeof(Trazo.Domain.Community.CommunityKudos),
+        typeof(Trazo.Domain.Community.CommunityBlock), typeof(Trazo.Domain.Community.CommunityReport), typeof(Trazo.Domain.Community.CommunityInvite),
+        typeof(Trazo.Domain.Community.CommunityBan)
     };
 
     /// <summary>
@@ -99,7 +110,9 @@ public static class AccountData
         // See docs/engine-governance.md and docs/account-deletion.md.
         typeof(Trazo.Domain.Engine.EngineAuditEvent),
         // Business books of the owner: they refer to suppliers and customers, never to app users.
-        typeof(Trazo.Domain.Fiscal.FiscalEntry), typeof(Trazo.Domain.Fiscal.FiscalClosure), typeof(Trazo.Domain.Fiscal.FiscalAuditEntry)
+        typeof(Trazo.Domain.Fiscal.FiscalEntry), typeof(Trazo.Domain.Fiscal.FiscalClosure), typeof(Trazo.Domain.Fiscal.FiscalAuditEntry),
+        // A group's name and its monthly challenge carry no user; the group is deleted when its last member leaves.
+        typeof(Trazo.Domain.Community.CommunityGroup), typeof(Trazo.Domain.Community.CommunityChallenge)
     };
 }
 
@@ -307,6 +320,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         rows += await StepAsync(db.EmailActionTokens.Where(t => t.UserId == userId), ct);
         var waitlistEmail = Trazo.Infrastructure.Waitlist.WaitlistService.Normalize(user.Email);
         rows += await StepAsync(db.WaitlistEntries.Where(w => w.Email == waitlistEmail), ct);
+        rows += await Trazo.Infrastructure.Community.CommunityEraser.EraseAccountAsync(db, userId, ct);
         rows += await StepAsync(db.Users.Where(u => u.Id == userId), ct);
         await transaction.CommitAsync(ct);
 
@@ -475,7 +489,31 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
             Activities: activities.Select(a => new ExportActivity(a.Date, a.Kind, a.Minutes, a.DistanceMeters, a.AverageWatts, a.Stroke, a.Hard, a.BikeType)).ToList(),
             PainHolds: painHolds.Select(h => new ExportPainHold(h.ExerciseId, h.OpenedAt, h.ResolvedAt)).ToList(),
             EngineFacts: engineFacts.Select(f => new ExportEngineFact(f.PlanId, f.SessionId, f.ExerciseId, f.Origin, f.RecordedAt, f.EngineVersion, f.Truncated, ParseJson(f.FactsJson))).ToList(),
-            EngineAuditPseudonym: await db.EngineAuditActors.AsNoTracking().Where(x => x.UserId == userId).Select(x => x.AuditActorId).SingleOrDefaultAsync(ct));
+            EngineAuditPseudonym: await db.EngineAuditActors.AsNoTracking().Where(x => x.UserId == userId).Select(x => x.AuditActorId).SingleOrDefaultAsync(ct),
+            Community: await ExportCommunityAsync(userId, ct));
+    }
+
+    /// <summary>The account's own part of Community; null when it has none.</summary>
+    private async Task<ExportCommunity?> ExportCommunityAsync(Guid userId, CancellationToken ct)
+    {
+        var profile = await db.CommunityProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.UserId == userId, ct);
+        var memberships = await db.CommunityMemberships.AsNoTracking().Where(m => m.UserId == userId).ToListAsync(ct);
+        var groupIds = memberships.Select(m => m.GroupId).ToList();
+        var names = await db.CommunityGroups.AsNoTracking().Where(g => groupIds.Contains(g.Id)).ToDictionaryAsync(g => g.Id, g => g.Name, ct);
+        var mine = memberships.Select(m => m.Id).ToList();
+        var given = await db.CommunityKudos.AsNoTracking().Where(k => mine.Contains(k.FromMembershipId)).Select(k => k.CreatedAt).ToListAsync(ct);
+        var received = await db.CommunityKudos.CountAsync(k => mine.Contains(k.TargetMembershipId), ct);
+        var blocks = await db.CommunityBlocks.AsNoTracking().Where(b => b.BlockerUserId == userId).ToListAsync(ct);
+        var reports = await db.CommunityReports.AsNoTracking().Where(r => r.ReporterUserId == userId).ToListAsync(ct);
+        var created = await db.CommunityInvites.AsNoTracking().Where(i => i.CreatedByUserId == userId).Select(i => i.CreatedAt).ToListAsync(ct);
+        var used = await db.CommunityInvites.AsNoTracking().Where(i => i.UsedByUserId == userId && i.UsedAt != null).Select(i => i.UsedAt!.Value).ToListAsync(ct);
+        var removed = await db.CommunityBans.AsNoTracking().Where(b => b.UserId == userId).Select(b => b.CreatedAt).ToListAsync(ct);
+        if (profile is null && memberships.Count == 0 && reports.Count == 0 && removed.Count == 0) return null;
+        return new ExportCommunity(
+            profile?.AcceptedAt, profile?.NotifyKudos ?? true, profile?.NotifyMembers ?? true, profile?.NotifyChallenges ?? true, profile?.SuspendedAt,
+            memberships.Select(m => new ExportCommunityGroup(names.GetValueOrDefault(m.GroupId, ""), m.Alias, m.Role, m.JoinedAt, m.SharingSince, m.Muted)).ToList(),
+            given, received, blocks.Select(b => new ExportCommunityBlock(b.Label, b.CreatedAt)).ToList(),
+            reports.Select(r => new ExportCommunityReport(r.GroupName, r.Alias, r.Reason, r.CreatedAt)).ToList(), created, used, removed);
     }
 
     private static JsonElement ParseJson(string json)
@@ -514,7 +552,18 @@ public sealed record AccountExport(
     IReadOnlyList<ExportActivity>? Activities = null,
     IReadOnlyList<ExportPainHold>? PainHolds = null,
     IReadOnlyList<ExportEngineFact>? EngineFacts = null,
-    string? EngineAuditPseudonym = null);
+    string? EngineAuditPseudonym = null,
+    ExportCommunity? Community = null);
+
+/// <summary>What the account wrote and chose in Community. Nobody else is identified.</summary>
+public sealed record ExportCommunity(
+    DateTimeOffset? RulesAcceptedAt, bool NotifyKudos, bool NotifyMembers, bool NotifyChallenges, DateTimeOffset? SuspendedAt,
+    IReadOnlyList<ExportCommunityGroup> Groups, IReadOnlyList<DateTimeOffset> KudosGiven, int KudosReceived, IReadOnlyList<ExportCommunityBlock> Blocks,
+    IReadOnlyList<ExportCommunityReport> Reports, IReadOnlyList<DateTimeOffset> InvitationsCreated, IReadOnlyList<DateTimeOffset> InvitationsUsed,
+    IReadOnlyList<DateTimeOffset> RemovedFromGroups);
+public sealed record ExportCommunityGroup(string Group, string Alias, string Role, DateTimeOffset JoinedAt, DateTimeOffset? SharingSince, bool Muted);
+public sealed record ExportCommunityBlock(string Alias, DateTimeOffset At);
+public sealed record ExportCommunityReport(string Group, string? Alias, string Reason, DateTimeOffset At);
 
 public sealed record ExportBodyData(decimal WeightKg, int? HeightCm, string? Sex, int? BirthYear, DateTimeOffset UpdatedAt);
 public sealed record ExportActivity(DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType = null);

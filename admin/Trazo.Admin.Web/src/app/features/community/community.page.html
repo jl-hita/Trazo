@@ -1,0 +1,69 @@
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">{{ labels.eyebrow }}</p>
+    <h1>{{ labels.title }}</h1>
+    <p class="subtitle">{{ labels.subtitle }}</p>
+  </div>
+</div>
+
+@if (error()) { <p class="cm-error" role="alert">{{ error() }}</p> }
+
+@if (settings(); as s) {
+  <article class="cm-card">
+    <h2>{{ labels.switchTitle }}</h2>
+    <p class="cm-meta">{{ labels.switchHelp }}</p>
+    <div class="cm-row">
+      <label><input type="checkbox" [ngModel]="s.enabled" (ngModelChange)="change({ enabled: $event })" [disabled]="!auth.isSuperadmin"> {{ labels.enabled }}</label>
+      <label>{{ labels.maxMembers }} <input type="number" min="2" max="20" [ngModel]="s.maxMembers" (ngModelChange)="change({ maxMembers: $event })" [disabled]="!auth.isSuperadmin"></label>
+      <label>{{ labels.maxGroups }} <input type="number" min="1" max="10" [ngModel]="s.maxGroups" (ngModelChange)="change({ maxGroups: $event })" [disabled]="!auth.isSuperadmin"></label>
+      @if (auth.isSuperadmin) {
+        <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="save()" [disabled]="saving()">{{ labels.save }}</trazo-button>
+      }
+      @if (saved()) { <span role="status">{{ labels.saved }}</span> }
+    </div>
+  </article>
+}
+
+<div class="cm-row">
+  <select [attr.aria-label]="labels.filter" [ngModel]="resolved()" (ngModelChange)="showResolved($event)">
+    <option [ngValue]="false">{{ labels.open }}</option>
+    <option [ngValue]="true">{{ labels.closed }}</option>
+  </select>
+  <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="load()" [disabled]="loading()">{{ labels.refresh }}</trazo-button>
+</div>
+
+@for (report of reports(); track report.id) {
+  <article class="cm-card">
+    <header class="cm-row">
+      <span class="cm-badge">{{ labels.reasons[report.reason] }}</span>
+      <span class="cm-meta">{{ report.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+    </header>
+    <p>{{ labels.group }}: <b>{{ report.groupName }}</b>@if (!report.groupExists) { <span class="cm-meta"> ({{ labels.groupGone }})</span> }</p>
+    <p>{{ labels.member }}: {{ report.aboutMember ? report.alias : labels.wholeGroup }}</p>
+    @if (report.resolution) {
+      <p class="cm-meta">{{ labels.resolutions[report.resolution] }} · {{ report.resolvedAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+    } @else {
+      <div class="cm-row">
+        @if (pending(); as p) {
+          @if (p.id === report.id) {
+            <span>{{ labels.confirm[p.action] }}</span>
+            <trazo-button variant="danger" buttonClass="cm-btn" type="button" (pressed)="resolve(p.id, p.action)">{{ labels.apply }}</trazo-button>
+            <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="pending.set(null)">{{ labels.cancel }}</trazo-button>
+          }
+        }
+        @if (pending()?.id !== report.id) {
+          <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="resolve(report.id, 'dismiss')">{{ labels.dismiss }}</trazo-button>
+          @if (report.aboutMember) {
+            <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="pending.set({ id: report.id, action: 'remove_member' })">{{ labels.removeMember }}</trazo-button>
+            <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="pending.set({ id: report.id, action: 'suspend_member' })">{{ labels.suspendMember }}</trazo-button>
+          }
+          @if (report.groupExists) {
+            <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="pending.set({ id: report.id, action: 'close_group' })">{{ labels.closeGroup }}</trazo-button>
+          }
+        }
+      </div>
+    }
+  </article>
+} @empty {
+  <p class="cm-meta">{{ loading() ? labels.loading : labels.empty }}</p>
+}

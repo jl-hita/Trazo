@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "هذه الدعوة غير صالحة، لكن يمكنك تثبيت TRAZO على أي حال.",
  "Código de invitación": "رمز الدعوة",
  "Descargar en Google Play": "نزّله من Google Play",
+ "Te han invitado a un grupo de TRAZO": "تمت دعوتك إلى مجموعة في TRAZO",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "افتح هذا الرابط على هاتف مثبَّت عليه TRAZO لرؤية الدعوة. إذا لم يكن لديك التطبيق بعد، فثبّته ثم افتح الرابط مرة أخرى.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: تمرّنت قبل {1} ({2} مجموعة فعّالة)؛ تحتاج نحو {3} أخرى.",
  "{0} días": "{0} أيام",
  "{0} h": "{0} س",

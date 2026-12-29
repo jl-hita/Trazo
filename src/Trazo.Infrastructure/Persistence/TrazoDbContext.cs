@@ -35,6 +35,15 @@ public sealed class TrazoDbContext(DbContextOptions<TrazoDbContext> options) : D
     public DbSet<Trazo.Domain.Planning.PlanReviewMessage> PlanReviewMessages => Set<Trazo.Domain.Planning.PlanReviewMessage>();
     public DbSet<Trazo.Domain.Settings.AppSetting> AppSettings => Set<Trazo.Domain.Settings.AppSetting>();
     public DbSet<Trazo.Domain.Push.DeviceToken> DeviceTokens => Set<Trazo.Domain.Push.DeviceToken>();
+    public DbSet<Trazo.Domain.Community.CommunityProfile> CommunityProfiles => Set<Trazo.Domain.Community.CommunityProfile>();
+    public DbSet<Trazo.Domain.Community.CommunityGroup> CommunityGroups => Set<Trazo.Domain.Community.CommunityGroup>();
+    public DbSet<Trazo.Domain.Community.CommunityMembership> CommunityMemberships => Set<Trazo.Domain.Community.CommunityMembership>();
+    public DbSet<Trazo.Domain.Community.CommunityInvite> CommunityInvites => Set<Trazo.Domain.Community.CommunityInvite>();
+    public DbSet<Trazo.Domain.Community.CommunityBan> CommunityBans => Set<Trazo.Domain.Community.CommunityBan>();
+    public DbSet<Trazo.Domain.Community.CommunityKudos> CommunityKudos => Set<Trazo.Domain.Community.CommunityKudos>();
+    public DbSet<Trazo.Domain.Community.CommunityBlock> CommunityBlocks => Set<Trazo.Domain.Community.CommunityBlock>();
+    public DbSet<Trazo.Domain.Community.CommunityReport> CommunityReports => Set<Trazo.Domain.Community.CommunityReport>();
+    public DbSet<Trazo.Domain.Community.CommunityChallenge> CommunityChallenges => Set<Trazo.Domain.Community.CommunityChallenge>();
     public DbSet<Trazo.Domain.Waitlist.WaitlistEntry> WaitlistEntries => Set<Trazo.Domain.Waitlist.WaitlistEntry>();
     public DbSet<Trazo.Domain.Support.ErrorTicket> ErrorTickets => Set<Trazo.Domain.Support.ErrorTicket>();
     public DbSet<Trazo.Domain.Support.ErrorReportOutboxItem> ErrorReportOutbox => Set<Trazo.Domain.Support.ErrorReportOutboxItem>();

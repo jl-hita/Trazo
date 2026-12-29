@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "Tato pozvánka není platná, TRAZO si ale přesto můžeš nainstalovat.",
  "Código de invitación": "Zvací kód",
  "Descargar en Google Play": "Stáhnout na Google Play",
+ "Te han invitado a un grupo de TRAZO": "Máte pozvánku do skupiny v TRAZO",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Otevřete tento odkaz v telefonu s aplikací TRAZO a pozvánku uvidíte. Pokud aplikaci ještě nemáte, nainstalujte ji a otevřete odkaz znovu.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: procvičeno před {1} ({2} účinných sérií); potřebuje ještě asi {3}.",
  "{0} días": "{0} dny",
  "{0} h": "{0} h",

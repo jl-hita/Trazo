@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "Это приглашение недействительно, но TRAZO всё равно можно установить.",
  "Código de invitación": "Код приглашения",
  "Descargar en Google Play": "Скачать в Google Play",
+ "Te han invitado a un grupo de TRAZO": "Вас пригласили в группу TRAZO",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Откройте эту ссылку на телефоне с TRAZO, чтобы увидеть приглашение. Если приложения ещё нет, установите его и откройте ссылку снова.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: тренировали {1} назад (рабочих подходов: {2}); нужно ещё около {3}.",
  "{0} días": "{0} дн.",
  "{0} h": "{0} ч",

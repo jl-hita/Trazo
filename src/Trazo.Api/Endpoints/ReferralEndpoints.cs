@@ -40,6 +40,8 @@ public static class ReferralEndpoints
         endpoints.MapPost("/api/v1/referrals/install-referrer", InstallReferrerAsync).WithTags("Referrals")
             .AllowAnonymous().RequireRateLimiting(PublicRateLimitPolicy);
         endpoints.MapGet("/invite/{code}", InvitePageAsync).AllowAnonymous().RequireRateLimiting(PublicRateLimitPolicy).ExcludeFromDescription();
+        // Invitation to a private Community group. It never reads the database: nothing about the group is shown before the app.
+        endpoints.MapGet("/invite/group/{code}", GroupInvitePageAsync).AllowAnonymous().RequireRateLimiting(PublicRateLimitPolicy).ExcludeFromDescription();
         endpoints.MapGet("/.well-known/assetlinks.json", AssetLinksAsync).AllowAnonymous().ExcludeFromDescription();
 
         var admin = endpoints.MapGroup("/api/v1/admin/referrals").WithTags("Admin referrals")
@@ -181,6 +183,26 @@ public static class ReferralEndpoints
         var html = $"<!doctype html><html lang=\"{language.Current.Code()}\" dir=\"{direction}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             + $"<meta name=\"robots\" content=\"noindex\"><title>TRAZO</title><style>{PageCss}</style></head><body><main><h1>{E(title)}</h1><p>{E(body)}</p>"
             + (valid ? $"<p>{E(Tr("Código de invitación"))}: <code>{E(normalized!)}</code></p>" : "")
+            + $"<a class=\"b\" href=\"{E(store)}\">{E(Tr("Descargar en Google Play"))}</a></main></body></html>";
+        http.Response.Headers.ContentSecurityPolicy = $"default-src 'none'; style-src '{CssHash}'; base-uri 'none'; frame-ancestors 'none'";
+        http.Response.Headers["Referrer-Policy"] = "no-referrer";
+        http.Response.Headers.CacheControl = "no-store";
+        return Results.Content(html, "text/html; charset=utf-8");
+    }
+
+    private static async Task<IResult> GroupInvitePageAsync(string code, HttpContext http, IRuntimeSettings settings, RequestLanguage language, CancellationToken ct)
+    {
+        var shown = code.Length <= 20 && code.All(char.IsAsciiLetterOrDigit) ? code.ToUpperInvariant() : null;
+        var package = (await settings.GetPlayBillingAsync(ct)).PackageName;
+        if (string.IsNullOrWhiteSpace(package)) package = DefaultPackage;
+        string Tr(string spanish) => Localizer.Format(language.Current, spanish);
+        string E(string s) => WebUtility.HtmlEncode(s);
+        var store = $"https://play.google.com/store/apps/details?id={Uri.EscapeDataString(package)}";
+        var direction = language.Current == AppLanguage.Ar ? "rtl" : "ltr";
+        var html = $"<!doctype html><html lang=\"{language.Current.Code()}\" dir=\"{direction}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            + $"<meta name=\"robots\" content=\"noindex\"><title>TRAZO</title><style>{PageCss}</style></head><body><main><h1>{E(Tr("Te han invitado a un grupo de TRAZO"))}</h1>"
+            + $"<p>{E(Tr("Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace."))}</p>"
+            + (shown is null ? "" : $"<p>{E(Tr("Código de invitación"))}: <code>{E(shown)}</code></p>")
             + $"<a class=\"b\" href=\"{E(store)}\">{E(Tr("Descargar en Google Play"))}</a></main></body></html>";
         http.Response.Headers.ContentSecurityPolicy = $"default-src 'none'; style-src '{CssHash}'; base-uri 'none'; frame-ancestors 'none'";
         http.Response.Headers["Referrer-Policy"] = "no-referrer";

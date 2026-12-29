@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "Оваа покана не е важечка, но сепак можеш да го инсталираш TRAZO.",
  "Código de invitación": "Код за покана",
  "Descargar en Google Play": "Преземи од Google Play",
+ "Te han invitado a un grupo de TRAZO": "Поканети сте во TRAZO група",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Отворете го овој линк на телефон со TRAZO за да ја видите поканата. Ако сè уште ја немате апликацијата, инсталирајте ја и повторно отворете го линкот.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: тренирано пред {1} ({2} ефективни серии); треба уште околу {3}.",
  "{0} días": "{0} дена",
  "{0} h": "{0} ч",

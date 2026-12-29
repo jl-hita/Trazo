@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "この招待は無効ですが、TRAZOはインストールできます。",
  "Código de invitación": "招待コード",
  "Descargar en Google Play": "Google Playで入手",
+ "Te han invitado a un grupo de TRAZO": "TRAZOのグループに招待されました",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "招待を確認するには、TRAZOを入れたスマートフォンでこのリンクを開いてください。アプリがない場合は、インストールしてからもう一度リンクを開いてください。",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}:{1}前に実施(有効セット{2})。あと約{3}必要です。",
  "{0} días": "{0}日",
  "{0} h": "{0}時間",
