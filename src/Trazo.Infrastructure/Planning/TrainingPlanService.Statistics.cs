@@ -72,6 +72,14 @@ public sealed partial class TrainingPlanService
         return result;
     }
 
+    /// <summary>Effective sets per muscle of one logged workout, read with what its own configuration says of each exercise (for the period statistics).</summary>
+    private static IReadOnlyDictionary<string, decimal> EffectiveSetsOf(IEnumerable<JournalSet> sets, IReadOnlyDictionary<string, ProgressExerciseInfo> known) =>
+        LoadMetrics.Effective(sets.Where(s => s.Completed && known.ContainsKey(s.ExerciseId)).GroupBy(s => s.ExerciseId)
+            .Select(g => new DoseExercise(
+                g.Key, known[g.Key].PrimaryMuscles, known[g.Key].EffectiveSecondaryMuscles,
+                g.Count(s => s.Segment == 0) + LoggedSets.SegmentsWeight * g.Where(s => s.Segment > 0).Select(s => s.SetNumber).Distinct().Count(),
+                known[g.Key].MuscleContributions, known[g.Key].ParticipatingWithoutMagnitude, known[g.Key].ParticipationUnknown)));
+
     /// <summary>What the active plan asks of each muscle, to set beside what was done.</summary>
     private async Task<ProgressProgram> ProgramOfAsync(TrainingPlan plan, CancellationToken ct)
     {
