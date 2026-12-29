@@ -136,6 +136,28 @@ public sealed class PlanCustomisationApiTests() : PlansApiBase(enforced: false)
     }
 
     [Fact]
+    public async Task TheProgressReadsNoLoadRecordFromAnAssistedExercise()
+    {
+        var client = await GeneratedAsync("assisted@example.com");
+        var session = (await SessionsAsync(client))[0];
+        var exercise = Ids(session)[0];
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TrazoDbContext>();
+            (await db.ExerciseCatalog.SingleAsync(e => e.Id == exercise)).LoadMode = "Assisted";
+            await db.SaveChangesAsync();
+        }
+        var set = new { exerciseId = exercise, setNumber = 1, weightKg = 30m, repetitions = 8, rir = 2, completed = true };
+        var logged = await client.PostAsJsonAsync($"/api/v1/plans/current/sessions/{Id(session)}/log", new { outcome = "Partial", sets = new[] { set } });
+        Assert.True(logged.IsSuccessStatusCode, await logged.Content.ReadAsStringAsync());
+
+        var progress = await JsonAsync(await client.GetAsync("/api/v1/plans/progress"));
+        var view = Assert.Single(progress.GetProperty("exercises").EnumerateArray());
+        Assert.Equal(JsonValueKind.Null, view.GetProperty("bestWeightKg").ValueKind);
+        Assert.Equal(JsonValueKind.Null, view.GetProperty("bestEstimatedOneRepMaxKg").ValueKind);
+    }
+
+    [Fact]
     public async Task ANewPlanHasNothingToRecommend()
     {
         var client = await GeneratedAsync("advice@example.com");

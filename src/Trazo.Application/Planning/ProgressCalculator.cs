@@ -27,7 +27,8 @@ public static class DumbbellConvention
 
 /// <summary>
 /// The history of one exercise across all the user's plans. <see cref="NewRecord"/> is true when the latest workout beat
-/// every earlier one in estimated one-repetition maximum.
+/// every earlier one in estimated one-repetition maximum. In an assisted exercise the weight is the help received, not a load
+/// lifted: there is no best weight, estimate or record (null, never a record).
 /// </summary>
 public sealed record ExerciseProgressView(
     string ExerciseId, string Name, int Sessions, DateOnly LastDate, decimal? BestWeightKg, decimal? BestEstimatedOneRepMaxKg,
@@ -63,7 +64,7 @@ public sealed record ProgressSetRow(
 public sealed record ProgressExerciseInfo(
     string Name, IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> EffectiveSecondaryMuscles,
     IReadOnlyDictionary<string, decimal>? MuscleContributions = null, IReadOnlyList<string>? ParticipatingWithoutMagnitude = null,
-    IReadOnlyList<string>? ParticipationUnknown = null, int? DumbbellCount = null, bool IsUnilateral = false);
+    IReadOnlyList<string>? ParticipationUnknown = null, int? DumbbellCount = null, bool IsUnilateral = false, bool Assisted = false);
 
 /// <summary>Pure computation of the progress tab from the completed sets the user logged.</summary>
 public static class ProgressCalculator
@@ -193,12 +194,13 @@ public static class ProgressCalculator
             var withLoad = main.Where(r => r.WeightKg is > 0).ToList();
             var top = withLoad.Count == 0 ? 0m : withLoad.Max(r => r.WeightKg!.Value);
             var repsAtTop = (withLoad.Count == 0 ? main : withLoad.Where(r => r.WeightKg == top)).Select(r => r.Repetitions ?? 0).DefaultIfEmpty(0).Max();
-            var estimates = withLoad.Select(r => r.Repetitions is { } reps ? EstimatedOneRepMax(r.WeightKg!.Value, reps) : null)
+            var known = info.TryGetValue(exerciseId, out var found) ? found : null;
+            // With assistance a heavier number is less work: nothing is estimated from it.
+            var estimates = (known is { Assisted: true } ? [] : withLoad).Select(r => r.Repetitions is { } reps ? EstimatedOneRepMax(r.WeightKg!.Value, reps) : null)
                 .Where(e => e is not null).Select(e => e!.Value).ToList();
             var volume = g.Where(r => r.WeightKg is > 0 && r.Repetitions is > 0).Sum(r => r.WeightKg!.Value * r.Repetitions!.Value);
             // Only where the logged repetitions say what was moved (docs/dumbbell-load-convention.md). A two-sided exercise: from the rollout date on. A one-sided one: only when the log
             // states that its repetitions are per side (RepetitionConvention 1); older logs are ambiguous and never get a total. Without a classified number of dumbbells nothing is computed.
-            var known = info.TryGetValue(exerciseId, out var found) ? found : null;
             var first = g.First();
             var stated = known is { IsUnilateral: true } ? first.RepetitionConvention == 1 : first.LoggedAt >= DumbbellConvention.EffectiveFrom;
             decimal? total = known?.DumbbellCount is { } dumbbells && stated
@@ -213,10 +215,11 @@ public static class ProgressCalculator
         var last = withEstimate.LastOrDefault();
         var beforeLast = withEstimate.Count > 1 ? withEstimate[..^1].Max(p => p.EstimatedOneRepMaxKg) : null;
         var newRecord = last is not null && last == points[^1] && beforeLast is not null && last.EstimatedOneRepMaxKg > beforeLast;
-        var heaviest = points.Where(p => p.TopWeightKg > 0).Select(p => (decimal?)p.TopWeightKg).DefaultIfEmpty(null).Max();
+        var exercise = info.GetValueOrDefault(exerciseId);
+        var heaviest = exercise is { Assisted: true } ? null : points.Where(p => p.TopWeightKg > 0).Select(p => (decimal?)p.TopWeightKg).DefaultIfEmpty(null).Max();
         return new ExerciseProgressView(
-            exerciseId, info.TryGetValue(exerciseId, out var i) ? i.Name : exerciseId, points.Count, points[^1].Date, heaviest, best,
+            exerciseId, exercise?.Name ?? exerciseId, points.Count, points[^1].Date, heaviest, best,
             best is null ? null : withEstimate.Last(p => p.EstimatedOneRepMaxKg == best).Date, newRecord,
-            points.Count > MaximumPoints ? points[^MaximumPoints..] : points, info.TryGetValue(exerciseId, out var dumbbellInfo) ? dumbbellInfo.DumbbellCount : null);
+            points.Count > MaximumPoints ? points[^MaximumPoints..] : points, exercise?.DumbbellCount);
     }
 }
