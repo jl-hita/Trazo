@@ -10,15 +10,16 @@ Documento de referencia para desarrolladores. Describe el sistema tal como exist
 
 | Dato | Valor | Cómo se comprobó |
 |---|---|---|
-| Backend en `main` | `109ae23` (fusión de la PR #475). El último cambio de código es la PR #474, `3a835e9` | `git log` de `origin/main` |
-| Backend desplegado | `3a835e9949e09b86781f6935a92b8ec18c32056b` | `/opt/trazo/current` apunta a `/opt/trazo/releases/3a835e99…`; ejecución 52360175968 de *Deploy TRAZO* terminada con éxito |
+| Backend en `main` | `928dc8e` (fusión de la PR #484) | `git log` de `origin/main` |
+| Backend desplegado | `928dc8e8e00f564f8ac6dade4ff3f01202a5b6fa` | Ejecución 52530023407 de *Deploy TRAZO* terminada con éxito el 29-12 |
 | Disponibilidad | `/health/ready`: `status: ready`, `database: available`, configuración del motor `configId 1`, hashes esperados *matched* | Consulta directa a `https://trazostrength.duckdns.org/health/ready` |
 | Versión del motor | `0.42.0` (`TrainingProgramGenerator.EngineVersion`) | Código |
-| Android en `main` | `13e8664` (fusión de la PR #178). `versionName` `0.2.2`, `minSdk` 26, `targetSdk` 36, `compileSdk` 36 | `app/build.gradle.kts` |
-| Android publicado | La ejecución de *Android Release* 52360855625 sobre `main` terminó con éxito y sube el AAB a la pista `alpha` (prueba cerrada) | Registro del workflow. **No se ha inspeccionado la consola de Google Play**: el `versionCode` publicado lo asigna CI y este documento no lo afirma |
-| Migraciones | 75 archivos de migración; la última es `20261229140000_WorkoutRepetitionConvention` | Directorio `Persistence/Migrations` |
+| Android en `main` | `8004c69` (fusión de la PR #180). `versionName` `0.2.2`, `minSdk` 26, `targetSdk` 36, `compileSdk` 36 | `app/build.gradle.kts` |
+| Android publicado | La ejecución de *Android Release* 52530756216 sobre `main` terminó con éxito y sube el AAB a la pista `alpha` (prueba cerrada) | Registro del workflow. **No se ha inspeccionado la consola de Google Play** para este documento: el `versionCode` publicado lo asigna CI |
+| Migraciones | 76 archivos de migración; la última es `20261229180000_CommunityV1` | Directorio `Persistence/Migrations` |
 | Ejercicios del catálogo semilla | 155 entradas, 153 marcadas activas. En producción se leyeron 152 activos el 29-12 (los administradores pueden editar filas) | `exercise-catalog.json`; consulta a producción |
-| Pruebas del backend | 6 035 en la última ejecución completa (29-12) | Ejecución local y CI |
+| Pruebas del backend | En la CI de la PR #484: 5 919 pruebas en los tres fragmentos unitarios (5 906 superadas, 13 omitidas, 0 fallos), 199 sobre PostgreSQL y la rúbrica aparte | Registro de *Backend CI*, ejecución 52512831388 |
+| Comunidad | Activada en producción el 29-12 desde el panel | Registro de incidencias (INC-136); no se ha vuelto a consultar el ajuste para este documento |
 
 ---
 
@@ -218,7 +219,7 @@ Algunas partes de un grupo no se distinguen con un contador de series (las tres 
 
 ### 3.7 Otras áreas del dominio
 
-Existen, y no se detallan aquí por no formar parte del núcleo de entrenamiento: energía y cardio (`BodyProfile`, `CardioActivity`), notificaciones push (`DeviceToken`), lista de espera, tickets de error (`ErrorTicket`, `ErrorReportOutboxItem`), comentarios, referidos y concesiones de Premium (`ReferralCode`, `PremiumGrant`…), marketing y fiscalidad (`MarketingCampaign`, `FiscalEntry`…), ajustes de la aplicación (`AppSetting`) y analítica de pantalla de pago. Las políticas de autorización de la sección 3.1 las cubren.
+Comunidad tiene su propio dominio (`Trazo.Domain/Community`, sección 7.7). Existen además, y no se detallan aquí por no formar parte del núcleo de entrenamiento: energía y cardio (`BodyProfile`, `CardioActivity`), notificaciones push (`DeviceToken`), lista de espera, tickets de error (`ErrorTicket`, `ErrorReportOutboxItem`), comentarios, referidos y concesiones de Premium (`ReferralCode`, `PremiumGrant`…), marketing y fiscalidad (`MarketingCampaign`, `FiscalEntry`…), ajustes de la aplicación (`AppSetting`) y analítica de pantalla de pago. Las políticas de autorización de la sección 3.1 las cubren.
 
 ---
 
@@ -458,6 +459,12 @@ Decidida el 29-12-2026 e implementada en backend y Android:
 
 **El tonelaje no equivale al estímulo hipertrófico.** Los kilos movidos describen trabajo mecánico externo; el estímulo depende de otras variables y el modelo de series equivalentes cuenta series, no kilos.
 
+### 6.5 Diario, estadísticas e hitos
+
+Vistas de sólo lectura sobre lo registrado, sin tablas nuevas y sin intervención del motor (`TrainingJournal`; `docs/training-journal.md`). Un **entrenamiento** es un registro con al menos una serie completada; un **récord** es una estimación de Epley que supera todas las anteriores de ese ejercicio; las series por músculo se resuelven con la configuración con la que se hizo cada entrenamiento (las que no se pueden resolver se declaran en `muscleWorkoutsNotCounted`). No se ofrece tiempo de entrenamiento porque los registros no tienen duración. Los hitos sólo cuentan lo que se acumula (días, semanas con actividad, récords, volumen, series, aniversarios): descansar no reinicia nada.
+
+**Ejercicios asistidos.** El peso registrado es la ayuda recibida, así que más no es mejor: no generan 1RM estimado ni récord, y no se leen como mejora en la observación longitudinal, las recomendaciones ni el resumen de bloques. Queda una excepción abierta: el volumen total (peso × repeticiones) sigue sumando esa ayuda (INC-135).
+
 ---
 
 ## 7. Backend y API
@@ -483,12 +490,13 @@ Todas las rutas del plan cuelgan de `/api/v1/plans` y exigen JWT; el grupo tiene
 | `GET …/sessions/{id}/realization` | Series prescritas frente a realizadas |
 | `GET /current/adaptations`, `/current/volume-decisions` | Qué ajustó el motor; decisiones de volumen por músculo |
 | `GET /current/load`, `/current/blocks/summary`, `/progress`, `/current/history`, `/current/recommendations` | Carga, resúmenes, progreso, historial |
+| `GET /journal`, `/journal/{workoutId}`, `/statistics?period=&anchor=`, `/achievements` | Diario de entrenamientos, estadísticas por periodo y perfil deportivo (sección 6.5); gratuitas |
 | `GET/POST /current/load-recommendations…` | Propuestas de carga aceptables o descartables |
 | `PUT /current/training-days`, `/current/session-minutes`, `/current/muscle-priorities`, `/current/limitations` | Personalización |
 | `GET /current/frequency` y propuestas | Reorganización de frecuencia |
 | `POST /current/reschedule`, `POST /current/archive`, `GET /pain-holds` | Reprogramar, archivar, retenciones por dolor |
 
-Otras áreas: `/api/v1/auth/*` (registro, entrada, Google, 2FA, renovación, cierre), `/api/v1/exercises/*` (catálogo y detalle localizado), `/api/v1/account/*` (exportación, idioma, consentimientos, huso horario, borrado), `/api/v1/subscription/*`, `/api/v1/app/version-policy`, y `/api/v1/admin/*`.
+Otras áreas: `/api/v1/auth/*` (registro, entrada, Google, 2FA, renovación, cierre), `/api/v1/exercises/*` (catálogo y detalle localizado), `/api/v1/account/*` (exportación, idioma, consentimientos, huso horario, borrado), `/api/v1/subscription/*`, `/api/v1/app/version-policy`, `/api/v1/community/*` (sección 7.7), y `/api/v1/admin/*`.
 
 ### 7.3 Contratos representativos
 
@@ -527,6 +535,18 @@ Las respuestas **sólo añaden campos**; nunca se renombran ni se quitan. Los ca
 
 Sólo aditivas. Una migración nueva es compatible hacia atrás con la versión anterior del código. Ejemplo reciente: `20261229140000_WorkoutRepetitionConvention` añade `RepetitionConvention integer NOT NULL DEFAULT 0` a `workout_logs`, sin reescribir ninguna fila; el código anterior la ignora. `20261229100000_ExerciseDumbbellCount` añade `DumbbellCount` nulo. El *snapshot* del modelo se mantiene al día (`ModelSnapshotTests` lo comprueba). Las migraciones escritas a mano llevan `[DbContext]` y `[Migration]` explícitos. Un *rollback* de código no revierte el esquema (ver capítulo 13).
 
+### 7.7 Comunidad (v1)
+
+Grupos pequeños y privados para mantener la constancia. Detalle en `docs/community.md`.
+
+- **Interruptor y límites:** ajustes `Community:Enabled` (apagado por defecto; activado en producción el 29-12), `Community:MaxMembers` (8; admite 2–20) y `Community:MaxGroups` (3; admite 1–10). Los cambia un superadmin.
+- **Datos:** nueve tablas `community_*` (migración `20261229180000_CommunityV1`, sólo aditiva). La actividad compartida **no se almacena**: se calcula al leer a partir de `workout_logs`, y sólo desde que la persona activa el compartir en ese grupo.
+- **Qué sale de la cuenta:** el alias del grupo, los días con entrenamiento registrado y los hitos. Nunca pesos, repeticiones, ejercicios, notas, dolor ni datos de salud.
+- **Acceso:** toda operación parte de la pertenencia del solicitante; un grupo ajeno responde igual que uno inexistente. Las invitaciones son códigos de un solo uso, caducan a los 7 días y sólo se guarda su hash.
+- **Ciclo:** un administrador por grupo, ánimos (uno por actividad), retos mensuales cooperativos sin clasificación, avisos push sin nombres.
+- **Moderación y baja:** denuncias con motivo cerrado, atendidas desde el panel; aviso al personal; borrado a los 12 meses (`CommunityRetentionWorker`). La baja de cuenta y la exportación cubren los datos de Comunidad.
+- **Pendiente:** prueba con dos móviles reales, notificaciones push reales y enlace verificado (INC-139); validación de la edad mínima (16, declarada) y aprobación de Google de los formularios de Play.
+
 ---
 
 ## 8. Android
@@ -537,7 +557,7 @@ Una aplicación (`app/`), Kotlin, Jetpack Compose con Material 3, paquete `com.t
 
 | Paquete | Contenido |
 |---|---|
-| `ui/` | Pantallas Compose y ViewModels, por área: `plan`, `workout`, `progress`, `catalog`, `account`, `billing`, `energy`, `manual`, `onboarding`, `referral`, `nav`, `common`, `theme` |
+| `ui/` | Pantallas Compose y ViewModels, por área: `plan`, `workout`, `progress`, `journal`, `community`, `share`, `catalog`, `account`, `billing`, `energy`, `manual`, `onboarding`, `referral`, `nav`, `common`, `theme` |
 | `data/api` | Interfaces Retrofit (`Apis.kt`, `AppVersionApi`, `EnergyApi`, `ExportApi`, `FeedbackApi`) |
 | `data/model` | Modelos de la API (`Models.kt`) |
 | `data/repo` | Repositorios (`PlanRepository`, cuenta, facturación, consentimientos, idioma, versión) |
@@ -547,7 +567,7 @@ Una aplicación (`app/`), Kotlin, Jetpack Compose con Material 3, paquete `com.t
 | `auth/` | Entrada, almacén seguro de tokens (`SecureTokenStore`), renovación de sesión, Google, TOTP |
 | `push/`, `diagnostics/` | FCM y notificador; informe de errores y seguridad |
 
-`AppContainer` construye las dependencias a mano (sin marco de inyección). La navegación vive en `ui/nav/AppRoot.kt` con cuatro pestañas: Plan, Progreso, Catálogo y Cuenta, y rutas para sesión, entrenamiento, plan manual, bloque, historial, ajustes, programas, días de entrenamiento, *onboarding*, Premium y borrado de cuenta.
+`AppContainer` construye las dependencias a mano (sin marco de inyección). La navegación vive en `ui/nav/AppRoot.kt` con cuatro pestañas: Plan, Progreso, Comunidad y Cuenta (el catálogo de ejercicios dejó de ser pestaña y se abre desde Plan y Cuenta), y rutas para sesión, entrenamiento, plan manual, bloque, historial, ajustes, programas, días de entrenamiento, *onboarding*, Premium y borrado de cuenta.
 
 ### 8.2 Estados y errores
 
@@ -567,13 +587,17 @@ No hay base de datos local (no se usa Room). Se guardan archivos JSON (`JsonFile
 
 `ExplanationModel` (puro, cinco estados; un código desconocido degrada a una línea etiquetada, nunca se oculta), `ExplanationSheet`, `SessionViewModel.explain` (plan manual: sin llamada; 404 sin código: se retira el enlace). Idoneidad de alternativas en la ventana de sustitución (`AlternativeSuitabilityText`) y partes del volumen (`VolumeBreakdown`: última semana; listas desalineadas se ignoran; el secundario se deriva de total − directo, una sola vez). La pantalla de ajustes del plan (`/adaptations`) enseña el informe de ajustes. **No existe pantalla para volumen realizado ni para `volume-decisions`.**
 
+### 8.5 bis Progreso y Comunidad
+
+**Progreso** (`ui/journal`) tiene cuatro secciones: Resumen, Diario (calendario y detalle de cada entrenamiento, junto al anterior de cada ejercicio), Análisis (periodos comparados con el equivalente anterior y resúmenes de semana, mes y año) y Perfil (totales e hitos). Las tarjetas para compartir (`ui/share`) se componen en el móvil y la persona elige qué aparece; no se envía nada hasta que elige una aplicación. **Comunidad** (`ui/community`, `data/community`) sólo presenta lo que calcula el servidor; los enlaces `/invite/…` abren la app. Diario, análisis, perfil y Comunidad piden los datos al servidor y **no tienen copia local**: sin conexión no se muestran.
+
 ### 8.6 Internacionalización
 
 29 conjuntos de recursos de cadenas: inglés (por defecto), español, catalán, gallego, euskera, portugués, francés, italiano, alemán, neerlandés, danés, noruego bokmål, sueco, finés, polaco, checo, eslovaco, esloveno, croata, bosnio, serbio (latino), macedonio, ruso, griego, turco, árabe, japonés, coreano y chino. La app envía su idioma en `Accept-Language` con inglés de reserva; los textos del servidor sólo están traducidos al español y al inglés, el resto de idiomas los recibe en inglés. Los nombres de ejercicio se localizan por separado (`ExerciseLocalization`). Una revisión por hablantes nativos de los 28 idiomas distintos del español **está pendiente**.
 
 ### 8.7 Compatibilidad de versiones
 
-`GET /api/v1/app/version-policy` entrega un código de versión mínimo y otro recomendado (`AppVersionRepository`: aviso recomendado que se puede descartar, aviso obligatorio). La app declara sus capacidades en `X-Client-Capabilities`. Todos los campos nuevos de modelo tienen valor por defecto para tolerar un servidor anterior. Las pruebas de contrato (`app/src/test/resources/contract/{alternatives,explanation,progress}.json`) usan respuestas reales del servidor.
+`GET /api/v1/app/version-policy` entrega un código de versión mínimo y otro recomendado (`AppVersionRepository`: aviso recomendado que se puede descartar, aviso obligatorio). La app declara sus capacidades en `X-Client-Capabilities`. Todos los campos nuevos de modelo tienen valor por defecto para tolerar un servidor anterior. Las pruebas de contrato (`app/src/test/resources/contract/`) usan respuestas reales del servidor.
 
 ---
 
@@ -686,7 +710,7 @@ Límites por grupo de rutas, en ventanas fijas de un minuto (políticas `plans`,
 - Consentimientos: investigación (`ResearchConsent`) y datos de salud (`HealthConsentAt`/`Withdrawn`); los datos de dolor, molestias y enfermedad sólo se guardan con el consentimiento de salud.
 - Exportación (`GET /account/export`) y borrado: desde la app con reautenticación, desde una página web pública sin la app (`/account/delete`, con correo de confirmación) y por un superadmin. Pruebas de guarda impiden olvidar una tabla personal.
 - Los tokens de compra se guardan con hash (y protegidos). Las copias de seguridad están cifradas (age) hacia Google Drive.
-- Texto legal de producto (política de privacidad y condiciones) **pendiente** de redacción definitiva; es un requisito para la versión 1.0.
+- Las páginas de privacidad y condiciones incluyen Comunidad desde la PR #484; su revisión como texto definitivo está **pendiente** y es un requisito para la versión 1.0.
 
 ---
 
@@ -696,8 +720,8 @@ Se distinguen tres cosas que **no son equivalentes**: pruebas automatizadas, sim
 
 ### 12.1 Pruebas automatizadas
 
-- **Backend** (`tests/Trazo.UnitTests`, xUnit): 6 035 pruebas en la última ejecución completa. Incluyen pruebas de unidad del motor, de integración con un *host* ASP.NET por prueba y base SQLite, y pruebas sobre PostgreSQL. Invariantes fijados: determinismo, igualdad byte a byte sin configuración, «ausente no es cero», sin doble crédito, decisiones del usuario no atribuidas al motor, cobertura de borrado y exportación, `deploy.yml` sólo con `workflow_dispatch`. `AppContractShapeTests` fija la forma de las respuestas que usa la app; `ModelSnapshotTests` el *snapshot* de EF; `DumbbellConventionTests` y `RepetitionConventionApiTests`, la convención de cargas y unilateral. Una ejecución local completa dura unos 56 minutos, por lo que se usan filtros dirigidos (`--filter`) y la CI.
-- **Android** (`app/src/test`, 66 archivos, JUnit): repositorios, modelos, almacenes (cifrado, colas), contrato con respuestas reales, cálculo de carga, internacionalización. **Pruebas instrumentadas** (`app/src/androidTest`, 8 archivos) de pantallas Compose, que la CI ejecuta en un emulador.
+- **Backend** (`tests/Trazo.UnitTests`, xUnit): 5 919 pruebas en los fragmentos unitarios de la última CI (13 omitidas), 199 repetidas sobre PostgreSQL y la rúbrica aparte. Incluyen pruebas de unidad del motor, de integración con un *host* ASP.NET por prueba y base SQLite, y pruebas sobre PostgreSQL. Invariantes fijados: determinismo, igualdad byte a byte sin configuración, «ausente no es cero», sin doble crédito, decisiones del usuario no atribuidas al motor, cobertura de borrado y exportación, `deploy.yml` sólo con `workflow_dispatch`. `AppContractShapeTests` fija la forma de las respuestas que usa la app; `ModelSnapshotTests` el *snapshot* de EF; `DumbbellConventionTests` y `RepetitionConventionApiTests`, la convención de cargas y unilateral. Una ejecución local completa dura unos 56 minutos, por lo que se usan filtros dirigidos (`--filter`) y la CI.
+- **Android** (`app/src/test`, 68 archivos de pruebas, JUnit): repositorios, modelos, almacenes (cifrado, colas), contrato con respuestas reales, cálculo de carga, internacionalización. **Pruebas instrumentadas** (`app/src/androidTest`, 8 archivos) de pantallas Compose, que la CI ejecuta en un emulador.
 - **Integración backend–Android:** las respuestas reales del servidor se guardan como *fixtures* (`alternatives.json`, `explanation.json`, `progress.json`) que prueban el lector de la app.
 
 ### 12.2 CI
@@ -799,7 +823,9 @@ Para que nadie lo dé por existente. **No existe** (aunque haya diseño, servici
 - Etiquetas de confianza por relación de contribución (propuesta del expediente, pendiente de decisión).
 - Activación de D-35 o de cualquier configuración distinta de `configId 1`; cambios de coeficientes; escalas graduadas de 0,25.
 - Aviso a no Premium del tipo «con Premium habríamos ajustado esto»; superseries generadas por el motor; filtro de material por ejercicio como función del usuario; pago de afiliación; dominio propio.
-- Validación en dispositivo físico de las funciones posteriores al 29-11-2026; revisión por nativos de los idiomas; texto legal definitivo; revisión de seguridad del cierre de la prueba cerrada.
+- Validación en dispositivo físico de las funciones posteriores al 29-11-2026 (incluidos Progreso y Comunidad); revisión por nativos de los idiomas; revisión del texto legal (las páginas de privacidad y condiciones ya cubren Comunidad); revisión de seguridad del cierre de la prueba cerrada.
+- Fuera de Comunidad v1: perfiles públicos, búsqueda, seguidores, comentarios, chat y clasificaciones.
+- Caché sin conexión de diario, estadísticas y Comunidad.
 - Paquete de motor compartido con DietoExpress (ver `docs/shared-engine-package.md`).
 
 ---
@@ -816,6 +842,9 @@ Para que nadie lo dé por existente. **No existe** (aunque haya diseño, servici
 | `docs/muscle-contribution-scale.md`, `docs/exercise-muscle-contributions.md` | Escala de contribuciones y tabla de coeficientes del catálogo |
 | `docs/engine-configuration.md`, `docs/catalog-addition.md`, `docs/engine-governance.md` | Configuración científica, hashes, incorporación de ejercicios y gobernanza |
 | `docs/dumbbell-load-convention.md` | Convención de mancuernas y unilateral |
+| `docs/training-journal.md` | Diario, estadísticas e hitos |
+| `docs/community.md` | Comunidad: modelo, API, privacidad y moderación |
+| `docs/documentacion-final/auditoria-ux-2026-12-29.md` | Auditoría de interfaz y experiencia de la app |
 | `docs/f13-explainability-contract.md`, `docs/premium-decision-explanations.md` | Contrato de explicaciones |
 | `docs/engine-scorecard.md`, `docs/engine-validation-2026-12-29.md` | Rúbrica y validación |
 | `docs/ci-and-deployment.md`, `docs/deployment-runbook.md`, `docs/backups.md` | CI, despliegue, copias |

@@ -6,6 +6,7 @@ Written on 27 December 2026 from the state of `main` of `jl-hita/Trazo` (backend
 |---|---|---|
 | [TRAZO-para-desarrolladores.md](TRAZO-para-desarrolladores.md) | programmers (Spanish) | **main developer reference**: «TRAZO — Arquitectura y funcionamiento técnico», 17 chapters, self-contained, verified against `main` and production on 29 December 2026 |
 | [TRAZO-para-no-desarrolladores.md](TRAZO-para-no-desarrolladores.md) | anyone, no programming needed (Spanish) | **main product reference**: «TRAZO — Entrenamiento de fuerza, diseñado con criterio», 11 sections and glossary |
+| [auditoria-ux-2026-12-29.md](auditoria-ux-2026-12-29.md) | owner, developers | UI and UX audit of the app: strengths, weaknesses and proposals (Spanish) |
 | [01-tangible-improvements.md](01-tangible-improvements.md) | owner, reviewers | the improvements added to TRAZO in time order, and in what state each one is |
 | [02-how-trazo-works.md](02-how-trazo-works.md) | anyone, no programming needed | what TRAZO does inside, in plain words, and what it does not claim |
 | [03-architecture-and-internals.md](03-architecture-and-internals.md) | programmers | modules, engine, selection, volume, persistence, explanations, Android, tests, extension points |

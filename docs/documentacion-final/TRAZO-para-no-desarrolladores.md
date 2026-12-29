@@ -18,7 +18,7 @@ Para la descripción técnica completa existe un documento hermano, *TRAZO — A
 4. [Cómo elige los ejercicios](#4-cómo-elige-los-ejercicios)
 5. [Cómo organiza el volumen](#5-cómo-organiza-el-volumen)
 6. [Cómo se adapta](#6-cómo-se-adapta)
-7. [El registro del entrenamiento](#7-el-registro-del-entrenamiento)
+7. [El registro del entrenamiento](#7-el-registro-del-entrenamiento) · [Comunidad](#7-bis-comunidad)
 8. [Fundamentos científicos](#8-fundamentos-científicos)
 9. [Qué hace bien y qué no pretende hacer](#9-qué-hace-bien-y-qué-no-pretende-hacer)
 10. [Filosofía del producto](#10-filosofía-del-producto)
@@ -92,7 +92,9 @@ flowchart LR
 2. **Generación del plan.** El plan se crea **por bloques** de unas cuatro semanas. No se te da un plan de seis meses cerrado desde el primer día: sería inventar cosas que aún no se pueden saber. Cada bloque nuevo parte de lo que de verdad levantaste.
 3. **El entrenamiento.** Abres la sesión del día, ves los ejercicios, las series, el rango de repeticiones, el esfuerzo objetivo, el descanso y una carga sugerida. Registras lo que haces.
 4. **Ajuste.** Tras cada sesión registrada, TRAZO revisa lo que pasó y, si hay una razón clara y acotada, cambia las siguientes sesiones. Te informa de lo que cambió.
-5. **Progreso.** Puedes ver tu historial, tus mejores marcas y tu progresión en cada ejercicio.
+5. **Progreso.** Puedes ver tu diario de entrenamientos, tus mejores marcas, tu progresión en cada ejercicio y resúmenes por semana, mes y año.
+
+La aplicación se organiza en cuatro apartados: **Plan**, **Progreso**, **Comunidad** y **Cuenta**. La lista de ejercicios se abre desde Plan y desde Cuenta.
 
 ### 3.2 Planes propios
 
@@ -100,11 +102,11 @@ Si prefieres hacer tú el plan, puedes **crear un plan manual**: eliges tú los 
 
 ### 3.3 Gratuito y Premium
 
-Registrar entrenamientos, usar planes manuales y consultar tu progreso no necesitan suscripción. Lo que necesita **Premium** es lo que consume el motor de TRAZO: generar planes a medida, la adaptación automática y las explicaciones de decisiones. La suscripción se gestiona mediante Google Play. Hay un periodo de prueba al registrarte. *El estado exacto de los precios y de los periodos de prueba lo fija el producto en cada momento y no se detalla aquí.*
+Registrar entrenamientos, usar planes manuales, consultar tu progreso y participar en Comunidad no necesitan suscripción. Lo que necesita **Premium** es lo que consume el motor de TRAZO: generar planes a medida, la adaptación automática y las explicaciones de decisiones. La suscripción se gestiona mediante Google Play. Hay un periodo de prueba al registrarte. *El estado exacto de los precios y de los periodos de prueba lo fija el producto en cada momento y no se detalla aquí.*
 
 ### 3.4 Qué pasa si no tienes internet
 
-Puedes entrenar y registrar sin conexión: la aplicación guarda tu sesión terminada y la envía cuando haya red, sin duplicarla ni perderla.
+Puedes entrenar y registrar sin conexión: la aplicación guarda tu sesión terminada y la envía cuando haya red, sin duplicarla ni perderla. El diario, el análisis, el perfil y Comunidad sí necesitan conexión.
 
 ### 3.5 Idiomas
 
@@ -239,7 +241,10 @@ TRAZO marca cada registro con la regla bajo la que se hizo. Así, aunque más ad
 
 ### 7.3 Qué te muestra
 
+Progreso tiene cuatro partes: **Resumen**, **Diario** (un calendario; cada entrenamiento se ve junto a la vez anterior de cada ejercicio), **Análisis** (un periodo comparado con el anterior equivalente) y **Perfil** (totales e hitos). Los hitos cuentan lo que se acumula: descansar nunca te quita ninguno. Puedes crear una **tarjeta para compartir**: tú eliges qué aparece y no se envía nada hasta que eliges una aplicación. Ver todo esto es gratuito.
+
 - **El progreso por ejercicio**: tu mejor serie, tu 1RM estimado y los kilos totales de cada sesión.
+- En los ejercicios **asistidos** (por ejemplo, dominadas con máquina de ayuda) el peso que anotas es la ayuda, así que más no es mejor: TRAZO no los marca como récord ni estima un máximo. El total de kilos todavía suma esa ayuda.
 - **El 1RM estimado** es una **estimación** (con la fórmula de Epley) de cuánto levantarías una sola vez. Sólo se calcula con series de hasta 12 repeticiones. Es una orientación, no una medición.
 - **Los kilos totales** (tonelaje) suman peso × repeticiones. Para ejercicios de un lado con mancuernas, TRAZO los calcula teniendo en cuenta los dos lados y las mancuernas, pero sólo cuando el registro lo permite sin ambigüedad. En los casos en los que no se puede calcular con seguridad (un registro antiguo, un ejercicio sin clasificar, el peso corporal), TRAZO no calcula un número en lugar de inventarlo.
 
@@ -255,6 +260,20 @@ Hay dos cosas distintas que conviene no confundir:
 | **Volumen hipertrófico estimado** | Lo que el modelo supone que esas series aportan al crecimiento | Es una **estimación del modelo**, nunca una medición |
 
 Los **kilos totales** no son estímulo de crecimiento: son trabajo mecánico externo.
+
+---
+
+## 7 bis. Comunidad
+
+Comunidad sirve para mantener la constancia en compañía, en **grupos pequeños y privados** (hasta 8 personas, y hasta 3 grupos por cuenta).
+
+- Se entra sólo con una **invitación** que sirve una vez y caduca a los 7 días. No se puede buscar grupos ni personas.
+- En cada grupo eliges el nombre que ven los demás; no se muestran tu nombre de cuenta ni tu correo.
+- **Compartir es voluntario** y se decide en cada grupo. Si lo activas, el grupo ve qué días registraste un entrenamiento y tus hitos, sólo desde ese momento. **Nunca** ve pesos, repeticiones, ejercicios, notas, dolor, lesiones ni datos de salud. Si lo desactivas, tu actividad desaparece del grupo.
+- Puedes dar un **ánimo** a otra persona y el grupo puede ponerse un **reto mensual** conjunto. No hay clasificación, comentarios ni mensajes.
+- Puedes salir cuando quieras, bloquear a alguien y denunciar. La edad mínima es de 16 años, que se declara y no se comprueba.
+
+Comunidad está activa desde el 29 de diciembre de 2026 y todavía no se ha probado con dos teléfonos reales.
 
 ---
 
@@ -298,6 +317,7 @@ Cualquier cambio en las reglas científicas (un coeficiente, una prioridad, un e
 - Genera planes razonables, coherentes y repetibles a partir de tu perfil.
 - Reparte el trabajo semanal por músculo con una cuenta explícita.
 - Registra con cuidado lo que haces y no reinterpreta nunca tu histórico.
+- Te deja ver tu historia y compartir, si quieres, sólo tu constancia.
 - Ajusta con reglas simples, acotadas y registradas, y no toca lo que has hecho tú.
 - Explica con datos lo que decidió y declara lo que no sabe.
 - Funciona sin conexión y protege tus datos (puedes exportarlos y borrar tu cuenta cuando quieras).
