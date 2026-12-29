@@ -43,9 +43,28 @@ public sealed class FractionalObservationTests
     }
 
     private static IReadOnlyList<MuscleWeekObservation> Observe(params (PlannedSession Session, int Reps)[] weeks) =>
-        MuscleWeekObserver.Build(new ObserverInput(
-            Guid.Empty, Plan, weeks.Select(w => w.Session).ToList(), weeks.Select(w => Done(w.Session, w.Reps)).ToList(),
-            new Dictionary<Guid, (int, bool)> { [Block] = (1, false) }, weeks.Select(w => w.Session.WeekNumber).ToList(), Start.AddDays(60)));
+        MuscleWeekObserver.Build(Input(weeks));
+
+    private static ObserverInput Input((PlannedSession Session, int Reps)[] weeks) => new(
+        Guid.Empty, Plan, weeks.Select(w => w.Session).ToList(), weeks.Select(w => Done(w.Session, w.Reps)).ToList(),
+        new Dictionary<Guid, (int, bool)> { [Block] = (1, false) }, weeks.Select(w => w.Session.WeekNumber).ToList(), Start.AddDays(60));
+
+    [Fact]
+    public void AssistanceIsNeverReadAsLoad_SoAnAssistedExerciseTeachesNoPerformance()
+    {
+        var week1 = Session(1, 8, 12);
+        var first = Done(week1, 10);
+        var session = Session(2, 8, 12);
+        var second = Done(session, 10);
+        // Less help for the same repetitions: read as a load, this would be a fall in performance.
+        foreach (var set in second.Sets) set.WeightKg = 80m;
+        var input = Input([(week1, 10), (session, 10)]) with { Logs = [first, second] };
+
+        var rows = MuscleWeekObserver.Build(input with { AssistedExercises = new HashSet<string> { "bench" } });
+
+        var chest = rows.Single(r => r.Muscle == "Chest" && r.Period == 2);
+        Assert.Equal((null, 0, 4m), (chest.PerformanceChangePercent, chest.PerformanceSamples, chest.PerformedSets));
+    }
 
     [Fact]
     public void SetsAreEffectiveSets_AndHowTheyWentBelongsToThePrimaryMuscle()

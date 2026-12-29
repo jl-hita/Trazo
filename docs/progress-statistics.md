@@ -25,6 +25,10 @@ El peso registrado es la ayuda recibida, no una carga levantada: más ayuda es m
 de Progreso no tienen mejor peso, repetición máxima estimada ni récord (`null` y `newRecord: false`). El volumen y los
 puntos (peso y repeticiones tal como se registraron) no cambian.
 
+Tampoco se lee la ayuda como carga en la comparación entre bloques, en la recomendación de ejercicio estancado ni en el
+cambio de rendimiento que observa la capa longitudinal: de un ejercicio asistido no se deriva rendimiento. Sus series siguen
+contando y el dolor, la fatiga y las respuestas se tratan como siempre.
+
 ## `GET /api/v1/plans/current/blocks/summary`
 
 Por cada bloque ya empezado: sesiones previstas y hechas, series efectivas pedidas y hechas por músculo, y el cambio de la

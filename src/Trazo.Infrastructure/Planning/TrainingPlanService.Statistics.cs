@@ -142,6 +142,7 @@ public sealed partial class TrainingPlanService
             return new BlockFacts(block.Sequence, block.PhaseType, block.IsDeload, block.StartWeek, block.Weeks,
                 own.Select(s => PrescribedDose(s.PrescriptionJson, stored)).ToList(), performed, sets);
         }).ToList();
-        return new BlockSummariesView(plan.Id, BlockSummaries.Build(facts, id => catalog.TryGetValue(id, out var e) ? e.NameEs : id));
+        var assisted = await LongitudinalLearning.AssistedExercisesAsync(db, ct);
+        return new BlockSummariesView(plan.Id, BlockSummaries.Build(facts, id => catalog.TryGetValue(id, out var e) ? e.NameEs : id, assisted));
     }
 }
