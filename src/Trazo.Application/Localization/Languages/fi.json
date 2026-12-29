@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "Tämä kutsu ei kelpaa, mutta voit silti asentaa TRAZOn.",
  "Código de invitación": "Kutsukoodi",
  "Descargar en Google Play": "Hanki Google Playsta",
+ "Te han invitado a un grupo de TRAZO": "Sinut on kutsuttu TRAZO-ryhmään",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Avaa tämä linkki puhelimessa, jossa on TRAZO, niin näet kutsun. Jos sinulla ei vielä ole sovellusta, asenna se ja avaa linkki uudelleen.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: treenattu {1} sitten ({2} tehokasta settiä); tarvitsee vielä noin {3}.",
  "{0} días": "{0} päivää",
  "{0} h": "{0} h",

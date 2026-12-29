@@ -16,6 +16,7 @@ export const UI_COPY = {
     exercises: 'Biblioteca de ejercicios',
     engine: 'Motor',
     reviews: 'Revisión de planes',
+    community: 'Comunidad',
     planning: 'Planificación',
     logs: 'Registros',
     errorTickets: 'Incidencias',
@@ -430,6 +431,26 @@ export const UI_COPY = {
     all: 'Todas',
     releasePrompt: '¿Por qué devuelves la solicitud? (opcional; la verá la siguiente persona que la revise)',
     statuses: { pending: 'Pendiente', mine: 'Mías', in_progress: 'En curso', reviewed: 'Revisadas', '': 'Todas' }
+  },
+  community: {
+    eyebrow: 'Moderación',
+    title: 'Comunidad',
+    subtitle: 'Denuncias de los grupos privados. Solo se muestra lo que contiene la denuncia. Revísalas en un máximo de 72 horas.',
+    switchTitle: 'Interruptor y límites',
+    switchHelp: 'Apagado, la app muestra Comunidad como no disponible y no se comparte nada. Actívalo solo con las condiciones y la política de privacidad actualizadas.',
+    enabled: 'Comunidad activada', maxMembers: 'Miembros por grupo', maxGroups: 'Grupos por persona', save: 'Guardar', saved: 'Guardado',
+    filter: 'Filtrar denuncias', open: 'Pendientes', closed: 'Resueltas', refresh: 'Actualizar',
+    reasons: { offensive_name: 'Nombre ofensivo', harassment: 'Acoso', spam: 'Spam', impersonation: 'Suplantación', other: 'Otro motivo' },
+    group: 'Grupo', groupGone: 'ya no existe', member: 'Denunciado', wholeGroup: 'El grupo',
+    dismiss: 'Descartar', removeMember: 'Expulsar del grupo', suspendMember: 'Suspender de Comunidad', closeGroup: 'Cerrar el grupo',
+    confirm: {
+      dismiss: '¿Descartar la denuncia?',
+      remove_member: '¿Expulsar a esta persona del grupo?',
+      suspend_member: '¿Sacar a esta persona de todos sus grupos e impedir que use Comunidad?',
+      close_group: '¿Cerrar el grupo para todos sus miembros? No se puede deshacer.'
+    },
+    resolutions: { dismiss: 'Descartada', remove_member: 'Persona expulsada', suspend_member: 'Persona suspendida', close_group: 'Grupo cerrado' },
+    apply: 'Confirmar', cancel: 'Cancelar', empty: 'No hay denuncias.', loading: 'Cargando…'
   },
   feedback: {
     eyebrow: 'Soporte',

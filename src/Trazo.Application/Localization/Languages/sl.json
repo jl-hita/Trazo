@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "To povabilo ni veljavno, TRAZO pa lahko kljub temu namestiš.",
  "Código de invitación": "Koda povabila",
  "Descargar en Google Play": "Prenesi iz Google Play",
+ "Te han invitado a un grupo de TRAZO": "Povabljeni ste v skupino TRAZO",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Odprite to povezavo v telefonu z aplikacijo TRAZO, da vidite povabilo. Če aplikacije še nimate, jo namestite in znova odprite povezavo.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: trenirano pred {1} ({2} učinkovitih serij); potrebuje še približno {3}.",
  "{0} días": "{0} dnevi",
  "{0} h": "{0} h",

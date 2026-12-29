@@ -181,6 +181,7 @@ A Play notification (RTDN) for a purchase that is no longer linked is ignored.
 | `feedback` | comments sent from the app |
 | `subscriptions`, `premiumGrants` | product, state, dates and Premium time |
 | `referrals`, `campaign` | the account's code and invitations (other people are not identified) and the campaign it came from |
+| `community` | Comunidad: groups and alias used in each, kudos, blocks, reports and invitation dates of the account (nobody else is identified); deletion removes or unlinks all of it ([community.md](community.md)) |
 | `devices`, `notificationDevices` | sessions and phones registered for notifications, without tokens |
 | `productEvents`, `waitlist` | usage milestones and the waitlist entry of the same email |
 

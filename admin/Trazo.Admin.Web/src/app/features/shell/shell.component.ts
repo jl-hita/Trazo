@@ -31,11 +31,12 @@ export class ShellComponent {
     return s ? `Entorno ${s.environment}, versión ${s.version}${s.commit ? `, commit ${s.commit}` : ''}` : 'Versión no disponible';
   });
   protected readonly initial = computed(() => (this.auth.user()?.displayName ?? 'A').charAt(0).toUpperCase());
-  /** Administrators get plan reviews, the accountant gets tax management, and the commercial role gets marketing and referrals; every other section is for the superadmin. */
+  /** Administrators get plan reviews and Community moderation, the accountant gets tax management, and the commercial role gets marketing and referrals; every other section is for the superadmin. */
   protected get navigation(): { label: string; icon: string; link?: string }[] {
     if (this.auth.isSuperadmin) return this.allNavigation;
     if (this.auth.isCommercial) return this.allNavigation.filter(item => item.link === '/marketing' || item.link === '/referrals');
-    return this.allNavigation.filter(item => item.link === (this.auth.isAccountant ? '/fiscal' : '/reviews'));
+    if (this.auth.isAccountant) return this.allNavigation.filter(item => item.link === '/fiscal');
+    return this.allNavigation.filter(item => item.link === '/reviews' || item.link === '/community');
   }
   private readonly allNavigation: { label: string; icon: string; link?: string }[] = [
     { label: UI_COPY.navigation.overview, icon: '◫', link: '/overview' },
@@ -48,6 +49,7 @@ export class ShellComponent {
     { label: UI_COPY.navigation.exercises, icon: '▤', link: '/exercises' },
     { label: UI_COPY.navigation.engine, icon: '⚙', link: '/engine' },
     { label: UI_COPY.navigation.reviews, icon: '✎', link: '/reviews' },
+    { label: UI_COPY.navigation.community, icon: '❖', link: '/community' },
     { label: UI_COPY.navigation.planning, icon: '⌘', link: '/planning' },
     { label: UI_COPY.navigation.logs, icon: '≋', link: '/logs' },
     { label: UI_COPY.navigation.errorTickets, icon: '⚠', link: '/error-tickets' },

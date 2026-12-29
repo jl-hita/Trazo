@@ -52,6 +52,8 @@ public static class DependencyInjection
         services.AddScoped<Trazo.Infrastructure.Growth.IGrowthEvents, Trazo.Infrastructure.Growth.GrowthEventRecorder>();
         services.AddScoped<Trazo.Infrastructure.Growth.ISignupTrialService, Trazo.Infrastructure.Growth.SignupTrialService>();
         services.AddScoped<ISubscriptionObserver, Trazo.Infrastructure.Growth.GrowthSubscriptionObserver>();
+        services.AddScoped<Trazo.Infrastructure.Community.ICommunitySettings, Trazo.Infrastructure.Community.CommunitySettings>();
+        services.AddScoped<Trazo.Infrastructure.Community.ICommunityService, Trazo.Infrastructure.Community.CommunityService>();
         services.AddScoped<Trazo.Infrastructure.Growth.IReferralService, Trazo.Infrastructure.Growth.ReferralService>();
         services.AddScoped<Trazo.Infrastructure.Growth.IReferralRewardService, Trazo.Infrastructure.Growth.ReferralRewardService>();
         services.AddScoped<ISubscriptionObserver, Trazo.Infrastructure.Growth.ReferralSubscriptionObserver>();

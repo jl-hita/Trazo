@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "Inbjudan är ogiltig, men du kan ändå installera TRAZO.",
  "Código de invitación": "Inbjudningskod",
  "Descargar en Google Play": "Hämta på Google Play",
+ "Te han invitado a un grupo de TRAZO": "Du har bjudits in till en TRAZO-grupp",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Öppna länken på en telefon med TRAZO för att se inbjudan. Har du inte appen än, installera den och öppna länken igen.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: tränad för {1} sedan ({2} effektiva set); behöver ungefär {3} till.",
  "{0} días": "{0} dagar",
  "{0} h": "{0} h",

@@ -1235,5 +1235,189 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.HasKey("Week");
             b.ToTable("store_downloads");
         });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityBan", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<Guid>("GroupId").HasColumnType("uuid");
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.HasKey("Id");
+            b.HasIndex("UserId");
+            b.HasIndex("GroupId", "UserId").IsUnique();
+            b.ToTable("community_bans");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityBlock", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<Guid>("BlockedUserId").HasColumnType("uuid");
+            b.Property<Guid>("BlockerUserId").HasColumnType("uuid");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<string>("Label").IsRequired().HasMaxLength(24).HasColumnType("character varying(24)");
+            b.HasKey("Id");
+            b.HasIndex("BlockedUserId");
+            b.HasIndex("BlockerUserId", "BlockedUserId").IsUnique();
+            b.ToTable("community_blocks");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityChallenge", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<DateTimeOffset?>("AchievedAt").HasColumnType("timestamp with time zone");
+            b.Property<DateTimeOffset?>("ClosedAt").HasColumnType("timestamp with time zone");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<int?>("FinalGoal").HasColumnType("integer");
+            b.Property<int?>("FinalValue").HasColumnType("integer");
+            b.Property<Guid>("GroupId").HasColumnType("uuid");
+            b.Property<string>("Kind").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<DateOnly>("Month").HasColumnType("date");
+            b.Property<int>("Target").HasColumnType("integer");
+            b.HasKey("Id");
+            b.HasIndex("GroupId", "Month", "Kind").IsUnique();
+            b.ToTable("community_challenges");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityGroup", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<string>("Description").HasMaxLength(140).HasColumnType("character varying(140)");
+            b.Property<string>("Name").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<DateTimeOffset>("UpdatedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("Id");
+            b.ToTable("community_groups");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityInvite", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<string>("CodeHash").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<Guid?>("CreatedByUserId").HasColumnType("uuid");
+            b.Property<DateTimeOffset?>("DeclinedAt").HasColumnType("timestamp with time zone");
+            b.Property<DateTimeOffset>("ExpiresAt").HasColumnType("timestamp with time zone");
+            b.Property<Guid>("GroupId").HasColumnType("uuid");
+            b.Property<DateTimeOffset?>("RevokedAt").HasColumnType("timestamp with time zone");
+            b.Property<DateTimeOffset?>("UsedAt").HasColumnType("timestamp with time zone");
+            b.Property<Guid?>("UsedByUserId").HasColumnType("uuid");
+            b.HasKey("Id");
+            b.HasIndex("CodeHash").IsUnique();
+            b.HasIndex("CreatedByUserId");
+            b.HasIndex("UsedByUserId");
+            b.HasIndex("GroupId", "CreatedAt");
+            b.ToTable("community_invites");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityKudos", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<string>("ActivityKey").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<Guid>("FromMembershipId").HasColumnType("uuid");
+            b.Property<Guid>("GroupId").HasColumnType("uuid");
+            b.Property<Guid>("TargetMembershipId").HasColumnType("uuid");
+            b.HasKey("Id");
+            b.HasIndex("TargetMembershipId");
+            b.HasIndex("FromMembershipId", "ActivityKey").IsUnique();
+            b.HasIndex("GroupId", "ActivityKey");
+            b.ToTable("community_kudos");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityMembership", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<string>("Alias").IsRequired().HasMaxLength(24).HasColumnType("character varying(24)");
+            b.Property<Guid>("GroupId").HasColumnType("uuid");
+            b.Property<DateTimeOffset>("JoinedAt").HasColumnType("timestamp with time zone");
+            b.Property<bool>("Muted").HasColumnType("boolean");
+            b.Property<string>("Role").IsRequired().HasMaxLength(10).HasColumnType("character varying(10)");
+            b.Property<DateTimeOffset?>("SharingSince").HasColumnType("timestamp with time zone");
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.HasKey("Id");
+            b.HasIndex("UserId");
+            b.HasIndex("GroupId", "UserId").IsUnique();
+            b.ToTable("community_memberships");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityProfile", b =>
+        {
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.Property<DateTimeOffset>("AcceptedAt").HasColumnType("timestamp with time zone");
+            b.Property<DateTimeOffset?>("LastKudosPushAt").HasColumnType("timestamp with time zone");
+            b.Property<bool>("NotifyChallenges").HasColumnType("boolean");
+            b.Property<bool>("NotifyKudos").HasColumnType("boolean");
+            b.Property<bool>("NotifyMembers").HasColumnType("boolean");
+            b.Property<int>("RulesVersion").HasColumnType("integer");
+            b.Property<DateTimeOffset?>("SuspendedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("UserId");
+            b.ToTable("community_profiles");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityReport", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<string>("Alias").HasMaxLength(24).HasColumnType("character varying(24)");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<Guid>("GroupId").HasColumnType("uuid");
+            b.Property<string>("GroupName").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
+            b.Property<string>("Reason").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<Guid?>("ReportedUserId").HasColumnType("uuid");
+            b.Property<Guid?>("ReporterUserId").HasColumnType("uuid");
+            b.Property<string>("Resolution").HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<DateTimeOffset?>("ResolvedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("Id");
+            b.HasIndex("CreatedAt");
+            b.HasIndex("ReportedUserId");
+            b.HasIndex("ReporterUserId");
+            b.ToTable("community_reports");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityBan", b =>
+        {
+            b.HasOne("Trazo.Domain.Community.CommunityGroup", null)
+                .WithMany().HasForeignKey("GroupId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityBlock", b =>
+        {
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("BlockedUserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("BlockerUserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityChallenge", b =>
+        {
+            b.HasOne("Trazo.Domain.Community.CommunityGroup", null)
+                .WithMany().HasForeignKey("GroupId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityInvite", b =>
+        {
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("CreatedByUserId").OnDelete(DeleteBehavior.SetNull);
+            b.HasOne("Trazo.Domain.Community.CommunityGroup", null)
+                .WithMany().HasForeignKey("GroupId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("UsedByUserId").OnDelete(DeleteBehavior.SetNull);
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityKudos", b =>
+        {
+            b.HasOne("Trazo.Domain.Community.CommunityMembership", null)
+                .WithMany().HasForeignKey("FromMembershipId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("Trazo.Domain.Community.CommunityGroup", null)
+                .WithMany().HasForeignKey("GroupId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("Trazo.Domain.Community.CommunityMembership", null)
+                .WithMany().HasForeignKey("TargetMembershipId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityMembership", b =>
+        {
+            b.HasOne("Trazo.Domain.Community.CommunityGroup", null)
+                .WithMany().HasForeignKey("GroupId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityProfile", b =>
+        {
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityReport", b =>
+        {
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("ReportedUserId").OnDelete(DeleteBehavior.SetNull);
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("ReporterUserId").OnDelete(DeleteBehavior.SetNull);
+        });
     }
 }

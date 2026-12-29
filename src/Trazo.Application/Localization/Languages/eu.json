@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "Gonbidapen hau ez da baliozkoa, baina TRAZO instala dezakezu hala ere.",
  "Código de invitación": "Gonbidapen-kodea",
  "Descargar en Google Play": "Deskargatu Google Playn",
+ "Te han invitado a un grupo de TRAZO": "TRAZOko talde batera gonbidatu zaituzte",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Ireki esteka hau TRAZO duen telefono batean gonbidapena ikusteko. Oraindik aplikaziorik ez baduzu, instalatu eta ireki esteka berriro.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: duela {1} landua ({2} serie eraginkor); beste {3} inguru behar ditu.",
  "{0} días": "{0} egun",
  "{0} h": "{0} h",

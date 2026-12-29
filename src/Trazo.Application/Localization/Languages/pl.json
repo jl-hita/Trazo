@@ -544,6 +544,8 @@
  "Esta invitación no es válida, pero puedes instalar TRAZO igualmente.": "To zaproszenie jest nieważne, ale i tak możesz zainstalować TRAZO.",
  "Código de invitación": "Kod zaproszenia",
  "Descargar en Google Play": "Pobierz z Google Play",
+ "Te han invitado a un grupo de TRAZO": "Masz zaproszenie do grupy w TRAZO",
+ "Abre este enlace en un teléfono con TRAZO para ver la invitación. Si aún no tienes la app, instálala y vuelve a abrir el enlace.": "Otwórz ten link na telefonie z aplikacją TRAZO, aby zobaczyć zaproszenie. Jeśli nie masz jeszcze aplikacji, zainstaluj ją i otwórz link ponownie.",
  "{0}: trabajado hace {1} ({2} series efectivas); necesita unas {3} más.": "{0}: trenowane {1} temu (serie robocze: {2}); potrzebuje jeszcze około {3}.",
  "{0} días": "{0} dni",
  "{0} h": "{0} h",

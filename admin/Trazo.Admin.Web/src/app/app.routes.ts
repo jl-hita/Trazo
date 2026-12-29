@@ -74,6 +74,7 @@ export const routes: Routes = [
     children: [
       // Open to every administrator.
       { path: 'reviews', canActivate: [staffGuard], loadComponent: () => import('./features/reviews/reviews.page').then(m => m.ReviewsPageComponent) },
+      { path: 'community', canActivate: [staffGuard], loadComponent: () => import('./features/community/community.page').then(m => m.CommunityPageComponent) },
       // Tax management: the superadmin and the accountant (gestor).
       { path: 'fiscal', canActivate: [fiscalGuard], loadComponent: () => import('./features/fiscal/fiscal.page').then(m => m.FiscalPageComponent) },
       // Marketing panel: the superadmin and the commercial role (aggregates only).
