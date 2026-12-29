@@ -156,6 +156,18 @@ public static class PlansEndpoints
         group.MapGet("/progress", GetProgressAsync).WithName("GetProgress")
             .WithSummary("Progress across all the user's plans: per exercise (load, estimated 1RM, records), weekly sets per muscle and streak. Read-only.")
             .Produces<ProgressView>();
+        group.MapGet("/journal", GetJournalAsync).WithName("GetTrainingJournal")
+            .WithSummary("Every logged workout, newest first and paged (cursor) or between two dates, and one from a year or six months ago. Read-only.")
+            .Produces<JournalView>();
+        group.MapGet("/journal/{workoutId:guid}", GetJournalWorkoutAsync).WithName("GetTrainingJournalWorkout")
+            .WithSummary("One logged workout of the user: sets, records and each exercise beside the last time it was done. Read-only.")
+            .Produces<JournalDetailView>().ProducesProblem(StatusCodes.Status404NotFound);
+        group.MapGet("/statistics", GetPeriodStatsAsync).WithName("GetPeriodStatistics")
+            .WithSummary("Totals, series, muscles, exercises and records of a period (30d, 90d, 6m, 12m, all, week, month, year) beside the one before. Read-only.")
+            .Produces<PeriodStatsView>().ProducesValidationProblem();
+        group.MapGet("/achievements", GetAchievementsAsync).WithName("GetAchievements")
+            .WithSummary("The sporting profile: totals, favourite exercises and milestones with the day each was first reached. Read-only.")
+            .Produces<AchievementsView>();
         group.MapPost("/current/reschedule", RescheduleAsync).WithName("ReschedulePlan")
             .WithSummary("Calendar plans: moves the pending program forward, by whole weeks, so its first pending week is the current one. Offered by /current/next when the program is at least a week behind.")
             .Produces<RescheduleResult>().ProducesProblem(StatusCodes.Status400BadRequest)
@@ -448,6 +460,36 @@ public static class PlansEndpoints
     {
         if (UserId(principal) is not { } userId) return Results.Unauthorized();
         return Results.Ok(await plans.GetProgressAsync(userId, ct));
+    }
+
+    private static async Task<IResult> GetJournalAsync(
+        ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct,
+        int take = 20, string? cursor = null, DateOnly? from = null, DateOnly? to = null)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        return Results.Ok(await plans.GetJournalAsync(userId, take, cursor, from, to, ct));
+    }
+
+    private static async Task<IResult> GetJournalWorkoutAsync(Guid workoutId, ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        // Someone else's workout is the same answer as one that does not exist.
+        return await plans.GetJournalWorkoutAsync(userId, workoutId, ct) is { } workout ? Results.Ok(workout) : Results.NotFound();
+    }
+
+    private static async Task<IResult> GetPeriodStatsAsync(
+        ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct, string period = "30d", DateOnly? anchor = null)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        return await plans.GetPeriodStatsAsync(userId, period, anchor, ct) is { } stats
+            ? Results.Ok(stats)
+            : Results.ValidationProblem(new Dictionary<string, string[]> { ["period"] = [$"Use one of: {string.Join(", ", PeriodWindow.Periods)}."] });
+    }
+
+    private static async Task<IResult> GetAchievementsAsync(ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        return Results.Ok(await plans.GetAchievementsAsync(userId, ct));
     }
 
     private static async Task<IResult> RescheduleAsync(ClaimsPrincipal principal, ITrainingPlanService plans, CancellationToken ct)
