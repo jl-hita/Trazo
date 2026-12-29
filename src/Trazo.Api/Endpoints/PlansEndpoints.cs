@@ -49,6 +49,12 @@ public static class PlansEndpoints
             .ProducesProblem(StatusCodes.Status409Conflict)
             .ProducesProblem(StatusCodes.Status422UnprocessableEntity)
             .RequireActiveSubscription();
+        group.MapPost("/preview", PreviewAsync).WithName("PreviewPlan")
+            .WithSummary("The first week the profile would give. Nothing is stored; send the returned seed when creating to get the same week.")
+            .Produces<PlanPreview>().ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status409Conflict)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity)
+            .RequireActiveSubscription();
         group.MapGet("/programs", ProgramsAsync).WithName("GetPrograms")
             .WithSummary("The prebuilt programs.")
             .Produces<IReadOnlyList<ProgramView>>();
@@ -257,7 +263,21 @@ public static class PlansEndpoints
 
     private static Task<IResult> CreateAsync(
         PlanProfileInput request, ClaimsPrincipal principal, ITrainingPlanService plans, IUserTimeZone zones, Trazo.Infrastructure.Accounts.IAccountService accounts, CancellationToken ct) =>
-        CreateFromAsync(request, null, principal, plans, zones, accounts, ct);
+        CreateFromAsync(request, null, principal, plans, zones, accounts, ct, seed: SeedOf(request));
+
+    /// <summary>Only a seed the server itself could have drawn is taken.</summary>
+    private static int? SeedOf(PlanProfileInput request) => request.Seed is >= 0 and < 1_000_000 ? request.Seed : null;
+
+    private static async Task<IResult> PreviewAsync(
+        PlanProfileInput request, ClaimsPrincipal principal, ITrainingPlanService plans, IUserTimeZone zones, CancellationToken ct)
+    {
+        if (UserId(principal) is not { } userId) return Results.Unauthorized();
+        if (!string.IsNullOrWhiteSpace(request.TimeZone) && UserTimeZone.TryParse(request.TimeZone, out _)) zones.RequestOverride = request.TimeZone;
+        var parsed = PlanProfileParser.Parse(request, await plans.TodayAsync(userId, ct));
+        if (!parsed.Succeeded) return Results.ValidationProblem(parsed.Errors.ToDictionary(p => p.Key, p => p.Value));
+        var result = await plans.PreviewAsync(userId, parsed.Profile!, SeedOf(request), ct);
+        return result.Succeeded ? Results.Ok(result.Value) : Failure(result);
+    }
 
     private static async Task<IResult> CreateFromAsync(
         PlanProfileInput request, string? name, ClaimsPrincipal principal, ITrainingPlanService plans, IUserTimeZone zones,
