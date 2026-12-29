@@ -30,6 +30,16 @@ public sealed class RecommendationTests
     }
 
     [Fact]
+    public void TheHelpOfAnAssistedExerciseIsNeverAStall()
+    {
+        // Less help every time is progress, although the number goes down.
+        var series = Series("dip", 100, 90, 80, 70, 60, 50).Select(e => e with { Assisted = true });
+        Assert.Empty(Build(series));
+        // Pain is still said.
+        Assert.Equal(Recommendations.RecurringPain, Assert.Single(Build(series.Select((e, i) => e with { Pain = i >= 4 }))).Kind);
+    }
+
+    [Fact]
     public void RepeatedPainComesFirstAndReplacesTheStall()
     {
         var painful = Series("bench", 100, 100, 100, 100, 100, 100).Select((e, i) => e with { Pain = i >= 4 });

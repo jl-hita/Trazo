@@ -17,7 +17,9 @@ public sealed record ObserverInput(
     /// <summary>Sequences of the preparation blocks (a deliberate low volume, so nothing is learned from them). Null when the plan has none.</summary>
     IReadOnlySet<int>? PreparationSequences = null,
     /// <summary>Effective secondary muscles of the catalog, for sessions stored before prescriptions carried them.</summary>
-    IReadOnlyDictionary<string, IReadOnlyList<string>>? StoredStimulus = null);
+    IReadOnlyDictionary<string, IReadOnlyList<string>>? StoredStimulus = null,
+    /// <summary>Exercises whose logged weight is help received, not a load: no performance is read from them.</summary>
+    IReadOnlySet<string>? AssistedExercises = null);
 
 /// <summary>
 /// Turns the workouts of a plan into one observation per muscle and period (<see cref="MuscleWeekObservation"/>). Pure and deterministic.
@@ -30,6 +32,7 @@ public sealed record ObserverInput(
 /// - workout registered long after it happened: excluded (its date, and so its order, is not reliable);
 /// - first workout after a long absence: excluded from performance and fatigue (a re-entry says nothing about the dose);
 /// - duplicated registration of the same planned session: only the first one counts;
+/// - assisted exercise: the logged weight is help received, not a load, so its sets count but no performance is read from it;
 /// - substituted exercise: the stimulus goes to the muscles of the exercise really done, and performance is only ever compared
 ///   with earlier exposures of the SAME exercise, so a new exercise starts a new history.
 /// </summary>
@@ -67,7 +70,7 @@ public static class MuscleWeekObserver
             var f = flags[log.Id];
             foreach (var group in log.Sets.GroupBy(s => s.ExerciseId, StringComparer.OrdinalIgnoreCase))
             {
-                var indicator = IndicatorOf(group);
+                var indicator = input.AssistedExercises?.Contains(group.Key) == true ? null : IndicatorOf(group);
                 if (indicator is null || f.Pain || f.Late) continue;
                 (int Min, int Max)? range = ranges.TryGetValue((log.PlannedSessionId, group.Key.ToLowerInvariant()), out var asked) ? asked : null;
                 if (history.TryGetValue(group.Key, out var earlier))

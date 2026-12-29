@@ -30,7 +30,8 @@ public static class BlockSummaries
 {
     public static bool IsTraining(BlockFacts block) => !block.IsDeload && block.PhaseType != PreparationPhase.PhaseType;
 
-    public static IReadOnlyList<BlockSummaryView> Build(IReadOnlyList<BlockFacts> blocks, Func<string, string> nameOf)
+    public static IReadOnlyList<BlockSummaryView> Build(
+        IReadOnlyList<BlockFacts> blocks, Func<string, string> nameOf, IReadOnlySet<string>? assisted = null)
     {
         var result = new List<BlockSummaryView>(blocks.Count);
         IReadOnlyDictionary<string, decimal>? previous = null;
@@ -41,7 +42,8 @@ public static class BlockSummaries
             var muscles = prescribed.Keys.Union(performed.Keys)
                 .Select(m => new BlockMuscleView(m, prescribed.GetValueOrDefault(m), performed.GetValueOrDefault(m)))
                 .OrderByDescending(m => m.PrescribedSets).ThenBy(m => m.Muscle, StringComparer.Ordinal).ToList();
-            var best = Best(block.Sets);
+            // The help of an assisted exercise is not a load: nothing is estimated or compared from it.
+            var best = Best(block.Sets.Where(s => assisted?.Contains(s.ExerciseId) != true));
             var exercises = IsTraining(block) && previous is not null
                 ? best.Where(b => previous.ContainsKey(b.Key))
                     .Select(b => new BlockExerciseView(b.Key, nameOf(b.Key), b.Value, previous[b.Key],
