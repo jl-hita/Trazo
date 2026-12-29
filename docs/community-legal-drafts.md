@@ -1,6 +1,7 @@
 # Comunidad: borradores legales
 
-**Borradores para revisión del responsable. No están publicados** y las páginas en producción no se han modificado.
+Los textos de las secciones 1, 2 y 4 están **ya incorporados a las páginas del repositorio**; se publican al desplegar. A partir de
+ahí manda el texto de las páginas. La sección 3 (Google Play) sigue pendiente de rellenar en la consola.
 No sustituyen a una revisión jurídica. Describen lo que hace el producto según [community.md](community.md).
 
 Las páginas actuales son `admin/Trazo.Admin.Web/src/app/features/terms/terms.page.html` y `privacy/privacy.page.html`
@@ -17,7 +18,7 @@ Las páginas actuales son `admin/Trazo.Admin.Web/src/app/features/terms/terms.pa
 | Edad mínima | 16 años, declarada | No se verifica |
 | Reglamento de Servicios Digitales (UE 2022/2065) | Que lo confirme un asesor | Al alojar contenido de usuarios pueden aplicar obligaciones de punto de contacto, notificación y motivación de las decisiones |
 
-Al publicar, actualizar la fecha de «Última actualización» de ambas páginas.
+Las dos páginas llevan como última actualización el 29 de diciembre de 2026.
 
 ## 1. Condiciones de uso
 

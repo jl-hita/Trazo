@@ -139,7 +139,7 @@ terceros.
 5. Decidir quién atiende las denuncias.
 6. Activar el interruptor en el panel.
 
-Borradores de estos textos, sin publicar: [community-legal-drafts.md](community-legal-drafts.md).
+Textos (ya en las páginas, se publican al desplegar) y respuestas para Play: [community-legal-drafts.md](community-legal-drafts.md).
 
 ## 13. Cambios respecto al diseño previo
 
