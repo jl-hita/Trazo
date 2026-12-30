@@ -264,6 +264,8 @@ Divisiones admitidas: en calendario, cuerpo completo 2–4 días, torso/pierna 2
 
 **Split automático.** Depende solo del número de días (2–3: cuerpo completo; 4: torso/pierna; con 5 y 6 la aplicación envía híbrido y empuje/tirón/pierna). La aplicación ofrece solo los repartos que `splitSupport` declara compatibles (Trazo.Android#185, pendiente de fusionar). Sigue decidiendo solo por el número de días, a propósito. *Base:* con el mismo volumen semanal, cuerpo completo y rutina dividida dan resultados parecidos en fuerza e hipertrofia (Ramos-Campo y cols. 2024), y entrenar tres días seguidos o alternos también (Yang y cols. 2018, 30 hombres jóvenes). *Decisión de producto:* qué reparto concreto corresponde a cada número de días.
 
+**Ejercicios prioritarios en el asistente.** En hipertrofia la pregunta queda plegada y solo se abre si la persona la quiere (o ya había elegido algo); en fuerza sigue a la vista (Trazo.Android#186, pendiente de fusionar). Es una decisión de producto: para ganar músculo no hace falta declarar un levantamiento.
+
 **Lo que no se ha cambiado a propósito:** la preferencia por el jalón en polea frente a las dominadas en planes generales. Es decisión del propietario (29-12-2026): el jalón permite escoger la carga, progresar y calentar mejor en muchas personas. No se presenta como resultado de un estudio.
 
 El mismo cambio incluye dos medidas que no son de entrenamiento: borrado diario de sesiones de acceso caducadas y un límite de peticiones en el catálogo público (buena práctica de seguridad, OWASP API4, consumo de recursos sin límite).
