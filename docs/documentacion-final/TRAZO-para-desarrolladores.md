@@ -251,7 +251,7 @@ Divisiones admitidas: en calendario, cuerpo completo 2–4 días, torso/pierna 2
 
 #### Orden, levantamiento principal y principiantes (motor 0.43.0)
 
-*Implementado, probado y fusionado en main y pendiente de desplegar. Producción sigue en 0.42.0.* Los planes ya creados no cambian. Las evaluaciones históricas reproducen las reglas anteriores con una bandera de la petición, sin reescribir sus informes.
+*Implementado, probado, fusionado y desplegado en producción el 30-12-2026 (commit d37ef1b).* Los planes ya creados no cambian. Las evaluaciones históricas reproducen las reglas anteriores con una bandera de la petición, sin reescribir sus informes.
 
 | Regla | Conocimiento en que se apoya | Qué es decisión de producto |
 |---|---|---|
