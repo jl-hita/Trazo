@@ -9,6 +9,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 [[ -f "$REPO/deploy/backup/trazo-backup.sh" ]] || { echo "ERROR: ejecutar desde un clon del repositorio." >&2; exit 1; }
 
 dnf install -y age rclone
+install -d -o root -g trazo -m 0750 /var/lib/trazo-status
 install -o root -g root -m 0755 "$REPO/deploy/backup/trazo-backup.sh" /usr/local/sbin/trazo-backup
 install -o root -g root -m 0755 "$REPO/deploy/backup/trazo-restore.sh" /usr/local/sbin/trazo-restore
 install -o root -g root -m 0644 "$REPO/deploy/systemd/trazo-backup.service" /etc/systemd/system/trazo-backup.service

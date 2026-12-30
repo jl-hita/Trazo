@@ -17,6 +17,8 @@ id trazo >/dev/null 2>&1 || useradd --system --home-dir /var/lib/trazo --shell /
 # 2. Directorios: datos persistentes (Data Protection) y configuración.
 install -d -o trazo -g trazo -m 0750 /var/lib/trazo
 install -d -o trazo -g trazo -m 0700 /var/lib/trazo/data-protection-keys
+# Estado de las copias: lo escribe root y el servicio solo lo lee.
+install -d -o root -g trazo -m 0750 /var/lib/trazo-status
 install -d -o root -g trazo -m 0750 /etc/trazo
 install -d -o root -g root -m 0755 /opt/trazo /opt/trazo/releases
 

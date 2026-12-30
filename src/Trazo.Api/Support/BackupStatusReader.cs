@@ -24,7 +24,14 @@ public sealed record BackupStatusView(
 /// </summary>
 public static class BackupStatusReader
 {
-    public const string DefaultDirectory = "/var/lib/trazo";
+    /// <summary>Written only by root, read by the service.</summary>
+    public const string RootOwnedDirectory = "/var/lib/trazo-status";
+    /// <summary>Where servers whose backup scripts have not been reinstalled yet still write.</summary>
+    public const string LegacyDirectory = "/var/lib/trazo";
+
+    public static string DefaultDirectory => ResolveDefault(Directory.Exists);
+
+    public static string ResolveDefault(Func<string, bool> exists) => exists(RootOwnedDirectory) ? RootOwnedDirectory : LegacyDirectory;
     public const string StatusFile = "backup-status.json";
     public const string LastRunFile = "backup-last-run.json";
     /// <summary>Exists while <c>trazo-backup</c> is running (a leftover older than <see cref="RunningIsStaleAfter"/> is ignored).</summary>
