@@ -17,6 +17,7 @@ internal static class CommunityNotifier
     {
         "community-joined" => "Alguien se ha unido a tu grupo.",
         "community-goal" => "Tu grupo ha conseguido un objetivo.",
+        "community-ending" => "El reto de tu grupo termina en unos días.",
         CommunityNotice.Report => "Nueva denuncia en Comunidad.",
         _ => "Has recibido un reconocimiento de tu grupo."
     };
@@ -51,7 +52,7 @@ internal static class CommunityNotifier
                 await PushAsync(services, notice, ct);
         });
 
-    private static async Task PushAsync(IServiceProvider services, CommunityNotice notice, CancellationToken ct)
+    internal static async Task PushAsync(IServiceProvider services, CommunityNotice notice, CancellationToken ct)
     {
         try
         {

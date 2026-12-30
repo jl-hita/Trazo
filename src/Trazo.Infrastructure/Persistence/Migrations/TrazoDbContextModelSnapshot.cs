@@ -1269,6 +1269,8 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<Guid>("GroupId").HasColumnType("uuid");
             b.Property<string>("Kind").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
             b.Property<DateOnly>("Month").HasColumnType("date");
+            b.Property<DateTimeOffset?>("NotifiedAt").HasColumnType("timestamp with time zone");
+            b.Property<DateTimeOffset?>("ReminderSentAt").HasColumnType("timestamp with time zone");
             b.Property<int>("Target").HasColumnType("integer");
             b.HasKey("Id");
             b.HasIndex("GroupId", "Month", "Kind").IsUnique();

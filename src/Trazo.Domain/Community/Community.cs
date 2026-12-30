@@ -136,6 +136,9 @@ public sealed class CommunityChallenge
     public DateOnly Month { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset? AchievedAt { get; set; }
+    /// <summary>When the group was told it was reached, and that it was about to end. Once each.</summary>
+    public DateTimeOffset? NotifiedAt { get; set; }
+    public DateTimeOffset? ReminderSentAt { get; set; }
     public DateTimeOffset? ClosedAt { get; set; }
     /// <summary>The group's figure when it was achieved or closed. Aggregate only.</summary>
     public int? FinalValue { get; set; }

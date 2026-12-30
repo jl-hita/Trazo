@@ -21,6 +21,9 @@ public static partial class CommunityRules
     public const int SteadyWeeksNeeded = 3;
     /// <summary>How long after the month ends late (offline) logs still count before the result is closed.</summary>
     public const int CloseAfterDays = 3;
+    /// <summary>The "ending soon" notice goes out in the last days of the month, never for a challenge just created.</summary>
+    public const int ReminderDays = 5;
+    public const int ReminderMinAgeDays = 2;
     public const int ActivityDays = 30;
     public static readonly int[] Milestones = [10, 25, 50, 100, 200];
     public static readonly TimeSpan KudosPushInterval = TimeSpan.FromHours(12);
@@ -89,6 +92,19 @@ public static partial class CommunityRules
             default:
                 return (0, target);
         }
+    }
+
+    /// <summary>
+    /// Can the group still get there if every member trains every remaining day? <paramref name="members"/> holds, for each member, what
+    /// already counts and whether they share. A shared goal asks only of those who share, once at least two do.
+    /// </summary>
+    public static bool Reachable(string kind, int target, IReadOnlyCollection<(IReadOnlyCollection<DateOnly> Days, bool Sharing)> members,
+        DateOnly today, DateOnly monthEnd)
+    {
+        var rest = Enumerable.Range(0, Math.Max(monthEnd.DayNumber - today.DayNumber + 1, 0)).Select(today.AddDays).ToList();
+        var counted = kind == CommunityChallengeKinds.SharedGoal && members.Count(m => m.Sharing) >= 2 ? members.Where(m => m.Sharing) : members;
+        var (progress, goal) = Progress(kind, target, counted.Select(m => (IReadOnlyCollection<DateOnly>)m.Days.Union(rest).ToList()).ToList());
+        return progress >= goal;
     }
 
     private static int Week(DateOnly day) => ISOWeek.GetYear(day.ToDateTime(default)) * 100 + ISOWeek.GetWeekOfYear(day.ToDateTime(default));

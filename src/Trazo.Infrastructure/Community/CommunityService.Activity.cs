@@ -90,7 +90,9 @@ public sealed partial class CommunityService
     {
         var (me, error) = await MemberAsync(userId, groupId, ct, admin: true);
         if (me is null) return CommunityResult<Guid>.Fail(error!.Value);
-        var month = CommunityRules.MonthOf(await TodayAsync(userId, ct));
+        var today = await TodayAsync(userId, ct);
+        var month = CommunityRules.MonthOf(today);
+        var snapshot = await LoadAsync(userId, [groupId], today, ct);
         return await LockedAsync(async () =>
         {
             var members = await db.CommunityMemberships.CountAsync(m => m.GroupId == groupId, ct);
@@ -99,6 +101,7 @@ public sealed partial class CommunityService
             var kinds = await db.CommunityChallenges.Where(c => c.GroupId == groupId && c.Month == month).Select(c => c.Kind).ToListAsync(ct);
             if (kinds.Contains(kind)) return CommunityResult<Guid>.Fail(CommunityError.ChallengeExists);
             if (kinds.Count >= CommunityRules.MaxChallengesPerMonth) return CommunityResult<Guid>.Fail(CommunityError.ChallengeLimit);
+            if (!Reachable(snapshot, groupId, kind, target, today)) return CommunityResult<Guid>.Fail(CommunityError.InvalidChallenge);
             var challenge = new CommunityChallenge { Id = Guid.NewGuid(), GroupId = groupId, Kind = kind, Target = target, Month = month, CreatedAt = clock.GetUtcNow() };
             db.CommunityChallenges.Add(challenge);
             await db.SaveChangesAsync(ct);
@@ -120,20 +123,64 @@ public sealed partial class CommunityService
     {
         if (!(await settings.GetAsync(ct)).Enabled) return [];
         var groupIds = await db.CommunityMemberships.Where(m => m.UserId == userId && m.SharingSince != null).Select(m => m.GroupId).ToListAsync(ct);
-        if (groupIds.Count == 0 || !await db.CommunityChallenges.AnyAsync(c => groupIds.Contains(c.GroupId) && c.AchievedAt == null && c.ClosedAt == null, ct))
+        if (groupIds.Count == 0 || !await db.CommunityChallenges.AnyAsync(c => groupIds.Contains(c.GroupId) && c.NotifiedAt == null && c.ClosedAt == null, ct))
             return [];
-        var today = await TodayAsync(userId, ct);
-        // LoadAsync settles too, so the reached challenges are detected here before it can.
-        var pending = await db.CommunityChallenges.AsNoTracking().Where(c => groupIds.Contains(c.GroupId) && c.AchievedAt == null).Select(c => c.Id).ToListAsync(ct);
-        var snapshot = await LoadAsync(userId, groupIds, today, ct);
-        var notices = new List<CommunityNotice>();
-        foreach (var challenge in snapshot.Challenges.Where(c => c.AchievedAt != null && pending.Contains(c.Id)))
+        await LoadAsync(userId, groupIds, await TodayAsync(userId, ct), ct); // settles
+        return await ReachedNoticesAsync(groupIds, ct);
+    }
+
+    /// <summary>What the hourly worker sends: reached challenges nobody was told about, and the ones about to end.</summary>
+    public async Task<IReadOnlyList<CommunityNotice>> DueNoticesAsync(CancellationToken ct)
+    {
+        if (!(await settings.GetAsync(ct)).Enabled) return [];
+        var now = clock.GetUtcNow();
+        var today = DateOnly.FromDateTime(now.UtcDateTime);
+        var month = CommunityRules.MonthOf(today);
+        var notices = new List<CommunityNotice>(await ReachedNoticesAsync(null, ct));
+        if (today <= CommunityRules.EndOf(month).AddDays(-CommunityRules.ReminderDays)) return notices;
+
+        var oldEnough = now.AddDays(-CommunityRules.ReminderMinAgeDays);
+        var due = (await db.CommunityChallenges.AsNoTracking()
+                .Where(c => c.Month == month && c.AchievedAt == null && c.ClosedAt == null && c.ReminderSentAt == null).ToListAsync(ct))
+            .Where(c => c.CreatedAt <= oldEnough).ToList();
+        if (due.Count == 0) return notices;
+        var snapshot = await LoadAsync(Guid.Empty, due.Select(c => c.GroupId).Distinct().ToList(), today, ct);
+        foreach (var challenge in due)
         {
-            var recipients = await db.CommunityMemberships.Where(m => m.GroupId == challenge.GroupId && !m.Muted
-                    && db.CommunityProfiles.Any(p => p.UserId == m.UserId && p.NotifyChallenges))
-                .Select(m => m.UserId).ToListAsync(ct);
-            if (recipients.Count > 0) notices.Add(new CommunityNotice(recipients, "community-goal"));
+            // Nothing to remind of when it was just reached, or can no longer be.
+            if (snapshot.Challenges.First(c => c.Id == challenge.Id).AchievedAt != null
+                || !Reachable(snapshot, challenge.GroupId, challenge.Kind, challenge.Target, today)) continue;
+            var claimed = await db.CommunityChallenges.Where(c => c.Id == challenge.Id && c.ReminderSentAt == null)
+                .ExecuteUpdateAsync(u => u.SetProperty(c => c.ReminderSentAt, now), ct);
+            if (claimed == 1) await AddNoticeAsync(notices, challenge.GroupId, "community-ending", onlySharing: true, ct);
+        }
+        // Reading above may have settled one.
+        notices.AddRange(await ReachedNoticesAsync(null, ct));
+        return notices;
+    }
+
+    /// <summary>Claims each reached challenge once, whoever settled it, and addresses its notice.</summary>
+    private async Task<List<CommunityNotice>> ReachedNoticesAsync(List<Guid>? groupIds, CancellationToken ct)
+    {
+        var reached = await db.CommunityChallenges.AsNoTracking()
+            .Where(c => c.AchievedAt != null && c.NotifiedAt == null && (groupIds == null || groupIds.Contains(c.GroupId)))
+            .Select(c => new { c.Id, c.GroupId }).ToListAsync(ct);
+        var notices = new List<CommunityNotice>();
+        var now = clock.GetUtcNow();
+        foreach (var challenge in reached)
+        {
+            var claimed = await db.CommunityChallenges.Where(c => c.Id == challenge.Id && c.NotifiedAt == null)
+                .ExecuteUpdateAsync(u => u.SetProperty(c => c.NotifiedAt, now), ct);
+            if (claimed == 1) await AddNoticeAsync(notices, challenge.GroupId, "community-goal", onlySharing: false, ct);
         }
         return notices;
+    }
+
+    private async Task AddNoticeAsync(List<CommunityNotice> notices, Guid groupId, string kind, bool onlySharing, CancellationToken ct)
+    {
+        var recipients = await db.CommunityMemberships.Where(m => m.GroupId == groupId && !m.Muted && (!onlySharing || m.SharingSince != null)
+                && db.CommunityProfiles.Any(p => p.UserId == m.UserId && p.NotifyChallenges && p.SuspendedAt == null))
+            .Select(m => m.UserId).ToListAsync(ct);
+        if (recipients.Count > 0) notices.Add(new CommunityNotice(recipients, kind));
     }
 }
