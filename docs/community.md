@@ -11,7 +11,8 @@ Comunidad permite formar un grupo pequeño y privado para mantener la constancia
 - En cada grupo eliges el nombre que verán los demás. No se muestran tu nombre de cuenta ni tu correo.
 - Compartir es voluntario y se decide por grupo. Si lo activas, el grupo ve **qué días registraste un entrenamiento** y tus hitos
   (10, 25, 50, 100 y 200 días), solo desde ese momento.
-- **Nunca** se ven pesos, repeticiones, ejercicios, series, notas, dolor, lesiones, datos corporales o de salud, programas ni duraciones.
+- Con un permiso aparte («Mostrar también qué he entrenado», apagado por defecto y solo sobre el anterior) se ven los **músculos y los nombres de los ejercicios** de cada día, desde que se activa. Al apagarlo desaparecen también de lo ya mostrado.
+- **Nunca** se ven pesos, repeticiones, series, notas, dolor, lesiones, datos corporales o de salud, programas ni duraciones.
 - Si lo desactivas, tu actividad desaparece del grupo en el acto y se borran los ánimos que recibiste. Volver a activarlo no recupera lo anterior.
 - Puedes dar un «ánimo» a la actividad de otra persona (uno por actividad, y retirarlo). No hay comentarios ni mensajes.
 - Cada mes el grupo puede ponerse un reto conjunto. Suma el grupo; no hay clasificación y descansar no resta.
@@ -34,13 +35,13 @@ resultados. No hay dependencias ni servicios nuevos y el motor de entrenamiento 
 
 ## 3. Modelo de datos
 
-Migración `20261229180000_CommunityV1`, solo aditiva (9 tablas `community_*`).
+Migración `20261229180000_CommunityV1`, solo aditiva (9 tablas `community_*`), y `20261230100000_CommunityWorkoutDetail` (columna nula `SharingDetailSince`).
 
 | Tabla | Contenido | Restricciones principales |
 |---|---|---|
 | `community_profiles` | normas aceptadas, avisos, suspensión | una por cuenta |
 | `community_groups` | nombre y descripción | |
-| `community_memberships` | alias, rol, `SharingSince`, silencio | única por grupo y cuenta |
+| `community_memberships` | alias, rol, `SharingSince`, `SharingDetailSince`, silencio | única por grupo y cuenta |
 | `community_invites` | hash SHA-256 del código, caducidad, uso, revocación | hash único |
 | `community_bans` | expulsados | única por grupo y cuenta |
 | `community_kudos` | un ánimo | única por emisor y actividad |
@@ -55,7 +56,7 @@ Migración `20261229180000_CommunityV1`, solo aditiva (9 tablas `community_*`).
 | `GET ""`, `POST /accept`, `GET/PUT /settings` | la cuenta |
 | `POST /groups` | cuenta con normas aceptadas |
 | `GET /groups/{g}`, `GET /groups/{g}/activity`, `PUT/DELETE /groups/{g}/activity/{a}/kudos` | miembro |
-| `PUT/DELETE /groups/{g}/me` (alias, compartir, silenciar, salir) | miembro |
+| `PUT/DELETE /groups/{g}/me` (alias, compartir, `detail`, silenciar, salir) | miembro |
 | `POST /groups/{g}/members/{m}/block`, `DELETE /blocks/{b}`, `POST /groups/{g}/reports` | miembro / la cuenta |
 | `PUT/DELETE /groups/{g}`, `DELETE /groups/{g}/members/{m}`, `POST /groups/{g}/members/{m}/admin` | administrador del grupo |
 | `GET/POST/DELETE /groups/{g}/invites` | administrador del grupo |
@@ -92,7 +93,7 @@ se usaron se borran. Quien es expulsado (por el administrador o por moderación)
 ## 7. Actividad y ánimos
 
 Tipos: entrenamiento registrado, hito, incorporación y reto conseguido. Se muestran los últimos 30 días, paginados.
-Se puede ver quién dio ánimos. Aviso de ánimos: como máximo uno cada 12 horas.
+La actividad de entrenamiento puede llevar `workout` (códigos de músculo principales y secundarios y nombres de ejercicio en el idioma de quien mira), calculado al leer: ejercicios con alguna serie completada, varios entrenos del día en una tarjeta, sin ejercicios que ya no estén en el catálogo. No tiene campos para cifras. El título de la sesión no se envía (en un plan manual es texto libre). Se puede ver quién dio ánimos. Aviso de ánimos: como máximo uno cada 12 horas.
 
 ## 8. Retos mensuales
 

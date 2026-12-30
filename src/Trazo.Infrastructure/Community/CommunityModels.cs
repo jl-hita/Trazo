@@ -39,7 +39,7 @@ public sealed record GroupDetail(
     Guid Id, string Name, string? Description, int MaxMembers, MeView Me, IReadOnlyList<MemberView> Members,
     IReadOnlyList<ChallengeView> Challenges, IReadOnlyList<ChallengeTemplate> Templates);
 
-public sealed record MeView(Guid MemberId, string Alias, string Role, bool Sharing, bool Muted);
+public sealed record MeView(Guid MemberId, string Alias, string Role, bool Sharing, bool Muted, bool Detail);
 /// <summary>Others' sharing choice is not told: only the viewer sees their own.</summary>
 public sealed record MemberView(Guid MemberId, string Alias, string Role, bool IsMe, bool Blocked);
 
@@ -52,7 +52,13 @@ public sealed record ChallengeView(
 
 public sealed record ActivityView(
     string Id, string Type, Guid GroupId, string GroupName, Guid? MemberId, string? Alias, DateOnly Date, int? Value, string? ChallengeKind,
-    bool Mine, int Kudos, IReadOnlyList<string> KudosBy, bool MyKudos, bool CanKudos);
+    bool Mine, int Kudos, IReadOnlyList<string> KudosBy, bool MyKudos, bool CanKudos, WorkoutDetail? Workout = null);
+
+/// <summary>
+/// What a member who chose to show it trained that day: muscle codes and exercise names in the viewer's language. There is deliberately no
+/// field for a weight, a repetition, a set, a duration, a note or anything about how it felt.
+/// </summary>
+public sealed record WorkoutDetail(IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> SecondaryMuscles, IReadOnlyList<string> Exercises);
 
 public sealed record ActivityPage(IReadOnlyList<ActivityView> Items, string? NextCursor);
 public sealed record KudosView(int Kudos, IReadOnlyList<string> KudosBy, bool MyKudos);

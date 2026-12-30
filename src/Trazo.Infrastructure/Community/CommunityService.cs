@@ -1,5 +1,6 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
+using Trazo.Application.Localization;
 using Trazo.Domain.Community;
 using Trazo.Domain.Planning;
 using Trazo.Infrastructure.Persistence;
@@ -15,7 +16,7 @@ namespace Trazo.Infrastructure.Community;
 /// members who share and only from the moment they turned it on, and nothing but the member, the day and counts ever leaves this class.
 /// </para>
 /// </summary>
-public sealed partial class CommunityService(TrazoDbContext db, ICommunitySettings settings, IUserTimeZone zones, TimeProvider clock) : ICommunityService
+public sealed partial class CommunityService(TrazoDbContext db, ICommunitySettings settings, IUserTimeZone zones, TimeProvider clock, RequestLanguage language) : ICommunityService
 {
     // ---------------------------------------------------------------- overview and settings
 
@@ -38,7 +39,7 @@ public sealed partial class CommunityService(TrazoDbContext db, ICommunitySettin
             .Where(d => d >= month && d <= today).Distinct().Count();
         return CommunityResult<CommunityOverview>.Ok(new(
             true, true, false, config.MaxGroups, Summaries(snapshot, userId), challenges,
-            Activity(snapshot, userId, today).Take(15).ToList(),
+            await WithDetailAsync(snapshot, Activity(snapshot, userId, today).Take(15).ToList(), ct),
             new ContributionView(myDays, challenges.Count(c => c.Sharing && c.Status != "ended"))));
     }
 

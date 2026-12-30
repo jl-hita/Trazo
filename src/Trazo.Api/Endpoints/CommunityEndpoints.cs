@@ -8,7 +8,7 @@ namespace Trazo.Api.Endpoints;
 public sealed record CommunityAcceptRequest(bool AgeConfirmed, bool RulesAccepted);
 public sealed record CommunityNotificationsRequest(bool Kudos, bool Members, bool Challenges);
 public sealed record CommunityGroupRequest(string? Name, string? Description, string? Alias, bool Share);
-public sealed record CommunityMeRequest(string? Alias, bool? Sharing, bool? Muted);
+public sealed record CommunityMeRequest(string? Alias, bool? Sharing, bool? Muted, bool? Detail = null);
 public sealed record CommunityCodeRequest(string? Code);
 public sealed record CommunityJoinRequest(string? Code, string? Alias, bool Share);
 public sealed record CommunityReportRequest(Guid? MemberId, string? Reason);
@@ -42,7 +42,7 @@ public static class CommunityEndpoints
         api.MapDelete("/groups/{groupId:guid}", (Guid groupId, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
             Run(p, u => s.DeleteGroupAsync(u, groupId, ct)));
         api.MapPut("/groups/{groupId:guid}/me", (Guid groupId, CommunityMeRequest r, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
-            Run(p, u => s.UpdateMeAsync(u, groupId, r.Alias, r.Sharing, r.Muted, ct)));
+            Run(p, u => s.UpdateMeAsync(u, groupId, r.Alias, r.Sharing, r.Muted, ct, r.Detail)));
         api.MapDelete("/groups/{groupId:guid}/me", (Guid groupId, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
             Run(p, u => s.LeaveAsync(u, groupId, ct)));
         api.MapDelete("/groups/{groupId:guid}/members/{memberId:guid}", (Guid groupId, Guid memberId, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>

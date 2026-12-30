@@ -41,6 +41,11 @@ public sealed class CommunityMembership
     public DateTimeOffset JoinedAt { get; set; }
     /// <summary>Null: nothing is shared. Otherwise only workouts performed from this moment on count and are shown.</summary>
     public DateTimeOffset? SharingSince { get; set; }
+    /// <summary>
+    /// Null: only the days are shared. Otherwise the muscles and exercises of workouts performed from this moment on are shown too. A separate
+    /// consent: it needs <see cref="SharingSince"/> and is dropped with it. Never weights, repetitions, sets, notes or pain.
+    /// </summary>
+    public DateTimeOffset? SharingDetailSince { get; set; }
     public bool Muted { get; set; }
 }
 

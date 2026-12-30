@@ -283,7 +283,7 @@ Comunidad sirve para mantener la constancia en compañía, en **grupos pequeños
 
 - Se entra sólo con una **invitación** que sirve una vez y caduca a los 7 días. No se puede buscar grupos ni personas.
 - En cada grupo eliges el nombre que ven los demás; no se muestran tu nombre de cuenta ni tu correo.
-- **Compartir es voluntario** y se decide en cada grupo. Si lo activas, el grupo ve qué días registraste un entrenamiento y tus hitos, sólo desde ese momento. **Nunca** ve pesos, repeticiones, ejercicios, notas, dolor, lesiones ni datos de salud. Si lo desactivas, tu actividad desaparece del grupo.
+- **Compartir es voluntario** y se decide en cada grupo. Si lo activas, el grupo ve qué días registraste un entrenamiento y tus hitos, sólo desde ese momento. Si además activas «Mostrar también qué he entrenado» (aparte y apagado por defecto; *implementado, pendiente de publicar en el servidor*), ve los músculos y los ejercicios de cada día. **Nunca** ve pesos, repeticiones, series, notas, dolor, lesiones ni datos de salud. Si lo desactivas, tu actividad desaparece del grupo.
 - Puedes dar un **ánimo** a otra persona y el grupo puede ponerse un **reto mensual** conjunto. No hay clasificación, comentarios ni mensajes.
 - Puedes salir cuando quieras, bloquear a alguien y denunciar. La edad mínima es de 16 años, que se declara y no se comprueba.
 
