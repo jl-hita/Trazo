@@ -23,7 +23,10 @@ public sealed partial class CommunityService
             .Select(m => new MemberView(m.Id, m.Alias, m.Role, m.UserId == userId, mine.Contains(m.UserId))).ToList();
         var taken = snapshot.Challenges.Where(c => c.Month == month).Select(c => c.Kind).ToList();
         var templates = me.Role == CommunityRoles.Admin && taken.Count < CommunityRules.MaxChallengesPerMonth && members.Count >= 2
-            ? CommunityChallengeKinds.All.Except(taken).Select(k => new ChallengeTemplate(k, CommunityRules.Targets(k, members.Count))).ToList()
+            // Only what the group can still reach this month: late in the month some targets, or all of them, drop out.
+            ? CommunityChallengeKinds.All.Except(taken)
+                .Select(k => new ChallengeTemplate(k, CommunityRules.Targets(k, members.Count).Where(t => Reachable(snapshot, groupId, k, t, today)).ToList()))
+                .Where(t => t.Targets.Count > 0).ToList()
             : [];
         return CommunityResult<GroupDetail>.Ok(new(group.Id, group.Name, group.Description, config.MaxMembers,
             new MeView(me.Id, me.Alias, me.Role, me.SharingSince != null, me.Muted, me.SharingDetailSince != null), members, challenges, templates));

@@ -55,6 +55,9 @@ if (!builder.Environment.IsEnvironment("Testing"))
 // Deletes Community complaints past their retention period once a day. Not run by the test host.
 if (!builder.Environment.IsEnvironment("Testing"))
     builder.Services.AddHostedService<CommunityRetentionWorker>();
+// Challenge notices: "ending soon" and "reached". Not run by the test host.
+if (!builder.Environment.IsEnvironment("Testing"))
+    builder.Services.AddHostedService<CommunityChallengeWorker>();
 // Deletes long-expired refresh tokens and sign-in challenges once a day. Not run by the test host.
 if (!builder.Environment.IsEnvironment("Testing"))
     builder.Services.AddHostedService<SessionRetentionWorker>();

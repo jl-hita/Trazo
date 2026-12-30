@@ -549,6 +549,50 @@ public sealed class CommunityApiTests : IDisposable
         await Code(await Client(a).DeleteAsync($"{Api}/groups/{group}/challenges/{id}"), HttpStatusCode.NotFound, "community_not_found");
     }
 
+    private List<CommunityNotice> Due()
+    {
+        using var scope = _factory.Services.CreateScope();
+        return scope.ServiceProvider.GetRequiredService<ICommunityService>().DueNoticesAsync(default).GetAwaiter().GetResult().ToList();
+    }
+
+    [Fact]
+    public async Task AGoalFirstSeenByAReading_IsStillNotified_AndOnlyOnce()
+    {
+        var a = await Member("ana");
+        var b = await Member("bea");
+        var group = await Group(a);
+        await Join(a, b, group);
+        var id = (await Json(await Client(a).PostAsJsonAsync($"{Api}/groups/{group}/challenges", new { kind = "shared_goal", target = 4 }))).GetProperty("id").GetGuid();
+        for (var day = 0; day < 4; day++) { Train(a); Train(b); NextDay(); }
+        var view = await Json(await Client(a).GetAsync($"{Api}/groups/{group}/challenges/{id}"));
+        Assert.Equal("achieved", view.GetProperty("status").GetString());
+        var notice = Assert.Single(Due(), n => n.Kind == "community-goal");
+        Assert.Equal(2, notice.UserIds.Count);
+        Assert.Empty(Due());
+    }
+
+    [Fact]
+    public async Task AChallengeAboutToEnd_IsRemindedOnce_AndOnlyWhatCanStillBeReachedIsOffered()
+    {
+        var a = await Member("ana");
+        var b = await Member("bea");
+        var group = await Group(a);
+        await Join(a, b, group);
+        var url = $"{Api}/groups/{group}/challenges";
+        await Json(await Client(a).PostAsJsonAsync(url, new { kind = "team_days", target = 12 }));
+        Assert.Empty(Due());                 // the start of the month
+        for (var day = 0; day < 2; day++) { Train(a); Train(b); NextDay(); }
+        NextDay(23);                         // 27 November: four days left, 4 days done and 8 possible
+        var notice = Assert.Single(Due());
+        Assert.Equal("community-ending", notice.Kind);
+        Assert.Empty(Due());
+
+        NextDay(3);                          // 30 November: two days done and one left, four are out of reach
+        var templates = (await Detail(a, group)).GetProperty("templates").EnumerateArray().Select(t => t.GetProperty("kind").GetString()).ToList();
+        Assert.DoesNotContain("shared_goal", templates);
+        await Code(await Client(a).PostAsJsonAsync(url, new { kind = "shared_goal", target = 4 }), HttpStatusCode.BadRequest, "community_invalid_challenge");
+    }
+
     [Fact]
     public async Task ChallengesAreLimited_AndAMissedOneEndsWithItsFigure()
     {

@@ -104,12 +104,14 @@ La actividad de entrenamiento puede llevar `workout` (códigos de músculo princ
 | Semanas constantes | N personas entrenan en 3 semanas distintas | cuenta personas, no días |
 | Meta compartida | todos los que comparten llegan a 4–12 días | mínimo dos personas |
 
-Máximo 2 por mes y grupo; hacen falta 2 miembros. El resultado se fija al conseguirse, o 3 días después de acabar el mes, y ya no cambia
+Máximo 2 por mes y grupo; hacen falta 2 miembros. Solo se ofrecen (y se admiten) los objetivos que aún pueden cumplirse entrenando todos
+los días que quedan. El resultado se fija al conseguirse, o 3 días después de acabar el mes, y ya no cambia
 aunque alguien salga. No hay obligación diaria ni ranking.
 
 ## 9. Notificaciones
 
-Alguien se une (al administrador), ánimos recibidos y objetivo conseguido. Se desactivan por tipo en los ajustes de Comunidad y por grupo
+Alguien se une (al administrador), ánimos recibidos, objetivo conseguido y reto a punto de acabar (una vez, en los últimos 5 días, a
+quien comparte, si aún puede cumplirse). `CommunityChallengeWorker` revisa cada hora lo que ninguna petición envía. Se desactivan por tipo en los ajustes de Comunidad y por grupo
 con «silenciar». No se piden permisos nuevos.
 
 Cada denuncia nueva avisa al personal verificado por push y correo, sin decir quién, a quién ni qué grupo (una repetida mientras sigue
@@ -151,9 +153,9 @@ Se mantienen: solo por invitación, alias por grupo, 2–8 miembros, 3 grupos, g
 
 ## 14. Limitaciones conocidas
 
-- Un reto puede empezarse a final de mes aunque ya no dé tiempo a cumplirlo.
-- Si alguien ve el reto conseguido antes de que se procese el aviso, la notificación de objetivo no se envía.
-- No hay aviso de «invitación recibida» (las invitaciones son enlaces fuera de la app) ni de «reto a punto de acabar».
+- No hay aviso de «invitación recibida» (las invitaciones son enlaces fuera de la app).
+- En los últimos días del mes puede no ofrecerse ningún reto, y la app no explica por qué.
+- El aviso de fin de reto se envía entre las 9 y las 19 h UTC, no según la zona de cada persona.
 - Con el interruptor apagado no se ven los grupos, así que no se puede salir desde la app; mientras tanto no se muestra nada a nadie.
 - La actividad se calcula al leer; si los grupos crecieran mucho habría que materializarla.
 - Las páginas públicas de funciones, privacidad y condiciones no se han modificado.

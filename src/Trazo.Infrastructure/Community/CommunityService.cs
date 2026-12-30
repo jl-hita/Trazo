@@ -193,6 +193,15 @@ public sealed partial class CommunityService(TrazoDbContext db, ICommunitySettin
             .Select(m => (IReadOnlyCollection<DateOnly>)snapshot.DaysOf(m).Where(d => d >= challenge.Month && d <= end).ToList()).ToList();
     }
 
+    private static bool Reachable(Snapshot snapshot, Guid groupId, string kind, int target, DateOnly today)
+    {
+        var month = CommunityRules.MonthOf(today);
+        var end = CommunityRules.EndOf(month);
+        return CommunityRules.Reachable(kind, target, snapshot.Members.Where(m => m.GroupId == groupId)
+            .Select(m => ((IReadOnlyCollection<DateOnly>)snapshot.DaysOf(m).Where(d => d >= month && d <= end).ToList(), m.SharingSince != null))
+            .ToList(), today, end);
+    }
+
     private static ChallengeView View(Snapshot snapshot, CommunityChallenge challenge, Guid viewer, DateOnly today)
     {
         var group = snapshot.Groups.First(g => g.Id == challenge.GroupId);
