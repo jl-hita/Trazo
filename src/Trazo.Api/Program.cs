@@ -490,6 +490,7 @@ app.MapAnalyticsEndpoints();
 app.MapReferralEndpoints();
 app.MapCommunityEndpoints();
 app.MapAdminCommunityEndpoints();
+app.MapAdminGlobalChallengeEndpoints();
 app.MapAdminFiscalEndpoints();
 app.MapMarketingEndpoints();
 app.MapErrorTicketEndpoints();

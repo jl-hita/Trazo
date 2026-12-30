@@ -452,6 +452,16 @@ export const UI_COPY = {
     resolutions: { dismiss: 'Descartada', remove_member: 'Persona expulsada', suspend_member: 'Persona suspendida', close_group: 'Grupo cerrado' },
     apply: 'Confirmar', cancel: 'Cancelar', empty: 'No hay denuncias.', loading: 'Cargando…'
   },
+  globalChallenges: {
+    title: 'Retos globales', help: 'Para todas las cuentas de Comunidad. Voluntarios, sin clasificación; la insignia conseguida no se pierde.',
+    new: 'Nuevo reto', titleEs: 'Nombre (español)', titleEn: 'Nombre (inglés)', textEs: 'Descripción (español)', textEn: 'Descripción (inglés)',
+    metric: 'Qué se mide', minPerWeek: 'Días de entreno por semana', startsOn: 'Empieza', endsOn: 'Termina',
+    bronze: 'Objetivo bronce', silver: 'Objetivo plata (opcional)', gold: 'Objetivo oro (opcional)', icon: 'Motivo de la insignia', color: 'Color',
+    metrics: { training_days: 'Días de entrenamiento', active_weeks: 'Semanas activas', cardio_days: 'Días de cardio', cardio_minutes: 'Minutos de cardio', cardio_km: 'Kilómetros de cardio' },
+    locked: 'Ya hay personas apuntadas: solo se pueden cambiar los textos y la insignia.',
+    publish: 'Publicar', save: 'Guardar', cancel: 'Cancelar', edit: 'Editar', delete: 'Borrar', confirmDelete: 'Confirmar borrado',
+    participants: 'apuntadas', badges: 'insignias', empty: 'Todavía no hay retos.'
+  },
   feedback: {
     eyebrow: 'Soporte',
     title: 'Comentarios',

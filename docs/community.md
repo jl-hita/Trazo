@@ -98,6 +98,18 @@ Tipos: entrenamiento registrado, hito, incorporación y reto conseguido. Se mues
 interruptor y los mismos filtros; los ánimos solo se pueden dar sobre los últimos 30 días.
 La actividad de entrenamiento puede llevar `workout` (códigos de músculo principales y secundarios y nombres de ejercicio en el idioma de quien mira), calculado al leer: ejercicios con alguna serie completada, varios entrenos del día en una tarjeta, sin ejercicios que ya no estén en el catálogo. No tiene campos para cifras. El título de la sesión no se envía (en un plan manual es texto libre). Se puede ver quién dio ánimos. Aviso de ánimos: como máximo uno cada 12 horas.
 
+## Retos globales
+
+Los publica el superadministrador desde la consola (Comunidad) para todas las cuentas que hayan aceptado las normas; no hace falta pertenecer a un grupo.
+
+- **Contenido:** nombre y descripción en español e inglés (quien use otro idioma ve el inglés), una insignia (motivo y color de un catálogo que dibuja la app; no se suben imágenes), fechas (hasta un año) y de uno a tres objetivos (bronce, plata, oro).
+- **Qué se mide:** días de entrenamiento, semanas activas (con N días de entreno), días de cardio, minutos de cardio o kilómetros de cardio. Un día cuenta una vez; de cardio suma como máximo 120 minutos o 100 km al día. No hay retos de kilos levantados.
+- **Participación:** voluntaria, sin clasificación y sin que nadie más vea el progreso. Cuentan los registros del periodo, aunque se apunte más tarde; los registrados más de 3 días después de terminar no cuentan.
+- **Insignias:** se guardan al alcanzar un nivel y no se pierden al dejar el reto ni al terminar. Se borran al eliminar la cuenta y salen en la exportación de datos.
+- **Cambios:** con personas apuntadas solo se pueden cambiar los textos y la insignia; un reto con insignias conseguidas no se puede borrar.
+- **Rutas:** `GET /global`, `POST`/`DELETE /global/{c}/me`; administración en `/api/v1/admin/community/challenges`.
+- Sin avisos push al publicar ni al conseguirlo.
+
 ## 8. Retos mensuales
 
 | Tipo | Objetivo | Medida contra el acaparamiento |

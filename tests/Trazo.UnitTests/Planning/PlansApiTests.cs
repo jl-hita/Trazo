@@ -41,7 +41,7 @@ internal static class PlanTestSchema
 {
     private static readonly string[] Tables = ["training_plans", "training_plan_phases", "training_mesocycles", "planned_sessions", "workout_logs", "workout_set_logs", "plan_adaptations", "plan_engine_facts", "muscle_week_observations", "longitudinal_decisions", "engine_research_observations", "engine_research_decisions", "frequency_proposals", "plan_review_requests", "plan_review_messages", "plan_session_adjustments", "engine_contribution_sets", "engine_priority_models", "engine_selection_rules", "engine_configs", "engine_activations", "engine_audit_events", "engine_audit_actors", "pain_holds",
         // Account deletion and export read them too.
-        "community_profiles", "community_groups", "community_memberships", "community_invites", "community_bans", "community_kudos", "community_blocks", "community_reports", "community_challenges"];
+        "community_profiles", "community_groups", "community_memberships", "community_invites", "community_bans", "community_kudos", "community_blocks", "community_reports", "community_challenges", "community_global_challenges", "community_global_entries"];
 
     public static void Create(SetupFixture fixture)
     {

@@ -5,13 +5,14 @@ import { UiButtonComponent } from '../../shared/ui/ui-button.component';
 import { AuthService } from '../../core/auth.service';
 import { errorMessage } from '../../core/api-error';
 import { UI_COPY } from '../../core/ui-copy';
+import { GlobalChallengesComponent } from './global-challenges.component';
 import { CommunityAdminApi, CommunityAdminSettings, CommunityReportItem, CommunityResolution } from './community.api';
 
 /** Moderation of the private groups (administrators), and the switch and limits of Community (superadmin). */
 @Component({
   selector: 'trazo-community-page',
   standalone: true,
-  imports: [FormsModule, DatePipe, UiButtonComponent],
+  imports: [FormsModule, DatePipe, UiButtonComponent, GlobalChallengesComponent],
   encapsulation: ViewEncapsulation.None,
   styleUrl: './community.page.scss',
   templateUrl: './community.page.html'

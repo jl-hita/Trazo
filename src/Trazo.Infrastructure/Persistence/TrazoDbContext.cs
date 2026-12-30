@@ -44,6 +44,8 @@ public sealed class TrazoDbContext(DbContextOptions<TrazoDbContext> options) : D
     public DbSet<Trazo.Domain.Community.CommunityBlock> CommunityBlocks => Set<Trazo.Domain.Community.CommunityBlock>();
     public DbSet<Trazo.Domain.Community.CommunityReport> CommunityReports => Set<Trazo.Domain.Community.CommunityReport>();
     public DbSet<Trazo.Domain.Community.CommunityChallenge> CommunityChallenges => Set<Trazo.Domain.Community.CommunityChallenge>();
+    public DbSet<Trazo.Domain.Community.CommunityGlobalChallenge> CommunityGlobalChallenges => Set<Trazo.Domain.Community.CommunityGlobalChallenge>();
+    public DbSet<Trazo.Domain.Community.CommunityGlobalEntry> CommunityGlobalEntries => Set<Trazo.Domain.Community.CommunityGlobalEntry>();
     public DbSet<Trazo.Domain.Waitlist.WaitlistEntry> WaitlistEntries => Set<Trazo.Domain.Waitlist.WaitlistEntry>();
     public DbSet<Trazo.Domain.Support.ErrorTicket> ErrorTickets => Set<Trazo.Domain.Support.ErrorTicket>();
     public DbSet<Trazo.Domain.Support.ErrorReportOutboxItem> ErrorReportOutbox => Set<Trazo.Domain.Support.ErrorReportOutboxItem>();

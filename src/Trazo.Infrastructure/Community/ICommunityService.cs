@@ -31,4 +31,7 @@ public interface ICommunityService
     Task<IReadOnlyList<CommunityNotice>> AfterWorkoutAsync(Guid userId, CancellationToken ct);
     Task<IReadOnlyList<CommunityNotice>> DueNoticesAsync(CancellationToken ct);
     Task<CommunityResult<ActivityMonth>> HistoryAsync(Guid userId, Guid groupId, string? month, CancellationToken ct);
+    Task<CommunityResult<GlobalView>> GlobalAsync(Guid userId, CancellationToken ct);
+    Task<CommunityResult<bool>> JoinGlobalAsync(Guid userId, Guid challengeId, CancellationToken ct);
+    Task<CommunityResult<bool>> LeaveGlobalAsync(Guid userId, Guid challengeId, CancellationToken ct);
 }
