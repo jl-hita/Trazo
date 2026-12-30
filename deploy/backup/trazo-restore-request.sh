@@ -10,7 +10,9 @@ umask 077
 # La clave privada age llega solo por /run (tmpfs) y se destruye al terminar.
 
 REQ_DIR="${TRAZO_REQUEST_DIR:-/run/trazo}"
-STATUS_DIR="${BACKUP_STATUS_DIR:-/var/lib/trazo}"
+STATUS_DIR="${BACKUP_STATUS_DIR:-/var/lib/trazo-status}"
+# Solo root escribe aqui: en un directorio del usuario del servicio, un enlace simbolico redirigiria lo que escribe root.
+if [[ -z "${BACKUP_STATUS_DIR:-}" ]]; then install -d -o root -g trazo -m 0750 "$STATUS_DIR" 2>/dev/null || true; fi
 SAFE_DIR="${TRAZO_PRE_RESTORE_DIR:-/var/backups/trazo-pre-restore}"
 TEST_DB="trazo_restore_test"
 RESTORE_BIN="${TRAZO_RESTORE_BIN:-/usr/local/sbin/trazo-restore}"
@@ -26,7 +28,7 @@ write_status() { # state message
   printf '{"state":"%s","mode":"%s","copy":"%s","startedAt":"%s","finishedAt":%s,"message":"%s"}\n' \
     "$1" "$mode" "$copy" "$started_at" \
     "$([[ "$1" == running ]] && echo null || echo "\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"")" "$(json_escape "$2")" > "$tmp"
-  chmod 0640 "$tmp"; chown trazo:trazo "$tmp" 2>/dev/null || true
+  chmod 0640 "$tmp"; chown root:trazo "$tmp" 2>/dev/null || true
   mv -f "$tmp" "$target"
 }
 finish() {

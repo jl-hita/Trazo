@@ -31,11 +31,13 @@ started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 work="$(mktemp -d /var/tmp/trazo-backup.XXXXXX)"
 
 # Como termino la ultima ejecucion, para el panel de la consola de administracion (la API lo lee; docs/backups.md).
-STATUS_DIR="${BACKUP_STATUS_DIR:-/var/lib/trazo}"
+STATUS_DIR="${BACKUP_STATUS_DIR:-/var/lib/trazo-status}"
+# Solo root escribe aqui: en un directorio del usuario del servicio, un enlace simbolico redirigiria lo que escribe root.
+if [[ -z "${BACKUP_STATUS_DIR:-}" ]]; then install -d -o root -g trazo -m 0750 "$STATUS_DIR" 2>/dev/null || true; fi
 step="preparacion"
 finished_ok=0
 # Marca "en curso" para el panel (lo borra finish).
-if [[ -d "$STATUS_DIR" ]]; then touch "$STATUS_DIR/backup-running" && chown trazo:trazo "$STATUS_DIR/backup-running" 2>/dev/null || true; fi
+if [[ -d "$STATUS_DIR" ]]; then touch "$STATUS_DIR/backup-running" && chown root:trazo "$STATUS_DIR/backup-running" 2>/dev/null && chmod 0640 "$STATUS_DIR/backup-running" || true; fi
 json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr '\n\t' '  '; }
 write_last_run() { # ok(true|false) copia error
   local target="$STATUS_DIR/backup-last-run.json" tmp error="null"
@@ -44,7 +46,7 @@ write_last_run() { # ok(true|false) copia error
   tmp="$(mktemp "$target.XXXXXX")" || return 0
   printf '{"ok":%s,"startedAt":"%s","finishedAt":"%s","copy":"%s","error":%s}\n' \
     "$1" "$started_at" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$2" "$error" > "$tmp"
-  chmod 0640 "$tmp"; chown trazo:trazo "$tmp" 2>/dev/null || true
+  chmod 0640 "$tmp"; chown root:trazo "$tmp" 2>/dev/null || true
   mv -f "$tmp" "$target"
 }
 finish() {

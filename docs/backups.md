@@ -112,8 +112,8 @@ Borra `/var/tmp/r` al terminar: contiene secretos en claro.
 última copia con su antigüedad y tamaño, cómo terminó la última ejecución (con su error si falló) y la lista de copias
 en Drive, marcando las de domingo como semanales.
 
-La API no habla con Drive ni tiene credenciales. Lee dos ficheros pequeños que dejan los scripts en `/var/lib/trazo`
-(0640, `trazo:trazo`; ruta cambiable con `Backups__StatusPath`):
+La API no habla con Drive ni tiene credenciales. Lee dos ficheros pequeños que dejan los scripts en `/var/lib/trazo-status`
+(carpeta `root:trazo` 0750, ficheros 0640; ruta cambiable con `Backups__StatusPath` y `BACKUP_STATUS_DIR`):
 
 | Fichero | Lo escribe | Contenido |
 |---|---|---|
@@ -129,7 +129,7 @@ Tras actualizar los scripts, el panel se rellena con la siguiente copia o con `s
 
 - **Hacer copia ahora**: la API crea `/run/trazo/backup-now`; `trazo-backup-now.path` (systemd, root) lo ve y arranca
   `trazo-backup.service`, que sube la copia a Drive como la diaria. Mientras corre, el script deja `backup-running` en
-  `/var/lib/trazo` y el panel lo muestra.
+  `/var/lib/trazo-status` y el panel lo muestra.
 - **Restaurar** (botón en cada copia). Como el servidor solo tiene la clave pública, el diálogo pide **pegar la clave
   privada** (vale el fichero entero de `age-keygen`). Va por HTTPS en esa petición, la API la deja en `/run/trazo`
   (tmpfs, 0600, `RuntimeDirectory` de `trazo.service`), `trazo-restore-request.path` lanza `trazo-restore-request` (root),
@@ -140,7 +140,7 @@ Tras actualizar los scripts, el panel se rellena con la siguiente copia o con `s
     equivocada o una copia dañada falla *antes* de parar nada), guarda un volcado previo en `/var/backups/trazo-pre-restore`
     (root, últimos 3), para `trazo`, restaura la base y las claves de Data Protection, y arranca `trazo`. **No** restaura
     `trazo.env` (se conserva el actual). Si la restauración falla, recupera el volcado previo y arranca `trazo`.
-- El resultado queda en `/var/lib/trazo/backup-restore-status.json` y el panel lo enseña (la API está parada unos minutos
+- El resultado queda en `/var/lib/trazo-status/backup-restore-status.json` y el panel lo enseña (la API está parada unos minutos
   en una restauración en producción; la página sigue consultando y vuelve sola).
 - Instalación en un servidor que ya tiene los backups: `sudo bash deploy/scripts/install-trazo-backup.sh` (instala las
   unidades `.path`, reinstala `trazo.service` con `RuntimeDirectory=trazo` y las activa) y **reiniciar `trazo` una vez**
