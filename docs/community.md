@@ -73,7 +73,8 @@ Límites de frecuencia: 120 peticiones por minuto; 15 por minuto en las rutas qu
 - Toda operación parte de la pertenencia del solicitante, comprobada en el servidor. Un grupo ajeno responde igual que uno inexistente.
 - Antes de aceptar una invitación solo se ve el nombre del grupo y cuántas personas tiene.
 - Código de 10 caracteres aleatorios; se guarda solo su hash. Inexistente, caducado, usado, revocado, rechazado, expulsado o bloqueado
-  responden igual (`community_invite_invalid`).
+  responden igual (`community_invite_invalid`). Única excepción: quien entró con ese código y sigue en el grupo recibe
+  `community_already_member`.
 - El código se consume con una actualización condicional dentro de una transacción con bloqueo: dos personas no entran con el mismo.
 - Los ánimos solo se aceptan sobre actividad que el solicitante puede ver; el identificador recibido no se da por bueno.
 - El consentimiento social es independiente del de analítica y del de salud.
