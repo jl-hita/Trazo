@@ -234,9 +234,10 @@ FUNC_SMOKE_ATTEMPTS="${FUNC_SMOKE_ATTEMPTS:-3}"
 FUNC_SMOKE_RETRY_SECONDS="${FUNC_SMOKE_RETRY_SECONDS:-3}"
 FUNC_SMOKE_LAUNCH_MAX_SECONDS="${FUNC_SMOKE_LAUNCH_MAX_SECONDS:-10}"   # un intento que dura más ya llegó a ejecutarse: no es un fallo de lanzamiento
 
-# Una sola llamada a systemd-run. Estilo "pipe": --pipe reenvía la salida estándar (mecanismo original). Estilo "file": sin --pipe, la
-# salida va directa a un fichero (StandardOutput=truncate:), el mismo mecanismo que funcionó en el dry-run de captura; el fichero se crea
-# antes con modo 0666 para que PID 1 pueda abrirlo sea cual sea el usuario del servicio.
+# Una sola llamada a systemd-run. Estilo "file" (el principal): la salida del motor va directa a un fichero (StandardOutput=truncate:), que se
+# crea antes con modo 0666 para que PID 1 pueda abrirlo sea cual sea el usuario del servicio; lo que diga el propio systemd-run queda en
+# "$out.launch". Estilo "pipe" (último recurso): --pipe reenvía la salida estándar. Con el runner del servidor, --pipe falla siempre con
+# "Connection reset by peer" (causa probable, sin confirmar: SELinux al entregar las tuberías a systemd).
 engine_functional_smoke_run() {
   local out="$1" style="$2" common
   common=(--quiet --wait --collect --unit="trazo-functional-smoke-$$-$RANDOM"
@@ -246,7 +247,7 @@ engine_functional_smoke_run() {
   if [[ "$style" == file ]]; then
     : > "$out"; chmod 0666 "$out" 2>/dev/null || true
     systemd-run "${common[@]}" -p StandardOutput="truncate:$out" -p StandardError="truncate:$out" \
-      "$DOTNET_BIN" "$CURRENT/Trazo.Api.dll" --engine-functional-smoke < /dev/null > /dev/null 2>&1
+      "$DOTNET_BIN" "$CURRENT/Trazo.Api.dll" --engine-functional-smoke < /dev/null > "$out.launch" 2>&1
   else
     systemd-run --pipe "${common[@]}" \
       "$DOTNET_BIN" "$CURRENT/Trazo.Api.dll" --engine-functional-smoke > "$out" 2>&1
@@ -272,11 +273,12 @@ engine_smoke_diagnostics() {
 
 # Éxito solo si la salida declara passed=true. Si el motor llegó a ejecutarse y respondió (la salida contiene "passed", correcta o no) el
 # resultado es definitivo y NO se reintenta (un check fallido es un fallo real). Si systemd-run no llegó a lanzar la unidad (sin respuesta del
-# motor) se registra el diagnóstico y se reintenta: los intentos 1..N-1 con --pipe y el último en estilo "file".
+# motor) se registra el diagnóstico y se reintenta: los intentos 1..N-1 en estilo "file" y el último con --pipe.
 engine_functional_smoke_ok() {
   local out="$1" attempt=1 style rc started elapsed
   while (( attempt <= FUNC_SMOKE_ATTEMPTS )); do
-    if (( attempt < FUNC_SMOKE_ATTEMPTS )); then style=pipe; else style=file; fi
+    if (( attempt < FUNC_SMOKE_ATTEMPTS )); then style=file; else style=pipe; fi
+    rm -f "$out.launch"
     started=$SECONDS; rc=0; engine_functional_smoke_run "$out" "$style" || rc=$?; elapsed=$(( SECONDS - started ))
     if (( rc == 0 )) && grep -Eq '"passed":[[:space:]]*true' "$out" 2>/dev/null; then
       (( attempt == 1 )) || say "AVISO: el smoke funcional pasó en el intento $attempt/$FUNC_SMOKE_ATTEMPTS (estilo $style) tras fallos de lanzamiento de systemd-run."
@@ -284,7 +286,7 @@ engine_functional_smoke_ok() {
     fi
     if grep -Eq '"passed"[[:space:]]*:' "$out" 2>/dev/null; then return 1; fi
     if (( elapsed > FUNC_SMOKE_LAUNCH_MAX_SECONDS )); then say "ERROR: el smoke funcional se ejecutó $elapsed s sin dar un resultado (tiempo agotado o proceso muerto); no se reintenta."; return 1; fi
-    say "AVISO: systemd-run no lanzó el smoke funcional en el intento $attempt/$FUNC_SMOKE_ATTEMPTS (estilo $style, código $rc): $(head -c 300 "$out" 2>/dev/null | tr '\n' ' ')"
+    say "AVISO: systemd-run no lanzó el smoke funcional en el intento $attempt/$FUNC_SMOKE_ATTEMPTS (estilo $style, código $rc): $(cat "$out.launch" "$out" 2>/dev/null | head -c 300 | tr '\n' ' ')"
     engine_smoke_diagnostics
     (( attempt >= FUNC_SMOKE_ATTEMPTS )) || sleep "$FUNC_SMOKE_RETRY_SECONDS"
     attempt=$(( attempt + 1 ))
