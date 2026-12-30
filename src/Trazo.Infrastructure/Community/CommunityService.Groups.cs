@@ -208,6 +208,19 @@ public sealed partial class CommunityService
     }
 
     /// <summary>
+    /// Why a code that cannot be used is refused. Whoever got in with it and is still in the group is told so (opening the link again is
+    /// common); everyone else gets the same answer as for an unknown code.
+    /// </summary>
+    private async Task<CommunityError> RefusalAsync(Guid userId, string? code, CancellationToken ct)
+    {
+        if (CommunityRules.NormalizeCode(code) is not { } normalized) return CommunityError.InviteInvalid;
+        var hash = CommunityRules.Hash(normalized);
+        var mine = await db.CommunityInvites.AnyAsync(i => i.CodeHash == hash && i.UsedByUserId == userId
+            && db.CommunityMemberships.Any(m => m.GroupId == i.GroupId && m.UserId == userId), ct);
+        return mine ? CommunityError.AlreadyMember : CommunityError.InviteInvalid;
+    }
+
+    /// <summary>
     /// The usable invitation behind a code, for this account. Unknown, expired, revoked, used, declined, banned and blocked all come out
     /// the same, so a code tells nothing to someone who should not have it.
     /// </summary>
@@ -232,7 +245,7 @@ public sealed partial class CommunityService
         var config = await settings.GetAsync(ct);
         if (!config.Enabled) return CommunityResult<InvitePreview>.Fail(CommunityError.Disabled);
         if ((await ProfileAsync(userId, ct))?.SuspendedAt != null) return CommunityResult<InvitePreview>.Fail(CommunityError.Suspended);
-        if (await UsableInviteAsync(userId, code, ct) is not { } invite) return CommunityResult<InvitePreview>.Fail(CommunityError.InviteInvalid);
+        if (await UsableInviteAsync(userId, code, ct) is not { } invite) return CommunityResult<InvitePreview>.Fail(await RefusalAsync(userId, code, ct));
         if (await db.CommunityMemberships.AnyAsync(m => m.GroupId == invite.GroupId && m.UserId == userId, ct))
             return CommunityResult<InvitePreview>.Fail(CommunityError.AlreadyMember);
         var name = await db.CommunityGroups.Where(g => g.Id == invite.GroupId).Select(g => g.Name).FirstAsync(ct);
@@ -244,7 +257,7 @@ public sealed partial class CommunityService
     {
         if (await GateAsync(userId, ct) is { } gate) return CommunityResult<Guid>.Fail(gate);
         if (CommunityRules.CleanText(alias, 2, 24) is not { } cleanAlias) return CommunityResult<Guid>.Fail(CommunityError.InvalidAlias);
-        if (await UsableInviteAsync(userId, code, ct) is not { } found) return CommunityResult<Guid>.Fail(CommunityError.InviteInvalid);
+        if (await UsableInviteAsync(userId, code, ct) is not { } found) return CommunityResult<Guid>.Fail(await RefusalAsync(userId, code, ct));
         var config = await settings.GetAsync(ct);
         var groupId = found.GroupId;
         var notify = new List<Guid>();
@@ -279,7 +292,7 @@ public sealed partial class CommunityService
     public async Task<CommunityResult<bool>> DeclineInviteAsync(Guid userId, string? code, CancellationToken ct)
     {
         if (!(await settings.GetAsync(ct)).Enabled) return CommunityResult<bool>.Fail(CommunityError.Disabled);
-        if (await UsableInviteAsync(userId, code, ct) is not { } invite) return CommunityResult<bool>.Fail(CommunityError.InviteInvalid);
+        if (await UsableInviteAsync(userId, code, ct) is not { } invite) return CommunityResult<bool>.Fail(await RefusalAsync(userId, code, ct));
         if (await db.CommunityMemberships.AnyAsync(m => m.GroupId == invite.GroupId && m.UserId == userId, ct))
             return CommunityResult<bool>.Fail(CommunityError.AlreadyMember);
         var now = clock.GetUtcNow();

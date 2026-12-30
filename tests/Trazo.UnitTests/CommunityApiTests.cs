@@ -365,6 +365,11 @@ public sealed class CommunityApiTests : IDisposable
         var used = await Invite(a, group);
         await Json(await Accept(b, used));
         await Code(await Accept(c, used), HttpStatusCode.NotFound, "community_invite_invalid");
+        // Whoever got in with it is told they are in, on every door; once out of the group it is just a spent code.
+        await Code(await Client(b).PostAsJsonAsync($"{Api}/invites/preview", new { code = used }), HttpStatusCode.Conflict, "community_already_member");
+        await Code(await Accept(b, used), HttpStatusCode.Conflict, "community_already_member");
+        await Code(await Client(b).PostAsJsonAsync($"{Api}/invites/decline", new { code = used }), HttpStatusCode.Conflict, "community_already_member");
+        await Code(await Client(c).PostAsJsonAsync($"{Api}/invites/preview", new { code = used }), HttpStatusCode.NotFound, "community_invite_invalid");
         await Code(await Accept(b, await Invite(a, group)), HttpStatusCode.Conflict, "community_already_member");
 
         var revoked = await Json(await Client(a).PostAsync($"{Api}/groups/{group}/invites", null));
