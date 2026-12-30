@@ -93,7 +93,9 @@ se usaron se borran. Quien es expulsado (por el administrador o por moderación)
 
 ## 7. Actividad y ánimos
 
-Tipos: entrenamiento registrado, hito, incorporación y reto conseguido. Se muestran los últimos 30 días, paginados.
+Tipos: entrenamiento registrado, hito, incorporación y reto conseguido. Se muestran los últimos 30 días, paginados
+(`/activity`). El historial completo se lee mes a mes (`/history?month=aaaa-mm`), con lo que cada miembro ha compartido desde que activó el
+interruptor y los mismos filtros; los ánimos solo se pueden dar sobre los últimos 30 días.
 La actividad de entrenamiento puede llevar `workout` (códigos de músculo principales y secundarios y nombres de ejercicio en el idioma de quien mira), calculado al leer: ejercicios con alguna serie completada, varios entrenos del día en una tarjeta, sin ejercicios que ya no estén en el catálogo. No tiene campos para cifras. El título de la sesión no se envía (en un plan manual es texto libre). Se puede ver quién dio ánimos. Aviso de ánimos: como máximo uno cada 12 horas.
 
 ## 8. Retos mensuales

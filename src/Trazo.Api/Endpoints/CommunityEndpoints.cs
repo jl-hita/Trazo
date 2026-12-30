@@ -58,6 +58,8 @@ public static class CommunityEndpoints
 
         api.MapGet("/groups/{groupId:guid}/activity", (Guid groupId, string? cursor, int? take, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
             Run(p, u => s.ActivityAsync(u, groupId, cursor, take ?? 20, ct)));
+        api.MapGet("/groups/{groupId:guid}/history", (Guid groupId, string? month, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
+            Run(p, u => s.HistoryAsync(u, groupId, month, ct)));
         api.MapPut("/groups/{groupId:guid}/activity/{activityId}/kudos", (Guid groupId, string activityId, ClaimsPrincipal p, ICommunityService s, IBackgroundWork background, CancellationToken ct) =>
             Run(p, u => s.SetKudosAsync(u, groupId, activityId, true, ct), background));
         api.MapDelete("/groups/{groupId:guid}/activity/{activityId}/kudos", (Guid groupId, string activityId, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
