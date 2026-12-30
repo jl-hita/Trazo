@@ -79,7 +79,7 @@ internal static class SeqReport
         string[] goals = ["Hypertrophy", "Strength"];
         bool Goal(SeqResult r, string g) => r.Scenario.Profile.Goal.ToString() == g;
 
-        Line($"f5.9 sequential shadow evaluation | start-sha={startSha} engine={TrainingProgramGenerator.EngineVersion} candidate-set={PriorityCandidateSet.SetId} rule=f5.7-candidate-1");
+        Line($"f5.9 sequential shadow evaluation | start-sha={startSha} engine={Trazo.Application.EngineConfig.EngineConfigManifest.LegacyEngineVersion} candidate-set={PriorityCandidateSet.SetId} rule=f5.7-candidate-1");
         Line("walks: A = the rule in force, B = the same generator with its holes steered by the F5.7 rule; each walk feeds its own blocks to its own next block; A-on-state-of-B = the rule in force run from B's state at every block");
         Line($"scenarios={results.Count} complete={complete.Count} blocks-per-walk={SeqRunner.Blocks} walks-per-scenario=3 steering-faults={results.Sum(r => r.B.Blocks.Sum(b => b.Faults))} blocks-not-generated={results.Sum(r => new[] { r.A, r.B, r.RuleOnStateOfB }.Sum(w => w.Blocks.Count(b => !b.Generated)))}");
         Line($"initial-states-hash={Sha(string.Join("|", results.Select(r => r.Scenario.Name + ":" + string.Join(",", r.Initial.PreviousBlock.Order(StringComparer.Ordinal)) + ":" + string.Join(",", r.Initial.Discouraged.Order(StringComparer.Ordinal)))))[..16]} scenario-names-hash={Sha(string.Join("|", results.Select(r => r.Scenario.Name + "#" + r.Scenario.Seed)))[..16]}");

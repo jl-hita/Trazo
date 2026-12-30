@@ -88,11 +88,11 @@ public sealed class TrainingBlockProgressionTests
     }
 
     [Fact]
-    public void ABeginnerComingBackFromALighterBlockDoesNotStartFurtherFromFailureAgain()
+    public void ABeginnerNeverStartsFurtherFromFailureThanTheBase()
     {
         var first = Generate(weeks: 3, experience: TrainingExperience.Beginner);
         var back = Generate(weeks: 3, experience: TrainingExperience.Beginner, returns: true);
-        Assert.Equal(new[] { 4m }, Rir(first, 1).Distinct());
+        Assert.Equal(new[] { 3m }, Rir(first, 1).Distinct());
         Assert.Equal(new[] { 3m }, Rir(back, 1).Distinct());
         Assert.Equal(Rir(first, 3), Rir(back, 3));
         // Volume still eases in.

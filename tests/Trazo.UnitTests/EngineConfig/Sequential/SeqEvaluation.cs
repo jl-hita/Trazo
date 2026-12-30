@@ -201,7 +201,7 @@ internal static class SeqRunner
         SeqObserver observer)
     {
         var slot = new MesocycleSlot(number, number, "accumulation", 1 + 4 * (number - 1), 4);
-        var generation = MesocycleGenerator.Generate(ProfileFor(scenario, number), scenario.Seed, slot, candidates, previousBlockExerciseIds: previous, observer: observer);
+        var generation = MesocycleGenerator.Generate(ProfileFor(scenario, number), scenario.Seed, slot, candidates, previousBlockExerciseIds: previous, observer: observer, rulesBeforeSpecificity: true);
         var faults = observer.Events.OfType<RunSummary>().LastOrDefault()?.ObserverFaults ?? 0;
         if (!generation.Succeeded) return new SeqBlock(number, false, [], [], [], faults);
         var sessions = generation.Sessions.Select(s => (IReadOnlyList<string>)PrescriptionJson.Read(s.PrescriptionJson).Select(x => x.ExerciseId).ToArray()).ToArray();

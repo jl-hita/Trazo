@@ -55,6 +55,9 @@ if (!builder.Environment.IsEnvironment("Testing"))
 // Deletes Community complaints past their retention period once a day. Not run by the test host.
 if (!builder.Environment.IsEnvironment("Testing"))
     builder.Services.AddHostedService<CommunityRetentionWorker>();
+// Deletes long-expired refresh tokens and sign-in challenges once a day. Not run by the test host.
+if (!builder.Environment.IsEnvironment("Testing"))
+    builder.Services.AddHostedService<SessionRetentionWorker>();
 builder.Services.AddSingleton<AuthTokenService>();
 builder.Services.AddSingleton<Trazo.Api.Overview.OverviewCache>();
 builder.Services.AddScoped<Trazo.Api.Overview.OverviewInsightsBuilder>();
@@ -236,6 +239,12 @@ builder.Services.AddRateLimiter(options =>
             account is null ? "ses|ip|" + (httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown") : "ses|user|" + account,
             _ => new FixedWindowRateLimiterOptions { PermitLimit = limit, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 });
     });
+    // The exercise catalog and its images are public: without a limit they can be downloaded in a loop at the server's expense.
+    // Wide, because one screen asks for many images and a mobile network shares an address among many people.
+    options.AddPolicy(ExerciseCatalogEndpoints.RateLimitPolicy, httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            "cat|" + Caller(httpContext),
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = ExerciseCatalogEndpoints.RequestsPerMinute, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
     options.AddPolicy("auth", httpContext =>
         RateLimitPartition.GetFixedWindowLimiter(
             httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
@@ -577,6 +586,7 @@ app.MapGet("/api/v1/exercises/{id}/images", async (string id, TrazoDbContext db,
         if (shouldClose) await connection.CloseAsync();
     }
 })
+.RequireRateLimiting(ExerciseCatalogEndpoints.RateLimitPolicy)
 .WithName("GetExerciseImageSlots");
 
 app.MapGet("/api/v1/exercises/{id}/images/{slot:int}", async (
@@ -607,6 +617,7 @@ app.MapGet("/api/v1/exercises/{id}/images/{slot:int}", async (
         if (shouldClose) await connection.CloseAsync();
     }
 })
+.RequireRateLimiting(ExerciseCatalogEndpoints.RateLimitPolicy)
 .WithName("GetExerciseImage");
 
 app.Run();

@@ -110,7 +110,7 @@ public sealed class EngineConfigStoreTests : IDisposable
         Assert.Equal(rule.Parameters["rotationPoolSize"],
             finder.GetField("RotationPoolSize", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetRawConstantValue()!.ToString());
         Assert.Equal(rule.Parameters["tolerancePriorityPenalty"], Trazo.Application.Planning.ExerciseTolerance.PriorityPenalty.ToString());
-        Assert.Equal("0.42.0", Trazo.Training.TrainingProgramGenerator.EngineVersion);
+        Assert.Equal("0.42.0", Trazo.Application.EngineConfig.EngineConfigManifest.LegacyEngineVersion);
     }
 
     // ---- publishing

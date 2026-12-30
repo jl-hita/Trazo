@@ -431,7 +431,7 @@ public sealed class LegacyCaptureTests : LegacyCaptureBase
         Assert.Equal(EngineVersion, TrainingProgramGenerator.EngineVersion);
     }
 
-    private const string EngineVersion = "0.42.0";
+    private const string EngineVersion = "0.43.0";
 
     private static string Render(MesocycleGeneration result) =>
         string.Join("\n", result.Sessions.Select(s => $"{s.WeekNumber}|{s.Date:yyyy-MM-dd}|{s.Day}|{s.Title}|{s.EstimatedDurationMinutes}|{s.PrescriptionJson}"))

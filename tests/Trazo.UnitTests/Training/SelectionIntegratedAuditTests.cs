@@ -204,7 +204,7 @@ public sealed class SelectionIntegratedAuditTests
         var plain = new Recorder();
         TrainingProgramGenerator.Generate(Strength(null), Real, plain);
         var plainEnd = plain.Events.OfType<GapResolved>().Single(e => e.GapId == $"a{plain.Events.OfType<ResultReturned>().Single().Attempt}/u0/s2/main0");
-        Assert.Equal(("LeadsSession", "P-07"), (plainEnd.Via, plainEnd.DecisiveRuleId));
+        Assert.Equal(("LeadsSession", (string?)null), (plainEnd.Via, plainEnd.DecisiveRuleId));   // only the lift itself is left to lead
         Assert.DoesNotContain(plainEnd.Losers, l => l.RuleId == "M-09");
     }
 

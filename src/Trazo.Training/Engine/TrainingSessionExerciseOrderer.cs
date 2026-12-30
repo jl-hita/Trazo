@@ -3,7 +3,7 @@ namespace Trazo.Training;
 /// <summary>
 /// Conservative, deterministic ordering pass for an already selected session.
 /// It does not select/remove exercises or change prescriptions, sets, loads or weekly volume.
-/// The first selected lift is fixed; main patterns stay before accessories and core stays last.
+/// The first selected lift is fixed; two-limb compounds come before one-leg work, that before accessories, and core stays last.
 /// Within those groups, it prefers lower overlap with muscles already used, with professional
 /// muscle priorities as a small tie-breaker rather than a reason to sacrifice a main lift.
 /// All weights are internal product heuristics, not evidence-derived thresholds.
@@ -13,7 +13,8 @@ internal static class TrainingSessionExerciseOrderer
     public static IReadOnlyList<TrainingExercisePrescription> Reorder(
         IReadOnlyList<TrainingExercisePrescription> exercises,
         IEnumerable<TrainingExerciseCandidate> catalog,
-        IReadOnlyList<TrainingMuscleVolumeTarget>? preferences)
+        IReadOnlyList<TrainingMuscleVolumeTarget>? preferences,
+        bool oneLegWithMainLifts = false)
     {
         if (exercises.Count < 3)
             return exercises;
@@ -29,6 +30,7 @@ internal static class TrainingSessionExerciseOrderer
         var original = exercises.OrderBy(x => x.Order).ToArray();
         var first = original[0];
         var main = new List<TrainingExercisePrescription>();
+        var singleLeg = new List<TrainingExercisePrescription>();
         var accessories = new List<TrainingExercisePrescription>();
         var core = new List<TrainingExercisePrescription>();
 
@@ -40,6 +42,8 @@ internal static class TrainingSessionExerciseOrderer
                     core.Add(exercise);
                 else if (candidate.MovementPattern == TrainingMovementPattern.Accessory)
                     accessories.Add(exercise);
+                else if (candidate.MovementPattern == TrainingMovementPattern.SingleLeg && !oneLegWithMainLifts)
+                    singleLeg.Add(exercise);
                 else
                     main.Add(exercise);
             }
@@ -52,6 +56,9 @@ internal static class TrainingSessionExerciseOrderer
 
         var result = new List<TrainingExercisePrescription>(original.Length) { first };
         AppendGreedy(main, result, candidates, preferenceWeights);
+        // One-leg work shares few muscles with anything heavy once counted by overlap alone, which put lunges before the squat:
+        // it goes after every two-limb compound, where fatigue costs less.
+        AppendGreedy(singleLeg, result, candidates, preferenceWeights);
         AppendGreedy(accessories, result, candidates, preferenceWeights);
         result.AddRange(core);
 

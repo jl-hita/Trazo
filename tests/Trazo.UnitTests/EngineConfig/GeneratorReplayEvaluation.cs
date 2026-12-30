@@ -67,7 +67,7 @@ internal static class GeneratorReplayEvaluation
         {
             var slot = new MesocycleSlot(number, number, "accumulation", 1 + 4 * (number - 1), 4);
             var recorder = new Recorder($"{scenario.Name}/b{number}");
-            var generation = MesocycleGenerator.Generate(scenario.Profile, scenario.Seed, slot, candidates, previousBlockExerciseIds: previous, observer: recorder);
+            var generation = MesocycleGenerator.Generate(scenario.Profile, scenario.Seed, slot, candidates, previousBlockExerciseIds: previous, observer: recorder, rulesBeforeSpecificity: true);
             if (!generation.Succeeded) { blocks.Add(new BlockOutcome(number, false, [], [], null)); break; }
             var sessions = generation.Sessions.Select(s => (IReadOnlyList<string>)PrescriptionJson.Read(s.PrescriptionJson).Select(e => e.ExerciseId).ToArray()).ToArray();
             var exercises = sessions.SelectMany(s => s).ToArray();
@@ -92,7 +92,7 @@ internal static class GeneratorReplayEvaluation
         var all = outcomes.SelectMany(o => o.Blocks.Where(b => b.Replay is not null).Select(b => (o.Scenario, Block: b))).ToList();
         var holes = all.SelectMany(x => x.Block.Replay!.Gaps.Select(g => (x.Scenario, x.Block, Gap: g))).ToList();
 
-        Line($"f5.8 shadow evaluation | engine={TrainingProgramGenerator.EngineVersion} candidate-set={PriorityCandidateSet.SetId} rule=f5.7-candidate-1 evidence={GeneratorReplay.Evidence}");
+        Line($"f5.8 shadow evaluation | engine={Trazo.Application.EngineConfig.EngineConfigManifest.LegacyEngineVersion} candidate-set={PriorityCandidateSet.SetId} rule=f5.7-candidate-1 evidence={GeneratorReplay.Evidence}");
         Line("note: an empty equipment list means the generator applies NO equipment filter; the F5.4 grid labels it \"none\" and it is reported here as unspecified(no-filter). Material really restricted to bodyweight is the family bodyweight-only.");
         Line($"scenarios={outcomes.Count} blocks-generated={all.Count} blocks-failed={outcomes.Sum(o => o.Blocks.Count(b => !b.Generated))} holes={holes.Count}");
         foreach (var family in outcomes.GroupBy(o => o.Scenario.Family).OrderBy(g => g.Key, StringComparer.Ordinal))

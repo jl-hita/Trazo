@@ -110,7 +110,7 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
             // Only the legacy configuration before anything was published has no row; its sealed content is checked below.
             if (id != EngineConfigManifest.LegacyConfigId)
                 throw new EngineConfigurationUnavailableException(EngineConfigFailure.Missing, "the configuration has no manifest.", id);
-            manifest = EngineConfigManifest.Legacy(TrainingProgramGenerator.EngineVersion);
+            manifest = EngineConfigManifest.Legacy(EngineConfigManifest.LegacyEngineVersion);
         }
         else
         {
@@ -249,7 +249,7 @@ public sealed class EngineConfigService(EngineConfigStore store, TimeProvider cl
         if (resolution.ConfigId is not { } id) return new(null, resolution);
         var row = await store.GetConfigAsync(id, ct);
         var manifest = row is null
-            ? (id == EngineConfigManifest.LegacyConfigId ? EngineConfigManifest.Legacy(TrainingProgramGenerator.EngineVersion) : null)
+            ? (id == EngineConfigManifest.LegacyConfigId ? EngineConfigManifest.Legacy(EngineConfigManifest.LegacyEngineVersion) : null)
             : new EngineConfigManifest(row.ConfigId, row.SchemaVersion, row.ContributionSet, row.PriorityModel, row.SelectionRule, row.EngineMin, row.ParentConfigId, row.ChangeKind);
         return new(manifest, manifest is null ? new(null, ConfigSource.NotReconstructible) : resolution);
     }

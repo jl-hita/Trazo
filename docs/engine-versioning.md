@@ -89,3 +89,14 @@ a full gym are unchanged. New plans and new blocks only.
 longer than the person's maximum (rests are shortened first, sets and accessories only if that is not enough), a hypertrophy week
 may add an accessory for a muscle under its range when there is time, and a shoulder priority goes to lateral raises. New plans and
 new blocks only; stored sessions are not rewritten. Weekly targets, set ceilings and coefficients are unchanged.
+
+`0.43.0`: order, main lift and beginners (`planning-engine.md`). Behaviour change (`minor`): one-leg work is ordered after the two-limb
+compounds; a strength session is built around the squat, deadlift or bench press itself when the profile can do it, instead of letting
+the plan seed pick a variation; without a declared lift, the squat and the bench press are also the second exposure of their pattern;
+a beginner's block no longer starts with an extra repetition in reserve. New plans and new
+blocks only; stored sessions are not rewritten.
+
+The legacy configuration stays sealed at `0.42.0` (`EngineConfigManifest.LegacyEngineVersion`): its hashes are stored in production and do
+not follow the running engine. A candidate published from now on records the running engine, so its manifest hash is not the one of an
+earlier rehearsal (`f9-rehearsal-report.md` was regenerated). `RulesBeforeSpecificity` reproduces the rules of `0.42.0` for recorded
+evaluations.

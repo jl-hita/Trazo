@@ -1,5 +1,7 @@
 # TRAZO — Arquitectura y funcionamiento técnico
 
+*Guías de TRAZO · **Guía técnica**.*
+
 **Strength, engineered.** · ADVANCED STRENGTH TRAINING
 
 Documento de referencia para desarrolladores. Describe el sistema tal como existe en `main` de `jl-hita/Trazo` (backend y consola de administración) y de `jl-hita/Trazo.Android` (aplicación) a **29 de diciembre de 2026**. Es autónomo: las ideas esenciales están aquí; los documentos complementarios que se citan sirven para profundizar, no para entender.
@@ -246,6 +248,21 @@ Se distinguen tres tipos de regla, porque su justificación es distinta:
 **Dos políticas de calendario, un único motor.** El plan *Calendar* avanza por semanas naturales; el plan *Sequence* avanza por orden de sesiones (la persona entrena los días que puede). El motor planifica una **unidad** cada vez: una semana en calendario; un **ciclo** (la lista cerrada de K sesiones de la división) en secuencia. El calendario es el caso K = N de la misma maquinaria. 1 188 planes clásicos fijados por *hash* (`ClassicalPlanGoldenTests`) garantizan que la refactorización no cambió ninguno.
 
 Divisiones admitidas: en calendario, cuerpo completo 2–4 días, torso/pierna 2 o 4, empuje/tirón/pierna 3, 5 o 6, automática 2–4; en secuencia, cuerpo completo 2–6, torso/pierna 2–6, empuje/tirón/pierna 3–6, automática 2–6 (`GET /plans/options` publica `splitSupport`).
+
+#### Orden, levantamiento principal y principiantes (motor 0.43.0)
+
+*Implementado y probado en rama; pendiente de fusionar y desplegar. Producción sigue en 0.42.0.* Los planes ya creados no cambian. Las evaluaciones históricas reproducen las reglas anteriores con una bandera de la petición, sin reescribir sus informes.
+
+| Regla | Conocimiento en que se apoya | Qué es decisión de producto |
+|---|---|---|
+| Los ejercicios a una pierna (zancada, búlgara) van **después** de los principales a dos piernas | El orden influye en la fuerza: se gana más en los ejercicios que se hacen primero; no se aprecia diferencia en hipertrofia (Nunes y cols. 2021, metaanálisis de 11 estudios) | Que lo primero deba ser el ejercicio a dos piernas, por ser el que más carga admite. Ningún estudio compara «zancada antes o después de sentadilla» |
+| En **fuerza**, el levantamiento principal de cada sesión es la variante más específica disponible (sentadilla, press de banca, peso muerto, press militar), sea cual sea la semilla | Especificidad: la fuerza mejora sobre todo en el gesto y la carga entrenados (ACSM 2009); las cargas altas dan más 1RM que las ligeras (Schoenfeld y cols. 2017) | Cuáles son esos cuatro levantamientos |
+| Fuerza avanzada: banca y sentadilla en **dos sesiones** semanales cuando no se ha declarado otro levantamiento | Más frecuencia se asocia a más fuerza, pero el efecto se explica sobre todo por el volumen y desaparece al igualarlo (Grgic y cols. 2018; el subgrupo de tren superior sí mostró efecto) | Se usa para repartir volumen y practicar el gesto, no porque la frecuencia por sí sola esté demostrada |
+| Principiantes: la semana 1 no se aleja más del fallo que la base (sin RIR 4) | La hipertrofia mejora al acercarse al fallo, la fuerza apenas varía (Robinson y cols. 2024); la gente tiende a quedarse corta al estimar las repeticiones que le quedan, y parece acertar más con experiencia (Steele y cols. 2017) | El valor concreto de RIR |
+
+**Lo que no se ha cambiado a propósito:** la preferencia por el jalón en polea frente a las dominadas en planes generales. Es decisión del propietario (29-12-2026): el jalón permite escoger la carga, progresar y calentar mejor en muchas personas. No se presenta como resultado de un estudio.
+
+El mismo cambio incluye dos medidas que no son de entrenamiento: borrado diario de sesiones de acceso caducadas y un límite de peticiones en el catálogo público (buena práctica de seguridad, OWASP API4, consumo de recursos sin límite).
 
 ### 4.2 Cómo se seleccionan los ejercicios
 
@@ -854,7 +871,7 @@ Para que nadie lo dé por existente. **No existe** (aunque haya diseño, servici
 
 ### 17.2 Referencias científicas citadas
 
-Todas verificadas contra Crossref; resúmenes leídos en Europe PMC; el expediente enumera las 28 con su tipo de estudio y limitaciones.
+Las del expediente muscular (28) se verificaron contra Crossref y se leyeron sus resúmenes en Europe PMC; el expediente las enumera con su tipo de estudio y limitaciones. Las añadidas con el motor 0.43.0 (orden, frecuencia, cargas, estimación del fallo, ACSM) se comprobaron el 30-12-2026 mediante búsqueda de sus registros y resúmenes, sin leer los textos completos.
 
 - Schoenfeld BJ, Ogborn D, Krieger JW. *J Sports Sci* 2017. DOI 10.1080/02640414.2016.1210197.
 - Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC. *Sports Med* 2026 (en línea 2025). DOI 10.1007/s40279-025-02344-w.
@@ -864,6 +881,11 @@ Todas verificadas contra Crossref; resúmenes leídos en Europe PMC; el expedien
 - Currier BS, et al. *Br J Sports Med* 2023. DOI 10.1136/bjsports-2023-106807.
 - Refalo MC, Helms ER, Trexler ET, Hamilton DL, Fyfe JJ. *Sports Med* 2023. DOI 10.1007/s40279-022-01784-y.
 - Grgic J, Schoenfeld BJ, Orazem J, Sabol F. *J Sport Health Sci* 2022. DOI 10.1016/j.jshs.2021.01.007.
+- Nunes JP, Grgic J, Cunha PM, et al. *Eur J Sport Sci* 2021 (orden de ejercicios). DOI 10.1080/17461391.2020.1733672.
+- Grgic J, Schoenfeld BJ, Davies TB, Lazinica B, Krieger JW, Pedisic Z. *Sports Med* 2018 (frecuencia y fuerza). DOI 10.1007/s40279-018-0872-x.
+- Schoenfeld BJ, Grgic J, Ogborn D, Krieger JW. *J Strength Cond Res* 2017 (cargas altas y bajas). DOI 10.1519/JSC.0000000000002200.
+- Steele J, Endres A, Fisher J, Gentil P, Giessing J. *PeerJ* 2017 (estimación de repeticiones hasta el fallo). DOI 10.7717/peerj.4105.
+- American College of Sports Medicine (Ratamess NA y cols.). *Med Sci Sports Exerc* 2009. DOI 10.1249/MSS.0b013e3181915670. ACSM publicó una actualización en 2026, **no revisada para este documento**.
 - Robinson ZP, Pelland JC, Remmert JF, Refalo MC, Jukic I, Steele J, Zourdos MC. *Sports Med* 2024. DOI 10.1007/s40279-024-02069-2.
 - Vigotsky AD, Halperin I, Lehman GJ, Trajano GS, Vieira TM. *Front Physiol* 2018. DOI 10.3389/fphys.2017.00985.
 - Kubo K, Ikebukuro T, Yata H. *Eur J Appl Physiol* 2019. DOI 10.1007/s00421-019-04181-y.

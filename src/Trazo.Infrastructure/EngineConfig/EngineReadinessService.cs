@@ -31,7 +31,7 @@ public sealed class EngineReadinessService(EngineConfigService config, EngineCon
             if (set is null || model is null)
                 return Log(new(EngineReadinessReason.Missing, null, "the sealed content of the configuration in force is not there."));
             // The anchors of the expected hashes: the legacy contribution set and priority model, whichever configuration is in force.
-            var legacy = EngineConfigManifest.Legacy(TrainingProgramGenerator.EngineVersion);
+            var legacy = EngineConfigManifest.Legacy(EngineConfigManifest.LegacyEngineVersion);
             var legacySet = await store.GetContributionSetAsync(legacy.ContributionSet, ct);
             var legacyModel = await store.GetPriorityModelAsync(legacy.PriorityModel, ct);
             return Log(EngineReadiness.Evaluate(snapshot, set, model, legacySet, legacyModel, expected));

@@ -169,10 +169,10 @@ internal static class ActivationProbe
         {
             var profile = new PlanProfile(goal, level, new DateOnly(2026, 11, 16), 12, Week.Take(days).ToList(), 60, tokens, [], [],
                 TrainingProgramSplit.Automatic, true, 4, PlanSchedulingMode.Calendar, 0, null, TrainingReadiness.Regular, 0);
-            var first = MesocycleGenerator.Generate(profile, seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), catalog);
+            var first = MesocycleGenerator.Generate(profile, seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), catalog, rulesBeforeSpecificity: true);
             if (!first.Succeeded) continue;
             var previous = first.Sessions.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson).Select(e => e.ExerciseId)).Distinct().ToArray();
-            var second = MesocycleGenerator.Generate(profile, seed, new MesocycleSlot(2, 1, "accumulation", 5, 4), catalog, previous, continuesPreviousBlock: true);
+            var second = MesocycleGenerator.Generate(profile, seed, new MesocycleSlot(2, 1, "accumulation", 5, 4), catalog, previous, continuesPreviousBlock: true, rulesBeforeSpecificity: true);
             if (!second.Succeeded) continue;
             pairs++;
             int Direct(MesocycleGeneration g) => g.Quality!.FunctionCoverage!.Single(c => c.WeekNumber == 3).Coverage.Functions.Where(f => f.Function.ToString() == "PosteriorDeltoid").Sum(f => f.DirectSets);
