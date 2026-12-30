@@ -24,6 +24,8 @@
   </article>
 }
 
+<trazo-global-challenges />
+
 <div class="cm-row">
   <select [attr.aria-label]="labels.filter" [ngModel]="resolved()" (ngModelChange)="showResolved($event)">
     <option [ngValue]="false">{{ labels.open }}</option>

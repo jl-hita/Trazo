@@ -124,3 +124,34 @@ public sealed class CommunityChallengeConfiguration : IEntityTypeConfiguration<C
         b.HasOne<CommunityGroup>().WithMany().HasForeignKey(x => x.GroupId).OnDelete(DeleteBehavior.Cascade);
     }
 }
+
+public sealed class CommunityGlobalChallengeConfiguration : IEntityTypeConfiguration<CommunityGlobalChallenge>
+{
+    public void Configure(EntityTypeBuilder<CommunityGlobalChallenge> b)
+    {
+        b.ToTable("community_global_challenges");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.TitleEs).HasMaxLength(60).IsRequired();
+        b.Property(x => x.TitleEn).HasMaxLength(60).IsRequired();
+        b.Property(x => x.TextEs).HasMaxLength(300).IsRequired();
+        b.Property(x => x.TextEn).HasMaxLength(300).IsRequired();
+        b.Property(x => x.Icon).HasMaxLength(20).IsRequired();
+        b.Property(x => x.Color).HasMaxLength(10).IsRequired();
+        b.Property(x => x.Metric).HasMaxLength(20).IsRequired();
+        b.HasIndex(x => x.EndsOn);
+    }
+}
+
+public sealed class CommunityGlobalEntryConfiguration : IEntityTypeConfiguration<CommunityGlobalEntry>
+{
+    public void Configure(EntityTypeBuilder<CommunityGlobalEntry> b)
+    {
+        b.ToTable("community_global_entries");
+        b.HasKey(x => x.Id);
+        b.HasIndex(x => new { x.UserId, x.ChallengeId }).IsUnique();
+        b.HasIndex(x => x.ChallengeId);
+        b.HasOne<CommunityGlobalChallenge>().WithMany().HasForeignKey(x => x.ChallengeId).OnDelete(DeleteBehavior.Cascade)
+            .HasConstraintName("FK_community_global_entries_challenge");
+        b.HasOne<TrazoUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+    }
+}

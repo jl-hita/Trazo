@@ -29,6 +29,11 @@ public static class CommunityEndpoints
             r is { AgeConfirmed: true, RulesAccepted: true }
                 ? Run(p, u => s.AcceptRulesAsync(u, ct))
                 : Task.FromResult(Problem(CommunityError.RulesRequired)));
+        api.MapGet("/global", (ClaimsPrincipal p, ICommunityService s, CancellationToken ct) => Run(p, u => s.GlobalAsync(u, ct)));
+        api.MapPost("/global/{challengeId:guid}/me", (Guid challengeId, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
+            Run(p, u => s.JoinGlobalAsync(u, challengeId, ct)));
+        api.MapDelete("/global/{challengeId:guid}/me", (Guid challengeId, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
+            Run(p, u => s.LeaveGlobalAsync(u, challengeId, ct)));
         api.MapGet("/settings", (ClaimsPrincipal p, ICommunityService s, CancellationToken ct) => Run(p, u => s.SettingsAsync(u, ct)));
         api.MapPut("/settings", (CommunityNotificationsRequest r, ClaimsPrincipal p, ICommunityService s, CancellationToken ct) =>
             Run(p, u => s.SaveNotificationsAsync(u, r.Kudos, r.Members, r.Challenges, ct)));

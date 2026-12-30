@@ -54,6 +54,7 @@ public static class AccountData
         [typeof(Trazo.Domain.Growth.ReferralRelationship)] = nameof(AccountExport.Referrals),
         [typeof(Trazo.Domain.Marketing.CampaignAttribution)] = nameof(AccountExport.Campaign),
         [typeof(Trazo.Domain.Waitlist.WaitlistEntry)] = nameof(AccountExport.Waitlist),
+        [typeof(Trazo.Domain.Community.CommunityGlobalEntry)] = nameof(AccountExport.Community),
         [typeof(Trazo.Domain.Community.CommunityProfile)] = nameof(AccountExport.Community),
         [typeof(Trazo.Domain.Community.CommunityMembership)] = nameof(AccountExport.Community),
         [typeof(Trazo.Domain.Community.CommunityKudos)] = nameof(AccountExport.Community),
@@ -80,7 +81,7 @@ public static class AccountData
         // Not linked to the account: matched by the account's email (the person may have joined the waitlist before registering).
         typeof(Trazo.Domain.Waitlist.WaitlistEntry),
         // TRAZO Community: all of it goes or is unlinked with the account (CommunityEraser).
-        typeof(Trazo.Domain.Community.CommunityProfile), typeof(Trazo.Domain.Community.CommunityMembership), typeof(Trazo.Domain.Community.CommunityKudos),
+        typeof(Trazo.Domain.Community.CommunityGlobalEntry), typeof(Trazo.Domain.Community.CommunityProfile), typeof(Trazo.Domain.Community.CommunityMembership), typeof(Trazo.Domain.Community.CommunityKudos),
         typeof(Trazo.Domain.Community.CommunityBlock), typeof(Trazo.Domain.Community.CommunityReport), typeof(Trazo.Domain.Community.CommunityInvite),
         typeof(Trazo.Domain.Community.CommunityBan)
     };
@@ -112,7 +113,7 @@ public static class AccountData
         // Business books of the owner: they refer to suppliers and customers, never to app users.
         typeof(Trazo.Domain.Fiscal.FiscalEntry), typeof(Trazo.Domain.Fiscal.FiscalClosure), typeof(Trazo.Domain.Fiscal.FiscalAuditEntry),
         // A group's name and its monthly challenge carry no user; the group is deleted when its last member leaves.
-        typeof(Trazo.Domain.Community.CommunityGroup), typeof(Trazo.Domain.Community.CommunityChallenge)
+        typeof(Trazo.Domain.Community.CommunityGroup), typeof(Trazo.Domain.Community.CommunityChallenge), typeof(Trazo.Domain.Community.CommunityGlobalChallenge)
     };
 }
 
@@ -508,12 +509,16 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         var created = await db.CommunityInvites.AsNoTracking().Where(i => i.CreatedByUserId == userId).Select(i => i.CreatedAt).ToListAsync(ct);
         var used = await db.CommunityInvites.AsNoTracking().Where(i => i.UsedByUserId == userId && i.UsedAt != null).Select(i => i.UsedAt!.Value).ToListAsync(ct);
         var removed = await db.CommunityBans.AsNoTracking().Where(b => b.UserId == userId).Select(b => b.CreatedAt).ToListAsync(ct);
-        if (profile is null && memberships.Count == 0 && reports.Count == 0 && removed.Count == 0) return null;
+        var challenges = await (from e in db.CommunityGlobalEntries.AsNoTracking()
+                                join c in db.CommunityGlobalChallenges on e.ChallengeId equals c.Id
+                                where e.UserId == userId
+                                select new ExportCommunityChallenge(c.TitleEs, e.JoinedAt, e.Level, e.AchievedAt)).ToListAsync(ct);
+        if (profile is null && memberships.Count == 0 && reports.Count == 0 && removed.Count == 0 && challenges.Count == 0) return null;
         return new ExportCommunity(
             profile?.AcceptedAt, profile?.NotifyKudos ?? true, profile?.NotifyMembers ?? true, profile?.NotifyChallenges ?? true, profile?.SuspendedAt,
             memberships.Select(m => new ExportCommunityGroup(names.GetValueOrDefault(m.GroupId, ""), m.Alias, m.Role, m.JoinedAt, m.SharingSince, m.Muted, m.SharingDetailSince)).ToList(),
             given, received, blocks.Select(b => new ExportCommunityBlock(b.Label, b.CreatedAt)).ToList(),
-            reports.Select(r => new ExportCommunityReport(r.GroupName, r.Alias, r.Reason, r.CreatedAt)).ToList(), created, used, removed);
+            reports.Select(r => new ExportCommunityReport(r.GroupName, r.Alias, r.Reason, r.CreatedAt)).ToList(), created, used, removed, challenges);
     }
 
     private static JsonElement ParseJson(string json)
@@ -560,7 +565,8 @@ public sealed record ExportCommunity(
     DateTimeOffset? RulesAcceptedAt, bool NotifyKudos, bool NotifyMembers, bool NotifyChallenges, DateTimeOffset? SuspendedAt,
     IReadOnlyList<ExportCommunityGroup> Groups, IReadOnlyList<DateTimeOffset> KudosGiven, int KudosReceived, IReadOnlyList<ExportCommunityBlock> Blocks,
     IReadOnlyList<ExportCommunityReport> Reports, IReadOnlyList<DateTimeOffset> InvitationsCreated, IReadOnlyList<DateTimeOffset> InvitationsUsed,
-    IReadOnlyList<DateTimeOffset> RemovedFromGroups);
+    IReadOnlyList<DateTimeOffset> RemovedFromGroups, IReadOnlyList<ExportCommunityChallenge> Challenges);
+public sealed record ExportCommunityChallenge(string Challenge, DateTimeOffset JoinedAt, int Level, DateTimeOffset? AchievedAt);
 public sealed record ExportCommunityGroup(string Group, string Alias, string Role, DateTimeOffset JoinedAt, DateTimeOffset? SharingSince, bool Muted, DateTimeOffset? SharingDetailSince);
 public sealed record ExportCommunityBlock(string Alias, DateTimeOffset At);
 public sealed record ExportCommunityReport(string Group, string? Alias, string Reason, DateTimeOffset At);

@@ -157,6 +157,92 @@ public sealed class CommunityApiTests : IDisposable
         return user;
     }
 
+    private const string AdminChallenges = "/api/v1/admin/community/challenges";
+
+    private object Challenge(string metric = "training_days", int[]? targets = null, int days = 20, int minPerWeek = 1) => new
+    {
+        titleEs = "Enero en marcha", titleEn = "January on the move", textEs = "Entrena con constancia.", textEn = "Train consistently.",
+        icon = "flame", color = "orange", metric, minPerWeek,
+        startsOn = DateOnly.FromDateTime(_clock.Now.UtcDateTime).ToString("yyyy-MM-dd"),
+        endsOn = DateOnly.FromDateTime(_clock.Now.UtcDateTime).AddDays(days).ToString("yyyy-MM-dd"),
+        targets = targets ?? [2, 3]
+    };
+
+    private async Task<JsonElement> Global(TrazoUser user)
+    {
+        var client = Client(user);
+        client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("en");
+        return await Json(await client.GetAsync($"{Api}/global"));
+    }
+
+    [Fact]
+    public async Task AGlobalChallengeIsJoinedCountedAndLeavesABadgeThatStays()
+    {
+        var boss = User("boss", "superadmin");
+        var id = (await Json(await Client(boss).PostAsJsonAsync(AdminChallenges, Challenge()))).GetProperty("id").GetGuid();
+        var ana = await Member("ana");
+        var shown = (await Global(ana)).GetProperty("challenges")[0];
+        Assert.False(shown.GetProperty("joined").GetBoolean());
+        Assert.Equal("January on the move", shown.GetProperty("title").GetString());
+
+        Train(ana); // before joining, inside the period: it counts
+        await NoContent(Client(ana).PostAsync($"{Api}/global/{id}/me", null));
+        await NoContent(Client(ana).PostAsync($"{Api}/global/{id}/me", null));
+        shown = (await Global(ana)).GetProperty("challenges")[0];
+        Assert.Equal(1, shown.GetProperty("progress").GetInt32());
+        Assert.Equal(0, shown.GetProperty("level").GetInt32());
+
+        NextDay();
+        Train(ana);
+        Train(ana); // the same day adds nothing
+        Train(ana, completedSet: false);
+        var view = await Global(ana);
+        Assert.Equal(2, view.GetProperty("challenges")[0].GetProperty("progress").GetInt32());
+        Assert.Equal(1, view.GetProperty("badges")[0].GetProperty("level").GetInt32());
+
+        // Leaving does not take a badge away, and the badge outlives the challenge.
+        await NoContent(Client(ana).DeleteAsync($"{Api}/global/{id}/me"));
+        NextDay(40);
+        view = await Global(ana);
+        Assert.Empty(view.GetProperty("challenges").EnumerateArray());
+        Assert.Equal("flame", view.GetProperty("badges")[0].GetProperty("icon").GetString());
+
+        var listed = (await Json(await Client(boss).GetAsync(AdminChallenges)))[0];
+        Assert.Equal(1, listed.GetProperty("participants").GetInt32());
+        Assert.Equal(1, listed.GetProperty("badges").GetInt32());
+        await Code(await Client(boss).DeleteAsync($"{AdminChallenges}/{id}"), HttpStatusCode.Conflict, "community_challenge_earned");
+    }
+
+    [Fact]
+    public async Task OnlyTheSuperadminPublishesAndAStartedChallengeKeepsItsMeasure()
+    {
+        var boss = User("boss", "superadmin");
+        var staff = User("staff", "admin");
+        var ana = await Member("ana");
+        Assert.Equal(HttpStatusCode.Forbidden, (await Client(ana).GetAsync(AdminChallenges)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await Client(staff).PostAsJsonAsync(AdminChallenges, Challenge())).StatusCode);
+        await Code(await Client(boss).PostAsJsonAsync(AdminChallenges, Challenge(targets: [5, 3])), HttpStatusCode.BadRequest, "community_invalid_challenge");
+        await Code(await Client(boss).PostAsJsonAsync(AdminChallenges, Challenge(targets: [99])), HttpStatusCode.BadRequest, "community_invalid_challenge");
+        await Code(await Client(boss).PostAsJsonAsync(AdminChallenges, Challenge("kilos")), HttpStatusCode.BadRequest, "community_invalid_challenge");
+        var id = (await Json(await Client(boss).PostAsJsonAsync(AdminChallenges, Challenge()))).GetProperty("id").GetGuid();
+        await NoContent(Client(boss).PutAsJsonAsync($"{AdminChallenges}/{id}", Challenge(targets: [4])));
+        await NoContent(Client(ana).PostAsync($"{Api}/global/{id}/me", null));
+        await Code(await Client(boss).PutAsJsonAsync($"{AdminChallenges}/{id}", Challenge(targets: [2])), HttpStatusCode.Conflict, "community_challenge_started");
+        await NoContent(Client(boss).PutAsJsonAsync($"{AdminChallenges}/{id}", Challenge(targets: [4])));
+        await NoContent(Client(ana).DeleteAsync($"{Api}/global/{id}/me"));
+        await NoContent(Client(boss).DeleteAsync($"{AdminChallenges}/{id}"));
+    }
+
+    [Fact]
+    public void ADayOfCardioCountsUpToACap()
+    {
+        var day = new DateOnly(2026, 11, 2);
+        var cardio = new List<GlobalChallengeRules.Cardio> { new(day, 300, 250_000), new(day.AddDays(1), 30, 5_400) };
+        Assert.Equal(150, GlobalChallengeRules.Progress("cardio_minutes", 1, [], cardio));
+        Assert.Equal(105, GlobalChallengeRules.Progress("cardio_km", 1, [], cardio));
+        Assert.Equal(1, GlobalChallengeRules.Progress("active_weeks", 2, [day, day.AddDays(1), day.AddDays(7)], []));
+    }
+
     private async Task<Guid> Group(TrazoUser owner, string name = "Los de los lunes", bool share = true) =>
         (await Json(await Client(owner).PostAsJsonAsync($"{Api}/groups", new { name, alias = "Owner", share }))).GetProperty("id").GetGuid();
 

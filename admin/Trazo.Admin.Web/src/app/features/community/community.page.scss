@@ -10,3 +10,10 @@
 .cm-badge { padding: 2px 8px; border: 1px solid #b08a3c; border-radius: 999px; color: #f0d49a; font-size: 11px; }
 .cm-meta { color: #8291a6; font-size: 12px; }
 .cm-error { color: #f0a3a3; font-size: 12px; }
+.cm-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 12px; font-size: 13px; color: #d4deea; }
+.cm-form label { display: flex; flex-direction: column; gap: 4px; }
+.cm-form input, .cm-form select, .cm-form textarea { padding: 8px 10px; border: 1px solid #34465b; border-radius: 6px; background: #0d1119; color: #e8edf5; font: inherit; }
+.cm-icon, .cm-swatch { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border: 2px solid transparent; border-radius: 50%; padding: 0; }
+button.cm-icon, button.cm-swatch { cursor: pointer; }
+.cm-icon.on, .cm-swatch.on { border-color: #e8edf5; }
+.cm-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

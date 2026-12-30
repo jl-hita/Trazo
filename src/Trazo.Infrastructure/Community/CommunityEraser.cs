@@ -57,6 +57,7 @@ public static class CommunityEraser
             await UserWriteLock.AcquireAsync(db, groupId, ct);
             rows += await LeaveAsync(db, userId, groupId, ct);
         }
+        rows += await db.CommunityGlobalEntries.Where(e => e.UserId == userId).ExecuteDeleteAsync(ct);
         rows += await db.CommunityBans.Where(b => b.UserId == userId).ExecuteDeleteAsync(ct);
         rows += await db.CommunityBlocks.Where(b => b.BlockerUserId == userId || b.BlockedUserId == userId).ExecuteDeleteAsync(ct);
         await db.CommunityInvites.Where(i => i.CreatedByUserId == userId).ExecuteUpdateAsync(u => u.SetProperty(i => i.CreatedByUserId, (Guid?)null), ct);

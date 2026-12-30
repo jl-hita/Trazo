@@ -1276,6 +1276,40 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.HasIndex("GroupId", "Month", "Kind").IsUnique();
             b.ToTable("community_challenges");
         });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityGlobalChallenge", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<string>("Color").IsRequired().HasMaxLength(10).HasColumnType("character varying(10)");
+            b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
+            b.Property<DateOnly>("EndsOn").HasColumnType("date");
+            b.Property<string>("Icon").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<string>("Metric").IsRequired().HasMaxLength(20).HasColumnType("character varying(20)");
+            b.Property<int>("MinPerWeek").HasColumnType("integer");
+            b.Property<DateOnly>("StartsOn").HasColumnType("date");
+            b.Property<int>("Target1").HasColumnType("integer");
+            b.Property<int?>("Target2").HasColumnType("integer");
+            b.Property<int?>("Target3").HasColumnType("integer");
+            b.Property<string>("TextEn").IsRequired().HasMaxLength(300).HasColumnType("character varying(300)");
+            b.Property<string>("TextEs").IsRequired().HasMaxLength(300).HasColumnType("character varying(300)");
+            b.Property<string>("TitleEn").IsRequired().HasMaxLength(60).HasColumnType("character varying(60)");
+            b.Property<string>("TitleEs").IsRequired().HasMaxLength(60).HasColumnType("character varying(60)");
+            b.HasKey("Id");
+            b.HasIndex("EndsOn");
+            b.ToTable("community_global_challenges");
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityGlobalEntry", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<DateTimeOffset?>("AchievedAt").HasColumnType("timestamp with time zone");
+            b.Property<Guid>("ChallengeId").HasColumnType("uuid");
+            b.Property<DateTimeOffset>("JoinedAt").HasColumnType("timestamp with time zone");
+            b.Property<int>("Level").HasColumnType("integer");
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.HasKey("Id");
+            b.HasIndex("ChallengeId");
+            b.HasIndex("UserId", "ChallengeId").IsUnique();
+            b.ToTable("community_global_entries");
+        });
         modelBuilder.Entity("Trazo.Domain.Community.CommunityGroup", b =>
         {
             b.Property<Guid>("Id").HasColumnType("uuid");
@@ -1384,6 +1418,13 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
         {
             b.HasOne("Trazo.Domain.Community.CommunityGroup", null)
                 .WithMany().HasForeignKey("GroupId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+        modelBuilder.Entity("Trazo.Domain.Community.CommunityGlobalEntry", b =>
+        {
+            b.HasOne("Trazo.Domain.Community.CommunityGlobalChallenge", null)
+                .WithMany().HasForeignKey("ChallengeId").OnDelete(DeleteBehavior.Cascade).IsRequired().HasConstraintName("FK_community_global_entries_challenge");
+            b.HasOne("Trazo.Domain.Identity.TrazoUser", null)
+                .WithMany().HasForeignKey("UserId").OnDelete(DeleteBehavior.Cascade).IsRequired();
         });
         modelBuilder.Entity("Trazo.Domain.Community.CommunityInvite", b =>
         {

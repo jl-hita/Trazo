@@ -1,0 +1,73 @@
+<article class="cm-card">
+  <header class="cm-row">
+    <h2>{{ labels.title }}</h2>
+    @if (auth.isSuperadmin && !draft()) {
+      <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="create()">{{ labels.new }}</trazo-button>
+    }
+  </header>
+  <p class="cm-meta">{{ labels.help }}</p>
+  @if (error()) { <p class="cm-error" role="alert">{{ error() }}</p> }
+
+  @if (draft(); as d) {
+    <div class="cm-form">
+      <label>{{ labels.titleEs }} <input maxlength="60" [ngModel]="d.titleEs" (ngModelChange)="change({ titleEs: $event })"></label>
+      <label>{{ labels.titleEn }} <input maxlength="60" [ngModel]="d.titleEn" (ngModelChange)="change({ titleEn: $event })"></label>
+      <label>{{ labels.textEs }} <textarea maxlength="300" rows="3" [ngModel]="d.textEs" (ngModelChange)="change({ textEs: $event })"></textarea></label>
+      <label>{{ labels.textEn }} <textarea maxlength="300" rows="3" [ngModel]="d.textEn" (ngModelChange)="change({ textEn: $event })"></textarea></label>
+      <label>{{ labels.metric }}
+        <select [ngModel]="d.metric" (ngModelChange)="change({ metric: $event })" [disabled]="locked()">
+          @for (m of metrics; track m) { <option [ngValue]="m">{{ labels.metrics[m] }}</option> }
+        </select>
+      </label>
+      @if (d.metric === 'active_weeks') {
+        <label>{{ labels.minPerWeek }} <input type="number" min="1" max="5" [ngModel]="d.minPerWeek" (ngModelChange)="change({ minPerWeek: $event })" [disabled]="locked()"></label>
+      }
+      <label>{{ labels.startsOn }} <input type="date" [ngModel]="d.startsOn" (ngModelChange)="change({ startsOn: $event })" [disabled]="locked()"></label>
+      <label>{{ labels.endsOn }} <input type="date" [ngModel]="d.endsOn" (ngModelChange)="change({ endsOn: $event })" [disabled]="locked()"></label>
+      <label>{{ labels.bronze }} <input type="number" min="1" [ngModel]="d.target1" (ngModelChange)="change({ target1: $event })" [disabled]="locked()"></label>
+      <label>{{ labels.silver }} <input type="number" min="1" [ngModel]="d.target2" (ngModelChange)="change({ target2: $event })" [disabled]="locked()"></label>
+      <label>{{ labels.gold }} <input type="number" min="1" [ngModel]="d.target3" (ngModelChange)="change({ target3: $event })" [disabled]="locked()"></label>
+    </div>
+    <p class="cm-meta">{{ labels.icon }}</p>
+    <div class="cm-row">
+      @for (icon of icons; track icon) {
+        <button type="button" class="cm-icon" [class.on]="d.icon === icon" [attr.aria-label]="icon" [attr.aria-pressed]="d.icon === icon"
+          [style.background]="palette[d.color]" (click)="change({ icon })">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="paths[icon]" /></svg>
+        </button>
+      }
+    </div>
+    <p class="cm-meta">{{ labels.color }}</p>
+    <div class="cm-row">
+      @for (color of colors; track color) {
+        <button type="button" class="cm-swatch" [class.on]="d.color === color" [attr.aria-label]="color" [attr.aria-pressed]="d.color === color"
+          [style.background]="palette[color]" (click)="change({ color })"></button>
+      }
+    </div>
+    @if (locked()) { <p class="cm-meta">{{ labels.locked }}</p> }
+    <div class="cm-row">
+      <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="save()" [disabled]="saving()">{{ editing() ? labels.save : labels.publish }}</trazo-button>
+      <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="draft.set(null)">{{ labels.cancel }}</trazo-button>
+    </div>
+  }
+
+  @for (item of items(); track item.id) {
+    <div class="cm-row">
+      <span class="cm-icon" [style.background]="palette[item.color]"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="paths[item.icon]" /></svg></span>
+      <span><b>{{ item.titleEs }}</b><br>
+        <span class="cm-meta">{{ labels.metrics[item.metric] }} {{ item.targets.join(' / ') }} · {{ item.startsOn }} – {{ item.endsOn }} · {{ item.participants }} {{ labels.participants }} · {{ item.badges }} {{ labels.badges }}</span></span>
+      @if (auth.isSuperadmin) {
+        <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="edit(item)">{{ labels.edit }}</trazo-button>
+        @if (item.badges === 0) {
+          @if (deleting() === item.id) {
+            <trazo-button variant="danger" buttonClass="cm-btn" type="button" (pressed)="remove(item.id)">{{ labels.confirmDelete }}</trazo-button>
+          } @else {
+            <trazo-button variant="secondary" buttonClass="cm-btn" type="button" (pressed)="deleting.set(item.id)">{{ labels.delete }}</trazo-button>
+          }
+        }
+      }
+    </div>
+  } @empty {
+    <p class="cm-meta">{{ labels.empty }}</p>
+  }
+</article>
