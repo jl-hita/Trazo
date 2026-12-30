@@ -4,11 +4,13 @@ using Trazo.Infrastructure.Persistence;
 namespace Trazo.Api.Support;
 
 /// <summary>
-/// Deletes, at start and daily, the refresh tokens and sign-in challenges that expired long ago: none of them can be used again, and
+/// Deletes, shortly after start and then daily, the refresh tokens and sign-in challenges that expired long ago: none of them can be used again, and
 /// without this both tables only grow. A token is kept for a while after it expires so that its reuse can still be looked into.
 /// </summary>
 public sealed class SessionRetentionWorker(IServiceScopeFactory scopes, TimeProvider clock, ILogger<SessionRetentionWorker> logger) : BackgroundService
 {
+    /// <summary>The first pass waits, so that it does not compete with the work of a server that has just started.</summary>
+    public static readonly TimeSpan InitialDelay = TimeSpan.FromMinutes(5);
     public static readonly TimeSpan Interval = TimeSpan.FromHours(24);
     public static readonly TimeSpan TokenGrace = TimeSpan.FromDays(30);
     public static readonly TimeSpan ChallengeGrace = TimeSpan.FromDays(1);
@@ -18,6 +20,7 @@ public sealed class SessionRetentionWorker(IServiceScopeFactory scopes, TimeProv
         using var timer = new PeriodicTimer(Interval);
         try
         {
+            await Task.Delay(InitialDelay, clock, stoppingToken);
             do
             {
                 try
