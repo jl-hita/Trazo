@@ -21,6 +21,9 @@ public sealed class SetupFixture : IDisposable
     public SetupFixture()
     {
         using var db = NewContext();
+        // Write-ahead log, kept by the file: a connection that is reading (the background work of the test host) no longer
+        // makes a save fail with "database is locked". PostgreSQL, used in production, never does that.
+        db.Database.ExecuteSqlRaw("PRAGMA journal_mode=WAL;");
         db.Database.ExecuteSqlRaw("""
             CREATE TABLE app_settings ("Key" TEXT PRIMARY KEY, "Value" TEXT NOT NULL, "IsSecret" INTEGER NOT NULL, "UpdatedAt" TEXT NOT NULL);
             CREATE TABLE users (

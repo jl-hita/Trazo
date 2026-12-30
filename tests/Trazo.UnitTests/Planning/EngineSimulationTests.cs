@@ -358,6 +358,10 @@ public sealed class EngineSimulationTests : PlansApiBase
             Assert.True(count > 0 && part >= 0 && part < count, $"Invalid shard {shard}");
             Assert.False(string.IsNullOrEmpty(results), "A shard needs TRAZO_SCORECARD_RESULTS to leave its lives in.");
             for (var index = part; index < planned.Count; index += count) lives.Add(await LifeAsync(index));
+            // A failed request fails its own part, not just the verdict: running the failed jobs again must live it again,
+            // instead of judging the same stored answer.
+            var failed = lives.SelectMany(l => l.Findings).Where(f => f.Rule == "http").Select(f => $"{f.Athlete} {f.Plan}: {f.Detail}").ToList();
+            Assert.True(failed.Count == 0, string.Join("\n", failed));
             Directory.CreateDirectory(results!);
             File.WriteAllText(Path.Combine(results!, $"scorecard-{part}-of-{count}.json"), JsonSerializer.Serialize(lives, LifeJson));
             return;
