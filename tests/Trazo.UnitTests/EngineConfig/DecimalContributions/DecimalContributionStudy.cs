@@ -116,7 +116,7 @@ internal static class DecimalContributionStudy
     internal static Plan? Generate(SeqScenario scenario, IReadOnlyCollection<TrainingExerciseCandidate> candidates)
     {
         var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
-        var generation = MesocycleGenerator.Generate(scenario.Profile, scenario.Seed, slot, candidates);
+        var generation = MesocycleGenerator.Generate(scenario.Profile, scenario.Seed, slot, candidates, rulesBeforeSpecificity: true);
         if (!generation.Succeeded) return null;
         return new Plan(scenario.Name, generation.Sessions.Select(s => (s.WeekNumber, PrescriptionJson.Read(s.PrescriptionJson))).ToList());
     }

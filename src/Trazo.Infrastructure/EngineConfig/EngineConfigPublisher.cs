@@ -48,7 +48,7 @@ public sealed class EngineConfigPublisher(TrazoDbContext db, TimeProvider clock,
             StringComparer.Ordinal));
         var model = new PriorityModelContent(list.ToDictionary(e => e.Id, e => e.SelectionPriority, StringComparer.Ordinal),
             list.Where(e => !string.IsNullOrEmpty(e.LiftSpecificity)).ToDictionary(e => e.Id, e => e.LiftSpecificity!, StringComparer.Ordinal));
-        return (set, model, SelectionRuleContent.Legacy(TrainingProgramGenerator.EngineVersion));
+        return (set, model, SelectionRuleContent.Legacy(EngineConfigManifest.LegacyEngineVersion));
     }
 
     /// <summary>Reads the catalog and says what would be published. Writes nothing; it is what the production dry run prints.</summary>
@@ -60,8 +60,8 @@ public sealed class EngineConfigPublisher(TrazoDbContext db, TimeProvider clock,
 
     public async Task<EnginePublishReport> PublishLegacyAsync(string? seedFolder = null, CancellationToken ct = default)
     {
-        var manifest = EngineConfigManifest.Legacy(TrainingProgramGenerator.EngineVersion);
-        var rule = SelectionRuleContent.Legacy(TrainingProgramGenerator.EngineVersion);
+        var manifest = EngineConfigManifest.Legacy(EngineConfigManifest.LegacyEngineVersion);
+        var rule = SelectionRuleContent.Legacy(EngineConfigManifest.LegacyEngineVersion);
         var inserted = new List<string>();
         var verified = new List<string>();
         var drift = new List<string>();

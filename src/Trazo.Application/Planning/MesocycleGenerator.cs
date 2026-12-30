@@ -68,7 +68,8 @@ public static class MesocycleGenerator
         bool rulesBeforeWeeklyVolume = false,
         ISelectionObserver? observer = null,
         IReadOnlyList<InheritedConstraint>? upstreamConstraints = null,
-        DecisionRecorder? recorder = null)
+        DecisionRecorder? recorder = null,
+        bool rulesBeforeSpecificity = false)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(slot);
@@ -104,6 +105,7 @@ public static class MesocycleGenerator
             SelectionSeed: seed,
             RulesBeforeRoles: rulesBeforeRoles,
             RulesBeforeWeeklyVolume: rulesBeforeWeeklyVolume,
+            RulesBeforeSpecificity: rulesBeforeSpecificity,
             KeepsWeekWithoutPulling: profile.KeepsWeekWithoutPulling,
             CallerWritesRest: true,
             PriorityLifts: profile.PriorityLifts,

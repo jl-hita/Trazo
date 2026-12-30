@@ -391,6 +391,13 @@ read from its record).
 - Android screens consume these endpoints (next roadmap item); the admin preview (`docs/admin-planning-preview.md`) keeps
   evaluating the engine against the live catalog and shares the same mapper and generator.
 
+## Order, main lift and beginners (engine 0.43.0)
+
+- **Order.** The first lift stays; then the two-limb compounds, then one-leg work, then accessories, then core. Counting muscle overlap alone had put lunges and split squats before the squat.
+- **Main lift in strength.** The session is built around the lift itself (squat, deadlift, bench press, overhead press as the catalog marks them) whenever the profile can do it, declared or not. A variation leads only when the lift is not available.
+- **Second exposure.** Without a declared lift, a squat or bench press pattern that is not leading a session also uses the lift itself. The deadlift does not: a second heavy exposure of it costs the most to recover from.
+- **Beginners.** The first week of a block does not add a repetition in reserve to the three they already keep. A limit of six exercises a session was tried and withdrawn: in full-body weeks the movement patterns already fill six places, so it removed direct arm work and muscle priorities.
+
 ## Week order, time zone and retries (API contract)
 
 - `GET /api/v1/plans/options`: `days` lists the day ids **Monday first** (ISO week, the Spanish convention). The ids are the English names used

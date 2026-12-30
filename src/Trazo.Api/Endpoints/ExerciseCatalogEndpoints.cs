@@ -13,10 +13,14 @@ namespace Trazo.Api.Endpoints;
 
 public static class ExerciseCatalogEndpoints
 {
+    public const string RateLimitPolicy = "catalog";
+    public const int RequestsPerMinute = 1200;
+
     public static IEndpointRouteBuilder MapExerciseCatalogEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/exercises")
-            .WithTags("Exercise catalog");
+            .WithTags("Exercise catalog")
+            .RequireRateLimiting(RateLimitPolicy);
 
         group.MapGet("", SearchAsync)
             .WithName("SearchExercises")

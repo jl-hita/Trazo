@@ -45,7 +45,7 @@ internal static class PrimaryRoleEvaluation
         void L(string text = "") => sb.Append(text).Append('\n');
 
         L("F12.6 PRIMARY-ROLE EVALUATION v1 (research; catalog, set 1 and registry as committed; nothing is applied, approved or activated)");
-        L($"registry-version={reg.Manifest.RegistryVersion} rule={PriorityCandidateRules.RuleVersion} engine={Trazo.Training.TrainingProgramGenerator.EngineVersion}");
+        L($"registry-version={reg.Manifest.RegistryVersion} rule={PriorityCandidateRules.RuleVersion} engine={Trazo.Application.EngineConfig.EngineConfigManifest.LegacyEngineVersion}");
         L($"catalog-identity={ObjectiveCatalogIdentity.Of(catalog)}");
         L($"contribution-set={contributions.Hash()}");
         L($"candidate-set={PriorityCandidateFixture.Set.Hash()}");

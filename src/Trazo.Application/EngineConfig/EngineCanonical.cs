@@ -225,6 +225,12 @@ public sealed record EngineConfigManifest(
 
     public string Hash() => EngineCanonical.Sha256Hex(ToCanonicalJson());
 
+    /// <summary>
+    /// The engine the legacy configuration was sealed with. It is part of the hashes of its rule and manifest, which production already
+    /// holds, so it does not follow the version of the running engine.
+    /// </summary>
+    public const string LegacyEngineVersion = "0.42.0";
+
     /// <summary>The configuration that reproduces engine 0.42.0 exactly: set 1, model 0, rule 0.</summary>
     public static EngineConfigManifest Legacy(string engineVersion) => new(LegacyConfigId, CurrentSchemaVersion, 1, 0, 0, engineVersion, null, "legacy");
 }

@@ -66,7 +66,7 @@ internal static class ProposalEvaluationV13
 
     private static Plan? Generate(SeqScenario s, IReadOnlyCollection<TrainingExerciseCandidate> candidates)
     {
-        var g = MesocycleGenerator.Generate(s.Profile, s.Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates);
+        var g = MesocycleGenerator.Generate(s.Profile, s.Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates, rulesBeforeSpecificity: true);
         if (!g.Succeeded) return null;
         var sessions = g.Sessions.Select(x => (x.WeekNumber, Exercises: PrescriptionJson.Read(x.PrescriptionJson))).ToList();
         return new Plan(string.Join("|", sessions.Select(x => x.WeekNumber + ":" + string.Join(",", x.Exercises.Select(e => e.ExerciseId + "x" + e.Sets)))),
@@ -202,7 +202,7 @@ internal static class ProposalEvaluationV13
         decimal armTotalDelta = 0;
         for (var i = 0; i < scenarios.Count; i++)
         {
-            var g = MesocycleGenerator.Generate(scenarios[i].Profile, scenarios[i].Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), runA.Candidates);
+            var g = MesocycleGenerator.Generate(scenarios[i].Profile, scenarios[i].Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), runA.Candidates, rulesBeforeSpecificity: true);
             if (!g.Succeeded || g.Sessions.Count == 0) continue;
             var session = g.Sessions.OrderBy(x => x.WeekNumber).First();
             var exercises = PrescriptionJson.Read(session.PrescriptionJson);

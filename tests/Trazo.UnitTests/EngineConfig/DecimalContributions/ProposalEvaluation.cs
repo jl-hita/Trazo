@@ -77,7 +77,7 @@ internal static class ProposalEvaluation
 
     internal static PlanFacts? Facts(SeqScenario scenario, IReadOnlyCollection<TrainingExerciseCandidate> candidates, IReadOnlyDictionary<string, TrainingExerciseCandidate> byId)
     {
-        var generation = MesocycleGenerator.Generate(scenario.Profile, scenario.Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates);
+        var generation = MesocycleGenerator.Generate(scenario.Profile, scenario.Seed, new MesocycleSlot(1, 1, "accumulation", 1, 4), candidates, rulesBeforeSpecificity: true);
         if (!generation.Succeeded) return null;
         var sessions = generation.Sessions.Select(s => (s.WeekNumber, Exercises: PrescriptionJson.Read(s.PrescriptionJson), Supersets: PrescriptionJson.Supersets(s.PrescriptionJson).Count)).ToList();
         var key = string.Join("|", sessions.Select(s => s.WeekNumber + ":" + string.Join(",", s.Exercises.Select(e => e.ExerciseId + "x" + e.Sets))));

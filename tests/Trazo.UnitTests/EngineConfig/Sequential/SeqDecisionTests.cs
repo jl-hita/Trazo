@@ -53,7 +53,7 @@ public sealed class SelectionModelDecisionTests
     {
         var s = SeqShared.Scenario(Hyp);
         var slot = new MesocycleSlot(1, 1, "accumulation", 1, 4);
-        string[] Plan(string[] equipment) => MesocycleGenerator.Generate(s.Profile with { AvailableEquipment = equipment }, s.Seed, slot, SeqShared.Candidates).Sessions.Select(x => x.PrescriptionJson).ToArray();
+        string[] Plan(string[] equipment) => MesocycleGenerator.Generate(s.Profile with { AvailableEquipment = equipment }, s.Seed, slot, SeqShared.Candidates, rulesBeforeSpecificity: true).Sessions.Select(x => x.PrescriptionJson).ToArray();
         Assert.Equal(Plan([]), Plan(["any"]));
         Assert.NotEqual(Plan([]), Plan(["none"]));
         Assert.True(TrainingProgramGenerator.HasRequiredEquipment(["barbell", "squat-rack"], new HashSet<string>(["any"])));

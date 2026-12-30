@@ -103,7 +103,7 @@ public sealed class PositionSurveyTests
             for (var n = 1; n <= 4; n++)
             {
                 var profile = sc.EquipmentByBlock is { } byBlock ? sc.Profile with { AvailableEquipment = byBlock[Math.Min(n - 1, byBlock.Count - 1)] } : sc.Profile;
-                var g = MesocycleGenerator.Generate(profile, sc.Seed, new MesocycleSlot(n, n, "accumulation", 1 + 4 * (n - 1), 4), original.Candidates, previous);
+                var g = MesocycleGenerator.Generate(profile, sc.Seed, new MesocycleSlot(n, n, "accumulation", 1 + 4 * (n - 1), 4), original.Candidates, previous, rulesBeforeSpecificity: true);
                 if (!g.Succeeded) { previous = null; continue; }
                 var now = g.Sessions.SelectMany(x => PrescriptionJson.Read(x.PrescriptionJson).Select(e => e.ExerciseId)).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
                 if (previous is not null)

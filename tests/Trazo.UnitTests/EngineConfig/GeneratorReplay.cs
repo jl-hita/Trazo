@@ -163,7 +163,7 @@ internal static class GeneratorReplay
             new RecordedDecisions("priority-candidate-f5.7", PriorityCandidateSet.SetId, EngineVersionText, alternative)));
     }
 
-    private static string EngineVersionText => TrainingProgramGenerator.EngineVersion;
+    private static string EngineVersionText => Trazo.Application.EngineConfig.EngineConfigManifest.LegacyEngineVersion;
 
     private sealed class FactsSource(IReadOnlyDictionary<string, IReadOnlyList<ShadowCandidateFact>> facts) : IShadowCandidateSource
     {

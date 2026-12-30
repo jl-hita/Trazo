@@ -32,6 +32,8 @@ internal static class SelectionInputFingerprint
         hasher.Int(request.SelectionSeed); hasher.Bool(request.RulesBeforeRoles); hasher.Bool(request.RulesBeforeWeeklyVolume);
         hasher.Bool(request.KeepsWeekWithoutPulling); hasher.Bool(request.CallerWritesRest);
         hasher.Enums(request.PriorityLifts);
+        // Only when set, so that the fingerprints already recorded stay what they were.
+        if (request.RulesBeforeSpecificity) hasher.Tag("rules-before-specificity");
         hasher.Json(request.Sequence); hasher.Int(request.MinimumSessionDurationMinutes); hasher.Json(request.Density);
 
         hasher.Tag("catalog");

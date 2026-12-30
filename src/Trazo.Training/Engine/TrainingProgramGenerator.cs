@@ -28,7 +28,7 @@ public static partial class TrainingProgramGenerator
     private const decimal QuadAccessoryGluteTargetBufferSets = 6m;
     internal const string NoPullingWarning = "Con el material marcado no hay ningún ejercicio de tirón, así que este programa no incluye tracción y la espalda y los bíceps quedan poco trabajados. Bandas elásticas, mancuernas, una barra de dominadas o una barra con soporte permitirían añadirla. Sin tirón, un plan nuevo usa como máximo tres días por semana.";
 
-    public const string EngineVersion = "0.42.0";
+    public const string EngineVersion = "0.43.0";
     // The main lift of a strength session is raised above three sets only while the session's compound lifts stay
     // within this share of the time offered.
     private const decimal StrengthMainLiftTimeShare = 0.85m;
@@ -507,11 +507,29 @@ public static partial class TrainingProgramGenerator
                     }
                     // A family the person declared is trained through the lift itself, or a variation of it when the profile does not
                     // have it: getting stronger at the squat is not done with a leg press, nor at the deadlift with a hip thrust.
-                    if (liftPriorities.Lead[dayIndex] == pattern)
+                    // In a strength plan the session is built around the lift itself whether it was declared or not: with several heavy
+                    // lifts tied on score, the plan seed used to decide between the squat, the deadlift or the bench press and a variation.
+                    if (liftPriorities.Lead[dayIndex] == pattern || (strength && !request.BeforeSpecificity))
                     {
                         var beforeSpecific = compatibleCandidates;
                         compatibleCandidates = TrainingLiftPriorities.MostSpecific(compatibleCandidates);
                         Reduced(beforeSpecific, compatibleCandidates, "M-09", SelectionDisposition.ExcludedByReduction);
+                        watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "MostSpecificToDeclaredLift", SelectionWatch.Ids(compatibleCandidates)));
+                    }
+                }
+
+                // Without a declaration, the squat and the bench press are still practised with the lift itself wherever the week
+                // trains them again: one exposure a week of the lift is little practice for getting stronger at it. The deadlift
+                // is left out, since a second heavy exposure of it costs the most to recover from.
+                if (!leads && strength && !request.BeforeSpecificity &&
+                    pattern is TrainingMovementPattern.Squat or TrainingMovementPattern.HorizontalPush &&
+                    liftPriorities.Lead.Count(family => family == pattern) != 1)   // a lift declared once keeps its own branch below
+                {
+                    var lifts = TrainingLiftPriorities.MostSpecific(compatibleCandidates.Where(StrengthAptitudes.IsHigh).ToArray());
+                    if (lifts.Any(x => x.LiftSpecificity is not null))
+                    {
+                        Reduced(compatibleCandidates, lifts, "M-09", SelectionDisposition.ExcludedByReduction);
+                        compatibleCandidates = lifts;
                         watch?.Emit(a => new SlotNarrowed(a, dayIndex, sessionTemplate.Title, pattern, "MostSpecificToDeclaredLift", SelectionWatch.Ids(compatibleCandidates)));
                     }
                 }
@@ -705,7 +723,7 @@ public static partial class TrainingProgramGenerator
         var orderedAllocatedSessions = allocatedSessions.Select(session => TrainingSupersetPairing.PlaceTogether(session with
         {
             Exercises = TrainingSessionExerciseOrderer.Reorder(
-                session.Exercises, catalog, request.MuscleVolumeTargets)
+                session.Exercises, catalog, request.MuscleVolumeTargets, oneLegWithMainLifts: request.BeforeSpecificity)
         })).ToArray();
         var sessionsWithWarmups = ApplyLoadReferences(
             AddWarmupGuidance(orderedAllocatedSessions, TrainingApproachSets.DemandingIds(catalog)), request.LoadReferences, useEarnedLoads: !request.IsDeload);
@@ -793,7 +811,7 @@ public static partial class TrainingProgramGenerator
     /// the first week (the first two in blocks of four or more) trims one set from exercises with three or more sets, the middle weeks
     /// keep the allocated dose and the last week adds at most one set per muscle, never above the muscle's weekly ceiling, the
     /// per-exercise limit or the session duration. It is never a deload. A block that continues a previous one has no easier start:
-    /// no extra reserve and no set trimming. A beginner coming back from a deload or a preparation starts at the usual reserve.
+    /// no extra reserve and no set trimming. A beginner never starts above the usual reserve.
     /// </summary>
     private static IReadOnlyList<TrainingSessionPrescription> ApplyHypertrophyRamp(
         IReadOnlyList<TrainingSessionPrescription> sessions,
@@ -822,7 +840,10 @@ public static partial class TrainingProgramGenerator
             var week = weekGroup.Key;
             var offset = HypertrophyRirOffset(week, weeks, continues);
             // Only a first block starts further from failure for a beginner: nobody goes back to that after a lighter block.
-            if (request.ReturnsFromLighterBlock && request.Experience == TrainingExperience.Beginner) offset = Math.Min(offset, 0m);
+            // A beginner's prescription already holds three in reserve: adding one more left the first week too far from effort
+            // to teach anything about it, so their block never starts above that base.
+            if ((request.ReturnsFromLighterBlock || !request.BeforeSpecificity) && request.Experience == TrainingExperience.Beginner)
+                offset = Math.Min(offset, 0m);
             var trimSet = !continues && (rampVolume
                 ? (weeks >= 4 && week <= 2) || (weeks == 3 && week == 1)
                 : weeks >= 4 && week == 1);
@@ -2225,6 +2246,8 @@ public sealed record TrainingProgramGenerationRequest(
     bool RulesBeforeRoles = false,
     // Leaves out the accessory added for a muscle under its range (engine 0.38.0), to compare what another rule changes on its own.
     bool RulesBeforeWeeklyVolume = false,
+    // Generates as engine 0.42.0 did (order, main lift of a strength session, beginner ramp): to reproduce recorded evaluations.
+    bool RulesBeforeSpecificity = false,
     // A plan created before engine 0.41.0: without anything to pull with it keeps the days and sessions it was made with.
     bool KeepsWeekWithoutPulling = false,
     // The caller still has decisions to take with the planned rests and writes the hypertrophy ones itself (WrittenHypertrophyRest).
@@ -2237,7 +2260,10 @@ public sealed record TrainingProgramGenerationRequest(
     // The engine can generate short sessions, but ordinary profiles keep the 35-minute policy; only an explicit program opts into less.
     int MinimumSessionDurationMinutes = 35,
     // Dense sessions (see TrainingSupersetPairing). Null generates as always.
-    TrainingDensityRequest? Density = null);
+    TrainingDensityRequest? Density = null)
+{
+    internal bool BeforeSpecificity => RulesBeforeRoles || RulesBeforeSpecificity;
+}
 
 public sealed record TrainingExerciseCandidate(
     string ExerciseId,

@@ -1,5 +1,7 @@
 # TRAZO — Entrenamiento de fuerza, diseñado con criterio
 
+*Guías de TRAZO · **Guía general**.*
+
 **Strength, engineered.** · ADVANCED STRENGTH TRAINING
 
 Este documento explica qué es TRAZO, cómo funciona y por qué hace lo que hace, sin necesidad de conocimientos técnicos. Está pensado para personas que entrenan, para profesionales del deporte, para quien quiera valorar el producto y para cualquiera que necesite entenderlo sin leer código. Describe lo que TRAZO **hace hoy** y dice con claridad lo que **no** hace.
@@ -128,6 +130,15 @@ Para cada sesión, TRAZO elige los ejercicios de un **catálogo revisado** (alre
 - **Equilibrio.** TRAZO prefiere un plan con tanto tirón como empuje y con isquiotibiales junto a cuádriceps. Es una preferencia de diseño, no una regla fisiológica con un umbral medido.
 
 El tiempo que indicas es un **límite, no una meta**: una sesión que termina antes de lo previsto es correcta.
+
+#### El orden, el ejercicio principal y quien empieza
+
+*Cambio preparado y probado, todavía no activado en la aplicación. Afectará a los planes nuevos, no a los que ya tienes.*
+
+- **Primero lo grande.** La sentadilla o el peso muerto irán antes que las zancadas. Los estudios indican que se gana más fuerza en lo que se hace primero, y no encuentran diferencias para ganar músculo. Poner delante el ejercicio a dos piernas, que admite más peso, es criterio nuestro.
+- **En fuerza, el levantamiento de verdad.** El ejercicio principal será la sentadilla, el press de banca, el peso muerto o el press militar siempre que tu material lo permita, porque uno se hace más fuerte sobre todo en lo que practica. Quien es avanzado hará banca y sentadilla dos veces por semana; esto sirve para repartir el trabajo y practicar, no está demostrado que la frecuencia por sí sola dé más fuerza.
+- **Quien empieza.** Sin una primera semana demasiado floja: al principio cuesta calcular cuántas repeticiones te quedan y lo habitual es quedarse corto.
+- **Jalón en polea y dominadas.** En los planes generales TRAZO sigue prefiriendo el jalón: en muchas personas permite elegir mejor el peso, calentar y progresar. Es una elección de diseño.
 
 ### 4.2 Alternativas: equivalente, parecido o distinto
 
@@ -295,6 +306,9 @@ Hay un expediente científico interno que reúne 28 referencias verificadas, con
 - En personas entrenadas, subir mucho el volumen no siempre añade más. (Baz-Valle y colaboradores, 2022; Heaselgrave y colaboradores, 2019.)
 - Contar las series indirectas como la mitad es el esquema que mejor encajó en un análisis de 67 estudios. (Pelland y colaboradores.)
 - Algunas relaciones concretas tienen estudios directos pero pequeños: por ejemplo, la sentadilla desarrolla el cuádriceps y los aductores, y no los isquiotibiales (Kubo, 2019; Plotkin, 2023); en un estudio pequeño, el curl de bíceps hizo crecer más los flexores del codo que el remo (Mannarino, 2021); un curl femoral sentado hace crecer más los isquiotibiales que uno tumbado (Maeo, 2021).
+- En fuerza importa el orden y la especificidad: se mejora más en lo que se hace primero y en lo que se practica con cargas altas. (Nunes y colaboradores, 2021; Schoenfeld y colaboradores, 2017.)
+- Entrenar un levantamiento más veces por semana ayuda sobre todo porque permite hacer más trabajo. (Grgic y colaboradores, 2018.)
+- Para ganar músculo conviene acercarse al fallo; para la fuerza importa menos. Calcular cuánto te queda es difícil y suele mejorar con la experiencia. (Robinson y colaboradores, 2024; Steele y colaboradores, 2017.)
 - La señal eléctrica del músculo (EMG) **no** es una buena medida para comparar ejercicios entre sí ni para predecir crecimiento. (Vigotsky y colaboradores, 2018.)
 
 ### 8.3 Los límites de esa evidencia

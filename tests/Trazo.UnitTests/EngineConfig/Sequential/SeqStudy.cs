@@ -208,7 +208,7 @@ internal static class SeqStudyReport
         var policies = Enum.GetValues<StudyPolicy>().Where(p => p != StudyPolicy.Legacy).ToArray();
         var hyper = scenarios.Where(s => s.Profile.Goal == TrainingGoal.Hypertrophy).ToList();
         var strength = scenarios.Where(s => s.Profile.Goal == TrainingGoal.Strength).ToList();
-        L($"f5.10 D-27 study | start-sha={startSha} engine={TrainingProgramGenerator.EngineVersion} rule=f5.7-candidate-1 hypertrophy-scenarios={hyper.Count} strength-scenarios={strength.Count}");
+        L($"f5.10 D-27 study | start-sha={startSha} engine={Trazo.Application.EngineConfig.EngineConfigManifest.LegacyEngineVersion} rule=f5.7-candidate-1 hypertrophy-scenarios={hyper.Count} strength-scenarios={strength.Count}");
         L("every policy is a hypothesis under study; none is the active rule. Repetition is reported, never scored: more or fewer repeats is not better or worse by itself.");
 
         var byPolicy = policies.ToDictionary(p => p, p => hyper.Select(s => SeqStudyRunner.Walk(s, p, set, candidates, d)).ToList());
