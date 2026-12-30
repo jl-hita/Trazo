@@ -262,6 +262,8 @@ Divisiones admitidas: en calendario, cuerpo completo 2–4 días, torso/pierna 2
 
 **Progresión en forma general (mismo motor).** Antes, forma general suavizaba la primera semana y después repetía semanas iguales. Ahora usa la misma rampa de esfuerzo que hipertrofia y fuerza (la reserva baja hasta la última semana del bloque) y, por encima de principiante, suma series en la última semana sin pasar del techo semanal. En principiantes no se añade volumen. *Base:* la sobrecarga progresiva es un principio de la programación de fuerza (ACSM 2009), y para la hipertrofia conviene acercarse al fallo (Robinson y cols. 2024). *Decisión de producto:* los escalones concretos; ningún estudio compara esta rampa con semanas iguales.
 
+**Split automático.** Depende solo del número de días (2–3: cuerpo completo; 4: torso/pierna; con 5 y 6 la aplicación envía híbrido y empuje/tirón/pierna). La aplicación ofrece solo los repartos que `splitSupport` declara compatibles (Trazo.Android#185, pendiente de fusionar). Sigue decidiendo solo por el número de días, a propósito. *Base:* con el mismo volumen semanal, cuerpo completo y rutina dividida dan resultados parecidos en fuerza e hipertrofia (Ramos-Campo y cols. 2024), y entrenar tres días seguidos o alternos también (Yang y cols. 2018, 30 hombres jóvenes). *Decisión de producto:* qué reparto concreto corresponde a cada número de días.
+
 **Lo que no se ha cambiado a propósito:** la preferencia por el jalón en polea frente a las dominadas en planes generales. Es decisión del propietario (29-12-2026): el jalón permite escoger la carga, progresar y calentar mejor en muchas personas. No se presenta como resultado de un estudio.
 
 El mismo cambio incluye dos medidas que no son de entrenamiento: borrado diario de sesiones de acceso caducadas y un límite de peticiones en el catálogo público (buena práctica de seguridad, OWASP API4, consumo de recursos sin límite).
@@ -883,6 +885,8 @@ Las del expediente muscular (28) se verificaron contra Crossref y se leyeron sus
 - Currier BS, et al. *Br J Sports Med* 2023. DOI 10.1136/bjsports-2023-106807.
 - Refalo MC, Helms ER, Trexler ET, Hamilton DL, Fyfe JJ. *Sports Med* 2023. DOI 10.1007/s40279-022-01784-y.
 - Grgic J, Schoenfeld BJ, Orazem J, Sabol F. *J Sport Health Sci* 2022. DOI 10.1016/j.jshs.2021.01.007.
+- Ramos-Campo DJ, et al. *J Strength Cond Res* 2024 (rutina dividida frente a cuerpo completo). DOI 10.1519/jsc.0000000000004774.
+- Yang Y, Bay PB, Wang YR, et al. *Front Physiol* 2018 (días seguidos o alternos). DOI 10.3389/fphys.2018.00725.
 - Nunes JP, Grgic J, Cunha PM, et al. *Eur J Sport Sci* 2021 (orden de ejercicios). DOI 10.1080/17461391.2020.1733672.
 - Grgic J, Schoenfeld BJ, Davies TB, Lazinica B, Krieger JW, Pedisic Z. *Sports Med* 2018 (frecuencia y fuerza). DOI 10.1007/s40279-018-0872-x.
 - Schoenfeld BJ, Grgic J, Ogborn D, Krieger JW. *J Strength Cond Res* 2017 (cargas altas y bajas). DOI 10.1519/JSC.0000000000002200.
