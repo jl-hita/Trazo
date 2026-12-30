@@ -35,14 +35,16 @@ if ! listing="$(rclone lsjson "$RCLONE_REMOTE" --files-only 2>/dev/null)"; then
 fi
 
 # Lo que lee el panel de la consola (la API; docs/backups.md): copias que hay ahora mismo en Drive.
-STATUS_DIR="${BACKUP_STATUS_DIR:-/var/lib/trazo}"
+STATUS_DIR="${BACKUP_STATUS_DIR:-/var/lib/trazo-status}"
+# Solo root escribe aqui: en un directorio del usuario del servicio, un enlace simbolico redirigiria lo que escribe root.
+if [[ -z "${BACKUP_STATUS_DIR:-}" ]]; then install -d -o root -g trazo -m 0750 "$STATUS_DIR" 2>/dev/null || true; fi
 if [[ -d "$STATUS_DIR" ]]; then
   target="$STATUS_DIR/backup-status.json"
   tmp="$(mktemp "$target.XXXXXX")"
   remote_json="$(printf '%s' "$RCLONE_REMOTE" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"
   printf '{"checkedAt":"%s","remote":"%s","maxAgeHours":%s,"copies":%s}\n' \
     "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$remote_json" "$MAX_AGE_HOURS" "${listing:-[]}" > "$tmp"
-  chmod 0640 "$tmp"; chown trazo:trazo "$tmp" 2>/dev/null || true
+  chmod 0640 "$tmp"; chown root:trazo "$tmp" 2>/dev/null || true
   mv -f "$tmp" "$target"
 fi
 
