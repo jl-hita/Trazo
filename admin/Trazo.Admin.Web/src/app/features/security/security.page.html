@@ -8,6 +8,8 @@
 } @else {
   <p>{{ copy.required }}</p>
   @if (setup(); as details) {
+    <p>{{ copy.scan }}</p>
+    <p><img [src]="details.qr" [alt]="copy.qrAlt"></p>
     <p>{{ copy.addKey }} <code>{{ details.secret }}</code></p>
     <p><a [href]="details.provisioningUri">{{ copy.openApp }}</a></p>
     <form (ngSubmit)="enable()">
