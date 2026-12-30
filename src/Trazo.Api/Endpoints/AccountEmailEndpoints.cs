@@ -90,8 +90,7 @@ public static class AccountEmailEndpoints
   // A valid password-setup/reset link proves control of the mailbox.
   user.EmailVerifiedAt ??= now;
   user.FailedLoginAttempts=0;user.LockoutEnd=null;user.UpdatedAt=now;
-  await db.RefreshTokens.Where(x=>x.UserId==user.Id&&x.RevokedAt==null)
-   .ExecuteUpdateAsync(s=>s.SetProperty(x=>x.RevokedAt,now),ct);
+  await Trazo.Api.Security.SessionRevocation.RevokeAllAsync(db,user.Id,now,ct);
   await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);
   return Results.Ok(new{passwordReset=true});
  }

@@ -78,6 +78,17 @@ export class AuthService {
     return this.refreshing;
   }
 
+  /** Starts two-factor setup; the server asks for the password again. */
+  setupTwoFactor(password: string): Promise<{ secret: string; provisioningUri: string }> {
+    return firstValueFrom(this.http.post<{ secret: string; provisioningUri: string }>('/api/v1/auth/2fa/setup', { password }));
+  }
+
+  async enableTwoFactor(code: string): Promise<string[]> {
+    const result = await firstValueFrom(this.http.post<{ recoveryCodes: string[] }>('/api/v1/auth/2fa/enable', { code }));
+    if (this.session) this.store({ ...this.session, user: { ...this.session.user, twoFactorEnabled: true } });
+    return result.recoveryCodes;
+  }
+
   async logout(): Promise<void> {
     const hadSession = this.session !== null;
     try {
@@ -114,6 +125,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(withToken(req, auth.accessToken)).pipe(
     catchError((error: unknown) => {
       // Access tokens last 15 minutes: on a 401 renew the session once and retry the request.
+      // Staff without two-factor are refused by every administration route: take them to where it is turned on.
+      if (error instanceof HttpErrorResponse && error.status === 403 && isApi && auth.user() && !auth.user()!.twoFactorEnabled) {
+        void router.navigateByUrl('/security');
+      }
       if (!(error instanceof HttpErrorResponse) || error.status !== 401 || !isApi || isAuthCall || !auth.hasSession) {
         return throwError(() => error);
       }

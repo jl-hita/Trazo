@@ -120,11 +120,16 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 if (!Guid.TryParse(subject, out var userId)) { context.Fail("Invalid token subject."); return; }
                 var db = context.HttpContext.RequestServices.GetRequiredService<TrazoDbContext>();
                 var current = await db.Users.AsNoTracking().Where(x => x.Id == userId)
-                    .Select(x => new { x.Role, x.DisabledAt })
+                    .Select(x => new { x.Role, x.DisabledAt, x.SessionVersion, x.TwoFactorEnabled })
                     .SingleOrDefaultAsync(context.HttpContext.RequestAborted);
                 if (current is null || current.DisabledAt is not null) { context.Fail("The account is disabled or no longer exists."); return; }
+                // Tokens issued before this claim existed count as version 0.
+                var version = int.TryParse(context.Principal?.FindFirstValue(SessionClaims.Version), out var v) ? v : 0;
+                if (version != current.SessionVersion) { context.Fail("The session was closed."); return; }
                 if (context.Principal?.Identity is ClaimsIdentity identity)
                 {
+                    foreach (var claim in identity.FindAll(SessionClaims.TwoFactorOn).ToList()) identity.RemoveClaim(claim);
+                    if (current.TwoFactorEnabled) identity.AddClaim(new Claim(SessionClaims.TwoFactorOn, "1"));
                     var roles = identity.FindAll(ClaimTypes.Role).ToList();
                     if (roles.Count != 1 || roles[0].Value != current.Role)
                     {
@@ -136,15 +141,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 builder.Services.AddMemoryCache();
+builder.Services.AddSingleton(new StaffSecurityOptions(builder.Configuration.GetValue("Authentication:RequireStaffTwoFactor", true)));
+builder.Services.AddSingleton<Microsoft.AspNetCore.Authorization.IAuthorizationHandler, StaffTwoFactorHandler>();
 builder.Services.AddAuthorization(options =>
 {
-    options.AddPolicy(SetupEndpoints.SuperadminPolicy, p => p.RequireRole("superadmin"));
+    options.AddPolicy(SetupEndpoints.SuperadminPolicy, p => p.RequireRole("superadmin").AddRequirements(new StaffTwoFactorRequirement()));
     // Work every administrator can do (plan reviews). Global configuration, users, logs and support tickets stay superadmin-only.
-    options.AddPolicy(SetupEndpoints.StaffPolicy, p => p.RequireRole("admin", "superadmin"));
-    options.AddPolicy(SetupEndpoints.FiscalPolicy, p => p.RequireRole("superadmin", "accountant"));
-    options.AddPolicy(SetupEndpoints.MarketingPolicy, p => p.RequireRole("superadmin", "commercial"));
+    options.AddPolicy(SetupEndpoints.StaffPolicy, p => p.RequireRole("admin", "superadmin").AddRequirements(new StaffTwoFactorRequirement()));
+    options.AddPolicy(SetupEndpoints.FiscalPolicy, p => p.RequireRole("superadmin", "accountant").AddRequirements(new StaffTwoFactorRequirement()));
+    options.AddPolicy(SetupEndpoints.MarketingPolicy, p => p.RequireRole("superadmin", "commercial").AddRequirements(new StaffTwoFactorRequirement()));
     // The commercial role can administer referrals; unrelated admin settings remain superadmin-only.
-    options.AddPolicy(ReferralEndpoints.ManagementPolicy, p => p.RequireRole("superadmin", "commercial"));
+    options.AddPolicy(ReferralEndpoints.ManagementPolicy, p => p.RequireRole("superadmin", "commercial").AddRequirements(new StaffTwoFactorRequirement()));
 });
 // Limits come from the runtime settings (database > environment > default) and are read on every request, so a
 // change applies without a restart. The limit is part of the partition key: a new limit starts a fresh window.
@@ -204,6 +211,10 @@ builder.Services.AddRateLimiter(options =>
         RateLimitPartition.GetFixedWindowLimiter(
             "ana|" + (Caller(httpContext)),
             _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.AddPolicy(EnergyEndpoints.RateLimitPolicy, httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            "kcal|" + Caller(httpContext),
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 120, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
     options.AddPolicy(PushEndpoints.RateLimitPolicy, httpContext =>
         RateLimitPartition.GetFixedWindowLimiter(
             Caller(httpContext),

@@ -50,9 +50,9 @@ export class UsersApi {
       `${API}/users/${id}/clear-training-data`, { confirmEmail });
   }
 
-  deleteUser(id: string, confirmEmail: string): Promise<{ deleted: boolean; playSubscriptionNotCancelled: boolean }> {
+  deleteUser(id: string, confirmEmail: string, code?: string): Promise<{ deleted: boolean; playSubscriptionNotCancelled: boolean }> {
     return this.http.delete<{ deleted: boolean; playSubscriptionNotCancelled: boolean }>(
-      `${API}/users/${id}`, { body: { confirmEmail } });
+      `${API}/users/${id}`, { body: code ? { confirmEmail, code } : { confirmEmail } });
   }
 
   sendPasswordInvitation(id: string): Promise<void> {

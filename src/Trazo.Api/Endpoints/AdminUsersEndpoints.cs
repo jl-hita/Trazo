@@ -269,7 +269,8 @@ public static class AdminUsersEndpoints
 
     private static async Task<IResult> DeleteAsync(
         Guid id, [Microsoft.AspNetCore.Mvc.FromBody] DeleteAdminUserRequest request, ClaimsPrincipal principal, TrazoDbContext db,
-        Trazo.Infrastructure.Accounts.IAccountService accounts, ILoggerFactory loggerFactory, CancellationToken cancellationToken)
+        Trazo.Infrastructure.Accounts.IAccountService accounts, ILoggerFactory loggerFactory,
+        Trazo.Api.Security.StaffSecurityOptions security, Trazo.Api.Security.Reauthenticator reauthenticator, CancellationToken cancellationToken)
     {
         var email = await db.Users.AsNoTracking().Where(x => x.Id == id).Select(x => x.Email).SingleOrDefaultAsync(cancellationToken);
         if (email is null) return Results.NotFound();
@@ -277,6 +278,12 @@ public static class AdminUsersEndpoints
         // Explicit confirmation: the superadmin has to type the email of the account being erased.
         if (!string.Equals(request.ConfirmEmail?.Trim(), email, StringComparison.OrdinalIgnoreCase))
             return Results.ValidationProblem(new Dictionary<string, string[]> { ["confirmEmail"] = ["Type the exact email of the account to confirm."] });
+        if (security.RequireTwoFactor)
+        {
+            var actor = await db.Users.SingleAsync(x => x.Id == ActorId(principal), cancellationToken);
+            if (!await reauthenticator.VerifySecondFactorAsync(actor, request.Code, cancellationToken, countFailure: true))
+                return Results.ValidationProblem(new Dictionary<string, string[]> { ["code"] = ["Enter a current code from your authenticator app."] });
+        }
         var result = await accounts.DeleteAsync(id, cancellationToken);
         if (!result.Deleted) return result.Blocked == Trazo.Infrastructure.Accounts.AccountDeletionBlock.NotFound ? Results.NotFound() : Conflict("At least one active superadmin must remain.");
         AccountEndpoints.Audit(loggerFactory, "superadmin " + ActorId(principal), result);
@@ -357,8 +364,7 @@ public static class AdminUsersEndpoints
         !await db.Users.AnyAsync(x => x.Role == SuperadminRole && x.DisabledAt == null && x.Id != userId, cancellationToken);
 
     private static Task<int> RevokeAllSessionsAsync(TrazoDbContext db, Guid userId, DateTimeOffset now, CancellationToken cancellationToken) =>
-        db.RefreshTokens.Where(x => x.UserId == userId && x.RevokedAt == null)
-            .ExecuteUpdateAsync(s => s.SetProperty(x => x.RevokedAt, now), cancellationToken);
+        Trazo.Api.Security.SessionRevocation.RevokeAllAsync(db, userId, now, cancellationToken);
 
     private static async Task<AdminUserDetail?> BuildDetailAsync(TrazoDbContext db, Guid id, CancellationToken cancellationToken)
     {
@@ -405,7 +411,7 @@ public sealed record AdminUserDetail(
 
 public sealed record CreateAdminUserRequest(string? DisplayName, string? Email, string? Role);
 
-public sealed record DeleteAdminUserRequest(string? ConfirmEmail);
+public sealed record DeleteAdminUserRequest(string? ConfirmEmail, string? Code = null);
 
 public sealed record ClearTrainingDataRequest(string? ConfirmEmail);
 

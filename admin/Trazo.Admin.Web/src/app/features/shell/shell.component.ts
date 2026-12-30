@@ -33,6 +33,9 @@ export class ShellComponent {
   protected readonly initial = computed(() => (this.auth.user()?.displayName ?? 'A').charAt(0).toUpperCase());
   /** Administrators get plan reviews and Community moderation, the accountant gets tax management, and the commercial role gets marketing and referrals; every other section is for the superadmin. */
   protected get navigation(): { label: string; icon: string; link?: string }[] {
+    return [...this.sections, { label: UI_COPY.navigation.security, icon: '◈', link: '/security' }];
+  }
+  private get sections(): { label: string; icon: string; link?: string }[] {
     if (this.auth.isSuperadmin) return this.allNavigation;
     if (this.auth.isCommercial) return this.allNavigation.filter(item => item.link === '/marketing' || item.link === '/referrals');
     if (this.auth.isAccountant) return this.allNavigation.filter(item => item.link === '/fiscal');

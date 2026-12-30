@@ -1,0 +1,24 @@
+<h1>{{ copy.title }}</h1>
+@if (recovery().length) {
+  <p>{{ copy.recovery }}</p>
+  <ul>@for (item of recovery(); track item) { <li><code>{{ item }}</code></li> }</ul>
+  <trazo-button variant="primary" type="button" (pressed)="done()">{{ copy.continue }}</trazo-button>
+} @else if (auth.user()?.twoFactorEnabled) {
+  <p>{{ copy.enabled }}</p>
+} @else {
+  <p>{{ copy.required }}</p>
+  @if (setup(); as details) {
+    <p>{{ copy.addKey }} <code>{{ details.secret }}</code></p>
+    <p><a [href]="details.provisioningUri">{{ copy.openApp }}</a></p>
+    <form (ngSubmit)="enable()">
+      <trazo-form-field [label]="copy.code" controlId="tfa-code"><input id="tfa-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" [ngModel]="code()" (ngModelChange)="code.set($event)"></trazo-form-field>
+      <trazo-button variant="primary" type="submit" [disabled]="busy() || !code().trim()">{{ copy.enable }}</trazo-button>
+    </form>
+  } @else {
+    <form (ngSubmit)="start()">
+      <trazo-form-field [label]="copy.password" controlId="tfa-password"><input id="tfa-password" name="password" type="password" autocomplete="current-password" [ngModel]="password()" (ngModelChange)="password.set($event)"></trazo-form-field>
+      <trazo-button variant="primary" type="submit" [disabled]="busy() || !password()">{{ copy.start }}</trazo-button>
+    </form>
+  }
+}
+@if (error()) { <p class="err" role="alert">{{ error() }}</p> }

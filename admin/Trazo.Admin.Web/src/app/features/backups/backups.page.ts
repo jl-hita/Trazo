@@ -81,6 +81,7 @@ export class BackupsPageComponent {
   protected readonly restoreMode = signal<BackupRestoreMode>('test');
   protected readonly restoreKey = signal('');
   protected readonly restoreConfirm = signal('');
+  protected readonly restoreCode = signal('');
   protected readonly restoring = signal(false);
   protected readonly restoreError = signal('');
   protected readonly confirmWord = RESTORE_CONFIRMATION;
@@ -135,6 +136,7 @@ export class BackupsPageComponent {
     this.restoreError.set('');
     this.restoreKey.set('');
     this.restoreConfirm.set('');
+    this.restoreCode.set('');
   }
 
   protected closeRestore(): void {
@@ -150,7 +152,8 @@ export class BackupsPageComponent {
     this.restoring.set(true);
     this.restoreError.set('');
     try {
-      const result = await this.api.restore(target.name, this.restoreMode(), this.restoreKey(), this.restoreConfirm().trim());
+      const result = await this.api.restore(target.name, this.restoreMode(), this.restoreKey(), this.restoreConfirm().trim(),
+        this.restoreMode() === 'production' ? this.restoreCode().trim() : undefined);
       this.restoreTarget.set(null);
       this.restoreKey.set('');
       this.restoreConfirm.set('');

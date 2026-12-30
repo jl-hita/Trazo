@@ -54,6 +54,7 @@ export class UsersPageComponent {
   protected readonly panelError = signal('');
   protected readonly confirming = signal<UserAction | null>(null);
   protected readonly deleteConfirm = signal('');
+  protected readonly deleteCode = signal('');
   protected readonly clearTrainingDataConfirming = signal(false);
   protected readonly trainingDataConfirm = signal('');
   protected readonly premiumGrants = signal<AdminPremiumGrant[]>([]);
@@ -217,8 +218,9 @@ export class UsersPageComponent {
     this.busy.set(true);
     this.panelError.set('');
     try {
-      const result = await this.api.deleteUser(u.id, this.deleteConfirm().trim());
+      const result = await this.api.deleteUser(u.id, this.deleteConfirm().trim(), this.deleteCode().trim());
       this.selected.set(null);
+      this.deleteCode.set('');
       this.deleteConfirm.set('');
       this.message.set(result.playSubscriptionNotCancelled ? this.copy.messages.accountDeletedSubscriptionNotCancelled : this.copy.messages.accountDeleted);
       await this.load();
@@ -308,6 +310,7 @@ export class UsersPageComponent {
   private show(detail: AdminUserDetail): void {
     this.selected.set(detail);
     this.deleteConfirm.set('');
+    this.deleteCode.set('');
     this.cancelClearTrainingData();
     this.editName.set(detail.displayName);
     this.editRole.set(detail.role);

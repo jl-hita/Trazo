@@ -72,6 +72,8 @@ export const routes: Routes = [
     canActivate: [setupGuard, adminGuard],
     loadComponent: () => import('./features/shell/shell.component').then(m => m.ShellComponent),
     children: [
+      // Two-factor setup: any console account.
+      { path: 'security', loadComponent: () => import('./features/security/security.page').then(m => m.SecurityPageComponent) },
       // Open to every administrator.
       { path: 'reviews', canActivate: [staffGuard], loadComponent: () => import('./features/reviews/reviews.page').then(m => m.ReviewsPageComponent) },
       { path: 'community', canActivate: [staffGuard], loadComponent: () => import('./features/community/community.page').then(m => m.CommunityPageComponent) },

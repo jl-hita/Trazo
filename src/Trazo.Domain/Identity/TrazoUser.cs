@@ -11,6 +11,8 @@ public sealed class TrazoUser
     public string? GoogleSubject { get; set; }
     public string Role { get; set; } = "user";
     public bool TwoFactorEnabled { get; set; }
+    /// <summary>Goes up each time every session is closed; an access token carrying an older value is refused.</summary>
+    public int SessionVersion { get; set; }
     public string? ProtectedAuthenticatorKey { get; set; }
     public long? LastTotpStep { get; set; }
     public int FailedLoginAttempts { get; set; }

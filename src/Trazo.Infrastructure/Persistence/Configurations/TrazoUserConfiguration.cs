@@ -20,6 +20,7 @@ public sealed class TrazoUserConfiguration : IEntityTypeConfiguration<TrazoUser>
         builder.Property(x => x.TimeZoneId).HasMaxLength(64);
         builder.Property(x => x.Language).HasMaxLength(5);
         builder.Property(x => x.ResearchConsent).HasDefaultValue(false);
+        builder.Property(x => x.SessionVersion).HasDefaultValue(0);
         builder.HasIndex(x => x.NormalizedEmail).IsUnique();
         builder.HasIndex(x => x.GoogleSubject).IsUnique();
         builder.HasIndex(x => x.Role);
