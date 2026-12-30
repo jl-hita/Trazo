@@ -251,7 +251,7 @@ Divisiones admitidas: en calendario, cuerpo completo 2–4 días, torso/pierna 2
 
 #### Orden, levantamiento principal y principiantes (motor 0.43.0)
 
-*Implementado y probado en rama; pendiente de fusionar y desplegar. Producción sigue en 0.42.0.* Los planes ya creados no cambian. Las evaluaciones históricas reproducen las reglas anteriores con una bandera de la petición, sin reescribir sus informes.
+*Implementado, probado y fusionado en main y pendiente de desplegar. Producción sigue en 0.42.0.* Los planes ya creados no cambian. Las evaluaciones históricas reproducen las reglas anteriores con una bandera de la petición, sin reescribir sus informes.
 
 | Regla | Conocimiento en que se apoya | Qué es decisión de producto |
 |---|---|---|
@@ -262,9 +262,9 @@ Divisiones admitidas: en calendario, cuerpo completo 2–4 días, torso/pierna 2
 
 **Progresión en forma general (mismo motor).** Antes, forma general suavizaba la primera semana y después repetía semanas iguales. Ahora usa la misma rampa de esfuerzo que hipertrofia y fuerza (la reserva baja hasta la última semana del bloque) y, por encima de principiante, suma series en la última semana sin pasar del techo semanal. En principiantes no se añade volumen. *Base:* la sobrecarga progresiva es un principio de la programación de fuerza (ACSM 2009), y para la hipertrofia conviene acercarse al fallo (Robinson y cols. 2024). *Decisión de producto:* los escalones concretos; ningún estudio compara esta rampa con semanas iguales.
 
-**Split automático.** Depende solo del número de días (2–3: cuerpo completo; 4: torso/pierna; con 5 y 6 la aplicación envía híbrido y empuje/tirón/pierna). La aplicación ofrece solo los repartos que `splitSupport` declara compatibles (Trazo.Android#185, pendiente de fusionar). Sigue decidiendo solo por el número de días, a propósito. *Base:* con el mismo volumen semanal, cuerpo completo y rutina dividida dan resultados parecidos en fuerza e hipertrofia (Ramos-Campo y cols. 2024), y entrenar tres días seguidos o alternos también (Yang y cols. 2018, 30 hombres jóvenes). *Decisión de producto:* qué reparto concreto corresponde a cada número de días.
+**Split automático.** Depende solo del número de días (2–3: cuerpo completo; 4: torso/pierna; con 5 y 6 la aplicación envía híbrido y empuje/tirón/pierna). La aplicación ofrece solo los repartos que `splitSupport` declara compatibles (Trazo.Android#185, fusionado). Sigue decidiendo solo por el número de días, a propósito. *Base:* con el mismo volumen semanal, cuerpo completo y rutina dividida dan resultados parecidos en fuerza e hipertrofia (Ramos-Campo y cols. 2024), y entrenar tres días seguidos o alternos también (Yang y cols. 2018, 30 hombres jóvenes). *Decisión de producto:* qué reparto concreto corresponde a cada número de días.
 
-**Ejercicios prioritarios en el asistente.** En hipertrofia la pregunta queda plegada y solo se abre si la persona la quiere (o ya había elegido algo); en fuerza sigue a la vista (Trazo.Android#186, pendiente de fusionar). Es una decisión de producto: para ganar músculo no hace falta declarar un levantamiento.
+**Ejercicios prioritarios en el asistente.** En hipertrofia la pregunta queda plegada y solo se abre si la persona la quiere (o ya había elegido algo); en fuerza sigue a la vista (Trazo.Android#186, fusionado). Es una decisión de producto: para ganar músculo no hace falta declarar un levantamiento.
 
 **Lo que no se ha cambiado a propósito:** la preferencia por el jalón en polea frente a las dominadas en planes generales. Es decisión del propietario (29-12-2026): el jalón permite escoger la carga, progresar y calentar mejor en muchas personas. No se presenta como resultado de un estudio.
 
