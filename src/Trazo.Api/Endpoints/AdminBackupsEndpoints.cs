@@ -1,4 +1,7 @@
 using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
+using Trazo.Api.Security;
+using Trazo.Infrastructure.Persistence;
 using Trazo.Api.Support;
 using Trazo.Infrastructure.Push;
 
@@ -12,7 +15,7 @@ namespace Trazo.Api.Endpoints;
 public static class AdminBackupsEndpoints
 {
     public sealed record BackupAlertRequest(Guid? UserId);
-    public sealed record BackupRestoreRequest(string? Copy, string? Mode, string? Key, string? Confirmation);
+    public sealed record BackupRestoreRequest(string? Copy, string? Mode, string? Key, string? Confirmation, string? Code = null);
 
     public static IEndpointRouteBuilder MapAdminBackupsEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -38,8 +41,17 @@ public static class AdminBackupsEndpoints
     }
 
     // The private key travels in the body: nothing here may log the request or echo it back.
-    private static IResult Restore(BackupRestoreRequest? request, BackupActions actions, ClaimsPrincipal principal, ILoggerFactory loggerFactory)
+    private static async Task<IResult> Restore(BackupRestoreRequest? request, BackupActions actions, ClaimsPrincipal principal, ILoggerFactory loggerFactory,
+        StaffSecurityOptions security, Reauthenticator reauthenticator, TrazoDbContext db, CancellationToken ct)
     {
+        // Overwriting production takes a fresh second factor, on top of the private key.
+        if (security.RequireTwoFactor && request?.Mode == "production")
+        {
+            var id = Guid.Parse(principal.FindFirstValue("sub") ?? principal.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var actor = await db.Users.SingleAsync(x => x.Id == id, ct);
+            if (!await reauthenticator.VerifySecondFactorAsync(actor, request.Code, ct, countFailure: true))
+                return Reply(new BackupActionResult(false, StatusCodes.Status400BadRequest, "Escribe un código actual de tu aplicación autenticadora."));
+        }
         var result = actions.RequestRestore(request?.Copy, request?.Mode, request?.Key, request?.Confirmation);
         loggerFactory.CreateLogger("Trazo.Admin").LogWarning(
             "Superadmin {Actor} asked to restore {Copy} in mode {Mode}. Accepted: {Accepted}.",

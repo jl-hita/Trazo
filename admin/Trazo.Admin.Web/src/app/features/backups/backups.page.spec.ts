@@ -291,7 +291,7 @@ describe('BackupsPageComponent actions', () => {
     byText(fixture, '.bk-dialog button', 'Verificar copia').click();
     await settle(fixture);
 
-    expect(restore).toHaveBeenCalledWith('trazo-20261122T033800Z.tar.age', 'test', KEY, '');
+    expect(restore).toHaveBeenCalledWith('trazo-20261122T033800Z.tar.age', 'test', KEY, '', undefined);
     expect(fixture.nativeElement.querySelector('.bk-dialog')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Verificación en marcha.');
   });
@@ -309,10 +309,11 @@ describe('BackupsPageComponent actions', () => {
     await type(fixture, '#bk-confirm', 'restaurar');
     expect(byText(fixture, '.bk-dialog button', 'Restaurar en producción').disabled).toBe(true);
     await type(fixture, '#bk-confirm', 'RESTAURAR');
+    await type(fixture, '#bk-code', '123456');
     byText(fixture, '.bk-dialog button', 'Restaurar en producción').click();
     await settle(fixture);
 
-    expect(restore).toHaveBeenCalledWith('trazo-20261122T033800Z.tar.age', 'production', KEY, 'RESTAURAR');
+    expect(restore).toHaveBeenCalledWith('trazo-20261122T033800Z.tar.age', 'production', KEY, 'RESTAURAR', '123456');
     expect(fixture.nativeElement.textContent).not.toContain('AGE-SECRET-KEY');
   });
 

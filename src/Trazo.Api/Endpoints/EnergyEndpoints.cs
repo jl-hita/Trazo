@@ -15,6 +15,8 @@ namespace Trazo.Api.Endpoints;
 /// </summary>
 public static class EnergyEndpoints
 {
+    public const string RateLimitPolicy = "energy";
+
     public sealed record BodyDataRequest(decimal? WeightKg, int? HeightCm, string? Sex, int? BirthYear);
     public sealed record BodyDataView(decimal? WeightKg, int? HeightCm, string? Sex, int? BirthYear);
     public sealed record ActivityRequest(
@@ -32,7 +34,7 @@ public static class EnergyEndpoints
 
     public static IEndpointRouteBuilder MapEnergyEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/v1/energy").WithTags("Energy expenditure").RequireAuthorization();
+        var group = endpoints.MapGroup("/api/v1/energy").WithTags("Energy expenditure").RequireAuthorization().RequireRateLimiting(RateLimitPolicy);
         group.MapGet("/body", GetBodyAsync);
         group.MapPut("/body", PutBodyAsync);
         group.MapDelete("/body", DeleteBodyAsync);

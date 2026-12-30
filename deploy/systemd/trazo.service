@@ -19,6 +19,14 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
+# El servicio escucha en un puerto alto y no necesita privilegios. AF_NETLINK lo usa .NET para consultar la red.
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
 ReadWritePaths=/var/lib/trazo
 # Buzon (tmpfs) por el que el panel pide copias y restauraciones; lo recogen trazo-backup-now.path y trazo-restore-request.path.
 RuntimeDirectory=trazo

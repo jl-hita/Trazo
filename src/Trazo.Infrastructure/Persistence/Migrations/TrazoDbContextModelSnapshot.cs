@@ -26,6 +26,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<string>("GoogleSubject").HasMaxLength(255).HasColumnType("character varying(255)");
             b.Property<string>("Role").IsRequired().HasMaxLength(30).HasColumnType("character varying(30)");
             b.Property<bool>("TwoFactorEnabled").HasColumnType("boolean");
+            b.Property<int>("SessionVersion").ValueGeneratedOnAdd().HasColumnType("integer").HasDefaultValue(0);
             b.Property<string>("ProtectedAuthenticatorKey").HasMaxLength(1024).HasColumnType("character varying(1024)");
             b.Property<long?>("LastTotpStep").HasColumnType("bigint");
             b.Property<int>("FailedLoginAttempts").HasColumnType("integer");

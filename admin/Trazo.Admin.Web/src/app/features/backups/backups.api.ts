@@ -20,8 +20,9 @@ export class BackupsApi {
    * Verifies a copy in the scratch database or restores it in production. The age private key is sent once, over HTTPS, and the
    * server only keeps it in memory-backed storage until its script has used it.
    */
-  restore(copy: string, mode: BackupRestoreMode, key: string, confirmation: string): Promise<BackupActionResult> {
-    return this.http.post<BackupActionResult>('/api/v1/admin/backups/restore', { copy, mode, key, confirmation });
+  restore(copy: string, mode: BackupRestoreMode, key: string, confirmation: string, code?: string): Promise<BackupActionResult> {
+    return this.http.post<BackupActionResult>('/api/v1/admin/backups/restore',
+      code ? { copy, mode, key, confirmation, code } : { copy, mode, key, confirmation });
   }
 
   /** Who receives the push notification when the backups go wrong, and the accounts that can be chosen. */

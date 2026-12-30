@@ -133,6 +133,8 @@
     @if (restoreMode() === 'production') {
       <label for="bk-confirm">{{ copy.restore.confirmLabel }} <b>{{ confirmWord }}</b></label>
       <input id="bk-confirm" type="text" autocomplete="off" [ngModel]="restoreConfirm()" (ngModelChange)="restoreConfirm.set($event)">
+      <label for="bk-code">{{ copy.restore.codeLabel }}</label>
+      <input id="bk-code" type="text" inputmode="numeric" autocomplete="one-time-code" [ngModel]="restoreCode()" (ngModelChange)="restoreCode.set($event)">
     }
 
     @if (restoreError()) { <p class="bk-error" role="alert">{{ restoreError() }}</p> }

@@ -47,7 +47,7 @@ identical in every case.
 
 ### TOTP enrollment
 
-1. Call `POST /2fa/setup` with a bearer access token. The API returns a Base32 secret and an `otpauth://` provisioning URI.
+1. Call `POST /2fa/setup` with a bearer access token and `{"password": "..."}` (or `{"idToken": "..."}` for a Google account). The API returns a Base32 secret and an `otpauth://` provisioning URI.
 2. Add the account to an authenticator app.
 3. Call `POST /2fa/enable` with the current six-digit code.
 4. Store the ten recovery codes returned by the API. They are shown only once and each can be used once.
@@ -139,3 +139,9 @@ If the users table is empty, startup creates this account with the `superadmin` 
 - The exercise catalog remains read-only and public. User-specific training endpoints must require authentication and enforce ownership checks.
 
 **Account deletion and data export are implemented (see `account-deletion.md`).** **Not yet production-complete:** administrator account management UI, automated security integration tests, and complete Android deep-link / password-recovery screens still need to be added. Verify the SMTP relay and public action URLs before opening public registration. Do not treat the current authentication slice as a launch-ready identity product until these gaps and the Android end-to-end flows have been tested.
+
+## Sessions and administration roles
+
+- Signing out everywhere, resetting the password, disabling an account and detecting a reused refresh token also stop the access tokens already issued (the account's session version).
+- Administration roles need two-factor authentication on (`Authentication:RequireStaffTwoFactor`, default `true`). Without it those routes answer 403; it is turned on in the console under *Seguridad* or in the app. Erasing an account and restoring production also ask for a current code.
+- Google ID tokens must carry the nonce issued by `POST /google/nonce` (`Authentication:Google:RequireNonce`, default `true`).

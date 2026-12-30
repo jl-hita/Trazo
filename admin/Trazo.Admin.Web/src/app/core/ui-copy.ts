@@ -6,6 +6,7 @@ export const UI_COPY = {
     systemWorkspace: 'Espacio de trabajo del sistema'
   },
   navigation: {
+    security: 'Seguridad',
     overview: 'Resumen',
     intelligence: 'Trazo Intelligence',
     users: 'Usuarios',
@@ -33,6 +34,19 @@ export const UI_COPY = {
     home: 'Inicio de la administración',
     signOut: 'Cerrar sesión',
     unavailable: 'No disponible'
+  },
+  security: {
+    title: 'Seguridad de tu cuenta',
+    required: 'Las funciones de administración exigen la verificación en dos pasos.',
+    enabled: 'La verificación en dos pasos está activada.',
+    password: 'Tu contraseña',
+    start: 'Configurar verificación en dos pasos',
+    addKey: 'Añade esta clave en tu aplicación autenticadora:',
+    openApp: 'Abrir en la aplicación autenticadora',
+    code: 'Código de 6 dígitos',
+    enable: 'Activar',
+    recovery: 'Guarda estos códigos de recuperación. Solo se muestran una vez.',
+    continue: 'Continuar'
   },
   login: {
     administration: 'Administración',
@@ -142,6 +156,7 @@ export const UI_COPY = {
     deleteAccount: 'Eliminar cuenta',
     deleteWarning: 'elimina permanentemente la cuenta y todos sus datos (planes, registros y suscripciones). No se puede deshacer.',
     confirmEmail: 'Escribe el correo para confirmar.',
+    codeToConfirm: 'Código actual de tu aplicación autenticadora',
     deletePermanently: 'Eliminar cuenta definitivamente',
     selectUser: 'Selecciona un usuario para ver sus detalles y gestionar la cuenta.',
     roles: {
@@ -549,6 +564,7 @@ export const UI_COPY = {
       keyPlaceholder: 'AGE-SECRET-KEY-1…  (puedes pegar el fichero entero)',
       keyHelp: 'Se envía una sola vez por HTTPS, solo vive en memoria del servidor mientras se usa y se destruye al acabar. No se guarda ni se registra.',
       confirmLabel: 'Para confirmar, escribe',
+      codeLabel: 'Código actual de tu aplicación autenticadora',
       cancel: 'Cancelar',
       sending: 'Enviando…',
       submitTest: 'Verificar copia',

@@ -381,7 +381,9 @@ public static class AuthenticationEndpoints
     }
 
     private static async Task<IResult> SetupTwoFactorAsync(
+        [Microsoft.AspNetCore.Mvc.FromBody(EmptyBodyBehavior = Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow)] TwoFactorSetupRequest? request,
         ClaimsPrincipal principal,
+        Reauthenticator reauthenticator,
         TrazoDbContext db,
         IDataProtectionProvider protection,
         CancellationToken cancellationToken)
@@ -390,6 +392,11 @@ public static class AuthenticationEndpoints
         if (user is null) return Results.Unauthorized();
         if (user.TwoFactorEnabled)
             return ApiErrors.Conflict(new { error = "Disable two-factor authentication before replacing its authenticator." });
+        // A borrowed access token must not be enough to attach someone else's authenticator. 400 and not 401: the session is fine.
+        if (string.IsNullOrEmpty(request?.Password) && string.IsNullOrEmpty(request?.IdToken))
+            return ApiErrors.BadRequest(new { error = "Confirm your password to set up two-factor authentication." });
+        if (!await reauthenticator.VerifyAsync(user, new ReauthRequest(request.Password, request.IdToken, null), cancellationToken))
+            return ApiErrors.BadRequest(new { error = "That password is not correct." });
         var secret = TotpService.GenerateSecret();
         user.ProtectedAuthenticatorKey = protection.CreateProtector("TRAZO.Authenticator.v1").Protect(secret);
         user.UpdatedAt = DateTimeOffset.UtcNow;
@@ -498,9 +505,7 @@ public static class AuthenticationEndpoints
                 // Revoke the remaining active sessions in that user's token family.
                 if (existing.ReplacedByTokenHash is not null)
                 {
-                    await db.RefreshTokens
-                        .Where(x => x.UserId == existing.UserId && x.RevokedAt == null)
-                        .ExecuteUpdateAsync(s => s.SetProperty(x => x.RevokedAt, now), cancellationToken);
+                    await SessionRevocation.RevokeAllAsync(db, existing.UserId, now, cancellationToken);
                 }
                 return Results.Unauthorized();
             }
@@ -571,8 +576,7 @@ public static class AuthenticationEndpoints
         TrazoDbContext db,
         CancellationToken cancellationToken)
     {
-        await db.RefreshTokens.Where(x => x.UserId == GetUserId(principal) && x.RevokedAt == null)
-            .ExecuteUpdateAsync(s => s.SetProperty(x => x.RevokedAt, DateTimeOffset.UtcNow), cancellationToken);
+        await SessionRevocation.RevokeAllAsync(db, GetUserId(principal), DateTimeOffset.UtcNow, cancellationToken);
         return Results.NoContent();
     }
 
@@ -623,11 +627,11 @@ public static class AuthenticationEndpoints
     }
 
     /// <summary>
-    /// Authentication:Google:RequireNonce. Off by default so app versions that predate nonces keep working; a token
-    /// that does carry a nonce is always checked. Turn it on once every installed app sends one.
+    /// Authentication:Google:RequireNonce. On unless set to <c>false</c>: every supported app version asks for a nonce, so a
+    /// Google ID token without one is refused.
     /// </summary>
     private static bool GoogleNonceRequired(IConfiguration configuration) =>
-        bool.TryParse(configuration["Authentication:Google:RequireNonce"], out var required) && required;
+        !bool.TryParse(configuration["Authentication:Google:RequireNonce"], out var required) || required;
 
     private static IResult SetupRequired() =>
         ApiErrors.Json(new { code = "setup_required", error = "The initial setup has not been completed." }, statusCode: StatusCodes.Status409Conflict);

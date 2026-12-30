@@ -27,6 +27,7 @@ public sealed class AuthTokenService(IConfiguration configuration)
             new Claim(JwtRegisteredClaimNames.Email, user.Email),
             new Claim(JwtRegisteredClaimNames.Name, user.DisplayName),
             new Claim(ClaimTypes.Role, user.Role),
+            new Claim(SessionClaims.Version, user.SessionVersion.ToString(System.Globalization.CultureInfo.InvariantCulture)),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N"))
         };
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
