@@ -549,6 +549,39 @@ public sealed class CommunityApiTests : IDisposable
         await Code(await Client(a).DeleteAsync($"{Api}/groups/{group}/challenges/{id}"), HttpStatusCode.NotFound, "community_not_found");
     }
 
+    [Fact]
+    public async Task TheHistoryShowsWholeMonths_ToMembersOnly_AndOldDaysCannotBeRecognised()
+    {
+        var a = await Member("ana");
+        var b = await Member("bea");
+        var c = await Member("carl");
+        var group = await Group(a);
+        await Join(a, b, group);
+        var url = $"{Api}/groups/{group}/history";
+        Train(b);                            // 2 November
+        NextDay(45);                         // 17 December
+        Train(b);
+
+        var now = await Json(await Client(a).GetAsync(url));
+        Assert.Equal("2026-12", now.GetProperty("month").GetString());
+        Assert.Equal("2026-11", now.GetProperty("firstMonth").GetString());
+        var recent = Assert.Single(now.GetProperty("items").EnumerateArray(), i => i.GetProperty("type").GetString() == "workout");
+        Assert.True(recent.GetProperty("canKudos").GetBoolean());
+
+        var before = await Json(await Client(a).GetAsync($"{url}?month=2026-11"));
+        var old = Assert.Single(before.GetProperty("items").EnumerateArray(), i => i.GetProperty("type").GetString() == "workout");
+        Assert.Equal("2026-11-02", old.GetProperty("date").GetString());
+        Assert.False(old.GetProperty("canKudos").GetBoolean());
+        await Code(await Client(a).PutAsync($"{Api}/groups/{group}/activity/{old.GetProperty("id").GetString()}/kudos", null), HttpStatusCode.NotFound, "community_activity_not_found");
+        // A month outside the history is brought back inside it.
+        Assert.Equal("2026-11", (await Json(await Client(a).GetAsync($"{url}?month=2001-01"))).GetProperty("month").GetString());
+
+        await Code(await Client(c).GetAsync(url), HttpStatusCode.NotFound, "community_not_found");
+        await NoContent(Client(b).PutAsJsonAsync($"{Api}/groups/{group}/me", new { sharing = false }));
+        before = await Json(await Client(a).GetAsync($"{url}?month=2026-11"));
+        Assert.DoesNotContain(before.GetProperty("items").EnumerateArray(), i => i.GetProperty("type").GetString() == "workout");
+    }
+
     private List<CommunityNotice> Due()
     {
         using var scope = _factory.Services.CreateScope();

@@ -27,6 +27,27 @@ public sealed partial class CommunityService
         return CommunityResult<ActivityPage>.Ok(new(await WithDetailAsync(snapshot, page, ct), next));
     }
 
+    /// <summary>
+    /// One month of the group's activity, whole: everything each member has shared since they turned sharing on. Read like the feed and with
+    /// the same filters; older days can be seen but no longer recognised.
+    /// </summary>
+    public async Task<CommunityResult<ActivityMonth>> HistoryAsync(Guid userId, Guid groupId, string? month, CancellationToken ct)
+    {
+        var (me, error) = await MemberAsync(userId, groupId, ct);
+        if (me is null) return CommunityResult<ActivityMonth>.Fail(error!.Value);
+        var today = await TodayAsync(userId, ct);
+        var snapshot = await LoadAsync(userId, [groupId], today, ct);
+        var current = CommunityRules.MonthOf(today);
+        var created = DateOnly.FromDateTime(snapshot.Groups[0].CreatedAt.UtcDateTime);
+        // Someone may have shared days logged in their own time zone before the group's creation day in UTC.
+        var first = CommunityRules.MonthOf(snapshot.Members.SelectMany(snapshot.DaysOf).Append(created).Min());
+        var asked = DateOnly.TryParseExact(month + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed) ? parsed : current;
+        var shown = asked < first ? first : asked > current ? current : asked;
+        var items = Activity(snapshot, userId, today, shown, CommunityRules.EndOf(shown));
+        return CommunityResult<ActivityMonth>.Ok(new(shown.ToString("yyyy-MM", CultureInfo.InvariantCulture),
+            first.ToString("yyyy-MM", CultureInfo.InvariantCulture), await WithDetailAsync(snapshot, items, ct)));
+    }
+
     public async Task<CommunityResult<KudosView>> SetKudosAsync(Guid userId, Guid groupId, string activityId, bool give, CancellationToken ct)
     {
         var (me, error) = await MemberAsync(userId, groupId, ct);

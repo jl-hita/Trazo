@@ -30,4 +30,5 @@ public interface ICommunityService
     Task<CommunityResult<bool>> DeleteChallengeAsync(Guid userId, Guid groupId, Guid challengeId, CancellationToken ct);
     Task<IReadOnlyList<CommunityNotice>> AfterWorkoutAsync(Guid userId, CancellationToken ct);
     Task<IReadOnlyList<CommunityNotice>> DueNoticesAsync(CancellationToken ct);
+    Task<CommunityResult<ActivityMonth>> HistoryAsync(Guid userId, Guid groupId, string? month, CancellationToken ct);
 }

@@ -61,6 +61,7 @@ public sealed record ActivityView(
 public sealed record WorkoutDetail(IReadOnlyList<string> PrimaryMuscles, IReadOnlyList<string> SecondaryMuscles, IReadOnlyList<string> Exercises);
 
 public sealed record ActivityPage(IReadOnlyList<ActivityView> Items, string? NextCursor);
+public sealed record ActivityMonth(string Month, string FirstMonth, IReadOnlyList<ActivityView> Items);
 public sealed record KudosView(int Kudos, IReadOnlyList<string> KudosBy, bool MyKudos);
 
 public sealed record CreatedInvite(Guid Id, string Code, DateTimeOffset ExpiresAt);

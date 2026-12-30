@@ -229,10 +229,15 @@ public sealed partial class CommunityService(TrazoDbContext db, ICommunitySettin
                     snapshot.Members.Count(m => m.GroupId == group.Id), me.SharingSince != null);
             }).ToList();
 
-    /// <summary>The activity of the last days, newest first, as this viewer may see it.</summary>
-    private static List<ActivityView> Activity(Snapshot snapshot, Guid viewer, DateOnly today)
+    /// <summary>The first day of the recent activity: what the feed shows and what can still be recognised.</summary>
+    private static DateOnly RecentFrom(DateOnly today) => today.AddDays(-(CommunityRules.ActivityDays - 1));
+
+    /// <summary>The activity between two days (by default, the recent one), newest first, as this viewer may see it.</summary>
+    private static List<ActivityView> Activity(Snapshot snapshot, Guid viewer, DateOnly today, DateOnly? since = null, DateOnly? until = null)
     {
-        var from = today.AddDays(-(CommunityRules.ActivityDays - 1));
+        var recent = RecentFrom(today);
+        var from = since ?? recent;
+        var to = until ?? DateOnly.MaxValue;
         var items = new List<ActivityView>();
         foreach (var group in snapshot.Groups)
         {
@@ -248,22 +253,22 @@ public sealed partial class CommunityService(TrazoDbContext db, ICommunitySettin
                 var given = kudos[key].OrderBy(k => k.CreatedAt).ToList();
                 var own = member.Id == mine.Id;
                 return new ActivityView(key, type, group.Id, group.Name, member.Id, member.Alias, date, value, null, own,
-                    given.Count, given.Select(k => aliases[k.FromMembershipId]).ToList(), given.Any(k => k.FromMembershipId == mine.Id), recognisable && !own);
+                    given.Count, given.Select(k => aliases[k.FromMembershipId]).ToList(), given.Any(k => k.FromMembershipId == mine.Id), recognisable && !own && date >= recent);
             }
 
             foreach (var member in visible.Where(m => m.SharingSince != null))
             {
                 var days = snapshot.DaysOf(member);
-                items.AddRange(days.Where(d => d >= from).Select(d => Item(CommunityRules.WorkoutKey(member.Id, d), "workout", member, d, null, true)));
-                items.AddRange(CommunityRules.Milestones.Where(n => n <= days.Count && days[n - 1] >= from)
+                items.AddRange(days.Where(d => d >= from && d <= to).Select(d => Item(CommunityRules.WorkoutKey(member.Id, d), "workout", member, d, null, true)));
+                items.AddRange(CommunityRules.Milestones.Where(n => n <= days.Count && days[n - 1] >= from && days[n - 1] <= to)
                     .Select(n => Item(CommunityRules.MilestoneKey(member.Id, n), "milestone", member, days[n - 1], n, true)));
                 var joined = DateOnly.FromDateTime(member.JoinedAt.UtcDateTime);
-                if (joined >= from) items.Add(Item($"j:{member.Id:N}", "joined", member, joined, null, false));
+                if (joined >= from && joined <= to) items.Add(Item($"j:{member.Id:N}", "joined", member, joined, null, false));
             }
             foreach (var challenge in snapshot.Challenges.Where(c => c.GroupId == group.Id && c.AchievedAt != null))
             {
                 var date = DateOnly.FromDateTime(challenge.AchievedAt!.Value.UtcDateTime);
-                if (date >= from)
+                if (date >= from && date <= to)
                     items.Add(new ActivityView($"c:{challenge.Id:N}", "challenge", group.Id, group.Name, null, null, date, challenge.FinalValue,
                         challenge.Kind, false, 0, [], false, false));
             }
