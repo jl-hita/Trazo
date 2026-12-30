@@ -139,6 +139,8 @@ El tiempo que indicas es un **límite, no una meta**: una sesión que termina an
 - **En fuerza, el levantamiento de verdad.** El ejercicio principal será la sentadilla, el press de banca, el peso muerto o el press militar siempre que tu material lo permita, porque uno se hace más fuerte sobre todo en lo que practica. Quien es avanzado hará banca y sentadilla dos veces por semana; esto sirve para repartir el trabajo y practicar, no está demostrado que la frecuencia por sí sola dé más fuerza.
 - **Quien empieza.** Sin una primera semana demasiado floja: al principio cuesta calcular cuántas repeticiones te quedan y lo habitual es quedarse corto.
 - **Forma general también avanza.** Dentro de cada bloque el esfuerzo sube semana a semana y, si no eres principiante, la última semana añade alguna serie. Progresar poco a poco es un principio básico del entrenamiento; los escalones concretos son decisión nuestra.
+- **Reparto automático.** Depende del número de días y solo se te ofrecen repartos que encajan con ellos. No cambia según si entrenas días seguidos: a igual cantidad de trabajo, los estudios no encuentran diferencias apreciables.
+- **Ejercicios prioritarios.** Si buscas fuerza se te preguntan directamente. Si buscas ganar músculo, la pregunta queda plegada para quien además quiera subir sus marcas. Es una decisión de diseño.
 - **Jalón en polea y dominadas.** En los planes generales TRAZO sigue prefiriendo el jalón: en muchas personas permite elegir mejor el peso, calentar y progresar. Es una elección de diseño.
 
 ### 4.2 Alternativas: equivalente, parecido o distinto
