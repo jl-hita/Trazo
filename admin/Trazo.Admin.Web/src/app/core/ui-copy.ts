@@ -41,12 +41,17 @@ export const UI_COPY = {
     enabled: 'La verificación en dos pasos está activada.',
     password: 'Tu contraseña',
     start: 'Configurar verificación en dos pasos',
-    addKey: 'Añade esta clave en tu aplicación autenticadora:',
+    scan: 'Escanea este código con tu aplicación autenticadora.',
+    qrAlt: 'Código QR para la aplicación autenticadora',
+    addKey: 'Si no puedes escanearlo, añade esta clave a mano:',
     openApp: 'Abrir en la aplicación autenticadora',
     code: 'Código de 6 dígitos',
     enable: 'Activar',
     recovery: 'Guarda estos códigos de recuperación. Solo se muestran una vez.',
-    continue: 'Continuar'
+    continue: 'Continuar',
+    wrongPassword: 'La contraseña no es correcta. Tras 5 intentos fallidos la cuenta se bloquea 15 minutos.',
+    wrongCode: 'El código no es válido o ya se ha usado. Espera al siguiente y comprueba que la hora del móvil sea automática.',
+    alreadyEnabled: 'La verificación en dos pasos ya está activada. Cierra la sesión y vuelve a entrar.'
   },
   login: {
     administration: 'Administración',
