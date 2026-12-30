@@ -398,6 +398,9 @@ read from its record).
 - **Second exposure.** Without a declared lift, a squat or bench press pattern that is not leading a session also uses the lift itself. The deadlift does not: a second heavy exposure of it costs the most to recover from.
 - **Beginners.** The first week of a block does not add a repetition in reserve to the three they already keep. A limit of six exercises a session was tried and withdrawn: in full-body weeks the movement patterns already fill six places, so it removed direct arm work and muscle priorities.
 
+- **General fitness progresses inside its block.** It takes the effort ramp of hypertrophy and strength, trims week 1 as before and, above
+  beginner level, adds the last-week sets of the hypertrophy ramp. A product heuristic.
+
 ## Week order, time zone and retries (API contract)
 
 - `GET /api/v1/plans/options`: `days` lists the day ids **Monday first** (ISO week, the Spanish convention). The ids are the English names used

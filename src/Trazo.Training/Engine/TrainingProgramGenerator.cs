@@ -729,7 +729,7 @@ public static partial class TrainingProgramGenerator
             AddWarmupGuidance(orderedAllocatedSessions, TrainingApproachSets.DemandingIds(catalog)), request.LoadReferences, useEarnedLoads: !request.IsDeload);
         var prescribedSessions = request.IsDeload
             ? ApplyConservativeDeload(sessionsWithWarmups)
-            : request.Goal is TrainingGoal.Hypertrophy or TrainingGoal.Strength
+            : request.Goal is TrainingGoal.Hypertrophy or TrainingGoal.Strength || !request.BeforeSpecificity
                 ? ApplyHypertrophyRamp(sessionsWithWarmups, request, catalog)
                 : ApplyIntraBlockProgression(sessionsWithWarmups, request.DurationWeeks, request.ContinuesPreviousBlock);
         // A dense session says how long it really is after the ramp or the deload changed its sets.
@@ -804,8 +804,9 @@ public static partial class TrainingProgramGenerator
             : plannedSeconds;
 
     /// <summary>
-    /// Automatic intra-block ramp for hypertrophy and strength blocks (internal product heuristic, not a
-    /// guideline figure; general fitness keeps the legacy scheme). Effort rises across the block (RIR offset +1 in week 1, 0 in the middle
+    /// Automatic intra-block ramp (internal product heuristic, not a
+    /// guideline figure). General fitness takes it too since engine 0.43.0: it trims week 1 as strength does and, above beginner
+    /// level, adds the same last-week sets as hypertrophy. Effort rises across the block (RIR offset +1 in week 1, 0 in the middle
     /// weeks and -1 in the last one; blocks of five weeks or more step down in halves). The last week reaches RIR 1 in hypertrophy;
     /// beginners stop at RIR 2, and so do the compound lifts of strength. In hypertrophy blocks of three or more weeks volume rises too:
     /// the first week (the first two in blocks of four or more) trims one set from exercises with three or more sets, the middle weeks
@@ -829,9 +830,11 @@ public static partial class TrainingProgramGenerator
             request.Goal, request.Experience, request.MuscleVolumeTargets,
             sessionsPerWeek, request.MaximumSessionDurationMinutes);
         var maxSets = TrainingProgramVolumeAllocator.GetMaximumSetsPerExercise(request.Goal, request.Experience);
-        // Volume ramp (trimmed first weeks, extra set in the last one) is hypertrophy-only; strength
-        // progresses through load, so it only gets the effort ramp and the legacy week-1 trim.
+        // The volume ramp with two trimmed weeks is hypertrophy-only; strength progresses through load, so it only gets the effort
+        // ramp and the legacy week-1 trim. General fitness trims like strength (from three sets, as before) and also grows in the
+        // last week, except for beginners, whose weekly volume is left as allocated.
         var rampVolume = request.Goal == TrainingGoal.Hypertrophy;
+        var addsPeakSets = rampVolume || (request.Goal == TrainingGoal.GeneralFitness && request.Experience != TrainingExperience.Beginner);
         var continues = request.ContinuesPreviousBlock;
 
         var result = new List<TrainingSessionPrescription>();
@@ -859,7 +862,7 @@ public static partial class TrainingProgramGenerator
                     return exercise with
                     {
                         // Strength keeps at least three sets: the introductory week only trims lifts with four or more.
-                        Sets = trimSet && exercise.Sets >= (rampVolume ? 3 : 4) ? exercise.Sets - 1 : exercise.Sets,
+                        Sets = trimSet && exercise.Sets >= (request.Goal == TrainingGoal.Strength ? 4 : 3) ? exercise.Sets - 1 : exercise.Sets,
                         TargetRepetitionsInReserve = exercise.TargetRepetitionsInReserve is { } rir
                             ? ApplyRirOffset(rir, offset, floor)
                             : null
@@ -867,7 +870,7 @@ public static partial class TrainingProgramGenerator
                 }).ToArray()
             }).ToArray();
 
-            if (rampVolume && weeks >= 3 && week == weeks)
+            if (addsPeakSets && weeks >= 3 && week == weeks)
                 AddPeakWeekSets(weekSessions, ceilings, maxSets, request.MaximumSessionDurationMinutes, patternById);
 
             result.AddRange(weekSessions.Select(session => session with

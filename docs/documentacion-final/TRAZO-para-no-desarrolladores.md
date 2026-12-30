@@ -138,6 +138,7 @@ El tiempo que indicas es un **límite, no una meta**: una sesión que termina an
 - **Primero lo grande.** La sentadilla o el peso muerto irán antes que las zancadas. Los estudios indican que se gana más fuerza en lo que se hace primero, y no encuentran diferencias para ganar músculo. Poner delante el ejercicio a dos piernas, que admite más peso, es criterio nuestro.
 - **En fuerza, el levantamiento de verdad.** El ejercicio principal será la sentadilla, el press de banca, el peso muerto o el press militar siempre que tu material lo permita, porque uno se hace más fuerte sobre todo en lo que practica. Quien es avanzado hará banca y sentadilla dos veces por semana; esto sirve para repartir el trabajo y practicar, no está demostrado que la frecuencia por sí sola dé más fuerza.
 - **Quien empieza.** Sin una primera semana demasiado floja: al principio cuesta calcular cuántas repeticiones te quedan y lo habitual es quedarse corto.
+- **Forma general también avanza.** Dentro de cada bloque el esfuerzo sube semana a semana y, si no eres principiante, la última semana añade alguna serie. Progresar poco a poco es un principio básico del entrenamiento; los escalones concretos son decisión nuestra.
 - **Jalón en polea y dominadas.** En los planes generales TRAZO sigue prefiriendo el jalón: en muchas personas permite elegir mejor el peso, calentar y progresar. Es una elección de diseño.
 
 ### 4.2 Alternativas: equivalente, parecido o distinto
