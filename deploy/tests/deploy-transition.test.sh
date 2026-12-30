@@ -78,7 +78,8 @@ curl() { local url="" out=""; while (($#)); do case "$1" in -o) out="$2"; shift;
     */health/ready) echo "${READY_BODY:-$DEFAULT_READY}" > "$out";;
     */exercises*) echo '{"totalCount":1}' > "$out";;
   esac; return 0; }
-systemd-run() { [[ -z "${FUNC_EXIT:-}" ]] || exit "$FUNC_EXIT"; echo '{ "passed": true }'; return "${FUNC_CODE:-0}"; }
+systemd-run() { [[ -z "${FUNC_EXIT:-}" ]] || exit "$FUNC_EXIT"; local a path=""; for a in "$@"; do case "$a" in StandardOutput=truncate:*) path="${a#StandardOutput=truncate:}";; esac; done
+  if [[ -n "$path" ]]; then echo '{ "passed": true }' > "$path"; else echo '{ "passed": true }'; fi; return "${FUNC_CODE:-0}"; }
 
 trap cleanup EXIT
 case "$MODE" in

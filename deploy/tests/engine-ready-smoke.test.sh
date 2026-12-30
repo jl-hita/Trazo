@@ -47,7 +47,13 @@ FUNC_SMOKE_RETRY_SECONDS=0
 say() { printf '%s\n' "$*" >> "$work/say.log"; }
 functional() { # functional ok|fail "nombre" exit_code 'salida'
   local want="$1" name="$2" code="$3" body="$4"
-  systemd-run() { printf '%s' "$body"; return "$code"; }
+  # La salida del motor va donde diga la llamada: al fichero de StandardOutput (estilo principal) o a la salida estándar (--pipe).
+  systemd-run() {
+    local a path=""
+    for a in "$@"; do case "$a" in StandardOutput=truncate:*) path="${a#StandardOutput=truncate:}";; esac; done
+    if [[ -n "$path" ]]; then printf '%s' "$body" > "$path"; else printf '%s' "$body"; fi
+    return "$code"
+  }
   if engine_functional_smoke_ok "$work/functional.json" >/dev/null 2>&1; then got=ok; else got=fail; fi
   if [[ "$got" == "$want" ]]; then echo "ok   - $name"; else echo "FAIL - $name (esperado $want, obtenido $got)"; failures=$((failures + 1)); fi
 }
@@ -73,10 +79,11 @@ retry_case() { # retry_case ok|fail "nombre" launch_fail_until calls_esperadas '
   if engine_functional_smoke_ok "$work/functional.json" >/dev/null 2>&1; then got=ok; else got=fail; fi
   if [[ "$got" == "$want" && "$calls" -eq "$want_calls" ]]; then echo "ok   - $name"; else echo "FAIL - $name (esperado $want con $want_calls llamadas; obtenido $got con $calls: $styles)"; failures=$((failures + 1)); fi
 }
-retry_case ok   "fallo de lanzamiento una vez: el segundo intento (--pipe) pasa" 1 2 '{ "passed": true }'
-retry_case ok   "fallo de lanzamiento dos veces: el tercer intento usa salida a fichero y pasa" 2 3 '{ "passed": true }'
+retry_case ok   "fallo de lanzamiento una vez: el segundo intento (salida a fichero) pasa" 1 2 '{ "passed": true }'
+retry_case ok   "fallo de lanzamiento dos veces: el tercer intento usa --pipe y pasa" 2 3 '{ "passed": true }'
 retry_case fail "tres fallos de lanzamiento: fallo definitivo tras 3 intentos" 3 3 '{ "passed": true }'
-[[ "$styles" == " pipe pipe file" ]] && echo "ok   - los intentos son pipe, pipe y fichero (en ese orden)" || { echo "FAIL - estilos de intento: $styles"; failures=$((failures + 1)); }
+[[ "$styles" == " file file pipe" ]] && echo "ok   - los intentos son fichero, fichero y pipe (en ese orden)" || { echo "FAIL - estilos de intento: $styles"; failures=$((failures + 1)); }
+grep -Fq "Connection reset by peer" "$work/say.log" && echo "ok   - el aviso conserva el mensaje de systemd-run también en estilo fichero" || { echo "FAIL - se perdió el mensaje de systemd-run"; failures=$((failures + 1)); }
 [[ "$(grep -c 'DIAGNÓSTICO systemd-run: uid=' "$work/say.log")" -eq 3 ]] && echo "ok   - cada fallo de lanzamiento deja su diagnóstico en el log (3)" || { echo "FAIL - diagnósticos registrados: $(grep -c 'DIAGNÓSTICO systemd-run: uid=' "$work/say.log")"; failures=$((failures + 1)); }
 retry_case fail "un check fallido (passed=false) es definitivo: NO se reintenta (1 llamada)" 0 1 '{ "passed": false }'
 retry_case fail "el motor respondió con error (passed=false, error): NO se reintenta" 0 1 '{"passed":false,"error":"SqlException"}'
