@@ -87,6 +87,29 @@ public sealed class TrainingBlockProgressionTests
         Assert.All(plan.Sessions.SelectMany(s => s.Exercises), e => Assert.Equal(0m, e.TargetRepetitionsInReserve!.Value % 1m));
     }
 
+    [Theory]
+    [InlineData(TrainingExperience.Intermediate)]
+    [InlineData(TrainingExperience.Advanced)]
+    public void GeneralFitnessKeepsProgressingAcrossTheBlock(TrainingExperience experience)
+    {
+        var plan = Generate(weeks: 4, goal: TrainingGoal.GeneralFitness, experience: experience);
+        decimal Reserve(int week) => Rir(plan, week).Average();
+        int Sets(int week) => plan.Sessions.Where(s => s.WeekNumber == week).SelectMany(s => s.Exercises).Sum(e => e.Sets);
+        Assert.True(Reserve(1) > Reserve(2));
+        Assert.True(Reserve(3) > Reserve(4));
+        Assert.True(Sets(4) >= Sets(3));
+        Assert.True(Sets(1) < Sets(2));
+    }
+
+    [Fact]
+    public void GeneralFitnessDoesNotAddVolumeForABeginner()
+    {
+        var plan = Generate(weeks: 4, goal: TrainingGoal.GeneralFitness, experience: TrainingExperience.Beginner);
+        int Sets(int week) => plan.Sessions.Where(s => s.WeekNumber == week).SelectMany(s => s.Exercises).Sum(e => e.Sets);
+        Assert.Equal(Sets(3), Sets(4));
+        Assert.True(Rir(plan, 4).Average() < Rir(plan, 3).Average());
+    }
+
     [Fact]
     public void ABeginnerNeverStartsFurtherFromFailureThanTheBase()
     {
