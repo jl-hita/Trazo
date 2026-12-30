@@ -511,7 +511,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         if (profile is null && memberships.Count == 0 && reports.Count == 0 && removed.Count == 0) return null;
         return new ExportCommunity(
             profile?.AcceptedAt, profile?.NotifyKudos ?? true, profile?.NotifyMembers ?? true, profile?.NotifyChallenges ?? true, profile?.SuspendedAt,
-            memberships.Select(m => new ExportCommunityGroup(names.GetValueOrDefault(m.GroupId, ""), m.Alias, m.Role, m.JoinedAt, m.SharingSince, m.Muted)).ToList(),
+            memberships.Select(m => new ExportCommunityGroup(names.GetValueOrDefault(m.GroupId, ""), m.Alias, m.Role, m.JoinedAt, m.SharingSince, m.Muted, m.SharingDetailSince)).ToList(),
             given, received, blocks.Select(b => new ExportCommunityBlock(b.Label, b.CreatedAt)).ToList(),
             reports.Select(r => new ExportCommunityReport(r.GroupName, r.Alias, r.Reason, r.CreatedAt)).ToList(), created, used, removed);
     }
@@ -561,7 +561,7 @@ public sealed record ExportCommunity(
     IReadOnlyList<ExportCommunityGroup> Groups, IReadOnlyList<DateTimeOffset> KudosGiven, int KudosReceived, IReadOnlyList<ExportCommunityBlock> Blocks,
     IReadOnlyList<ExportCommunityReport> Reports, IReadOnlyList<DateTimeOffset> InvitationsCreated, IReadOnlyList<DateTimeOffset> InvitationsUsed,
     IReadOnlyList<DateTimeOffset> RemovedFromGroups);
-public sealed record ExportCommunityGroup(string Group, string Alias, string Role, DateTimeOffset JoinedAt, DateTimeOffset? SharingSince, bool Muted);
+public sealed record ExportCommunityGroup(string Group, string Alias, string Role, DateTimeOffset JoinedAt, DateTimeOffset? SharingSince, bool Muted, DateTimeOffset? SharingDetailSince);
 public sealed record ExportCommunityBlock(string Alias, DateTimeOffset At);
 public sealed record ExportCommunityReport(string Group, string? Alias, string Reason, DateTimeOffset At);
 

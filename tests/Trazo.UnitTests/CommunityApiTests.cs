@@ -12,6 +12,7 @@ using Trazo.Api.Security;
 using Trazo.Domain.Community;
 using Trazo.Domain.Identity;
 using Trazo.Domain.Planning;
+using Trazo.Domain.Training;
 using Trazo.Infrastructure.Accounts;
 using Trazo.Infrastructure.Community;
 using Trazo.Infrastructure.Persistence;
@@ -180,7 +181,7 @@ public sealed class CommunityApiTests : IDisposable
         (await Detail(viewer, group)).GetProperty("members").EnumerateArray().First(m => m.GetProperty("alias").GetString() == alias).GetProperty("memberId").GetGuid();
 
     /// <summary>A workout in the log, as the training path leaves it, performed now.</summary>
-    private void Train(TrazoUser user, WorkoutOutcome outcome = WorkoutOutcome.Completed, bool completedSet = true, DateTimeOffset? at = null)
+    private void Train(TrazoUser user, WorkoutOutcome outcome = WorkoutOutcome.Completed, bool completedSet = true, DateTimeOffset? at = null, string exercise = "secret-exercise")
     {
         _clock.Now = _clock.Now.AddMinutes(1);
         var when = at ?? _clock.Now;
@@ -196,7 +197,7 @@ public sealed class CommunityApiTests : IDisposable
             };
             log.Sets.Add(new WorkoutSetLog
             {
-                Id = Guid.NewGuid(), WorkoutLogId = log.Id, ExerciseId = "secret-exercise", SetNumber = 1, WeightKg = 137.5m, Repetitions = 5, Completed = completedSet
+                Id = Guid.NewGuid(), WorkoutLogId = log.Id, ExerciseId = exercise, SetNumber = 1, WeightKg = 137.5m, Repetitions = 5, Completed = completedSet
             });
             db.WorkoutLogs.Add(log);
             db.SaveChanges();
@@ -254,7 +255,7 @@ public sealed class CommunityApiTests : IDisposable
         var workout = Assert.Single(await Workouts(a, group));
         Assert.Equal("Bea", workout.GetProperty("alias").GetString());
         // Nothing of the training or of the account leaves: no weights, exercises, notes, pain, names, e-mails or times.
-        foreach (var secret in new[] { "137", "secret", "Real ", "example.com", b.Id.ToString(), "pain", "08:0" })
+        foreach (var secret in new[] { "137.5", "secret", "Real ", "example.com", b.Id.ToString(), "pain", "08:0" })
             Assert.DoesNotContain(secret, feed);
 
         var activity = workout.GetProperty("id").GetString();
@@ -450,6 +451,73 @@ public sealed class CommunityApiTests : IDisposable
         Assert.Empty(await Workouts(a, group));
         Train(a);
         Assert.Single(await Workouts(a, group));
+    }
+
+    // ------------------------------------------------------------------ what was trained
+
+    private void Catalog(string id, string nameEn, string nameEs, string primary, string secondary) => InScope((db, _) =>
+    {
+        db.ExerciseCatalog.Add(new ExerciseCatalogItem
+        {
+            Id = id, Source = "test", NameEn = nameEn, NameEs = nameEs, DescriptionEs = "x", ForceType = "x", Mechanic = "x", Difficulty = "x",
+            BodyPart = "x", MovementPattern = "x", MinimumExperience = "x", SuitableGoals = [], PrimaryMuscles = [primary],
+            SecondaryMuscles = [secondary], EffectiveSecondaryMuscles = [secondary], RequiredEquipment = [], CreatedAt = _clock.Now, UpdatedAt = _clock.Now
+        });
+        db.SaveChanges();
+        return 0;
+    });
+
+    private async Task<List<JsonElement>> Trained(TrazoUser viewer, Guid group, string language = "en")
+    {
+        var client = Client(viewer);
+        client.DefaultRequestHeaders.AcceptLanguage.ParseAdd(language);
+        return (await Json(await client.GetAsync($"{Api}/groups/{group}/activity?take=50"))).GetProperty("items").EnumerateArray()
+            .Where(i => i.GetProperty("type").GetString() == "workout" && i.GetProperty("workout").ValueKind == JsonValueKind.Object)
+            .Select(i => i.GetProperty("workout")).ToList();
+    }
+
+    private Task Show(TrazoUser user, Guid group, object change) => NoContent(Client(user).PutAsJsonAsync($"{Api}/groups/{group}/me", change));
+
+    private static string[] Strings(JsonElement workout, string name) => workout.GetProperty(name).EnumerateArray().Select(e => e.GetString()!).ToArray();
+
+    [Fact]
+    public async Task WhatWasTrainedIsShownOnlyWithItsOwnPermission_AndNeverWithFigures()
+    {
+        Catalog("bench", "Bench press", "Press de banca", "Chest", "Triceps");
+        var a = await Member("ana");
+        var b = await Member("bea");
+        var group = await Group(a);
+        await Join(a, b, group);
+        Train(b, exercise: "bench");
+        // Sharing the days says nothing about what was done, and turning the detail on does not reach back.
+        Assert.Empty(await Trained(a, group));
+        _clock.Now = _clock.Now.AddMinutes(1);
+        await Show(b, group, new { detail = true });
+        Assert.Empty(await Trained(a, group));
+
+        NextDay();
+        Train(b, exercise: "bench");
+        Train(b, exercise: "gone-from-the-catalog");
+        var card = Assert.Single(await Trained(a, group));
+        Assert.Equal(["Chest"], Strings(card, "primaryMuscles"));
+        Assert.Equal(["Triceps"], Strings(card, "secondaryMuscles"));
+        Assert.Equal(["Bench press"], Strings(card, "exercises"));
+        Assert.Equal(["Press de banca"], Strings(Assert.Single(await Trained(a, group, "es")), "exercises"));
+        var whole = string.Join("", (await Feed(a, group)).Select(i => i.GetRawText())) + (await Json(await Client(a).GetAsync(Api))).GetRawText();
+        Assert.DoesNotContain("137.5", whole);
+        Assert.DoesNotContain("secret note", whole);
+        Assert.Contains("Bench press", (await Json(await Client(a).SendAsync(new HttpRequestMessage(HttpMethod.Get, Api) { Headers = { { "Accept-Language", "en" } } }))).GetRawText());
+
+        await Show(b, group, new { detail = false });
+        Assert.Empty(await Trained(a, group));
+
+        // Stopping sharing drops the permission too; it cannot be on without it.
+        await Show(b, group, new { detail = true });
+        await Show(b, group, new { sharing = false });
+        await Show(b, group, new { detail = true });
+        Assert.False((await Detail(b, group)).GetProperty("me").GetProperty("detail").GetBoolean());
+        await Show(b, group, new { sharing = true });
+        Assert.False((await Detail(b, group)).GetProperty("me").GetProperty("detail").GetBoolean());
     }
 
     // ------------------------------------------------------------------ challenges

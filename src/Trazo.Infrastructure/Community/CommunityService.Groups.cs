@@ -26,7 +26,7 @@ public sealed partial class CommunityService
             ? CommunityChallengeKinds.All.Except(taken).Select(k => new ChallengeTemplate(k, CommunityRules.Targets(k, members.Count))).ToList()
             : [];
         return CommunityResult<GroupDetail>.Ok(new(group.Id, group.Name, group.Description, config.MaxMembers,
-            new MeView(me.Id, me.Alias, me.Role, me.SharingSince != null, me.Muted), members, challenges, templates));
+            new MeView(me.Id, me.Alias, me.Role, me.SharingSince != null, me.Muted, me.SharingDetailSince != null), members, challenges, templates));
     }
 
     public async Task<CommunityResult<Guid>> CreateGroupAsync(Guid userId, string? name, string? description, string? alias, bool share, CancellationToken ct)
@@ -86,7 +86,7 @@ public sealed partial class CommunityService
     }
 
     /// <summary>The member's own choices in a group. Turning sharing off hides the activity at once and removes the kudos it received.</summary>
-    public async Task<CommunityResult<bool>> UpdateMeAsync(Guid userId, Guid groupId, string? alias, bool? sharing, bool? muted, CancellationToken ct)
+    public async Task<CommunityResult<bool>> UpdateMeAsync(Guid userId, Guid groupId, string? alias, bool? sharing, bool? muted, CancellationToken ct, bool? detail = null)
     {
         var (me, error) = await MemberAsync(userId, groupId, ct);
         if (me is null) return CommunityResult<bool>.Fail(error!.Value);
@@ -100,9 +100,13 @@ public sealed partial class CommunityService
             if (cleanAlias is not null) row.Alias = cleanAlias;
             if (muted is { } m) row.Muted = m;
             if (sharing == true) row.SharingSince ??= clock.GetUtcNow();
+            // Only on top of sharing the days, and only from now.
+            if (detail == true && row.SharingSince != null) row.SharingDetailSince ??= clock.GetUtcNow();
+            if (detail == false) row.SharingDetailSince = null;
             if (sharing == false)
             {
                 row.SharingSince = null;
+                row.SharingDetailSince = null;
                 await db.CommunityKudos.Where(k => k.TargetMembershipId == me.Id).ExecuteDeleteAsync(ct);
             }
             await db.SaveChangesAsync(ct);

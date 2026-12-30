@@ -15,7 +15,8 @@ public sealed partial class CommunityService
         var (me, error) = await MemberAsync(userId, groupId, ct);
         if (me is null) return CommunityResult<ActivityPage>.Fail(error!.Value);
         var today = await TodayAsync(userId, ct);
-        var items = Activity(await LoadAsync(userId, [groupId], today, ct), userId, today);
+        var snapshot = await LoadAsync(userId, [groupId], today, ct);
+        var items = Activity(snapshot, userId, today);
         // Keyset cursor "yyyyMMdd|id": stable while new days appear above.
         var parts = cursor?.Split('|', 2);
         if (parts is { Length: 2 } && DateOnly.TryParseExact(parts[0], "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
@@ -23,7 +24,7 @@ public sealed partial class CommunityService
         var size = Math.Clamp(take, 1, MaxPage);
         var page = items.Take(size).ToList();
         var next = items.Count > size ? $"{page[^1].Date:yyyyMMdd}|{page[^1].Id}" : null;
-        return CommunityResult<ActivityPage>.Ok(new(page, next));
+        return CommunityResult<ActivityPage>.Ok(new(await WithDetailAsync(snapshot, page, ct), next));
     }
 
     public async Task<CommunityResult<KudosView>> SetKudosAsync(Guid userId, Guid groupId, string activityId, bool give, CancellationToken ct)

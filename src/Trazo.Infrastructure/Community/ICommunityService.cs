@@ -10,7 +10,7 @@ public interface ICommunityService
     Task<CommunityResult<Guid>> CreateGroupAsync(Guid userId, string? name, string? description, string? alias, bool share, CancellationToken ct);
     Task<CommunityResult<bool>> UpdateGroupAsync(Guid userId, Guid groupId, string? name, string? description, CancellationToken ct);
     Task<CommunityResult<bool>> DeleteGroupAsync(Guid userId, Guid groupId, CancellationToken ct);
-    Task<CommunityResult<bool>> UpdateMeAsync(Guid userId, Guid groupId, string? alias, bool? sharing, bool? muted, CancellationToken ct);
+    Task<CommunityResult<bool>> UpdateMeAsync(Guid userId, Guid groupId, string? alias, bool? sharing, bool? muted, CancellationToken ct, bool? detail = null);
     Task<CommunityResult<bool>> LeaveAsync(Guid userId, Guid groupId, CancellationToken ct);
     Task<CommunityResult<bool>> RemoveMemberAsync(Guid userId, Guid groupId, Guid memberId, CancellationToken ct);
     Task<CommunityResult<bool>> TransferAdminAsync(Guid userId, Guid groupId, Guid memberId, CancellationToken ct);

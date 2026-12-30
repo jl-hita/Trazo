@@ -1325,6 +1325,7 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.Property<DateTimeOffset>("JoinedAt").HasColumnType("timestamp with time zone");
             b.Property<bool>("Muted").HasColumnType("boolean");
             b.Property<string>("Role").IsRequired().HasMaxLength(10).HasColumnType("character varying(10)");
+            b.Property<DateTimeOffset?>("SharingDetailSince").HasColumnType("timestamp with time zone");
             b.Property<DateTimeOffset?>("SharingSince").HasColumnType("timestamp with time zone");
             b.Property<Guid>("UserId").HasColumnType("uuid");
             b.HasKey("Id");
