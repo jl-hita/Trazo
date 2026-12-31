@@ -620,7 +620,7 @@ No hay base de datos local (no se usa Room). Se guardan archivos JSON (`JsonFile
 
 ### 8.7 Compatibilidad de versiones
 
-`GET /api/v1/app/version-policy` entrega un código de versión mínimo y otro recomendado (`AppVersionRepository`: aviso recomendado que se puede descartar, aviso obligatorio). La app declara sus capacidades en `X-Client-Capabilities`. Todos los campos nuevos de modelo tienen valor por defecto para tolerar un servidor anterior. Las pruebas de contrato (`app/src/test/resources/contract/`) usan respuestas reales del servidor.
+`GET /api/v1/app/version-policy` entrega un código de versión mínimo y otro recomendado. `AppVersionRepository` usa el mínimo para el aviso obligatorio. El aviso que se puede descartar lo decide Google Play (*In-App Updates*, `StoreUpdates`): sale cuando Play ofrece a esa persona una versión más nueva, una vez por versión. El código recomendado del servidor sólo lo leen las versiones de la app anteriores a este cambio. La app declara sus capacidades en `X-Client-Capabilities`. Todos los campos nuevos de modelo tienen valor por defecto para tolerar un servidor anterior. Las pruebas de contrato (`app/src/test/resources/contract/`) usan respuestas reales del servidor.
 
 ---
 
