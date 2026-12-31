@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Počet zapsaných účinných sérií neodpovídá předepsanému.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Pokud jsi je nezvládl(a) dokončit, uveď důvod (například „příliš velká váha“), aby systém mohl váhu upravit.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "U některé účinné série chybí platná váha, opakování nebo údaj o dokončení.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Chybějící série zůstaly neprovedené z důvodu, který jste uvedli.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Zátěž zůstává, dokud nezaznamenáte celý trénink.",
  "Las series usan cargas distintas.": "Série mají různé váhy.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Jedna společná progrese se nepočítá, dokud předpis tyto váhy nepopíše.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Bylo zapsáno více opakování, než je předepsané maximum.",

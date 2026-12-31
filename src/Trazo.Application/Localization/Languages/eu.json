@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Erregistratutako serie eraginkorren kopurua ez dator bat agindutakoekin.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Ezin izan badituzu osatu, adierazi arrazoia (adibidez, «pisu handiegia») sistemak karga egokitu dezan.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "Serie eraginkorren batean karga, errepikapen edo betetze-datu baliodunak falta dira.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Falta diren serieak adierazi zenuen arrazoiagatik geratu ziren egin gabe.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Karga mantentzen da saio osoa erregistratu arte.",
  "Las series usan cargas distintas.": "Seriek karga desberdinak erabiltzen dituzte.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Ez da progresio bakarra kalkulatzen aginduak karga horiek irudikatu arte.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Agindutako gehienekotik gorako errepikapenak erregistratu dira.",

@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Het aantal geregistreerde effectieve sets komt niet overeen met het voorschrift.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Kon je ze niet afmaken, geef dan de reden (bijvoorbeeld ‘gewicht te zwaar’) zodat het systeem het gewicht kan aanpassen.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "Bij een effectieve set ontbreken geldige gegevens over gewicht, herhalingen of voltooiing.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "De ontbrekende sets zijn niet gedaan om de reden die je opgaf.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Het gewicht blijft gelijk tot je de volledige training registreert.",
  "Las series usan cargas distintas.": "De sets gebruiken verschillende gewichten.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Er wordt geen enkele progressie berekend zolang het voorschrift die gewichten niet beschrijft.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Er zijn herhalingen boven het voorgeschreven maximum geregistreerd.",

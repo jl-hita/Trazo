@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Broj zabeleženih učinkovitih serija ne odgovara propisanima.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Ako ih nisi mogao dovršiti, navedi razlog (na primer „prevelika težina”) kako bi sistem prilagodio težinu.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "U nekoj učinkovitoj seriji nedostaje valjana težina, ponavljanja ili podatak o dovršenju.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Serije koje nedostaju ostale su neurađene iz razloga koji ste naveli.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Opterećenje ostaje dok ne zabeležite ceo trening.",
  "Las series usan cargas distintas.": "Serije imaju različite težine.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Jedno napredovanje ne računa se dok propis ne opiše te težine.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Zabeleženo je više ponavljanja od propisanog najvećeg broja.",

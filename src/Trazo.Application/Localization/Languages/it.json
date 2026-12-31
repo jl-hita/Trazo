@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Il numero di serie efficaci registrate non coincide con quelle prescritte.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Se non sei riuscito a completarle, indica il motivo (per esempio “peso eccessivo”) perché il sistema adatti il carico.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "Mancano dati validi di carico, ripetizioni o completamento in qualche serie efficace.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Le serie mancanti non sono state svolte per il motivo che hai indicato.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Il carico resta invariato finché non registri la sessione completa.",
  "Las series usan cargas distintas.": "Le serie usano carichi diversi.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Non si calcola una progressione unica finché la prescrizione non rappresenta quei carichi.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Sono state registrate ripetizioni sopra il massimo prescritto.",

@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Antall registrerte effektive sett stemmer ikke med opplegget.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Klarte du dem ikke, oppgi årsaken (for eksempel «for tung vekt») så systemet kan justere vekten.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "Noen effektive sett mangler gyldige data om vekt, repetisjoner eller fullføring.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "De manglende settene ble ikke gjort av grunnen du oppga.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Vekten beholdes til du registrerer hele økten.",
  "Las series usan cargas distintas.": "Settene bruker ulike vekter.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Det beregnes ikke én progresjon før opplegget beskriver de vektene.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Det er registrert repetisjoner over foreskrevet maksimum.",

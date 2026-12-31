@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "记录的有效组数与处方不一致。",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "如果没能完成，请说明原因（例如“重量过大”），以便系统调整重量。",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "部分有效组缺少有效的重量、次数或完成数据。",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "缺少的组因你说明的原因未完成。",
+  "La carga se mantiene hasta que registres la sesión completa.": "在你记录完整训练之前，重量保持不变。",
  "Las series usan cargas distintas.": "各组重量不同。",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "在处方能表达这些重量之前，不计算单一递进。",
  "Se han registrado repeticiones por encima del máximo prescrito.": "记录的次数超过处方上限。",

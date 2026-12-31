@@ -14,6 +14,18 @@ public sealed class TrainingExerciseProgressionEngineTests
             .Select(_ => new TrainingExecutedSet("working", load, reps, rir, true)).ToArray(),
             RecoveryInsufficient: !recovered);
 
+    [Theory]
+    [InlineData("time", true)]
+    [InlineData("fatigue", false)]
+    public void SetsLeftOutForAReasonAlreadyGiven_AreNotAskedForAgain(string reason, bool explained)
+    {
+        var skipped = new TrainingExecutedSet("working", null, null, null, false, reason);
+        var result = TrainingExerciseProgressionEngine.Evaluate(Prescription(), [new([skipped, skipped, skipped])]);
+
+        Assert.Equal(explained, result.Explanation.Contains("por el motivo que indicaste", StringComparison.Ordinal));
+        Assert.Null(result.SuggestedLoadKg);
+    }
+
     [Fact]
     public void BelowTopOfRange_AddsAtMostOneRepPerSetAndKeepsLoad()
     {

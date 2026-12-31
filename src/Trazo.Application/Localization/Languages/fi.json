@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Kirjattujen tehokkaiden settien määrä ei vastaa määrättyä.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Jos et saanut niitä tehtyä, kerro syy (esimerkiksi ”liian raskas paino”), jotta järjestelmä voi säätää painoa.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "Jostakin tehokkaasta setistä puuttuu kelvollinen paino, toistot tai suoritustieto.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Puuttuvat sarjat jäivät tekemättä ilmoittamastasi syystä.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Kuorma pysyy samana, kunnes kirjaat koko harjoituksen.",
  "Las series usan cargas distintas.": "Seteissä on eri painot.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Yhtä etenemistä ei lasketa ennen kuin ohje kuvaa nämä painot.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Kirjattuja toistoja oli enemmän kuin määrätty enimmäismäärä.",

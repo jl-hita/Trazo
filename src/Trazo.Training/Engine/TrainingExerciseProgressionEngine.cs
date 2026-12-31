@@ -470,6 +470,7 @@ public static class TrainingExerciseProgressionEngine
         var needed = Math.Max(Math.Min(2, prescription.PlannedWorkingSets), prescription.PlannedWorkingSets - 1);
         const string wrongCount = "El número de series efectivas registradas no coincide con las prescritas. Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.";
         const string missingData = "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.";
+        const string leftOut = "Las series que faltan quedaron sin hacer por el motivo que indicaste. La carga se mantiene hasta que registres la sesión completa.";
         if (exposure.WorkingSets is null || exposure.WorkingSets.Count < prescription.PlannedWorkingSets)
             return ExposureAnalysis.Failure(wrongCount);
 
@@ -480,12 +481,14 @@ public static class TrainingExerciseProgressionEngine
                              : !OutsideSkipReasons.Contains(x.SkippedReason, StringComparer.OrdinalIgnoreCase))))
             return ExposureAnalysis.Failure(missingData);
 
+        // Sets left undone for a reason from outside training were already explained: nothing is asked again.
+        var explained = all.Any(x => !x.Completed) && all.All(x => x.Completed || OutsideSkipReasons.Contains(x.SkippedReason, StringComparer.OrdinalIgnoreCase));
         if (MainLoad(all) is not { } load)
-            return ExposureAnalysis.Failure(missingData);
+            return ExposureAnalysis.Failure(explained ? leftOut : missingData);
         var sets = all.Where(x => x.Completed && x.WeightKg == load).ToArray();
         if (sets.Length < needed)
             return all.Count(x => x.Completed) < needed
-                ? ExposureAnalysis.Failure(wrongCount)
+                ? ExposureAnalysis.Failure(explained ? leftOut : wrongCount)
                 : ExposureAnalysis.Failure("Las series usan cargas distintas. No se calcula una progresión única hasta que la prescripción modele esas cargas.", invalid: true);
 
         // A set at another load counts against the exposure only when it fell short of the range.

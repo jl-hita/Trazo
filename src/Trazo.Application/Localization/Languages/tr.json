@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Kaydedilen etkili set sayısı öngörülenle uyuşmuyor.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Tamamlayamadıysan sistemin yükü ayarlaması için nedeni belirt (örneğin “ağırlık fazla”).",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "Bazı etkili setlerde geçerli yük, tekrar veya tamamlanma verisi eksik.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Eksik setler belirttiğiniz nedenle yapılmadı.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Antrenmanın tamamını kaydedene kadar ağırlık aynı kalır.",
  "Las series usan cargas distintas.": "Setlerde farklı yükler kullanılmış.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Reçete bu yükleri modelleyene kadar tek bir ilerleme hesaplanmaz.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Öngörülen üst sınırın üzerinde tekrar kaydedildi.",

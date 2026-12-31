@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Число записанных рабочих подходов не совпадает с назначенным.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Если не получилось выполнить их все, укажите причину (например, «слишком большой вес»), чтобы система скорректировала нагрузку.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "В каком-то рабочем подходе не хватает корректных данных о весе, повторениях или выполнении.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Недостающие подходы не выполнены по указанной вами причине.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Вес сохраняется, пока вы не запишете тренировку полностью.",
  "Las series usan cargas distintas.": "В подходах разные веса.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Единая прогрессия не рассчитывается, пока назначение не учитывает эти веса.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Записаны повторения выше назначенного максимума.",

@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Ο αριθμός των καταγεγραμμένων αποτελεσματικών σετ δεν συμφωνεί με τα προβλεπόμενα.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Αν δεν μπόρεσες να τα ολοκληρώσεις, δώσε τον λόγο (π.χ. «πολύ μεγάλο βάρος») ώστε το σύστημα να προσαρμόσει το φορτίο.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "Λείπει έγκυρο βάρος, επαναλήψεις ή στοιχείο ολοκλήρωσης σε κάποιο αποτελεσματικό σετ.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Τα σετ που λείπουν δεν έγιναν για τον λόγο που δηλώσατε.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Το φορτίο παραμένει μέχρι να καταγράψετε ολόκληρη την προπόνηση.",
  "Las series usan cargas distintas.": "Τα σετ έχουν διαφορετικά βάρη.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Δεν υπολογίζεται ενιαία πρόοδος μέχρι η συνταγή να περιγράφει αυτά τα βάρη.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Καταγράφηκαν περισσότερες επαναλήψεις από το προβλεπόμενο μέγιστο.",
