@@ -127,7 +127,10 @@ Console: **Settings → App versions** (superadmin). Two Android version codes, 
 | Setting | Effect in the app |
 |---|---|
 | Minimum | Older versions show a screen that only offers to update |
-| Recommended | Older versions suggest updating, once per recommended version |
+| Recommended | Only read by versions published before 31 December 2026: older ones suggest updating, once per recommended version |
+
+Newer versions of the app ignore the recommended code: they ask Google Play and suggest updating as soon as it offers a newer
+version, with nothing to set here.
 
 The app reads `GET /api/v1/app/version-policy` (public) when it opens and keeps the last answer, so the notice also shows without
 a connection. The API rejects no request because of the version, so nothing queued on a phone is lost. Set a minimum only after
