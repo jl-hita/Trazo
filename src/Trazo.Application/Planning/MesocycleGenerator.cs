@@ -10,7 +10,15 @@ namespace Trazo.Application.Planning;
 /// <param name="PlanningMinutes">The engine's own estimate at allocation (the volume of the peak of the block), which is what the decisions of
 /// the engine about time were made with; code that decides, such as the reorganisation of the days, reads this one and not the displayed one.</param>
 public sealed record GeneratedSession(
-    int WeekNumber, DateOnly? Date, DayOfWeek? Day, string Title, int EstimatedDurationMinutes, string PrescriptionJson, int PlanningMinutes = 0);
+    int WeekNumber, DateOnly? Date, DayOfWeek? Day, string Title, int EstimatedDurationMinutes, string PrescriptionJson, int PlanningMinutes = 0)
+{
+    /// <summary>
+    /// The place of the session in its week as the engine built it, which is what the selection trace names it by. The sessions of a
+    /// result are ordered by date, so a plan that starts in the middle of a week does not list them in this order. Null when unknown.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public int? ProgramIndex { get; init; }
+}
 
 /// <summary>
 /// Result of generating one block. A successful result contains the ordered sessions and the engine's non-blocking quality report;
@@ -163,6 +171,13 @@ public static class MesocycleGenerator
         // Dense programs promise their work within the estimate they plan with; what their time should be is still open (INC-062).
         if (!rulesBeforeRoles && !rulesBeforeWeeklyVolume && !profile.Dense)
             SessionTimeFit.Apply(profile, planned, withoutTechniques, phased.Select(session => session.Title).ToArray(), catalog, facts);
+        var inWeek = new Dictionary<int, int>();
+        var programIndex = phased.Select(session =>
+        {
+            var place = inWeek.GetValueOrDefault(session.WeekNumber);
+            inWeek[session.WeekNumber] = place + 1;
+            return place;
+        }).ToArray();
         var generated = phased.Select((session, index) =>
         {
             var week = slot.StartWeek + session.WeekNumber - 1;
@@ -172,7 +187,7 @@ public static class MesocycleGenerator
             var closed = SessionClosure.Close(PrescriptionJson.Serialize(final.Exercises, final.SupersetGroups, final.Supersets), SessionModel.Generated, facts);
             return new GeneratedSession(
                 week, sequence ? null : PlanSchedule.DateFor(profile.StartDate, week, session.Day), sequence ? null : session.Day,
-                session.Title, closed.Minutes, closed.Json, final.EstimatedDurationMinutes);
+                session.Title, closed.Minutes, closed.Json, final.EstimatedDurationMinutes) { ProgramIndex = programIndex[index] };
         });
         var sessions = (sequence
                 ? generated

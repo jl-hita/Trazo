@@ -48,6 +48,27 @@ public abstract class EngineFactsPersistenceScenarios(string? postgres) : PlansA
         explanation.GetProperty("explanation").GetProperty("sections").EnumerateArray().Single(s => s.GetProperty("aspect").GetString() == aspect);
 
     [ScenarioFact]
+    public async Task APlanStartingInTheMiddleOfAWeekStillExplainsEveryExerciseOfItsOwnSession()
+    {
+        // The engine names its sessions by their place in the program (A, B, C); by date a plan that starts on a Thursday runs C, A, B.
+        var user = await AddUserAsync("midweek@example.com", subscribed: true);
+        var created = await ClientFor(user).PostAsJsonAsync("/api/v1/plans", new
+        {
+            goal = "Hypertrophy", experience = "Intermediate", startDate = "2026-11-19", totalWeeks = 8,
+            trainingDays = new[] { "Monday", "Wednesday", "Friday" }, maxSessionMinutes = 60,
+            availableEquipment = Array.Empty<string>(), excludedExerciseIds = Array.Empty<string>(), limitations = Array.Empty<string>()
+        });
+        Assert.True(created.StatusCode == HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+
+        var rows = (await FactsAsync()).Select(r => (r.SessionId, r.ExerciseId)).ToHashSet();
+        var sessions = await DbAsync(db => db.PlannedSessions.AsNoTracking().Where(s => s.WeekNumber == 2).OrderBy(s => s.Date).ToListAsync());
+        Assert.NotEmpty(sessions);
+        var missing = sessions.SelectMany(s => PrescriptionJson.Read(s.PrescriptionJson).Select(e => (SessionId: s.Id, ExerciseId: e.ExerciseId.ToLowerInvariant(), s.Title)))
+            .Where(x => !rows.Contains((x.SessionId, x.ExerciseId))).ToList();
+        Assert.True(missing.Count == 0, "Without reasons: " + string.Join(", ", missing.Select(x => $"{x.Title}/{x.ExerciseId}")));
+    }
+
+    [ScenarioFact]
     public async Task ANewPlanStoresTheEnginesReasonsWithItsSessionsAndTheyAreReadBackWithoutTheEngine()
     {
         var (_, client) = await PremiumPlanAsync("facts@example.com");
