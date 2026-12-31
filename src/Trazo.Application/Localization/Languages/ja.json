@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "記録された有効セット数が指定と一致しません。",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "完了できなかった場合は、システムが重量を調整できるよう理由(例：「重すぎる」)を指定してください。",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "一部の有効セットで、重量・レップ・完了のデータが不足しています。",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "残りのセットは、入力された理由で実施されませんでした。",
+  "La carga se mantiene hasta que registres la sesión completa.": "セッションをすべて記録するまで重量は据え置きます。",
  "Las series usan cargas distintas.": "セットごとに重量が異なります。",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "指定がそれらの重量に対応するまで、単一の漸進は計算しません。",
  "Se han registrado repeticiones por encima del máximo prescrito.": "指定の上限を超えるレップ数が記録されています。",

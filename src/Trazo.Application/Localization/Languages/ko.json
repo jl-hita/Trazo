@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "기록한 유효 세트 수가 처방과 다릅니다.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "완료하지 못했다면 시스템이 중량을 조정하도록 사유(예: ‘중량 과다’)를 알려 주세요.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "일부 유효 세트에 중량, 반복, 완료 데이터가 없습니다.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "남은 세트는 입력하신 이유로 수행하지 않았습니다.",
+  "La carga se mantiene hasta que registres la sesión completa.": "전체 세션을 기록할 때까지 중량을 유지합니다.",
  "Las series usan cargas distintas.": "세트마다 중량이 다릅니다.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "처방이 이 중량들을 반영하기 전까지 단일 진행값을 계산하지 않습니다.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "처방 최대치보다 많은 반복이 기록되었습니다.",

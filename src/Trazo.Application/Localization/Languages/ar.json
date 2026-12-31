@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "عدد المجموعات الفعّالة المسجلة لا يطابق المحدد.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "إن لم تستطع إكمالها فاذكر السبب (مثل «الوزن ثقيل») ليضبط النظام الوزن.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "تنقص بعض المجموعات الفعّالة بيانات صالحة عن الوزن أو التكرارات أو الإكمال.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "المجموعات الناقصة لم تُنفَّذ للسبب الذي ذكرته.",
+  "La carga se mantiene hasta que registres la sesión completa.": "يبقى الوزن كما هو حتى تسجّل الجلسة كاملة.",
  "Las series usan cargas distintas.": "تستخدم المجموعات أوزانًا مختلفة.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "لا يُحسب تدرّج واحد حتى تمثّل الوصفة هذه الأوزان.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "سُجّلت تكرارات فوق الحد الأقصى المحدد.",

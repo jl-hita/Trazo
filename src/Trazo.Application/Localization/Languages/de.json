@@ -287,6 +287,8 @@
  "El número de series efectivas registradas no coincide con las prescritas.": "Die Zahl der protokollierten wirksamen Sätze stimmt nicht mit der Vorgabe überein.",
  "Si no pudiste completarlas, indica el motivo (por ejemplo, «peso demasiado alto») para que el sistema pueda ajustar la carga.": "Wenn du sie nicht abschließen konntest, gib den Grund an (zum Beispiel „Gewicht zu hoch“), damit das System die Last anpassen kann.",
  "Faltan datos válidos de carga, repeticiones o finalización en alguna serie efectiva.": "Bei einem wirksamen Satz fehlen gültige Angaben zu Last, Wiederholungen oder Abschluss.",
+  "Las series que faltan quedaron sin hacer por el motivo que indicaste.": "Die fehlenden Sätze wurden aus dem von dir genannten Grund nicht gemacht.",
+  "La carga se mantiene hasta que registres la sesión completa.": "Das Gewicht bleibt, bis du die vollständige Einheit erfasst.",
  "Las series usan cargas distintas.": "Die Sätze verwenden unterschiedliche Lasten.",
  "No se calcula una progresión única hasta que la prescripción modele esas cargas.": "Eine einzelne Progression wird erst berechnet, wenn die Vorgabe diese Lasten abbildet.",
  "Se han registrado repeticiones por encima del máximo prescrito.": "Es wurden Wiederholungen über dem vorgegebenen Maximum protokolliert.",
