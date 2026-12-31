@@ -96,7 +96,7 @@ flowchart LR
 4. **Ajuste.** Tras cada sesión registrada, TRAZO revisa lo que pasó y, si hay una razón clara y acotada, cambia las siguientes sesiones. Te informa de lo que cambió.
 5. **Progreso.** Puedes ver tu diario de entrenamientos, tus mejores marcas, tu progresión en cada ejercicio y resúmenes por semana, mes y año.
 
-La aplicación se organiza en cuatro apartados: **Plan**, **Progreso**, **Comunidad** y **Cuenta**. La lista de ejercicios se abre desde Plan y desde Cuenta.
+La aplicación se organiza en cuatro apartados: **Plan**, **Progreso**, **Comunidad** y **Cuenta**. La lista de ejercicios se abre desde Plan y desde Cuenta. Durante el entrenamiento hay una calculadora de discos para los ejercicios con barra y, en los planes generados, una propuesta de cargas de calentamiento (es una ayuda de la aplicación, no una decisión del motor). Un *widget* de la pantalla de inicio muestra la próxima sesión.
 
 ### 3.2 Planes propios
 
@@ -112,7 +112,7 @@ Puedes entrenar y registrar sin conexión: la aplicación guarda tu sesión term
 
 ### 3.5 Idiomas
 
-La aplicación está traducida a 29 idiomas. Los textos que genera el servidor (por ejemplo, el motivo de un ajuste) están hoy disponibles en español e inglés; en los demás idiomas se muestran en inglés. La revisión por hablantes nativos de las traducciones está pendiente.
+La aplicación está traducida a 29 idiomas. Los textos que genera el servidor (por ejemplo, el motivo de un ajuste) también están traducidos a esos idiomas. La revisión por hablantes nativos de las traducciones está pendiente.
 
 ---
 
