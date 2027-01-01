@@ -112,7 +112,7 @@ Puedes entrenar y registrar sin conexión: la aplicación guarda tu sesión term
 
 ### 3.5 Idiomas
 
-La aplicación está traducida a 29 idiomas. Los textos que genera el servidor (por ejemplo, el motivo de un ajuste) también están traducidos a esos idiomas. La revisión por hablantes nativos de las traducciones está pendiente.
+La interfaz de Android está traducida a 29 idiomas. Los textos generados por el servidor (por ejemplo, los motivos de los ajustes) están disponibles en español e inglés; cuando la petición llega en otro idioma, el servidor utiliza inglés como alternativa. La revisión por hablantes nativos de los otros idiomas está pendiente.
 
 ---
 
@@ -133,7 +133,7 @@ El tiempo que indicas es un **límite, no una meta**: una sesión que termina an
 
 #### El orden, el ejercicio principal y quien empieza
 
-*Cambio preparado y probado, todavía no activado en la aplicación. Afectará a los planes nuevos, no a los que ya tienes.*
+*Reglas incorporadas al motor 0.43.0 e integradas en `main` el 30-12-2026. Se aplican al generar planes nuevos; no reescriben los planes ya creados. La presencia en `main` no implica por sí sola que una versión esté desplegada.*
 
 - **Primero lo grande.** La sentadilla o el peso muerto irán antes que las zancadas. Los estudios indican que se gana más fuerza en lo que se hace primero, y no encuentran diferencias para ganar músculo. Poner delante el ejercicio a dos piernas, que admite más peso, es criterio nuestro.
 - **En fuerza, el levantamiento de verdad.** El ejercicio principal será la sentadilla, el press de banca, el peso muerto o el press militar siempre que tu material lo permita, porque uno se hace más fuerte sobre todo en lo que practica. Quien es avanzado hará banca y sentadilla dos veces por semana; esto sirve para repartir el trabajo y practicar, no está demostrado que la frecuencia por sí sola dé más fuerza.
@@ -285,7 +285,7 @@ Comunidad sirve para mantener la constancia en compañía, en **grupos pequeños
 
 - Se entra sólo con una **invitación** que sirve una vez y caduca a los 7 días. No se puede buscar grupos ni personas.
 - En cada grupo eliges el nombre que ven los demás; no se muestran tu nombre de cuenta ni tu correo.
-- **Compartir es voluntario** y se decide en cada grupo. Si lo activas, el grupo ve qué días registraste un entrenamiento y tus hitos, sólo desde ese momento. Si además activas «Mostrar también qué he entrenado» (aparte y apagado por defecto; *disponible desde el 30-12; sin probar todavía en un móvil*), ve los músculos y los ejercicios de cada día. **Nunca** ve pesos, repeticiones, series, notas, dolor, lesiones ni datos de salud. Si lo desactivas, tu actividad desaparece del grupo.
+- **Compartir es voluntario** y se decide en cada grupo. Si lo activas, el grupo ve qué días registraste un entrenamiento y tus hitos, sólo desde ese momento. Si además activas «Mostrar también qué he entrenado» (aparte y apagado por defecto; disponible desde el 30-12-2026), ve los músculos y los ejercicios de cada día. **Nunca** ve pesos, repeticiones, series, notas, dolor, lesiones ni datos de salud. Si lo desactivas, tu actividad desaparece del grupo.
 - Puedes dar un **ánimo** a otra persona y el grupo puede ponerse un **reto mensual** conjunto. No hay clasificación, comentarios ni mensajes.
 - Puedes salir cuando quieras, bloquear a alguien y denunciar. La edad mínima es de 16 años, que se declara y no se comprueba.
 
