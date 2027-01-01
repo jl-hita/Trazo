@@ -1,3 +1,4 @@
+using Trazo.Application.Localization;
 using Trazo.Application.Planning;
 using Trazo.Training;
 using Xunit;
@@ -47,6 +48,16 @@ public sealed class RecoveryAdvisorTests
         Assert.NotNull(assessment.AvailableAt);
         Assert.True(assessment.AvailableAt > Now);
         Assert.Contains(assessment.Reasons, r => r.StartsWith("Pecho:") && r.Contains("10 h"));
+    }
+
+    [Theory]
+    [InlineData(AppLanguage.Es, "2,6 días")]
+    [InlineData(AppLanguage.En, "2.6 days")]
+    public void DaysSinceTheLastWorkoutUseTheDecimalMarkOfTheLanguage(AppLanguage language, string expected)
+    {
+        var history = new[] { Pressing(hoursAgo: 62, sets: 20, rir: 0m, recovery: "Insufficient", rpe: 10m, pain: true) };
+        var assessment = RecoveryAdvisor.Assess(Session(2, "Empuje B", Chest, Triceps), history, Now, TrainingExperience.Advanced, language);
+        Assert.Contains(assessment.Reasons, r => r.Contains(expected));
     }
 
     [Fact]
