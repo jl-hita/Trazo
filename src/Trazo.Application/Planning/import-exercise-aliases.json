@@ -29,5 +29,7 @@
   "hammer curl dumbbell": "hammer-curl",
   "lateral raise dumbbell": "lateral-raise",
   "lunge walking dumbbell": "walking-lunge",
-  "romanian deadlift dumbbell": "dumbbell-romanian-deadlift"
+  "romanian deadlift dumbbell": "dumbbell-romanian-deadlift",
+  "arnold press dumbbell": "arnold-press",
+  "ab wheel": "ab-wheel-rollout"
 }

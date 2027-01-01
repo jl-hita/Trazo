@@ -33,13 +33,13 @@ public static class HistoryCsv
         var hevy = Column("exercise_title") >= 0;
         var (date, title, exercise, reps, set) = hevy
             ? (Column("start_time"), Column("title"), Column("exercise_title"), Column("reps"), Column("set_type"))
-            : (Column("date"), Column("workout name"), Column("exercise name"), Column("reps"), Column("set order"));
+            : (Column("date"), Column("workout name", "workout"), Column("exercise name", "exercise"), Column("reps"), Column("set order", "set"));
         if (date < 0 || exercise < 0 || reps < 0 || set < 0) return null;
         var kilos = Column("weight_kg");
         var lbs = Column("weight_lbs");
-        var weight = hevy ? (kilos >= 0 ? kilos : lbs) : Column("weight", "weight (kg)", "weight (lbs)");
+        var weight = hevy ? (kilos >= 0 ? kilos : lbs) : Column("weight", "weight (kg)", "weight (lb)", "weight (lbs)");
         var unit = Column("weight unit");
-        var headerPounds = hevy ? kilos < 0 && lbs >= 0 : header.Contains("weight (lbs)") || (pounds && !header.Contains("weight (kg)"));
+        var headerPounds = hevy ? kilos < 0 && lbs >= 0 : header.Contains("weight (lb)") || header.Contains("weight (lbs)") || (pounds && !header.Contains("weight (kg)"));
         var rpe = Column("rpe");
 
         var workouts = new Dictionary<(DateTime, string), List<HistorySet>>();
