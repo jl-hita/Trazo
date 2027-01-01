@@ -2623,7 +2623,9 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         List<TrainingMuscleFeedbackRecord> RecordsOf(IReadOnlyList<WorkoutLog> from) => from.Select((l, index) => new TrainingMuscleFeedbackRecord(
             DateOnly.FromDayNumber(index), IsLight(sessions[l.PlannedSessionId]) ? "deload" : l.Outcome.ToString(), l.ExerciseFeedbackJson,
             PrescriptionJson.CompleteStimulus(sessions[l.PlannedSessionId].PrescriptionJson, stimulus))).ToList();
-        var withoutPreparation = ordered.Where(l => !InPreparation(sessions[l.PlannedSessionId])).ToList();
+        // The first sessions back after a break are lighter too: what feels little in them never adds volume, what is too much still cuts.
+        var returns = await ReturnsAsync(plan.UserId, ordered, ct);
+        var withoutPreparation = ordered.Where(l => !InPreparation(sessions[l.PlannedSessionId]) && !returns.Contains(l.Id)).ToList();
 
         // Every session of the block in progress, tracked: the pending ones carry the changes already made in this request.
         var blockSessions = await db.PlannedSessions
@@ -2665,7 +2667,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
                 .Where(s => !lastChange.TryGetValue(s.Session.Muscle, out var at) || s.At > at).Select(s => s.Session).ToList(),
             maximumSets);
         // Reductions read every workout; additions only read the ones that were not a preparation, and none is made inside one.
-        var increases = InPreparation(logged) ? [] : FromMuscles(withoutPreparation).Concat(FromExercises(withoutPreparation))
+        var increases = InPreparation(logged) || returns.Contains(ordered[^1].Id) ? [] : FromMuscles(withoutPreparation).Concat(FromExercises(withoutPreparation))
             .Where(d => d.Action == TrainingMuscleFeedbackAction.AddSet);
         var decisions = FromMuscles(ordered).Concat(FromExercises(ordered)).Where(d => d.Action != TrainingMuscleFeedbackAction.AddSet).Concat(increases).ToList();
 
@@ -3700,6 +3702,7 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         var deloadSessions = sessions.Where(s => deloadBlocks.Contains(s.MesocycleId) || PrescriptionJson.IsAdaptationDeload(s.PrescriptionJson))
             .Select(s => s.Id).ToHashSet();
 
+        var returns = await ReturnsAsync(userId, [], ct);
         var held = IncreaseGuard.HeldExercises(logs, pain);
         var references = new List<TrainingLoadReference>();
         var sources = new List<LoadReferenceSource>();
@@ -3710,6 +3713,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         foreach (var exercise in byExercise)
         {
             var exposures = exercise.ToList();
+            // A way back that a normal workout has replaced is not a load to start from, nor what a normal load is compared with
+            // (it would make the usual one look like an unconfirmed jump).
+            var settled = ReturnSessions.Settled(
+                exposures.AsEnumerable().Reverse().ToList(), e => returns.Contains(e.Log.Id) || deloadSessions.Contains(e.Log.PlannedSessionId));
+            exposures = exposures.Where(e => !returns.Contains(e.Log.Id) || settled.Contains(e)).ToList();
             // A load far above the one before, written once, is not a reference yet (see LoadJump).
             var loadsUsed = exposures
                 .Select(e => (e.Log.Id, Load: TrainingExerciseProgressionEngine.MainLoad(e.Sets.Main().Where(s => s.Completed && s.WeightKg is > 0 && s.Repetitions is > 0)
@@ -3785,6 +3793,11 @@ public sealed partial class TrainingPlanService(TrazoDbContext db, TimeProvider 
         }
 
         pauses.AddRange(await ManualPlanPausesAsync(userId, logs, pain, ct));
+        // A way back that a normal workout of the exercise has replaced decides no load and is not part of its history.
+        var returns = await ReturnsAsync(userId, [], ct);
+        var returnTimes = logs.Where(l => returns.Contains(l.Id)).Select(l => l.PerformedAt).ToHashSet();
+        history = history.GroupBy(x => x.Record.ExerciseId, StringComparer.Ordinal)
+            .SelectMany(g => ReturnSessions.Settled(g.ToList(), x => returnTimes.Contains(x.Record.At))).ToList();
         var result = new Dictionary<string, IReadOnlyList<TrainingEarnedLoad>>(StringComparer.Ordinal);
         foreach (var exercise in history.GroupBy(x => x.Record.ExerciseId, StringComparer.Ordinal))
         {

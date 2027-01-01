@@ -44,6 +44,13 @@ public sealed partial class TrainingPlanService
         var exposures = new List<ExerciseExposureRecord>();
         var sessionRecords = new List<SessionRecord>();
         var sessionRecordLogs = new List<Guid>();
+        // Once trained normally again, the way back from a break stops counting. Pain is never dropped.
+        var returns = await ReturnsAsync(plan.UserId, [head], ct);
+        var normal = logs.Where(l => !returns.Contains(l.Id) && l.Sets.Any(s => s.Completed)).ToList();
+        bool Replaced(WorkoutLog log, string? exerciseId) =>
+            returns.Contains(log.Id) && !log.PainReported && !log.Sets.Any(LoggedSets.HasPain)
+            && normal.Any(n => n.PerformedAt > log.PerformedAt
+                               && (exerciseId is null || n.Sets.Any(s => s.Completed && s.ExerciseId == exerciseId)));
         foreach (var log in logs)
         {
             if (!sessions.TryGetValue(log.PlannedSessionId, out var session)) continue;
@@ -52,8 +59,9 @@ public sealed partial class TrainingPlanService
             var eligible = !(mesocycles.TryGetValue(session.MesocycleId, out var meso) && meso.IsDeload)
                            && !PrescriptionJson.IsAdaptationDeload(session.PrescriptionJson);
             var answers = MuscleAnswers.Read(log.MuscleFeedbackJson);
-            foreach (var exercise in exercises)
+            foreach (var exercise in exercises.Where(e => !Replaced(log, e.ExerciseId)))
                 exposures.Add(ExposureOf(log, answers, session.MesocycleId, exercise, eligible, original, pain, loads));
+            if (Replaced(log, null)) continue;
             sessionRecords.Add(SessionRecordOf(log, exercises, answers, pain));
             sessionRecordLogs.Add(log.Id);
         }
@@ -70,6 +78,19 @@ public sealed partial class TrainingPlanService
                 .Where(p => p.AppliedAt > evidenceNow.AddDays(-30)));
 
         return new(mesocycles, logs, sessions, pain, exposures, sessionRecords, recent, evidenceNow);
+    }
+
+    /// <summary>
+    /// The workouts of the person that were a way back after a break (<see cref="ReturnSessions"/>). All their plans count: starting a new
+    /// one does not hide the time away. <paramref name="unsaved"/> adds the workout being logged, which may not be stored yet.
+    /// </summary>
+    private async Task<IReadOnlySet<Guid>> ReturnsAsync(Guid userId, IEnumerable<WorkoutLog> unsaved, CancellationToken ct)
+    {
+        var stored = await db.WorkoutLogs.AsNoTracking().Where(l => l.UserId == userId && l.Sets.Any(s => s.Completed))
+            .Select(l => new { l.Id, l.PerformedAt }).ToListAsync(ct);
+        var all = stored.ToDictionary(l => l.Id, l => l.PerformedAt);
+        foreach (var log in unsaved.Where(l => l.Sets.Any(s => s.Completed))) all[log.Id] = log.PerformedAt;
+        return ReturnSessions.Of(all.Select(l => (l.Key, l.Value)));
     }
 
     private static AdaptationOutcome Evaluate(Evidence evidence, IReadOnlyCollection<string> exercises) =>

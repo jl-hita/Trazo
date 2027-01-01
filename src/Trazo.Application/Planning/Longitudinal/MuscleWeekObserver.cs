@@ -46,13 +46,14 @@ public static class MuscleWeekObserver
         var logs = input.Logs.GroupBy(l => l.PlannedSessionId).Select(g => g.OrderBy(l => l.LoggedAt).First())
             .OrderBy(l => l.PerformedAt).ThenBy(l => l.LoggedAt).ToList();
         var flags = new Dictionary<Guid, LogFlags>();
+        var returns = ReturnSessions.Of(logs.Where(l => l.Sets.Any(x => x.Completed)).Select(l => (l.Id, l.PerformedAt)));
         for (var i = 0; i < logs.Count; i++)
         {
             var log = logs[i];
             flags[log.Id] = new LogFlags(
                 Pain: log.PainReported || log.Sets.Any(IsPain),
                 Late: (log.LoggedAt - log.PerformedAt).TotalDays > LongitudinalPolicy.LateRegistrationDays,
-                Returning: i > 0 && (log.PerformedAt - logs[i - 1].PerformedAt).TotalDays > LongitudinalPolicy.AbsenceDays);
+                Returning: returns.Contains(log.Id) || i > 0 && (log.PerformedAt - logs[i - 1].PerformedAt).TotalDays > LongitudinalPolicy.AbsenceDays);
         }
 
         // The repetition range each planned session asked of each exercise, where the session is one of this plan.
