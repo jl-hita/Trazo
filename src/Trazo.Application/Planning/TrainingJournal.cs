@@ -35,7 +35,11 @@ public sealed record JournalExerciseView(
 public sealed record JournalDetailView(
     JournalCardView Workout, decimal? SessionRpe, string? Notes, IReadOnlyList<JournalExerciseView> Exercises,
     // The last earlier workout made of exactly the same exercises; null when there is none (nothing else is "equivalent").
-    JournalCardView? PreviousSame);
+    JournalCardView? PreviousSame,
+    // Sets per muscle of this workout, counted as the weekly volume; null when no muscle model covers it.
+    IReadOnlyList<JournalMuscleView>? Muscles = null);
+
+public sealed record JournalMuscleView(string Muscle, decimal Sets);
 
 /// <summary>An exercise of a workout of long ago beside the last time it was done.</summary>
 public sealed record JournalThenNowView(string ExerciseId, string Name, JournalExerciseTotals Then, JournalExerciseTotals Now);

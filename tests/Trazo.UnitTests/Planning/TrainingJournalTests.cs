@@ -215,6 +215,14 @@ public sealed class TrainingJournalApiTests() : PlansApiBase(enforced: false)
 
         var detail = await JsonAsync(await client.GetAsync($"/api/v1/plans/journal/{card.GetProperty("id").GetString()}"));
         Assert.True(detail.GetProperty("exercises").GetArrayLength() > 0);
+        // The muscles of one workout are counted as the week's: with a single workout both say the same.
+        var muscles = detail.GetProperty("muscles").EnumerateArray()
+            .ToDictionary(m => m.GetProperty("muscle").GetString()!, m => m.GetProperty("sets").GetDecimal());
+        Assert.NotEmpty(muscles);
+        var progress = await JsonAsync(await client.GetAsync("/api/v1/plans/progress"));
+        var week = progress.GetProperty("muscles").EnumerateArray()
+            .ToDictionary(m => m.GetProperty("muscle").GetString()!, m => m.GetProperty("setsByWeek").EnumerateArray().Sum(s => s.GetDecimal()));
+        Assert.All(muscles, m => Assert.Equal(week[m.Key], m.Value));
 
         var stats = await JsonAsync(await client.GetAsync("/api/v1/plans/statistics?period=90d"));
         Assert.Equal(1, stats.GetProperty("current").GetProperty("workouts").GetInt32());
