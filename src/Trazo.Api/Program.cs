@@ -475,6 +475,7 @@ app.MapGet("/api/v1", () => Results.Ok(new
 app.MapExerciseCatalogEndpoints();
 app.MapEnergyEndpoints();
 app.MapHistoryImportEndpoints();
+app.MapExerciseNoteEndpoints();
 app.MapSetupEndpoints();
 app.MapAuthenticationEndpoints();
 app.MapAdminUsersEndpoints();

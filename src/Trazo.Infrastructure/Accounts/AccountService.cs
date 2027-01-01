@@ -38,6 +38,7 @@ public static class AccountData
         [typeof(WorkoutLog)] = nameof(AccountExport.WorkoutLogs), [typeof(WorkoutSetLog)] = nameof(AccountExport.WorkoutLogs),
         [typeof(PlanAdaptation)] = nameof(AccountExport.Adaptations),
         [typeof(ImportedWorkout)] = nameof(AccountExport.ImportedWorkouts), [typeof(ImportedSet)] = nameof(AccountExport.ImportedWorkouts),
+        [typeof(Trazo.Domain.Planning.ExerciseNote)] = nameof(AccountExport.ExerciseNotes),
         [typeof(PlanEngineFact)] = nameof(AccountExport.EngineFacts),
         [typeof(PlanReviewRequest)] = nameof(AccountExport.Reviews), [typeof(PlanReviewMessage)] = nameof(AccountExport.Reviews),
         [typeof(MuscleWeekObservation)] = nameof(AccountExport.MuscleObservations),
@@ -74,7 +75,7 @@ public static class AccountData
         typeof(MuscleWeekObservation), typeof(LongitudinalDecision), typeof(FrequencyProposal), typeof(PlanSessionAdjustment),
         typeof(Trazo.Domain.Push.DeviceToken), typeof(Trazo.Domain.Support.FeedbackEntry),
         typeof(Trazo.Domain.Energy.BodyProfile), typeof(Trazo.Domain.Energy.CardioActivity), typeof(Trazo.Domain.Planning.PainHold),
-        typeof(ImportedWorkout), typeof(ImportedSet),
+        typeof(ImportedWorkout), typeof(ImportedSet), typeof(Trazo.Domain.Planning.ExerciseNote),
         // The Premium-time ledger is deleted; funnel events are anonymised (their user id is cleared, the rest holds no personal data).
         typeof(Trazo.Domain.Growth.PremiumGrant), typeof(Trazo.Domain.Growth.GrowthEvent),
         typeof(Trazo.Domain.Growth.ReferralCode), typeof(Trazo.Domain.Growth.ReferralRelationship),
@@ -290,6 +291,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
         rows += await StepAsync(db.WorkoutLogs.Where(l => l.UserId == userId), ct);
         rows += await StepAsync(db.ImportedSets.Where(s => db.ImportedWorkouts.Any(w => w.Id == s.ImportedWorkoutId && w.UserId == userId)), ct);
         rows += await StepAsync(db.ImportedWorkouts.Where(w => w.UserId == userId), ct);
+        rows += await StepAsync(db.ExerciseNotes.Where(n => n.UserId == userId), ct);
         rows += await StepAsync(db.PainHolds.Where(h => h.UserId == userId), ct);
         rows += await StepAsync(db.FrequencyProposals.Where(p => p.UserId == userId), ct);
         rows += await StepAsync(db.LongitudinalDecisions.Where(d => d.UserId == userId), ct);
@@ -433,6 +435,8 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
 
         var imported = (await db.ImportedWorkouts.AsNoTracking().Include(w => w.Sets).Where(w => w.UserId == userId).ToListAsync(ct)).OrderBy(w => w.PerformedAt).ToList();
 
+        var notes = await db.ExerciseNotes.AsNoTracking().Where(n => n.UserId == userId).OrderBy(n => n.ExerciseId).ToListAsync(ct);
+
         return new AccountExport(
             clock.GetUtcNow(), "2",
             new ExportAccount(user.Id, user.Email, user.DisplayName, user.Role, user.EmailVerifiedAt, user.PasswordHash is not null,
@@ -497,6 +501,7 @@ public sealed class AccountService(TrazoDbContext db, TimeProvider clock, Micros
             PainHolds: painHolds.Select(h => new ExportPainHold(h.ExerciseId, h.OpenedAt, h.ResolvedAt)).ToList(),
             ImportedWorkouts: imported.Select(w => new ExportImportedWorkout(w.Source, w.Title, w.PerformedAt, w.ImportedAt,
                 w.Sets.OrderBy(s => s.Position).Select(s => new ExportImportedSet(s.ExerciseName, s.ExerciseId, s.SetNumber, s.WeightKg, s.Repetitions, s.Rir)).ToList())).ToList(),
+            ExerciseNotes: notes.Select(n => new ExportExerciseNote(n.ExerciseId, n.Text, n.UpdatedAt)).ToList(),
             EngineFacts: engineFacts.Select(f => new ExportEngineFact(f.PlanId, f.SessionId, f.ExerciseId, f.Origin, f.RecordedAt, f.EngineVersion, f.Truncated, ParseJson(f.FactsJson))).ToList(),
             EngineAuditPseudonym: await db.EngineAuditActors.AsNoTracking().Where(x => x.UserId == userId).Select(x => x.AuditActorId).SingleOrDefaultAsync(ct),
             Community: await ExportCommunityAsync(userId, ct));
@@ -567,7 +572,8 @@ public sealed record AccountExport(
     IReadOnlyList<ExportEngineFact>? EngineFacts = null,
     string? EngineAuditPseudonym = null,
     IReadOnlyList<ExportImportedWorkout>? ImportedWorkouts = null,
-    ExportCommunity? Community = null);
+    ExportCommunity? Community = null,
+    IReadOnlyList<ExportExerciseNote>? ExerciseNotes = null);
 
 /// <summary>What the account wrote and chose in Community. Nobody else is identified.</summary>
 public sealed record ExportCommunity(
@@ -580,6 +586,7 @@ public sealed record ExportCommunityGroup(string Group, string Alias, string Rol
 public sealed record ExportCommunityBlock(string Alias, DateTimeOffset At);
 public sealed record ExportCommunityReport(string Group, string? Alias, string Reason, DateTimeOffset At);
 
+public sealed record ExportExerciseNote(string ExerciseId, string Text, DateTimeOffset UpdatedAt);
 public sealed record ExportBodyData(decimal WeightKg, int? HeightCm, string? Sex, int? BirthYear, DateTimeOffset UpdatedAt);
 public sealed record ExportActivity(DateOnly Date, string Kind, int Minutes, int? DistanceMeters, int? AverageWatts, string? Stroke, bool Hard, string? BikeType = null);
 

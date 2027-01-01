@@ -53,6 +53,7 @@ public sealed class TrazoDbContext(DbContextOptions<TrazoDbContext> options) : D
     public DbSet<Trazo.Domain.Energy.CardioActivity> CardioActivities => Set<Trazo.Domain.Energy.CardioActivity>();
     public DbSet<Trazo.Domain.Planning.ImportedWorkout> ImportedWorkouts => Set<Trazo.Domain.Planning.ImportedWorkout>();
     public DbSet<Trazo.Domain.Planning.ImportedSet> ImportedSets => Set<Trazo.Domain.Planning.ImportedSet>();
+    public DbSet<Trazo.Domain.Planning.ExerciseNote> ExerciseNotes => Set<Trazo.Domain.Planning.ExerciseNote>();
     public DbSet<Trazo.Domain.Support.FeedbackEntry> FeedbackEntries => Set<Trazo.Domain.Support.FeedbackEntry>();
     public DbSet<Trazo.Domain.Analytics.PaywallView> PaywallViews => Set<Trazo.Domain.Analytics.PaywallView>();
 
