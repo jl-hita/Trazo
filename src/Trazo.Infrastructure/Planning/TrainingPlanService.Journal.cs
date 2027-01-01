@@ -14,8 +14,21 @@ public sealed partial class TrainingPlanService
         return TrainingJournalCalculator.Journal(history, Today, take, cursor, from, to);
     }
 
-    public async Task<JournalDetailView?> GetJournalWorkoutAsync(Guid userId, Guid workoutId, CancellationToken ct) =>
-        TrainingJournalCalculator.Detail(await JournalHistoryAsync(userId, ct), workoutId);
+    public async Task<JournalDetailView?> GetJournalWorkoutAsync(Guid userId, Guid workoutId, CancellationToken ct)
+    {
+        var history = await JournalHistoryAsync(userId, ct);
+        if (TrainingJournalCalculator.Detail(history, workoutId) is not { } detail) return null;
+
+        var workout = history.Workouts.First(w => w.Id == workoutId);
+        var info = await HistoricalInfoAsync([(workout.Id, workout.PerformedAt)], workout.Sets.Select(s => s.ExerciseId).Distinct().ToList(), ct);
+        if (!info.TryGetValue(workout.Id, out var known) || known.Count == 0) return detail;
+        return detail with
+        {
+            Muscles = EffectiveSetsOf(workout.Sets, known).Where(m => m.Value > 0)
+                .OrderByDescending(m => m.Value).ThenBy(m => m.Key, StringComparer.Ordinal)
+                .Select(m => new JournalMuscleView(m.Key, m.Value)).ToList()
+        };
+    }
 
     public async Task<AchievementsView> GetAchievementsAsync(Guid userId, CancellationToken ct) =>
         TrainingJournalCalculator.Achievements(await JournalHistoryAsync(userId, ct));
