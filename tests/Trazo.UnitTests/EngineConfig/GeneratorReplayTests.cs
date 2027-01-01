@@ -331,7 +331,7 @@ public sealed class GeneratorReplayTests
         var replay = File.ReadAllText(file);
         foreach (var forbidden in new[] { "DbContext", "File.", "HttpClient", "DateTime.", "DateTimeOffset.", "Random", "Environment.", "EngineConfigPublisher", "Activate", "IServiceProvider" })
             Assert.DoesNotContain(forbidden, replay);
-        Assert.Equal("0.43.0", TrainingProgramGenerator.EngineVersion);
+        Assert.Equal("0.44.0", TrainingProgramGenerator.EngineVersion);
     }
 
     private static string Hash(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));

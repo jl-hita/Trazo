@@ -76,8 +76,8 @@ public sealed class SelectionTraceContractTests
         Assert.Equal("selection-trace/2", declared.Schema);
         Assert.Equal("selection-trace/2", SelectionTraceSchema.Current);
         Assert.Equal("selection-trace/1", SelectionTraceSchema.F51);
-        Assert.Equal("0.43.0", declared.EngineVersion); // the engine did not change because a trace format was introduced
-        Assert.Equal("0.43.0", TrainingProgramGenerator.EngineVersion);
+        Assert.Equal("0.44.0", declared.EngineVersion); // the engine did not change because a trace format was introduced
+        Assert.Equal("0.44.0", TrainingProgramGenerator.EngineVersion);
         Assert.NotEqual(declared.Schema, declared.EngineVersion);
     }
 

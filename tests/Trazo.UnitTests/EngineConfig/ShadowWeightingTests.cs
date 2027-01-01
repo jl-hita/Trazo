@@ -298,7 +298,7 @@ public sealed class ShadowWeightingTests
     [Fact]
     public async Task OverTheRealEngineTheReferenceKeepsTheOriginalCountsAndWeightingChangesNeitherTheReportNorTheEngine()
     {
-        Assert.Equal("0.43.0", TrainingProgramGenerator.EngineVersion);
+        Assert.Equal("0.44.0", TrainingProgramGenerator.EngineVersion);
         var report = await RealRunAsync(inverted: true);
         var hashBefore = report.Hash();
         var input = ShadowWeightingInput.FromReport(report);
