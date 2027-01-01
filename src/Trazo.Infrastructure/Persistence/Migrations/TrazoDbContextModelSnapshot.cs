@@ -236,6 +236,16 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.ToTable("cardio_activities");
         });
 
+        modelBuilder.Entity("Trazo.Domain.Planning.ExerciseNote", b =>
+        {
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.Property<string>("ExerciseId").HasMaxLength(100).HasColumnType("character varying(100)");
+            b.Property<string>("Text").IsRequired().HasMaxLength(200).HasColumnType("character varying(200)");
+            b.Property<DateTimeOffset>("UpdatedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("UserId", "ExerciseId");
+            b.ToTable("exercise_notes");
+        });
+
         modelBuilder.Entity("Trazo.Domain.Planning.ImportedWorkout", b =>
         {
             b.Property<Guid>("Id").HasColumnType("uuid");
