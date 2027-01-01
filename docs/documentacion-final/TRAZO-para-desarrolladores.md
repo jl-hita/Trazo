@@ -590,6 +590,8 @@ Una aplicación (`app/`), Kotlin, Jetpack Compose con Material 3, paquete `com.t
 
 `AppContainer` construye las dependencias a mano (sin marco de inyección). La navegación vive en `ui/nav/AppRoot.kt` con cuatro pestañas: Plan, Progreso, Comunidad y Cuenta (el catálogo de ejercicios dejó de ser pestaña y se abre desde Plan y Cuenta), y rutas para sesión, entrenamiento, plan manual, bloque, historial, ajustes, programas, días de entrenamiento, *onboarding*, Premium y borrado de cuenta.
 
+La identidad visual usa Manrope, una base azul marino, azul para acciones y verde azulado para decisiones propuestas por TRAZO. El trazo del logotipo se usa como firma visual puntual; las superficies y controles tonales mantienen el mismo lenguaje en temas claro y oscuro. La segunda ronda de identidad simplificó tarjetas y controles (`PR #205` y `#206`).
+
 ### 8.2 Estados y errores
 
 Las llamadas devuelven `ApiResult`; un fallo es un `ApiError` con `kind` (`Network`, `Unauthorized`, `SubscriptionRequired`, `NotFound`, `Conflict`, `Validation`, `Server`, `Unknown`), el `code` estable que el servidor pone en el `title` del problema, los errores por campo y una referencia de incidente (`traceId`) que se enseña a la persona y coincide con el registro del servidor. La interfaz traduce el código a texto en el idioma de la persona. Un 404 sin código significa «el servidor no lo ofrece aún» (la app retira la función) frente a un error ordinario.
@@ -598,7 +600,7 @@ El `TokenAuthenticator` renueva el token de acceso (60 min) cuando el servidor r
 
 ### 8.3 Persistencia local y trabajo sin conexión
 
-No hay base de datos local (no se usa Room). Se guardan archivos JSON (`JsonFileStore`): escritura mediante archivo temporal para que un fallo no deje un archivo a medias; cifrados con una clave del *Keystore* cuando hay `LocalCipher`; un archivo ilegible se trata como inexistente y se aparta si contiene datos que no existen en otro sitio. Almacenes: catálogo en caché, plan pendiente, **cola de registros pendientes** (`PendingLogQueue`, un registro por sesión), **borrador de entrenamiento** (`WorkoutDraftStore`). `PendingLogSync` entrega la cola con WorkManager cuando hay conexión, con reintento exponencial; el `clientRequestId` del registro hace segura la repetición. Si la persona retira el consentimiento de datos de salud, los registros pendientes se envían sin sus marcas de dolor, molestias y enfermedad.
+No hay base de datos local (no se usa Room). Se guardan archivos JSON (`JsonFileStore`): escritura mediante archivo temporal para que un fallo no deje un archivo a medias; cifrados con una clave del *Keystore* cuando hay `LocalCipher`; un archivo ilegible se trata como inexistente y se aparta si contiene datos que no existen en otro sitio. Almacenes: catálogo en caché, plan en caché (también utilizado por el widget de próxima sesión), plan pendiente, **cola de registros pendientes** (`PendingLogQueue`, un registro por sesión), **borrador de entrenamiento** (`WorkoutDraftStore`). El widget muestra la próxima sesión a partir del estado local disponible y su contenido asociado a la cuenta se limpia al cerrar sesión (`PR #203`). `PendingLogSync` entrega la cola con WorkManager cuando hay conexión, con reintento exponencial; el `clientRequestId` del registro hace segura la repetición. Si la persona retira el consentimiento de datos de salud, los registros pendientes se envían sin sus marcas de dolor, molestias y enfermedad.
 
 ### 8.4 Pantalla de entrenamiento y convenciones de registro
 
@@ -610,7 +612,7 @@ No hay base de datos local (no se usa Room). Se guardan archivos JSON (`JsonFile
 
 ### 8.5 bis Progreso y Comunidad
 
-**Progreso** (`ui/journal`) tiene cuatro secciones: Resumen, Diario (calendario y detalle de cada entrenamiento, junto al anterior de cada ejercicio), Análisis (periodos comparados con el equivalente anterior y resúmenes de semana, mes y año) y Perfil (totales e hitos). Las tarjetas para compartir (`ui/share`) se componen en el móvil y la persona elige qué aparece; no se envía nada hasta que elige una aplicación. **Comunidad** (`ui/community`, `data/community`) sólo presenta lo que calcula el servidor; los enlaces `/invite/…` abren la app. Diario, análisis, perfil y Comunidad piden los datos al servidor y **no tienen copia local**: sin conexión no se muestran.
+**Progreso** (`ui/journal`) tiene cuatro secciones: Resumen, Diario (calendario y detalle de cada entrenamiento, junto al anterior de cada ejercicio), Análisis (periodos comparados con el equivalente anterior y resúmenes de semana, mes y año) y Perfil (totales e hitos). En **Cuenta** está la importación de CSV de Strong y Hevy: vista previa, asociación manual de ejercicios no reconocidos con seguridad, guardado y eliminación de todo lo importado. El historial importado se mantiene en tablas y modelos separados de los registros TRAZO; no alimenta el motor, la adaptación ni los análisis (véase `docs/history-import.md` y la sección de historial importado del capítulo 7). Las tarjetas para compartir (`ui/share`) se componen en el móvil y la persona elige qué aparece; no se envía nada hasta que elige una aplicación. **Comunidad** (`ui/community`, `data/community`) sólo presenta lo que calcula el servidor; los enlaces `/invite/…` abren la app. Diario, análisis, perfil y Comunidad piden los datos al servidor y **no tienen copia local**: sin conexión no se muestran.
 
 ### 8.6 Internacionalización
 
@@ -665,7 +667,7 @@ Tres cosas que pueden cambiar por separado: el **conjunto de contribuciones** (c
 | `engine_activations` | Registro de activaciones: manifiesto, ámbito, quién y por qué; una línea `Shadow` nunca surte efecto | Sí (sólo se anexa) |
 | `engine_audit_events`, `engine_audit_actors` | Auditoría de operaciones de configuración | Sólo se anexa |
 
-La configuración vigente en producción es la **`configId 1`** (conjunto 1, modelo 0, regla 0): lo que el motor consumía la primera vez que arrancó esta versión, **capturado** de la tabla del catálogo y no tecleado. Se rechaza (no se repara) un catálogo vacío, un id repetido, un coeficiente negativo o no representable.
+La última configuración comprobada en producción (29-12-2026; no revalidada en esta revisión) era la **`configId 1`** (conjunto 1, modelo 0, regla 0): lo que el motor consumía la primera vez que arrancó esta versión, **capturado** de la tabla del catálogo y no tecleado. Se rechaza (no se repara) un catálogo vacío, un id repetido, un coeficiente negativo o no representable.
 
 ### 10.2 Versionado, validación y hash
 
