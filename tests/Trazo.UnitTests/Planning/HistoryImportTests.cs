@@ -45,6 +45,25 @@ public sealed class HistoryCsvTests
         Assert.Equal(102.06m, parsed.Workouts[0].Sets[0].WeightKg);
     }
 
+    // Header and rows as the Android app writes them (version 6.3.1), with invented workouts.
+    [Theory]
+    [InlineData("kg", "20.41", 20.41)]
+    [InlineData("lb", "45", 20.41)]
+    public void TheCurrentStrongExportIsRead_InBothUnits(string unit, string weight, double kilos)
+    {
+        var text = $"Date,Timezone,Workout,Workout Duration (s),Group,Exercise,Set,Weight ({unit}),Reps,RPE,Distance (ft),Duration (s),Rest Timer (s),Workout Notes,Exercise Notes\n" +
+            $"2027-01-01 16:11:48,GMT (+00:00),Afternoon Workout,242,,Bench Press (Barbell),W,{weight},10,,,,,,\"Felt good, slow\"\n" +
+            $"2027-01-01 16:11:48,GMT (+00:00),Afternoon Workout,242,,Bench Press (Barbell),1,{weight},10,,,,120,,\"Felt good, slow\"\n" +
+            "2027-01-01 16:11:48,GMT (+00:00),Afternoon Workout,242,,Pull Up,1,0,8,,,,120,,\n";
+
+        var parsed = HistoryCsv.Parse(text, pounds: false)!;
+
+        Assert.Equal(("strong", 1, 1), (parsed.Source, parsed.Workouts.Count, parsed.SkippedSets));
+        Assert.Equal("Afternoon Workout", parsed.Workouts[0].Title);
+        Assert.Equal(["Bench Press (Barbell)", "Pull Up"], parsed.Workouts[0].Sets.Select(s => s.Exercise));
+        Assert.Equal([(decimal?)(decimal)kilos, null], parsed.Workouts[0].Sets.Select(s => s.WeightKg));
+    }
+
     [Fact]
     public void AHevyFileIsRead()
     {
@@ -52,6 +71,24 @@ public sealed class HistoryCsvTests
         Assert.Equal(("hevy", 1, 1), (parsed.Source, parsed.Workouts.Count, parsed.SkippedSets));
         Assert.Equal(new DateTime(2026, 3, 28, 17, 29, 0), parsed.Workouts[0].StartedAt);
         Assert.Equal([(decimal?)100m, null], parsed.Workouts[0].Sets.Select(s => s.WeightKg));
+    }
+
+    // Header and rows as the Android app writes them, with invented workouts.
+    [Theory]
+    [InlineData("kg", "61.46")]
+    [InlineData("lbs", "135.5")]
+    public void TheCurrentHevyExportIsRead_InBothUnits(string unit, string weight)
+    {
+        var text = $"\"title\",\"start_time\",\"end_time\",\"description\",\"exercise_title\",\"superset_id\",\"exercise_notes\",\"set_index\",\"set_type\",\"weight_{unit}\",\"reps\",\"distance_miles\",\"duration_seconds\",\"rpe\"\n" +
+            $"\"Push, heavy\",\"1 Jan 2027, 16:23\",\"1 Jan 2027, 16:25\",\"\",\"Bench Press (Barbell)\",,\"Felt good\",0,\"warmup\",{weight},8,,,\n" +
+            $"\"Push, heavy\",\"1 Jan 2027, 16:23\",\"1 Jan 2027, 16:25\",\"\",\"Bench Press (Barbell)\",,\"Felt good\",1,\"normal\",{weight},8,,,\n" +
+            "\"Push, heavy\",\"1 Jan 2027, 16:23\",\"1 Jan 2027, 16:25\",\"\",\"Pull Up\",,\"\",0,\"normal\",,8,,,";
+
+        var parsed = HistoryCsv.Parse(text, pounds: false)!;
+
+        Assert.Equal(("hevy", 1, 1), (parsed.Source, parsed.Workouts.Count, parsed.SkippedSets));
+        Assert.Equal(new DateTime(2027, 1, 1, 16, 23, 0), parsed.Workouts[0].StartedAt);
+        Assert.Equal([(decimal?)61.46m, null], parsed.Workouts[0].Sets.Select(s => s.WeightKg));
     }
 
     [Fact]
