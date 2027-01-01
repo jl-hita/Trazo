@@ -51,6 +51,8 @@ public sealed class TrazoDbContext(DbContextOptions<TrazoDbContext> options) : D
     public DbSet<Trazo.Domain.Support.ErrorReportOutboxItem> ErrorReportOutbox => Set<Trazo.Domain.Support.ErrorReportOutboxItem>();
     public DbSet<Trazo.Domain.Energy.BodyProfile> BodyProfiles => Set<Trazo.Domain.Energy.BodyProfile>();
     public DbSet<Trazo.Domain.Energy.CardioActivity> CardioActivities => Set<Trazo.Domain.Energy.CardioActivity>();
+    public DbSet<Trazo.Domain.Planning.ImportedWorkout> ImportedWorkouts => Set<Trazo.Domain.Planning.ImportedWorkout>();
+    public DbSet<Trazo.Domain.Planning.ImportedSet> ImportedSets => Set<Trazo.Domain.Planning.ImportedSet>();
     public DbSet<Trazo.Domain.Support.FeedbackEntry> FeedbackEntries => Set<Trazo.Domain.Support.FeedbackEntry>();
     public DbSet<Trazo.Domain.Analytics.PaywallView> PaywallViews => Set<Trazo.Domain.Analytics.PaywallView>();
 

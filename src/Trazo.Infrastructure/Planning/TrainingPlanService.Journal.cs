@@ -59,7 +59,12 @@ public sealed partial class TrainingPlanService
         var generated = (await db.TrainingPlans.AsNoTracking().Where(p => p.UserId == userId && p.Origin == TrainingPlanOrigin.Generated)
             .Select(p => p.Id).ToListAsync(ct)).ToHashSet();
 
-        var ids = sets.SelectMany(g => g).Select(s => s.ExerciseId).Distinct().ToList();
+        // History brought from another app: shown with the rest, never read as evidence.
+        var imported = await db.ImportedWorkouts.AsNoTracking().Include(w => w.Sets).Where(w => w.UserId == userId).ToListAsync(ct);
+        static string ImportedId(ImportedSet s) => s.ExerciseId ?? "import:" + s.ExerciseName;
+        var unmatched = imported.SelectMany(w => w.Sets).Where(s => s.ExerciseId is null).Select(s => s.ExerciseName).Distinct().ToList();
+
+        var ids = sets.SelectMany(g => g).Select(s => s.ExerciseId).Concat(imported.SelectMany(w => w.Sets).Select(s => s.ExerciseId).OfType<string>()).Distinct().ToList();
         var catalog = await db.ExerciseCatalog.AsNoTracking().Where(e => ids.Contains(e.Id))
             .Select(e => new { e.Id, e.NameEs, e.LoadMode, e.DumbbellCount }).ToListAsync(ct);
         var exercises = ids.ToDictionary(id => id, id =>
@@ -70,13 +75,18 @@ public sealed partial class TrainingPlanService
                 item is null || item.LoadMode == nameof(TrainingLoadMode.External), item?.DumbbellCount);
         });
 
+        foreach (var name in unmatched) exercises["import:" + name] = new JournalExercise(name, true, null);
+
         var workouts = logs.Select(l =>
         {
             var title = sessionTitles.GetValueOrDefault(l.PlannedSessionId) ?? string.Empty;
             return new JournalWorkout(
                 l.Id, l.PerformedAt, DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(l.PerformedAt, zone).DateTime),
                 generated.Contains(l.PlanId) ? T(title) : title, l.Outcome.ToString(), l.SessionRpe, l.Notes, sets[l.Id].ToList());
-        }).ToList();
+        }).Concat(imported.Select(w => new JournalWorkout(
+            w.Id, w.PerformedAt, DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(w.PerformedAt, zone).DateTime), w.Title,
+            nameof(WorkoutOutcome.Completed), null, null,
+            w.Sets.OrderBy(s => s.Position).Select(s => new JournalSet(ImportedId(s), s.SetNumber, 0, s.WeightKg, s.Repetitions, s.Rir, true, null, false)).ToList()))).ToList();
         return TrainingJournalCalculator.Build(workouts, exercises);
     }
 }

@@ -236,6 +236,37 @@ public sealed class TrazoDbContextModelSnapshot : ModelSnapshot
             b.ToTable("cardio_activities");
         });
 
+        modelBuilder.Entity("Trazo.Domain.Planning.ImportedWorkout", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<Guid>("UserId").HasColumnType("uuid");
+            b.Property<string>("Source").IsRequired().HasMaxLength(8).HasColumnType("character varying(8)");
+            b.Property<string>("Key").IsRequired().HasMaxLength(64).HasColumnType("character varying(64)");
+            b.Property<string>("Title").IsRequired().HasMaxLength(120).HasColumnType("character varying(120)");
+            b.Property<DateTimeOffset>("PerformedAt").HasColumnType("timestamp with time zone");
+            b.Property<DateTimeOffset>("ImportedAt").HasColumnType("timestamp with time zone");
+            b.HasKey("Id");
+            b.HasIndex("UserId", "Key").IsUnique();
+            b.ToTable("imported_workouts");
+        });
+
+        modelBuilder.Entity("Trazo.Domain.Planning.ImportedSet", b =>
+        {
+            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<Guid>("ImportedWorkoutId").HasColumnType("uuid");
+            b.Property<string>("ExerciseId").HasMaxLength(100).HasColumnType("character varying(100)");
+            b.Property<string>("ExerciseName").IsRequired().HasMaxLength(120).HasColumnType("character varying(120)");
+            b.Property<int>("Position").HasColumnType("integer");
+            b.Property<int>("SetNumber").HasColumnType("integer");
+            b.Property<decimal?>("WeightKg").HasPrecision(7, 2).HasColumnType("numeric(7,2)");
+            b.Property<int>("Repetitions").HasColumnType("integer");
+            b.Property<decimal?>("Rir").HasPrecision(3, 1).HasColumnType("numeric(3,1)");
+            b.HasKey("Id");
+            b.HasIndex("ImportedWorkoutId");
+            b.ToTable("imported_sets");
+            b.HasOne("Trazo.Domain.Planning.ImportedWorkout", null).WithMany("Sets").HasForeignKey("ImportedWorkoutId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+
         modelBuilder.Entity("Trazo.Domain.Planning.PainHold", b =>
         {
             b.Property<Guid>("Id").HasColumnType("uuid");

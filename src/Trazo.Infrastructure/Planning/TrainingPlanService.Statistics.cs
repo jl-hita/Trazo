@@ -16,6 +16,12 @@ public sealed partial class TrainingPlanService
                           join log in db.WorkoutLogs.AsNoTracking() on set.WorkoutLogId equals log.Id
                           where log.UserId == userId && set.Completed
                           select new { set.ExerciseId, LogId = log.Id, LoggedAt = log.PerformedAt, set.WeightKg, set.Repetitions, set.SetNumber, set.SegmentIndex, log.RepetitionConvention }).ToListAsync(ct);
+        // Imported history counts here too; a set that was not matched to the catalog is only in the journal.
+        var imported = await (from set in db.ImportedSets.AsNoTracking()
+                              join w in db.ImportedWorkouts.AsNoTracking() on set.ImportedWorkoutId equals w.Id
+                              where w.UserId == userId && set.ExerciseId != null
+                              select new { ExerciseId = set.ExerciseId!, LogId = w.Id, LoggedAt = w.PerformedAt, set.WeightKg, set.Repetitions, set.SetNumber }).ToListAsync(ct);
+        rows.AddRange(imported.Select(r => new { r.ExerciseId, r.LogId, r.LoggedAt, r.WeightKg, Repetitions = (int?)r.Repetitions, r.SetNumber, SegmentIndex = 0, RepetitionConvention = 0 }));
         var ids = rows.Select(r => r.ExerciseId).Distinct().ToList();
         var context = await CurrentEngineContextAsync(ct);
         // The exercise list of the progress tab shows what was DONE, with the catalog name: nothing in it depends on a muscle model, so every performed exercise is listed
