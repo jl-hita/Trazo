@@ -211,7 +211,7 @@ public static class RecoveryAdvisor
     {
         var hours = Math.Max(1, (int)Math.Round(span.TotalHours));
         return hours >= 48
-            ? Localizer.Format(language, "{0} días", Math.Round(hours / 24.0, 1).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))
+            ? Localizer.Format(language, "{0} días", Math.Round(hours / 24.0, 1).ToString("0.#", System.Globalization.CultureInfo.GetCultureInfo(language.Code())))
             : Localizer.Format(language, "{0} h", hours);
     }
 
