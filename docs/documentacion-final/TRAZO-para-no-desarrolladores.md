@@ -259,6 +259,8 @@ Progreso tiene cuatro partes: **Resumen**, **Diario** (un calendario; cada entre
 
 **Traer tu historial.** Si vienes de **Strong** o **Hevy**, puedes importar desde Cuenta el archivo CSV que exportan esas aplicaciones. Antes de guardar ves cuántos entrenos hay y revisas los ejercicios que TRAZO no reconoce con seguridad. Lo importado aparece en tu Diario y en Progreso, pero **no cambia tu plan**: TRAZO sólo ajusta a partir de lo que entrenas con él. Puedes borrar todo lo importado cuando quieras. Es gratuito.
 
+**Notas, historial y músculos.** En la ficha de cada ejercicio ves tu propio historial. Puedes dejar una nota corta por ejercicio (la altura del banco, el agarre) que volverá a aparecer la próxima vez; es solo tuya y TRAZO no la usa para tu plan, así que conviene no escribir en ella datos de salud. En el Diario, cada entreno dice cuántas series recibió cada músculo, contadas igual que en el volumen semanal.
+
 - **El progreso por ejercicio**: tu mejor serie, tu 1RM estimado y los kilos totales de cada sesión.
 - En los ejercicios **asistidos** (por ejemplo, dominadas con máquina de ayuda) el peso que anotas es la ayuda, así que más no es mejor: TRAZO no los marca como récord ni estima un máximo. El total de kilos todavía suma esa ayuda.
 - **El 1RM estimado** es una **estimación** (con la fórmula de Epley) de cuánto levantarías una sola vez. Sólo se calcula con series de hasta 12 repeticiones. Es una orientación, no una medición.
