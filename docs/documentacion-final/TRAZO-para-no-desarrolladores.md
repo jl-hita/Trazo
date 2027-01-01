@@ -96,7 +96,7 @@ flowchart LR
 4. **Ajuste.** Tras cada sesión registrada, TRAZO revisa lo que pasó y, si hay una razón clara y acotada, cambia las siguientes sesiones. Te informa de lo que cambió.
 5. **Progreso.** Puedes ver tu diario de entrenamientos, tus mejores marcas, tu progresión en cada ejercicio y resúmenes por semana, mes y año.
 
-La aplicación se organiza en cuatro apartados: **Plan**, **Progreso**, **Comunidad** y **Cuenta**. La lista de ejercicios se abre desde Plan y desde Cuenta. Durante el entrenamiento hay una calculadora de discos para los ejercicios con barra y, en los planes generados, una propuesta de cargas de calentamiento (es una ayuda de la aplicación, no una decisión del motor). Un *widget* de la pantalla de inicio muestra la próxima sesión.
+La aplicación se organiza en cuatro apartados: **Plan**, **Progreso**, **Comunidad** y **Cuenta**. La lista de ejercicios se abre desde Plan y desde Cuenta. Durante el entrenamiento hay una calculadora de discos para los ejercicios con barra y, en los planes generados, una propuesta de cargas de calentamiento (es una ayuda de la aplicación, no una decisión del motor). Un *widget* de la pantalla de inicio muestra la próxima sesión a partir del plan guardado en el móvil; su contenido se limpia al cerrar sesión.
 
 ### 3.2 Planes propios
 
@@ -104,7 +104,7 @@ Si prefieres hacer tú el plan, puedes **crear un plan manual**: eliges tú los 
 
 ### 3.3 Gratuito y Premium
 
-Registrar entrenamientos, usar planes manuales, consultar tu progreso y participar en Comunidad no necesitan suscripción. Lo que necesita **Premium** es lo que consume el motor de TRAZO: generar planes a medida, la adaptación automática y las explicaciones de decisiones. La suscripción se gestiona mediante Google Play. Hay un periodo de prueba al registrarte. *El estado exacto de los precios y de los periodos de prueba lo fija el producto en cada momento y no se detalla aquí.*
+Registrar entrenamientos, usar planes manuales, consultar tu progreso y participar en Comunidad no necesitan suscripción. La propuesta de producto reserva **Premium** para lo que consume el motor de TRAZO: generar planes a medida, la adaptación automática y las explicaciones de decisiones. El backend permite desactivar la exigencia de pago; por tanto, que una función esté reservada a Premium no significa que el cobro esté necesariamente activado en cada versión. La suscripción se gestiona mediante Google Play. Hay un periodo de prueba al registrarte. *El estado exacto de los precios y de los periodos de prueba lo fija el producto en cada momento y no se detalla aquí.*
 
 ### 3.4 Qué pasa si no tienes internet
 
