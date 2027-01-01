@@ -4,7 +4,7 @@
 
 **Strength, engineered.** · ADVANCED STRENGTH TRAINING
 
-Documento de referencia para desarrolladores. Describe el sistema tal como existe en `main` de `jl-hita/Trazo` (backend y consola de administración) y de `jl-hita/Trazo.Android` (aplicación) a **29 de diciembre de 2026**. Es autónomo: las ideas esenciales están aquí; los documentos complementarios que se citan sirven para profundizar, no para entender.
+Documento de referencia para desarrolladores. Describe el sistema tal como existe en `main` de `jl-hita/Trazo` (backend y consola de administración) y de `jl-hita/Trazo.Android` (aplicación) a **1 de enero de 2027**. La revisión de esta fecha contrasta el código integrado; el estado de producción y de Google Play sólo se afirma cuando se ha comprobado expresamente. Es autónomo: las ideas esenciales están aquí; los documentos complementarios que se citan sirven para profundizar, no para entender.
 
 > **Cómo leer los estados.** En todo el documento se distingue entre: *implementado* (hay código), *probado* (hay pruebas automatizadas), *integrado* (está en `main`), *desplegado* (corre en producción), *publicado* (la app está en Google Play) y *activo* (el motor lo usa). Estar en `main` no significa estar desplegado ni activo. Lo que es propuesta, hoja de ruta o experimento se dice expresamente y nunca se describe como existente.
 
@@ -12,16 +12,12 @@ Documento de referencia para desarrolladores. Describe el sistema tal como exist
 
 | Dato | Valor | Cómo se comprobó |
 |---|---|---|
-| Backend en `main` | `928dc8e` (fusión de la PR #484) | `git log` de `origin/main` |
-| Backend desplegado | `928dc8e8e00f564f8ac6dade4ff3f01202a5b6fa` | Ejecución 52530023407 de *Deploy TRAZO* terminada con éxito el 29-12 |
-| Disponibilidad | `/health/ready`: `status: ready`, `database: available`, configuración del motor `configId 1`, hashes esperados *matched* | Consulta directa a `https://trazostrength.duckdns.org/health/ready` |
-| Versión del motor | `0.42.0` (`TrainingProgramGenerator.EngineVersion`) | Código |
-| Android en `main` | `8004c69` (fusión de la PR #180). `versionName` `0.2.2`, `minSdk` 26, `targetSdk` 36, `compileSdk` 36 | `app/build.gradle.kts` |
-| Android publicado | La ejecución de *Android Release* 52530756216 sobre `main` terminó con éxito y sube el AAB a la pista `alpha` (prueba cerrada) | Registro del workflow. **No se ha inspeccionado la consola de Google Play** para este documento: el `versionCode` publicado lo asigna CI |
-| Migraciones | 76 archivos de migración; la última es `20261229180000_CommunityV1` | Directorio `Persistence/Migrations` |
-| Ejercicios del catálogo semilla | 155 entradas, 153 marcadas activas. En producción se leyeron 152 activos el 29-12 (los administradores pueden editar filas) | `exercise-catalog.json`; consulta a producción |
-| Pruebas del backend | En la CI de la PR #484: 5 919 pruebas en los tres fragmentos unitarios (5 906 superadas, 13 omitidas, 0 fallos), 199 sobre PostgreSQL y la rúbrica aparte | Registro de *Backend CI*, ejecución 52512831388 |
-| Comunidad | Activada en producción el 29-12 desde el panel | Registro de incidencias (INC-136); no se ha vuelto a consultar el ajuste para este documento |
+| Backend en `main` | `cbb7c4b1a410a6b1172c196d38099b487b3361ce` (fusión de la PR #511, importación de historial) | Historial de commits de GitHub, 1-1-2027 |
+| Backend desplegado | **No revalidado en esta revisión** | No se consultó `/health/ready` ni el workflow de despliegue para esta versión; no debe inferirse a partir de `main` |
+| Motor | 0.43.0 según el código y el registro de cambios documentado | Código y documentación del motor; el estado de producción no se vuelve a afirmar aquí |
+| Android en `main` | `a7ad7c39b1c6b23158e9d55ec034b99310d30ced` (fusión de la PR #208). `versionName` 0.2.2, `minSdk` 26, `targetSdk` 36, `compileSdk` 36 | Historial de commits de GitHub y `app/build.gradle.kts` |
+| Android publicado | **No revalidado para este commit** | La fusión en `main` no demuestra que el AAB correspondiente se haya publicado ni que esté disponible para testers |
+| CI y pruebas | Los resultados históricos del 29-12 no se presentan como validación de los commits del 1-1 | Consultar los workflows de cada commit para conocer el resultado vigente |
 
 ---
 
@@ -251,7 +247,7 @@ Divisiones admitidas: en calendario, cuerpo completo 2–4 días, torso/pierna 2
 
 #### Orden, levantamiento principal y principiantes (motor 0.43.0)
 
-*Implementado, probado, fusionado y desplegado en producción el 30-12-2026 (commit d37ef1b).* Los planes ya creados no cambian. Las evaluaciones históricas reproducen las reglas anteriores con una bandera de la petición, sin reescribir sus informes.
+*Implementado, probado e integrado en `main` el 30-12-2026 (commit d37ef1b). El despliegue en producción no se revalida en esta revisión. Los planes ya creados no cambian. Las evaluaciones históricas reproducen las reglas anteriores con una bandera de la petición, sin reescribir sus informes.
 
 | Regla | Conocimiento en que se apoya | Qué es decisión de producto |
 |---|---|---|
@@ -763,7 +759,7 @@ Una prueba conocida de comportamiento intermitente (`AdminOverviewApiTests`, «d
 
 ### 12.3 Validación científica del motor
 
-- **Rúbrica de generación y adaptación** (`docs/engine-scorecard.md`): criterios fijados antes de medir; ejecuta planes enteros de personas simuladas. Resultado vigente (motor 0.42.0): la rúbrica de generación pasa 11 de sus 13 criterios; los dos que no alcanzan su objetivo (G10, proporciones; G11, tiempo usado) están **aceptados por decisión del propietario el 29-12-2026 como métricas descriptivas**, no como defectos ni trabajo pendiente. La propia rúbrica advierte: una puntuación alta **no es validación científica**; dice que el motor se comporta como se diseñó, no que la gente crezca más, se haga más fuerte o siga entrenando.
+- **Rúbrica de generación y adaptación** (`docs/engine-scorecard.md`): criterios fijados antes de medir; ejecuta planes enteros de personas simuladas. Último resultado documentado (motor 0.42.0; no recalculado para el motor 0.43.0): la rúbrica de generación pasa 11 de sus 13 criterios; los dos que no alcanzan su objetivo (G10, proporciones; G11, tiempo usado) están **aceptados por decisión del propietario el 29-12-2026 como métricas descriptivas**, no como defectos ni trabajo pendiente. La propia rúbrica advierte: una puntuación alta **no es validación científica**; dice que el motor se comporta como se diseñó, no que la gente crezca más, se haga más fuerte o siga entrenando.
 - **Simulaciones**: la «respuesta» del usuario simulado es una entrada de cada escenario. Demuestran cómo reacciona el motor, no que esa reacción mejore a nadie.
 - **Comparación en sombra** (`ShadowComparison`): evalúa una configuración candidata sin afectar a nadie.
 - **Validación en dispositivo físico:** los registros del proyecto anotan una ronda manual en un móvil el 29-11-2026 (entrenamiento y plan) cuyos hallazgos se corrigieron después; este documento no ha podido volver a comprobarlo, y el plan de pruebas en dispositivo (`docs/device-test-plan-xiaomi.md`) declara que en él no se ha ejecutado nada todavía. Esa validación **no se ha repetido** sobre las versiones posteriores: las funciones recientes (sustitución con idoneidad, explicaciones, ayuda de mancuernas, columna «por lado») se probaron con pruebas instrumentadas en emulador, no en un dispositivo físico. Está pendiente una validación en dispositivo de esa versión.
