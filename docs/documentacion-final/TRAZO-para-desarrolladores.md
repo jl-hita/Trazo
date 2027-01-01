@@ -490,6 +490,8 @@ Vistas de sólo lectura sobre lo registrado, sin tablas nuevas y sin intervenci�
 
 **Historial importado.** El historial exportado de Strong o Hevy (CSV) se guarda en tablas propias (`imported_workouts`, `imported_sets`), no como registros de entrenamiento. Lo leen el Diario, las estadísticas, los hitos y el progreso; **no** lo leen los planes, la evidencia del motor, las adaptaciones, la comunidad ni los análisis. No se importan notas ni series de calentamiento; un ejercicio sin correspondencia segura con el catálogo conserva su nombre y sólo aparece en el Diario (`HistoryCsv`, `ExerciseNameMatcher`, `HistoryImportService`; `/api/v1/history-import`; `docs/history-import.md`).
 
+**Notas por ejercicio y músculos por entrenamiento.** `GET/PUT /api/v1/exercise-notes` guarda un texto de hasta 200 caracteres por usuario y ejercicio (`exercise_notes`); entra en la exportación y el borrado de cuenta y no lo leen el motor, la comunidad ni los análisis. `GET /api/v1/plans/journal/{id}` añade `muscles`: series por músculo de ese entrenamiento, con el mismo cálculo y el mismo modelo por entrenamiento que el volumen semanal.
+
 ---
 
 ## 7. Backend y API
