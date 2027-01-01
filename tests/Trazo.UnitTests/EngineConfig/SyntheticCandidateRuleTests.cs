@@ -159,7 +159,7 @@ public sealed class SyntheticCandidateRuleTests
     [Fact]
     public void AnotherEngineVersionMakesEveryGapNotComparableAndExcludedFromTheChangeCounts()
     {
-        var run = Run(new SyntheticCandidateRule(_ => SyntheticMode.TieBreak, engineVersion: "0.43.0"), gaps: Gaps.Take(50));
+        var run = Run(new SyntheticCandidateRule(_ => SyntheticMode.TieBreak, engineVersion: "0.44.0"), gaps: Gaps.Take(50));
         Assert.Equal(50, run.Comparison.Summary.NotComparable);
         Assert.Equal(0, run.Comparison.Summary.Changed);
         Assert.All(run.Comparison.Differences, d =>

@@ -100,3 +100,7 @@ The legacy configuration stays sealed at `0.42.0` (`EngineConfigManifest.LegacyE
 not follow the running engine. A candidate published from now on records the running engine, so its manifest hash is not the one of an
 earlier rehearsal (`f9-rehearsal-report.md` was regenerated). `RulesBeforeSpecificity` reproduces the rules of `0.42.0` for recorded
 evaluations.
+
+`0.44.0`: the first workouts after a break are read as a return (`return-after-break.md`). Behaviour change (`minor`): they never add
+sets nor enter the learning between blocks, and stop counting for loads and fatigue once a normal workout replaces them. Only the
+adaptation changes: no plan is generated differently (the golden changes only in its version line).

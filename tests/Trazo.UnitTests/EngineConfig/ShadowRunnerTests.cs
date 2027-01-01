@@ -82,7 +82,7 @@ public sealed class ShadowRunnerTests
     {
         var gap = Gap(1, 0);
         var current = new ShadowDecision("a", DecisiveCriterion.IntrinsicPriority, [new("a", 0)], "legacy-1", null, "0.42.0", "rule-0");
-        var alternative = current with { ConfigurationId = "candidate-2", EngineVersion = "0.43.0", RuleId = "rule-1", SelectedExerciseId = "b" };
+        var alternative = current with { ConfigurationId = "candidate-2", EngineVersion = "0.44.0", RuleId = "rule-1", SelectedExerciseId = "b" };
         var d = ShadowComparer.Classify(gap, current, alternative);
         Assert.Equal(DifferenceKind.NotComparable, d.Kind);
         Assert.Equal(Comparability.NotComparable, d.Comparability);
