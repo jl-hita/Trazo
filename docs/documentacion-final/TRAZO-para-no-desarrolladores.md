@@ -219,6 +219,8 @@ TRAZO ajusta tus siguientes sesiones **sólo** cuando lo que registraste lo just
 
 Todas estas cifras (80 %, tres sesiones…) son **criterios de producto** de TRAZO: reglas prudentes con un número, no umbrales médicos ni fisiológicos medidos.
 
+**Cuando vuelves tras un parón.** Los primeros entrenos después de tres semanas sin entrenar (o los dos primeros, tras seis) suelen salir peor de lo que de verdad puedes. TRAZO escucha lo que le dices en ellos para ajustar las sesiones siguientes (si te cuesta demasiado, afloja), pero no los toma como tu nivel: no sirven para subir series ni para decidir que te has estancado, y en cuanto vuelves a entrenar con normalidad dejan de contar para tus cargas. Siguen apareciendo en tu historial, y el dolor se tiene siempre en cuenta. Que el rendimiento baja tras un descanso largo es algo conocido; cuántos días y cuántos entrenos se apartan es un criterio de producto.
+
 Hay también aprendizaje con el paso de los bloques: si en el último bloque tu rendimiento bajó con señales de fatiga, TRAZO puede **reducir** una serie por músculo en el siguiente. Si no hay suficientes semanas fiables, se abstiene y deja el objetivo como estaba.
 
 ### 6.3 Lo que no es un ajuste

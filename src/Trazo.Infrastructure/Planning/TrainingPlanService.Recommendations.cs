@@ -22,12 +22,13 @@ public sealed partial class TrainingPlanService
             s => blocks.TryGetValue(s.MesocycleId, out var b) && !b.IsDeload && b.PhaseType != PreparationPhase.PhaseType
                  && !PrescriptionJson.IsAdaptationDeload(s.PrescriptionJson));
 
+        var returns = await ReturnsAsync(userId, [], ct);
         var assisted = await LongitudinalLearning.AssistedExercisesAsync(db, ct);
         var exposures = logs.SelectMany(log => log.Sets.GroupBy(s => s.ExerciseId).Select(g => new ExerciseExposure(
             g.Key, log.PerformedAt,
             g.Where(s => s.Completed && s.SegmentIndex == 0 && s.WeightKg is > 0 && s.Repetitions is not null)
                 .Select(s => ProgressCalculator.EstimatedOneRepMax(s.WeightKg!.Value, s.Repetitions!.Value)).Max(),
-            g.Any(LoggedSets.HasPain), training.GetValueOrDefault(log.PlannedSessionId), assisted.Contains(g.Key)))).ToList();
+            g.Any(LoggedSets.HasPain), training.GetValueOrDefault(log.PlannedSessionId) && !returns.Contains(log.Id), assisted.Contains(g.Key)))).ToList();
 
         var pending = sessions.Where(s => s.Status == PlannedSessionStatus.Planned).OrderBy(s => s.SequenceIndex)
             .Select(s => (s.Id, Exercises: PrescriptionJson.Read(s.PrescriptionJson).Select(e => (e.ExerciseId, e.ExerciseNameSnapshot)).ToList()))

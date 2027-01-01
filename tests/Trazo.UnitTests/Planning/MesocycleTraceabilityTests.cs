@@ -251,13 +251,14 @@ public abstract class MesocycleTraceabilityScenarios(string? postgres) : PlansAp
 
     /// <summary>A completed workout of the first exercise of the first session: three sets at the given loads (set 1, 2, 3).</summary>
     private async Task<(Guid LogId, string ExerciseId)> LogWorkoutAsync(
-        Guid userId, int dayOffset, decimal[] weights, bool generalPain = false, bool setPain = false)
+        Guid userId, int dayOffset, decimal[] weights, bool generalPain = false, bool setPain = false, int sessionIndex = 0, string? exerciseId = null)
     {
         return await InDbAsync(async db =>
         {
             var plan = await db.TrainingPlans.SingleAsync(p => p.UserId == userId);
-            var session = (await db.PlannedSessions.Where(s => s.PlanId == plan.Id).OrderBy(s => s.SequenceIndex).ToListAsync())[0];
-            var exercise = PrescriptionJson.Read(session.PrescriptionJson).First();
+            var session = (await db.PlannedSessions.Where(s => s.PlanId == plan.Id).OrderBy(s => s.SequenceIndex).ToListAsync())[sessionIndex];
+            var exercise = exerciseId is null ? PrescriptionJson.Read(session.PrescriptionJson).First() : null;
+            var trained = exerciseId ?? exercise!.ExerciseId;
             var at = Now.AddDays(dayOffset);
             var log = new WorkoutLog
             {
@@ -268,12 +269,12 @@ public abstract class MesocycleTraceabilityScenarios(string? postgres) : PlansAp
             for (var set = 1; set <= weights.Length; set++)
                 log.Sets.Add(new WorkoutSetLog
                 {
-                    Id = Guid.NewGuid(), WorkoutLogId = log.Id, ExerciseId = exercise.ExerciseId, SetNumber = set, WeightKg = weights[set - 1],
+                    Id = Guid.NewGuid(), WorkoutLogId = log.Id, ExerciseId = trained, SetNumber = set, WeightKg = weights[set - 1],
                     Repetitions = 8, Rir = 2m, Completed = true, PainReported = setPain && set == 1
                 });
             db.WorkoutLogs.Add(log);
             await db.SaveChangesAsync();
-            return (log.Id, exercise.ExerciseId);
+            return (log.Id, trained);
         });
     }
 
@@ -322,6 +323,31 @@ public abstract class MesocycleTraceabilityScenarios(string? postgres) : PlansAp
         Assert.DoesNotContain("private note", (await BlocksAsync()).Last().GenerationSnapshotJson);
         Assert.Equal(["exerciseId", "workoutLogId", "setNumber", "performedOn", "weightKg", "repetitions", "rir", "completedSets", "earned"],
             item.EnumerateObject().Select(p => p.Name).ToArray());
+    }
+
+    [ScenarioFact]
+    public async Task What_was_lifted_on_the_way_back_from_a_break_is_not_a_reference_once_trained_normally_again()
+    {
+        var (user, _, _) = await StartPlanAsync("trace-return@example.com");
+        var (_, exercise) = await LogWorkoutAsync(user.Id, -40, [80m]);
+        await LogWorkoutAsync(user.Id, -8, [40m], sessionIndex: 1, exerciseId: exercise); // 32 days away
+        await StartNewPlanAsync(user);
+
+        async Task<decimal> ReferenceAsync() => (await ActivePlanFirstBlockLoadReferencesAsync(user.Id)).GetProperty("items").EnumerateArray()
+            .Single(i => i.GetProperty("exerciseId").GetString() == exercise).GetProperty("weightKg").GetDecimal();
+
+        // While the way back is all there is since the break, it is what the person can do now.
+        Assert.Equal(40m, await ReferenceAsync());
+
+        // The usual load again is not read as a jump from the low one.
+        var (_, fresh, _) = await StartPlanAsync("trace-return2@example.com");
+        var id = (await InDbAsync(db => db.Users.SingleAsync(u => u.Email == "trace-return2@example.com"))).Id;
+        user = await InDbAsync(db => db.Users.SingleAsync(u => u.Id == id));
+        await LogWorkoutAsync(id, -40, [80m], exerciseId: exercise);
+        await LogWorkoutAsync(id, -8, [40m], sessionIndex: 1, exerciseId: exercise);
+        await LogWorkoutAsync(id, -5, [78m], sessionIndex: 2, exerciseId: exercise);
+        await StartNewPlanAsync(user);
+        Assert.Equal(78m, await ReferenceAsync());
     }
 
     [ScenarioFact]
