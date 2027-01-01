@@ -488,6 +488,8 @@ Vistas de sólo lectura sobre lo registrado, sin tablas nuevas y sin intervenci�
 
 **Ejercicios asistidos.** El peso registrado es la ayuda recibida, así que más no es mejor: no generan 1RM estimado ni récord, y no se leen como mejora en la observación longitudinal, las recomendaciones ni el resumen de bloques. Queda una excepción abierta: el volumen total (peso × repeticiones) sigue sumando esa ayuda (INC-135).
 
+**Historial importado.** El historial exportado de Strong o Hevy (CSV) se guarda en tablas propias (`imported_workouts`, `imported_sets`), no como registros de entrenamiento. Lo leen el Diario, las estadísticas, los hitos y el progreso; **no** lo leen los planes, la evidencia del motor, las adaptaciones, la comunidad ni los análisis. No se importan notas ni series de calentamiento; un ejercicio sin correspondencia segura con el catálogo conserva su nombre y sólo aparece en el Diario (`HistoryCsv`, `ExerciseNameMatcher`, `HistoryImportService`; `/api/v1/history-import`; `docs/history-import.md`).
+
 ---
 
 ## 7. Backend y API
