@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Localization/Languages/*.json" WithCulture="false" LogicalName="Trazo.Application.Localization.Languages.%(Filename).json" />
+    <EmbeddedResource Include="Planning/import-exercise-aliases.json" WithCulture="false" LogicalName="Trazo.Application.Planning.import-exercise-aliases.json" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Trazo.Domain/Trazo.Domain.csproj" />

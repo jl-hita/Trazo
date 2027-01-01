@@ -54,6 +54,16 @@ public sealed class HistoryCsvTests
         Assert.Equal([(decimal?)100m, null], parsed.Workouts[0].Sets.Select(s => s.WeightKg));
     }
 
+    [Fact]
+    public async Task EveryOtherNameBelongsToAnExerciseOfTheCatalog()
+    {
+        var seed = await Trazo.Infrastructure.Seeding.ExerciseSeed.LoadAsync(Trazo.UnitTests.EngineConfig.EngineConfigTestSupport.SeedFolder());
+        using var stream = typeof(ExerciseNameMatcher).Assembly.GetManifestResourceStream("Trazo.Application.Planning.import-exercise-aliases.json")!;
+        var aliases = JsonSerializer.Deserialize<Dictionary<string, string>>(stream)!;
+        var ids = seed.Entries.Select(e => e.Id).ToHashSet(StringComparer.Ordinal);
+        Assert.Empty(aliases.Values.Where(id => !ids.Contains(id)).Distinct());
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("a,b,c\n1,2,3\n")]

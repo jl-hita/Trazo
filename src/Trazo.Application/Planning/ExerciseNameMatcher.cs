@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
 
 namespace Trazo.Application.Planning;
 
@@ -9,20 +10,14 @@ namespace Trazo.Application.Planning;
 /// </summary>
 public sealed class ExerciseNameMatcher
 {
-    /// <summary>Other apps' names (already reduced to words) for a catalog exercise.</summary>
-    private static readonly (string Name, string Id)[] Aliases =
-    [
-        ("squat barbell", "squat"), ("squat", "squat"), ("back squat barbell", "squat"),
-        ("bicep curl barbell", "barbell-curl"), ("bicep curl dumbbell", "dumbbell-curl"), ("bicep curl cable", "cable-curl"),
-        ("strict military press barbell", "ohp"), ("military press barbell", "ohp"), ("overhead press barbell", "ohp"), ("shoulder press barbell", "ohp"),
-        ("chest fly dumbbell", "db-fly"), ("chest fly machine", "machine-chest-fly"), ("chest fly cable", "cable-fly"),
-        ("tricep rope pushdown", "tricep-pushdown"), ("tricep pushdown cable straight bar", "tricep-pushdown"), ("tricep pushdown cable rope", "tricep-pushdown"),
-        ("lat pulldown cable", "lat-pulldown"), ("seated row cable", "seated-cable-row"), ("reverse fly dumbbell", "dumbbell-reverse-fly"),
-        ("lying leg curl machine", "leg-curl"), ("bent over row barbell", "barbell-row"), ("bent over row dumbbell", "dumbbell-bent-over-row"),
-        ("skullcrusher barbell", "skull-crusher"), ("skull crusher barbell", "skull-crusher"), ("hip adductor machine", "hip-adduction"),
-        ("hip abductor machine", "hip-abduction"), ("walking lunge dumbbell", "walking-lunge"), ("hammer curl dumbbell", "hammer-curl"),
-        ("lateral raise dumbbell", "lateral-raise"), ("lunge walking dumbbell", "walking-lunge"), ("romanian deadlift dumbbell", "dumbbell-romanian-deadlift"),
-    ];
+    /// <summary>Other apps' names for a catalog exercise. They are data, kept apart from the code.</summary>
+    private static readonly Dictionary<string, string> Aliases = LoadAliases();
+
+    private static Dictionary<string, string> LoadAliases()
+    {
+        using var stream = typeof(ExerciseNameMatcher).Assembly.GetManifestResourceStream("Trazo.Application.Planning.import-exercise-aliases.json")!;
+        return JsonSerializer.Deserialize<Dictionary<string, string>>(stream)!;
+    }
 
     /// <summary>Words that add nothing when no exercise is named with them: the plain name already means that implement.</summary>
     private static readonly string[] Droppable = ["barbell", "cable", "machine", "bodyweight", "weighted"];
